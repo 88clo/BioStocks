@@ -115,16 +115,16 @@ def main():
             if pub and (re.search(r"Subject to Completion", tx[:6000], re.I) or re.search(r"at[- ]the[- ]market|sales agreement|equity distribution agreement", tx[:15000], re.I)): continue
             price = amt = None
             if pub:
-                tb = re.search(r"Public offering price(?: per share)?\s*\$\s?([\d.,]+)\s*\$\s?([\d,]{7,}(?:\.\d+)?)", tx)
+                tb = re.search(r"(?:Initial )?public offering price(?: per share)?\s*\$\s?([\d.,]+)\s*\$\s?([\d,]{7,}(?:\.\d+)?)", tx, re.I)
                 if tb: price, amt = float(tb.group(1).replace(",", "")), float(tb.group(2).replace(",", ""))
                 else:
                     m = re.search(r"(?:public offering price|offering price)\s+(?:is|of|per share is|per share of)?\s*\$\s?([\d.]+)\s*per share", tx, re.I)
-                    g = re.search(r"(?:gross proceeds|aggregate gross proceeds)[^$]{0,60}(\$\s?[\d,.]+\s*(?:million|billion)?)", tx, re.I)
+                    g = re.search(r"(?:gross proceeds|aggregate gross proceeds)(?:(?!less than|more than|exceed|in excess of)[^$]){0,60}(\$\s?[\d,.]+\s*(?:million|billion)?)", tx, re.I)  # not the emerging-growth "$700.0 million" boilerplate
                     if m: price = float(m.group(1)); amt = money(g.group(1)) if g else None
                 pd = pdate(tx, f["date"])
             else:
                 m = re.search(r"(?:purchase|offering|subscription) price of \$\s?([\d.]+) per share", tx, re.I) or re.search(r"at a price of \$\s?([\d.]+) per share", tx, re.I)
-                g = re.search(r"(?:aggregate )?gross proceeds[^$]{0,60}(\$\s?[\d,.]+\s*(?:million|billion)?)", tx, re.I)
+                g = re.search(r"(?:aggregate )?gross proceeds(?:(?!less than|more than|exceed|in excess of)[^$]){0,60}(\$\s?[\d,.]+\s*(?:million|billion)?)", tx, re.I)
                 if m: price = float(m.group(1)); amt = money(g.group(1)) if g else None
                 pd = dt.date.fromisoformat(f["date"]) - dt.timedelta(days=1)
             if not price or price <= 0: continue

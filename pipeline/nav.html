@@ -41,6 +41,15 @@ body.n5-val #dcfwrap{max-height:none!important}
 @media(max-width:600px){#nav5 .n5-logo{display:none}}
 @media print{#n5guide{display:none!important}#nav5,#n5pop{display:none!important}body{padding-top:0}}
 
+#n5pitch{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px}
+#n5pitch .p-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;max-width:1180px;width:100%;padding:22px 26px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#n5pitch h2{font-family:var(--disp);font-size:18px;margin:0 0 4px}#n5pitch h3{font-size:13px;margin:18px 0 8px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint)}
+#n5pitch .p-sub{font-size:12.5px;color:var(--dim);margin:0 0 6px}#n5pitch .p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px}
+#n5pitch .p-card{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--panel);font-size:12.5px;line-height:1.45}
+#n5pitch .p-card .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:4px}#n5pitch .p-card b.t{font-size:14px;cursor:pointer}#n5pitch .p-card b.t:hover{color:var(--cyan)}
+#n5pitch .p-k{font-weight:600}#n5pitch .p-l{color:var(--green)}#n5pitch .p-s{color:var(--red)}#n5pitch .p-x{float:right;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px}
+#n5pitch table{border-collapse:collapse;font-size:12px}#n5pitch td,#n5pitch th{padding:3px 10px 3px 0;text-align:left}#n5pitch label{font-size:12px;color:var(--dim);cursor:pointer}
+@media print{#n5pitch{display:none!important}}
 #n5guide{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px}
 #n5guide .g-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;max-width:1180px;width:100%;padding:22px 26px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 #n5guide h2{font-family:var(--disp);font-size:18px;margin:0 0 4px}#n5guide h3{font-size:13px;margin:18px 0 8px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint)}
@@ -110,11 +119,48 @@ body.n5-val #dcfwrap{max-height:none!important}
     '<div class="g-step"><b>2. Two scenarios</b>Value if the lead works; value if it fails (cash left after burn)</div><div class="g-arr">→</div>'+
     '<div class="g-step"><b>3. Odds vs the price</b>The price implies its own PoS; ours is blended with it by track record</div><div class="g-arr">→</div>'+
     '<div class="g-step"><b>4. Rank and size</b>Kelly growth ranks every name; quarter Kelly sizes it within liquidity and ownership caps</div></div>'+
-    '<p class="g-sub" style="margin-top:14px">Older full-data tables (all fields, DCF, holders by fund and more) stay under ⓘ About.</p></div>';
+    '<p class="g-sub" style="margin-top:14px"><b>🎯 Pitch</b> (or press P) opens the best longs and shorts, pitch-ready, and our record. Older full-data tables (all fields, DCF, holders by fund and more) stay under ⓘ About.</p></div>';
     g=document.createElement('div');g.id='n5guide';g.innerHTML=h;document.body.appendChild(g);
     g.onclick=function(ev){if(ev.target===g||ev.target.id==='n5gx'){g.remove();return;}var t=ev.target.closest('[data-go]');if(t){var a=t.getAttribute('data-go').split('|');g.remove();try{navGo(a[0],a[1]);}catch(e){}}};
     document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){var x=document.getElementById('n5guide');if(x)x.remove();document.removeEventListener('keydown',esc);}});}
   window.openGuide=openGuide;
+
+  // Pitch overlay (Nov 28 2026): one click (or the P key) to our best ideas now, each pitch-ready, and our record shown honestly.
+  function openPitch(liquid){pop.style.display='none';var old=document.getElementById('n5pitch');if(old)old.remove();if(liquid==null)liquid=true;
+    var e=function(x){return String(x==null?'':x).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});};
+    var fb=function(v){return typeof v!=='number'?'—':(Math.abs(v)>=1e9?'$'+(v/1e9).toFixed(v>=1e10?0:1)+'B':'$'+Math.round(v/1e6)+'M');};
+    var pc=function(v){return v==null?'—':Math.round(v*100)+'%';};
+    var rows=[];((typeof DATA!=='undefined'&&DATA)||[]).forEach(function(r){var c=r.call||'';var L=/LONG|BUY/.test(c),S=/SHORT/.test(c);if(!(L||S)||!r.mc)return;if(liquid&&r.mc<5e8)return;
+      var o=null;try{o=scen(r);}catch(err){}if(!o)return;rows.push({r:r,o:o,side:L?'l':'s',g:o.g||0});});
+    var pick=function(side){return rows.filter(function(x){return x.side===side;}).sort(function(a,b){return b.g-a.g;}).slice(0,3);};
+    var card=function(x){var r=x.r,o=x.o,io=null,t=null;try{io=impliedOdds(r);}catch(err){}try{t=thesis3(r);}catch(err){}
+      var odds=io?(io.approved?'Sales: the price pays for about '+fb(Math.max(io.mktSales,0))+' a year at peak; we model '+fb(io.ourSales)+'.':'Odds: ours '+pc(io.ours)+' vs '+(io.imp!=null?pc(Math.min(io.imp,.99)):'—')+' implied by the price; peak '+fb(io.pk)+'.'):'';
+      var nc='';try{nc=nextCat(r);}catch(err){}
+      var vn=String(r.val_note||'').split(/(?<=\.)\s/)[0];
+      return '<div class="p-card"><div class="hd"><b class="t" data-t="'+e(r.ticker)+'">'+e(r.ticker)+' · '+e(String(r.name||'').replace(/,? Inc\.?|, Ltd\.?| Corporation| plc/g,''))+' →</b><span class="'+(x.side==='l'?'p-l':'p-s')+'">'+e(r.call)+' · '+fb(r.mc)+'</span></div>'+
+        (t?'<div>'+t.view+'</div>':'')+
+        '<div style="margin-top:4px"><span class="p-k">Why the price is wrong.</span> '+e(odds)+' Expected '+(o.ER>=0?'+':'')+Math.round(o.ER*100)+'%; quarter-Kelly '+(x.side==='l'?pc(o.kL):pc(o.kS))+' of the book before caps.</div>'+
+        (nc?'<div><span class="p-k">Catalyst.</span> '+e(nc)+'</div>':'')+
+        (t&&t.cat?'<div><span class="p-k">What changes our mind.</span> '+t.cat.replace(/^Next:[^.]*\.\s*/,'')+'</div>':'')+
+        (vn?'<div class="dim" style="font-size:11.5px;margin-top:3px"><b>Input judgement.</b> '+e(vn)+'</div>':'')+'</div>';};
+    var TR={};try{TR=JSON.parse(document.getElementById('track-data').textContent||'{}');}catch(err){}
+    var sc=TR.scorecard||{},co=(TR.cohorts||[])[0]||{},sides=(sc.sides||[]).map(function(s){return '<tr><td>'+e(s.side)+'s</td><td>'+s.n+'</td><td>'+(s.median>=0?'+':'')+s.median+'%</td><td>'+s.hit+'%</td></tr>';}).join('');
+    var bw=function(L){return (L||[]).slice(0,3).map(function(b){return '<b class="t" data-t="'+e(b.t)+'" style="cursor:pointer">'+e(b.t)+'</b> '+(b.r>=0?'+':'')+Math.round(b.r)+'% ('+e(b.call)+')';}).join(' · ');};
+    var L=pick('l'),S=pick('s');
+    var h='<div class="p-box"><button class="p-x" id="n5px">Close ✕</button><h2>On the spot: best ideas and our record</h2>'+
+      '<p class="p-sub">The top of the one ranking (Kelly growth of each company’s scenarios), with what you need to pitch each in 90 seconds. Click a name for its full card. <label><input type="checkbox" id="n5pliq"'+(liquid?' checked':'')+'> Only names a large fund can size (market cap $500M+)</label></p>'+
+      '<h3>Best longs</h3><div class="p-grid">'+(L.map(card).join('')||'<p class="p-sub">None at this size.</p>')+'</div>'+
+      '<h3>Best shorts</h3><div class="p-grid">'+(S.map(card).join('')||'<p class="p-sub">None at this size: a short needs the whole company valued, so large multi-program companies stay on Watch until their pipelines are.</p>')+'</div>'+
+      '<h3>Our record, honestly</h3><p class="p-sub">'+e(co.label||'Earliest call set')+' ('+e(co.date||'')+', '+e(co.days||'')+' days): every covered name '+(co.universe?((co.universe.median>=0?'+':'')+co.universe.median+'% median'):'')+', XBI '+(co.xbi!=null?(co.xbi>=0?'+':'')+co.xbi+'%':'—')+'. Those calls came from the retired formula; the scenario model went live Nov 27 2026, and every forecast is now timestamped and scored against the market (Record › Lessons).</p>'+
+      (sides?'<table><tr><th>Side</th><th>Names</th><th>Median stock move</th><th>Hit rate</th></tr>'+sides+'</table><p class="p-sub">A falling stock is a winning short; hit rate counts calls that went our way.</p>':'')+
+      '<p class="p-sub" style="margin-top:8px"><b>Best:</b> '+bw(co.best)+'</p><p class="p-sub"><b>Worst:</b> '+bw(co.worst)+'</p>'+
+      '<p class="p-sub">If asked: lead with what the record taught us (the formula over-rewarded cheap small caps that could not fund themselves), what changed, and how the new forecasts are scored.</p></div>';
+    var g=document.createElement('div');g.id='n5pitch';g.innerHTML=h;document.body.appendChild(g);
+    g.onclick=function(ev){if(ev.target===g||ev.target.id==='n5px'){g.remove();return;}if(ev.target.id==='n5pliq'){openPitch(ev.target.checked);return;}var t=ev.target.closest('[data-t]');if(t){g.remove();try{var tk=t.getAttribute('data-t'),ix=DATA.findIndex(function(z){return z.ticker===tk;});if(ix>=0)openDrawer(ix);}catch(err){}}};}
+  window.openPitch=openPitch;
+  document.addEventListener('keydown',function(e){var tg=(e.target&&e.target.tagName)||'';if(/INPUT|TEXTAREA|SELECT/.test(tg)||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='p'||e.key==='P'){if(document.getElementById('n5pitch'))document.getElementById('n5pitch').remove();else openPitch();}
+    else if(e.key==='Escape'){var x=document.getElementById('n5pitch');if(x)x.remove();}});
 
   function closeOverlays(){
     try{if(window.closeBrief)window.closeBrief();}catch(e){}
@@ -133,14 +179,14 @@ body.n5-val #dcfwrap{max-height:none!important}
       +'<span class="n5-sp"></span>'
       +(legacy&&MAIN[legacy]?'<button class="n5-about" id="n5model" title="Show the valuation knobs and score filters">⚙ Model</button>':'')
       +'<input id="n5q" list="n5ql" placeholder="Jump to ticker or company…" autocomplete="off">'
-      +'<button class="n5-about" id="n5aboutBtn">ⓘ About ▾</button><button class="n5-about" id="n5guideBtn" title="Visual guide: where everything is and how it refreshes" style="margin-left:4px">?</button>';
+      +'<button class="n5-about" id="n5aboutBtn">ⓘ About ▾</button><button class="n5-about" id="n5guideBtn" title="Visual guide: where everything is and how it refreshes" style="margin-left:4px">?</button><button class="n5-about" id="n5pitchBtn" title="Best ideas, pitch-ready, and our record (shortcut: P)" style="margin-left:4px">🎯 Pitch</button>';
     nav.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){go(b.dataset.t,last[b.dataset.t]);};});
     nav.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){go(cur.tab,b.dataset.l);};});
     nav.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mode[cur.lens]=b.dataset.m;go(cur.tab,cur.lens);};});
     var ms=el('n5msel');if(ms)ms.onchange=function(){mode[cur.lens]=ms.value;go(cur.tab,cur.lens);};
     var m=el('n5model');if(m){m.classList.toggle('on',document.body.classList.contains('n5-model'));m.onclick=function(){document.body.classList.toggle('n5-model');m.classList.toggle('on');};}
     var q=el('n5q');if(q){var go1=function(){var v=(q.value||'').trim();if(!v)return;var t=v.split(' — ')[0].toUpperCase();var i=DATA.findIndex(function(r){return r.ticker===t;});if(i<0){var lv=v.toLowerCase();i=DATA.findIndex(function(r){return ((r.nick||'')+' '+(r.name||'')).toLowerCase().indexOf(lv)>=0;});}if(i>=0&&typeof openDrawer==='function'){openDrawer(i);q.value='';q.blur();}};q.onchange=go1;q.onkeydown=function(e){if(e.key==='Enter')go1();};}
-    el('n5aboutBtn').onclick=function(ev){ev.stopPropagation();pop.style.display=pop.style.display==='block'?'none':'block';};el('n5guideBtn').onclick=function(ev){ev.stopPropagation();openGuide();};
+    el('n5aboutBtn').onclick=function(ev){ev.stopPropagation();pop.style.display=pop.style.display==='block'?'none':'block';};el('n5guideBtn').onclick=function(ev){ev.stopPropagation();openGuide();};el('n5pitchBtn').onclick=function(ev){ev.stopPropagation();openPitch();};
   }
   pop.innerHTML='<div class="n5-h">How it works</div><div data-a="guide">🧭 Visual guide: where everything is, and how it refreshes</div><div class="n5-h">Full data tables (everything the pages summarize)</div>'+LEGACY.map(function(l){return '<div data-a="legacy:'+l[0]+'">'+l[1]+'</div>';}).join('')+'<div class="n5-h">Output</div><div data-a="print">⎙ Print or save this view as PDF</div>';
   pop.querySelectorAll('[data-a]').forEach(function(d){d.onclick=function(){pop.style.display='none';var a=d.dataset.a;

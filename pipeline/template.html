@@ -2613,6 +2613,16 @@ function callUpPct(r){ // upside = 1/(MC/NPV) - 1, computed off the SAME rounded
   const pct=Math.round(pv*100); if(pct<=0)return null;   // the integer % rendered in the MC/NPV cell
   return (100/pct-1)*100;
 }
+function coverGap(r){ // Nov 28 2026: a short needs the whole company valued. The scenarios value the lead (plus any judged
+  // book of other assets); a program we have not valued can only add value, so an incomplete model cannot support a short.
+  // Complete = a hand-written thesis, a judged book of other assets, a 'coverage' judgement, or a mapped pipeline with no
+  // other program at Phase 2 or later. Longs are unaffected: missing programs only add upside.
+  if(r.th_view||r.coverage)return null;const v=valParts(r);if(v&&v.book>0)return null;
+  const A=r.assets||[],late=/phase\s*(2|3|ii|iii)|ph\s*(2|3)|pivotal|approved|filed|nda|bla|registrational|marketed|commercial/i;
+  const oth=A.filter(a=>!a.key&&late.test(String(a.stage||'')));if(A.length&&!oth.length)return null;
+  const lead=String(r.drug||'the lead').split(/ \(| — | - |;|,/)[0].trim().slice(0,40)||'the lead';
+  return oth.length?`we value ${lead} only; ${oth.slice(0,3).map(a=>String(a.name).split(' (')[0]).join(', ')} ${oth.length>1?'are':'is'} not in the number`:`we value ${lead} only and have not mapped the rest of the pipeline`;}
+window.coverGap=coverGap;
 function computeCall(r){ // Nov 27 2026: the call is what the scenarios say a position is worth, nothing else. LONG / SHORT when a
   // quarter-Kelly bet on that side would be at least 1% of the book (a smaller bet would not be worth the attention); WATCH
   // otherwise. STRONG BUY / STRONG SHORT are given afterwards to the names the ranking puts in the book (BALANCE_CALLS).
@@ -2620,7 +2630,8 @@ function computeCall(r){ // Nov 27 2026: the call is what the scenarios say a po
   if(rw!=null&&rw<8&&cash>0&&r.mc>0){const pv=pvVal(r);if(pv){const burn=cash/Math.max(rw,.25),R=(8-rw)*burn,m=.85*r.mc,F=r.mc/pv,Fa=Math.min(F,(F+R)*m/(m+R));r._fin={cost:F-Fa,rw:rw,burn:burn,R:R,dil:R/(m+R)};}}
   r._sc=undefined;const o=scen(r);if(!o)return 'HOLD';
   if(o.kL>=0.01&&o.gL>=o.gS)return 'LONG';
-  if(o.kS>=0.01)return 'SHORT';
+  r._cov=null;
+  if(o.kS>=0.01){const w=coverGap(r);if(w){r._cov=w;return 'WATCH';}return 'SHORT';}
   return 'WATCH';
 
 }
@@ -3603,6 +3614,7 @@ function scenHtml(r){r._sc=undefined;const o=scen(r);if(!o)return '';const P=v=>
   h+=row('Expected',`${o.ER>=0?'+':''}${Math.round(o.ER*100)}%${o.ERo!=null&&Math.abs(o.ERo-o.ER)>.005?' (on our view alone '+(o.ERo>=0?'+':'')+Math.round(o.ERo*100)+'%)':''}.`);
   const SI=window._SI||(window._SI=(()=>{try{return JSON.parse(document.getElementById('shortint-data').textContent||'{}');}catch(e){return {};}})()),si=SI[r.ticker];
   if(si)h+=row('Short interest',`${si.pct_out!=null?si.pct_out.toFixed(1)+'% of shares out':''}${si.pct_float!=null?' ('+si.pct_float.toFixed(1)+'% of float)':''}${si.dtc!=null?', '+si.dtc.toFixed(1)+' days to cover':''}${si.si_prev?', '+(si.si>=si.si_prev?'up':'down')+' '+Math.abs(Math.round((si.si/si.si_prev-1)*100))+'% on the prior report':''}${o.side==='s'&&si.dtc>=7?': crowded, a squeeze risk for a short':o.side==='s'&&si.pct_out>=20?': heavily shorted already':''}. Borrow cost is not available free.`);
+  if(r._cov)h+=row('Why not a short',`the scenarios point short, but ${r._cov}, and a program we have not valued can only add value. No short until the whole company is valued.`);
   h+=row('The bet',`a quarter of full Kelly: ${o.side==='s'?'short '+P(o.kS):'long '+P(o.kL)} of the book before position and liquidity caps.`);
   const vn=v.notes.filter(n=>n!==r.val_note);if(r.val_note)h+=`<p class="dim" style="margin-top:6px;font-size:11.5px"><b>Input judgement.</b> ${esc(r.val_note)}</p>`;
   if(r.inp_review)h+=`<p class="dim" style="font-size:11.5px;color:var(--amber)"><b>To review.</b> ${esc(r.inp_review)}</p>`;
