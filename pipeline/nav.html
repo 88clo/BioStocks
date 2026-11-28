@@ -99,6 +99,7 @@ body.n5-val #dcfwrap{max-height:none!important}
   function openGuide(){pop.style.display='none';var g=document.getElementById('n5guide');if(g){g.remove();}
     var D=function(c,l){return '<span class="g-dot d-'+c+'">'+l+'</span>';},W=D('w','weekly'),Mo=D('m','monthly'),Q=D('q','quarterly'),H=D('h','by hand');
     var it=function(d,t){return '<div class="g-it">'+d+'<span>'+t+'</span></div>';};
+    var q=function(tab,lens,ask,where){return '<div class="g-card"><b class="t" data-go="'+tab+'|'+lens+'">'+ask+' →</b><div class="w" style="margin-bottom:0">'+where+'</div></div>';};
     var card=function(tab,lens,title,what,items){return '<div class="g-card"><b class="t" data-go="'+tab+'|'+lens+'">'+title+' →</b><div class="w">'+what+'</div>'+items.join('')+'</div>';};
     var h='<div class="g-box"><button class="g-x" id="n5gx">Close ✕</button><h2>How to find your way around</h2><p class="g-sub">Six tabs, one ranking. Click a card title to go there. Coloured tags show how often each piece refreshes.</p>'+
     '<p class="g-sub">'+W+' Monday 7:23 ET run &nbsp; '+Mo+' 14th of the month, with judgement &nbsp; '+Q+' when SEC posts new 13F data &nbsp; '+H+' edited directly</p>'+
@@ -109,6 +110,17 @@ body.n5-val #dcfwrap{max-height:none!important}
     card('next','next',"What's next",'Catalysts by date',[it(Mo,'Catalyst dates, odds and written views'),it(W,'Expected moves, book names flagged, 8-K updates')])+
     card('capital','investors','Capital','Who owns, who buys, who raises',[it(Q,'Investors: specialist leaderboard and fund holdings over time'),it(Q,'Liquidity: money raised and M&A by quarter'),it(W,'Issuers: who is likely to raise, likely anchors, and how past deals traded')])+
     card('record','book','Record','How we are doing, and why',[it(W,'Book: paper book of 20, sizes, risk (beta, hedge, stresses), full ranking'),it(W,'Lessons: calibration vs the market, backtest, post-mortems'),it(Mo,'Track record of calls'),it(H,'North star: what the dashboard is for')])+
+    '</div><h3>If someone asks… (answer on screen)</h3><div class="g-grid">'+
+    q('brief','brief','“What are your best longs and shorts?”','Brief, top section: the one ranking. Click a name: Thesis, then Scenarios (if it works / if it fails / what the price pays for). Shortcut: 🎯 Pitch or P.')+
+    q('record','book','“How do you size it, and what’s your risk?”','Record › Book: weight and what limits each size, then the risk panel (beta-adjusted net, XBI hedge, stresses) and the full ranking with its audit.')+
+    q('next','next','“What’s coming, and where’s the event risk?”','What’s next: every catalyst by area and month, coloured by our call; TKR marks a likely raise after the event.')+
+    q('capital','issuers','“Who needs to raise, and who would buy?”','Capital › Issuers: runway minus months to catalyst, shelf/ATM, last raise, specialist holders, our call; then how 557 past deals traded.')+
+    q('capital','liquidity','“Is the financing window open?”','Capital › Liquidity: money raised, M&A and net equity supply by quarter, with a high/normal/low read.')+
+    q('capital','investors','“Who owns these names, and who anchors?”','Capital › Investors: ownership by size bucket and the specialist-fund leaderboard. In Companies, type a fund name in search to see its holdings.')+
+    q('areas','areas','“Which areas are attractive?”','Areas: three-year returns by cluster vs XBI; click to drill into indications (best asset, white space) and companies.')+
+    q('companies','co','“Where do you disagree with the Street?”','Companies: the scatter at the top plots Street upside against returns; below, every company sortable by area.')+
+    q('record','lessons','“Has it worked? What did you learn?”','Record › Lessons: the honest backtest of the old calls, the calibration scorecard, then Track record’s lessons with t-stats.')+
+    q('brief','brief','“What changed this week?”','Brief: names that moved 15%+ against XBI since the last review, and new 8-Ks that look like news.')+
     '</div><h3>How data gets in</h3><div class="g-flow">'+
     '<div class="g-step"><b>Public sources</b>Prices and volume (Yahoo daily history) · analyst targets and short interest (stockanalysis.com) · SEC EDGAR: 8-Ks, prospectuses, 13F, 13D/G, financial statements · William Blair and deal data (quarterly)</div><div class="g-arr">→</div>'+
     '<div class="g-step"><b>'+W+' Weekly run</b>Prices, targets, short interest, filings, overhang, deal history, betas, stale-data scan, book mark and rebalance, calibration, digest</div><div class="g-arr">→</div>'+
