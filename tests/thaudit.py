@@ -31,7 +31,7 @@ async def main():
         if x['hand']:
             v0 = re.sub(r'^strong\s+', '', x['view'], flags=re.I); d = 'L' if re.match(r'long', v0, re.I) else 'S' if re.match(r'short', v0, re.I) else 'N'
             c = 'L' if x['call'] in ('LONG', 'STRONG BUY') else 'S' if x['call'] in ('SHORT', 'STRONG SHORT') else 'N'
-            if d != c: P['call_mismatch'].append(x['t'] + ':' + x['call'])
+            if d != 'N' and d != c: P['call_mismatch'].append(x['t'] + ':' + x['call'])  # only an explicit contrary stance
     print('companies', len(R), 'hand-written', sum(x['hand'] for x in R), 'page errors', errs[:3])
     for k, v in P.items(): print(f"{k:12s} {len(v):4d}  {' '.join(v[:12])}")
     if len(sys.argv) > 1:

@@ -2630,7 +2630,8 @@ function computeCall(r){ // Nov 27 2026: the call is what the scenarios say a po
   if(rw!=null&&rw<8&&cash>0&&r.mc>0){const pv=pvVal(r);if(pv){const burn=cash/Math.max(rw,.25),R=(8-rw)*burn,m=.85*r.mc,F=r.mc/pv,Fa=Math.min(F,(F+R)*m/(m+R));r._fin={cost:F-Fa,rw:rw,burn:burn,R:R,dil:R/(m+R)};}}
   r._sc=undefined;const o=scen(r);if(!o)return 'HOLD';
   if(o.kL>=0.01&&o.gL>=o.gS)return 'LONG';
-  r._cov=null;
+  r._cov=null;r._deal=r.deal||null;
+  if(r.deal)return 'WATCH'; // a pending acquisition: the price tracks the terms, not our scenarios
   if(o.kS>=0.01){const w=coverGap(r);if(w){r._cov=w;return 'WATCH';}return 'SHORT';}
   return 'WATCH';
 
@@ -3058,7 +3059,8 @@ function valParts(r){
     const lossy=typeof r.net_income==='number'&&r.net_income<0;Lf=run*(lossy?Math.min(PM,1):PM);Lu=Math.max(Lf,PM*pk*dfp);lead=Lf+pc*(Lu-Lf);
     if(lossy&&run)N.push('stall case: today\u2019s sales at 1x (loss-making at this scale)');
     N.push(pk>run?'launch: '+fmtB(run)+'/yr now, '+fmtB(pk)+' peak in ~'+yp+' yrs at '+Math.round(pc*100)+'% odds':'current sales '+fmtB(run)+'/yr at or above our peak');}
-  else if(run&&r.book_add){book=PM*run-(typeof r.debt==='number'?r.debt:0);N.push('+ existing business 3×'+fmtB(run)+(r.debt?' − debt '+fmtB(r.debt):''));}
+  // Nov 28 2026: debt is already netted from cash in netCash(), so it is not subtracted here again (it was counted twice)
+  else if(run&&r.book_add){book=PM*run;N.push('+ existing business '+PM+'×'+fmtB(run)+' (debt is netted from cash)');}
   // Other programs (Nov 25 2026): the model valued only the lead, so a company whose second program is the bigger prize (CRVS:
   // soquelitinib in atopic dermatitis behind PTCL) was undervalued next to single-asset peers. r.programs = [{name, peak, pos, y}]
   // adds each at the same sales multiple, discounted to its own approval year, less 60% of typical spend to get there.
@@ -3614,8 +3616,18 @@ function scenHtml(r){r._sc=undefined;const o=scen(r);if(!o)return '';const P=v=>
   h+=row('Expected',`${o.ER>=0?'+':''}${Math.round(o.ER*100)}%${o.ERo!=null&&Math.abs(o.ERo-o.ER)>.005?' (on our view alone '+(o.ERo>=0?'+':'')+Math.round(o.ERo*100)+'%)':''}.`);
   const SI=window._SI||(window._SI=(()=>{try{return JSON.parse(document.getElementById('shortint-data').textContent||'{}');}catch(e){return {};}})()),si=SI[r.ticker];
   if(si)h+=row('Short interest',`${si.pct_out!=null?si.pct_out.toFixed(1)+'% of shares out':''}${si.pct_float!=null?' ('+si.pct_float.toFixed(1)+'% of float)':''}${si.dtc!=null?', '+si.dtc.toFixed(1)+' days to cover':''}${si.si_prev?', '+(si.si>=si.si_prev?'up':'down')+' '+Math.abs(Math.round((si.si/si.si_prev-1)*100))+'% on the prior report':''}${o.side==='s'&&si.dtc>=7?': crowded, a squeeze risk for a short':o.side==='s'&&si.pct_out>=20?': heavily shorted already':''}. Borrow cost is not available free.`);
+  if(r._deal)h+=row('Pending deal',`${esc(String(r._deal))}. The price tracks the deal terms, so we make no directional call.`);
   if(r._cov)h+=row('Why not a short',`the scenarios point short, but ${r._cov}, and a program we have not valued can only add value. No short until the whole company is valued.`);
   h+=row('The bet',`a quarter of full Kelly: ${o.side==='s'?'short '+P(o.kS):'long '+P(o.kL)} of the book before position and liquidity caps.`);
+  // Deciding-endpoint discipline (Nov 28 2026, the Compass lesson): write down before the event which result gets the drug
+  // approved and paid for, what the price already assumes, and where we exit; flag early evidence that tends to shrink.
+  if(o.binary||r.endpoint){const st=String(r.stage||'')+' '+String(r.catalyst||''),onc=/cancer|tumou?r|lymphoma|leuk|myeloma|carcinoma|NSCLC|oncolog/i.test(String(r.indication||'')+' '+String(r.ta||'')),appr=v.y0===0;
+    const dflt=appr?'launch uptake: prescriptions and net price against our peak':/PDUFA|Filed|NDA|BLA/i.test(st)?'approval and the label (indication breadth, warnings)':onc&&/Phase 3|Ph3/i.test(st)?'overall survival (progression-free survival for accelerated approval) in a randomized trial':/Phase 3|Ph3/i.test(st)?'the primary endpoint vs placebo or standard of care, with durability':'effect size against standard of care in a randomized trial';
+    h+=`<div style="margin:8px 0 2px;padding:6px 8px;border-left:3px solid var(--line)"><div><b>Deciding endpoint.</b> ${r.endpoint?esc(r.endpoint):esc(dflt)+' <span class="dim">(the default for the stage; not yet written for this company)</span>'}</div>`;
+    if(o.binary)h+=`<div><b>What the price needs.</b> ${o.pImp==null?'more than our best case: even full success does not reach today’s price':'success odds of about '+P(o.pImp)+' (ours '+P(o.p)+')'}.</div>`;
+    if(o.binary){const dn=o.Vf/o.mc-1,up=o.Vs/o.mc-1;h+=`<div><b>Set before the event.</b> ${o.side==='s'?'if the deciding result is clearly positive, cover: value rises to about '+fmtB(o.Vs)+' ('+(up>=0?'+':'')+Math.round(up*100)+'%).':'if the deciding result misses, exit rather than average down: value falls to about '+fmtB(o.Vf)+' ('+Math.round(dn*100)+'%).'} Size so that outcome costs no more than the book can take.</div>`;}
+    const ev=String(r.eff_short||r.efficacy||'');if(/single[- ]arm|open[- ]label|uncontrolled|\bn ?= ?\d{1,2}\b|China|Chinese|Korea|Japan[- ]only|ex-US|investigator[- ]initiated/i.test(ev))h+=`<div style="color:var(--amber)"><b>Evidence check.</b> The key data are early (single-arm, open-label, small or ex-US); results like these usually shrink in a randomized US trial. Is our PoS already discounted for it?</div>`;
+    h+='</div>';}
   const vn=v.notes.filter(n=>n!==r.val_note);if(r.val_note)h+=`<p class="dim" style="margin-top:6px;font-size:11.5px"><b>Input judgement.</b> ${esc(r.val_note)}</p>`;
   if(r.inp_review)h+=`<p class="dim" style="font-size:11.5px;color:var(--amber)"><b>To review.</b> ${esc(r.inp_review)}</p>`;
   if(vn.length)h+=`<p class="dim" style="font-size:11px">${vn.map(esc).join(' · ')}</p>`;

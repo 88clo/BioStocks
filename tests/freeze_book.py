@@ -2,10 +2,9 @@
 Run at each refresh after build.py: python3 tests/freeze_book.py [--date YYYY-MM-DD]
 Rules (Nov 27 2026; replaces the Nov 25 book, kept as data/book-v1-2026-11-25.json):
   The paper book is a frozen copy of Record › Top-20 book, so the Brief, Companies filters, What's next highlights and the
-  tracked book are one list. NAV $250M. 15 longs + 5 shorts ranked on the conviction score plus a tilt for the next catalyst.
-  Weight = base (longs 5%, shorts 3% of NAV) x conviction (score / median pick, 0.6-1.6) x catalyst skew (0.8-1.3) x vol
-  scaler (0.6-1.4), capped at 8% / 5% of NAV, 10 days of 20% ADV and 4.9% of the company; names that cannot reach 1% of NAV
-  are skipped. Long-biased by design (no XBI hedge); P&L is shown against XBI and the average covered stock.
+  tracked book are one list. NAV $250M. Since Nov 28 2026: 15 longs + 5 shorts ranked by the Kelly growth the book gets from
+  the position it can actually hold (quarter Kelly, capped at 8% / 5% of NAV, 10 days of 20% ADV and 4.9% of the company).
+  The book itself carries no hedge; Record > Book shows the XBI hedge and a factor-matched basket, and the hedged return.
   Entry = latest close in the price cache. No costs, borrow or dividends."""
 import asyncio, json, sys, pathlib, datetime as dt
 from playwright.async_api import async_playwright
