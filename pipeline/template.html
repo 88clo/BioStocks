@@ -3124,7 +3124,7 @@ function scen(r){
 window.scen=scen;window.KELLY_FRAC=KELLY_FRAC;
 function impliedOdds(r){const v=valParts(r);if(!v||typeof r.mc!=='number')return null;const cash=netCash(r),mkt=r.mc-cash-v.book+v.cost,M=state.psMult;
   if(v.y0===0)return {approved:true,mktSales:mkt/M,ourSales:Math.max(v.pk*v.pos,v.run||0),run:v.run,y:0};
-  const den=M*v.pk*v.df;return den>0?{approved:false,imp:mkt/den,ours:v.pos,pk:v.pk,y:v.y,y0:v.y0,cost:v.cost}:null;}
+  const den=M*v.pk*v.df;return den>0?{approved:false,imp:mkt/den,ours:v.pos,pk:v.pk,y:v.y,y0:v.y0,cost:v.cost,mktSales:(v.pos>0&&M*v.df>0)?mkt/(M*v.df*v.pos):null,ourSales:v.pk}:null;}
 window.impliedOdds=impliedOdds;
 // Variant view: what the current price implies about the lead program vs what we assume, in one sentence.
 function variantView(r){
@@ -3158,7 +3158,7 @@ window.variantView=variantView;
 function liveNums(r,t){
   t=String(t||'');
   const io=(/\{(imp|ours|mktsales|oursales)\}/.test(t)&&window.impliedOdds)?impliedOdds(r):null,pc=x=>x==null?'—':Math.round(x*100)+'%';
-  const tok=(s)=>s.replace(/\{imp\}/g,io&&io.imp!=null?pc(Math.max(0,Math.min(io.imp,.99))):'—').replace(/\{ours\}/g,io&&io.ours!=null?pc(io.ours):'—').replace(/\{mktsales\}/g,io&&io.mktSales!=null?fmtB(Math.max(io.mktSales,0)):'—').replace(/\{oursales\}/g,io&&io.ourSales!=null?fmtB(io.ourSales):'—').replace(/\{cap\}/g,fmtB(r.mc)).replace(/\{cash\}/g,fmtB(r.cash)).replace(/\{px\}/g,typeof r.price==='number'?'$'+r.price.toFixed(2):'—');
+  const tok=(s)=>s.replace(/(the price |it )?pays for (about )?\{mktsales\} of peak sales/g,(m)=>io&&io.mktSales!=null&&io.mktSales<=0?(m.startsWith('the price')?'the price pays nothing for the drug':'it pays nothing for the drug'):m).replace(/\{imp\}/g,io&&io.imp!=null?pc(Math.max(0,Math.min(io.imp,.99))):'—').replace(/\{ours\}/g,io&&io.ours!=null?pc(io.ours):'—').replace(/\{mktsales\}/g,io&&io.mktSales!=null?fmtB(Math.max(io.mktSales,0)):'—').replace(/\{oursales\}/g,io&&io.ourSales!=null?fmtB(io.ourSales):'—').replace(/\{cap\}/g,fmtB(r.mc)).replace(/\{cash\}/g,fmtB(r.cash)).replace(/\{px\}/g,typeof r.price==='number'?'$'+r.price.toFixed(2):'—');
   t=tok(t);
   if(typeof r.mc==='number')t=t.replace(/\$[\d.,]+\s?[BM](?=\s*(?:market\s+)?(?:cap\b|market cap|valuation|EV\b))/g,fmtB(r.mc));
   if(typeof r.cash==='number'&&r.cash>0)t=t.replace(/\$[\d.,]+\s?[BM](?=\s+(?:of\s+)?(?:net\s+)?cash\b)/g,fmtB(r.cash));

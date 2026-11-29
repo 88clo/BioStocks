@@ -625,11 +625,11 @@ mark.syn-key{background:rgba(255,214,0,.42);color:var(--text);font-weight:700;bo
     return {ks:ks,S:S};
   }
   function supplyChart(){
-    var o=supply(),W=980,Hh=230,ml=60,mr=10,mt=14,mb=34;var tot=o.ks.map(function(k){var s=o.S[k];return s.p+s.ps+s.x+s.ipo;});var mx=Math.max.apply(null,tot.concat([1]));
-    var bw=(W-ml-mr)/o.ks.length*0.6;var X=function(i){return ml+(i+0.5)*(W-ml-mr)/o.ks.length;},Y=function(v){return Hh-mb-v/mx*(Hh-mt-mb);};
+    var o=supply(),W=1100,Hh=230,ml=60,mr=10,mt=18,mb=34;var tot=o.ks.map(function(k){var s=o.S[k];return s.p+s.ps+s.x+s.ipo;});var mx=Math.max.apply(null,tot.concat([1]));var st=Math.pow(10,Math.floor(Math.log10(mx/4)));[1,2,2.5,5,10].some(function(m){if(st*m>=mx/4){st*=m;return true;}});mx=Math.ceil(mx/st)*st;
+    var bw=Math.min(90,(W-ml-mr)/o.ks.length*0.5);var X=function(i){return ml+(i+0.5)*(W-ml-mr)/o.ks.length;},Y=function(v){return Hh-mb-v/mx*(Hh-mt-mb);};
     var C=[['p','Participate','var(--long)'],['ps','Price-sensitive','var(--amber)'],['x','Pass / short','var(--short)'],['ipo','IPOs on file','var(--cyan)']];
     var g='<svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Expected equity supply by month">';
-    [0,.25,.5,.75,1].forEach(function(f){var v=mx*f;g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width=".6"/><text x="'+(ml-6)+'" y="'+(Y(v)+3)+'" font-size="10.5" text-anchor="end">'+B.M(v)+'</text>';});
+    (function(){var a=[];for(var v=0;v<=mx+1;v+=st)a.push(v);return a;})().forEach(function(v){g+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width=".6"/><text x="'+(ml-6)+'" y="'+(Y(v)+3)+'" font-size="10.5" text-anchor="end">'+(v?B.M(v):'$0')+'</text>';});
     o.ks.forEach(function(k,i){var s=o.S[k],y=0;C.forEach(function(c){var v=s[c[0]];if(!v)return;g+='<rect x="'+(X(i)-bw/2)+'" y="'+Y(y+v)+'" width="'+bw+'" height="'+(Y(y)-Y(y+v))+'" fill="'+c[2]+'" fill-opacity=".75"><title>'+c[1]+': '+B.M(v)+'</title></rect>';y+=v;});
       var top=s.who.slice().sort(function(a,b){return b[1]-a[1];}).slice(0,6).map(function(w){return w[0]+' '+B.M(w[1]);}).join(', ');
       g+='<rect x="'+(X(i)-bw/2)+'" y="'+mt+'" width="'+bw+'" height="'+(Hh-mb-mt)+'" fill="transparent"><title>'+MON[+k.slice(5)-1]+': '+B.M(y)+' across ~'+Math.round(s.n)+' companies. Largest: '+top+'</title></rect>';
