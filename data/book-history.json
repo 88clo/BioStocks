@@ -1,0 +1,460 @@
+{
+ "snapshots": [
+  {
+   "date": "2026-11-25",
+   "label": "First paper book: point-score formula, 20 longs and 12 shorts incl. an XBI hedge",
+   "positions": [
+    {
+     "t": "BEAM",
+     "side": "l",
+     "w": 0.06,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "MLYS",
+     "side": "l",
+     "w": 0.0533,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "LEGN",
+     "side": "l",
+     "w": 0.06,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "GPCR",
+     "side": "l",
+     "w": 0.06,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ANAB",
+     "side": "l",
+     "w": 0.06,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "APMD",
+     "side": "l",
+     "w": 0.025,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "OCGN",
+     "side": "l",
+     "w": 0.0208,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "NTLA",
+     "side": "l",
+     "w": 0.0545,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "NKTR",
+     "side": "l",
+     "w": 0.0509,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "OCUL",
+     "side": "l",
+     "w": 0.0472,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "MLTX",
+     "side": "l",
+     "w": 0.0493,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "HRMY",
+     "side": "l",
+     "w": 0.06,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ABEO",
+     "side": "l",
+     "w": 0.012,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "PHAT",
+     "side": "l",
+     "w": 0.0313,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "RGNX",
+     "side": "l",
+     "w": 0.0338,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ARVN",
+     "side": "l",
+     "w": 0.0308,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "CABA",
+     "side": "l",
+     "w": 0.0127,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "HELP",
+     "side": "l",
+     "w": 0.0298,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ALMS",
+     "side": "l",
+     "w": 0.0353,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ALT",
+     "side": "l",
+     "w": 0.0218,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ABSI",
+     "side": "s",
+     "w": 0.0242,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "SRZN",
+     "side": "s",
+     "w": 0.0187,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "RZLT",
+     "side": "s",
+     "w": 0.0316,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "SANA",
+     "side": "s",
+     "w": 0.0261,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "TRAX",
+     "side": "s",
+     "w": 0.0339,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "DRTS",
+     "side": "s",
+     "w": 0.0356,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "SEPN",
+     "side": "s",
+     "w": 0.0441,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "XNCR",
+     "side": "s",
+     "w": 0.0318,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "KRSA",
+     "side": "s",
+     "w": 0.0179,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "STTK",
+     "side": "s",
+     "w": 0.022,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "SLS",
+     "side": "s",
+     "w": 0.015,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "XBI",
+     "side": "h",
+     "w": 0.3076,
+     "call": "HEDGE"
+    }
+   ],
+   "gross": 1.417,
+   "net": 0.2
+  },
+  {
+   "date": "2026-11-27",
+   "label": "Scenario model replaces the formula; ranked by Kelly growth",
+   "positions": [
+    {
+     "t": "UPB",
+     "side": "l",
+     "w": 0.0204,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "FBIO",
+     "side": "l",
+     "w": 0.0106,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "AKBA",
+     "side": "l",
+     "w": 0.0118,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "MIST",
+     "side": "l",
+     "w": 0.0035,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "CHRS",
+     "side": "l",
+     "w": 0.0059,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "PYPD",
+     "side": "l",
+     "w": 0.0189,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "CING",
+     "side": "l",
+     "w": 0.0143,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "APMD",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "VNDA",
+     "side": "l",
+     "w": 0.0462,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "KYTX",
+     "side": "l",
+     "w": 0.0584,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "MLTX",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ACHV",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "LENZ",
+     "side": "l",
+     "w": 0.0184,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "RGNX",
+     "side": "l",
+     "w": 0.0794,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ACRV",
+     "side": "l",
+     "w": 0.0048,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "IPHA",
+     "side": "s",
+     "w": 0.0004,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "SLBT",
+     "side": "s",
+     "w": 0.0002,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "CNXU",
+     "side": "s",
+     "w": 0.0095,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "ARMP",
+     "side": "s",
+     "w": 0.0082,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "MENS",
+     "side": "s",
+     "w": 0.0011,
+     "call": "STRONG SHORT"
+    }
+   ],
+   "gross": 0.552,
+   "net": 0.5132
+  },
+  {
+   "date": "2026-11-28",
+   "label": "Ranked by growth at a holdable size for a $250M fund; fuller sizing",
+   "positions": [
+    {
+     "t": "RGNX",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "UPB",
+     "side": "l",
+     "w": 0.0204,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ACHV",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "KYTX",
+     "side": "l",
+     "w": 0.0584,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "VNDA",
+     "side": "l",
+     "w": 0.0462,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "IRWD",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "GPCR",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "PHAT",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "CADL",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "OCUL",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "NTLA",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "MLTX",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "MPLT",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "NRIX",
+     "side": "l",
+     "w": 0.08,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "RNAC",
+     "side": "l",
+     "w": 0.0481,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "RZLT",
+     "side": "s",
+     "w": 0.05,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "ABSI",
+     "side": "s",
+     "w": 0.05,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "TRAX",
+     "side": "s",
+     "w": 0.05,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "SMMT",
+     "side": "s",
+     "w": 0.05,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "KRSA",
+     "side": "s",
+     "w": 0.05,
+     "call": "STRONG SHORT"
+    }
+   ],
+   "gross": 1.3031,
+   "net": 0.8031
+  }
+ ]
+}
