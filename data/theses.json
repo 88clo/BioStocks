@@ -139,8 +139,8 @@
    ]
   },
   "APMD": {
-   "th_view": "Long: AD109 could be the first oral drug for obstructive sleep apnea; two Ph3s cut AHI 55.6% vs 19.1% (SynAIRgy) and 46.8% vs 6.8% (LunAIRo), with a PDUFA on Feb 28 2027.",
-   "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a $4.0B peak; we use {ours}. The stock is priced as if dry mouth and insomnia will keep patients off it, but CPAP's poor adherence leaves a very large group with no tolerable option.",
+   "th_view": "AD109 would be the first pill for obstructive sleep apnea: two positive Ph3s, but a modest absolute effect (SynAIRgy AHI 4 events/hour better than placebo; pooled 39% vs 13% reduction) and 21% stopping for side effects; PDUFA Feb 28 2027.",
+   "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a $0.5B peak; we use {ours}. The price already doubts uptake; at our conservative peak, approval alone is worth more than today’s price.",
    "th_cat": "FDA decision Feb 28 2027. We would cut on a CRL, or on a label limited to CPAP-intolerant patients with a strong warning on cardiovascular effects.",
    "ceo_notes": [
     {

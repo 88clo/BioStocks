@@ -3158,10 +3158,11 @@ window.variantView=variantView;
 function liveNums(r,t){
   t=String(t||'');
   const io=(/\{(imp|ours|mktsales|oursales)\}/.test(t)&&window.impliedOdds)?impliedOdds(r):null,pc=x=>x==null?'—':Math.round(x*100)+'%';
-  const tok=(s)=>s.replace(/\{imp\}/g,io&&io.imp!=null?pc(Math.min(io.imp,.99)):'—').replace(/\{ours\}/g,io&&io.ours!=null?pc(io.ours):'—').replace(/\{mktsales\}/g,io&&io.mktSales!=null?fmtB(Math.max(io.mktSales,0)):'—').replace(/\{oursales\}/g,io&&io.ourSales!=null?fmtB(io.ourSales):'—').replace(/\{cap\}/g,fmtB(r.mc)).replace(/\{cash\}/g,fmtB(r.cash)).replace(/\{px\}/g,typeof r.price==='number'?'$'+r.price.toFixed(2):'—');
+  const tok=(s)=>s.replace(/\{imp\}/g,io&&io.imp!=null?pc(Math.max(0,Math.min(io.imp,.99))):'—').replace(/\{ours\}/g,io&&io.ours!=null?pc(io.ours):'—').replace(/\{mktsales\}/g,io&&io.mktSales!=null?fmtB(Math.max(io.mktSales,0)):'—').replace(/\{oursales\}/g,io&&io.ourSales!=null?fmtB(io.ourSales):'—').replace(/\{cap\}/g,fmtB(r.mc)).replace(/\{cash\}/g,fmtB(r.cash)).replace(/\{px\}/g,typeof r.price==='number'?'$'+r.price.toFixed(2):'—');
   t=tok(t);
   if(typeof r.mc==='number')t=t.replace(/\$[\d.,]+\s?[BM](?=\s*(?:market\s+)?(?:cap\b|market cap|valuation|EV\b))/g,fmtB(r.mc));
   if(typeof r.cash==='number'&&r.cash>0)t=t.replace(/\$[\d.,]+\s?[BM](?=\s+(?:of\s+)?(?:net\s+)?cash\b)/g,fmtB(r.cash));
+  if(typeof r.peak_sales==='number')t=t.replace(/\$[\d.,]+\s?[BM](?=\s+peak\b)/g,fmtB(r.peak_sales)); // Nov 28 2026: a quoted peak follows the judged input
   if(typeof r.cash==='number'&&r.cash>0&&r.mc>0)t=t.replace(/\b\d{1,3}% of (the )?(\$[\d.,]+\s?[BM]) ((?:market )?cap)/g,(m,a,b,c)=>{const q=r.cash/r.mc;return q>=1?'more than '+(a||'')+b+' '+c:Math.round(q*100)+'% of '+(a||'')+b+' '+c;});
   return t;
 }
@@ -3608,6 +3609,15 @@ function ideaScore(r){
 function scenHtml(r){r._sc=undefined;const o=scen(r);if(!o)return '';const P=v=>Math.round(v*100)+'%',X=v=>v>=10?Math.round(v)+'x':v.toFixed(1)+'x',v=o.v;
   const row=(k,t)=>`<div style="margin:4px 0"><b>${k}.</b> ${t}</div>`;let h='';
   if(o.binary){const appr=v.y0===0;
+    // Nov 28 2026: the picture first. Value if it fails / today's price / value if it works on one line, then our odds vs the price's.
+    {const lo=Math.min(o.Vf,o.mc)*.85,hi=Math.max(o.Vs,o.mc)*1.08,W=420,X=x=>14+(Math.max(lo,Math.min(hi,x))-lo)/(hi-lo||1)*(W-28),fv=X(o.Vf),pv=X(o.mc),sv=X(o.Vs);
+     const oX=x=>14+Math.max(0,Math.min(1,x))*(W-28),op=oX(o.p),ip=o.pImp==null?null:oX(Math.max(0,o.pImp));
+     h+=`<svg viewBox="0 0 ${W} 92" style="width:100%;max-width:${W}px;display:block;margin:2px 0 8px;font:11px system-ui" role="img" aria-label="Value if it fails ${fmtB(o.Vf)}, today ${fmtB(o.mc)}, if it works ${fmtB(o.Vs)}; our odds ${P(o.p)}, the price implies ${o.pImp==null?'more than our best case':P(Math.max(0,o.pImp))}">`+
+       `<line x1="14" x2="${W-14}" y1="20" y2="20" stroke="var(--line)" stroke-width="2"/><line x1="${fv}" x2="${sv}" y1="20" y2="20" stroke="var(--dim)" stroke-width="2"/>`+
+       `<circle cx="${fv}" cy="20" r="5" fill="var(--short)"/><circle cx="${sv}" cy="20" r="5" fill="var(--long)"/><line x1="${pv}" x2="${pv}" y1="11" y2="29" stroke="var(--text)" stroke-width="2"/>`+
+       `<text x="${fv}" y="42" text-anchor="${fv<60?'start':'middle'}" fill="var(--dim)">fails ${fmtB(o.Vf)}</text><text x="${sv}" y="42" text-anchor="${sv>W-60?'end':'middle'}" fill="var(--dim)">works ${fmtB(o.Vs)}</text><text x="${pv}" y="8" text-anchor="middle" fill="var(--text)" font-weight="600">today ${fmtB(o.mc)}</text>`+
+       `<line x1="14" x2="${W-14}" y1="70" y2="70" stroke="var(--line)" stroke-width="2"/>`+(ip!=null?`<line x1="${Math.min(ip,op)}" x2="${Math.max(ip,op)}" y1="70" y2="70" stroke="${o.p>=(o.pImp||0)?'var(--long)':'var(--short)'}" stroke-width="3"/><circle cx="${ip}" cy="70" r="5" fill="var(--bg)" stroke="var(--dim)" stroke-width="1.5"/><text x="${ip}" y="88" text-anchor="middle" fill="var(--dim)">price ${P(Math.max(0,o.pImp))}</text>`:'')+
+       `<circle cx="${op}" cy="70" r="5" fill="var(--text)"/><text x="${op}" y="60" text-anchor="middle" fill="var(--text)" font-weight="600">our odds ${P(o.p)}</text></svg>`;}
     h+=row(appr?'If the launch reaches our peak':'If it works',`${fmtB(o.Vs)} (${X(o.Vs/o.mc)} today’s ${fmtB(o.mc)}): ${appr?fmtB(v.pk)+' peak sales':fmtB(v.pk)+' peak sales, approval in ~'+v.y+' yrs'} at ${(r.ps_mult||state.psMult)}x, less ${fmtB(v.cost)} spend${v.book>0?', plus '+fmtB(v.book)+' other programs / business':''}, plus net cash.`);
     h+=row(appr?'If it stalls':'If it fails',`${fmtB(o.Vf)} (${o.Vf>=o.mc?'+':'-'}${Math.round(Math.abs(o.Vf/o.mc-1)*100)}%): ${appr?'today’s sales value':'the lead is worth nothing'} plus cash left after burning to the readout${v.book>0?' and the other programs':''}.`);
     if(!appr&&o.p>0&&v.df>0){const PMx=(r.ps_mult||state.psMult),pki=((o.mc-(1-o.p)*o.Vf)/o.p-v.book+v.cost-o.cash)/(PMx*v.df);h+=row('What the price pays for',pki>0?`at our ${P(o.p)} PoS, today\u2019s price pays for about ${fmtB(pki)} of peak sales; we model ${fmtB(v.pk)}${pki<v.pk*.5?' (the market sees a much smaller drug, or doubts the odds: which is it?)':pki>v.pk*1.5?' (the market sees a bigger drug than we do)':''}.`:'at our PoS the price pays for nothing beyond the cash left if it fails.');}
@@ -4911,7 +4921,7 @@ function openDrawer(i){
   const ret=(lbl,v)=>{const f=fmtRet(v);const c=v==null?'na':(v>=0?'pos':'neg');return `<div class="pcell"><div class="pl">${lbl}</div><div class="pv ${c}">${f||'—'}</div></div>`;};
   const sec=(title,icon,body)=>body?`<div class="sec"><h3><svg class="ic" viewBox="0 0 24 24">${icon}</svg>${title}</h3>${body}</div>`:'';
 
-  const thesisHtml=`<div class="thesis ${thesisCls}"><div class="tlabel">${callBadge}${up!=null?`<span class="up ${up>=0?'pos':'neg'}" style="font-size:13px">${up>=0?'+':''}${Math.round(up)}% to MC/NPV 100%</span>`:''}</div>${r.th_view?thesis3Html(r):`<p>${thesis}</p>`+thesis3Html(r,{noView:1})}</div>`;
+  const thesisHtml=`<div class="thesis ${thesisCls}"><div class="tlabel">${callBadge}${(()=>{let s=null;try{s=scen(r);}catch(e){}return s&&s.ER!=null?`<span class="up ${s.ER>=0?'pos':'neg'}" style="font-size:13px">expected ${s.ER>=0?'+':''}${Math.round(s.ER*100)}%</span>`:'';})()}</div>${r.th_view?thesis3Html(r):`<p>${thesis}</p>`+thesis3Html(r,{noView:1})}</div>`;
 
   const assetsListHtml=(Array.isArray(r.assets)&&r.assets.length>1)?`<div class="assets-list">${r.assets.map(a=>`<div class="asset-row${a.key?' asset-key':''}">${a.key?'<span class=\"asset-star\">★</span> ':''}${a.stage?`<span class=\"asset-stage\">${esc(a.stage)}</span> `:''}<b>${esc(a.name)}</b> — ${esc(a.moa)} — ${esc(a.indication)}</div>`).join('')}</div><div class="assets-note">★ = key asset</div>`:'';
 
@@ -5006,24 +5016,27 @@ function openDrawer(i){
       <button class="x" onclick="closeDrawer()">✕</button>
       <button class="portadd ${inPortfolio(r.ticker)?'on':''}" id="drawerPortBtn" title="${inPortfolio(r.ticker)?'Remove from portfolio watchlist':'Add to portfolio watchlist — snapshots today\'s key details'}">${inPortfolio(r.ticker)?'★ In portfolio':'☆ Add to portfolio'}</button>
       <div class="r1"><span class="dtk">${esc(r.ticker)}</span><span class="dnm">${esc(r.name||'')}${r.nick?` · ${esc(r.nick)}`:''}</span></div>
-      <div class="r2"><span class="ta-cell"><span class="ta-dot" style="background:${taColor(r.ta)}"></span>${esc(r.ta||'')}</span><span class="dmc">·&nbsp; Mkt cap <b style="${r._live?'color:var(--cyan)':''}">${fmtMC(r.mc)}</b>${r._live?' <span style="color:var(--long);font-size:10px">● live</span>':''}</span><span class="dmc">·&nbsp; <span class="badge stg ${stageClass(r.stage)}">${esc(r.stage||'—')}</span></span></div>
+      <div class="r2"><span class="ta-cell"><span class="ta-dot" style="background:${taColor(r.ta)}"></span>${esc(r.ta||'')}</span><span class="dmc">·&nbsp; Mkt cap <b style="${r._live?'color:var(--cyan)':''}">${fmtMC(r.mc)}</b>${r._live?' <span style="color:var(--long);font-size:10px">● live</span>':''}</span><span class="dmc">·&nbsp; <span class="badge stg ${stageClass(r.stage)}">${esc(r.stage||'—')}</span></span><span class="dmc">·&nbsp; 3M ${fmtRet(r.r3m)||'—'} · 12M ${fmtRet(r.r12m)||'—'}</span></div>
     </div>
     <div class="dbody">
-      ${sec('Asset pipeline',ICON.asset,assetsListHtml+`<div class="sec-sublabel">Commercial model — key asset</div>`+funnel+`<div style="height:14px"></div>`+assetKV)}
-      ${effHtml?sec('Latest efficacy & benchmark',ICON.eff,effHtml):''}
-      ${scenHtml(r)?sec('Scenarios: if it works, if it fails, and the bet',ICON.asset,scenHtml(r)):''}
-      ${sec('Thesis','<path d="M12 2L2 7l10 5 10-5-10-5z"/>',thesisHtml)}
-      ${vdHtml?sec('Bigger value driver',ICON.asset,vdHtml):''}
-      ${(()=>{const c=window.ceoHtml?window.ceoHtml(r,4):'',sg=sugHtml(r);return (c||sg)?sec("What I'd tell the CEO",ICON.asset,(c?'<div class="ceo-card">'+c+'<div class="dim" style="font-size:11px;margin-top:4px">The 4 Ms, generated from the dashboard: <b>Money</b> (when and how to fund, where to spend), <b>Message</b> (how investors price you and what they are asking for), <b>Moves</b> (pivots, acquisitions, partners, strategic review), <b>Milestones</b> (the path to approval and launch). Most pressing first.</div></div>':'')+(sg?'<div style="margin-top:10px"><div class="dim" style="font-size:11px;margin-bottom:4px">From our company research (check the date; some of these predate recent events):</div>'+sg+'</div>':'')):'';})()}
-      ${window.holdersCard?sec('Who owns it (13F)',ICON.asset,window.holdersCard(r.ticker)):''}
-      ${sec('Next catalyst',ICON.cat,catHtml)}
-      ${schedHtml?sec('Catalyst schedule',ICON.cat,schedHtml):''}
-      ${sec('Press releases',ICON.news,prHtml)}
-      ${sec('Key risks',ICON.risk,riskHtml)}
-      ${phSec('Ownership',ICON.perf,posHtml)}
-      ${phSec('Financials & survival',ICON.comm,finHtml2)}
-      ${phSec('Regulatory & clinical',ICON.risk,regHtml)}
-      ${sec('Price performance',ICON.perf,perfHtml)}
+      ${sec('The call','<path d="M12 2L2 7l10 5 10-5-10-5z"/>',thesisHtml)}
+      ${scenHtml(r)?sec('Scenarios, deciding endpoint and size',ICON.asset,scenHtml(r)):''}
+      ${sec('Next catalyst',ICON.cat,catHtml+(schedHtml?'<div style="margin-top:8px">'+schedHtml+'</div>':''))}
+      <details class="d-grp"><summary>Evidence<span>efficacy, pipeline and market, risks, regulatory</span></summary>
+        ${effHtml?sec('Latest efficacy & benchmark',ICON.eff,effHtml):''}
+        ${sec('Pipeline and market',ICON.asset,assetsListHtml+`<div class="sec-sublabel">Commercial model — key asset</div>`+funnel+`<div style="height:14px"></div>`+assetKV)}
+        ${vdHtml?sec('Bigger value driver',ICON.asset,vdHtml):''}
+        ${sec('Key risks',ICON.risk,riskHtml)}
+        ${phSec('Regulatory & clinical',ICON.risk,regHtml)}
+      </details>
+      <details class="d-grp"><summary>Capital<span>cash and financing, who owns it, filings, what we would tell management</span></summary>
+        ${phSec('Financials & survival',ICON.comm,finHtml2)}
+        ${phSec('Ownership',ICON.perf,posHtml)}
+        ${window.holdersCard?sec('Who owns it (13F)',ICON.asset,window.holdersCard(r.ticker)):''}
+        ${sec('Press releases',ICON.news,prHtml)}
+        ${(()=>{const c=window.ceoHtml?window.ceoHtml(r,4):'',sg=sugHtml(r);return (c||sg)?sec("What I'd tell the CEO",ICON.asset,(c?'<div class="ceo-card">'+c+'</div>':'')+(sg||'')):'';})()}
+      </details>
+      ${window.dcfCardHtml&&window.dcfCardHtml(r)?`<details class="d-grp"><summary>Full DCF build<span>year-by-year profit model for the lead drug</span></summary>${window.dcfCardHtml(r)}</details>`:''}
     </div>`;
   const pb=document.getElementById('drawerPortBtn');
   if(pb) pb.onclick=()=>{ togglePortfolio(r); openDrawer(i); if(state.view==='port')renderPortfolio(); };

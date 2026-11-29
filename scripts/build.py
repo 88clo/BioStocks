@@ -5,7 +5,7 @@ import sys; sys.path.insert(0, str(root / "scripts")); import north_star; north_
 t = (root / "pipeline" / "template.html").read_text(encoding="utf-8")
 # strip any previously saved copy of the Brief overlay (a "save notes" copy re-imported via extract.py), then inject the current one
 t = re.sub(r"<!-- (BRIEF|NAV|SYNTH2?)-START.*?<!-- (BRIEF|NAV|SYNTH2?)-END -->\n?", "", t, flags=re.S)
-brief = (root / "pipeline" / "brief.html").read_text(encoding="utf-8") + (root / "pipeline" / "synth.html").read_text(encoding="utf-8") + (root / "pipeline" / "synth2.html").read_text(encoding="utf-8") + (root / "pipeline" / "nav.html").read_text(encoding="utf-8")
+brief = (root / "pipeline" / "brief.html").read_text(encoding="utf-8") + (root / "pipeline" / "synth.html").read_text(encoding="utf-8") + (root / "pipeline" / "synth2.html").read_text(encoding="utf-8") + (root / "pipeline" / "nav.html").read_text(encoding="utf-8") + (root / "pipeline" / "v3.html").read_text(encoding="utf-8")
 i = t.rfind("</body>")
 t = t[:i] + brief + t[i:]
 def rep(m):

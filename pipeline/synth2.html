@@ -759,21 +759,24 @@
   // ownership caps. Stale-flagged names are left out until their inputs are fixed.
   (function(){var B=function(){return window.BRF;},J=function(id){try{return JSON.parse(document.getElementById(id).textContent);}catch(e){return null;}};
     var NAV=250e6;
-    function build(){var b=B(),A=(window.SYN&&window.SYN.rows)?window.SYN.rows():[],C=window.CONVICTION?window.CONVICTION():null;if(!C)return null;
+    // Nov 28 2026: sizes follow the user's fund settings (Your fund panel): fund size, position caps, liquidity rule,
+    // ownership cap, optional minimum market cap, and long-only. Defaults reproduce the $250M long/short sleeve.
+    var FD=function(){return window.FUND?window.FUND():{nav:250e6,style:'ls',maxL:.08,maxS:.05,advDays:10,advPct:.2,own:.049,minCap:0};};
+    function build(){var F=FD();NAV=F.nav;window.BOOK_NAV=F.nav;var b=B(),A=(window.SYN&&window.SYN.rows)?window.SYN.rows():[],C=window.CONVICTION?window.CONVICTION():null;if(!C)return null;
       var vols=A.map(function(x){var t=window.TI&&window.TI(x.t);return t&&t.vol60;}).filter(function(v){return v>0;}).sort(function(a,c){return a-c;}),mv=vols[Math.floor(vols.length/2)]||.7;
       var STALE=((J('stale-data')||{}).flags)||{};
       // Nov 27 2026: ranked by the Kelly growth rate of each bet (scen() in the template), no point scores or catalyst tilt.
       // Size = a quarter of full Kelly, then capped at 8% (longs) / 5% (shorts) of NAV, 10 days of 20% of daily volume and
       // 4.9% of the company. Liquidity only sets the size: a top-ranked name that can only be 0.3% of NAV is held at 0.3%.
-      var pick=function(side){var L=A.filter(function(x){var c=x.r.call;if(STALE[x.t])return false;return side>0?(c==='STRONG BUY'||c==='LONG'):(c==='SHORT'||c==='STRONG SHORT');}).map(function(x){var cv=C.m[x.t];if(!cv)return null;var o=window.tocOf?window.tocOf(x.t):null,base=side>0?cv.l:cv.s;
+      var pick=function(side){if(side<0&&F.style==='lo')return [];var L=A.filter(function(x){var c=x.r.call;if(STALE[x.t])return false;if(F.minCap&&(x.r.mc||0)<F.minCap)return false;return side>0?(c==='STRONG BUY'||c==='LONG'):(c==='SHORT'||c==='STRONG SHORT');}).map(function(x){var cv=C.m[x.t];if(!cv)return null;var o=window.tocOf?window.tocOf(x.t):null,base=side>0?cv.l:cv.s;
           return {x:x,side:side,score:base,base:base,tilt:0,o:o,sc:cv.o,why:(side>0?cv.pl:cv.ps).map(function(p){return p[1];})};}).filter(function(z){return z&&z.base>0;});
         return L.sort(function(a,c){return c.score-a.score;});};
       var CL=pick(1),CS=pick(-1);P=CL.concat(CS);
       P.forEach(function(p){var t=window.TI&&window.TI(p.x.t),o=p.sc;
-        var w=p.side>0?o.kL:o.kS,cap=p.side>0?.08:.05,bind='quarter Kelly';
+        var w=p.side>0?o.kL:o.kS,cap=p.side>0?F.maxL:F.maxS,bind='quarter Kelly';
         if(w>cap){w=cap;bind='position cap';}
-        var adv=t&&t.adv20&&p.x.r.price?t.adv20*p.x.r.price:null;if(adv){var liq=adv*.2*10/NAV;if(w>liq){w=liq;bind='liquidity (10 days of 20% ADV)';}}
-        var mc=p.x.r.mc||0;if(mc&&w*NAV>.049*mc){w=.049*mc/NAV;bind='4.9% of the company';}
+        var adv=t&&t.adv20&&p.x.r.price?t.adv20*p.x.r.price:null;if(adv){var liq=adv*F.advPct*F.advDays/NAV;if(w>liq){w=liq;bind='liquidity ('+F.advDays+' days of '+Math.round(F.advPct*100)+'% ADV)';}}
+        var mc=p.x.r.mc||0;if(mc&&w*NAV>F.own*mc){w=F.own*mc/NAV;bind=(F.own*100).toFixed(1)+'% of the company';}
         p.w=w;p.usd=w*NAV;p.days=adv?p.usd/(adv*.2):null;p.bind=bind;
         // Nov 28 2026: rank by the growth the book actually gets from the position we can hold. Kelly growth at weight w is
         // about mu*w - (mu/f*)*w^2/2 (f* = full Kelly); a name capped at 0.3% of NAV adds little growth however good the bet,
@@ -833,6 +836,7 @@
       if(Math.abs(lv.w-cw)>.02){T.push({t:p.t,act:'resize',side:p.side,from:cw,to:lv.w,why:'live size '+(lv.w*100).toFixed(1)+'%'});}keep[p.t]=p.side;});
     [['l',R.allL,15],['s',R.allS,5]].forEach(function(z){var have=Object.keys(keep).filter(function(t){return keep[t]===z[0];}).length;z[1].some(function(p,i){if(have>=z[2])return true;if(keep[p.x.t]||p.w<.01)return false;keep[p.x.t]=z[0];have++;T.push({t:p.x.t,act:'add',side:z[0],from:0,to:p.w,why:'live rank #'+(i+1)+', score '+p.score.toFixed(1)});return false;});});
     return {T:T,nav:nav};}
+  window.REBALANCE=rebalance;
   function extra(){var b=B(),E=b.E,M=b.M,h='',RB=rebalance(),TW=J('thesiswatch-data')||{},MK=J('bookmarks-data')||{};
     var SEG=MK.segments||[];
     // Risk (Nov 27 2026): sector beta, the XBI hedge it implies, and two stresses: a sector drawdown and the book's own catalysts.
@@ -882,7 +886,6 @@
         return '<tr><td>'+b.tk(o.t)+' <span class="sm">'+(o.side==='l'?'L':'S')+'</span></td><td><b style="color:'+col+'">'+E(o.status)+'</b></td><td class="r '+(o.vs_xbi>=0?'brf-pos':'brf-neg')+'">'+P(o.vs_xbi)+'</td><td style="font-size:11px;max-width:380px">'+E(o.wrong_if||'—')+'</td><td style="font-size:11px;max-width:420px">'+(o.flags.length?'<b>'+o.flags.map(E).join('; ')+'</b><br>':'')+(o.filings||[]).slice(-3).map(function(f){return E(f.date)+': '+E((f.items&&f.items[0])||f.headline||'8-K').slice(0,110);}).join('<br>')+'</td></tr>';}).join('')+'</table>';}
     return '<div class="brf-doc" style="max-width:1400px">'+h+'</div>';}
   var bk=window.BRF_PAGES&&window.BRF_PAGES.book;if(bk){var h0=bk.html;bk.html=function(){return h0.apply(this,arguments)+extra();};}
-  window.REBALANCE=rebalance;
   // post-mortems page
   function pm(){var CAL=J('calibration-data')||{},CE=window.BRF.E;var calH='<div class="brf-h"><b>Calibration: our odds vs the market\u2019s</b><span>Every resolved catalyst scores two forecasts: our probability of a good outcome and the one the price implied. The weight on our view in the scenarios comes from this record (now '+Math.round((CAL.w||.5)*100)+'% ours). '+CE(CAL.basis||'')+'</span></div>'+((CAL.by_type||[]).length?'<table class="brf-t" style="font-size:12px"><tr><th>Event type</th><th class="r">Resolved</th><th class="r">Our avg odds</th><th class="r">Came good</th><th class="r">Brier: ours</th><th class="r">Brier: market</th></tr>'+CAL.by_type.map(function(t){return '<tr><td>'+CE(t.type)+'</td><td class="r">'+t.n+'</td><td class="r">'+Math.round(t.our_avg_p*100)+'%</td><td class="r">'+Math.round(t.came_good*100)+'%</td><td class="r">'+(t.brier_ours==null?'—':t.brier_ours.toFixed(3))+'</td><td class="r">'+(t.brier_market==null?'—':t.brier_market.toFixed(3))+'</td></tr>';}).join('')+'</table>':'')+((CAL.lessons||[]).length?'<ul style="font-size:12.5px">'+CAL.lessons.map(function(l){return '<li>'+CE(l)+'</li>';}).join('')+'</ul>':'');var b=B(),E=b.E,PM=J('postmortems-data')||{events:[],calibration:{}},ev=PM.events||[],cal=PM.calibration||{};
     var h='<div class="brf-h"><b>Catalyst post-mortems</b><span>Each week we freeze what we expect from every name’s next lead-program event (probability of a good outcome, move if good or bad: data/expect/). When an event’s window closes, it is graded here against what happened: the biggest one-day move in the window, the company’s 8-K near it, and the move vs XBI. Outcome is read from that move (good ≥ +10%, bad ≤ −10%, else unclear). Snapshots so far: '+E((PM.snapshots||[]).join(', ')||'none')+'.</span></div>';

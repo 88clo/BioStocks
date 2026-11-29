@@ -82,6 +82,7 @@ Upside above +1,000% is flagged ⚠ (usually a tiny cap against large modelled s
 | backup-112726-v27.html | Nov 28, before the deal-history base rates, Capital › Issuers, the Book risk panel and betas, the visual guide, review pass 2 and the view-stance fix |
 | backup-112826-v28.html | Nov 28 afternoon, before the Pitch view, the short-coverage check, the card view-line cleanup, the APMD re-judgement and the IPO-size fix |
 | backup-112826-v29.html | Nov 28 evening, before the platform-ready book (growth at holdable size), hedged view and factor exposures, the alpha panel, deciding endpoints, the deal record, whole-company values for 20 large names and the 13 re-judged names |
+| classic-dashboard-2026-11-28.html | Nov 28 night, the six-tab dashboard before the four-tab rebuild (archived) |
 | backup-112326-v1.html | Nov 22 evening version, before the grouped Companies table, all-area returns chart, clusters and calendar |
 | backup-112226-v5.html | Nov 22 five pages, before priority list, card valuation/peers, one-pager, returns over time, search |
 

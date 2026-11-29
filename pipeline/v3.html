@@ -1,0 +1,200 @@
+<!-- V3 (Nov 28 2026): the four-tab dashboard. Today (decisions) · Ideas and book · ECM · Research, a Your fund panel
+     that sets every size, and a decision-first company card. Built on the existing calculations (scen, TOP20, rebalance,
+     thesis watch, deal history); nothing here computes a new number the old pages did not. -->
+<style id="v3-css">
+.v3{font-size:13px;line-height:1.5;max-width:1280px;color:var(--text)}
+.v3 h2{font-size:19px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
+.v3 .v3-sub{color:var(--dim);font-size:12.5px;margin:0 0 18px}
+.v3-sec{margin:0 0 26px}
+.v3-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.v3-hd b{font-size:14px;font-weight:600}.v3-hd span{color:var(--dim);font-size:12px}
+.v3-hd .v3-n{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:var(--raised);color:var(--text);font-size:11.5px;text-align:center;line-height:20px;padding:0 6px;font-weight:600}
+.v3-t{width:100%;border-collapse:collapse;font-size:12.5px}
+.v3-t th{text-align:left;font-weight:500;color:var(--dim);font-size:11.5px;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.v3-t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.v3-t .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v3-t tr.v3-row{cursor:pointer}.v3-t tr.v3-row:hover td{background:var(--raised)}
+.v3-t tr.v3-x td{background:var(--raised);padding:10px 14px 14px;border-bottom:1px solid var(--line)}
+.v3-pos{color:var(--long)}.v3-neg{color:var(--short)}.v3-warn{color:var(--amber)}.v3-dim{color:var(--dim)}
+.v3-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 22px}
+.v3-tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.v3-tile .k{font-size:11.5px;color:var(--dim)}.v3-tile .v{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.v3-tile .s{font-size:11.5px;color:var(--dim)}
+.v3-tile.go{cursor:pointer}.v3-tile.go:hover{border-color:var(--cyan)}
+.v3-empty{color:var(--dim);padding:8px 0 4px;font-size:12.5px}
+.v3-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px;font-size:12.5px;color:var(--dim)}
+.v3-ctl select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12.5px}
+.v3-name b{font-weight:600}.v3-name .sm{color:var(--dim);font-size:11.5px;margin-left:5px}
+.v3-held{display:inline-block;font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:6px;color:var(--dim)}
+.v3-x dl{display:grid;grid-template-columns:150px 1fr;gap:5px 14px;margin:0;font-size:12.5px}.v3-x dt{color:var(--dim)}.v3-x dd{margin:0}
+.v3-btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}.v3-btn:hover{border-color:var(--cyan)}
+.v3-act{font-weight:600}.v3-act.add,.v3-act.anchor,.v3-act.allocate{color:var(--long)}.v3-act.exit{color:var(--short)}.v3-act.pass{color:var(--dim);font-weight:500}
+#v3fund{position:fixed;inset:0;z-index:320;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:60px 16px;overflow:auto}
+#v3fund .box{background:var(--bg);border:1px solid var(--line);border-radius:12px;max-width:560px;width:100%;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#v3fund h3{margin:0 0 4px;font-size:17px}#v3fund p{color:var(--dim);font-size:12.5px;margin:0 0 14px}
+#v3fund label{display:grid;grid-template-columns:1fr 160px;align-items:center;gap:10px;font-size:13px;margin:0 0 10px}
+#v3fund input,#v3fund select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:13px;width:100%;box-sizing:border-box}
+#v3fund .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.d-grp{border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:0 12px}
+.d-grp>summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:13px;list-style:none}
+.d-grp>summary::-webkit-details-marker{display:none}.d-grp>summary:before{content:'\25B8';display:inline-block;width:14px;color:var(--dim)}.d-grp[open]>summary:before{content:'\25BE'}
+.d-grp>summary span{font-weight:400;color:var(--dim);font-size:12px;margin-left:6px}
+.d-dcf{width:100%;border-collapse:collapse;font-size:11.5px}.d-dcf th,.d-dcf td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}.d-dcf th:first-child,.d-dcf td:first-child{text-align:left}
+.v3-oldbook>.brf-h:first-child,.v3-oldbook>.kpis,.v3-oldbook>.brf-doc>.brf-h:first-child,.v3-oldbook>.brf-doc>.kpis{display:none}
+</style>
+<script>
+(function(){
+  // ---------- Your fund: every size and filter follows these (saved in this browser) ----------
+  var FDEF={nav:250e6,style:'ls',maxL:.08,maxS:.05,advDays:10,advPct:.2,own:.049,minCap:0};
+  window.FUND=function(){var f={};try{f=JSON.parse(localStorage.getItem('bs_fund')||'{}')||{};}catch(e){}var o={};for(var k in FDEF)o[k]=(f[k]!=null&&f[k]!=='')?f[k]:FDEF[k];return o;};
+  function money(v){return v>=1e9?'$'+(v/1e9).toFixed(v>=1e10?0:1)+'B':'$'+Math.round(v/1e6)+'M';}
+  window.openFund=function(){var F=FUND(),old=document.getElementById('v3fund');if(old)old.remove();
+    var g=document.createElement('div');g.id='v3fund';
+    g.innerHTML='<div class="box"><h3>Your fund</h3><p>Every size, the ranking and the "can we hold it" checks use these. Saved in this browser only.</p>'+
+      '<label>Fund size ($M)<input id="f_nav" type="number" min="10" step="10" value="'+Math.round(F.nav/1e6)+'"></label>'+
+      '<label>Style<select id="f_style"><option value="ls"'+(F.style==='ls'?' selected':'')+'>Long/short</option><option value="lo"'+(F.style==='lo'?' selected':'')+'>Long only</option></select></label>'+
+      '<label>Largest long (% of fund)<input id="f_maxL" type="number" min="0.5" max="30" step="0.5" value="'+(F.maxL*100)+'"></label>'+
+      '<label>Largest short (% of fund)<input id="f_maxS" type="number" min="0.5" max="20" step="0.5" value="'+(F.maxS*100)+'"></label>'+
+      '<label>Exit within (trading days)<input id="f_days" type="number" min="1" max="60" step="1" value="'+F.advDays+'"></label>'+
+      '<label>Max share of daily volume (%)<input id="f_pct" type="number" min="1" max="50" step="1" value="'+Math.round(F.advPct*100)+'"></label>'+
+      '<label>Max ownership of a company (%)<input id="f_own" type="number" min="0.5" max="20" step="0.1" value="'+(F.own*100).toFixed(1)+'"></label>'+
+      '<label>Minimum market cap ($M, optional)<input id="f_min" type="number" min="0" step="50" value="'+Math.round(F.minCap/1e6)+'"></label>'+
+      '<div class="row"><button class="v3-btn" id="f_reset">Reset to defaults</button><button class="v3-btn" id="f_cancel">Cancel</button><button class="v3-btn" id="f_save" style="border-color:var(--cyan)">Save</button></div></div>';
+    document.body.appendChild(g);
+    var v=function(id){return parseFloat(document.getElementById(id).value);};
+    g.onclick=function(e){if(e.target===g||e.target.id==='f_cancel'){g.remove();return;}
+      if(e.target.id==='f_reset'){try{localStorage.removeItem('bs_fund');}catch(x){}g.remove();refresh();return;}
+      if(e.target.id==='f_save'){var o={nav:Math.max(10,v('f_nav')||250)*1e6,style:document.getElementById('f_style').value,maxL:(v('f_maxL')||8)/100,maxS:(v('f_maxS')||5)/100,advDays:v('f_days')||10,advPct:(v('f_pct')||20)/100,own:(v('f_own')||4.9)/100,minCap:Math.max(0,v('f_min')||0)*1e6};
+        try{localStorage.setItem('bs_fund',JSON.stringify(o));}catch(x){}g.remove();refresh();}};};
+  function refresh(){try{if(window.BALANCE_CALLS)window.BALANCE_CALLS();}catch(e){}try{if(window.BRF&&BRF.rerender)BRF.rerender();}catch(e){}try{if(window.navRedraw)navRedraw();}catch(e){}}
+
+  // ---------- helpers ----------
+  var J=function(id){try{return JSON.parse(document.getElementById(id).textContent);}catch(e){return null;}};
+  var B=function(){return window.BRF;};
+  var pct=function(v,d){return v==null||!isFinite(v)?'—':(v>=0?'+':'−')+Math.abs(v*100).toFixed(d==null?0:d)+'%';};
+  var pc0=function(v){return v==null||!isFinite(v)?'—':Math.round(v*100)+'%';};
+  var shortName=function(r){return String(r.nick||r.name||'').replace(/,? (Inc|Ltd|plc|Corp|Corporation|Therapeutics|Pharmaceuticals|Biosciences|Bio|Holdings|N\.V\.|S\.A\.|AG|SE)\.?$/,'').replace(/ (Therapeutics|Pharmaceuticals|Biosciences),?.*$/,'').slice(0,26);};
+  // our odds vs the price's on one bar: filled dot = ours, hollow = price; the line between them is the trade
+  function oddsBar(p,pi,side){if(p==null)return '';var W=110,x=function(v){return 4+Math.max(0,Math.min(1,v))*(W-8);},px=pi==null?null:x(pi),ox=x(p),col=side<0?'var(--short)':'var(--long)';
+    var s='<svg width="'+W+'" height="14" style="vertical-align:middle" role="img" aria-label="Our odds '+pc0(p)+', price implies '+(pi==null?'more than our best case':pc0(pi))+'"><line x1="4" x2="'+(W-4)+'" y1="7" y2="7" stroke="var(--line)" stroke-width="2"/>';
+    if(px!=null)s+='<line x1="'+Math.min(px,ox)+'" x2="'+Math.max(px,ox)+'" y1="7" y2="7" stroke="'+col+'" stroke-width="3"/><circle cx="'+px+'" cy="7" r="4.5" fill="var(--bg)" stroke="var(--dim)" stroke-width="1.5"/>';
+    return s+'<circle cx="'+ox+'" cy="7" r="4.5" fill="var(--text)"/></svg>';}
+  function oddsTxt(o){return o.pImp==null?pc0(o.p)+' vs above best case':pc0(o.p)+' vs '+(o.pImp<=0?'0%':pc0(Math.min(o.pImp,.99)));}
+  function heldMap(){var BK=J('book-data')||{},m={};(BK.positions||[]).forEach(function(p){m[p.t]=p.side;});return m;}
+  function nextEv(t){var o=null;try{o=window.tocOf?window.tocOf(t):null;}catch(e){}if(o&&o.d)return o;
+    var i=window.BRF&&BRF.IDX?BRF.IDX[t]:null,r=i!=null?BRF.DA[i]:null;if(!r)return o;var sc=(r.cat_sched||[]).filter(function(c){return c.st!=='done'&&c.st!=='late';})[0];
+    if(sc)return {d:sc.d||null,lab:sc.lab||sc.t,e:sc.e||r.catalyst};return r.catalyst?{d:null,lab:r.cat_lab||'',e:r.catalyst}:o;}
+  function fmtD(d){if(!d)return '';var D=new Date(d+'T00:00:00Z');return isNaN(D)?d:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][D.getUTCMonth()]+' '+D.getUTCDate();}
+  function asof(){var A=J('asof-baked')||{};return (A.snapshot&&A.snapshot.asof)||((J('moves-data')||{}).asof)||'';}
+  function sec(title,sub,body,n){return '<div class="v3-sec"><div class="v3-hd"><b>'+title+'</b>'+(n!=null?'<span class="v3-n">'+n+'</span>':'')+(sub?'<span>'+sub+'</span>':'')+'</div>'+body+'</div>';}
+
+  // ---------- TODAY: what needs a decision ----------
+  function today(){var b=B(),E=b.E,M=b.M,DA=b.DA,IDX=b.IDX,H=heldMap(),R=window.TOP20?window.TOP20():null,d0=asof(),D0=new Date((d0||'2026-11-25')+'T00:00:00Z'),D1=new Date(D0.getTime()+21*864e5);
+    var active=function(r){return H[r.ticker]||/LONG|BUY|SHORT/.test(r.call||'');};
+    var h='<div class="v3"><h2>Today</h2><div class="v3-sub">What needs a decision, newest first. Prices as of '+E(d0)+'. Click any name for its card.</div>';
+    var parts=0;
+    // 1 rebalance trades
+    var RB=null;try{RB=window.REBALANCE?window.REBALANCE():null;}catch(e){}var T=(RB&&RB.T)||[];
+    if(T.length){parts++;h+=sec('Trades due in the book','the weekly rule against today’s ranking','<table class="v3-t"><tr><th>Action</th><th>Name</th><th>Side</th><th class="r">From</th><th class="r">To</th><th>Why</th></tr>'+T.map(function(x){return '<tr><td><span class="v3-act '+x.act+'">'+E(x.act)+'</span></td><td>'+b.tk(x.t)+'</td><td>'+(x.side==='l'?'Long':'Short')+'</td><td class="r">'+(x.from*100).toFixed(1)+'%</td><td class="r">'+(x.to*100).toFixed(1)+'%</td><td class="v3-dim">'+E(x.why)+'</td></tr>';}).join('')+'</table>',T.length);}
+    // 2 thesis flags
+    var TW=(J('thesiswatch-data')||{}).rows||[],FL=TW.filter(function(o){return o.status!=='intact';});
+    if(FL.length){parts++;h+=sec('Theses to reread','a flag means reread, not sell','<table class="v3-t"><tr><th>Name</th><th>Status</th><th>We are wrong if</th><th>Flags</th></tr>'+FL.map(function(o){return '<tr><td>'+b.tk(o.t)+'</td><td class="'+(o.status==='break?'?'v3-neg':'v3-warn')+'"><b>'+E(o.status)+'</b></td><td>'+E(o.wrong_if||'')+'</td><td class="v3-dim">'+E((o.flags||[]).join('; '))+'</td></tr>';}).join('')+'</table>',FL.length);}
+    // 3 catalysts in the next 3 weeks on names we own or have a view on
+    var EV=[];DA.forEach(function(r){if(!active(r))return;var o=nextEv(r.ticker);if(!o||!o.d)return;var D=new Date(o.d+'T00:00:00Z');if(isNaN(D)||D<D0||D>D1)return;var s=null;try{s=scen(r);}catch(e){}EV.push({r:r,o:o,s:s,D:D});});
+    EV.sort(function(a,c){return a.D-c.D;});
+    if(EV.length){parts++;h+=sec('Events in the next three weeks','names we hold or have a call on','<table class="v3-t"><tr><th>Date</th><th>Name</th><th>Event</th><th>Our odds vs the price’s</th><th>Call</th></tr>'+EV.map(function(x){var s=x.s,sd=/SHORT/.test(x.r.call||'')?-1:1;return '<tr><td class="r" style="text-align:left">'+E(x.o.lab&&!/^\d{4}-/.test(x.o.lab)?x.o.lab:fmtD(x.o.d))+'</td><td><span class="v3-name">'+b.tk(x.r.ticker)+'<span class="sm">'+E(shortName(x.r))+'</span></span>'+(H[x.r.ticker]?'<span class="v3-held">held</span>':'')+'</td><td>'+E(String(x.o.e||'').slice(0,90))+'</td><td>'+(s&&s.binary?oddsBar(s.p,s.pImp,sd)+' <span class="v3-dim">'+oddsTxt(s)+'</span>':'<span class="v3-dim">—</span>')+'</td><td>'+b.cb(x.r.call)+'</td></tr>';}).join('')+'</table>',EV.length);}
+    // 4 new deals and filings
+    var DH=(J('dealhist-data')||{}).rows||[],DD=DH.filter(function(x){var D=new Date(x.date+'T00:00:00Z');return IDX[x.t]!=null&&x.type!=='IPO'&&D>=new Date(D0.getTime()-14*864e5);});
+    var K8=((J('k8-data')||{}).rows||[]).filter(function(x){return x.news&&x.title&&IDX[x.t]!=null&&active(DA[IDX[x.t]]);}).slice(0,10);
+    if(DD.length||K8.length){parts++;var body='';
+      if(DD.length)body+='<table class="v3-t"><tr><th>Priced</th><th>Name</th><th>Deal</th><th class="r">Size</th><th class="r">Discount</th><th>Our call</th><th>Policy</th></tr>'+DD.map(function(x){var r=DA[IDX[x.t]],c=r.call||'',act=c==='STRONG BUY'?'anchor':c==='LONG'?'allocate':'pass';return '<tr><td>'+fmtD(x.date)+'</td><td><span class="v3-name">'+b.tk(x.t)+'<span class="sm">'+E(shortName(r))+'</span></span></td><td>'+E(x.type)+'</td><td class="r">'+(x.amt?M(x.amt):'—')+'</td><td class="r">'+(x.disc!=null?pct(x.disc,1):'—')+'</td><td>'+b.cb(c)+'</td><td><span class="v3-act '+act+'">'+act+'</span></td></tr>';}).join('')+'</table>';
+      if(K8.length)body+='<div style="margin-top:10px">'+K8.map(function(x){return '<div style="padding:3px 0">'+b.tk(x.t)+' <span class="v3-dim">'+fmtD(x.date)+'</span> '+E(String(x.title).slice(0,140))+'</div>';}).join('')+'</div>';
+      h+=sec('New deals and filings','last two weeks; policy: anchor a Strong buy, allocate a Long, otherwise pass',body,DD.length+K8.length);}
+    // 5 big moves
+    var MV=(J('moves-data')||{}).moves||{},BM=Object.keys(MV).filter(function(t){return IDX[t]!=null&&active(DA[IDX[t]])&&Math.abs(MV[t].xs)>=.15;}).sort(function(a,c){return Math.abs(MV[c].xs)-Math.abs(MV[a].xs);});
+    if(BM.length){parts++;h+=sec('Big moves since the last review','15%+ against XBI on names we hold or have a call on: news our theses may not have absorbed','<div style="line-height:2">'+BM.slice(0,24).map(function(t){var x=MV[t].xs;return '<span style="margin-right:14px;white-space:nowrap">'+b.tk(t)+' <span class="'+(x>=0?'v3-pos':'v3-neg')+'">'+pct(x)+'</span></span>';}).join('')+'</div>',BM.length);}
+    if(!parts)h+='<div class="v3-empty" style="font-size:14px;padding:14px 0">Nothing needs a decision today.</div>';
+    // 6 the top of the ranking
+    if(R){var top=function(L,side){return L.slice(0,3).map(function(p){var r=p.x.r,s=p.sc||{};return '<div class="v3-tile go" data-go="ideas"><div class="k">'+(side>0?'Long':'Short')+' · '+E(shortName(r))+'</div><div class="v"><span class="'+(side>0?'v3-pos':'v3-neg')+'">'+E(r.ticker)+'</span> <span style="font-size:14px;font-weight:500">'+pct(s.ER)+'</span></div><div class="s">'+(s.binary?'odds '+oddsTxt(s):'expected return')+'</div></div>';}).join('');};
+      h+=sec('Top of the ranking','click for the full list in Ideas and book','<div class="v3-tiles">'+top(R.allL,1)+top(R.allS,-1)+'</div>');}
+    return h+'</div>';}
+
+  // ---------- IDEAS: one ranking, longs and shorts ----------
+  var IST={area:'',win:'',sort:'g',open:{}};
+  function ideas(){var b=B(),E=b.E,M=b.M,R=window.TOP20?window.TOP20():null,F=FUND(),H=heldMap();if(!R)return '<div class="v3">Loading…</div>';
+    var areas={};R.allL.concat(R.allS).forEach(function(p){if(p.x.r.ta)areas[p.x.r.ta]=1;});
+    var D0=new Date((asof()||'2026-11-25')+'T00:00:00Z');
+    var keep=function(p){if(IST.area&&p.x.r.ta!==IST.area)return false;if(IST.win){var o=nextEv(p.x.t);if(!o||!o.d)return false;var D=new Date(o.d+'T00:00:00Z');if((D-D0)/864e5>+IST.win*30.5)return false;}return true;};
+    var key={g:function(p){return p.gh||0;},er:function(p){return Math.abs((p.sc||{}).ER||0);},gap:function(p){var s=p.sc||{};return s.binary&&s.pImp!=null?Math.abs(s.p-s.pImp):0;}}[IST.sort];
+    var L=R.allL.filter(keep).slice().sort(function(a,c){return key(c)-key(a);}),S=R.allS.filter(keep).slice().sort(function(a,c){return key(c)-key(a);});
+    var h='<div class="v3"><h2>Ideas</h2><div class="v3-sub">One ranking for longs and shorts: the growth each position adds to a '+money(F.nav)+' '+(F.style==='lo'?'long-only ':'')+'fund at the size it can hold'+(F.minCap?', companies above '+money(F.minCap):'')+'. <a href="#" data-fund="1">Change your fund</a>. Click a row for the pitch.</div>';
+    h+='<div class="v3-ctl">Area <select data-ist="area"><option value="">All</option>'+Object.keys(areas).sort().map(function(a){return '<option'+(IST.area===a?' selected':'')+'>'+E(a)+'</option>';}).join('')+'</select> Next event within <select data-ist="win"><option value="">any time</option><option value="3"'+(IST.win==='3'?' selected':'')+'>3 months</option><option value="6"'+(IST.win==='6'?' selected':'')+'>6 months</option><option value="12"'+(IST.win==='12'?' selected':'')+'>12 months</option></select> Sort by <select data-ist="sort"><option value="g"'+(IST.sort==='g'?' selected':'')+'>growth at the size we can hold</option><option value="er"'+(IST.sort==='er'?' selected':'')+'>our value vs the price</option><option value="gap"'+(IST.sort==='gap'?' selected':'')+'>gap between our odds and the price’s</option></select></div>';
+    var tbl=function(A,side,n){if(!A.length)return '<div class="v3-empty">'+(side<0&&F.style==='lo'?'Long-only fund: no shorts.':'None match these filters.')+'</div>';
+      return '<table class="v3-t"><tr><th class="r">#</th><th>Company</th><th>Call</th><th>Our odds vs the price’s</th><th class="r">Expected</th><th class="r">Size</th><th>What limits it</th><th>Next event</th></tr>'+A.slice(0,n).map(function(p,i){var r=p.x.r,s=p.sc||{},o=nextEv(p.x.t),op=IST.open[r.ticker];
+        var row='<tr class="v3-row" data-open="'+E(r.ticker)+'"><td class="r v3-dim">'+(i+1)+'</td><td><span class="v3-name"><b>'+E(r.ticker)+'</b><span class="sm">'+E(shortName(r))+' · '+E(r.ta||'')+'</span></span>'+(H[r.ticker]?'<span class="v3-held">held</span>':'')+'</td><td>'+b.cb(r.call)+'</td><td>'+(s.binary?oddsBar(s.p,s.pImp,side)+' <span class="v3-dim">'+oddsTxt(s)+'</span>':'<span class="v3-dim">no binary event</span>')+'</td><td class="r '+(side>0?'v3-pos':'v3-neg')+'">'+pct(s.ER)+'</td><td class="r">'+(p.w*100).toFixed(1)+'%</td><td class="v3-dim">'+E(p.bind||'')+'</td><td>'+(o&&(o.d||o.e)?'<span class="v3-dim">'+E(o.lab&&!/^\d{4}-/.test(o.lab)?o.lab:fmtD(o.d))+'</span> '+E(String(o.e||'').slice(0,46)):'<span class="v3-dim">—</span>')+'</td></tr>';
+        if(op){var t3=null;try{t3=thesis3(r);}catch(e){}var dn=s.Vf!=null&&r.mc?s.Vf/r.mc-1:null,up=s.Vs!=null&&r.mc?s.Vs/r.mc-1:null;
+          row+='<tr class="v3-x"><td></td><td colspan="7"><dl>'+(t3?'<dt>The view</dt><dd>'+String(t3.view).replace(/^(<[^>]+>)*\s*(strong\s+)?(long|short|strong short)\s*:\s*/i,'$1')+'</dd>':'')+(t3&&t3.miss?'<dt>What the market misses</dt><dd>'+t3.miss+'</dd>':'')+
+            (s.binary?'<dt>If it works / fails</dt><dd>'+M(s.Vs)+' ('+pct(up)+') / '+M(s.Vf)+' ('+pct(dn)+'), against '+M(r.mc)+' today</dd>':'')+
+            '<dt>Deciding endpoint</dt><dd>'+E(r.endpoint||'not written yet for this company')+'</dd>'+
+            (s.binary?'<dt>Set before the event</dt><dd>'+(side<0?'Cover if the deciding result is clearly positive.':'Exit if the deciding result misses; do not average down.')+'</dd>':'')+
+            (t3&&t3.cat?'<dt>What changes our mind</dt><dd>'+t3.cat+'</dd>':'')+(r.val_note?'<dt>Input judgement</dt><dd class="v3-dim">'+E(String(r.val_note).slice(0,420))+'</dd>':'')+
+            '</dl><div style="margin-top:8px"><button class="v3-btn" data-card="'+E(r.ticker)+'">Open the full card</button></div></td></tr>';}
+        return row;}).join('')+'</table>'+(A.length>n?'<div class="v3-empty">'+(A.length-n)+' more '+(side>0?'longs':'shorts')+' below the line: use the filters or Research › Companies.</div>':'');};
+    h+=sec('Longs',L.length+' Long or Strong buy calls',tbl(L,1,15));
+    h+=sec('Shorts',F.style==='lo'?'':S.length+' Short or Strong short calls; large companies stay on Watch until their whole pipeline is valued',tbl(S,-1,10));
+    h+='<div class="v3-dim" style="font-size:11.5px">Size = a quarter of full Kelly, capped by your fund settings (largest position, days of volume to exit, ownership). The dot is our odds, the ring the price’s; the colored line between them is the trade.</div>';
+    return h+'</div>';}
+  function ideasAfter(doc){doc.querySelectorAll('[data-ist]').forEach(function(s){s.onchange=function(){IST[s.dataset.ist]=s.value;B().rerender();};});
+    doc.querySelectorAll('tr[data-open]').forEach(function(tr){tr.onclick=function(){var t=tr.dataset.open;IST.open[t]=!IST.open[t];B().rerender();};});
+    doc.querySelectorAll('[data-card]').forEach(function(x){x.onclick=function(ev){ev.stopPropagation();var i=B().IDX[x.dataset.card];if(i!=null)openDrawer(i);};});
+    doc.querySelectorAll('[data-fund]').forEach(function(a){a.onclick=function(ev){ev.preventDefault();openFund();};});}
+  function todayAfter(doc){doc.querySelectorAll('[data-go="ideas"]').forEach(function(x){x.onclick=function(){if(window.navGo)navGo('invest','ideas');};});}
+
+
+  // ---------- decision-first card: tidy what older layers add to the drawer ----------
+  // synth.html adds Summary, Valuation (old takeout-multiple view), Catalysts & financing and Call history; synth2.html adds
+  // Peers, a section menu and the one-pager. Keep the useful ones inside the folded groups; drop the ones the card now covers.
+  try{var _odv3=openDrawer;openDrawer=function(i){var o=_odv3.apply(this,arguments);try{tidyCard();}catch(e){console.log('v3card',e);}return o;};}catch(e){}
+  function tidyCard(){var d=document.querySelector('#drawer .dbody');if(!d||d.dataset.v3)return;d.dataset.v3='1';
+    var h3=function(e){var h=e.querySelector(':scope > h3');return h?h.textContent.trim():'';};
+    var top=[].slice.call(d.querySelectorAll(':scope > .sec'));
+    var grp=d.querySelectorAll(':scope > details.d-grp'),ev=grp[0],cap=grp[1];
+    var op=document.getElementById('opBtn2'),nav=d.querySelector('.syn-nav');
+    top.forEach(function(e){var t=h3(e);
+      if(/^Summary$/.test(t)||/^Valuation$/.test(t)){e.remove();return;}
+      if(/^Peers/.test(t)&&ev){ev.appendChild(e);return;}
+      if((/^Catalysts & financing/.test(t)||/^Call history/.test(t))&&cap){cap.appendChild(e);return;}});
+    var call=[].slice.call(d.querySelectorAll(':scope > .sec')).filter(function(e){return /^The call/.test(h3(e));})[0];
+    if(op&&call){op.className='v3-btn';op.textContent='Management one-pager';op.style.marginTop='10px';call.appendChild(op);}
+    if(nav)nav.remove();}
+
+
+  // ---------- Book: one header with the numbers that matter, then the positions and risk below ----------
+  (function(){var bk=window.BRF_PAGES&&window.BRF_PAGES.book;if(!bk||bk._v3)return;var oh=bk.html;bk._v3=1;
+    bk.html=function(){var BK=J('book-data')||{},MK=J('bookmarks-data')||{},BT=J('betas-data')||{},BR=BT.rows||{},pr=BT.prior||1.1,P=BK.positions||[],nav=BK.nav||250e6;
+      var bn=0,gl=0,gs=0;P.forEach(function(p){var w=Math.abs(p.w||0),be=(BR[p.t]||{}).beta;if(be==null)be=pr;if(p.side==='l'){gl+=w;bn+=w*be;}else{gs+=w;bn-=w*be;}});
+      var L=MK.marks||[],last=L[L.length-1]||{},ret=last.ret||0,xbi=last.xbi||0,hr=ret-bn*xbi,started=L.length>1;
+      var tile=function(k,v,s,cls){return '<div class="v3-tile"><div class="k">'+k+'</div><div class="v '+(cls||'')+'">'+v+'</div><div class="s">'+s+'</div></div>';};
+      var h='<div class="v3" style="max-width:1400px"><h2>Book</h2><div class="v3-sub">The paper book: the top of the Ideas ranking, frozen on '+(BK.inception||'')+' and rebalanced weekly by rule. '+money(nav)+' fund, '+P.length+' positions.</div><div class="v3-tiles">'+
+        tile('Return since inception',started?pct(ret,1):'—',started?'XBI '+pct(xbi,1)+' over the same days':'marks start with the next weekly run',started?(ret>=0?'v3-pos':'v3-neg'):'')+
+        tile('With the beta hedge on',started?pct(hr,1):'—','the stock-picking result',started?(hr>=0?'v3-pos':'v3-neg'):'')+
+        tile('Gross long / short',Math.round(gl*100)+'% / '+Math.round(gs*100)+'%','net '+pct(gl-gs))+
+        tile('Beta-adjusted net',pct(bn),'XBI hedge to neutralize: '+money(Math.abs(bn)*nav))+'</div></div>';
+      return h+'<div class="v3-oldbook">'+oh.apply(this,arguments)+'</div>';};
+    var oa=bk.after;bk.after=function(doc){if(oa)try{oa(doc);}catch(e){}var ob=doc.querySelector('.v3-oldbook');if(!ob)return;
+      ob.querySelectorAll('.brf-h').forEach(function(x){if(/^Book: our top 20/.test((x.textContent||'').trim()))x.remove();});var k=ob.querySelector('.kpis');if(k)k.remove();};})();
+
+  window.BRF_PAGES=window.BRF_PAGES||{};
+  window.BRF_PAGES.today={html:today,after:todayAfter};
+  window.BRF_PAGES.ideas={html:ideas,after:ideasAfter};
+  // the nav routes before this script loads: redraw the current page now that Today and Ideas exist
+  try{var c=window.navCur&&navCur();if(c&&(c.lens==='today'||c.lens==='ideas'))navGo(c.tab,c.lens,true);}catch(e){}
+
+  // ---------- company card: full DCF build (folded), from the same engine as the old DCF table ----------
+  window.dcfCardHtml=function(r){var f=null;try{f=dcfFull(r,true);}catch(e){}if(!f||!f.years||!f.years.length)return '';var A=state.dcf,ys=f.years.filter(function(y){return y.t<=f.launch+A.ramp+A.plateau+2;});
+    var m=function(v){return v==null?'':(Math.abs(v)>=1e9?(v/1e9).toFixed(2)+'B':(v/1e6).toFixed(0)+'M');};
+    var s=scen(r),sv=s?(s.EVo!=null?s.EVo:null):null;
+    return '<p class="dim" style="font-size:11.5px;margin:0 0 6px">Year-by-year profit build for the lead drug, probability-weighted at '+Math.round(f.pos*100)+'% PoS: sales ramp over '+A.ramp+' years, plateau '+A.plateau+', decline '+A.decline+'; gross-to-net '+Math.round(A.gtn*100)+'%, cost of goods '+Math.round(A.cogs*100)+'%, SG&A '+Math.round(A.sgna*100)+'% of net sales, tax '+Math.round(A.tax*100)+'% after loss carryforwards; discounted at '+Math.round(state.discRate*100)+'%. It covers the lead only; the scenarios above also count other programs, so the two can differ.</p>'+
+      '<table class="d-dcf"><tr><th>Year</th><th>Net sales</th><th>Costs</th><th>Net income</th><th>Discounted</th></tr>'+ys.map(function(y){return '<tr><td>'+y.t+(y.phase==='dev'?' <span class="dim">dev</span>':'')+'</td><td>'+m(y.net)+'</td><td>'+m(y.cogs+y.sgna+y.rnd)+'</td><td>'+m(y.ni)+'</td><td>'+m(y.dni)+'</td></tr>';}).join('')+'</table>'+
+      '<p style="font-size:12px;margin:8px 0 4px"><b>DCF value:</b> '+fmtMC(f.npv)+' risk-adjusted NPV + '+fmtMC(f.cash)+' net cash = <b>'+fmtMC(f.equity)+'</b> equity vs '+fmtMC(r.mc)+' market cap ('+(f.upside>=0?'+':'')+Math.round(f.upside*100)+'%).'+(sv!=null?' Scenario value on our view: '+fmtMC(sv)+'.':'')+'</p>';};
+})();
+</script>
