@@ -50,6 +50,13 @@
 .d-grp>summary span{font-weight:400;color:var(--dim);font-size:12px;margin-left:6px}
 .d-dcf{width:100%;border-collapse:collapse;font-size:11.5px}.d-dcf th,.d-dcf td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}.d-dcf th:first-child,.d-dcf td:first-child{text-align:left}
 .v3-oldbook>.brf-h:first-child,.v3-oldbook>.kpis,.v3-oldbook>.brf-doc>.brf-h:first-child,.v3-oldbook>.brf-doc>.kpis{display:none}
+@media (min-width:900px){#drawer.drawer{width:min(66vw,1200px)}}
+#drawer .dhead{position:sticky;top:0;z-index:3;background:var(--panel)}
+.v3-dmeta{margin-top:8px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v3-dtabs{display:flex;gap:4px;position:sticky;top:0;z-index:2;background:var(--panel);padding:8px 0 8px;border-bottom:1px solid var(--line);margin:0 0 12px}
+.v3-dtabs button{background:none;border:1px solid transparent;border-radius:6px;padding:5px 12px;font-size:13px;color:var(--dim);cursor:pointer}
+.v3-dtabs button.on{color:var(--text);border-color:var(--line);background:var(--raised);font-weight:600}
+.sc-kv{display:grid;grid-template-columns:120px 1fr;gap:5px 12px;font-size:12.5px;margin:4px 0 10px}.sc-k{color:var(--dim)}.sc-v b{font-weight:600}
 </style>
 <script>
 (function(){
@@ -186,17 +193,35 @@
   // Peers, a section menu and the one-pager. Keep the useful ones inside the folded groups; drop the ones the card now covers.
   try{var _odv3=openDrawer;openDrawer=function(i){var o=_odv3.apply(this,arguments);try{tidyCard();}catch(e){console.log('v3card',e);}return o;};}catch(e){}
   function tidyCard(){var d=document.querySelector('#drawer .dbody');if(!d||d.dataset.v3)return;d.dataset.v3='1';
+    var dr=document.getElementById('drawer'),head=dr.querySelector('.dhead');
     var h3=function(e){var h=e.querySelector(':scope > h3');return h?h.textContent.trim():'';};
-    var top=[].slice.call(d.querySelectorAll(':scope > .sec'));
-    var grp=d.querySelectorAll(':scope > details.d-grp'),ev=grp[0],cap=grp[1];
-    var op=document.getElementById('opBtn2'),nav=d.querySelector('.syn-nav');
-    top.forEach(function(e){var t=h3(e);
+    var op=document.getElementById('opBtn2'),nav=d.querySelector('.syn-nav');if(nav)nav.remove();
+    // panels
+    var P={decision:[],evidence:[],capital:[],dcf:[]},peers=null;
+    var grp=[].slice.call(d.querySelectorAll(':scope > details.d-grp'));
+    [].slice.call(d.querySelectorAll(':scope > .sec')).forEach(function(e){var t=h3(e);
       if(/^Summary$/.test(t)||/^Valuation$/.test(t)){e.remove();return;}
-      if(/^Peers/.test(t)&&ev){ev.appendChild(e);return;}
-      if((/^Catalysts & financing/.test(t)||/^Call history/.test(t))&&cap){cap.appendChild(e);return;}});
-    var call=[].slice.call(d.querySelectorAll(':scope > .sec')).filter(function(e){return /^The call/.test(h3(e));})[0];
+      if(/^Peers/.test(t)){peers=e;return;}
+      if(/^Catalysts & financing/.test(t)||/^Call history/.test(t)){P.capital.push(e);return;}
+      P.decision.push(e);});
+    grp.forEach(function(g){var sm=(g.querySelector('summary')||{}).textContent||'',key=/^Evidence/.test(sm)?'evidence':/^Capital/.test(sm)?'capital':/^Full DCF/.test(sm)?'dcf':'evidence';
+      [].slice.call(g.children).forEach(function(c){if(c.tagName!=='SUMMARY')P[key].push(c);});g.remove();});
+    if(peers){var k=P.evidence.findIndex(function(e){return /^Pipeline and market/.test(h3(e));});P.evidence.splice(k>=0?k+1:P.evidence.length,0,peers);}
+    var si=d.querySelector('.sc-si');if(si){var ss=document.createElement('div');ss.className='sec';ss.innerHTML='<h3>Short interest</h3>';ss.appendChild(si);P.capital.unshift(ss);}
+    P.capital.forEach(function(e){var h=e.querySelector(':scope > h3');if(!h)return;if(/What I.d tell the CEO/.test(h.textContent))h.lastChild.textContent='What we would tell management';if(/^Press releases/.test(h.textContent.trim()))h.lastChild.textContent='Latest press release';});
+    if(!P.dcf.length){var x=document.createElement('div');x.className='v3-empty';x.textContent='No DCF: the lead program lacks the inputs (peak sales, PoS, timing).';P.dcf.push(x);}
+    var tabs=[['decision','Decision'],['evidence','Evidence'],['capital','Capital'],['dcf','DCF']];
+    var bar=document.createElement('div');bar.className='v3-dtabs';bar.innerHTML=tabs.map(function(t,i){return '<button data-dt="'+t[0]+'" class="'+(i?'':'on')+'">'+t[1]+'</button>';}).join('');
+    d.innerHTML='';d.appendChild(bar);
+    tabs.forEach(function(t,i){var pn=document.createElement('div');pn.className='v3-dpanel';pn.dataset.dp=t[0];if(i)pn.style.display='none';P[t[0]].forEach(function(e){pn.appendChild(e);});d.appendChild(pn);});
+    var call=P.decision.filter(function(e){return /^The call/.test(h3(e));})[0];
     if(op&&call){op.className='v3-btn';op.textContent='Management one-pager';op.style.marginTop='10px';call.appendChild(op);}
-    if(nav)nav.remove();}
+    bar.querySelectorAll('[data-dt]').forEach(function(bt){bt.onclick=function(){bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===bt);});d.querySelectorAll('.v3-dpanel').forEach(function(pn){pn.style.display=pn.dataset.dp===bt.dataset.dt?'':'none';});d.scrollTop=0;};});
+    // header: call, expected return and the next event, always visible
+    try{var i=Array.prototype.indexOf.call(B().DA,null);var tk=(head.querySelector('.dtk')||{}).textContent,ix=B().IDX[tk],r=ix!=null?B().DA[ix]:null;
+      if(r&&!head.querySelector('.v3-dmeta')){var s=null;try{s=scen(r);}catch(e){}var o=nextEv(r.ticker);var m=document.createElement('div');m.className='v3-dmeta';
+        m.innerHTML=(B().cb(r.call)||'')+(s&&s.ER!=null?' <b class="'+(s.ER>=0?'v3-pos':'v3-neg')+'">expected '+pct(s.ER)+'</b>':'')+(s&&s.binary?' <span class="v3-dim">· our odds '+pc0(s.p)+' vs the price’s '+(s.pImp==null?'—':pc0(Math.max(0,s.pImp)))+'</span>':'')+(o&&(o.e||o.d)?' <span class="v3-dim">· next: '+(o.lab&&!/^\d{4}-/.test(o.lab)?o.lab:fmtD(o.d))+' '+String(o.e||'').slice(0,70).replace(/[<>&]/g,'')+'</span>':'');
+        head.appendChild(m);}}catch(e){}}
 
 
   // ---------- Book: positions, then risk, then the rebalance check, each answering one question ----------
@@ -210,10 +235,10 @@
     var L=MK.marks||[],last=L[L.length-1]||{},ret=last.ret||0,xbi=last.xbi||0,hr=ret-bn*xbi,started=L.length>1;
     var tile=function(k,v,s,cls){return '<div class="v3-tile"><div class="k">'+k+'</div><div class="v '+(cls||'')+'">'+v+'</div><div class="s">'+s+'</div></div>';};
     var h='<div class="v3 v3-wide"><h2>Book</h2><div class="v3-sub">The paper book: the top of the Ideas ranking, frozen on '+E(BK.inception||'')+' and rebalanced weekly by rule. '+money(nav)+' fund, '+P.length+' positions. Click any name for its card.</div><div class="v3-tiles">'+
-      tile('Return since inception',started?pct(ret,1):'—',started?'XBI '+pct(xbi,1)+' over the same days':'marks start with the next weekly run',started?(ret>=0?'v3-pos':'v3-neg'):'')+
+      tile('Return vs XBI',started?pct(ret,1):'—',started?'XBI '+pct(xbi,1)+' over the same days':'marks start with the next weekly run',started?(ret>=0?'v3-pos':'v3-neg'):'')+
       tile('With the beta hedge on',started?pct(hr,1):'—','the stock-picking result',started?(hr>=0?'v3-pos':'v3-neg'):'')+
-      tile('Gross long / short',Math.round(gl*100)+'% / '+Math.round(gs*100)+'%','net '+pct(gl-gs))+
-      tile('Beta-adjusted net',pct(bn),'neutralize with '+money(Math.abs(bn)*nav)+' of XBI')+'</div>';
+      tile('Exposure',Math.round(gl*100)+'% / '+Math.round(gs*100)+'%','net '+pct(gl-gs)+' · beta-adjusted '+pct(bn)+' · hedge '+money(Math.abs(bn)*nav)+' of XBI')+
+      tile('Event risk, next 3 months','<span class="v3-neg">'+pct(dn)+'</span>',ne+' binary events; if every one goes against us (the beta hedge does not cover this)')+'</div>';
     // 1 positions: one table, longs then shorts, a weight bar, what limits the size, the next event and the thesis status
     var mx=Math.max.apply(null,P.map(function(q){return Math.abs(q.w||0);}))||.08;
     var rowsOf=function(side){return P.filter(function(q){return q.side===side;}).sort(function(a,c){return Math.abs(c.w)-Math.abs(a.w);}).map(function(q){var r=DA[IDX[q.t]]||{ticker:q.t,name:q.name},w=Math.abs(q.w||0),cur=px[q.t],rt=cur&&q.px0?(cur/q.px0-1)*(side==='l'?1:-1):null,tw=TW[q.t]||{},o=nextEv(q.t)||q.toc||{};

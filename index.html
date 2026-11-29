@@ -3618,14 +3618,18 @@ function scenHtml(r){r._sc=undefined;const o=scen(r);if(!o)return '';const P=v=>
        `<text x="${fv}" y="42" text-anchor="${fv<60?'start':'middle'}" fill="var(--dim)">fails ${fmtB(o.Vf)}</text><text x="${sv}" y="42" text-anchor="${sv>W-60?'end':'middle'}" fill="var(--dim)">works ${fmtB(o.Vs)}</text><text x="${pv}" y="8" text-anchor="middle" fill="var(--text)" font-weight="600">today ${fmtB(o.mc)}</text>`+
        `<line x1="14" x2="${W-14}" y1="70" y2="70" stroke="var(--line)" stroke-width="2"/>`+(ip!=null?`<line x1="${Math.min(ip,op)}" x2="${Math.max(ip,op)}" y1="70" y2="70" stroke="${o.p>=(o.pImp||0)?'var(--long)':'var(--short)'}" stroke-width="3"/><circle cx="${ip}" cy="70" r="5" fill="var(--bg)" stroke="var(--dim)" stroke-width="1.5"/><text x="${ip}" y="88" text-anchor="middle" fill="var(--dim)">price ${P(Math.max(0,o.pImp))}</text>`:'')+
        `<circle cx="${op}" cy="70" r="5" fill="var(--text)"/><text x="${op}" y="60" text-anchor="middle" fill="var(--text)" font-weight="600">our odds ${P(o.p)}</text></svg>`;}
-    h+=row(appr?'If the launch reaches our peak':'If it works',`${fmtB(o.Vs)} (${X(o.Vs/o.mc)} today’s ${fmtB(o.mc)}): ${appr?fmtB(v.pk)+' peak sales':fmtB(v.pk)+' peak sales, approval in ~'+v.y+' yrs'} at ${(r.ps_mult||state.psMult)}x, less ${fmtB(v.cost)} spend${v.book>0?', plus '+fmtB(v.book)+' other programs / business':''}, plus net cash.`);
-    h+=row(appr?'If it stalls':'If it fails',`${fmtB(o.Vf)} (${o.Vf>=o.mc?'+':'-'}${Math.round(Math.abs(o.Vf/o.mc-1)*100)}%): ${appr?'today’s sales value':'the lead is worth nothing'} plus cash left after burning to the readout${v.book>0?' and the other programs':''}.`);
+    // Nov 28 2026: the numbers behind the picture, one line each
+    const PM0=(r.ps_mult||state.psMult),kv=(k,x)=>`<div class="sc-k">${k}</div><div class="sc-v">${x}</div>`;
+    h+=`<div class="sc-kv">`+kv(appr?'Reaches our peak':'If it works',`<b>${fmtB(o.Vs)}</b> (${X(o.Vs/o.mc)} today) · ${fmtB(v.pk)} peak${appr?'':', approval in ~'+v.y+' yrs'} at ${PM0}x${v.cost>0?', less '+fmtB(v.cost)+' spend':''}${v.book>0?', plus '+fmtB(v.book)+' other programs':''}, plus net cash`)+
+      kv(appr?'If it stalls':'If it fails',`<b>${fmtB(o.Vf)}</b> (${o.Vf>=o.mc?'+':'−'}${Math.round(Math.abs(o.Vf/o.mc-1)*100)}%) · ${appr?'today\u2019s sales value':'the lead is worth nothing'}, plus cash left after the readout${v.book>0?' and the other programs':''}`)+
+      kv('Odds',`ours <b>${P(o.p)}</b> · the price\u2019s ${o.pImp==null?'more than our best case':P(Math.max(0,o.pImp))} · we bet on ${P(o.pu)} (${P(o.W)} weight on our view, set by our track record)`)+
+      kv('Expected',`<b>${o.ER>=0?'+':''}${Math.round(o.ER*100)}%</b>${o.ERo!=null&&Math.abs(o.ERo-o.ER)>.005?' (on our view alone '+(o.ERo>=0?'+':'')+Math.round(o.ERo*100)+'%)':''}`)+`</div>`;
     if(!appr&&o.p>0&&v.df>0){const PMx=(r.ps_mult||state.psMult),pki=((o.mc-(1-o.p)*o.Vf)/o.p-v.book+v.cost-o.cash)/(PMx*v.df);h+=row('What the price pays for',pki>0?`at our ${P(o.p)} PoS, today\u2019s price pays for about ${fmtB(pki)} of peak sales; we model ${fmtB(v.pk)}${pki<v.pk*.5?' (the market sees a much smaller drug, or doubts the odds: which is it?)':pki>v.pk*1.5?' (the market sees a bigger drug than we do)':''}.`:'at our PoS the price pays for nothing beyond the cash left if it fails.');}
-    h+=row('Odds',`we put ${appr?'the launch reaching our peak':'success'} at ${P(o.p)}; today’s price implies ${o.pImp==null?'more than our best case':P(o.pImp)}. We bet on ${P(o.pu)}, our view weighted ${P(o.W)} against the market’s (from our track record).`);}
+  }
   else h+=row(o.shell?'Cash shell':'No binary event ahead',`${o.shell?'worth its cash after burn and wind-down':'our base case'} ${fmtB(o.EVo)} vs ${fmtB(o.mc)}; the stock moves about ${P(o.sigma)} a year, which sets the bet size.`);
-  h+=row('Expected',`${o.ER>=0?'+':''}${Math.round(o.ER*100)}%${o.ERo!=null&&Math.abs(o.ERo-o.ER)>.005?' (on our view alone '+(o.ERo>=0?'+':'')+Math.round(o.ERo*100)+'%)':''}.`);
+  if(!o.binary)h+=row('Expected',`${o.ER>=0?'+':''}${Math.round(o.ER*100)}%${o.ERo!=null&&Math.abs(o.ERo-o.ER)>.005?' (on our view alone '+(o.ERo>=0?'+':'')+Math.round(o.ERo*100)+'%)':''}.`);
   const SI=window._SI||(window._SI=(()=>{try{return JSON.parse(document.getElementById('shortint-data').textContent||'{}');}catch(e){return {};}})()),si=SI[r.ticker];
-  if(si)h+=row('Short interest',`${si.pct_out!=null?si.pct_out.toFixed(1)+'% of shares out':''}${si.pct_float!=null?' ('+si.pct_float.toFixed(1)+'% of float)':''}${si.dtc!=null?', '+si.dtc.toFixed(1)+' days to cover':''}${si.si_prev?', '+(si.si>=si.si_prev?'up':'down')+' '+Math.abs(Math.round((si.si/si.si_prev-1)*100))+'% on the prior report':''}${o.side==='s'&&si.dtc>=7?': crowded, a squeeze risk for a short':o.side==='s'&&si.pct_out>=20?': heavily shorted already':''}. Borrow cost is not available free.`);
+  if(si)h+='<div class="sc-si">'+row('Short interest',`${si.pct_out!=null?si.pct_out.toFixed(1)+'% of shares out':''}${si.pct_float!=null?' ('+si.pct_float.toFixed(1)+'% of float)':''}${si.dtc!=null?', '+si.dtc.toFixed(1)+' days to cover':''}${si.si_prev?', '+(si.si>=si.si_prev?'up':'down')+' '+Math.abs(Math.round((si.si/si.si_prev-1)*100))+'% on the prior report':''}${o.side==='s'&&si.dtc>=7?': crowded, a squeeze risk for a short':o.side==='s'&&si.pct_out>=20?': heavily shorted already':''}. Borrow cost is not available free.`)+'</div>';
   if(r._deal)h+=row('Pending deal',`${esc(String(r._deal))}. The price tracks the deal terms, so we make no directional call.`);
   if(r._cov)h+=row('Why not a short',`the scenarios point short, but ${r._cov}, and a program we have not valued can only add value. No short until the whole company is valued.`);
   h+=row('The bet',`a quarter of full Kelly: ${o.side==='s'?'short '+P(o.kS):'long '+P(o.kL)} of the book before position and liquidity caps.`);
@@ -3634,7 +3638,6 @@ function scenHtml(r){r._sc=undefined;const o=scen(r);if(!o)return '';const P=v=>
   if(o.binary||r.endpoint){const st=String(r.stage||'')+' '+String(r.catalyst||''),onc=/cancer|tumou?r|lymphoma|leuk|myeloma|carcinoma|NSCLC|oncolog/i.test(String(r.indication||'')+' '+String(r.ta||'')),appr=v.y0===0;
     const dflt=appr?'launch uptake: prescriptions and net price against our peak':/PDUFA|Filed|NDA|BLA/i.test(st)?'approval and the label (indication breadth, warnings)':onc&&/Phase 3|Ph3/i.test(st)?'overall survival (progression-free survival for accelerated approval) in a randomized trial':/Phase 3|Ph3/i.test(st)?'the primary endpoint vs placebo or standard of care, with durability':'effect size against standard of care in a randomized trial';
     h+=`<div style="margin:8px 0 2px;padding:6px 8px;border-left:3px solid var(--line)"><div><b>Deciding endpoint.</b> ${r.endpoint?esc(r.endpoint):esc(dflt)+' <span class="dim">(the default for the stage; not yet written for this company)</span>'}</div>`;
-    if(o.binary)h+=`<div><b>What the price needs.</b> ${o.pImp==null?'more than our best case: even full success does not reach today’s price':'success odds of about '+P(o.pImp)+' (ours '+P(o.p)+')'}.</div>`;
     if(o.binary){const dn=o.Vf/o.mc-1,up=o.Vs/o.mc-1;h+=`<div><b>Set before the event.</b> ${o.side==='s'?'if the deciding result is clearly positive, cover: value rises to about '+fmtB(o.Vs)+' ('+(up>=0?'+':'')+Math.round(up*100)+'%).':'if the deciding result misses, exit rather than average down: value falls to about '+fmtB(o.Vf)+' ('+Math.round(dn*100)+'%).'} Size so that outcome costs no more than the book can take.</div>`;}
     const ev=String(r.eff_short||r.efficacy||'');if(/single[- ]arm|open[- ]label|uncontrolled|\bn ?= ?\d{1,2}\b|China|Chinese|Korea|Japan[- ]only|ex-US|investigator[- ]initiated/i.test(ev))h+=`<div style="color:var(--amber)"><b>Evidence check.</b> The key data are early (single-arm, open-label, small or ex-US); results like these usually shrink in a randomized US trial. Is our PoS already discounted for it?</div>`;
     h+='</div>';}
@@ -9924,6 +9927,13 @@ body.n5-val #dcfwrap{max-height:none!important}
 .d-grp>summary span{font-weight:400;color:var(--dim);font-size:12px;margin-left:6px}
 .d-dcf{width:100%;border-collapse:collapse;font-size:11.5px}.d-dcf th,.d-dcf td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}.d-dcf th:first-child,.d-dcf td:first-child{text-align:left}
 .v3-oldbook>.brf-h:first-child,.v3-oldbook>.kpis,.v3-oldbook>.brf-doc>.brf-h:first-child,.v3-oldbook>.brf-doc>.kpis{display:none}
+@media (min-width:900px){#drawer.drawer{width:min(66vw,1200px)}}
+#drawer .dhead{position:sticky;top:0;z-index:3;background:var(--panel)}
+.v3-dmeta{margin-top:8px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v3-dtabs{display:flex;gap:4px;position:sticky;top:0;z-index:2;background:var(--panel);padding:8px 0 8px;border-bottom:1px solid var(--line);margin:0 0 12px}
+.v3-dtabs button{background:none;border:1px solid transparent;border-radius:6px;padding:5px 12px;font-size:13px;color:var(--dim);cursor:pointer}
+.v3-dtabs button.on{color:var(--text);border-color:var(--line);background:var(--raised);font-weight:600}
+.sc-kv{display:grid;grid-template-columns:120px 1fr;gap:5px 12px;font-size:12.5px;margin:4px 0 10px}.sc-k{color:var(--dim)}.sc-v b{font-weight:600}
 </style>
 <script>
 (function(){
@@ -10060,17 +10070,35 @@ body.n5-val #dcfwrap{max-height:none!important}
   // Peers, a section menu and the one-pager. Keep the useful ones inside the folded groups; drop the ones the card now covers.
   try{var _odv3=openDrawer;openDrawer=function(i){var o=_odv3.apply(this,arguments);try{tidyCard();}catch(e){console.log('v3card',e);}return o;};}catch(e){}
   function tidyCard(){var d=document.querySelector('#drawer .dbody');if(!d||d.dataset.v3)return;d.dataset.v3='1';
+    var dr=document.getElementById('drawer'),head=dr.querySelector('.dhead');
     var h3=function(e){var h=e.querySelector(':scope > h3');return h?h.textContent.trim():'';};
-    var top=[].slice.call(d.querySelectorAll(':scope > .sec'));
-    var grp=d.querySelectorAll(':scope > details.d-grp'),ev=grp[0],cap=grp[1];
-    var op=document.getElementById('opBtn2'),nav=d.querySelector('.syn-nav');
-    top.forEach(function(e){var t=h3(e);
+    var op=document.getElementById('opBtn2'),nav=d.querySelector('.syn-nav');if(nav)nav.remove();
+    // panels
+    var P={decision:[],evidence:[],capital:[],dcf:[]},peers=null;
+    var grp=[].slice.call(d.querySelectorAll(':scope > details.d-grp'));
+    [].slice.call(d.querySelectorAll(':scope > .sec')).forEach(function(e){var t=h3(e);
       if(/^Summary$/.test(t)||/^Valuation$/.test(t)){e.remove();return;}
-      if(/^Peers/.test(t)&&ev){ev.appendChild(e);return;}
-      if((/^Catalysts & financing/.test(t)||/^Call history/.test(t))&&cap){cap.appendChild(e);return;}});
-    var call=[].slice.call(d.querySelectorAll(':scope > .sec')).filter(function(e){return /^The call/.test(h3(e));})[0];
+      if(/^Peers/.test(t)){peers=e;return;}
+      if(/^Catalysts & financing/.test(t)||/^Call history/.test(t)){P.capital.push(e);return;}
+      P.decision.push(e);});
+    grp.forEach(function(g){var sm=(g.querySelector('summary')||{}).textContent||'',key=/^Evidence/.test(sm)?'evidence':/^Capital/.test(sm)?'capital':/^Full DCF/.test(sm)?'dcf':'evidence';
+      [].slice.call(g.children).forEach(function(c){if(c.tagName!=='SUMMARY')P[key].push(c);});g.remove();});
+    if(peers){var k=P.evidence.findIndex(function(e){return /^Pipeline and market/.test(h3(e));});P.evidence.splice(k>=0?k+1:P.evidence.length,0,peers);}
+    var si=d.querySelector('.sc-si');if(si){var ss=document.createElement('div');ss.className='sec';ss.innerHTML='<h3>Short interest</h3>';ss.appendChild(si);P.capital.unshift(ss);}
+    P.capital.forEach(function(e){var h=e.querySelector(':scope > h3');if(!h)return;if(/What I.d tell the CEO/.test(h.textContent))h.lastChild.textContent='What we would tell management';if(/^Press releases/.test(h.textContent.trim()))h.lastChild.textContent='Latest press release';});
+    if(!P.dcf.length){var x=document.createElement('div');x.className='v3-empty';x.textContent='No DCF: the lead program lacks the inputs (peak sales, PoS, timing).';P.dcf.push(x);}
+    var tabs=[['decision','Decision'],['evidence','Evidence'],['capital','Capital'],['dcf','DCF']];
+    var bar=document.createElement('div');bar.className='v3-dtabs';bar.innerHTML=tabs.map(function(t,i){return '<button data-dt="'+t[0]+'" class="'+(i?'':'on')+'">'+t[1]+'</button>';}).join('');
+    d.innerHTML='';d.appendChild(bar);
+    tabs.forEach(function(t,i){var pn=document.createElement('div');pn.className='v3-dpanel';pn.dataset.dp=t[0];if(i)pn.style.display='none';P[t[0]].forEach(function(e){pn.appendChild(e);});d.appendChild(pn);});
+    var call=P.decision.filter(function(e){return /^The call/.test(h3(e));})[0];
     if(op&&call){op.className='v3-btn';op.textContent='Management one-pager';op.style.marginTop='10px';call.appendChild(op);}
-    if(nav)nav.remove();}
+    bar.querySelectorAll('[data-dt]').forEach(function(bt){bt.onclick=function(){bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===bt);});d.querySelectorAll('.v3-dpanel').forEach(function(pn){pn.style.display=pn.dataset.dp===bt.dataset.dt?'':'none';});d.scrollTop=0;};});
+    // header: call, expected return and the next event, always visible
+    try{var i=Array.prototype.indexOf.call(B().DA,null);var tk=(head.querySelector('.dtk')||{}).textContent,ix=B().IDX[tk],r=ix!=null?B().DA[ix]:null;
+      if(r&&!head.querySelector('.v3-dmeta')){var s=null;try{s=scen(r);}catch(e){}var o=nextEv(r.ticker);var m=document.createElement('div');m.className='v3-dmeta';
+        m.innerHTML=(B().cb(r.call)||'')+(s&&s.ER!=null?' <b class="'+(s.ER>=0?'v3-pos':'v3-neg')+'">expected '+pct(s.ER)+'</b>':'')+(s&&s.binary?' <span class="v3-dim">· our odds '+pc0(s.p)+' vs the price’s '+(s.pImp==null?'—':pc0(Math.max(0,s.pImp)))+'</span>':'')+(o&&(o.e||o.d)?' <span class="v3-dim">· next: '+(o.lab&&!/^\d{4}-/.test(o.lab)?o.lab:fmtD(o.d))+' '+String(o.e||'').slice(0,70).replace(/[<>&]/g,'')+'</span>':'');
+        head.appendChild(m);}}catch(e){}}
 
 
   // ---------- Book: positions, then risk, then the rebalance check, each answering one question ----------
@@ -10084,10 +10112,10 @@ body.n5-val #dcfwrap{max-height:none!important}
     var L=MK.marks||[],last=L[L.length-1]||{},ret=last.ret||0,xbi=last.xbi||0,hr=ret-bn*xbi,started=L.length>1;
     var tile=function(k,v,s,cls){return '<div class="v3-tile"><div class="k">'+k+'</div><div class="v '+(cls||'')+'">'+v+'</div><div class="s">'+s+'</div></div>';};
     var h='<div class="v3 v3-wide"><h2>Book</h2><div class="v3-sub">The paper book: the top of the Ideas ranking, frozen on '+E(BK.inception||'')+' and rebalanced weekly by rule. '+money(nav)+' fund, '+P.length+' positions. Click any name for its card.</div><div class="v3-tiles">'+
-      tile('Return since inception',started?pct(ret,1):'—',started?'XBI '+pct(xbi,1)+' over the same days':'marks start with the next weekly run',started?(ret>=0?'v3-pos':'v3-neg'):'')+
+      tile('Return vs XBI',started?pct(ret,1):'—',started?'XBI '+pct(xbi,1)+' over the same days':'marks start with the next weekly run',started?(ret>=0?'v3-pos':'v3-neg'):'')+
       tile('With the beta hedge on',started?pct(hr,1):'—','the stock-picking result',started?(hr>=0?'v3-pos':'v3-neg'):'')+
-      tile('Gross long / short',Math.round(gl*100)+'% / '+Math.round(gs*100)+'%','net '+pct(gl-gs))+
-      tile('Beta-adjusted net',pct(bn),'neutralize with '+money(Math.abs(bn)*nav)+' of XBI')+'</div>';
+      tile('Exposure',Math.round(gl*100)+'% / '+Math.round(gs*100)+'%','net '+pct(gl-gs)+' · beta-adjusted '+pct(bn)+' · hedge '+money(Math.abs(bn)*nav)+' of XBI')+
+      tile('Event risk, next 3 months','<span class="v3-neg">'+pct(dn)+'</span>',ne+' binary events; if every one goes against us (the beta hedge does not cover this)')+'</div>';
     // 1 positions: one table, longs then shorts, a weight bar, what limits the size, the next event and the thesis status
     var mx=Math.max.apply(null,P.map(function(q){return Math.abs(q.w||0);}))||.08;
     var rowsOf=function(side){return P.filter(function(q){return q.side===side;}).sort(function(a,c){return Math.abs(c.w)-Math.abs(a.w);}).map(function(q){var r=DA[IDX[q.t]]||{ticker:q.t,name:q.name},w=Math.abs(q.w||0),cur=px[q.t],rt=cur&&q.px0?(cur/q.px0-1)*(side==='l'?1:-1):null,tw=TW[q.t]||{},o=nextEv(q.t)||q.toc||{};
