@@ -9877,6 +9877,9 @@ body.n5-val #dcfwrap{max-height:none!important}
      thesis watch, deal history); nothing here computes a new number the old pages did not. -->
 <style id="v3-css">
 .v3{font-size:13px;line-height:1.5;max-width:1280px;color:var(--text)}
+.v3.v3-wide,.v3-wide{max-width:none;width:100%}
+.v3-q{display:inline-block;width:20px;height:20px;border-radius:10px;background:var(--text);color:var(--bg);font-size:11.5px;text-align:center;line-height:20px;margin-right:8px;font-weight:600}
+.v3-why{color:var(--dim);font-size:12px;margin-top:3px;line-height:1.45}.v3-why b{color:var(--text);font-weight:500}
 .v3 h2{font-size:19px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
 .v3 .v3-sub{color:var(--dim);font-size:12.5px;margin:0 0 18px}
 .v3-sec{margin:0 0 26px}
@@ -9962,34 +9965,47 @@ body.n5-val #dcfwrap{max-height:none!important}
   function sec(title,sub,body,n){return '<div class="v3-sec"><div class="v3-hd"><b>'+title+'</b>'+(n!=null?'<span class="v3-n">'+n+'</span>':'')+(sub?'<span>'+sub+'</span>':'')+'</div>'+body+'</div>';}
 
   // ---------- TODAY: what needs a decision ----------
+  // Why our odds differ from the price's, in one line: the hand-written "what the market misses" when we have one (numbers
+  // rendered live), else the input judgement, else what the price pays for against what we model.
+  function whyDiffer(r,s){var t='';if(r.th_view){try{var t3=thesis3(r);if(t3&&t3.miss)t=String(t3.miss).replace(/<[^>]+>/g,'');}catch(e){}}
+    if(!t&&r.val_note)t=String(r.val_note).replace(/^(Re-judged|Whole company valued)[^:]*:\s*/,'');
+    if(!t&&s&&s.binary){var io=null;try{io=impliedOdds(r);}catch(e){}if(io&&io.ourSales)t='At our odds the price pays for about '+fmtB(Math.max(io.mktSales||0,0))+' of peak sales; we model '+fmtB(io.ourSales)+'.';}
+    t=t.replace(/\s+/g,' ').trim();var cut=t.length>230?t.slice(0,t.lastIndexOf(' ',225))+'…':t;return {short:cut,full:t};}
+  function cleanTitle(x){return String(x||'').replace(/^(exhibit\s*99\.?1|ex-?99\.?1)\s*/i,'').replace(/^Item\s+\d\.\d{2}:?\s*/i,'').replace(/\s+/g,' ').trim();}
   function today(){var b=B(),E=b.E,M=b.M,DA=b.DA,IDX=b.IDX,H=heldMap(),R=window.TOP20?window.TOP20():null,d0=asof(),D0=new Date((d0||'2026-11-25')+'T00:00:00Z'),D1=new Date(D0.getTime()+21*864e5);
     var active=function(r){return H[r.ticker]||/LONG|BUY|SHORT/.test(r.call||'');};
-    var h='<div class="v3"><h2>Today</h2><div class="v3-sub">What needs a decision, newest first. Prices as of '+E(d0)+'. Click any name for its card.</div>';
-    var parts=0;
-    // 1 rebalance trades
+    var nm=function(r){return '<span class="v3-name">'+b.tk(r.ticker)+'<span class="sm">'+E(shortName(r))+'</span></span>'+(H[r.ticker]?'<span class="v3-held">held</span>':'');};
+    var h='<div class="v3 v3-wide"><h2>Today</h2><div class="v3-sub">Five questions, in the order to answer them. Prices as of '+E(d0)+'. Click any name for its card.</div>';
+    var block=function(n,q,sub,body,count){return '<div class="v3-sec"><div class="v3-hd"><b><span class="v3-q">'+n+'</span>'+q+'</b>'+(count!=null?'<span class="v3-n">'+count+'</span>':'')+'<span>'+sub+'</span></div>'+body+'</div>';};
+    var none=function(t){return '<div class="v3-empty">'+t+'</div>';};
+    // 1 the book
     var RB=null;try{RB=window.REBALANCE?window.REBALANCE():null;}catch(e){}var T=(RB&&RB.T)||[];
-    if(T.length){parts++;h+=sec('Trades due in the book','the weekly rule against today’s ranking','<table class="v3-t"><tr><th>Action</th><th>Name</th><th>Side</th><th class="r">From</th><th class="r">To</th><th>Why</th></tr>'+T.map(function(x){return '<tr><td><span class="v3-act '+x.act+'">'+E(x.act)+'</span></td><td>'+b.tk(x.t)+'</td><td>'+(x.side==='l'?'Long':'Short')+'</td><td class="r">'+(x.from*100).toFixed(1)+'%</td><td class="r">'+(x.to*100).toFixed(1)+'%</td><td class="v3-dim">'+E(x.why)+'</td></tr>';}).join('')+'</table>',T.length);}
-    // 2 thesis flags
     var TW=(J('thesiswatch-data')||{}).rows||[],FL=TW.filter(function(o){return o.status!=='intact';});
-    if(FL.length){parts++;h+=sec('Theses to reread','a flag means reread, not sell','<table class="v3-t"><tr><th>Name</th><th>Status</th><th>We are wrong if</th><th>Flags</th></tr>'+FL.map(function(o){return '<tr><td>'+b.tk(o.t)+'</td><td class="'+(o.status==='break?'?'v3-neg':'v3-warn')+'"><b>'+E(o.status)+'</b></td><td>'+E(o.wrong_if||'')+'</td><td class="v3-dim">'+E((o.flags||[]).join('; '))+'</td></tr>';}).join('')+'</table>',FL.length);}
-    // 3 catalysts in the next 3 weeks on names we own or have a view on
-    var EV=[];DA.forEach(function(r){if(!active(r))return;var o=nextEv(r.ticker);if(!o||!o.d)return;var D=new Date(o.d+'T00:00:00Z');if(isNaN(D)||D<D0||D>D1)return;var s=null;try{s=scen(r);}catch(e){}EV.push({r:r,o:o,s:s,D:D});});
+    var b1='';if(T.length)b1+='<table class="v3-t"><tr><th>Action</th><th>Name</th><th>Side</th><th class="r">From</th><th class="r">To</th><th>Why</th></tr>'+T.map(function(x){var r=DA[IDX[x.t]]||{ticker:x.t};return '<tr><td><span class="v3-act '+x.act+'">'+E(x.act)+'</span></td><td>'+nm(r)+'</td><td>'+(x.side==='l'?'Long':'Short')+'</td><td class="r">'+(x.from*100).toFixed(1)+'%</td><td class="r">'+(x.to*100).toFixed(1)+'%</td><td class="v3-dim">'+E(x.why)+'</td></tr>';}).join('')+'</table>';
+    if(FL.length)b1+='<table class="v3-t" style="margin-top:8px"><tr><th>Name</th><th>Status</th><th>We are wrong if</th><th>Flags</th></tr>'+FL.map(function(o){var r=DA[IDX[o.t]]||{ticker:o.t};return '<tr><td>'+nm(r)+'</td><td class="'+(o.status==='break?'?'v3-neg':'v3-warn')+'"><b>'+E(o.status)+'</b></td><td>'+E(o.wrong_if||'')+'</td><td class="v3-dim">'+E((o.flags||[]).join('; '))+'</td></tr>';}).join('')+'</table>';
+    h+=block(1,'Does the book need a trade?','the weekly rebalance rule and the thesis watch on all '+((J('book-data')||{}).positions||[]).length+' positions',b1||none('No. Every position is inside its rebalance buffer and every thesis is intact.'),T.length+FL.length||null);
+    // 2 events coming
+    // events: the dated lead-program event (tocOf) or a key item in the schedule; not updates that already happened
+    var evOf=function(r){var o=null;try{o=window.tocOf?window.tocOf(r.ticker):null;}catch(e){}if(o&&o.d)return o;
+      var k=(r.cat_sched||[]).filter(function(c){return c.k&&c.d&&c.st!=='done'&&c.st!=='late'&&!/delivered|funded|results|earnings|cash runway/i.test(c.e||'');})[0];return k?{d:k.d,lab:k.lab,e:k.e}:null;};
+    var EV=[];DA.forEach(function(r){if(!active(r))return;var o=evOf(r);if(!o||!o.d)return;var D=new Date(o.d+'T00:00:00Z');if(isNaN(D)||D<D0||D>D1)return;var s=null;try{s=scen(r);}catch(e){}EV.push({r:r,o:o,s:s,D:D});});
     EV.sort(function(a,c){return a.D-c.D;});
-    if(EV.length){parts++;h+=sec('Events in the next three weeks','names we hold or have a call on','<table class="v3-t"><tr><th>Date</th><th>Name</th><th>Event</th><th>Our odds vs the price’s</th><th>Call</th></tr>'+EV.map(function(x){var s=x.s,sd=/SHORT/.test(x.r.call||'')?-1:1;return '<tr><td class="r" style="text-align:left">'+E(x.o.lab&&!/^\d{4}-/.test(x.o.lab)?x.o.lab:fmtD(x.o.d))+'</td><td><span class="v3-name">'+b.tk(x.r.ticker)+'<span class="sm">'+E(shortName(x.r))+'</span></span>'+(H[x.r.ticker]?'<span class="v3-held">held</span>':'')+'</td><td>'+E(String(x.o.e||'').slice(0,90))+'</td><td>'+(s&&s.binary?oddsBar(s.p,s.pImp,sd)+' <span class="v3-dim">'+oddsTxt(s)+'</span>':'<span class="v3-dim">—</span>')+'</td><td>'+b.cb(x.r.call)+'</td></tr>';}).join('')+'</table>',EV.length);}
-    // 4 new deals and filings
+    var b2=EV.length?'<table class="v3-t"><tr><th style="width:70px">Date</th><th style="width:190px">Name</th><th>Event, and why our odds differ from the price’s</th><th style="width:250px">Our odds vs the price’s</th><th style="width:80px">Call</th></tr>'+EV.map(function(x){var s=x.s,sd=/SHORT/.test(x.r.call||'')?-1:1,w=whyDiffer(x.r,s);
+      return '<tr><td>'+E(x.o.lab&&!/^\d{4}-/.test(x.o.lab)?x.o.lab:fmtD(x.o.d))+'</td><td>'+nm(x.r)+'</td><td><div>'+E(String(x.o.e||'').slice(0,120))+'</div>'+(w.short?'<div class="v3-why" title="'+E(w.full)+'"><b>Why we differ:</b> '+E(w.short)+'</div>':'')+'</td><td>'+(s&&s.binary?oddsBar(s.p,s.pImp,sd)+' <span class="v3-dim">'+oddsTxt(s)+'</span>':'<span class="v3-dim">no binary event</span>')+'</td><td>'+b.cb(x.r.call)+'</td></tr>';}).join('')+'</table>':none('No events in the next three weeks on names we hold or have a call on.');
+    h+=block(2,'What is coming in the next three weeks?','readouts and FDA decisions on names we hold or have a call on; the filled dot is our odds, the ring the price’s',b2,EV.length||null);
+    // 3 deals
     var DH=(J('dealhist-data')||{}).rows||[],DD=DH.filter(function(x){var D=new Date(x.date+'T00:00:00Z');return IDX[x.t]!=null&&x.type!=='IPO'&&D>=new Date(D0.getTime()-14*864e5);});
-    var K8=((J('k8-data')||{}).rows||[]).filter(function(x){return x.news&&x.title&&IDX[x.t]!=null&&active(DA[IDX[x.t]]);}).slice(0,10);
-    if(DD.length||K8.length){parts++;var body='';
-      if(DD.length)body+='<table class="v3-t"><tr><th>Priced</th><th>Name</th><th>Deal</th><th class="r">Size</th><th class="r">Discount</th><th>Our call</th><th>Policy</th></tr>'+DD.map(function(x){var r=DA[IDX[x.t]],c=r.call||'',act=c==='STRONG BUY'?'anchor':c==='LONG'?'allocate':'pass';return '<tr><td>'+fmtD(x.date)+'</td><td><span class="v3-name">'+b.tk(x.t)+'<span class="sm">'+E(shortName(r))+'</span></span></td><td>'+E(x.type)+'</td><td class="r">'+(x.amt?M(x.amt):'—')+'</td><td class="r">'+(x.disc!=null?pct(x.disc,1):'—')+'</td><td>'+b.cb(c)+'</td><td><span class="v3-act '+act+'">'+act+'</span></td></tr>';}).join('')+'</table>';
-      if(K8.length)body+='<div style="margin-top:10px">'+K8.map(function(x){return '<div style="padding:3px 0">'+b.tk(x.t)+' <span class="v3-dim">'+fmtD(x.date)+'</span> '+E(String(x.title).slice(0,140))+'</div>';}).join('')+'</div>';
-      h+=sec('New deals and filings','last two weeks; policy: anchor a Strong buy, allocate a Long, otherwise pass',body,DD.length+K8.length);}
-    // 5 big moves
+    var b3=DD.length?'<table class="v3-t"><tr><th style="width:70px">Priced</th><th style="width:190px">Name</th><th>Deal</th><th class="r">Size</th><th class="r">Discount</th><th>Our call</th><th>What our policy says</th></tr>'+DD.map(function(x){var r=DA[IDX[x.t]],c=r.call||'',act=c==='STRONG BUY'?'anchor':c==='LONG'?'allocate':'pass';return '<tr><td>'+fmtD(x.date)+'</td><td>'+nm(r)+'</td><td>'+E(x.type)+'</td><td class="r">'+(x.amt?M(x.amt):'—')+'</td><td class="r">'+(x.disc!=null?pct(x.disc,1):'—')+'</td><td>'+b.cb(c)+'</td><td><span class="v3-act '+act+'">'+act+'</span> <span class="v3-dim">'+(act==='anchor'?'Strong buy: lead the book':act==='allocate'?'Long: take an allocation':'no Long call')+'</span></td></tr>';}).join('')+'</table>':none('No deals priced by covered companies in the last two weeks.');
+    h+=block(3,'Which deals should we join?','equity priced by covered companies in the last two weeks, against our pre-stated policy',b3,DD.length||null);
+    // 4 news on our names
+    var K8=((J('k8-data')||{}).rows||[]).filter(function(x){return x.news&&x.title&&IDX[x.t]!=null&&active(DA[IDX[x.t]]);}).slice(0,12);
     var MV=(J('moves-data')||{}).moves||{},BM=Object.keys(MV).filter(function(t){return IDX[t]!=null&&active(DA[IDX[t]])&&Math.abs(MV[t].xs)>=.15;}).sort(function(a,c){return Math.abs(MV[c].xs)-Math.abs(MV[a].xs);});
-    if(BM.length){parts++;h+=sec('Big moves since the last review','15%+ against XBI on names we hold or have a call on: news our theses may not have absorbed','<div style="line-height:2">'+BM.slice(0,24).map(function(t){var x=MV[t].xs;return '<span style="margin-right:14px;white-space:nowrap">'+b.tk(t)+' <span class="'+(x>=0?'v3-pos':'v3-neg')+'">'+pct(x)+'</span></span>';}).join('')+'</div>',BM.length);}
-    if(!parts)h+='<div class="v3-empty" style="font-size:14px;padding:14px 0">Nothing needs a decision today.</div>';
-    // 6 the top of the ranking
+    var b4='';if(BM.length)b4+='<div style="margin:0 0 10px"><span class="v3-dim">Moved 15%+ against XBI since our last review:</span> '+BM.slice(0,20).map(function(t){var x=MV[t].xs;return '<span style="margin-right:12px;white-space:nowrap">'+b.tk(t)+' <span class="'+(x>=0?'v3-pos':'v3-neg')+'">'+pct(x)+'</span></span>';}).join('')+'</div>';
+    if(K8.length)b4+='<table class="v3-t"><tr><th style="width:70px">Filed</th><th style="width:190px">Name</th><th>Headline (8-K)</th><th style="width:80px">Call</th></tr>'+K8.map(function(x){var r=DA[IDX[x.t]];return '<tr><td>'+fmtD(x.date)+'</td><td>'+nm(r)+'</td><td>'+E(cleanTitle(x.title).slice(0,170))+'</td><td>'+b.cb(r.call)+'</td></tr>';}).join('')+'</table>';
+    h+=block(4,'What changed on our names?','big moves and new 8-K filings on names we hold or have a call on: news our theses may not have absorbed yet',b4||none('No big moves or news filings on our names since the last review.'),(BM.length+K8.length)||null);
+    // 5 top of the ranking
     if(R){var top=function(L,side){return L.slice(0,3).map(function(p){var r=p.x.r,s=p.sc||{};return '<div class="v3-tile go" data-go="ideas"><div class="k">'+(side>0?'Long':'Short')+' · '+E(shortName(r))+'</div><div class="v"><span class="'+(side>0?'v3-pos':'v3-neg')+'">'+E(r.ticker)+'</span> <span style="font-size:14px;font-weight:500">'+pct(s.ER)+'</span></div><div class="s">'+(s.binary?'odds '+oddsTxt(s):'expected return')+'</div></div>';}).join('');};
-      h+=sec('Top of the ranking','click for the full list in Ideas and book','<div class="v3-tiles">'+top(R.allL,1)+top(R.allS,-1)+'</div>');}
+      h+=block(5,'What are our best ideas right now?','the top three longs and shorts; click for the full ranking in Ideas','<div class="v3-tiles">'+top(R.allL,1)+top(R.allS,-1)+'</div>');}
     return h+'</div>';}
 
   // ---------- IDEAS: one ranking, longs and shorts ----------
@@ -10000,7 +10016,7 @@ body.n5-val #dcfwrap{max-height:none!important}
     var keep=function(p){if(IST.area&&p.x.r.ta!==IST.area)return false;if(IST.win){var o=nextEv(p.x.t);if(!o||!o.d)return false;var D=new Date(o.d+'T00:00:00Z');if((D-D0)/864e5>+IST.win*30.5)return false;}return true;};
     var key={g:function(p){return p.gh||0;},er:function(p){return Math.abs((p.sc||{}).ER||0);},gap:function(p){var s=p.sc||{};return s.binary&&s.pImp!=null?Math.abs(s.p-s.pImp):0;}}[IST.sort];
     var L=R.allL.filter(keep).slice().sort(function(a,c){return key(c)-key(a);}),S=R.allS.filter(keep).slice().sort(function(a,c){return key(c)-key(a);});
-    var h='<div class="v3"><h2>Ideas</h2><div class="v3-sub">One ranking for longs and shorts: the growth each position adds to a '+money(F.nav)+' '+(F.style==='lo'?'long-only ':'')+'fund at the size it can hold'+(F.minCap?', companies above '+money(F.minCap):'')+'. <a href="#" data-fund="1">Change your fund</a>. Click a row for the pitch.</div>';
+    var h='<div class="v3 v3-wide"><h2>Ideas</h2><div class="v3-sub">One ranking for longs and shorts: the growth each position adds to a '+money(F.nav)+' '+(F.style==='lo'?'long-only ':'')+'fund at the size it can hold'+(F.minCap?', companies above '+money(F.minCap):'')+'. <a href="#" data-fund="1">Change your fund</a>. Click a row for the pitch.</div>';
     h+='<div class="v3-ctl">Area <select data-ist="area"><option value="">All</option>'+Object.keys(areas).sort().map(function(a){return '<option'+(IST.area===a?' selected':'')+'>'+E(a)+'</option>';}).join('')+'</select> Next event within <select data-ist="win"><option value="">any time</option><option value="3"'+(IST.win==='3'?' selected':'')+'>3 months</option><option value="6"'+(IST.win==='6'?' selected':'')+'>6 months</option><option value="12"'+(IST.win==='12'?' selected':'')+'>12 months</option></select> Sort by <select data-ist="sort"><option value="g"'+(IST.sort==='g'?' selected':'')+'>growth at the size we can hold</option><option value="er"'+(IST.sort==='er'?' selected':'')+'>our value vs the price</option><option value="gap"'+(IST.sort==='gap'?' selected':'')+'>gap between our odds and the price’s</option></select></div>';
     var tbl=function(A,side,n){if(!A.length)return '<div class="v3-empty">'+(side<0&&F.style==='lo'?'Long-only fund: no shorts.':'None match these filters.')+'</div>';
       return '<table class="v3-t"><tr><th class="r">#</th><th>Company</th><th>Call</th><th>Our odds vs the price’s</th><th class="r">Expected</th><th class="r">Size</th><th>What limits it</th><th>Next event</th></tr>'+A.slice(0,n).map(function(p,i){var r=p.x.r,s=p.sc||{},o=nextEv(p.x.t),op=IST.open[r.ticker];
