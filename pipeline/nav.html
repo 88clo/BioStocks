@@ -78,13 +78,13 @@ body.n5-val #dcfwrap{max-height:none!important}
   function el0(id){return document.getElementById(id);}
   var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var TABS=[
-    {k:'today',l:'Today',lens:[{k:'today',l:'Today'}]},
+    {k:'today',l:'Today',lens:[{k:'today',l:'Today'},{k:'walk',l:'Walkthrough'}]},
     {k:'invest',l:'Ideas and book',lens:[{k:'ideas',l:'Ideas'},{k:'book',l:'Book'},{k:'lessons',l:'Has it worked'}]},
-    {k:'ecm',l:'ECM',lens:[{k:'issuers',l:'Issuers and deals'},{k:'liquidity',l:'Financing window'},{k:'investors',l:'Anchors'}]},
+    {k:'ecm',l:'ECM',lens:[{k:'issuers',l:'Issuers and deals'},{k:'liquidity',l:'Financing window'},{k:'investors',l:'Specialist funds'}]},
     {k:'research',l:'Research',lens:[{k:'areas',l:'Areas'},{k:'co',l:'Companies'},{k:'next',l:'Calendar'}]}
   ];
   var LEGACY=[['brief','Old brief: the three questions'],['track','Track record by group (2025-26)'],['north','North star'],['top20','Top-20 table (old layout)'],['audit','Ranking audit'],['table','All fields table'],['dcf','DCF model and assumptions'],['map','Value vs momentum (per company)'],['crowd','Holders and analysts by company'],['sh','Holders by fund'],['returns','Company returns 1M–36M'],['cal','Catalyst calendar grid'],['flow','Raise and IPO lists'],['ipo','IPO detail'],['gaps','Value gaps lists'],['ta','Area notes (TA summary)'],['parked','Parked names'],['port','Portfolio editor'],['board','Return tiles']];
-  var BRF={today:1,ideas:1,brief:1,book:1,bt:1,top20:1,pm:1,audit:1,lessons:1,track:1,flow:1,gaps:1,co:1,areas:1,next:1,north:1,investors:1,liquidity:1,issuers:1}, MAIN={table:1,parked:1,crowd:1,sh:1,board:1,returns:1,cal:1,ipo:1,port:1,map:1,dcf:1};
+  var BRF={today:1,walk:1,ideas:1,brief:1,book:1,bt:1,top20:1,pm:1,audit:1,lessons:1,track:1,flow:1,gaps:1,co:1,areas:1,next:1,north:1,investors:1,liquidity:1,issuers:1}, MAIN={table:1,parked:1,crowd:1,sh:1,board:1,returns:1,cal:1,ipo:1,port:1,map:1,dcf:1};
   var mode={brief:'brief'};
   var last={};TABS.forEach(function(t){last[t.k]=t.lens[0].k;});
   var cur={tab:'today',lens:'today'};
@@ -104,7 +104,7 @@ body.n5-val #dcfwrap{max-height:none!important}
     '<h3>Where things are</h3><div class="g-grid">'+
     card('today','today','Today','What needs a decision',[it(W,'Does the book need a trade?'),it(W,'What is coming, and which deals should we join? (one timeline)'),it(W,'What changed on our names? (moves, 8-Ks)'),it(W,'Our best ideas right now')])+
     card('invest','ideas','Ideas and book','What to own, and is it working',[it(W,'Ideas: one long/short ranking, a pitch on every row'),it(W,'Book: positions, risk and hedge, rebalance'),it(W,'Has it worked: alpha test, backtest, calibration'),it(Mo,'Odds, peak sales and theses behind every call')])+
-    card('ecm','issuers','ECM','Deals, before the banker calls',[it(W,'Issuers and deals: who must raise, how deals trade, our deal record'),it(Q,'Financing window: money raised and M&A by quarter'),it(Q,'Anchors: who owns each name')])+
+    card('ecm','issuers','ECM','Deals, before the banker calls',[it(W,'Issuers and deals: who must raise, how deals trade, our deal record'),it(Q,'Financing window: money raised and M&A by quarter'),it(Q,'Specialist funds: who owns each name, how they trade')])+
     card('research','areas','Research','Understand any company or area',[it(W,'Areas: drill into indications and companies'),it(W,'Companies: every name in one table, and the Street scatter'),it(Mo,'Calendar: every catalyst by area and month')])+
     '</div><h3>If someone asks\u2026 (answer on screen)</h3><div class="g-grid">'+
     q('invest','ideas','\u201cWhat are your best longs and shorts?\u201d','Ideas and book \u203a Ideas: the ranking. Click a row for the pitch, including the bear or bull case. Shortcut: P.')+
@@ -112,7 +112,7 @@ body.n5-val #dcfwrap{max-height:none!important}
     q('today','today','\u201cWhat\u2019s coming, and which deals would you join?\u201d','Today, question 2: deals and events on one timeline, with why our odds differ.')+
     q('ecm','issuers','\u201cWho needs to raise, and who would buy?\u201d','ECM \u203a Issuers and deals: runway against catalyst, likely anchors, how deals trade.')+
     q('ecm','liquidity','\u201cIs the financing window open?\u201d','ECM \u203a Financing window.')+
-    q('ecm','investors','\u201cWho owns these names?\u201d','ECM \u203a Anchors; or type a fund name in Research \u203a Companies search.')+
+    q('ecm','investors','\u201cWho owns these names?\u201d','ECM \u203a Specialist funds; or type a fund name in Research \u203a Companies search.')+
     q('research','areas','\u201cWhich areas are attractive?\u201d','Research \u203a Areas, then drill in.')+
     q('research','co','\u201cWhere do you disagree with the Street?\u201d','Research \u203a Companies, the scatter at the top.')+
     q('invest','lessons','\u201cHas it worked? What did you learn?\u201d','Ideas and book \u203a Has it worked: the alpha test first.')+
@@ -187,14 +187,14 @@ body.n5-val #dcfwrap{max-height:none!important}
       +'<span class="n5-sp"></span>'
       +(legacy&&MAIN[legacy]?'<button class="n5-about" id="n5model" title="Show the valuation knobs and score filters">⚙ Model</button>':'')
       +'<input id="n5q" list="n5ql" placeholder="Jump to ticker or company…" autocomplete="off">'
-      +'<button class="n5-about n5-qbtn" id="n5qBtn" title="Jump straight to the view that answers a question (shortcut: Q)">Ask a question ▾</button><button class="n5-about" id="n5fundBtn" title="Fund size, style and position limits: every size follows these">Your fund</button><button class="n5-about" id="n5guideBtn" title="Guide: where everything is and how it refreshes" style="margin-left:4px">?</button><button class="n5-about" id="n5aboutBtn" style="margin-left:4px" title="Older views and full-data tables">Archive ▾</button>';
+      +'<button class="n5-about" id="n5walkBtn" title="A step-by-step tour of the questions this dashboard answers">Walkthrough</button><button class="n5-about n5-qbtn" id="n5qBtn" title="Jump straight to the view that answers a question (shortcut: Q)">Ask a question ▾</button><button class="n5-about" id="n5fundBtn" title="Fund size, style and position limits: every size follows these">Your fund</button><button class="n5-about" id="n5guideBtn" title="Guide: where everything is and how it refreshes" style="margin-left:4px">?</button><button class="n5-about" id="n5aboutBtn" style="margin-left:4px" title="Older views and full-data tables">Archive ▾</button>';
     nav.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){go(b.dataset.t,last[b.dataset.t]);};});
     nav.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){go(cur.tab,b.dataset.l);};});
     nav.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mode[cur.lens]=b.dataset.m;go(cur.tab,cur.lens);};});
     var ms=el('n5msel');if(ms)ms.onchange=function(){mode[cur.lens]=ms.value;go(cur.tab,cur.lens);};
     var m=el('n5model');if(m){m.classList.toggle('on',document.body.classList.contains('n5-model'));m.onclick=function(){document.body.classList.toggle('n5-model');m.classList.toggle('on');};}
     var q=el('n5q');if(q){var go1=function(){var v=(q.value||'').trim();if(!v)return;var t=v.split(' — ')[0].toUpperCase();var i=DATA.findIndex(function(r){return r.ticker===t;});if(i<0){var lv=v.toLowerCase();i=DATA.findIndex(function(r){return ((r.nick||'')+' '+(r.name||'')).toLowerCase().indexOf(lv)>=0;});}if(i>=0&&typeof openDrawer==='function'){openDrawer(i);q.value='';q.blur();}};q.onchange=go1;q.onkeydown=function(e){if(e.key==='Enter')go1();};}
-    el('n5aboutBtn').onclick=function(ev){ev.stopPropagation();pop.style.display=pop.style.display==='block'?'none':'block';};el('n5guideBtn').onclick=function(ev){ev.stopPropagation();openGuide();};el('n5fundBtn').onclick=function(ev){ev.stopPropagation();if(window.openFund)openFund();};el('n5qBtn').onclick=function(ev){ev.stopPropagation();if(window.v3QMenu)v3QMenu(el('n5qBtn'));};
+    el('n5aboutBtn').onclick=function(ev){ev.stopPropagation();pop.style.display=pop.style.display==='block'?'none':'block';};el('n5guideBtn').onclick=function(ev){ev.stopPropagation();openGuide();};el('n5fundBtn').onclick=function(ev){ev.stopPropagation();if(window.openFund)openFund();};el('n5walkBtn').onclick=function(ev){ev.stopPropagation();go('today','walk');};el('n5qBtn').onclick=function(ev){ev.stopPropagation();if(window.v3QMenu)v3QMenu(el('n5qBtn'));};
   }
   pop.innerHTML='<div class="n5-h">Older views</div>'+LEGACY.filter(function(l){return BRF[l[0]];}).map(function(l){return '<div data-a="legacy:'+l[0]+'">'+l[1]+'</div>';}).join('')+'<div class="n5-h">Full-data tables</div>'+LEGACY.filter(function(l){return !BRF[l[0]];}).map(function(l){return '<div data-a="legacy:'+l[0]+'">'+l[1]+'</div>';}).join('')+'<div class="n5-h">Output</div><div data-a="print">\u2399 Print or save this view as PDF</div>';
   pop.querySelectorAll('[data-a]').forEach(function(d){d.onclick=function(){pop.style.display='none';var a=d.dataset.a;

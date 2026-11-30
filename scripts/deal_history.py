@@ -174,6 +174,11 @@ def main():
          grp("With pre-funded warrants", lambda x: x["prefunded"]), grp("Insider / existing-holder participation named", lambda x: x["insiders"]),
          grp("Size < 5 days of volume", lambda x: x["size_adv"] is not None and x["size_adv"] < 5), grp("Size 5-20 days", lambda x: x["size_adv"] is not None and 5 <= x["size_adv"] < 20), grp("Size 20+ days", lambda x: x["size_adv"] is not None and x["size_adv"] >= 20)]
     for y in sorted({x["date"][:4] for x in rows}): G.append(grp("Priced in " + y, lambda x, y=y: x["date"].startswith(y)))
+    try:
+        OVR = json.load(open(root / "data/deal-overrides.json"))["amt"]
+        for x in rows:
+            if not x.get("amt") and OVR.get(x["t"] + "|" + x["date"]): x["amt"] = OVR[x["t"] + "|" + x["date"]]
+    except Exception: pass
     json.dump({"built": dt.date.today().isoformat(), "since": SINCE, "n": len(rows), "stats": G, "rows": sorted(rows, key=lambda x: x["date"], reverse=True)},
               open(root / "data/deal-history.json", "w"), separators=(",", ":"))
     print("deal history:", len(rows), "deals since", SINCE)

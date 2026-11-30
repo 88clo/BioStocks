@@ -126,7 +126,8 @@ def window(d0):
         ml_, ms_ = st.mean(z[1] for z in Lg), st.mean(z[1] for z in Sh)
         out["months"].append({"m": m, "from": days[i0].isoformat(), "to": days[i1].isoformat(), "long": R(ml_), "short": R(ms_), "spread": R(ml_ - ms_), "xbi": R((1 + xp[i1]) / (1 + xp[i0]) - 1),
                               "hitL": R(sum(1 for z in Lg if z[1] > 0) / len(Lg)), "hitS": R(sum(1 for z in Sh if z[1] < 0) / len(Sh)),
-                              "rightL": Lg[:3], "wrongL": Lg[-3:][::-1], "rightS": Sh[:3], "wrongS": Sh[-3:][::-1]})
+                              "rightL": Lg[:3], "wrongL": Lg[-3:][::-1], "rightS": Sh[:3], "wrongS": Sh[-3:][::-1],
+                              "rel": {x["t"]: [R(r), SIDE[x["b"]]] for x, r in rel if SIDE[x["b"]] != 0}})
     return out
 
 naive = window(dt.date(2026, 9, 11)); REPRICE = True; sep = window(dt.date(2026, 9, 11)); REPRICE = False
