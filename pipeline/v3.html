@@ -720,7 +720,7 @@
   function monthBlock(w){var b=B(),E=b.E,DA=b.DA,IDX=b.IDX;if(!w||!w.months||!w.months.length)return '';var mn=function(m){return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m.slice(5)-1]+' '+m.slice(2,4);};
     var DH=(J('dealhist-data')||{}).rows||[];
     // the factors that explain right vs wrong, from first principles: did a catalyst land, did the company dilute, how small is it, which area
-    var lessons=function(m){var R=m.rel,T=Object.keys(R).filter(function(t){return IDX[t]!=null;}),out=[];
+    var lessons=function(m){var R=m.rel||{},T=Object.keys(R).filter(function(t){return IDX[t]!=null;}),out=[];
       var ok=function(t){return R[t][0]*R[t][1];};// >0 = went our way
       var avg=function(A){return A.length?A.reduce(function(a,t){return a+ok(t);},0)/A.length:null;},hit=function(A){return A.length?A.filter(function(t){return ok(t)>0;}).length/A.length:null;};
       var evIn=function(t){var r=DA[IDX[t]];return (r.cat_sched||[]).some(function(c){return c.k&&c.d&&c.d>=m.from&&c.d<=m.to;});};
