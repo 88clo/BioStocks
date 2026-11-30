@@ -28,12 +28,12 @@ if "--digest" not in sys.argv:
     run("scripts/fetch_shortint.py", t=1200)  # short interest (stockanalysis.com), Nov 27 2026
     run("scripts/trade_info.py", t=3600); run("scripts/fetch_13dg.py", t=3600); run("scripts/price_check.py", t=1800)
     run("scripts/overhang.py", t=3600)
-    run("scripts/deal_history.py", t=3600); run("scripts/ecm_ledger.py"); run("scripts/betas.py"); run("scripts/alpha.py")  # post-deal base rates and betas to XBI (Nov 27 2026)
+    run("scripts/deal_history.py", t=3600); run("scripts/deal_runup.py"); run("scripts/ecm_ledger.py"); run("scripts/betas.py"); run("scripts/alpha.py")  # post-deal base rates and betas to XBI (Nov 27 2026)
     run("scripts/build.py", "--no-audit")
     run("scripts/stale_scan.py", t=3600); run("scripts/build.py", "--no-audit")
     run("scripts/mark_book.py"); ok, rb = run("scripts/rebalance_book.py"); run("scripts/mark_book.py"); run("scripts/book_history.py")
     run("scripts/thesis_watch.py"); run("scripts/snapshot_expect.py"); run("scripts/postmortem.py"); run("scripts/calibrate.py")
-    run("scripts/backtest_calls.py"); run("scripts/explain_moves.py", t=3600)
+    run("scripts/backtest_calls.py"); run("scripts/backtest_model.py"); run("scripts/explain_moves.py", t=3600)
     run("scripts/build.py")
 # ---- digest
 D = {r["ticker"]: r for r in json.load(open(root / "data/data.json"))}
