@@ -90,6 +90,43 @@ def window(d0):
     a = rk([x["er"] for x in E]); b_ = rk([x["p"][-1] for x in E]); m = (len(E) - 1) / 2
     num = sum((a[i] - m) * (b_[i] - m) for i in range(len(E))); den = sum((a[i] - m) ** 2 for i in range(len(E)))
     out["ic"] = R(num / den) if den else None
+    # alpha vs beta: regress daily returns of each group (and the long-short spread and the book) on XBI's
+    def daily(P): return [(1 + P[i]) / (1 + P[i - 1]) - 1 for i in range(1, len(P))]
+    xd = daily(xp)
+    def reg(y):
+        k = len(y)
+        if k < 10: return None
+        mx_, my = st.mean(xd), st.mean(y)
+        sxx = sum((a - mx_) ** 2 for a in xd); b = sum((xd[i] - mx_) * (y[i] - my) for i in range(k)) / sxx if sxx else 0
+        a = my - b * mx_; res = [y[i] - a - b * xd[i] for i in range(k)]
+        se = (sum(e * e for e in res) / (k - 2)) ** .5 / (k ** .5) if k > 2 else None
+        tot = 1
+        for v in y: tot *= 1 + v
+        return {"beta": R(b), "alpha": R(a * k), "t": R(a / se) if se else None, "total": R(tot - 1), "from_beta": R(b * (xp[-1])), "n": k}
+    out["ab"] = {}
+    for b in ["Strong buy", "Long", "Short", "Strong short"]:
+        L = [x for x in rows if x["b"] == b]
+        if L: out["ab"][b] = reg(daily(ew(L)))
+    if el and es:
+        dl, ds = daily(el), daily(es); out["ab"]["Long minus short"] = reg([dl[i] - ds[i] for i in range(len(dl))])
+    if out.get("book"):
+        bkp = out["book"]; bd = [bkp[i] - bkp[i - 1] for i in range(1, len(bkp))]; out["ab"]["Model book"] = reg(bd)
+    # month by month: which calls worked and which did not, with examples
+    out["months"] = []
+    mk = sorted(set(d.strftime("%Y-%m") for d in days))
+    for m in mk:
+        idx = [i for i, d in enumerate(days) if d.strftime("%Y-%m") == m]
+        i0 = max(0, idx[0] - 1); i1 = idx[-1]
+        if i1 <= i0: continue
+        u = (1 + uni[i1]) / (1 + uni[i0]) - 1
+        rel = [(x, (1 + x["p"][i1]) / (1 + x["p"][i0]) - 1 - u) for x in rows]
+        Lg = sorted([(x["t"], R(r), x["b"]) for x, r in rel if SIDE[x["b"]] > 0], key=lambda z: -z[1])
+        Sh = sorted([(x["t"], R(r), x["b"]) for x, r in rel if SIDE[x["b"]] < 0], key=lambda z: z[1])
+        if not Lg or not Sh: continue
+        ml_, ms_ = st.mean(z[1] for z in Lg), st.mean(z[1] for z in Sh)
+        out["months"].append({"m": m, "from": days[i0].isoformat(), "to": days[i1].isoformat(), "long": R(ml_), "short": R(ms_), "spread": R(ml_ - ms_), "xbi": R((1 + xp[i1]) / (1 + xp[i0]) - 1),
+                              "hitL": R(sum(1 for z in Lg if z[1] > 0) / len(Lg)), "hitS": R(sum(1 for z in Sh if z[1] < 0) / len(Sh)),
+                              "rightL": Lg[:3], "wrongL": Lg[-3:][::-1], "rightS": Sh[:3], "wrongS": Sh[-3:][::-1]})
     return out
 
 naive = window(dt.date(2026, 9, 11)); REPRICE = True; sep = window(dt.date(2026, 9, 11)); REPRICE = False
