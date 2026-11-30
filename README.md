@@ -85,6 +85,7 @@ Upside above +1,000% is flagged ⚠ (usually a tiny cap against large modelled s
 | classic-dashboard-2026-11-28.html | Nov 28 night, the six-tab dashboard before the four-tab rebuild (archived) |
 | backup-112326-v1.html | Nov 22 evening version, before the grouped Companies table, all-area returns chart, clusters and calendar |
 | backup-112226-v5.html | Nov 22 five pages, before priority list, card valuation/peers, one-pager, returns over time, search |
+| backup-113026-weekly.html | Nov 30 weekly run, the page before this week's refresh and rebalance (Nov 30 fifth-pass build) |
 
 ## Layout
 
