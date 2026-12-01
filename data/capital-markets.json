@@ -13,6 +13,14 @@
   {
    "t": "William Blair, The Quarterly Rx: Q1 2025 / Q2 2025 / Q3 2025 recaps (2025 IPOs)",
    "u": "https://www.williamblair.com/~/media/Downloads/IB/2025/WilliamBlair-Biopharma-Quarterly-Review-Q3-2025.pdf"
+  },
+  {
+   "t": "William Blair Quarterly Rx: Q2 2022, Q3 2022, 2023 recap, Q1 2024 (2020\u20132023 history)",
+   "u": "https://www.williamblair.com/~/media/Downloads/IB/2024/WilliamBlair-Biopharma-Quarterly-Review-Q4-2023.pdf"
+  },
+  {
+   "t": "BioPharma Dive IPO tracker (2020\u201321 IPO proceeds)",
+   "u": "https://www.biopharmadive.com/news/biotech-ipo-performance-tracker/587604/"
   }
  ],
  "q": [
@@ -175,5 +183,67 @@
   null
  ],
  "ma_pub_cash_share": 0.9,
- "ma_pub_note": "Public-target share of M&A value per year from William Blair's private-target totals (2024: $28B of $60B private, so 53% public; 2025: $34B of $147B, 77%; 2026 YTD: $58B of $167B, 65%), applied to each quarter; 3Q26 is exact ($27.1B public across 5 deals). Cash returned to public holders = 90% of public deal value (most biotech takeouts are all cash plus small CVRs); cross-checks: William Blair counted $22B returned by six public all-cash deals in 3Q25 (our estimate $21B) and ~$17B to institutional holders alone in 3Q26."
+ "ma_pub_note": "Public-target share of M&A value per year from William Blair's private-target totals (2024: $28B of $60B private, so 53% public; 2025: $34B of $147B, 77%; 2026 YTD: $58B of $167B, 65%), applied to each quarter; 3Q26 is exact ($27.1B public across 5 deals). Cash returned to public holders = 90% of public deal value (most biotech takeouts are all cash plus small CVRs); cross-checks: William Blair counted $22B returned by six public all-cash deals in 3Q25 (our estimate $21B) and ~$17B to institutional holders alone in 3Q26.",
+ "hist": [
+  {
+   "y": "2020",
+   "ipo": 15.0,
+   "ipo_n": 76,
+   "fo": 51.4,
+   "fo_n": 258,
+   "pipe": 2.9,
+   "pub": 100.6,
+   "pma": 22.0,
+   "vc": 28.2,
+   "est": [
+    "ipo"
+   ]
+  },
+  {
+   "y": "2021",
+   "ipo": 14.8,
+   "ipo_n": 88,
+   "fo": 26.5,
+   "fo_n": 221,
+   "pipe": 2.0,
+   "pub": 48.3,
+   "pma": 32.0,
+   "vc": 38.6,
+   "est": [
+    "ipo"
+   ]
+  },
+  {
+   "y": "2022",
+   "ipo": 1.3,
+   "ipo_n": 11,
+   "fo": 18.6,
+   "fo_n": 125,
+   "pipe": 2.9,
+   "pub": 72.0,
+   "pma": 15.9,
+   "vc": 24.1,
+   "est": [
+    "ipo",
+    "pub",
+    "pma"
+   ]
+  },
+  {
+   "y": "2023",
+   "ipo": 2.8,
+   "ipo_n": 12,
+   "fo": 20.7,
+   "fo_n": 129,
+   "pipe": 4.6,
+   "pub": 124.0,
+   "pma": 31.2,
+   "vc": 17.3,
+   "est": [
+    "pub",
+    "pma"
+   ]
+  }
+ ],
+ "hist_note": "2020\u20132023 are annual totals shown as a per-quarter average. Follow-ons include registered directs; PIPEs unregistered; venture = private rounds; M&A split public/private. Sources: William Blair Quarterly Rx (Q2 2022, Q3 2022, 2023 recap, Q1 2024) for follow-ons, RDs, PIPEs, venture, 2020\u201321 public/private M&A and 2023 IPO deals; BioPharma Dive for 2020\u201321 IPO proceeds (~$15B each). Estimates: 2022 IPO proceeds (~$1.3B from 11 IPOs), 2022 public/private split (H1 public $22.8B, Q3 ~$11B, Q4 mostly public incl. Amgen/Horizon), 2023 split (~80% public: Pfizer/Seagen, Karuna, ImmunoGen, Cerevel, Prometheus, Reata)."
 }
