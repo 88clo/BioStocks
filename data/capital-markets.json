@@ -15,12 +15,20 @@
    "u": "https://www.williamblair.com/~/media/Downloads/IB/2025/WilliamBlair-Biopharma-Quarterly-Review-Q3-2025.pdf"
   },
   {
-   "t": "William Blair Quarterly Rx: Q2 2022, Q3 2022, 2023 recap, Q1 2024 (2020\u20132023 history)",
+   "t": "William Blair Quarterly Rx: Q2 2022, Q3 2022, 2023 recap, Q1 2024 (2020–2023 history)",
    "u": "https://www.williamblair.com/~/media/Downloads/IB/2024/WilliamBlair-Biopharma-Quarterly-Review-Q4-2023.pdf"
   },
   {
-   "t": "BioPharma Dive IPO tracker (2020\u201321 IPO proceeds)",
+   "t": "BioPharma Dive IPO tracker (2020–21 IPO proceeds)",
    "u": "https://www.biopharmadive.com/news/biotech-ipo-performance-tracker/587604/"
+  },
+  {
+   "t": "J.P. Morgan, Q2 2026 Biopharma Licensing and Venture Report",
+   "u": "https://www.jpmorgan.com/content/dam/jpmorgan/documents/cb/insights/outlook/jpm-biopharma-deck-q2-2026-2.pdf"
+  },
+  {
+   "t": "William Blair, Quarterly Rx Q1 2026 (deal tables)",
+   "u": "https://www.williamblair.com/-/media/downloads/ib/2026/WilliamBlair-Biopharma-Quarterly-Review-Q1-2026.pdf"
   }
  ],
  "q": [
@@ -259,7 +267,7 @@
    "pma_n": 32
   }
  ],
- "hist_note": "2020\u20132023 are annual totals shown as a per-quarter average. Follow-ons include registered directs; PIPEs unregistered; venture = private rounds; M&A split public/private. Sources: William Blair Quarterly Rx (Q2 2022, Q3 2022, 2023 recap, Q1 2024) for follow-ons, RDs, PIPEs, venture, 2020\u201321 public/private M&A and 2023 IPO deals; BioPharma Dive for 2020\u201321 IPO proceeds (~$15B each). Estimates: 2022 IPO proceeds (~$1.3B from 11 IPOs), 2022 public/private split (H1 public $22.8B, Q3 ~$11B, Q4 mostly public incl. Amgen/Horizon), 2023 split (~80% public: Pfizer/Seagen, Karuna, ImmunoGen, Cerevel, Prometheus, Reata). Venture round counts from William Blair (2020 402, 2021 459, 2022 291, 2023 244); M&A counts: 2020\u201321 public/private from William Blair, 2022\u201323 split estimated from totals (55 and 64 deals). 2024\u201325 private M&A: 32 deals/$28B and 28/$34B; Q3 2026: 5 public deals (~$27.1B) and 10 private (~$11.7B).",
+ "hist_note": "2020–2023 are annual totals shown as a per-quarter average. Follow-ons include registered directs; PIPEs unregistered; venture = private rounds; M&A split public/private. Sources: William Blair Quarterly Rx (Q2 2022, Q3 2022, 2023 recap, Q1 2024) for follow-ons, RDs, PIPEs, venture, 2020–21 public/private M&A and 2023 IPO deals; BioPharma Dive for 2020–21 IPO proceeds (~$15B each). Estimates: 2022 IPO proceeds (~$1.3B from 11 IPOs), 2022 public/private split (H1 public $22.8B, Q3 ~$11B, Q4 mostly public incl. Amgen/Horizon), 2023 split (~80% public: Pfizer/Seagen, Karuna, ImmunoGen, Cerevel, Prometheus, Reata). Venture round counts from William Blair (2020 402, 2021 459, 2022 291, 2023 244); M&A counts: 2020–21 public/private from William Blair, 2022–23 split estimated from totals (55 and 64 deals). 2024–25 private M&A: 32 deals/$28B and 28/$34B; Q3 2026: 5 public deals (~$27.1B) and 10 private (~$11.7B).",
  "priv_n": [
   65,
   75,
@@ -291,5 +299,501 @@
    "pma": 10,
    "pma_usd": 11.7
   }
- }
+ },
+ "top_ma": {
+  "2020": {
+   "pub": [
+    [
+     "AstraZeneca",
+     "Alexion",
+     39.0
+    ],
+    [
+     "Gilead",
+     "Immunomedics",
+     21.0
+    ],
+    [
+     "BMS",
+     "MyoKardia",
+     13.1
+    ],
+    [
+     "Sanofi",
+     "Principia",
+     3.7
+    ]
+   ],
+   "pma": [
+    [
+     "Bayer",
+     "AskBio",
+     4.0
+    ],
+    [
+     "Merck",
+     "VelosBio",
+     2.75
+    ]
+   ]
+  },
+  "2021": {
+   "pub": [
+    [
+     "Merck",
+     "Acceleron",
+     11.5
+    ],
+    [
+     "Jazz",
+     "GW Pharma",
+     7.2
+    ],
+    [
+     "Pfizer",
+     "Arena",
+     6.7
+    ],
+    [
+     "Sanofi",
+     "Translate Bio",
+     3.2
+    ]
+   ],
+   "pma": [
+    [
+     "Amgen",
+     "Teneobio",
+     2.5
+    ],
+    [
+     "Lilly",
+     "Protomer",
+     1.0
+    ]
+   ]
+  },
+  "2022": {
+   "pub": [
+    [
+     "Amgen",
+     "Horizon",
+     27.8
+    ],
+    [
+     "Pfizer",
+     "Biohaven",
+     11.6
+    ],
+    [
+     "Pfizer",
+     "Global Blood",
+     5.4
+    ],
+    [
+     "BMS",
+     "Turning Point",
+     4.1
+    ]
+   ],
+   "pma": []
+  },
+  "2023": {
+   "pub": [
+    [
+     "Pfizer",
+     "Seagen",
+     43.0
+    ],
+    [
+     "BMS",
+     "Karuna",
+     14.0
+    ],
+    [
+     "Merck",
+     "Prometheus",
+     10.8
+    ],
+    [
+     "AbbVie",
+     "ImmunoGen",
+     10.1
+    ],
+    [
+     "AbbVie",
+     "Cerevel",
+     8.7
+    ]
+   ],
+   "pma": [
+    [
+     "Roche",
+     "Telavant",
+     7.1
+    ],
+    [
+     "Roche",
+     "Carmot",
+     2.7
+    ],
+    [
+     "Novo",
+     "Inversago",
+     1.075
+    ]
+   ]
+  },
+  "1Q24": {
+   "pub": [
+    [
+     "Gilead",
+     "CymaBay",
+     4.3
+    ],
+    [
+     "Novartis",
+     "MorphoSys",
+     2.9
+    ],
+    [
+     "AstraZeneca",
+     "Fusion",
+     2.4
+    ],
+    [
+     "J&J",
+     "Ambrx",
+     2.0
+    ]
+   ],
+   "pma": []
+  },
+  "2Q24": {
+   "pub": [
+    [
+     "Vertex",
+     "Alpine Immune",
+     4.9
+    ],
+    [
+     "Ono",
+     "Deciphera",
+     2.4
+    ]
+   ],
+   "pma": [
+    [
+     "Genmab",
+     "ProfoundBio",
+     1.8
+    ],
+    [
+     "Merck",
+     "EyeBio",
+     1.3
+    ],
+    [
+     "Biogen",
+     "HI-Bio",
+     1.15
+    ],
+    [
+     "J&J",
+     "Proteologix",
+     0.85
+    ]
+   ]
+  },
+  "3Q24": {
+   "pub": [
+    [
+     "Lilly",
+     "Morphic",
+     3.2
+    ]
+   ],
+   "pma": []
+  },
+  "4Q24": {
+   "pub": [
+    [
+     "Roche",
+     "Poseida",
+     1.5
+    ]
+   ],
+   "pma": [
+    [
+     "AbbVie",
+     "Aliada",
+     1.4
+    ]
+   ]
+  },
+  "1Q25": {
+   "pub": [
+    [
+     "J&J",
+     "Intra-Cellular",
+     14.6
+    ],
+    [
+     "Jazz",
+     "Chimerix",
+     0.935
+    ]
+   ],
+   "pma": [
+    [
+     "Lilly",
+     "Scorpion (PI3Kα)",
+     2.5
+    ],
+    [
+     "GSK",
+     "IDRx",
+     1.15
+    ],
+    [
+     "Novartis",
+     "Anthos",
+     0.925
+    ]
+   ]
+  },
+  "2Q25": {
+   "pub": [
+    [
+     "Sanofi",
+     "Blueprint",
+     9.5
+    ],
+    [
+     "Merck KGaA",
+     "SpringWorks",
+     3.9
+    ],
+    [
+     "Lilly",
+     "Verve",
+     1.0
+    ],
+    [
+     "Novartis",
+     "Regulus",
+     0.8
+    ],
+    [
+     "Supernus",
+     "Sage",
+     0.795
+    ]
+   ],
+   "pma": [
+    [
+     "AbbVie",
+     "Capstan",
+     2.1
+    ],
+    [
+     "Lilly",
+     "SiteOne",
+     1.0
+    ]
+   ]
+  },
+  "3Q25": {
+   "pub": [
+    [
+     "Merck",
+     "Verona",
+     10.0
+    ],
+    [
+     "Genmab",
+     "Merus",
+     8.0
+    ],
+    [
+     "Pfizer",
+     "Metsera (initial bid; $10B after Nov)",
+     4.9
+    ],
+    [
+     "Roche",
+     "89bio",
+     3.5
+    ],
+    [
+     "Novartis",
+     "Tourmaline",
+     1.4
+    ]
+   ],
+   "pma": [
+    [
+     "AbbVie",
+     "Gilgamesh (bretisilocin)",
+     1.2
+    ],
+    [
+     "Sanofi",
+     "Vicebio",
+     1.15
+    ]
+   ]
+  },
+  "4Q25": {
+   "pub": [
+    [
+     "Novartis",
+     "Avidity",
+     12.0
+    ],
+    [
+     "Merck",
+     "Cidara",
+     9.2
+    ],
+    [
+     "Novo",
+     "Akero",
+     5.2
+    ],
+    [
+     "Alkermes",
+     "Avadel",
+     2.1
+    ]
+   ],
+   "pma": [
+    [
+     "J&J",
+     "Halda",
+     3.05
+    ]
+   ]
+  },
+  "1Q26": {
+   "pub": [
+    [
+     "Gilead",
+     "Arcellx",
+     8.139
+    ],
+    [
+     "Lilly",
+     "Centessa",
+     7.8
+    ],
+    [
+     "Merck",
+     "Terns",
+     6.7
+    ],
+    [
+     "Biogen",
+     "Apellis",
+     6.146
+    ],
+    [
+     "Servier",
+     "Day One",
+     2.5
+    ]
+   ],
+   "pma": [
+    [
+     "Novartis",
+     "Synnovation (PI3Kα)",
+     3.0
+    ],
+    [
+     "Lilly",
+     "Orna",
+     2.4
+    ],
+    [
+     "Gilead",
+     "Ouro",
+     2.175
+    ],
+    [
+     "Novartis",
+     "Excellergy",
+     2.0
+    ]
+   ]
+  },
+  "2Q26": {
+   "pub": [
+    [
+     "AbbVie",
+     "Apogee",
+     10.9
+    ],
+    [
+     "GSK",
+     "Nuvalent",
+     10.6
+    ]
+   ],
+   "pma": [
+    [
+     "Lilly",
+     "Vaccine Company",
+     1.5
+    ]
+   ]
+  },
+  "3Q26": {
+   "pub": [
+    [
+     "Vertex",
+     "Crinetics",
+     10.0
+    ],
+    [
+     "Curium",
+     "Lantheus",
+     7.992
+    ],
+    [
+     "(not named in source)",
+     "",
+     3.8
+    ],
+    [
+     "(not named in source)",
+     "",
+     3.128
+    ]
+   ],
+   "pma": [
+    [
+     "(not named in source)",
+     "",
+     2.875
+    ],
+    [
+     "(not named in source)",
+     "",
+     2.35
+    ],
+    [
+     "(not named in source)",
+     "",
+     1.5
+    ]
+   ]
+  }
+ },
+ "pub_share": {
+  "2024": 0.4074074074074074,
+  "2025": 0.6363636363636364,
+  "1Q26": 0.4375,
+  "3Q26": 0.3333333333333333
+ },
+ "top_ma_note": "Top deals by announced total value, from William Blair (Q1 and Q3 2026 deal tables), J.P. Morgan's Q2 2026 report (Apogee, Nuvalent, Vaccine Company) and public announcements for earlier periods; not exhaustive. Average public/private M&A sizes are estimates: quarterly counts are split using each year's published public/private deal counts (2024: 22/32; 2025: 49/28; Q1 2026 tables 7/9; Q3 2026 5/10)."
 }
