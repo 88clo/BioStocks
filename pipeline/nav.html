@@ -79,12 +79,12 @@ body.n5-val #dcfwrap{max-height:none!important}
   var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var TABS=[
     {k:'today',l:'Today',lens:[{k:'today',l:'Today'},{k:'walk',l:'Walkthrough'}]},
-    {k:'invest',l:'Ideas and book',lens:[{k:'ideas',l:'Ideas'},{k:'book',l:'Book'},{k:'lessons',l:'Has it worked'}]},
+    {k:'invest',l:'Ideas and book',lens:[{k:'ideas',l:'Ideas'},{k:'pitch',l:'Pitch'},{k:'book',l:'Book'},{k:'lessons',l:'Has it worked'}]},
     {k:'ecm',l:'ECM',lens:[{k:'issuers',l:'Issuers and deals'},{k:'liquidity',l:'Financing window'},{k:'investors',l:'Specialist funds'}]},
     {k:'research',l:'Research',lens:[{k:'areas',l:'Areas'},{k:'co',l:'Companies'},{k:'next',l:'Calendar'}]}
   ];
   var LEGACY=[['brief','Old brief: the three questions'],['track','Track record by group (2025-26)'],['north','North star'],['top20','Top-20 table (old layout)'],['audit','Ranking audit'],['table','All fields table'],['dcf','DCF model and assumptions'],['map','Value vs momentum (per company)'],['crowd','Holders and analysts by company'],['sh','Holders by fund'],['returns','Company returns 1M–36M'],['cal','Catalyst calendar grid'],['flow','Raise and IPO lists'],['ipo','IPO detail'],['gaps','Value gaps lists'],['ta','Area notes (TA summary)'],['parked','Parked names'],['port','Portfolio editor'],['board','Return tiles']];
-  var BRF={today:1,walk:1,ideas:1,brief:1,book:1,bt:1,top20:1,pm:1,audit:1,lessons:1,track:1,flow:1,gaps:1,co:1,areas:1,next:1,north:1,investors:1,liquidity:1,issuers:1}, MAIN={table:1,parked:1,crowd:1,sh:1,board:1,returns:1,cal:1,ipo:1,port:1,map:1,dcf:1};
+  var BRF={today:1,walk:1,ideas:1,pitch:1,brief:1,book:1,bt:1,top20:1,pm:1,audit:1,lessons:1,track:1,flow:1,gaps:1,co:1,areas:1,next:1,north:1,investors:1,liquidity:1,issuers:1}, MAIN={table:1,parked:1,crowd:1,sh:1,board:1,returns:1,cal:1,ipo:1,port:1,map:1,dcf:1};
   var mode={brief:'brief'};
   var last={};TABS.forEach(function(t){last[t.k]=t.lens[0].k;});
   var cur={tab:'today',lens:'today'};

@@ -34,7 +34,7 @@
   "MLYS": {
    "th_view": "Long into the Dec 22 PDUFA: lorundrostat has two positive pivotals (placebo-adjusted SBP −9.1 mmHg in Launch-HTN, −7.9 mmHg in Advance-HTN) on top of background therapy.",
    "th_miss": "At {cap} with {cash} of cash, the price implies ~{imp} odds of reaching a $2.8B peak; we use {ours}. The debate is not approval but uptake as the #2 aldosterone synthase inhibitor behind AstraZeneca's baxdrostat, and we think a large resistant-hypertension market fits two drugs.",
-   "th_cat": "FDA decision Dec 22 2026. We are wrong on the long if the label carries a hyperkalemia restriction tighter than baxdrostat's or if payers require step-through after MRAs.",
+   "th_cat": "FDA decision Dec 22 2026, then launch metrics and AstraZeneca's Baxfendy sales as the class read-across. We are wrong if the label restricts use for potassium, or if Baxfendy sales stay flat through mid-2027.",
    "ceo_notes": [
     {
      "cat": "moves",
@@ -464,8 +464,8 @@
    "th_cat": "IMVT-1402 Graves' and MG registrational readouts (2027). We would cover if IMVT-1402 shows euthyroid rates near batoclimab's ~76% with a clean lipid and albumin profile."
   },
   "SMMT": {
-   "th_view": "Short: FDA rejected ivonescimab in EGFR-mutant NSCLC (Nov 13 CRL) because HARMONi missed overall survival (HR 0.79, not significant), yet the company is still worth {cap}.",
-   "th_cat": "HARMONi-3 first-line NSCLC final PFS (squamous cohort) and OS data. We would cover if HARMONi-3 shows a significant survival benefit in a Western-weighted population."
+   "th_view": "Short: the FDA rejected ivonescimab (Nov 13) for a survival miss and China-heavy data, and asked for a new global trial; the US case now rests on HARMONi-3, yet the company is still worth {cap}.",
+   "th_cat": "HARMONi-3 squamous primary progression analysis with an early survival look (~YE2026), non-squamous in 1H 2027. We would cover if squamous shows a survival hazard ratio of 0.75 or better in a Western-weighted population."
   },
   "TGTX": {
    "th_view": "Short: BRIUMVI guidance is ~$925M of revenue, but at {cap} the market pays for roughly three times our modelled sales in a crowded anti-CD20 MS market.",

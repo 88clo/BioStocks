@@ -1,0 +1,405 @@
+{
+ "asof": "2026-11-30",
+ "prices_asof": "2026-11-27",
+ "about": "Hand-written pitch and sector view (Nov 30 2026). Live numbers (price, cap, cash, odds, the model's scenario values) are read from the dashboard at render time; the hand-written scenarios, facts and dates below are sourced and dated. Re-verify before use: refresh after each catalyst. SMMT cash includes AstraZeneca's $2B investment completed Oct 5 2026.",
+ "color": "Biotech is a two-speed market. The XBI nearly doubled into August and has gone sideways since; underneath, companies above $5B are flat to up over three months while those under $300M are down by a third. Money is still there for proof: equity issuance is on track for its second-best year since 2004 and buyers took post-data raises at market. What changed is the bar: readouts disappointed, fewer public companies were bought in Q3, the FDA has no permanent commissioner and Congress flipped. My positioning follows that split: long de-risked assets the size sell-off threw out, short early or regulator-exposed stories still priced as if they have already worked.",
+ "trends": [
+  {
+   "k": "size",
+   "h": "A two-speed market: proof and size are paid, early small caps are not",
+   "pts": [
+    "The XBI nearly doubled to about $170 by August 2026, then traded sideways and lower; BioPharma Dive (Oct 9) puts it down to disappointing readouts, higher rates, midterm worries and fewer public takeovers.",
+    "{LIVE:size}",
+    "Approved and revenue-generating names held up far better than early-stage ones ({LIVE:stage})."
+   ],
+   "so": "Own de-risked mid caps priced below one year of peak sales; be careful shorting them. Short early stories priced as if the data were already in. Expect more forced raises below $300M.",
+   "src": [
+    [
+     "BioPharma Dive, Oct 9 2026",
+     "https://www.biopharmadive.com/news/biotech-charts-xbi-private-public-merger-acquisition-deals/832398/"
+    ]
+   ]
+  },
+  {
+   "k": "capital",
+   "h": "Capital is plentiful, for companies with data",
+   "pts": [
+    "North American biomed equity and equity-linked issuance reached $70.5B in 2026 by Nov 11, the second-highest year since at least 2004; IPOs nearly quadrupled to $10B and follow-ons rose 35% to $40.3B (Dealogic via Mergermarket).",
+    "Post-data raises clear at market: Kymera sold $1.5B the day after its STAT6 pill data; Sellas raised $150M at a 28% discount right after Phase 3 survival data and then lagged.",
+    "{LIVE:deals}"
+   ],
+   "so": "A raise after a win is a sign of strength, not a short signal; the dilution risk sits in names without data and less than a year of cash.",
+   "src": [
+    [
+     "Mergermarket, Nov 2026",
+     "https://ionanalytics.com/insights/mergermarket/biotech-ipo-window-stays-open-as-issuance-nears-record/"
+    ]
+   ]
+  },
+  {
+   "k": "mna",
+   "h": "M&A is the floor, but public targets got scarcer in Q3",
+   "pts": [
+    "Biopharma M&A reached $173B in Q1–Q3 2026, more than all of 2025; Q3 fell to $42.1B in 30 deals from $80.7B in Q2.",
+    "Buyers are going private: 26 private biotechs were bought for $50M+ guaranteed this year vs 21 public ones, and the median startup deal rose to $1B.",
+    "{LIVE:mna}"
+   ],
+   "so": "A return of public takeovers (historically after the slow summer, and around JPM in January) is the upside catalyst for profitable mid caps and late-stage assets.",
+   "src": [
+    [
+     "GEN Stockwatch",
+     "https://www.genengnews.com/topics/translational-medicine/stockwatch-investment-banker-talks-u-s-chinese-deals-ipos-and-a-tough-climate-for-startups-seeking-capital/"
+    ],
+    [
+     "BioPharma Dive, Oct 9 2026",
+     "https://www.biopharmadive.com/news/biotech-charts-xbi-private-public-merger-acquisition-deals/832398/"
+    ]
+   ]
+  },
+  {
+   "k": "policy",
+   "h": "Washington: no permanent FDA chief and a divided government",
+   "pts": [
+    "Commissioner Makary resigned in May; the White House pulled Heidi Overton's nomination on Nov 17, the day before her committee vote, leaving acting commissioner Kyle Diamantas in charge.",
+    "Republicans lost both chambers in the November midterms, so confirming a commissioner and drug-pricing policy now run through a Democratic Congress.",
+    "The FDA is tougher on China-heavy data: Summit's rejection noted 93% of HARMONi's progression events came from patients in China and asked for a new global trial."
+   ],
+   "so": "Price more review-timing risk into PDUFA trades and discount packages that rest on ex-US data; keep an eye on pricing bills in the new Congress.",
+   "src": [
+    [
+     "BioPharma Dive, Nov 2026",
+     "https://www.biopharmadive.com/news/white-house-withdraw-heidi-overton-fda-commissioner-nomination/874961/"
+    ],
+    [
+     "Pharmaceutical Commerce, Nov 18 2026",
+     "https://www.pharmaceuticalcommerce.com/view/trump-pulls-overton-s-fda-nomination-ahead-of-senate-help-vote"
+    ],
+    [
+     "Fierce Biotech on the Summit CRL",
+     "https://www.fiercebiotech.com/pharma/fdas-complete-response-letter-summit-ivonescimab-cites-china-heavy-data-beyond-survival-miss"
+    ]
+   ]
+  },
+  {
+   "k": "china",
+   "h": "China is now the early-stage R&D engine, and the politics are catching up",
+   "pts": [
+    "Big pharma keeps licensing Chinese assets (100+ deals since the start of 2025, per BioPharma Dive); non-M&A deal value was $224.9B in the first nine months, up 5%.",
+    "Washington is reacting (Treasury scrutiny, the proposed COINS Act), and the FDA wants global data before approving China-developed drugs."
+   ],
+   "so": "Western biotechs face cheaper China-sourced competitors in crowded targets; in-licensed assets are worth less until a global trial reads out.",
+   "src": [
+    [
+     "BioPharma Dive",
+     "https://www.biopharmadive.com/news/biotech-charts-gsk-china-electra-ipo-scholar-rock/830514/"
+    ],
+    [
+     "BioWorld",
+     "https://www.bioworld.com/topics/86-bioworld-asia"
+    ]
+   ]
+  },
+  {
+   "k": "science",
+   "h": "What the data are rewarding: pills that match injectables, RAS, one-time cures",
+   "pts": [
+    "Worked: Kymera's once-daily STAT6 pill hit every Phase 2b eczema endpoint near injectable levels; Erasca's pan-RAS glue showed a 69% response rate in late-line G12D/V pancreatic cancer (13 patients); the first in vivo CRISPR therapy (lonvo-z) has a Mar 10 decision.",
+    "Failed: PD-1×VEGF in the US (Summit's rejection), add-ons to chemo in pancreatic cancer (Arcus stopped PRISM-1), lupus (Zenas missed its primary endpoint)."
+   ],
+   "so": "Reward convenience and mechanism proof; be skeptical of a new mechanism in a crowded disease until a randomized readout.",
+   "src": []
+  }
+ ],
+ "pitches": [
+  {
+   "t": "NTLA",
+   "side": "L",
+   "one": "The first in vivo CRISPR drug is three months from approval at an enterprise value under $1B.",
+   "why": [
+    "Phase 3 HAELO cut hereditary angioedema attacks 87% vs placebo; 62% of patients were attack-free and off all HAE therapy for six months after a single dose (NEJM).",
+    "Priority review, PDUFA Mar 10 2027, and the FDA plans no advisory committee. The field force is deployed for a Q1 launch.",
+    "About $615M of cash plus an OrbiMed term loan of up to $400M funds the company into 2028 without equity; the ATTR program (nex-z, Phase 3) comes free."
+   ],
+   "variant": "The market is pricing launch-funding fear and gene-editing skepticism: the price implies roughly a one-in-four chance of a $4B outcome. We think approval is very likely and a one-time option will take share from lifelong injections in a $3–4B prophylaxis market.",
+   "scen": [
+    {
+     "l": "Bull",
+     "px": 30,
+     "p": 0.35,
+     "b": "approval and a fast launch (500+ patients a year): close to our model's success value"
+    },
+    {
+     "l": "Base",
+     "px": 18,
+     "p": 0.5,
+     "b": "approval, slow first year as payers work out paying once for a cure"
+    },
+    {
+     "l": "Bear",
+     "px": 4,
+     "p": 0.15,
+     "b": "rejection or a safety label; cash of about $4 a share"
+    }
+   ],
+   "cats": [
+    [
+     "Mar 10 2027",
+     "FDA decision on lonvo-z"
+    ],
+    [
+     "1H 2027",
+     "First launch metrics: patient starts, payer coverage, price"
+    ],
+    [
+     "2027",
+     "Nex-z Phase 3 (MAGNITUDE-2) progress"
+    ]
+   ],
+   "risks": [
+    "A safety signal from the liver-directed editing class (the earlier nex-z hold) colours the label or uptake.",
+    "One-time pricing (likely $2M+) slows payer approvals more than we assume.",
+    "A launch that needs equity before revenue arrives."
+   ],
+   "change": "Cut on a rejection, a label requiring long-term follow-up that slows starts, or fewer than ~100 patient starts in the first two quarters.",
+   "size": "Full position; the approval binary is high-odds, so add into weakness before Mar 10.",
+   "src": [
+    [
+     "HCPLive: priority review, HAELO data",
+     "https://www.hcplive.com/view/lonvo-z-bla-accepted-fda-priority-review-hae"
+    ],
+    [
+     "Intellia Q3 2026 results",
+     "https://finviz.com/news/416921/intellia-therapeutics-announces-third-quarter-2026-financial-results-and-business-updates"
+    ]
+   ]
+  },
+  {
+   "t": "MLYS",
+   "side": "L",
+   "one": "Two positive Phase 3s and a Dec 22 approval decision at an enterprise value under $1B: the market has priced the class as a failure.",
+   "why": [
+    "Lorundrostat cut systolic pressure 9.1 mmHg vs placebo in Launch-HTN and 7.9 mmHg in Advance-HTN on top of background drugs; the NDA was accepted with a Dec 22 2026 PDUFA.",
+    "The stock is down about 60% this year, to roughly 2x its ~$625M of cash, because AstraZeneca's first-in-class Baxfendy (approved May 18) has launched slowly: ~1,400 patient starts by the end of Q2.",
+    "About 23M Americans remain uncontrolled on two or more blood-pressure drugs; a slow first year for a primary-care drug says more about access and sampling than about demand."
+   ],
+   "variant": "The market treats the slow Baxfendy start as a verdict on the class. We think the class ramps like other primary-care drugs, slowly then steadily, and two companies promoting the mechanism grow it faster. Approval removes the binary; partnering or a takeout is the upside path.",
+   "scen": [
+    {
+     "l": "Bull",
+     "px": 38,
+     "p": 0.3,
+     "b": "clean label, class builds through 2027, partnership: near our model's success value"
+    },
+    {
+     "l": "Base",
+     "px": 24,
+     "p": 0.5,
+     "b": "approval and a Baxfendy-like slow ramp"
+    },
+    {
+     "l": "Bear",
+     "px": 8,
+     "p": 0.2,
+     "b": "rejection or a hyperkalemia-restricted label; cash of about $7 a share"
+    }
+   ],
+   "cats": [
+    [
+     "Dec 22 2026",
+     "FDA decision on lorundrostat"
+    ],
+    [
+     "Q1 2027",
+     "Launch, payer coverage and first prescriptions"
+    ],
+    [
+     "2027",
+     "Baxfendy quarterly sales (AstraZeneca) as the class read-across"
+    ]
+   ],
+   "risks": [
+    "The class is simply slow: Baxfendy stays small through 2027 and Mineralys burns cash into a raise.",
+    "A potassium (hyperkalemia) warning that limits use with ACE inhibitors or ARBs.",
+    "AstraZeneca out-contracts a single-product company with payers."
+   ],
+   "change": "Cut on a restrictive label, or if Baxfendy's quarterly sales stay flat through mid-2027.",
+   "size": "Half position into Dec 22 (cheap, but the debate is the launch, not the approval); add on launch evidence.",
+   "src": [
+    [
+     "Mineralys NDA acceptance (PDUFA Dec 22)",
+     "https://www.barchart.com/story/news/649648/mineralys-therapeutics-announces-fda-acceptance-of-nda-for-lorundrostat-for-treatment-of-adults-with-hypertension-and-topline-explore-osa-trial-results"
+    ],
+    [
+     "AstraZeneca: Baxfendy approval",
+     "https://www.astrazeneca.com/media-centre/press-releases/2026/Baxdrostat-MNR-2026.html"
+    ],
+    [
+     "Veeva launch tracker Q2 2026 (Baxfendy starts)",
+     "https://www.veeva.com/wp-content/uploads/2026/08/Compass-Prescriber-National-Q2-Report-One-Pager.pdf"
+    ],
+    [
+     "MLYS drop on rival launch",
+     "https://koalagains.com/daily-top-movers/top-losers/details/1e7a5a0b-7d95-4e1a-8ed9-e49ed9c351bc"
+    ]
+   ]
+  },
+  {
+   "t": "ABSI",
+   "side": "S",
+   "one": "A $1.6B company with no human efficacy data, reading out a hair-loss test at 13 weeks, which is too early for hair to show it.",
+   "why": [
+    "ABS-201 has only single-dose safety and a ~65-day half-life from 32 healthy adults; the 13-week interim in pattern hair loss is due in December, full 26-week data in early 2027.",
+    "Hair grows in slow cycles: approved drugs (finasteride, minoxidil) are judged at about six months, so a 13-week read is likely to be small or ambiguous.",
+    "The price implies roughly 80%+ odds of success for a new mechanism (prolactin receptor) in a cash-pay market where cheap generics and oral minoxidil set the bar."
+   ],
+   "variant": "The market pays for the AI-design story and Lilly's $40M stake. We think the first look disappoints on size of effect even if the drug works, and the stock re-rates toward cash plus platform value.",
+   "scen": [
+    {
+     "l": "Our case",
+     "px": 4,
+     "p": 0.55,
+     "b": "a small or noisy 13-week effect; value falls toward platform plus cash"
+    },
+    {
+     "l": "Muddle",
+     "px": 8,
+     "p": 0.25,
+     "b": "a trend that needs the 26-week data"
+    },
+    {
+     "l": "Against us",
+     "px": 16,
+     "p": 0.2,
+     "b": "a clear hair-count gain at 13 weeks"
+    }
+   ],
+   "cats": [
+    [
+     "Dec 2026",
+     "13-week interim in pattern hair loss"
+    ],
+    [
+     "Early 2027",
+     "26-week data"
+    ],
+    [
+     "2H 2027",
+     "Endometriosis Phase 2 interim"
+    ]
+   ],
+   "risks": [
+    "A strong early signal (at least 20% better hair counts than placebo) would squeeze a crowded short.",
+    "Lilly's involvement invites takeover talk.",
+    "Borrow cost and short interest in a popular AI name."
+   ],
+   "change": "Cover if the 13-week hair-count gain beats placebo by 20% or more.",
+   "size": "Small, event-driven short (or put spreads) into the December readout; reassess after the data.",
+   "src": [
+    [
+     "Absci Q3 2026 update (December interim)",
+     "https://finviz.com/news/421520/absci-reports-business-updates-and-third-quarter-2026-financial-and-operating-results"
+    ],
+    [
+     "Absci Phase 1 interim (safety, half-life)",
+     "https://investors.absci.com/news-releases/news-release-details/absci-announces-positive-interim-phase-1-data-headlinetm-trial"
+    ],
+    [
+     "Absci Q2 2026 ($100M raise, $40M from Lilly)",
+     "https://www.barchart.com/story/news/3788050/absci-reports-business-updates-and-second-quarter-2026-financial-and-operating-results"
+    ]
+   ]
+  },
+  {
+   "t": "SMMT",
+   "side": "S",
+   "one": "About $7B of enterprise value for a drug the FDA just rejected, whose US case now rests on one global trial.",
+   "why": [
+    "The FDA rejected ivonescimab in EGFR-mutant lung cancer on Nov 13: overall survival missed, 93% of progression events came from China, and it asked for a new global trial for that use.",
+    "HARMONi-3 (first-line lung cancer vs Keytruda plus chemo) is now the whole US case: its interim progression analysis in May did not stop the trial early (the stock fell 26%); the squamous primary analysis is due around year-end, non-squamous in 1H 2027.",
+    "At ~$10.6 a share Summit is worth about $9.6B fully diluted against ~$2.6B of cash after AstraZeneca's $2B investment; big-pharma-backed PD-1×VEGF rivals (BMS–BioNTech, Pfizer–3SBio) are closing in."
+   ],
+   "variant": "Bulls point to five positive Phase 3s (mostly Akeso's, in China) and AstraZeneca's $18.36 entry price. We think the FDA has made China-led data close to unusable for approval, so the earliest US launch is 2028+, into a crowded class.",
+   "scen": [
+    {
+     "l": "Our case",
+     "px": 5,
+     "p": 0.4,
+     "b": "squamous result modest, no survival trend: cash plus a delayed, contested asset"
+    },
+    {
+     "l": "Muddle",
+     "px": 9,
+     "p": 0.4,
+     "b": "a progression win with immature survival; the FDA's survival bar keeps a US filing in 2028"
+    },
+    {
+     "l": "Against us",
+     "px": 20,
+     "p": 0.2,
+     "b": "progression and survival win vs Keytruda; AstraZeneca takeout talk"
+    }
+   ],
+   "cats": [
+    [
+     "Q4 2026",
+     "HARMONi-3 squamous progression analysis, early survival look"
+    ],
+    [
+     "1H 2027",
+     "HARMONi-3 non-squamous; second survival interim"
+    ],
+    [
+     "2027",
+     "Rival PD-1×VEGF readouts (BMS–BioNTech, Pfizer)"
+    ]
+   ],
+   "risks": [
+    "This is the key risk: Akeso's HARMONi-6 in Chinese squamous patients showed a survival benefit (HR 0.66), so HARMONi-3 squamous can win.",
+    "AstraZeneca owns ~12% and could bid.",
+    "Very high retail ownership makes squeezes violent."
+   ],
+   "change": "Cover if HARMONi-3 squamous shows a survival hazard ratio of 0.75 or better in a Western-weighted population.",
+   "size": "The weakest of the four before the readout (weighted only about −10%): half size or put spreads into the squamous result; add if it is progression-only, cover on a survival win.",
+   "src": [
+    [
+     "Fierce Biotech on the CRL",
+     "https://www.fiercebiotech.com/pharma/fdas-complete-response-letter-summit-ivonescimab-cites-china-heavy-data-beyond-survival-miss"
+    ],
+    [
+     "Summit Q3 2026 8-K (cash, HARMONi-3 timing)",
+     "https://www.sec.gov/Archives/edgar/data/0001599298/000159929826000088/a2026_prx1105xq32026earn.htm"
+    ],
+    [
+     "AstraZeneca $2B investment at $18.36",
+     "https://www.sec.gov/Archives/edgar/data/0001599298/000119312526405776/d178892dex991.htm"
+    ],
+    [
+     "BioSpace: HARMONi-3 interim",
+     "https://www.biospace.com/drug-development/summit-shares-descend-as-pd-1-vegf-asset-misses-early-survival-mark"
+    ]
+   ]
+  }
+ ],
+ "bench": {
+  "L": [
+   [
+    "IMNM",
+    "Desmoid approval (Apr 28 PDUFA) with better trial numbers than the incumbent; but Parabilis's 72% response-rate rival is coming."
+   ],
+   [
+    "XENE",
+    "Epilepsy NDA filed on strong Phase 3 (−42.7% placebo-adjusted); psychiatry pause already in the price."
+   ]
+  ],
+  "S": [
+   [
+    "TRAX",
+    "$2.1B with ~$156M cash: a raise is coming, and a competitor on the same target is a year ahead."
+   ],
+   [
+    "LYCA",
+    "October IPO at $1.8B on healthy-volunteer data; lock-up expiry adds supply in 2027."
+   ]
+  ]
+ }
+}

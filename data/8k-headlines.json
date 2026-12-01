@@ -16,8 +16,8 @@
   "w": 2
  },
  "https://www.sec.gov/Archives/edgar/data/1815442/000119312526476205/d94169dex991.htm": {
-  "h": "Raised equity the day after its Phase 2b win: selling into strength, not distress",
-  "w": 2
+  "h": "Raised $1.5B (plus $225M option) the day after its Phase 2b win: selling into strength, not distress",
+  "w": 3
  },
  "https://www.sec.gov/Archives/edgar/data/1104506/000114036126045364/ef20086426_ex99-1.htm": {
   "h": "Sanofi buys Insmed for $175 a share ($41B cash): a big respiratory takeover that returns cash to specialists",
@@ -110,5 +110,85 @@
  "https://www.sec.gov/Archives/edgar/data/1583648/000119312526467823/pvla-ex99_1.htm": {
   "h": "Posted a corporate presentation",
   "w": 1
+ },
+ "https://www.sec.gov/Archives/edgar/data/1953926/000110465926132606/tm2630810d1_ex99-1.htm": {
+  "h": "Negative: obexelimab missed the primary endpoint (BICLA) in Phase 2 lupus; only a biomarker-positive half showed benefit, on a secondary measure",
+  "w": 3
+ },
+ "https://www.sec.gov/Archives/edgar/data/1783183/000119312526480842/d195830d8k.htm": {
+  "h": "Positive: Voquezna hit primary and key secondary endpoints in Phase 2 eosinophilic esophagitis (37.5% vs 6.8% histologic response), a new label for an approved pill",
+  "w": 3
+ },
+ "https://www.sec.gov/Archives/edgar/data/1613780/000119312526480744/d149498dex991.htm": {
+  "h": "Positive, on schedule: FDA accepted the Viaskin peanut patch BLA for ages 4\u20137; standard review, decision Sep 29 2027",
+  "w": 3
+ },
+ "https://www.sec.gov/Archives/edgar/data/1721484/000121390026124573/ea0313755-8k_longeveron.htm": {
+  "h": "Routine: new CEO Paul Lehr joins the board",
+  "w": 1
+ },
+ "https://www.sec.gov/Archives/edgar/data/1213037/000149315226054461/form8-k.htm": {
+  "h": "Warning: stock below $1 for 30 days; Nasdaq gives until May 24 2027 to regain compliance (reverse split likely)",
+  "w": 2
+ },
+ "https://www.sec.gov/Archives/edgar/data/1372299/000162828026075968/ocgn-20261119.htm": {
+  "h": "Warning: stock below $1 for 30 days; Nasdaq gives until May 18 2027 to regain compliance",
+  "w": 2
+ },
+ "https://www.sec.gov/Archives/edgar/data/1826457/000119312526478493/d69962d8k.htm": {
+  "h": "Neutral: ended its Jefferies at-the-market program (sold $24M through it); no new raise announced",
+  "w": 2
+ },
+ "https://www.sec.gov/Archives/edgar/data/1593899/000119312526478520/d908486d8k.htm": {
+  "h": "Routine: signed a Boston office lease (9,500 sq ft from Jan 2027)",
+  "w": 1
+ },
+ "https://www.sec.gov/Archives/edgar/data/1781174/000119312526478591/acrv-20261120.htm": {
+  "h": "Watch: CFO Adam Levy leaves Dec 16 for another job, days after early ACR-2316 data; no disagreement cited",
+  "w": 2
+ },
+ "https://www.sec.gov/Archives/edgar/data/1438533/000143853326000081/tvtx-20261123.htm": {
+  "h": "Routine: terms for the previously announced retirement of the research chief (Feb 2027)",
+  "w": 1
+ },
+ "https://www.sec.gov/Archives/edgar/data/1638097/000117891326005345/zk2636467.htm": {
+  "h": "Routine: shareholders approved a larger stock plan tied to the July 2026 financing",
+  "w": 1
+ },
+ "https://www.sec.gov/Archives/edgar/data/1401040/000143774926038185/dmtp20261124_8k.htm": {
+  "h": "Raised $86M at $8.00 (10.75M shares, Cantor/UBS) to fund DM199 in preeclampsia",
+  "w": 3
+ },
+ "https://www.sec.gov/Archives/edgar/data/1613780/000119312526475609/d165546d8k.htm": {
+  "h": "Routine: performance share awards for the CFO, CMO and commercial chief",
+  "w": 1
+ },
+ "https://www.sec.gov/Archives/edgar/data/1658551/000119312526475608/d159212d8k.htm": {
+  "h": "Launch prep: signed a long-term commercial supply deal for avexitide with PolyPeptide, with minimum purchases from 2028",
+  "w": 2
+ },
+ "https://www.sec.gov/Archives/edgar/data/1721484/000121390026123218/ea0313290-8k_longeveron.htm": {
+  "h": "Negative: cut 60% of staff including the CEO while reviewing strategic options; cash conservation mode",
+  "w": 3
+ },
+ "https://www.sec.gov/Archives/edgar/data/898437/000117184326007649/f8k_112326.htm": {
+  "h": "Small positive: authorized a $5M share buyback",
+  "w": 2
+ },
+ "https://www.sec.gov/Archives/edgar/data/1098972/000119312526472422/agen-20261123.htm": {
+  "h": "Routine: lead director Thomas Harrison died; committee seats reassigned",
+  "w": 1
+ },
+ "https://www.sec.gov/Archives/edgar/data/1347178/000162828026075166/vnda-20261116.htm": {
+  "h": "Positive: settled the Hetlioz LQ patent suit; generic entry licensed only from Q1 2040, which protects the franchise",
+  "w": 3
+ },
+ "https://www.sec.gov/Archives/edgar/data/1761918/000119312526469283/eras-20261120.htm": {
+  "h": "Positive: pan-RAS glue ERAS-0015 showed a 69% response rate in late-line G12D/V pancreatic cancer (n=13); Phase 3 pulled forward to 1H27",
+  "w": 3
+ },
+ "https://www.sec.gov/Archives/edgar/data/1738021/000117184326007621/f8k_111926.htm": {
+  "h": "Warning: stock below $1 for 30 days; Nasdaq gives until May 18 2027 to regain compliance",
+  "w": 2
  }
 }

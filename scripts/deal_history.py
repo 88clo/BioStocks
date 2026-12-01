@@ -178,6 +178,9 @@ def main():
         OVR = json.load(open(root / "data/deal-overrides.json"))["amt"]
         for x in rows:
             if not x.get("amt") and OVR.get(x["t"] + "|" + x["date"]): x["amt"] = OVR[x["t"] + "|" + x["date"]]
+        FIX = json.load(open(root / "data/deal-overrides.json")).get("fix", {})  # parser misreads, checked against the 424B5
+        for x in rows:
+            if FIX.get(x["t"] + "|" + x["date"]): x["amt"] = FIX[x["t"] + "|" + x["date"]]
     except Exception: pass
     json.dump({"built": dt.date.today().isoformat(), "since": SINCE, "n": len(rows), "stats": G, "rows": sorted(rows, key=lambda x: x["date"], reverse=True)},
               open(root / "data/deal-history.json", "w"), separators=(",", ":"))
