@@ -76,3 +76,14 @@ for t, pc, why in [('SNDX', 0.75, 'Launch odds raised: seven straight quarters o
     for r in D:
         if r['ticker'] == t: r['pos_comm'] = pc; r['review_note'] = why
 json.dump(D, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
+# Dec 1 07:30 follow-up: corrections after re-checking Q3 prints
+D = json.load(open(P))
+for r in D:
+    t = r['ticker']
+    if t == 'KURA':
+        r['pos_comm'] = 0.65; r['review_note'] = 'Correction: Komzifti held the majority of new menin-class starts in R/R NPM1 AML in Q3 ($13.9M, +53% q/q); Revuforj is larger overall because of KMT2A. EV is about $300M.'
+    if t == 'SMMT':
+        r['pos'] = 0.55; r['review_note'] = 'Odds raised to 55%: HARMONi-6 (HR 0.60 vs a PD-1 + chemo) and the Western OS trend (HR 0.76) make a squamous PFS win more likely than not; FDA still wants survival, so approval is 2028+.'
+    if t == 'ASND':
+        r['no_short'] = 'profitable grower (Q3 product revenue EUR366M, +89%); $18B prices roughly EUR3.5B of 2030 sales vs the EUR5B target: full, not a short'
+json.dump(D, open(P, 'w'), ensure_ascii=False, separators=(',', ':'))
