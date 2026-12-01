@@ -29,6 +29,10 @@
   {
    "t": "William Blair, Quarterly Rx Q1 2026 (deal tables)",
    "u": "https://www.williamblair.com/-/media/downloads/ib/2026/WilliamBlair-Biopharma-Quarterly-Review-Q1-2026.pdf"
+  },
+  {
+   "t": "XBI annual total returns 2020–2023 (Yahoo Finance performance page); quarters from our daily XBI prices",
+   "u": "https://uk.finance.yahoo.com/quote/XBI/performance"
   }
  ],
  "q": [
@@ -208,7 +212,8 @@
    ],
    "vc_n": 402,
    "pub_n": 19,
-   "pma_n": 30
+   "pma_n": 30,
+   "xbi": 0.4833
   },
   {
    "y": "2021",
@@ -225,7 +230,8 @@
    ],
    "vc_n": 459,
    "pub_n": 13,
-   "pma_n": 33
+   "pma_n": 33,
+   "xbi": -0.2045
   },
   {
    "y": "2022",
@@ -245,7 +251,8 @@
    ],
    "vc_n": 291,
    "pub_n": 30,
-   "pma_n": 25
+   "pma_n": 25,
+   "xbi": -0.2587
   },
   {
    "y": "2023",
@@ -264,7 +271,8 @@
    ],
    "vc_n": 244,
    "pub_n": 32,
-   "pma_n": 32
+   "pma_n": 32,
+   "xbi": 0.076
   }
  ],
  "hist_note": "2020–2023 are annual totals shown as a per-quarter average. Follow-ons include registered directs; PIPEs unregistered; venture = private rounds; M&A split public/private. Sources: William Blair Quarterly Rx (Q2 2022, Q3 2022, 2023 recap, Q1 2024) for follow-ons, RDs, PIPEs, venture, 2020–21 public/private M&A and 2023 IPO deals; BioPharma Dive for 2020–21 IPO proceeds (~$15B each). Estimates: 2022 IPO proceeds (~$1.3B from 11 IPOs), 2022 public/private split (H1 public $22.8B, Q3 ~$11B, Q4 mostly public incl. Amgen/Horizon), 2023 split (~80% public: Pfizer/Seagen, Karuna, ImmunoGen, Cerevel, Prometheus, Reata). Venture round counts from William Blair (2020 402, 2021 459, 2022 291, 2023 244); M&A counts: 2020–21 public/private from William Blair, 2022–23 split estimated from totals (55 and 64 deals). 2024–25 private M&A: 32 deals/$28B and 28/$34B; Q3 2026: 5 public deals (~$27.1B) and 10 private (~$11.7B).",
@@ -795,5 +803,20 @@
   "1Q26": 0.4375,
   "3Q26": 0.3333333333333333
  },
- "top_ma_note": "Top deals by announced total value, from William Blair (Q1 and Q3 2026 deal tables), J.P. Morgan's Q2 2026 report (Apogee, Nuvalent, Vaccine Company) and public announcements for earlier periods; not exhaustive. Average public/private M&A sizes are estimates: quarterly counts are split using each year's published public/private deal counts (2024: 22/32; 2025: 49/28; Q1 2026 tables 7/9; Q3 2026 5/10)."
+ "top_ma_note": "Top deals by announced total value, from William Blair (Q1 and Q3 2026 deal tables), J.P. Morgan's Q2 2026 report (Apogee, Nuvalent, Vaccine Company) and public announcements for earlier periods; not exhaustive. Average public/private M&A sizes are estimates: quarterly counts are split using each year's published public/private deal counts (2024: 22/32; 2025: 49/28; Q1 2026 tables 7/9; Q3 2026 5/10).",
+ "xbi_q": [
+  0.0627,
+  -0.0218,
+  0.0658,
+  -0.0884,
+  -0.0994,
+  0.0227,
+  0.2086,
+  0.2209,
+  0.0476,
+  0.2402,
+  -0.0036,
+  -0.0068
+ ],
+ "xbi_asof": "2026-11-25"
 }
