@@ -1,7 +1,7 @@
 {
- "asof": "2026-11-30",
+ "asof": "2026-12-01",
  "prices_asof": "2026-11-27",
- "about": "Hand-written pitch and sector view (Nov 30 2026). Live numbers (price, cap, cash, odds, the model's scenario values) are read from the dashboard at render time; the hand-written scenarios, facts and dates below are sourced and dated. Re-verify before use: refresh after each catalyst. SMMT cash includes AstraZeneca's $2B investment completed Oct 5 2026.",
+ "about": "Hand-written pitch and sector view (Nov 30 2026). Live numbers (price, cap, cash, odds, the model's scenario values) are read from the dashboard at render time; the hand-written scenarios, facts and dates below are sourced and dated. Re-verify before use: refresh after each catalyst. Dec 1 2026: ERAS replaced SMMT as the second short (a valuation short with a year of runway before the next binary, rather than a coin-flip readout).",
  "color": "Biotech is a two-speed market. The XBI nearly doubled into August and has gone sideways since; underneath, companies above $5B are flat to up over three months while those under $300M are down by a third. Money is still there for proof: equity issuance is on track for its second-best year since 2004 and buyers took post-data raises at market. What changed is the bar: readouts disappointed, fewer public companies were bought in Q3, the FDA has no permanent commissioner and Congress flipped. My positioning follows that split: long de-risked assets the size sell-off threw out, short early or regulator-exposed stories still priced as if they have already worked.",
  "trends": [
   {
@@ -310,78 +310,82 @@
    ]
   },
   {
-   "t": "SMMT",
+   "t": "ERAS",
    "side": "S",
-   "one": "About $7B of enterprise value for a drug the FDA just rejected, whose US case now rests on one global trial.",
+   "one": "About $5B of enterprise value for a Phase 1 pan-RAS drug whose best case is to be the second one, behind a drug that already doubled survival in Phase 3.",
    "why": [
-    "The FDA rejected ivonescimab in EGFR-mutant lung cancer on Nov 13: overall survival missed, 93% of progression events came from China, and it asked for a new global trial for that use.",
-    "HARMONi-3 (first-line lung cancer vs Keytruda plus chemo) is now the whole US case: its interim progression analysis in May did not stop the trial early (the stock fell 26%); the squamous primary analysis is due around year-end, non-squamous in 1H 2027.",
-    "At ~$10.6 a share Summit is worth about $9.6B fully diluted against ~$2.6B of cash after AstraZeneca's $2B investment; big-pharma-backed PD-1×VEGF rivals (BMS–BioNTech, Pfizer–3SBio) are closing in."
+    "ERAS-0015 has unconfirmed single-arm responses only: 62% in 39 second-line KRAS G12X lung cancer patients and 57% in second-line pancreatic cancer at 32 mg, on small numbers and short follow-up.",
+    "Revolution Medicines' daraxonrasib (same pan-RAS idea) doubled median survival in Phase 3 RASolute 302 in second-line pancreatic cancer (13.2 vs 6.7 months, HR 0.40; NEJM May 2026) and is filing on a priority voucher. Every Erasca trial now has to beat or follow that.",
+    "The stock is up over 4x in a year to ~$5.9B against ~$948M of cash (Sep 30, after a $550M raise at $17.50 in July). Registration-enabling trials only start in 1H 2027, so there is no randomized data before 2029."
    ],
-   "variant": "Bulls point to five positive Phase 3s (mostly Akeso's, in China) and AstraZeneca's $18.36 entry price. We think the FDA has made China-led data close to unusable for approval, so the earliest US launch is 2028+, into a crowded class.",
+   "variant": "Bulls pay for 'best-in-class' on cross-trial response rates and lower doses. We think single-arm Phase 1 response rates rarely survive randomization, the second entrant into a class the leader defined is worth a fraction of the leader, and the price already assumes the win. A takeover is the risk, which is why this is sized as a hedge-like short, not a bet on failure.",
    "scen": [
     {
      "l": "Our case",
-     "px": 5,
-     "p": 0.4,
-     "b": "squamous result modest, no survival trend: cash plus a delayed, contested asset"
+     "px": 8,
+     "p": 0.5,
+     "b": "expansion data in 1H 2027 confirm activity but not clear superiority: valued as a follower, about $2.8B"
     },
     {
      "l": "Muddle",
-     "px": 9,
-     "p": 0.4,
-     "b": "a progression win with immature survival; the FDA's survival bar keeps a US filing in 2028"
+     "px": 14,
+     "p": 0.3,
+     "b": "good data, the market keeps paying for the RAS theme until randomized trials read out"
     },
     {
      "l": "Against us",
-     "px": 20,
+     "px": 28,
      "p": 0.2,
-     "b": "progression and survival win vs Keytruda; AstraZeneca takeout talk"
+     "b": "clearly better tolerability and durability than daraxonrasib, or a takeover by a pharma buyer short of RAS assets"
     }
    ],
    "cats": [
     [
-     "Q4 2026",
-     "HARMONi-3 squamous progression analysis, early survival look"
+     "1H 2027",
+     "ERAS-0015 monotherapy expansion data and panitumumab combination dose escalation"
     ],
     [
      "1H 2027",
-     "HARMONi-3 non-squamous; second survival interim"
+     "Registration-enabling lung cancer trial starts; daraxonrasib FDA decision in pancreatic cancer"
     ],
     [
-     "2027",
-     "Rival PD-1×VEGF readouts (BMS–BioNTech, Pfizer)"
+     "2H 2026–2027",
+     "ERAS-4001 (pan-KRAS) first data; rival pan-RAS data at ASCO 2027"
     ]
    ],
    "risks": [
-    "This is the key risk: Akeso's HARMONi-6 in Chinese squamous patients showed a survival benefit (HR 0.66), so HARMONi-3 squamous can win.",
-    "AstraZeneca owns ~12% and could bid.",
-    "Very high retail ownership makes squeezes violent."
+    "Takeover: pan-RAS is the most wanted mechanism in oncology and big pharma has few late assets; a bid at a premium is the main way this loses.",
+    "Cross-trial comparisons can hold: if response rates stay above 55% with better tolerability, 'best-in-class' becomes the consensus.",
+    "Momentum and a big cash pile mean no forced raise to pressure the stock."
    ],
-   "change": "Cover if HARMONi-3 squamous shows a survival hazard ratio of 0.75 or better in a Western-weighted population.",
-   "size": "The weakest of the four before the readout (weighted only about −10%): half size or put spreads into the squamous result; add if it is progression-only, cover on a survival win.",
+   "change": "Cover if 1H 2027 expansion data show confirmed response rates above 50% with grade 3+ rash and mouth sores clearly below daraxonrasib's, or on any credible takeover report.",
+   "size": "Liquid (~$80M a day), so size is set by takeover risk, not borrow: 3–4% of the fund, paired against a long in a RAS-exposed name or the XBI, and never larger than a 50% premium bid would let us survive.",
    "src": [
     [
-     "Fierce Biotech on the CRL",
-     "https://www.fiercebiotech.com/pharma/fdas-complete-response-letter-summit-ivonescimab-cites-china-heavy-data-beyond-survival-miss"
+     "RTTNews, Jul 14 2026 (data and $550M raise)",
+     "https://www.rttnews.com/3666678/erasca-updates-phase-1-data-outlines-development-plans-for-eras-0015-prices-550-mln-offering.aspx?type=alleco"
     ],
     [
-     "Summit Q3 2026 8-K (cash, HARMONi-3 timing)",
-     "https://www.sec.gov/Archives/edgar/data/0001599298/000159929826000088/a2026_prx1105xq32026earn.htm"
+     "Erasca Q3 2026 results, Nov 12",
+     "https://finviz.com/news/422065/erasca-reports-third-quarter-2026-business-updates-and-financial-results"
     ],
     [
-     "AstraZeneca $2B investment at $18.36",
-     "https://www.sec.gov/Archives/edgar/data/0001599298/000119312526405776/d178892dex991.htm"
+     "Yahoo Finance, ERAS-0015 lung data",
+     "https://finance.yahoo.com/sectors/healthcare/articles/erasca-shares-phase-1-eras-222245952.html"
     ],
     [
-     "BioSpace: HARMONi-3 interim",
-     "https://www.biospace.com/drug-development/summit-shares-descend-as-pd-1-vegf-asset-misses-early-survival-mark"
+     "ASCO Post, RASolute 302",
+     "https://ascopost.com/news/june-2026/daraxonrasib-nearly-doubles-survival-in-previously-treated-metastatic-pancreatic-cancer/"
     ]
    ]
   }
  ],
  "bench": {
   "L": [
+   [
+    "OCUL",
+    "First superiority win over aflibercept in wet AMD (SOL-1, 74.1% vs 65.9%) at $1.3B; filing is the next step."
+   ],
    [
     "IMNM",
     "Desmoid approval (Apr 28 PDUFA) with better trial numbers than the incumbent; but Parabilis's 72% response-rate rival is coming."
@@ -393,6 +397,10 @@
   ],
   "S": [
    [
+    "SMMT",
+    "FDA rejection (Nov 13) puts the US case on HARMONi-3; the squamous readout around year-end is a true binary, so smaller and only with options."
+   ],
+   [
     "TRAX",
     "$2.1B with ~$156M cash: a raise is coming, and a competitor on the same target is a year ahead."
    ],
@@ -400,6 +408,82 @@
     "LYCA",
     "October IPO at $1.8B on healthy-volunteer data; lock-up expiry adds supply in 2027."
    ]
+  ]
+ },
+ "best": {
+  "asof": "2026-12-01",
+  "rule": "Best = the most expected profit the fund can actually make: expected return × the size we can hold (quarter Kelly, capped at 8% of the fund and at five days of 20% of daily volume). Then one judgement pass: no shorts on commercial names where the model is only a revenue multiple.",
+  "rows": [
+   {
+    "a": "Cardiometabolic & renal",
+    "L": "GPCR",
+    "Lw": "16% weight loss at 44 weeks with low dropouts, and cash near a third of the cap",
+    "Lp": "GPCR",
+    "S": "SEPN",
+    "Sw": "healthy-volunteer Phase 1 oral PTH agonist at ~$2B after a 70% run",
+    "Sp": "RZLT",
+    "Sn": "RZLT is a $490M stub into a 16-patient readout: right idea, too small to matter. ASND scores higher but is a commercial name the model only values on a multiple, so it is not pitched."
+   },
+   {
+    "a": "Eye, skin, blood & GI",
+    "L": "OCUL",
+    "Lw": "first superiority win over aflibercept in wet AMD (SOL-1), at $1.3B",
+    "Lp": "PHAT",
+    "S": "ABSI",
+    "Sw": "$1.6B on healthy-volunteer data, reading a hair-loss test at 13 weeks",
+    "Sp": "ABSI",
+    "Sn": "OCUL replaces PHAT: same upside, more than twice the trading volume, so about twice the dollars."
+   },
+   {
+    "a": "Neuroscience & neuromuscular",
+    "L": "RGNX",
+    "Lw": "Duchenne pivotal hit (93% above 10% micro-dystrophin), BLA Q1 2027, ~$540M cap",
+    "Lp": "RGNX",
+    "S": "ALEC",
+    "Sw": "two failed programs; value rests on a preclinical platform",
+    "Sp": "KRSA",
+    "Sn": "KRSA trades only ~$5M a day: hard to borrow at size. Neuro has no large, liquid short we like."
+   },
+   {
+    "a": "Immunology & inflammation",
+    "L": "NTLA",
+    "Lw": "first in vivo CRISPR approval (Mar 10 PDUFA) at EV under $1B",
+    "Lp": "UPB",
+    "S": "TRAX",
+    "Sw": "$2.1B on one celiac cohort, a raise coming, a competitor a year ahead",
+    "Sp": "TRAX",
+    "Sn": "UPB has the highest return (trades below cash) but only ~$4M a day: a $4M position. NTLA can be held at 8%."
+   },
+   {
+    "a": "Oncology",
+    "L": "IMNM",
+    "Lw": "desmoid approval decision Apr 28 with better trial numbers than the incumbent",
+    "Lp": "CADL",
+    "S": "ERAS",
+    "Sw": "$5B Phase 1 pan-RAS follower behind a drug that doubled survival in Phase 3",
+    "Sp": "GLSI",
+    "Sn": "CADL (HR 0.70 in prostate) is still a long but at $460M is half the size. GLSI is a $290M Nasdaq-notice name: a short we cannot size."
+   },
+   {
+    "a": "Infectious disease",
+    "L": "VIR",
+    "Lw": "hepatitis delta antibody + siRNA combination in Phase 3; no approved US treatment",
+    "Lp": "PYPD",
+    "S": "—",
+    "Sw": "no short worth the borrow",
+    "Sp": "DTIL",
+    "Sn": "PYPD ($93M, ~$1M a day) is a fine PDUFA bet but too small for a fund. DTIL fell below the 15% bar."
+   },
+   {
+    "a": "Respiratory",
+    "L": "APMD",
+    "Lw": "first pill for sleep apnea, two positive Phase 3s, modest effect size",
+    "Lp": "APMD",
+    "S": "AVLN",
+    "Sw": "inhaled pirfenidone must beat cheap generic oral pirfenidone; no randomized data until 2H 2027",
+    "Sp": "AVLN",
+    "Sn": "Unchanged."
+   }
   ]
  }
 }

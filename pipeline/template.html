@@ -2608,11 +2608,20 @@ function abbrevIndication(text){
 // Net cash = cash minus debt (Nov 25 2026). Valuing equity off gross cash overstated levered companies (COLL, AMPH, CELC, ANAB).
 function netCash(r){const c=(typeof r.cash==='number'&&r.cash>0)?r.cash:0,d=(!r.debt_excl&&typeof r.debt==='number'&&r.debt>0)?r.debt:0;return c-d;}
 window.netCash=netCash;
-function callUpPct(r){ // upside = 1/(MC/NPV) - 1, computed off the SAME rounded % shown in the MC/NPV column
-  const pv=pvVal(r); if(pv==null||pv<=0)return null;
-  const pct=Math.round(pv*100); if(pct<=0)return null;   // the integer % rendered in the MC/NPV cell
-  return (100/pct-1)*100;
+function callUpPct(r){ // Dec 1 2026: the number beside a call is the same one the call comes from: the scenario expected return
+  const o=scen(r); if(!o||o.ER==null||!isFinite(o.ER))return null; return o.ER*100;
 }
+function callWhy(r){ // why a call is what it is, in a few words (shown on hover and on the card)
+  const o=scen(r)||{},er=o.ER!=null&&isFinite(o.ER)?Math.round(o.ER*100):null,c=r.call||'';
+  if(r._deal||r.deal)return 'pending deal: '+(r.deal||'')+'; the price tracks the terms';
+  if(r._ns)return (c==='AVOID'?'':'no short: ')+r._ns;
+  if(r._cov)return 'not shorted: other programs are not valued yet ('+r._cov+')';
+  if(/LONG|BUY|SHORT/.test(c))return 'expected return '+(er>=0?'+':'')+er+'% at our odds blended with the price\u2019s';
+  if(er!=null&&Math.abs(er)<15)return 'expected return '+(er>=0?'+':'')+er+'%: under the 15% bar for a position';
+  if(er!=null)return 'expected return '+(er>=0?'+':'')+er+'%, but the bet is too uncertain to size at 1% of the book (quarter Kelly)';
+  return '';
+}
+window.callWhy=callWhy;
 function coverGap(r){ // Nov 28 2026: a short needs the whole company valued. The scenarios value the lead (plus any judged
   // book of other assets); a program we have not valued can only add value, so an incomplete model cannot support a short.
   // Complete = a hand-written thesis, a judged book of other assets, a 'coverage' judgement, or a mapped pipeline with no
@@ -2629,10 +2638,16 @@ function computeCall(r){ // Nov 27 2026: the call is what the scenarios say a po
   const rw=r.runway_q, cash=r.cash||0; r._fin=null;
   if(rw!=null&&rw<8&&cash>0&&r.mc>0){const pv=pvVal(r);if(pv){const burn=cash/Math.max(rw,.25),R=(8-rw)*burn,m=.85*r.mc,F=r.mc/pv,Fa=Math.min(F,(F+R)*m/(m+R));r._fin={cost:F-Fa,rw:rw,burn:burn,R:R,dil:R/(m+R)};}}
   r._sc=undefined;const o=scen(r);if(!o)return 'HOLD';
-  if(o.kL>=0.01&&o.gL>=o.gS)return 'LONG';
+  // Dec 1 2026 review: a call also needs a return worth the attention, at least +/-15% expected (a +5% long is a hold)
+  if(o.kL>=0.01&&o.gL>=o.gS&&(o.ER==null||!isFinite(o.ER)||o.ER>=0.15))return 'LONG';
   r._cov=null;r._deal=r.deal||null;
   if(r.deal)return 'WATCH'; // a pending acquisition: the price tracks the terms, not our scenarios
-  if(o.kS>=0.01){const w=coverGap(r);if(w){r._cov=w;return 'WATCH';}return 'SHORT';}
+  if(o.kS>=0.01&&(o.ER==null||!isFinite(o.ER)||o.ER<=-0.15)){const w=coverGap(r);if(w){r._cov=w;return 'WATCH';}
+    // Dec 1 2026 review: two shorts we will not run. A profitable or fast-growing business with no negative catalyst
+    // (r.no_short, judged), and a micro cap too small to borrow (under $150M or under $2M a day traded).
+    if(r.no_short){r._ns=r.no_short;return 'WATCH';}
+    if((r.mc||0)<150e6||(r.adv!=null&&r.adv<2e6)){r._ns='too small to borrow and short at size';return 'AVOID';}
+    return 'SHORT';}
   return 'WATCH';
 
 }
@@ -3331,7 +3346,7 @@ function rowHTML(r){
   const yrsdfHtml=_yrs==null?'<span style="color:var(--faint)">—</span>':`<div class="yv">${_yrs}y</div><div class="dfv">×${_df.toFixed(2)}</div>`;
   const npvHtml=_npv==null?'<span style="color:var(--faint)">—</span>':fmtSales(_npv);
   const up=callUpPct(r);
-  const upHtml=up!=null?`<span class="up ${up>=0?'pos':'neg'}">${up>=0?'+':''}${Math.round(up)}%</span>`:'';
+  const upHtml=up!=null?`<span class="up ${up>=0?'pos':'neg'}" title="${esc(callWhy(r))}">${up>=0?'+':''}${Math.round(up)}%</span>`:'';
   const callHtml=r.call?`<div class="call-stack"><span class="cbadge ${callBadgeCls(r.call)}">${esc(callShortLbl(r.call))}</span>${upHtml?`<div class="call-up-row">${upHtml}</div>`:''}</div>`:'<span style="color:var(--faint)">—</span>';
   const r3=fmtRet(r.r3m), r12=fmtRet(r.r12m);
   const r3c=r.r3m==null?'na':(r.r3m>=0?'pos':'neg'), r12c=r.r12m==null?'na':(r.r12m>=0?'pos':'neg');
