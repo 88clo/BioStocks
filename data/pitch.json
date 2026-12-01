@@ -415,24 +415,208 @@
   "rule": "Best = the most expected profit the fund can actually make: expected return × the size we can hold (quarter Kelly, capped at 8% of the fund and at five days of 20% of daily volume). Then one judgement pass: no shorts on commercial names where the model is only a revenue multiple.",
   "rows": [
    {
+    "a": "Immunology & inflammation",
+    "L": "NTLA",
+    "Lw": "first in vivo CRISPR approval (Mar 10 PDUFA) at EV under $1B",
+    "Lp": "NTLA",
+    "S": "TRAX",
+    "Sw": "$2.1B on one celiac cohort, a raise coming, a competitor a year ahead",
+    "Sp": "TRAX",
+    "Sn": "Dec 1: unchanged. Corvus (CRVS) is the new skin long.",
+    "tas": [
+     {
+      "t": "Immuno skin",
+      "L": "CRVS",
+      "Lw": "Oral ITK at $1.1B vs Kymera at $18B: 75% vs 20% EASI-75 at wk 8 (small Ph1); 200-pt Ph2 and PTCL Ph3 behind it.",
+      "S": "BBTX",
+      "Sw": "$843M IPO on small IV data; no randomized efficacy. ~$5M/day: small size."
+     },
+     {
+      "t": "Immuno organ",
+      "L": "LKFT",
+      "Lw": "Cash (~$2.5B) above the cap; BCMA x CD3 in ITP is a cash-backed option.",
+      "S": "—",
+      "Sw": "No short worth the borrow."
+     },
+     {
+      "t": "Immuno GI",
+      "L": "AGMB",
+      "Lw": "Near cash; 48-wk OLE 97% clinical remission (uncontrolled); Ph2b is the test. ~$2M/day.",
+      "S": "TRAX",
+      "Sw": "$2.1B, $156M cash, a competitor a year ahead, raise coming. SYRE ($9.9B) is the bigger short once the RA read is checked."
+     },
+     {
+      "t": "Immuno neuro",
+      "L": "VOR",
+      "Lw": "Telitacicept China-proven in MG/lupus; $2.0B.",
+      "S": "—",
+      "Sw": "No short worth the borrow."
+     },
+     {
+      "t": "Immuno gland",
+      "L": "—",
+      "Lw": "No long with an edge.",
+      "S": "SANA",
+      "Sw": "$0.6B on one patient, with the wrong product."
+     },
+     {
+      "t": "Immuno allergy",
+      "L": "NTLA",
+      "Lw": "First in vivo CRISPR approval (Mar 10 PDUFA, no AdCom); 62% vs 11% attack- and therapy-free; EV under $1B.",
+      "S": "LYCA",
+      "Sw": "$1.8B IPO on ~8 healthy volunteers."
+     },
+     {
+      "t": "Immuno kidney",
+      "L": "—",
+      "Lw": "No long with an edge.",
+      "S": "JBIO",
+      "Sw": "Healthy-volunteer IgA data vs an approved atacicept."
+     },
+     {
+      "t": "Immuno other",
+      "L": "—",
+      "Lw": "Commercial names fairly priced.",
+      "S": "—",
+      "Sw": "No short."
+     },
+     {
+      "t": "Immuno lung",
+      "L": "SVRA",
+      "Lw": "IMPALA-2 hit every endpoint; the missed PDUFA looks like manufacturing, not efficacy.",
+      "S": "—",
+      "Sw": "No short."
+     },
+     {
+      "t": "Immuno systemic",
+      "L": "ZBIO",
+      "Lw": "IgG4-RD win; the lupus miss already caps the price.",
+      "S": "CGEM",
+      "Sw": "Early lupus signal priced above cash."
+     }
+    ]
+   },
+   {
+    "a": "Oncology",
+    "L": "IMNM",
+    "Lw": "desmoid approval decision Apr 28 with better trial numbers than the incumbent",
+    "Lp": "IMNM",
+    "S": "PBLS",
+    "Sw": "$4.1B desmoid drug whose Ph3 reads in 2029, vs IMNM ($2.1B) approved first",
+    "Sp": "ERAS",
+    "Sn": "Dec 1: ERAS dropped as a short (62% uORR in 2L+ G12X NSCLC; holders won't sell). The cleaner trade is the desmoid pair: long IMNM, short PBLS. OBX/IOVA is the second pair.",
+    "tas": [
+     {
+      "t": "Cancer GI",
+      "L": "VSTM",
+      "Lw": "41% confirmed ORR in 2L+ KRAS G12D pancreatic; 1L Ph3 next. Dilution is the price.",
+      "S": "RXRX",
+      "Sw": "$1.6B; FAP is small and Parabilis's beta-catenin drug is stronger there."
+     },
+     {
+      "t": "Cancer lung",
+      "L": "BNTX",
+      "Lw": "Cash is most of the $22B cap, so pumitamig (PD-1xVEGF, BMS-partnered) is close to a free option.",
+      "S": "NBTX",
+      "Sw": "$1.5B on Ph1 survival only, with small J&J economics. ~$4M/day: small."
+     },
+     {
+      "t": "Cancer GU",
+      "L": "CADL",
+      "Lw": "DFS HR 0.70 held at 58 months; BLA by year-end; cheaper after the drop.",
+      "S": "AKTS",
+      "Sw": "$0.9B with no efficacy data until 1Q27."
+     },
+     {
+      "t": "Cancer blood myeloid",
+      "L": "KURA",
+      "Lw": "Komzifti won most new NPM1 menin starts (+53% q/q) at EV ~$300M, level with Syndax.",
+      "S": "DMRA",
+      "Sw": "$2.1B with no human data until mid-2027."
+     },
+     {
+      "t": "Cancer GYN",
+      "L": "OLMA",
+      "Lw": "OPERA-01 fully enrolled; elacestrant sets a low bar.",
+      "S": "—",
+      "Sw": "No short: CORT is rich but its ovarian OS win is real."
+     },
+     {
+      "t": "Cancer solid",
+      "L": "IMNM",
+      "Lw": "Desmoid PDUFA Apr 28 2027, 56% vs 9% ORR, at $2.1B.",
+      "S": "PBLS",
+      "Sw": "Pair leg: $4.1B for a desmoid drug whose Ph3 reads out in 2029, into a ~10k-patient market with two approved drugs by then."
+     },
+     {
+      "t": "Cancer skin",
+      "L": "OBX",
+      "Lw": "67% ORR at RP2D (n=15), IL-2-free, no TRM; $0.9B vs Iovance $3.3B.",
+      "S": "IOVA",
+      "Sw": "Pair leg: $3.3B with modest NSCLC ORR and a hard-to-administer regimen OBX simplifies."
+     },
+     {
+      "t": "Cancer blood lymphoid",
+      "L": "NRIX",
+      "Lw": "BTK degrader works; the market prices BeiGene's lead as winner-takes-all.",
+      "S": "ADCT",
+      "Sw": "LOTIS-5 death imbalance, no OS gain; $316M, small size."
+     }
+    ]
+   },
+   {
     "a": "Cardiometabolic & renal",
     "L": "GPCR",
     "Lw": "16% weight loss at 44 weeks with low dropouts, and cash near a third of the cap",
     "Lp": "GPCR",
     "S": "SEPN",
     "Sw": "healthy-volunteer Phase 1 oral PTH agonist at ~$2B after a 70% run",
-    "Sp": "RZLT",
-    "Sn": "RZLT is a $490M stub into a 16-patient readout: right idea, too small to matter. ASND scores higher but is a commercial name the model only values on a multiple, so it is not pitched."
-   },
-   {
-    "a": "Eye, skin, blood & GI",
-    "L": "OCUL",
-    "Lw": "first superiority win over aflibercept in wet AMD (SOL-1), at $1.3B",
-    "Lp": "PHAT",
-    "S": "ABSI",
-    "Sw": "$1.6B on healthy-volunteer data, reading a hair-loss test at 13 weeks",
-    "Sp": "ABSI",
-    "Sn": "OCUL replaces PHAT: same upside, more than twice the trading volume, so about twice the dollars."
+    "Sp": "SEPN",
+    "Sn": "Dec 1: unchanged. VKTX is the pair short against GPCR.",
+    "tas": [
+     {
+      "t": "Cardio",
+      "L": "MLYS",
+      "Lw": "Dec 22 PDUFA at EV under $1B; AZ's baxdrostat Ph3 already proved the aldosterone class.",
+      "S": "BRVE",
+      "Sw": "Third cardiac myosin inhibitor at $2.1B while aficamten is launched and EDG-7500 is second."
+     },
+     {
+      "t": "Metabolic protein",
+      "L": "BEAM",
+      "Lw": "Best AATD protein levels so far; Wave and Korro weaker; liquid ($51M/day).",
+      "S": "SEPN",
+      "Sw": "First oral PTH (SEP-786) was discontinued; ~$1.6B EV on the second try before any patient data (SEP-479 SAD/MAD 1Q27)."
+     },
+     {
+      "t": "Metabolic lipid",
+      "L": "GPCR",
+      "Lw": "Oral GLP-1 in Ph3 at about cash.",
+      "S": "VKTX",
+      "Sw": "Pair leg: $4.0B, 3x GPCR, late to injectables and behind Structure on orals."
+     },
+     {
+      "t": "Metabolic",
+      "L": "—",
+      "Lw": "RYTM trades on AZ deal terms; nothing else with an edge.",
+      "S": "—",
+      "Sw": "RZLT is an avoid, not a short, at a $490M stub."
+     },
+     {
+      "t": "Liver",
+      "L": "—",
+      "Lw": "BHC fairly valued.",
+      "S": "—",
+      "Sw": "No short."
+     },
+     {
+      "t": "Kidney",
+      "L": "—",
+      "Lw": "MAZE fair behind Vertex in APOL1.",
+      "S": "—",
+      "Sw": "No short."
+     }
+    ]
    },
    {
     "a": "Neuroscience & neuromuscular",
@@ -441,38 +625,45 @@
     "Lp": "RGNX",
     "S": "ALEC",
     "Sw": "two failed programs; value rests on a preclinical platform",
-    "Sp": "KRSA",
-    "Sn": "KRSA trades only ~$5M a day: hard to borrow at size. Neuro has no large, liquid short we like."
-   },
-   {
-    "a": "Immunology & inflammation",
-    "L": "NTLA",
-    "Lw": "first in vivo CRISPR approval (Mar 10 PDUFA) at EV under $1B",
-    "Lp": "UPB",
-    "S": "TRAX",
-    "Sw": "$2.1B on one celiac cohort, a raise coming, a competitor a year ahead",
-    "Sp": "TRAX",
-    "Sn": "UPB has the highest return (trades below cash) but only ~$4M a day: a $4M position. NTLA can be held at 8%."
-   },
-   {
-    "a": "Oncology",
-    "L": "IMNM",
-    "Lw": "desmoid approval decision Apr 28 with better trial numbers than the incumbent",
-    "Lp": "CADL",
-    "S": "ERAS",
-    "Sw": "$5B Phase 1 pan-RAS follower behind a drug that doubled survival in Phase 3",
-    "Sp": "GLSI",
-    "Sn": "CADL (HR 0.70 in prostate) is still a long but at $460M is half the size. GLSI is a $290M Nasdaq-notice name: a short we cannot size."
-   },
-   {
-    "a": "Infectious disease",
-    "L": "VIR",
-    "Lw": "hepatitis delta Phase 3 win (79% undetectable virus) at EV ~$0.8B, but now a three-way race with Gilead's approved Hepcludex and Mirum",
-    "Lp": "PYPD",
-    "S": "—",
-    "Sw": "no short worth the borrow",
-    "Sp": "DTIL",
-    "Sn": "PYPD ($93M, ~$1M a day) is a fine PDUFA bet but too small for a fund. DTIL fell below the 15% bar."
+    "Sp": "ALEC",
+    "Sn": "Dec 1: unchanged. ",
+    "tas": [
+     {
+      "t": "Neuro",
+      "L": "XENE",
+      "Lw": "NDA filed (decision ~3Q27) on the best placebo-adjusted pivotal focal-epilepsy data; psych trials are free.",
+      "S": "OVID",
+      "Sw": "$586M with no seizure data. Note BAM was in Ovid's Mar 2026 PIPE: flag before pitching."
+     },
+     {
+      "t": "Psych",
+      "L": "DFTX",
+      "Lw": "Three positive LSD Ph3s and a DEA path; liquid at $4.5B.",
+      "S": "—",
+      "Sw": "No short worth the borrow."
+     },
+     {
+      "t": "Neurodegeneration",
+      "L": "LRMR",
+      "Lw": "Frataxin restoration with an accelerated path; ~$4M/day, size small.",
+      "S": "KRSA",
+      "Sw": "$2.2B preclinical brain shuttle; ~$5M/day, hard to borrow at size."
+     },
+     {
+      "t": "Muscle",
+      "L": "RGNX",
+      "Lw": "Duchenne BLA rolling, >93% hit 10% micro-dystrophin, ~2x cash. DYN is the liquid alternative.",
+      "S": "—",
+      "Sw": "No short: SRPT already de-rated."
+     },
+     {
+      "t": "Pain",
+      "L": "—",
+      "Lw": "LTGO's Nav1.8 Ph2b is good but Journavx leads.",
+      "S": "—",
+      "Sw": "No short."
+     }
+    ]
    },
    {
     "a": "Respiratory",
@@ -482,7 +673,101 @@
     "S": "AVLN",
     "Sw": "inhaled pirfenidone must beat cheap generic oral pirfenidone; no randomized data until 2H 2027",
     "Sp": "AVLN",
-    "Sn": "Unchanged."
+    "Sn": "Dec 1: unchanged. ",
+    "tas": [
+     {
+      "t": "Lung",
+      "L": "APMD",
+      "Lw": "PDUFA Feb 28; AHI −46.8% vs −6.8%, durable to 51 weeks; first pill for sleep apnea.",
+      "S": "AVLN",
+      "Sw": "Inhaled pirfenidone must beat cheap generic oral pirfenidone; no randomized data until 2H27."
+     }
+    ]
+   },
+   {
+    "a": "Infectious disease",
+    "L": "VIR",
+    "Lw": "hepatitis delta Phase 3 win (79% undetectable virus) at EV ~$0.8B, but now a three-way race with Gilead's approved Hepcludex and Mirum",
+    "Lp": "PYPD",
+    "S": "PGEN",
+    "Sw": "$1.9B for a small RRP launch, Inovio approved behind it",
+    "Sp": "—",
+    "Sn": "Dec 1: PGEN replaces \"no short\".",
+    "tas": [
+     {
+      "t": "Infectious viral",
+      "L": "VIR",
+      "Lw": "Hepatitis delta Ph3 win (79% undetectable) at EV ~$0.8B; three-way race with Hepcludex and Mirum.",
+      "S": "PGEN",
+      "Sw": "$1.9B for a small RRP launch with Inovio approved behind it."
+     },
+     {
+      "t": "Infectious",
+      "L": "CRMD",
+      "Lw": "DefenCath cash engine; Rezzayo option.",
+      "S": "—",
+      "Sw": "No short."
+     }
+    ]
+   },
+   {
+    "a": "Eye, skin, blood & GI",
+    "L": "OCUL",
+    "Lw": "first superiority win over aflibercept in wet AMD (SOL-1), at $1.3B",
+    "Lp": "OCUL",
+    "S": "ABSI",
+    "Sw": "$1.6B on healthy-volunteer data, reading a hair-loss test at 13 weeks",
+    "Sp": "ABSI",
+    "Sn": "Dec 1: unchanged. ",
+    "tas": [
+     {
+      "t": "Eye",
+      "L": "OCUL",
+      "Lw": "First superiority win over aflibercept in wet AMD (SOL-1), at $1.3B; NDA this quarter.",
+      "S": "SRZN",
+      "Sw": "$606M with no efficacy data."
+     },
+     {
+      "t": "Derm",
+      "L": "SGMT",
+      "Lw": "China acne Ph3 win; US Ph3 dosing.",
+      "S": "ABSI",
+      "Sw": "$1.6B with no efficacy data; 13-week hair read too early."
+     },
+     {
+      "t": "Blood",
+      "L": "AGIO",
+      "Lw": "Thalassemia launch plus SCD; good value at $1.9B.",
+      "S": "COAG",
+      "Sw": "$2B on one interim vWD signal."
+     },
+     {
+      "t": "GI",
+      "L": "PHAT",
+      "Lw": "Voquezna +71%, cash-flow positive, EoE label coming.",
+      "S": "—",
+      "Sw": "No short."
+     }
+    ]
+   },
+   {
+    "a": "Platforms",
+    "L": "—",
+    "Lw": "Royalty/platform names: both fairly valued.",
+    "Lp": "—",
+    "S": "—",
+    "Sw": "No short.",
+    "Sp": "—",
+    "Sn": "New row (Dec 1).",
+    "tas": [
+     {
+      "t": "Platform",
+      "L": "—",
+      "Lw": "Both fairly valued (HALO royalties, ROIV Genevant suit).",
+      "S": "—",
+      "Sw": "No short: ROIV's litigation and HALO's royalties are upside, not downside."
+     }
+    ]
    }
   ]
  }
