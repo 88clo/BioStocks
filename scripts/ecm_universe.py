@@ -66,6 +66,21 @@ def exhibit_text(cik, acc):
 AMT = re.compile(r"(?:private placement|PIPE financing|PIPE|concurrent financing|financing|gross proceeds|aggregate purchase price|raise[ds]?)[^.$]{0,140}?\$\s?([\d.,]+)\s*(million|billion)", re.I)
 DEBT = re.compile(r"loan|credit facility|debt|term facility|senior secured|convertible notes?|notes offering|warrant exercise|inducement|royalty|revenue interest|milestone payment|upfront payment|license", re.I)
 EQUITY = re.compile(r"private placement|PIPE|shares of (?:its |our )?common stock|pre-funded|equity financing|concurrent financing|subscription", re.I)
+# per-share price as filings state it: "purchase price of $6.04", "at a price of $2.10 per share", "price per share of $14"
+PX = re.compile(r"(?:(?:purchase|offering|subscription|sale|issue)\s+price\s+(?:per\s+share\s+)?(?:of|was|is|equal\s+to)\s+\$\s?([\d]+\.\d+|[\d]+)(?![\d.,])(?!\s*(?:million|billion))|at\s+a\s+(?:purchase\s+)?price\s+of\s+\$\s?([\d]+\.?\d*)(?![\d,])\s+per\s+share|price\s+per\s+share\s+of\s+\$\s?([\d]+\.?\d*))", re.I)
+def px_from(tx):
+    for m in PX.finditer(tx or ""):
+        ctx = tx[max(0, m.start() - 200): m.end() + 60]
+        if re.search(r"preferred|promissory|convertible note|exercise price|aggregate purchase price", ctx, re.I): continue
+        g = next((x for x in m.groups() if x), None)
+        try:
+            v = float(g)
+            if 0.05 <= v <= 2000: return v
+        except (TypeError, ValueError): pass
+    return None
+def shares_from(tx):
+    m = re.search(r"aggregate of ([\d,]{5,}) shares", tx or "", re.I)
+    return float(m.group(1).replace(",", "")) if m else None
 def amt_from(tx):
     """First stated amount in an equity-financing context; debt facilities, warrant inducements and licence payments are skipped."""
     for m in AMT.finditer(tx or ""):
@@ -131,28 +146,35 @@ def main():
                     if typ == "IPO" and price == 10.0 and re.search(r"acquisition|alliance corp|capital corp", nm, re.I): typ = "SPAC IPO"
                     if re.search(r"registered direct", tx[:8000], re.I): typ = "Registered direct"
                 else:
-                    m = re.search(r"(?:purchase|offering|subscription) price of \$\s?([\d.]+) per share", tx, re.I) or re.search(r"at a price of \$\s?([\d.]+) per share", tx, re.I)
+                    pv = px_from(tx)
                     g = re.search(r"(?:aggregate )?gross proceeds(?:(?!less than|more than|exceed|in excess of)[^$]){0,60}(\$\s?[\d,.]+\s*(?:million|billion)?)", tx, re.I)
-                    if m:
-                        try: price = float(m.group(1))
-                        except ValueError: pass
+                    price = pv
                     amt = dh.money(g.group(1)) if g else None
+                    if not price and amt and shares_from(tx): price = round(amt / shares_from(tx), 4)
                     if not price and not amt:
                         ex = exhibit_text(cik, acc); amt = amt_from(ex)
                         if not amt: continue  # item 3.02 for warrant exercises, notes conversions, etc.
                     typ = "PIPE"
+            if kind == "pub" and not amt and price:
+                # gross = price x (shares offered + pre-funded warrants offered), from the cover page
+                cv = tx[:9000]
+                sm = re.search(r"(?:we are|are) offering\s+(?:up to\s+)?([\d,]{5,})\s+shares", cv, re.I) or re.search(r"([\d,]{6,})\s+shares of (?:our )?common stock", cv, re.I)
+                pf = re.search(r"pre-funded warrants to purchase (?:up to )?(?:an aggregate of )?([\d,]{5,}) shares", cv, re.I)
+                try:
+                    n = (float(sm.group(1).replace(",", "")) if sm else 0) + (float(pf.group(1).replace(",", "")) if pf else 0)
+                    if n: amt = round(n * price)
+                except ValueError: pass
             if kind == "pub" and not amt:
                 tt = re.search(r"Total\s*\$\s?([\d,]{7,}(?:\.\d+)?)", tx[:30000])
                 if tt:
                     try: amt = float(tt.group(1).replace(",", ""))
                     except ValueError: pass
+            if kind in ("PIPE", "Merger") and amt and not price:
+                price = px_from(exhibit_text(cik, acc))
             if kind in ("PIPE", "Merger") and not amt:
                 ex = exhibit_text(cik, acc); amt = amt_from(ex)
                 if not price:
-                    pm = re.search(r"(?:at a price|purchase price|price) of \$\s?([\d.]+) per share", ex or "", re.I)
-                    if pm:
-                        try: price = float(pm.group(1))
-                        except ValueError: pass
+                    price = px_from(ex) or px_from(dh.text(cik, acc, prim) or "")
             if amt is not None and (amt < 1e6 or amt > 5e9): amt = None
             key = (cik, typ, d[:7] if typ in ("Reverse merger", "De-SPAC") else d, round(price or 0, 2))
             if key in seen: continue
