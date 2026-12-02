@@ -50,6 +50,31 @@ def index_rows():
                 if m and m.group(4) >= SINCE: rows.append({"form": m.group(1), "name": m.group(2).strip(), "cik": m.group(3), "date": m.group(4), "path": m.group(5)})
     return rows
 
+def exhibit_text(cik, acc):
+    """Press-release exhibits (EX-99.x) of a filing: an 8-K's financing terms are usually stated there, not in the 8-K body."""
+    a = acc.replace("-", ""); f = CACHE / f"ex_{a}.json"
+    if f.exists(): return json.load(open(f))["t"]
+    out = ""
+    ix = dh.get(f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{a}/index.json")
+    try: items = json.loads(ix)["directory"]["item"] if ix else []
+    except Exception: items = []
+    names = [it["name"] for it in items if re.search(r"(ex|exhibit)[-_]?99|ex99|pr\.htm|press", it["name"], re.I) and it["name"].lower().endswith((".htm", ".html", ".txt"))][:2]
+    for nm in names:
+        raw = dh.get(f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{a}/{nm}", limit=300000) or ""
+        out += " " + dh.html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style).*?</\1>", " ", raw))))[:40000]
+    json.dump({"t": out}, open(f, "w")); return out
+AMT = re.compile(r"(?:private placement|PIPE financing|PIPE|concurrent financing|financing|gross proceeds|aggregate purchase price|raise[ds]?)[^.$]{0,140}?\$\s?([\d.,]+)\s*(million|billion)", re.I)
+DEBT = re.compile(r"loan|credit facility|debt|term facility|senior secured|convertible notes?|notes offering|warrant exercise|inducement|royalty|revenue interest|milestone payment|upfront payment|license", re.I)
+EQUITY = re.compile(r"private placement|PIPE|shares of (?:its |our )?common stock|pre-funded|equity financing|concurrent financing|subscription", re.I)
+def amt_from(tx):
+    """First stated amount in an equity-financing context; debt facilities, warrant inducements and licence payments are skipped."""
+    for m in AMT.finditer(tx or ""):
+        ctx = tx[max(0, m.start() - 160): m.end() + 160]
+        if DEBT.search(ctx) or not EQUITY.search(ctx): continue
+        try: v = float(m.group(1).replace(",", ""))
+        except ValueError: continue
+        return v * (1e9 if m.group(2).lower() == "billion" else 1e6)
+    return None
 def main():
     BIO = sic_companies()
     IDX = [r for r in index_rows() if r["cik"] in BIO]
@@ -112,8 +137,22 @@ def main():
                         try: price = float(m.group(1))
                         except ValueError: pass
                     amt = dh.money(g.group(1)) if g else None
-                    if not price and not amt: continue  # item 3.02 for warrant exercises, notes conversions, etc.
+                    if not price and not amt:
+                        ex = exhibit_text(cik, acc); amt = amt_from(ex)
+                        if not amt: continue  # item 3.02 for warrant exercises, notes conversions, etc.
                     typ = "PIPE"
+            if kind == "pub" and not amt:
+                tt = re.search(r"Total\s*\$\s?([\d,]{7,}(?:\.\d+)?)", tx[:30000])
+                if tt:
+                    try: amt = float(tt.group(1).replace(",", ""))
+                    except ValueError: pass
+            if kind in ("PIPE", "Merger") and not amt:
+                ex = exhibit_text(cik, acc); amt = amt_from(ex)
+                if not price:
+                    pm = re.search(r"(?:at a price|purchase price|price) of \$\s?([\d.]+) per share", ex or "", re.I)
+                    if pm:
+                        try: price = float(pm.group(1))
+                        except ValueError: pass
             if amt is not None and (amt < 1e6 or amt > 5e9): amt = None
             key = (cik, typ, d[:7] if typ in ("Reverse merger", "De-SPAC") else d, round(price or 0, 2))
             if key in seen: continue
