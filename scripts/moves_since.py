@@ -18,8 +18,9 @@ def get(r):
             time.sleep(1 + a)
     return t, None
 snap = json.load(open(root / "data/asof-baked.json")) if (root / "data/asof-baked.json").exists() else {}
-asof = "2026-11-20"
 _, XB = get({'ticker': 'XBI'})
+# Dec 1 2026: a rolling two-week window (the Today page asks what moved over the last two weeks), not a fixed review date
+asof = max(d for d, c in XB if d <= (dt.date.fromisoformat(XB[-1][0]) - dt.timedelta(days=14)).isoformat())
 xb_after = {d: c for d, c in XB if d > asof}; xb_base = [c for d, c in XB if d <= asof][-1]; xb_last = XB[-1][1]
 xb_day = {}
 prevc = xb_base
