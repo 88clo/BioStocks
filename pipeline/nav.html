@@ -151,7 +151,7 @@ body.n5-val #dcfwrap{max-height:none!important}
       var o=null;try{o=scen(r);}catch(err){}if(!o)return;rows.push({r:r,o:o,side:L?'l':'s',g:o.g||0});});
     var pick=function(side){return rows.filter(function(x){return x.side===side;}).sort(function(a,b){return b.g-a.g;}).slice(0,3);};
     var card=function(x){var r=x.r,o=x.o,io=null,t=null;try{io=impliedOdds(r);}catch(err){}try{t=thesis3(r);}catch(err){}
-      var odds=io?(io.approved?'Sales: the price pays for about '+fb(Math.max(io.mktSales,0))+' a year at peak; we model '+fb(io.ourSales)+'.':'Odds: ours '+pc(io.ours)+' vs '+(io.imp==null?'—':io.imp<=0?'zero (the price is below what we think it is worth even if it fails)':pc(Math.min(io.imp,.99))+' implied by the price')+'; peak '+fb(io.pk)+'.'):'';
+      var odds=io?(io.approved?'Sales: the price pays for about '+fb(Math.max(io.mktSales,0))+' a year at peak; we estimate '+fb(io.ourSales)+'.':'Odds: ours '+pc(io.ours)+' vs '+(io.imp==null?'—':io.imp<=0?'zero (the price is below what we think it is worth even if it fails)':pc(Math.min(io.imp,.99))+' implied by the price')+'; peak '+fb(io.pk)+'.'):'';
       var nc='';try{nc=nextCat(r);}catch(err){}
       var vn=String(r.val_note||'').split(/(?<=\.)\s/)[0];
       return '<div class="p-card"><div class="hd"><b class="t" data-t="'+e(r.ticker)+'">'+e(r.ticker)+' · '+e(String(r.name||'').replace(/,? Inc\.?|, Ltd\.?| Corporation| plc/g,''))+' →</b><span class="'+(x.side==='l'?'p-l':'p-s')+'">'+e(r.call)+' · '+fb(r.mc)+'</span></div>'+

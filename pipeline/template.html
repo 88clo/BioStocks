@@ -417,6 +417,7 @@ tr.pt-added td.pt-tk,tr.pt-added>td[rowspan]{border-bottom:1px solid var(--line)
 .callegend i.calk{width:11px;height:11px;padding:0;display:inline-block}
 .calgrid{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .calrow,.calhead{display:grid;grid-template-columns:196px 74px 1fr;align-items:stretch}
+.calgrid.noover .calrow,.calgrid.noover .calhead{grid-template-columns:196px 1fr}.calgrid.noover .calover,.calgrid.noover .caloverh{display:none}
 .calheadwrap{position:sticky;top:0;z-index:12;background:var(--bg)}
 .calhead{background:var(--bg);border-bottom:1px solid var(--line)}
 .calhead2{border-bottom:1px solid var(--line)}
@@ -3173,8 +3174,8 @@ function variantView(r){
     return sciTxt?'the evidence is thinner ('+sciTxt+')':'our evidence read is weaker';};
   const pre='At '+fmtB(r.mc)+(cash?' ('+(r.debt>0?(cash<0?fmtB(-cash)+' net debt':fmtB(cash)+' net cash'):fmtB(cash)+' cash')+(v.book>0?', '+fmtB(v.book)+' existing business':'')+')':'');
   if(v.y0===0){ const impS=mkt/M, ours=Math.max(v.pk*v.pos,v.run||0);
-    if(impS<=0)return pre+' the market pays nothing for '+esc(drug)+'’s sales beyond cash; we model '+fmtB(ours)+'/yr.';
-    const g=ours/impS; return pre+' the market pays for about '+fmtB(impS)+'/yr of '+esc(drug)+' sales; we model '+fmtB(ours)+(v.run?' (company sales now '+fmtB(v.run)+'/yr)':'')+(g>1.25?', so we see more demand than priced in.':g<0.8?', so the price assumes a bigger launch than we do.':', close to what’s priced in.'); }
+    if(impS<=0)return pre+' the market pays nothing for '+esc(drug)+'’s sales beyond cash; we estimate '+fmtB(ours)+'/yr.';
+    const g=ours/impS; return pre+' the market pays for about '+fmtB(impS)+'/yr of '+esc(drug)+' sales; we estimate '+fmtB(ours)+(v.run?' (company sales now '+fmtB(v.run)+'/yr)':'')+(g>1.25?', so we see more demand than priced in.':g<0.8?', so the price assumes a bigger launch than we do.':', close to what’s priced in.'); }
   const denom=M*v.pk*v.df; if(!(denom>0))return '';
   const imp=mkt/denom, ours=v.pos, pc=x=>Math.round(x*100)+'%';
   if(mkt<=0)return pre+' the market gives '+esc(drug)+' no value after the '+fmtB(v.cost)+' still to spend; we use '+pc(ours)+' odds, so success is nearly free upside'+(r.runway_q!=null&&r.runway_q<6?', but the runway ('+Math.round(r.runway_q)+' quarters) means dilution first.':'.');
@@ -3656,7 +3657,7 @@ function scenHtml(r){r._sc=undefined;const o=scen(r);if(!o)return '';const P=v=>
       kv(appr?'If it stalls':'If it fails',`<b>${fmtB(o.Vf)}</b> (${o.Vf>=o.mc?'+':'−'}${Math.round(Math.abs(o.Vf/o.mc-1)*100)}%) · ${appr?'today\u2019s sales value':'the lead is worth nothing'}, plus cash left after the readout${v.book>0?' and the other programs':''}`)+
       kv('Odds',`ours <b>${P(o.p)}</b> · the price\u2019s ${o.pImp==null?'more than our best case':P(Math.max(0,o.pImp))} · we bet on ${P(o.pu)} (${P(o.W)} weight on our view, set by our track record)`)+
       kv('Expected',`<b>${o.ER>=0?'+':''}${Math.round(o.ER*100)}%</b>${o.ERo!=null&&Math.abs(o.ERo-o.ER)>.005?' (on our view alone '+(o.ERo>=0?'+':'')+Math.round(o.ERo*100)+'%)':''}`)+`</div>`;
-    if(!appr&&o.p>0&&v.df>0){const PMx=(r.ps_mult||state.psMult),pki=((o.mc-(1-o.p)*o.Vf)/o.p-v.book+v.cost-o.cash)/(PMx*v.df);h+=row('What the price pays for',pki>0?`at our ${P(o.p)} PoS, today\u2019s price pays for about ${fmtB(pki)} of peak sales; we model ${fmtB(v.pk)}${pki<v.pk*.5?' (the market sees a much smaller drug, or doubts the odds: which is it?)':pki>v.pk*1.5?' (the market sees a bigger drug than we do)':''}.`:'at our PoS the price pays for nothing beyond the cash left if it fails.');}
+    if(!appr&&o.p>0&&v.df>0){const PMx=(r.ps_mult||state.psMult),pki=((o.mc-(1-o.p)*o.Vf)/o.p-v.book+v.cost-o.cash)/(PMx*v.df);h+=row('What the price pays for',pki>0?`at our ${P(o.p)} PoS, today\u2019s price pays for about ${fmtB(pki)} of peak sales; we estimate ${fmtB(v.pk)}${pki<v.pk*.5?' (the market sees a much smaller drug, or doubts the odds: which is it?)':pki>v.pk*1.5?' (the market sees a bigger drug than we do)':''}.`:'at our PoS the price pays for nothing beyond the cash left if it fails.');}
   }
   else h+=row(o.shell?'Cash shell':'No binary event ahead',`${o.shell?'worth its cash after burn and wind-down':'our base case'} ${fmtB(o.EVo)} vs ${fmtB(o.mc)}; the stock moves about ${P(o.sigma)} a year, which sets the bet size.`);
   if(!o.binary)h+=row('Expected',`${o.ER>=0?'+':''}${Math.round(o.ER*100)}%${o.ERo!=null&&Math.abs(o.ERo-o.ER)>.005?' (on our view alone '+(o.ERo>=0?'+':'')+Math.round(o.ERo*100)+'%)':''}.`);
@@ -4097,10 +4098,10 @@ function wirePortAddBox(){
 }
 
 /* ---- Catalyst calendar ---- */
-// First calendar column = the month before the current month, computed live from today's date
+// First calendar column = the current month, computed live from today's date
 // (rather than a hardcoded snapshot), so the window always advances on its own.
 const _catNow=new Date();
-const CAL_BASE=new Date(_catNow.getFullYear(),_catNow.getMonth()-1,1);
+const CAL_BASE=new Date(_catNow.getFullYear(),_catNow.getMonth(),1);
 function catDate(r){
   if(r.cat_date){const d=new Date(r.cat_date+'T00:00:00'); if(!isNaN(d))return d;}
   if(typeof r.cat_mos==='number'){const d=new Date(CAL_BASE); d.setMonth(d.getMonth()+Math.round(r.cat_mos)); return d;}
@@ -4190,14 +4191,14 @@ function renderCalendar(rows){
         ${[[12,'12 mo'],[36,'3 yrs']].map(([v,t])=>
           `<button data-win="${v}" class="${state.calWin===v?'on':''}">${t}</button>`).join('')}
       </div>
-      <span class="calsub"><b>${nIn}</b> catalysts in window · <b>${nOver}</b> overdue${nBeyond?` · <b>${nBeyond}</b> beyond`:''} · ${arr.length} areas</span>
+      <span class="calsub"><b>${nIn}</b> catalysts in window${nOver?' · ':''}${nOver?`<b>${nOver}</b> overdue`:''}${nBeyond?` · <b>${nBeyond}</b> beyond`:''} · ${arr.length} areas</span>
       <span class="callegend">
         <span class="li"><i class="calk long"></i>Long</span><span class="li"><i class="calk watch"></i>Watch</span>
         <span class="li"><i class="calk short"></i>Short</span><span class="li"><i class="calk avoid"></i>Avoid</span>
         <span class="li"><i class="calk none"></i>Hold</span>
       </span>
     </div>
-    <div class="calgrid" style="--ncols:${cols.length};--cgt:${cgt}">
+    <div class="calgrid${nOver?'':' noover'}" style="--ncols:${cols.length};--cgt:${cgt}">
       <div class="calheadwrap">
         <div class="calhead">
           <div class="callane calhl">Therapeutic area</div>
