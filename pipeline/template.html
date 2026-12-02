@@ -3115,7 +3115,13 @@ function scen(r){
   // model does not (another asset, a bigger indication), so we fall back to volatility with our view weighted against the market
   const vsChk=Math.max(0,v.Lu+v.book-v.cost+cash);
   if(!shell&&vsChk>mc&&((v.y0>0&&v.pos>0&&v.pos<1)||(v.y0===0&&v.Lu>v.Lf&&v.pc>0&&v.pc<1))){
-    const p=v.y0===0?v.pc:v.pos,Vs=Math.max(0,v.Lu+v.book-v.cost+cash),Vf=Math.max(0,v.Lf+keep+Math.max(0,v.book));
+    const p=v.y0===0?v.pc:v.pos;let Vs=Math.max(0,v.Lu+v.book-v.cost+cash),Vf=Math.max(0,v.Lf+keep+Math.max(0,v.book));
+    // Dec 1 2026 (PM review, first principles): a stock priced below our failure value is not free money; it means our failure
+    // case is wrong (cash that will be burned or is spoken for, other programs or royalties the market does not credit). Even
+    // cash-rich biotechs fall on a failed lead, so the failure value is capped at 75% of today's price, and the excess comes
+    // out of the non-lead value we credited (it was in both outcomes). This stops names like RGNX, whose 'other programs' were
+    // worth 3x the market cap in our model, from topping the list on an edge the market plainly disputes.
+    const VF_CAP=.75*mc;if(Vf>VF_CAP){const ex=Vf-VF_CAP,cut=Math.min(ex,Math.max(0,v.book));Vs=Math.max(VF_CAP,Vs-cut);Vf=VF_CAP;o.vfcut=ex;}
     const b=Vs/mc-1,a=1-Vf/mc,pImp=(Vs>Vf)?Math.max(0,Math.min(1,(mc-Vf)/(Vs-Vf))):null,W=calW();
     // The price is an informed forecast too: we bet on our PoS blended with the market's, weighted by our track record
     // against the market on resolved events (calibration-data; 50/50 until the record says otherwise).

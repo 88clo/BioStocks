@@ -771,7 +771,7 @@
    }
   ]
  },
- "clusters": {
+ "cards": {
   "asof": "2026-12-01",
   "fields": [
    [
@@ -807,200 +807,189 @@
     "Their best attack, our answer"
    ]
   ],
-  "rows": [
-   {
-    "c": "Immunology & inflammation",
-    "L": {
-     "t": "NTLA",
-     "h": "First in vivo CRISPR approval at EV ~$0.8B",
-     "mech": "One-time LNP-delivered CRISPR knockout of KLKB1 in the liver permanently lowers plasma kallikrein, the enzyme that makes bradykinin. Same pathway as lanadelumab and berotralstat; a single liver gene is the easiest editing target there is. Makes sense.",
-     "ind": "HAE: ~7,000 US patients treated with prophylaxis. Management is weighing a price at 2–5x a year of prophylaxis for a one-time dose. ~400 patients/yr at ~$2M ≈ $0.8B/yr US; dashboard peak $1.5B. Mid-single-digit share funds the company.",
-     "eff": "HAELO Ph3: 87% fewer attacks vs placebo; 62% attack- AND therapy-free vs 11%.",
-     "diff": "Only one-time option. In patients switched from prophylaxis, attacks fell a further 81%; on current prophylaxis ~20% are attack-free in a year vs 76% one year after lonvo-z.",
-     "cat": "PDUFA Mar 10, 2027 (priority, no AdCom); launch 1H27; first sales print mid-2027.",
-     "fin": "$1.45B cap, $0.61B cash → EV ~$0.8B; ~6 quarters of runway, so a launch raise is likely (buy after it). ARK 12%, BlackRock 11%. Down ~20% in 3 months on positive data; nex-z liver death is the overhang.",
-     "view": "The market prices NTLA as a broken platform (nex-z hold) and HAE as a \"satisfied\" market. We get the first approved in vivo editor at ~0.5x peak sales with an approval event in 14 weeks.",
-     "risk": "\"Nobody edits their genome for a non-fatal disease with good chronic drugs\" → 62% came off all therapy, and mid-single-digit share already funds the company."
-    },
-    "S": {
-     "t": "SYRE",
-     "h": "$8B EV after its platform thesis failed",
-     "mech": "Half-life-extended antibodies to α4β7, TL1A and IL-23 (Paragon-engineered versions of validated targets) for 3–6-month dosing and co-formulated combinations. Pharmacology is sound; the novelty is dosing, not biology.",
-     "ind": "UC and Crohn's advanced therapy is a $20B+ market, but the value needs combinations that beat monotherapies. Dashboard peak $5.25B at 37% odds.",
-     "eff": "SPY001 UC Part A (open-label, n=43): 40% clinical remission, 51% endoscopic improvement. No placebo arm.",
-     "diff": "TL1A outside IBD just failed: RA missed the company's bar (Aug 25); PsA and axSpA missed their primary endpoints; SPY072 dropped in rheumatology. Merck, Roche and Sanofi are ahead in TL1A.",
-     "cat": "SKYLINE Part B randomized combination induction data, Q3 2027: the only data that can justify the cap. Until then competitors read out, not Spyre.",
-     "fin": "$9.9B cap, ~$1.5B pro forma cash (runway 2H29) → EV ~$8.4B; +250% in 12 months; FMR 14%, Perceptive. ~$110M/day: easy to borrow and size.",
-     "view": "Consensus treats Spyre as \"Apogee for IBD\" and looked through the rheumatology failures. Those failures removed the optionality that justified a premium, leaving ~$8B EV on an open-label Phase 2.",
-     "risk": "\"Combination IBD is the next big thing and pharma will buy it\" → Buyers pay for randomized combination data, which arrives Q3 2027; size moderately and cover on bid chatter."
-    }
+  "rows": {
+   "NTLA": {
+    "t": "NTLA",
+    "h": "First in vivo CRISPR approval at EV ~$0.8B",
+    "mech": "One-time LNP-delivered CRISPR knockout of KLKB1 in the liver permanently lowers plasma kallikrein, the enzyme that makes bradykinin. Same pathway as lanadelumab and berotralstat; a single liver gene is the easiest editing target there is. Makes sense.",
+    "ind": "HAE: ~7,000 US patients treated with prophylaxis. Management is weighing a price at 2–5x a year of prophylaxis for a one-time dose. ~400 patients/yr at ~$2M ≈ $0.8B/yr US; dashboard peak $1.5B. Mid-single-digit share funds the company.",
+    "eff": "HAELO Ph3: 87% fewer attacks vs placebo; 62% attack- AND therapy-free vs 11%.",
+    "diff": "Only one-time option. In patients switched from prophylaxis, attacks fell a further 81%; on current prophylaxis ~20% are attack-free in a year vs 76% one year after lonvo-z.",
+    "cat": "PDUFA Mar 10, 2027 (priority, no AdCom); launch 1H27; first sales print mid-2027.",
+    "fin": "$1.45B cap, $0.61B cash → EV ~$0.8B; ~6 quarters of runway, so a launch raise is likely (buy after it). ARK 12%, BlackRock 11%. Down ~20% in 3 months on positive data; nex-z liver death is the overhang.",
+    "view": "The market prices NTLA as a broken platform (nex-z hold) and HAE as a \"satisfied\" market. We get the first approved in vivo editor at ~0.5x peak sales with an approval event in 14 weeks.",
+    "risk": "\"Nobody edits their genome for a non-fatal disease with good chronic drugs\" → 62% came off all therapy, and mid-single-digit share already funds the company.",
+    "side": "L",
+    "area": "Immunology & inflammation"
    },
-   {
-    "c": "Oncology",
-    "L": {
-     "t": "IMNM",
-     "h": "Better desmoid drug, approved first, at half the rival's value",
-     "mech": "Varegacestat, once-daily oral gamma-secretase inhibitor; blocks Notch signaling that drives desmoid fibroblasts. Same validated mechanism as SpringWorks' Ogsiveo (bought by Merck KGaA).",
-     "ind": "~10–11k actively managed US desmoid patients. At Ogsiveo-class pricing (~$29k/month list), 3–4k treated ≈ a $1B+ US class; half of it plus EU (MAA validated) ≈ $0.6–0.8B for IMNM.",
-     "eff": "RINGSIDE Ph3: PFS HR 0.16; confirmed ORR 56% vs 9%; median tumor volume −83% vs +11%.",
-     "diff": "Once daily vs Ogsiveo twice daily, with higher ORR and a lower PFS hazard ratio cross-trial. Parabilis's drug (72% ORR, n=18) doesn't read Phase 3 until 2029.",
-     "cat": "PDUFA Apr 28, 2027; IM-1021 (ROR1 ADC) data at ASH Dec 14; EMA review.",
-     "fin": "$2.1B cap, $0.46B cash → EV ~$1.7B; runway into 2028, so no raise before PDUFA. Down ~30% in 3 months. T. Rowe 17%, FMR 15%, Redmile, Wellington.",
-     "view": "The market sold IMNM on \"Parabilis makes GSIs obsolete\". But IMNM gets ~4 years as the better approved GSI first, and the ADC pipeline is free at ~2x peak US sales.",
-     "risk": "\"Desmoid is small and Ogsiveo got there first\" → An under-penetrated orphan class with a better once-daily drug takes new starts; at ~$1.7B EV we pay ~2–3x peak sales."
-    },
-    "S": {
-     "t": "PBLS",
-     "h": "Pair leg: the desmoid drug three years behind, at 2x the value",
-     "mech": "Zolucatetide, a stapled-peptide (Helicon) inhibitor of β-catenin:TCF, the long-undruggable Wnt node. The biology fits CTNNB1-mutant desmoids: this is a valuation short, not a science short.",
-     "ind": "Same ~10k-patient desmoid market; by a ~2030 launch Ogsiveo and varegacestat are entrenched. FAP, craniopharyngioma and liver cancer are early.",
-     "eff": "72.2% ORR (13/18) at ≥450 mg, 32-week landmark: small and single-arm.",
-     "diff": "Higher ORR cross-trial, but PEDESTAL Phase 3 only starts 1H27 with topline in 2029: two-plus years after IMNM's approval.",
-     "cat": "Phase 3 start 1H27; no efficacy readout until 2029. A long, catalyst-poor duration short; post-IPO supply.",
-     "fin": "$4.1B cap, $1.07B cash (runway into 2030) → EV ~$3.1B. Record $670M IPO in June, +58% day one. RA Capital 23%, Arch 5%: sticky VC holders. ~$32M/day.",
-     "view": "The market pays ~1.8x IMNM's EV for the same desmoid market with approval ~3 years later. The pair strips out desmoid sentiment.",
-     "risk": "\"Helicon is a platform (Regeneron deal) worth multiples\" → We size the leg to desmoid value against IMNM, so platform news costs us less than the 2x gap pays."
-    }
+   "SYRE": {
+    "t": "SYRE",
+    "h": "$8B EV after its platform thesis failed",
+    "mech": "Half-life-extended antibodies to α4β7, TL1A and IL-23 (Paragon-engineered versions of validated targets) for 3–6-month dosing and co-formulated combinations. Pharmacology is sound; the novelty is dosing, not biology.",
+    "ind": "UC and Crohn's advanced therapy is a $20B+ market, but the value needs combinations that beat monotherapies. Dashboard peak $5.25B at 37% odds.",
+    "eff": "SPY001 UC Part A (open-label, n=43): 40% clinical remission, 51% endoscopic improvement. No placebo arm.",
+    "diff": "TL1A outside IBD just failed: RA missed the company's bar (Aug 25); PsA and axSpA missed their primary endpoints; SPY072 dropped in rheumatology. Merck, Roche and Sanofi are ahead in TL1A.",
+    "cat": "SKYLINE Part B randomized combination induction data, Q3 2027: the only data that can justify the cap. Until then competitors read out, not Spyre.",
+    "fin": "$9.9B cap, ~$1.5B pro forma cash (runway 2H29) → EV ~$8.4B; +250% in 12 months; FMR 14%, Perceptive. ~$110M/day: easy to borrow and size.",
+    "view": "Consensus treats Spyre as \"Apogee for IBD\" and looked through the rheumatology failures. Those failures removed the optionality that justified a premium, leaving ~$8B EV on an open-label Phase 2.",
+    "risk": "\"Combination IBD is the next big thing and pharma will buy it\" → Buyers pay for randomized combination data, which arrives Q3 2027; size moderately and cover on bid chatter.",
+    "side": "S",
+    "area": "Immunology & inflammation"
    },
-   {
-    "c": "Cardiometabolic & renal",
-    "L": {
-     "t": "GPCR",
-     "h": "Best oral GLP-1 data, priced at cash",
-     "mech": "Aleniglipron, a once-daily oral non-peptide GLP-1 agonist: no fasting rules or absorption enhancers, cheap to make. Same validated biology as Lilly's orforglipron.",
-     "ind": "Obesity: tens of millions of eligible US adults; orals open price-sensitive and maintenance patients. 2–3% of an oral segment worth $30B+ ≈ $1–3B; dashboard peak $3B.",
-     "eff": "ACCESS II: 16.3% placebo-adjusted weight loss at 44 weeks (180 mg), no plateau; ~3.7% AE dropouts at ≥120 mg.",
-     "diff": "The highest weight loss reported for an oral GLP-1, with a low AE dropout rate; Lilly is the only other company with an oral small molecule.",
-     "cat": "Q4 2026 toplines: 44-week body composition, 30-week T2D, SWITCH; ACCOMPLISH Phase 3 topline 2H28.",
-     "fin": "$1.33B cap vs $1.24B cash → EV ~$0.1B; ~18 quarters of runway, no raise needed. Down ~60% in 3 months (oral price-war fears after the Wegovy pill). FMR 11%, Wellington 10%, Avoro 9%.",
-     "view": "The market prices aleniglipron at zero. Even at low oral prices, a 16%, 3–4%-dropout pill is a strategic asset that every non-Lilly obesity player lacks.",
-     "risk": "\"Oral GLP-1 prices will collapse before a 2029 launch\" → At ~$0.1B EV we pay nothing for the drug; cash covers the downside, and Q4 data or one partnership re-rates it."
-    },
-    "S": {
-     "t": "VKTX",
-     "h": "Pair leg: a tirzepatide copy at 30x GPCR's EV",
-     "mech": "VK2735, a weekly injectable and daily oral dual GLP-1/GIP agonist: tirzepatide's mechanism. Sound biology, no new idea.",
-     "ind": "Large market, but it arrives ~2029 as a tirzepatide follower into falling cash prices. Dashboard peak $2.8B.",
-     "eff": "VENTURE Ph2: injectable up to 14.7% at 13 weeks; oral 12.2% at 13 weeks.",
-     "diff": "No efficacy edge over tirzepatide. VANQUISH (~5,500 patients) reads 2H27; the oral SUNRISE Phase 3 (68 weeks) only just started.",
-     "cat": "No pivotal data until 2H27; Q3 net loss $183M with two Phase 3 programs running.",
-     "fin": "$4.0B cap, $0.96B cash → EV ~$3.0B. Capital Research 20%, FMR 18%. ~$170M/day: easy to borrow.",
-     "view": "VKTX is still priced as 2024's takeover candidate; buyers since chose earlier or differentiated assets (Pfizer bought Metsera). Paired with GPCR it hedges the obesity tape.",
-     "risk": "\"Someone will buy it\" → A takeout of either leg is hedged by the other, and VKTX at ~$3B EV for a follower is the more expensive leg."
-    }
+   "IMNM": {
+    "t": "IMNM",
+    "h": "Better desmoid drug, approved first, at half the rival's value",
+    "mech": "Varegacestat, once-daily oral gamma-secretase inhibitor; blocks Notch signaling that drives desmoid fibroblasts. Same validated mechanism as SpringWorks' Ogsiveo (bought by Merck KGaA).",
+    "ind": "~10–11k actively managed US desmoid patients. At Ogsiveo-class pricing (~$29k/month list), 3–4k treated ≈ a $1B+ US class; half of it plus EU (MAA validated) ≈ $0.6–0.8B for IMNM.",
+    "eff": "RINGSIDE Ph3: PFS HR 0.16; confirmed ORR 56% vs 9%; median tumor volume −83% vs +11%.",
+    "diff": "Once daily vs Ogsiveo twice daily, with higher ORR and a lower PFS hazard ratio cross-trial. Parabilis's drug (72% ORR, n=18) doesn't read Phase 3 until 2029.",
+    "cat": "PDUFA Apr 28, 2027; IM-1021 (ROR1 ADC) data at ASH Dec 14; EMA review.",
+    "fin": "$2.1B cap, $0.46B cash → EV ~$1.7B; runway into 2028, so no raise before PDUFA. Down ~30% in 3 months. T. Rowe 17%, FMR 15%, Redmile, Wellington.",
+    "view": "The market sold IMNM on \"Parabilis makes GSIs obsolete\". But IMNM gets ~4 years as the better approved GSI first, and the ADC pipeline is free at ~2x peak US sales.",
+    "risk": "\"Desmoid is small and Ogsiveo got there first\" → An under-penetrated orphan class with a better once-daily drug takes new starts; at ~$1.7B EV we pay ~2–3x peak sales.",
+    "side": "L",
+    "area": "Oncology"
    },
-   {
-    "c": "Neuroscience & neuromuscular",
-    "L": {
-     "t": "XENE",
-     "h": "De-risked epilepsy drug after a psych-driven sell-off",
-     "mech": "Azetukalner, a Kv7.2/7.3 potassium-channel opener that damps neuronal hyperexcitability. Validated by ezogabine (withdrawn for pigmentation, not efficacy), without that chemistry.",
-     "ind": "~3.4M US epilepsy patients, about a third uncontrolled; branded adjunctive drugs price at ~$10–15k/yr. Dashboard peak $2.9B.",
-     "eff": "X-TOLE2 Ph3: −53.2% monthly seizures (25 mg) vs −10.4% on placebo (placebo-adjusted −42.7%).",
-     "diff": "One of the largest placebo-adjusted effects in a focal-seizure Phase 3; once daily, no titration; two positive randomized trials behind the NDA.",
-     "cat": "AES Dec 4–8; X-NOVA2 depression topline 1Q27; FDA decision ~3Q27; launch end-2027 or early 2028 after DEA scheduling.",
-     "fin": "$4.1B cap, $1.15B cash → EV ~$2.9B; ~12 quarters of runway. Down ~30% in 3 months after the depression program was paused for dose optimization. FMR 10%, Avoro 6%.",
-     "view": "The market sold XENE on depression. Epilepsy alone, filed on two positive trials, supports ~1x EV/peak sales; depression is now a free option.",
-     "risk": "\"Epilepsy launches are slow and generic-crowded\" → Refractory patients switch for efficacy, and a −43% placebo-adjusted effect is a switch-worthy number."
-    },
-    "S": {
-     "t": "KRSA",
-     "h": "$1.75B EV for a preclinical follower to Roche",
-     "mech": "Paragon-designed TfR1-shuttled anti-amyloid antibody, given subcutaneously. The shuttle concept is validated by Roche's trontinemab, which is the problem: Roche is in Phase 3.",
-     "ind": "Alzheimer's amyloid market is large but Leqembi and Kisunla uptake is slow; KRSA would launch ~2032.",
-     "eff": "No human data. Healthy-volunteer Phase 1 mid-2027; patient proof of concept YE27/1Q28.",
-     "diff": "Trontinemab is in Phase 3 years ahead with the same idea; KRSA's claimed edge (less ARIA, fewer reticulocyte effects) is untested.",
-     "cat": "No human data until mid-2027.",
-     "fin": "$2.2B cap, ~$0.47B cash → EV ~$1.75B, preclinical. Reverse merger via Cyclerion (Sept 2026); +280% in 12 months. Fairmount, Venrock, Wellington, TCGX. Only ~$5M/day: a small, borrow-limited position.",
-     "view": "The market extrapolates Paragon \"spoke\" winners (Apogee) to a preclinical program 5+ years behind Roche.",
-     "risk": "\"Paragon spokes always work and get bought\" → The winners had human data or near-term readouts; we size this small against sector beta."
-    }
+   "PBLS": {
+    "t": "PBLS",
+    "h": "The desmoid drug three years behind Immunome, at 2x the value",
+    "mech": "Zolucatetide, a stapled-peptide (Helicon) inhibitor of β-catenin:TCF, the long-undruggable Wnt node. The biology fits CTNNB1-mutant desmoids: this is a valuation short, not a science short.",
+    "ind": "Same ~10k-patient desmoid market; by a ~2030 launch Ogsiveo and varegacestat are entrenched. FAP, craniopharyngioma and liver cancer are early.",
+    "eff": "72.2% ORR (13/18) at ≥450 mg, 32-week landmark: small and single-arm.",
+    "diff": "Higher ORR cross-trial, but PEDESTAL Phase 3 only starts 1H27 with topline in 2029: two-plus years after IMNM's approval.",
+    "cat": "Phase 3 start 1H27; no efficacy readout until 2029. A long, catalyst-poor duration short; post-IPO supply.",
+    "fin": "$4.1B cap, $1.07B cash (runway into 2030) → EV ~$3.1B. Record $670M IPO in June, +58% day one. RA Capital 23%, Arch 5%: sticky VC holders. ~$32M/day.",
+    "view": "The market pays ~1.8x IMNM's EV for the same desmoid market with approval ~3 years later. The pair strips out desmoid sentiment.",
+    "risk": "\"Helicon is a platform (Regeneron deal) worth multiples\" → We size the leg to desmoid value against IMNM, so platform news costs us less than the 2x gap pays.",
+    "side": "S",
+    "area": "Oncology"
    },
-   {
-    "c": "Eye, skin, blood & GI",
-    "L": {
-     "t": "OCUL",
-     "h": "First superiority label in wet AMD, filing this quarter",
-     "mech": "Axitinib (pan-VEGFR TKI) in a bioresorbable intravitreal hydrogel for sustained release: blocks the VEGF receptors directly for 6–12-month durability.",
-     "ind": "Wet AMD anti-VEGF is a ~$10B+ US market; ~10% share of injections ≈ $1B+; dashboard peak $2.5B.",
-     "eff": "SOL-1 Ph3: 74.1% vs 55.8% maintained vision at week 36 (p=0.0006); 65.9% vs 44.2% at week 52.",
-     "diff": "First superiority win over aflibercept in an FDA-aligned trial; 80.6% rescue-free at 24 weeks after one dose. SOL-R tests it against aflibercept 8 mg every 6 months.",
-     "cat": "NDA 4Q26 on a single pivotal (FDA-aligned, 505(b)(2)); acceptance 1Q27; SOL-R topline 1Q28.",
-     "fin": "$1.34B cap, $0.53B cash → EV ~$0.8B; ~8 quarters of runway (raise around approval). Down ~50% in 12 months: fell 27% on a positive SOL-1. FMR 14%, Deep Track 9%, Avoro.",
-     "view": "The market called SOL-1 a durability disappointment. We read it as the first superiority label in wet AMD, at <0.5x peak sales with the NDA going in now.",
-     "risk": "\"Retina specialists won't move from Eylea/Vabysmo to a TKI implant\" → Better outcomes with fewer injections is what built Vabysmo; 10% share is 2x today's EV."
-    },
-    "S": {
-     "t": "ABSI",
-     "h": "$1.5B EV for hair loss with no efficacy data",
-     "mech": "AI-designed anti-prolactin-receptor antibody for male/female pattern hair loss. Prolactin signaling in follicles is plausible, unproven in humans.",
-     "ind": "Hair loss is huge but cash-pay; generic oral minoxidil sets a low price bar. Dashboard peak $1.75B at 10% odds.",
-     "eff": "Healthy-volunteer safety/PK only (n=32): no serious AEs, half-life ≥65 days.",
-     "diff": "No efficacy versus cheap oral minoxidil; an infrequent IV/subQ biologic for a largely cosmetic market.",
-     "cat": "13-week interim proof of concept (guided 2H26, imminent); full 26-week readout early 2027.",
-     "fin": "$1.64B cap, $0.17B cash → EV ~$1.5B, ~6 quarters of runway; +210% in 12 months. FMR 15%, ARK 7.5%; Lilly put $40M into a $100M raise. ~$40M/day.",
-     "view": "The market pays $1.5B EV for an AI-platform story and Lilly's check before any hair-growth data; first-in-human efficacy for a novel mechanism has poor base rates.",
-     "risk": "\"Lilly validated it\" → Lilly's $40M is ~2.5% of the cap; we would size around the 13-week read rather than front-run it."
-    }
+   "GPCR": {
+    "t": "GPCR",
+    "h": "Best oral GLP-1 data, priced at cash",
+    "mech": "Aleniglipron, a once-daily oral non-peptide GLP-1 agonist: no fasting rules or absorption enhancers, cheap to make. Same validated biology as Lilly's orforglipron.",
+    "ind": "Obesity: tens of millions of eligible US adults; orals open price-sensitive and maintenance patients. 2–3% of an oral segment worth $30B+ ≈ $1–3B; dashboard peak $3B.",
+    "eff": "ACCESS II: 16.3% placebo-adjusted weight loss at 44 weeks (180 mg), no plateau; ~3.7% AE dropouts at ≥120 mg.",
+    "diff": "The highest weight loss reported for an oral GLP-1, with a low AE dropout rate; Lilly is the only other company with an oral small molecule.",
+    "cat": "Q4 2026 toplines: 44-week body composition, 30-week T2D, SWITCH; ACCOMPLISH Phase 3 topline 2H28.",
+    "fin": "$1.33B cap vs $1.24B cash → EV ~$0.1B; ~18 quarters of runway, no raise needed. Down ~60% in 3 months (oral price-war fears after the Wegovy pill). FMR 11%, Wellington 10%, Avoro 9%.",
+    "view": "The market prices aleniglipron at zero. Even at low oral prices, a 16%, 3–4%-dropout pill is a strategic asset that every non-Lilly obesity player lacks. Pair it with Septerna (SEPN, ~$2B on healthy-volunteer data for its oral PTH): the same oral-small-molecule-for-GPCRs thesis at opposite prices.",
+    "risk": "\"Oral GLP-1 prices will collapse before a 2029 launch\" → At ~$0.1B EV we pay almost nothing for the drug; cash limits a failure to roughly −25%, and Q4 data or one partnership re-rates it.",
+    "side": "L",
+    "area": "Cardiometabolic & renal"
    },
-   {
-    "c": "Respiratory",
-    "L": null,
-    "Lnote": "No long clears the bar: APMD is a fine approval bet but a modest effect in a small cap; UTHR and TRVI are fairly priced.",
-    "S": {
-     "t": "AVLN",
-     "h": "$1B EV for a reformulated generic",
-     "mech": "Inhaled pirfenidone: the same molecule as generic oral Esbriet, aiming for more lung exposure with less GI and photosensitivity toxicity.",
-     "ind": "IPF and progressive pulmonary fibrosis, where generic oral pirfenidone and nintedanib are cheap and next-generation orals are arriving. Dashboard peak $1.05B.",
-     "eff": "No randomized efficacy; the MIST Phase 2b (n=375) FVC readout is 2H27.",
-     "diff": "Must beat a generic on tolerability and efficacy while next-generation orals (BI's nerandomilast) raise the bar.",
-     "cat": "MIST topline 2H27.",
-     "fin": "$1.38B cap, $0.39B cash → EV ~$1.0B. Novo Holdings 9%, SR One 7%, FMR 13%. ~$11M/day.",
-     "view": "$1B EV for a reformulation of a generic with no randomized data.",
-     "risk": "\"Inhalation allows higher doses and better FVC\" → Possible, but that is a 2H27 coin flip, and success still faces generic pricing."
-    }
+   "VKTX": {
+    "t": "VKTX",
+    "h": "A tirzepatide follower at ~$3B EV: a hedge for GPCR more than a standalone short",
+    "mech": "VK2735, a weekly injectable and daily oral dual GLP-1/GIP agonist: tirzepatide's mechanism. Sound biology, no new idea.",
+    "ind": "Large market, but it arrives ~2029 as a tirzepatide follower into falling cash prices. Dashboard peak $2.8B.",
+    "eff": "VENTURE Ph2: injectable up to 14.7% at 13 weeks; oral 12.2% at 13 weeks.",
+    "diff": "No efficacy edge over tirzepatide. VANQUISH (~5,500 patients) reads 2H27; the oral SUNRISE Phase 3 (68 weeks) only just started.",
+    "cat": "No pivotal data until 2H27; Q3 net loss $183M with two Phase 3 programs running.",
+    "fin": "$4.0B cap, $0.96B cash → EV ~$3.0B. Capital Research 20%, FMR 18%. ~$170M/day: easy to borrow.",
+    "view": "Re-judged Dec 1: approval risk is low, so the short is commercial (follower into falling prices). Standalone the model sees only ~13% downside, so we hold it as the obesity hedge for GPCR rather than a top short.",
+    "risk": "\"Someone will buy it\" → A takeout of either leg is hedged by the other, and VKTX at ~$3B EV for a follower is the more expensive leg.",
+    "side": "S",
+    "area": "Cardiometabolic & renal"
    },
-   {
-    "c": "Infectious disease",
-    "L": null,
-    "Lnote": "No long clears the bar: VIR's hepatitis delta win now sits in a three-way race (Hepcludex approved, Mirum's Ph3 win).",
-    "S": null,
-    "Snote": "No short: PGEN was the candidate, but Papzimeos sold $72.9M in Q3 (+37% q/q) and turned profitable, so ~6.6x run-rate sales is not rich enough."
+   "XENE": {
+    "t": "XENE",
+    "h": "De-risked epilepsy drug after a psych-driven sell-off",
+    "mech": "Azetukalner, a Kv7.2/7.3 potassium-channel opener that damps neuronal hyperexcitability. Validated by ezogabine (withdrawn for pigmentation, not efficacy), without that chemistry.",
+    "ind": "~3.4M US epilepsy patients, about a third uncontrolled; branded adjunctive drugs price at ~$10–15k/yr. Dashboard peak $2.9B.",
+    "eff": "X-TOLE2 Ph3: −53.2% monthly seizures (25 mg) vs −10.4% on placebo (placebo-adjusted −42.7%).",
+    "diff": "One of the largest placebo-adjusted effects in a focal-seizure Phase 3; once daily, no titration; two positive randomized trials behind the NDA.",
+    "cat": "AES Dec 4–8; X-NOVA2 depression topline 1Q27; FDA decision ~3Q27; launch end-2027 or early 2028 after DEA scheduling.",
+    "fin": "$4.1B cap, $1.15B cash → EV ~$2.9B; ~12 quarters of runway. Down ~30% in 3 months after the depression program was paused for dose optimization. FMR 10%, Avoro 6%.",
+    "view": "The market sold XENE on depression. Epilepsy alone, filed on two positive trials, supports ~1x EV/peak sales; depression is now a free option.",
+    "risk": "\"Epilepsy launches are slow and generic-crowded\" → Refractory patients switch for efficacy, and a −43% placebo-adjusted effect is a switch-worthy number.",
+    "side": "L",
+    "area": "Neuroscience & neuromuscular"
    },
-   {
-    "c": "Platforms",
-    "L": null,
-    "Lnote": "HALO and ROIV are fairly priced.",
-    "S": null,
-    "Snote": "No short: ROIV's litigation and HALO's royalties are upside."
+   "KRSA": {
+    "t": "KRSA",
+    "h": "$1.75B EV for a preclinical follower to Roche",
+    "mech": "Paragon-designed TfR1-shuttled anti-amyloid antibody, given subcutaneously. The shuttle concept is validated by Roche's trontinemab, which is the problem: Roche is in Phase 3.",
+    "ind": "Alzheimer's amyloid market is large but Leqembi and Kisunla uptake is slow; KRSA would launch ~2032.",
+    "eff": "No human data. Healthy-volunteer Phase 1 mid-2027; patient proof of concept YE27/1Q28.",
+    "diff": "Trontinemab is in Phase 3 years ahead with the same idea; KRSA's claimed edge (less ARIA, fewer reticulocyte effects) is untested.",
+    "cat": "No human data until mid-2027.",
+    "fin": "$2.2B cap, ~$0.47B cash → EV ~$1.75B, preclinical. Reverse merger via Cyclerion (Sept 2026); +280% in 12 months. Fairmount, Venrock, Wellington, TCGX. Only ~$5M/day: a small, borrow-limited position.",
+    "view": "The market extrapolates Paragon \"spoke\" winners (Apogee) to a preclinical program 5+ years behind Roche.",
+    "risk": "\"Paragon spokes always work and get bought\" → The winners had human data or near-term readouts; we size this small against sector beta.",
+    "side": "S",
+    "area": "Neuroscience & neuromuscular"
    },
-   {
-    "c": "Two more longs (your picks)",
-    "L": {
-     "t": "RAPP",
-     "h": "One new mechanism, two big indications, ~$0.7B EV",
-     "mech": "RAP-219 is a negative modulator of AMPA receptors that carry TARPγ8, a subunit concentrated in the temporal lobe and neocortex, where focal seizures start. Damping excitation only there (not in the cerebellum) is why perampanel-type dizziness and sedation should be avoided. Makes sense, and it explains the bipolar signal.",
-     "ind": "Drug-resistant focal epilepsy (~1M US patients uncontrolled) plus acute bipolar mania. Dashboard peak $3.15B, $1.4B probability-adjusted; at ~$15k/yr, ~100k treated patients is $1.5B from epilepsy alone.",
-     "eff": "Phase 2a epilepsy (n=30, single arm): 78% median cut in clinical seizures, ~1 in 4 seizure-free over 8 weeks. Bipolar Phase 2 (n=253): 3.1-point placebo-adjusted YMRS gain, p=0.045.",
-     "diff": "Effect size in refractory patients beats cenobamate-era benchmarks cross-trial, and bipolar showed no somnolence, akathisia or EPS, the usual reasons mania drugs fail. Caveat: the epilepsy data had no placebo arm.",
-     "cat": "Open-label epilepsy safety data 4Q26; FDA meeting on bipolar Phase 3 design 1Q27; long-acting injectable PK 3Q27; focal epilepsy Phase 3s enrolling.",
-     "fin": "$1.55B cap vs $815M cash (Nov 3) → EV ~$0.74B; runway to end-2029, so no raise needed before Phase 3 data. Sold ~$10M on the ATM at $25 in November. Fidelity 12%, Third Rock 10%, ARCH 6%.",
-     "view": "The market treated the bipolar result as a \"just hit\" and still discounts the single-arm epilepsy data. Bipolar showed the mechanism is real in a randomized trial; we get epilepsy at under 1x probability-adjusted peak sales and bipolar for free.",
-     "risk": "\"The epilepsy data were single-arm in RNS-implanted patients\" → True, but the RNS read-out is objective electrographic data that tracks clinical seizures, and the bipolar placebo-controlled win confirms the drug engages its target."
-    },
-    "L2": {
-     "t": "CADL",
-     "h": "Positive Phase 3 under SPA, sold 50%+ on a paperwork delay",
-     "mech": "Aglatimagene is an adenovirus carrying HSV thymidine kinase, injected into the prostate; oral valacyclovir then kills transduced tumor cells and the debris primes a T-cell response, on top of radiation. Old technology, but the sequencing makes sense and the biopsy data back it up.",
-     "ind": "~65,000 US intermediate-risk patients a year get curative radiation, about 30% relapse. At ~$50k a course, 20% uptake is ~$0.65B; dashboard peak $1.0B.",
-     "eff": "PrTK03 Phase 3 (n=745, SPA): DFS HR 0.70; prostate-cancer-specific DFS HR 0.61 at 58 months; 77% vs 61% negative biopsies at two years in intermediate risk.",
-     "diff": "No approved add-on to radiation for localized disease apart from hormone therapy, which patients dislike. A one-time 15–20-minute outpatient injection with two weeks of pills.",
-     "cat": "BLA mid-2027 (was Q4 2026) pending FDA dialogue on assay refinement; NSCLC Phase 3 progress; a partnership would fund launch.",
-     "fin": "$464M cap vs $203M cash (runway into Q2 2028) → EV ~$260M. Down ~54% in 3 months; fell 26–38% on the delay; Canaccord cut its target to $13 but kept Buy. A raise before launch is near-certain; February raise was at $5.45. Fidelity 14%, RTW 8%. A law-firm disclosure inquiry is open.",
-     "view": "The market priced the delay like a data failure. It is a CMC potency-assay issue on a positive SPA Phase 3; at ~$260M EV we pay under 0.3x peak sales for a filed-in-2027 drug.",
-     "risk": "\"Assay delays become CRLs, and they need to raise\" → We size for a raise at or below $6 and the mid-2027 filing; we lose if the FDA asks for a new trial, which the SPA makes unlikely."
-    }
+   "OCUL": {
+    "t": "OCUL",
+    "h": "First superiority label in wet AMD, filing this quarter",
+    "mech": "Axitinib (pan-VEGFR TKI) in a bioresorbable intravitreal hydrogel for sustained release: blocks the VEGF receptors directly for 6–12-month durability.",
+    "ind": "Wet AMD anti-VEGF is a ~$10B+ US market; ~10% share of injections ≈ $1B+; dashboard peak $2.5B.",
+    "eff": "SOL-1 Ph3: 74.1% vs 55.8% maintained vision at week 36 (p=0.0006); 65.9% vs 44.2% at week 52.",
+    "diff": "First superiority win over aflibercept in an FDA-aligned trial; 80.6% rescue-free at 24 weeks after one dose. SOL-R tests it against aflibercept 8 mg every 6 months.",
+    "cat": "NDA 4Q26 on a single pivotal (FDA-aligned, 505(b)(2)); acceptance 1Q27; SOL-R topline 1Q28.",
+    "fin": "$1.34B cap, $0.53B cash → EV ~$0.8B; ~8 quarters of runway (raise around approval). Down ~50% in 12 months: fell 27% on a positive SOL-1. FMR 14%, Deep Track 9%, Avoro.",
+    "view": "The market called SOL-1 a durability disappointment. We read it as the first superiority label in wet AMD, at <0.5x peak sales with the NDA going in now.",
+    "risk": "\"Retina specialists won't move from Eylea/Vabysmo to a TKI implant\" → Better outcomes with fewer injections is what built Vabysmo; 10% share is 2x today's EV.",
+    "side": "L",
+    "area": "Eye, skin, blood & GI"
+   },
+   "ABSI": {
+    "t": "ABSI",
+    "h": "$1.5B EV for hair loss with no efficacy data",
+    "mech": "AI-designed anti-prolactin-receptor antibody for male/female pattern hair loss. Prolactin signaling in follicles is plausible, unproven in humans.",
+    "ind": "Hair loss is huge but cash-pay; generic oral minoxidil sets a low price bar. Dashboard peak $1.75B at 10% odds.",
+    "eff": "Healthy-volunteer safety/PK only (n=32): no serious AEs, half-life ≥65 days.",
+    "diff": "No efficacy versus cheap oral minoxidil; an infrequent IV/subQ biologic for a largely cosmetic market.",
+    "cat": "13-week interim proof of concept (guided 2H26, imminent); full 26-week readout early 2027.",
+    "fin": "$1.64B cap, $0.17B cash → EV ~$1.5B, ~6 quarters of runway; +210% in 12 months. FMR 15%, ARK 7.5%; Lilly put $40M into a $100M raise. ~$40M/day.",
+    "view": "The market pays $1.5B EV for an AI-platform story and Lilly's check before any hair-growth data; first-in-human efficacy for a novel mechanism has poor base rates.",
+    "risk": "\"Lilly validated it\" → Lilly's $40M is ~2.5% of the cap; we would size around the 13-week read rather than front-run it.",
+    "side": "S",
+    "area": "Eye, skin, blood & GI"
+   },
+   "AVLN": {
+    "t": "AVLN",
+    "h": "$1B EV for a reformulated generic",
+    "mech": "Inhaled pirfenidone: the same molecule as generic oral Esbriet, aiming for more lung exposure with less GI and photosensitivity toxicity.",
+    "ind": "IPF and progressive pulmonary fibrosis, where generic oral pirfenidone and nintedanib are cheap and next-generation orals are arriving. Dashboard peak $1.05B.",
+    "eff": "No randomized efficacy; the MIST Phase 2b (n=375) FVC readout is 2H27.",
+    "diff": "Must beat a generic on tolerability and efficacy while next-generation orals (BI's nerandomilast) raise the bar.",
+    "cat": "MIST topline 2H27.",
+    "fin": "$1.38B cap, $0.39B cash → EV ~$1.0B. Novo Holdings 9%, SR One 7%, FMR 13%. ~$11M/day.",
+    "view": "$1B EV for a reformulation of a generic with no randomized data.",
+    "risk": "\"Inhalation allows higher doses and better FVC\" → Possible, but that is a 2H27 coin flip, and success still faces generic pricing.",
+    "side": "S",
+    "area": "Respiratory"
+   },
+   "RAPP": {
+    "t": "RAPP",
+    "h": "One new mechanism, two big indications, ~$0.7B EV",
+    "mech": "RAP-219 is a negative modulator of AMPA receptors that carry TARPγ8, a subunit concentrated in the temporal lobe and neocortex, where focal seizures start. Damping excitation only there (not in the cerebellum) is why perampanel-type dizziness and sedation should be avoided. Makes sense, and it explains the bipolar signal.",
+    "ind": "Drug-resistant focal epilepsy (~1M US patients uncontrolled) plus acute bipolar mania. Dashboard peak $3.15B, $1.4B probability-adjusted; at ~$15k/yr, ~100k treated patients is $1.5B from epilepsy alone.",
+    "eff": "Phase 2a epilepsy (n=30, single arm): 78% median cut in clinical seizures, ~1 in 4 seizure-free over 8 weeks. Bipolar Phase 2 (n=253): 3.1-point placebo-adjusted YMRS gain, p=0.045.",
+    "diff": "Effect size in refractory patients beats cenobamate-era benchmarks cross-trial, and bipolar showed no somnolence, akathisia or EPS, the usual reasons mania drugs fail. Caveat: the epilepsy data had no placebo arm.",
+    "cat": "Open-label epilepsy safety data 4Q26; FDA meeting on bipolar Phase 3 design 1Q27; long-acting injectable PK 3Q27; focal epilepsy Phase 3s enrolling.",
+    "fin": "$1.55B cap vs $815M cash (Nov 3) → EV ~$0.74B; runway to end-2029, so no raise needed before Phase 3 data. Sold ~$10M on the ATM at $25 in November. Fidelity 12%, Third Rock 10%, ARCH 6%.",
+    "view": "The market treated the bipolar result as a \"just hit\" and still discounts the single-arm epilepsy data. Bipolar showed the mechanism is real in a randomized trial; we get epilepsy at under 1x probability-adjusted peak sales and bipolar for free.",
+    "risk": "\"The epilepsy data were single-arm in RNS-implanted patients\" → True, but the RNS read-out is objective electrographic data that tracks clinical seizures, and the bipolar placebo-controlled win confirms the drug engages its target.",
+    "side": "L",
+    "area": "Two more longs (your picks)"
+   },
+   "CADL": {
+    "t": "CADL",
+    "h": "Positive Phase 3 under SPA, sold 50%+ on a paperwork delay",
+    "mech": "Aglatimagene is an adenovirus carrying HSV thymidine kinase, injected into the prostate; oral valacyclovir then kills transduced tumor cells and the debris primes a T-cell response, on top of radiation. Old technology, but the sequencing makes sense and the biopsy data back it up.",
+    "ind": "~65,000 US intermediate-risk patients a year get curative radiation, about 30% relapse. At ~$50k a course, 20% uptake is ~$0.65B; dashboard peak $1.0B.",
+    "eff": "PrTK03 Phase 3 (n=745, SPA): DFS HR 0.70; prostate-cancer-specific DFS HR 0.61 at 58 months; 77% vs 61% negative biopsies at two years in intermediate risk.",
+    "diff": "No approved add-on to radiation for localized disease apart from hormone therapy, which patients dislike. A one-time 15–20-minute outpatient injection with two weeks of pills.",
+    "cat": "BLA mid-2027 (was Q4 2026) pending FDA dialogue on assay refinement; NSCLC Phase 3 progress; a partnership would fund launch.",
+    "fin": "$464M cap vs $203M cash (runway into Q2 2028) → EV ~$260M. Down ~54% in 3 months; fell 26–38% on the delay; Canaccord cut its target to $13 but kept Buy. A raise before launch is near-certain; February raise was at $5.45. Fidelity 14%, RTW 8%. A law-firm disclosure inquiry is open.",
+    "view": "The market priced the delay like a data failure. It is a CMC potency-assay issue on a positive SPA Phase 3; at ~$260M EV we pay under 0.3x peak sales for a filed-in-2027 drug.",
+    "risk": "\"Assay delays become CRLs, and they need to raise\" → We size for a raise at or below $6 and the mid-2027 filing; we lose if the FDA asks for a new trial, which the SPA makes unlikely.",
+    "side": "L",
+    "area": "Two more longs (your picks)"
    }
-  ]
+  }
  }
 }

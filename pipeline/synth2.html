@@ -817,10 +817,10 @@
   // the Kelly growth rate of the bet (scen()); 15 longs and 5 shorts; sizes = quarter Kelly within position, liquidity and
   // ownership caps. Stale-flagged names are left out until their inputs are fixed.
   (function(){var B=function(){return window.BRF;},J=function(id){try{return JSON.parse(document.getElementById(id).textContent);}catch(e){return null;}};
-    var NAV=250e6;
+    var NAV=1e9;
     // Nov 28 2026: sizes follow the user's fund settings (Your fund panel): fund size, position caps, liquidity rule,
     // ownership cap, optional minimum market cap, and long-only. Defaults reproduce the $250M long/short sleeve.
-    var FD=function(){return window.FUND?window.FUND():{nav:250e6,style:'ls',maxL:.08,maxS:.05,advDays:10,advPct:.2,own:.049,minCap:0};};
+    var FD=function(){return window.FUND?window.FUND():{nav:1e9,style:'ls',maxL:.08,maxS:.05,advDays:10,advPct:.2,own:.049,minCap:0};};
     function build(){var F=FD();NAV=F.nav;window.BOOK_NAV=F.nav;var b=B(),A=(window.SYN&&window.SYN.rows)?window.SYN.rows():[],C=window.CONVICTION?window.CONVICTION():null;if(!C)return null;
       var vols=A.map(function(x){var t=window.TI&&window.TI(x.t);return t&&t.vol60;}).filter(function(v){return v>0;}).sort(function(a,c){return a-c;}),mv=vols[Math.floor(vols.length/2)]||.7;
       var STALE=((J('stale-data')||{}).flags)||{};
@@ -832,7 +832,10 @@
         return L.sort(function(a,c){return c.score-a.score;});};
       var CL=pick(1),CS=pick(-1);P=CL.concat(CS);
       P.forEach(function(p){var t=window.TI&&window.TI(p.x.t),o=p.sc;
-        var w=p.side>0?o.kL:o.kS,cap=p.side>0?F.maxL:F.maxS,bind='quarter Kelly';
+        var w=p.side>0?o.kL:o.kS,cap=p.side>0?F.maxL:F.maxS,bind='quarter Kelly',mc0=p.x.r.mc||0;
+        // Dec 1 2026 (PM review): a short loses without limit and smaller names gap and squeeze, so the short cap scales with size,
+        // as a multi-manager risk desk sets it: full cap at $3B+, 60% of it at $1-3B, 30% under $1B.
+        if(p.side<0){var tier=mc0>=3e9?1:mc0>=1e9?.6:.3;if(tier<1){cap=cap*tier;}}
         if(w>cap){w=cap;bind='position cap';}
         var adv=t&&t.adv20&&p.x.r.price?t.adv20*p.x.r.price:null;if(adv){var liq=adv*F.advPct*F.advDays/NAV;if(w>liq){w=liq;bind='liquidity ('+F.advDays+' days of '+Math.round(F.advPct*100)+'% ADV)';}}
         var mc=p.x.r.mc||0;if(mc&&w*NAV>F.own*mc){w=F.own*mc/NAV;bind=(F.own*100).toFixed(1)+'% of the company';}
@@ -841,8 +844,15 @@
         // about mu*w - (mu/f*)*w^2/2 (f* = full Kelly); a name capped at 0.3% of NAV adds little growth however good the bet,
         // so it ranks below a slightly weaker bet we can hold at 8%. Liquidity still only sets size; it no longer leaves
         // capital idle at the top of the list.
-        var mu=Math.abs(o.ER||0),fs=p.side>0?o.fL:o.fS;p.gh=(fs>0&&mu>0)?Math.max(0,mu*w-(mu/fs)*w*w/2):0;});
-      CL.sort(function(a,c){return c.gh-a.gh;});CS.sort(function(a,c){return c.gh-a.gh;});
+        var mu=Math.abs(o.ER||0),fs=p.side>0?o.fL:o.fS;p.gh=(fs>0&&mu>0)?Math.max(0,mu*w-(mu/fs)*w*w/2):0;
+        // Dec 1 2026 (PM review): capital is reused once a bet resolves, so bets are compared per year held. T = months until the
+        // event that settles the thesis (judged r.res_mos, else the next lead catalyst), at least 6 (events slip, and we need
+        // time to build and exit) and at most 36. A short whose test is in 2029 earns its return over three years, not one.
+        var rm=typeof p.x.r.res_mos==='number'?p.x.r.res_mos:(p.x.r.cat_mos!=null&&p.x.r.cat_mos>=0?p.x.r.cat_mos:12);p.T=Math.max(6,Math.min(36,rm))/12;
+        // a short also pays to borrow: ~0.5%/yr when easy, 3% when crowded (>15% of float short), 10% when >25%
+        if(p.side<0){if(!window._SI){try{window._SI=JSON.parse(document.getElementById('shortint-data').textContent||'{}');}catch(e){window._SI={};}}var si=window._SI[p.x.t],pf=si&&si.pct_float||0;p.borrow=pf>25?.10:pf>15?.03:.005;p.gh=Math.max(0,p.gh-p.borrow*w*p.T);}
+        p.gy=p.gh/p.T;});
+      CL.sort(function(a,c){return c.gy-a.gy;});CS.sort(function(a,c){return c.gy-a.gy;});
       var keep=function(L,k){return {out:L.slice(0,k),skip:[]};};
       var KL=keep(CL,15),KS=keep(CS,5);P=KL.out.concat(KS.out);var SKIP=[];
       var gl=P.filter(function(p){return p.side>0;}).reduce(function(a,p){return a+p.w;},0),gs=P.filter(function(p){return p.side<0;}).reduce(function(a,p){return a+p.w;},0);
