@@ -848,7 +848,9 @@
         // Dec 1 2026 (PM review): capital is reused once a bet resolves, so bets are compared per year held. T = months until the
         // event that settles the thesis (judged r.res_mos, else the next lead catalyst), at least 6 (events slip, and we need
         // time to build and exit) and at most 36. A short whose test is in 2029 earns its return over three years, not one.
-        var rm=typeof p.x.r.res_mos==='number'?p.x.r.res_mos:(p.x.r.cat_mos!=null&&p.x.r.cat_mos>=0?p.x.r.cat_mos:12);p.T=Math.max(6,Math.min(36,rm))/12;
+        var rm=typeof p.x.r.res_mos==='number'?p.x.r.res_mos:(p.x.r.cat_mos!=null&&p.x.r.cat_mos>=0?p.x.r.cat_mos:12);if(p.side>0&&!(o&&o.binary))rm=Math.max(rm,24);p.T=Math.max(6,Math.min(36,rm))/12;
+        // Without a binary event nothing forces the price up to our value: a long value gap with no catalyst is assumed to take two years
+        // to close. (A short priced above even our success value is still tested by its next data event.)
         // a short also pays to borrow: ~0.5%/yr when easy, 3% when crowded (>15% of float short), 10% when >25%
         if(p.side<0){if(!window._SI){try{window._SI=JSON.parse(document.getElementById('shortint-data').textContent||'{}');}catch(e){window._SI={};}}var si=window._SI[p.x.t],pf=si&&si.pct_float||0;p.borrow=pf>25?.10:pf>15?.03:.005;p.gh=Math.max(0,p.gh-p.borrow*w*p.T);}
         p.gy=p.gh/p.T;
@@ -865,7 +867,11 @@
           if(p.side>0){var fk=Aq>0?Pq/Aq-(1-Pq)/(Bh||1e-9):1;w0=Math.max(0,Math.min(fk/4,1,Aq>0?.99/Aq:1));gq=w0>0?Pq*lg(1+w0*Bh)+(1-Pq)*lg(1-w0*Aq):0;}
           else{var Ah=Aq/(1+K*Aq),fk2=Bq>0?(1-Pq)/Bq-Pq/(Ah||1e-9):1;fk2=Bq>0?(1-Pq)/Bq*0+((1-Pq)/(Bq||1e-9)-Pq/(Ah||1e-9)):1;var fsh=Bq>0?((1-Pq)*Ah-Pq*Bq)/(Ah*Bq):1;w0=Math.max(0,Math.min(fsh/4,stier));gq=w0>0?(1-Pq)*lg(1+w0*Ah)+Pq*lg(1-w0*Bq):0;gq-=p.borrow*w0*p.T;}}
         else{var s2=Math.pow(o.sigma||.7,2),Sv=s2+Math.pow(2*K*mu,2);w0=mu/(4*Sv);if(p.side<0)w0=Math.min(w0,stier);gq=mu*w0-Sv*w0*w0/2;if(p.side<0)gq-=p.borrow*w0*p.T;}
-        p.w0=w0;p.gq=Math.max(0,gq)/p.T;});
+        p.w0=w0;p.gq=Math.max(0,gq)/p.T;
+        // Dec 1 2026 (PM review): an idea worth pitching has to be able to win big. A long whose drug cannot reach $500M at peak, or
+        // whose stock would not at least double if we are right, is a small story however cheap it is (a mature franchise at a
+        // discount, a stockpile contract); it is tagged and ranked at a quarter of its score.
+        if(p.side>0){var pkq=typeof p.x.r.peak_sales==='number'?p.x.r.peak_sales:(p.x.r.probadj_sales||0),upq=o.binary?(o.b||0):(o.ERo||0);p.small=!(pkq>=5e8&&upq>=1);if(p.small)p.gq*=.25;}});
       CL.sort(function(a,c){return c.gq-a.gq;});CS.sort(function(a,c){return c.gq-a.gq;});
       var keep=function(L,k){return {out:L.slice(0,k),skip:[]};};
       var KL=keep(CL,15),KS=keep(CS,5);P=KL.out.concat(KS.out);var SKIP=[];

@@ -3052,7 +3052,9 @@ function devCost(y){if(DEV_COST[y]!=null)return DEV_COST[y];const k=Object.keys(
 function valParts(r){
   // r.ps_mult: a judged sales multiple for businesses the standard takeout multiple does not fit (mature, declining or
   // indebted commercial products are worth less per $ of sales than a growing launch)
-  const PM=(typeof r.ps_mult==='number')?r.ps_mult:state.psMult;
+  let PM=(typeof r.ps_mult==='number')?r.ps_mult:state.psMult;
+  // (Dec 1 2026: a blanket 1.5x for mature franchises was tried and dropped: it also marked down profitable large caps such as
+  // JAZZ and NBIX that rightly trade on earnings. Products near generics get a judged r.ps_mult instead, e.g. HRMY.)
   const y0=yrsToApproval(r); if(y0==null||typeof r.mc!=='number')return null;
   let pk=r.peak_sales,pos=r.pos;
   if(typeof pk!=='number'||typeof pos!=='number'){ if(typeof r.probadj_sales!=='number')return null; pk=r.probadj_sales; pos=1; }
@@ -3069,7 +3071,7 @@ function valParts(r){
   // The odds of reaching our peak are r.pos_comm when judged, else PoS when it is below 100%, else the median of the launch
   // odds we have judged for other approved products (flagged for review). This replaces "peak x 3, undiscounted, certain".
   if(y0===0){const yp=(typeof r.yrs_peak==='number')?r.yrs_peak:4,dfp=1/Math.pow(1+state.discRate,yp);
-    pc=(typeof r.pos_comm==='number')?r.pos_comm:(pos<1?pos:commMed());if(typeof r.pos_comm!=='number'&&!(pos<1))N.push('launch odds not judged yet: even odds on reaching our peak (a central estimate)');
+    pc=(typeof r.pos_comm==='number')?r.pos_comm:(run>=.7*pk?pos:Math.min(pos,commMed())); // Dec 1 2026: an approval PoS is not launch odds; an unjudged launch still short of 70% of our peak gets even odds at bestif(typeof r.pos_comm!=='number'&&!(pos<1))N.push('launch odds not judged yet: even odds on reaching our peak (a central estimate)');
     // if the launch stalls at today's sales and the company is losing money at that scale, the product does not cover its
     // costs: worth about a year of sales, not the multiple a profitable product earns
     const lossy=typeof r.net_income==='number'&&r.net_income<0;Lf=run*(lossy?Math.min(PM,1):PM);Lu=Math.max(Lf,PM*pk*dfp);lead=Lf+pc*(Lu-Lf);
