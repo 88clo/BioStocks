@@ -973,6 +973,33 @@
     "Lnote": "HALO and ROIV are fairly priced.",
     "S": null,
     "Snote": "No short: ROIV's litigation and HALO's royalties are upside."
+   },
+   {
+    "c": "Two more longs (your picks)",
+    "L": {
+     "t": "RAPP",
+     "h": "One new mechanism, two big indications, ~$0.7B EV",
+     "mech": "RAP-219 is a negative modulator of AMPA receptors that carry TARPγ8, a subunit concentrated in the temporal lobe and neocortex, where focal seizures start. Damping excitation only there (not in the cerebellum) is why perampanel-type dizziness and sedation should be avoided. Makes sense, and it explains the bipolar signal.",
+     "ind": "Drug-resistant focal epilepsy (~1M US patients uncontrolled) plus acute bipolar mania. Dashboard peak $3.15B, $1.4B probability-adjusted; at ~$15k/yr, ~100k treated patients is $1.5B from epilepsy alone.",
+     "eff": "Phase 2a epilepsy (n=30, single arm): 78% median cut in clinical seizures, ~1 in 4 seizure-free over 8 weeks. Bipolar Phase 2 (n=253): 3.1-point placebo-adjusted YMRS gain, p=0.045.",
+     "diff": "Effect size in refractory patients beats cenobamate-era benchmarks cross-trial, and bipolar showed no somnolence, akathisia or EPS, the usual reasons mania drugs fail. Caveat: the epilepsy data had no placebo arm.",
+     "cat": "Open-label epilepsy safety data 4Q26; FDA meeting on bipolar Phase 3 design 1Q27; long-acting injectable PK 3Q27; focal epilepsy Phase 3s enrolling.",
+     "fin": "$1.55B cap vs $815M cash (Nov 3) → EV ~$0.74B; runway to end-2029, so no raise needed before Phase 3 data. Sold ~$10M on the ATM at $25 in November. Fidelity 12%, Third Rock 10%, ARCH 6%.",
+     "view": "The market treated the bipolar result as a \"just hit\" and still discounts the single-arm epilepsy data. Bipolar showed the mechanism is real in a randomized trial; we get epilepsy at under 1x probability-adjusted peak sales and bipolar for free.",
+     "risk": "\"The epilepsy data were single-arm in RNS-implanted patients\" → True, but the RNS read-out is objective electrographic data that tracks clinical seizures, and the bipolar placebo-controlled win confirms the drug engages its target."
+    },
+    "L2": {
+     "t": "CADL",
+     "h": "Positive Phase 3 under SPA, sold 50%+ on a paperwork delay",
+     "mech": "Aglatimagene is an adenovirus carrying HSV thymidine kinase, injected into the prostate; oral valacyclovir then kills transduced tumor cells and the debris primes a T-cell response, on top of radiation. Old technology, but the sequencing makes sense and the biopsy data back it up.",
+     "ind": "~65,000 US intermediate-risk patients a year get curative radiation, about 30% relapse. At ~$50k a course, 20% uptake is ~$0.65B; dashboard peak $1.0B.",
+     "eff": "PrTK03 Phase 3 (n=745, SPA): DFS HR 0.70; prostate-cancer-specific DFS HR 0.61 at 58 months; 77% vs 61% negative biopsies at two years in intermediate risk.",
+     "diff": "No approved add-on to radiation for localized disease apart from hormone therapy, which patients dislike. A one-time 15–20-minute outpatient injection with two weeks of pills.",
+     "cat": "BLA mid-2027 (was Q4 2026) pending FDA dialogue on assay refinement; NSCLC Phase 3 progress; a partnership would fund launch.",
+     "fin": "$464M cap vs $203M cash (runway into Q2 2028) → EV ~$260M. Down ~54% in 3 months; fell 26–38% on the delay; Canaccord cut its target to $13 but kept Buy. A raise before launch is near-certain; February raise was at $5.45. Fidelity 14%, RTW 8%. A law-firm disclosure inquiry is open.",
+     "view": "The market priced the delay like a data failure. It is a CMC potency-assay issue on a positive SPA Phase 3; at ~$260M EV we pay under 0.3x peak sales for a filed-in-2027 drug.",
+     "risk": "\"Assay delays become CRLs, and they need to raise\" → We size for a raise at or below $6 and the mid-2027 filing; we lose if the FDA asks for a new trial, which the SPA makes unlikely."
+    }
    }
   ]
  }

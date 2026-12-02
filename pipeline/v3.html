@@ -319,7 +319,7 @@
       return '<details class="v3-cp" data-cp><summary><span class="v3-lab '+(side>0?'v3-pos':'v3-neg')+'">'+(side>0?'Long':'Short')+'</span> <b>'+E(p.t)+'</b>'+(r.name?' <span class="v3-dim">'+E(r.name)+'</span>':'')+'<div class="v3-cph">'+E(p.h)+'</div><div class="v3-dim" style="font-size:12px">'+(r.mc?money(r.mc)+' cap · ':'')+E(r.call||'')+(up!=null?' · our upside '+(up>=0?'+':'')+Math.round(up*100)+'%':'')+'</div></summary>'+
         '<table class="v3-t v3-cpt">'+C.fields.map(function(f){return '<tr><th>'+E(f[1])+'</th><td>'+E(p[f[0]]||'')+'</td></tr>';}).join('')+'</table></details>';};
     return '<div class="v3-sec" id="v3Clu"><h3>Top long and short in each area</h3><div class="v3-sub">The pitches we would take to a PM, as of '+E(C.asof)+'. Each one covers mechanism, market, data, differentiation, catalyst, financing, our edge, and the bear question with our one-line answer. <button class="v3-btn" id="v3CluAll">Open all pitches</button></div>'+
-      C.rows.map(function(c){return '<div class="v3-card v3-cpc"><div class="v3-lab" style="margin-bottom:6px">'+E(c.c)+'</div><div class="v3-g2">'+one(c.L,1,c.Lnote)+one(c.S,-1,c.Snote)+'</div></div>';}).join('')+'</div>';}
+      C.rows.map(function(c){return '<div class="v3-card v3-cpc"><div class="v3-lab" style="margin-bottom:6px">'+E(c.c)+'</div><div class="v3-g2">'+one(c.L,1,c.Lnote)+(c.L2?one(c.L2,1):one(c.S,-1,c.Snote))+'</div></div>';}).join('')+'</div>';}
   function ideas(){var b=B(),E=b.E,M=b.M,R=window.TOP20?window.TOP20():null,F=FUND(),H=heldMap();if(!R)return '<div class="v3">Loading…</div>';
     var areas={};R.allL.concat(R.allS).forEach(function(p){if(p.x.r.ta)areas[p.x.r.ta]=1;});
     var D0=new Date((asof()||'2026-11-25')+'T00:00:00Z');
