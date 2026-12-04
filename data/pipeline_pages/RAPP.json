@@ -1,0 +1,91 @@
+{
+ "ticker": "RAPP",
+ "pipeline_url": "https://www.rapportrx.com/pipeline/",
+ "url_source": "known",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "RAP-219",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "TARP-\u03b38-selective AMPA receptor modulator",
+   "indications": [
+    "focal onset seizures"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.rapportrx.com/pipeline/"
+  },
+  {
+   "name": "RAP-219 (neuropathic pain)",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "TARP-\u03b38-selective AMPA receptor modulator",
+   "indications": [
+    "peripheral neuropathic pain"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.rapportrx.com/pipeline/"
+  },
+  {
+   "name": "RAP-219 (bipolar)",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "TARP-\u03b38-selective AMPA receptor modulator",
+   "indications": [
+    "bipolar disorder"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.rapportrx.com/pipeline/"
+  },
+  {
+   "name": "RAP-218",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "TARP-\u03b38 AMPA receptor program",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.rapportrx.com/pipeline/"
+  },
+  {
+   "name": "\u03b16 nAChR modulators",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "\u03b16 nicotinic acetylcholine receptor modulators",
+   "indications": [
+    "chronic pain"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.rapportrx.com/pipeline/"
+  },
+  {
+   "name": "\u03b19\u03b110 nAChR modulators",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "\u03b19\u03b110 nicotinic acetylcholine receptor modulators",
+   "indications": [
+    "hearing disorders"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.rapportrx.com/pipeline/"
+  }
+ ],
+ "notes": "From the company pipeline page read on Dec 4 2026; stages for the pain and bipolar indications and RAP-218 not stated on the page."
+}

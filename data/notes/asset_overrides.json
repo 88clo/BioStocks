@@ -84,6 +84,10 @@
   "nmra335140": {
    "status": "lead",
    "note": "NMRA-335140 is navacaprant, the lead"
+  },
+  "navacaprant": {
+   "status": "lead",
+   "note": "navacaprant is the lead"
   }
  },
  "IONS": {
