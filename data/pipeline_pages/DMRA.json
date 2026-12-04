@@ -1,0 +1,48 @@
+{
+ "ticker": "DMRA",
+ "pipeline_url": null,
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "DMR-001",
+   "aliases": [],
+   "modality": "monoclonal antibody",
+   "moa": "Fc-null half-life-extended anti-mutant calreticulin antibody",
+   "indications": [
+    "mutCALR essential thrombocythemia",
+    "mutCALR myelofibrosis"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://galecto.gcs-web.com/news-releases/news-release-details/damora-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "DMR-002",
+   "aliases": [],
+   "modality": "monoclonal antibody",
+   "moa": "Fc-enhanced half-life-extended anti-mutCALR antibody",
+   "indications": [],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://galecto.gcs-web.com/news-releases/news-release-details/damora-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "DMR-003",
+   "aliases": [],
+   "modality": "bispecific T-cell engager",
+   "moa": "anti-mutCALR x CD3 bispecific",
+   "indications": [],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://galecto.gcs-web.com/news-releases/news-release-details/damora-therapeutics-reports-second-quarter-2026-financial"
+  }
+ ],
+ "notes": "No pipeline page found (company site damoratx.com; input website damoratherapeutics.com). Programs from Q2 2026 PR. DMR-001 Phase 1/1b CLARITY-101 initiated. DMR-002 first regulatory submission expected 2H 2026 (IND-enabling inferred); DMR-003 submission expected 2027 (preclinical inferred). Paragon Therapeutics antibody discovery/option agreement (program not specified). Former Galecto legacy programs not mentioned."
+}

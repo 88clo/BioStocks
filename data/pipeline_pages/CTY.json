@@ -1,0 +1,68 @@
+{
+ "ticker": "CTY",
+ "pipeline_url": "https://www.citytx.com/#pipeline",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "CITY-FXI",
+   "aliases": [],
+   "modality": "RNAi",
+   "moa": "Factor XI-targeting RNAi",
+   "indications": [
+    "thromboembolic disease prevention"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.citytx.com/news/city-therapeutics-announces-submission-of-clinical-trial-application-for-city-fxi-an-investigational-rnai-therapeutic-for-the-treatment-of-thromboembolic-diseases"
+  },
+  {
+   "name": "CITY-RBP4",
+   "aliases": [],
+   "modality": "RNAi",
+   "moa": "RBP4-targeting RNAi reducing retinal vitamin A delivery",
+   "indications": [
+    "Stargardt disease",
+    "geographic atrophy"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.citytx.com/"
+  },
+  {
+   "name": "CITY-TFR2",
+   "aliases": [],
+   "modality": "RNAi",
+   "moa": "TFR2-targeting RNAi lowering hepcidin",
+   "indications": [
+    "myelofibrosis-associated anemia",
+    "chronic kidney disease anemia",
+    "IBD anemia"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.citytx.com/"
+  },
+  {
+   "name": "City Platform",
+   "aliases": [
+    "cityRNA triggers"
+   ],
+   "modality": "RNAi platform",
+   "moa": "engineered RNAi triggers; GalNAc and LRP1-ligand delivery",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.citytx.com/"
+  }
+ ],
+ "notes": "No standalone pipeline page; pipeline section is on homepage (#pipeline), table is an image so stages unreadable. CITY-FXI: CTA submitted (per news title); registry lists Phase 1. CITY-RBP4 first participant dosed in Phase 1 (Nov 10, 2026). CITY-TFR2 stage not stated."
+}

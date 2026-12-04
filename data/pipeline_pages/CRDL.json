@@ -1,0 +1,40 @@
+{
+ "ticker": "CRDL",
+ "pipeline_url": "https://www.cardiolrx.com/pipeline/",
+ "url_source": "known",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "CardiolRx",
+   "aliases": [
+    "cannabidiol oral solution"
+   ],
+   "modality": "small molecule",
+   "moa": "oral cannabidiol; NLRP3 inflammasome inhibition",
+   "indications": [
+    "recurrent pericarditis",
+    "acute myocarditis"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.cardiolrx.com/pipeline/"
+  },
+  {
+   "name": "CRD-38",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "subcutaneous cannabidiol formulation",
+   "indications": [
+    "heart failure"
+   ],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.cardiolrx.com/pipeline/"
+  }
+ ],
+ "notes": "Known URL confirmed via search. Page is internally inconsistent on CardiolRx stage (table shows preclinical column; text says Phase II studies; clinical-studies section labels recurrent pericarditis trial Phase III - MAVERIC). Phase 3 used for recurrent pericarditis; acute myocarditis was Phase 2."
+}

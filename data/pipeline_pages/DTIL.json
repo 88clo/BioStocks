@@ -1,0 +1,114 @@
+{
+ "ticker": "DTIL",
+ "pipeline_url": "https://precisionbiosciences.com/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "PBGENE-HBV",
+   "aliases": [],
+   "modality": "in vivo gene editing",
+   "moa": "LNP-delivered ARCUS elimination of HBV cccDNA",
+   "indications": [
+    "chronic hepatitis B"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investor.precisionbiosciences.com/news-releases/news-release-details/precision-biosciences-reports-third-quarter-2026-financial"
+  },
+  {
+   "name": "PBGENE-DMD",
+   "aliases": [],
+   "modality": "in vivo gene editing",
+   "moa": "dual ARCUS in single AAV excising dystrophin exons 45-55",
+   "indications": [
+    "Duchenne muscular dystrophy"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investor.precisionbiosciences.com/news-releases/news-release-details/precision-biosciences-reports-third-quarter-2026-financial"
+  },
+  {
+   "name": "ECUR-506",
+   "aliases": [
+    "iECURE-OTC"
+   ],
+   "modality": "in vivo gene insertion",
+   "moa": "ARCUS-mediated OTC gene insertion",
+   "indications": [
+    "neonatal-onset OTC deficiency"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "partnered",
+   "partner": "iECURE",
+   "source": "https://investor.precisionbiosciences.com/news-releases/news-release-details/precision-biosciences-reports-third-quarter-2026-financial"
+  },
+  {
+   "name": "Azer-cel - multiple sclerosis",
+   "aliases": [
+    "azercabtagene zapreleucel"
+   ],
+   "modality": "allogeneic CAR-T",
+   "moa": "allogeneic CAR T (ARCUS-edited)",
+   "indications": [
+    "progressive multiple sclerosis"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "TG Therapeutics",
+   "source": "https://investor.precisionbiosciences.com/news-releases/news-release-details/precision-biosciences-reports-third-quarter-2026-financial"
+  },
+  {
+   "name": "Azer-cel - oncology",
+   "aliases": [
+    "azercabtagene zapreleucel"
+   ],
+   "modality": "allogeneic CAR-T",
+   "moa": "allogeneic CAR T (ARCUS-edited)",
+   "indications": [
+    "DLBCL",
+    "other B-cell cancers"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "Imugene",
+   "source": "https://investor.precisionbiosciences.com/news-releases/news-release-details/precision-biosciences-reports-third-quarter-2026-financial"
+  },
+  {
+   "name": "PBGENE-PMM",
+   "aliases": [],
+   "modality": "in vivo mitochondrial gene editing",
+   "moa": "mitoARCUS shifting m.3243A>G mtDNA heteroplasmy",
+   "indications": [
+    "primary mitochondrial myopathy"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://precisionbiosciences.com/pipeline/"
+  },
+  {
+   "name": "ARCUS genome editing platform",
+   "aliases": [
+    "mitoARCUS"
+   ],
+   "modality": "gene editing platform",
+   "moa": "engineered homing endonuclease (meganuclease) editing",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://precisionbiosciences.com/pipeline/"
+  }
+ ],
+ "notes": "Pipeline page gives no stages/partners; stages from Q3 2026 PR. PBGENE-DMD first patient dosed Aug 2026. Azer-cel oncology (Imugene) preparing for pivotal study; Phase 1 recorded. Azer-cel target (CD19) not stated in source. Pipeline page publication list also mentions research on C9orf72 ALS, adRP (Rho), TTR amyloidosis, PH1 (HAO1), ApoC3, PCSK9, MELAS - not recorded as programs since they appear only as publications. PBGENE-PMM stage not stated (Preclinical assumed)."
+}

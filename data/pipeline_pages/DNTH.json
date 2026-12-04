@@ -1,0 +1,69 @@
+{
+ "ticker": "DNTH",
+ "pipeline_url": "https://dianthustx.com/approach-and-pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Claseprubart",
+   "aliases": [
+    "DNTH103"
+   ],
+   "modality": "monoclonal antibody",
+   "moa": "long-acting anti-active C1s antibody (classical complement)",
+   "indications": [
+    "generalized myasthenia gravis",
+    "CIDP",
+    "multifocal motor neuropathy"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://dianthustx.com/approach-and-pipeline/"
+  },
+  {
+   "name": "DNTH212",
+   "aliases": [
+    "LBL-047"
+   ],
+   "modality": "bifunctional fusion protein",
+   "moa": "BDCA2 targeting plus BAFF/APRIL inhibition",
+   "indications": [
+    "Sjogren's disease",
+    "SLE",
+    "dermatomyositis"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": "Nanjing Leads Biolabs (licensor; China rights)",
+   "source": "https://dianthustx.com/approach-and-pipeline/"
+  },
+  {
+   "name": "DNTH312",
+   "aliases": [],
+   "modality": "bifunctional fusion protein",
+   "moa": "claseprubart-TACI fusion inhibiting aC1s and BAFF/APRIL",
+   "indications": [],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://dianthustx.com/approach-and-pipeline/"
+  },
+  {
+   "name": "Discovery programs",
+   "aliases": [],
+   "modality": "unknown",
+   "moa": "undisclosed",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://dianthustx.com/approach-and-pipeline/"
+  }
+ ],
+ "notes": "Known URL (dianthustx.com/pipeline) redirects/replaced by /approach-and-pipeline/. Claseprubart: gMG Ph3 EMERGE, CIDP Ph3 CAPTIVATE, MMN Ph2 MoMeNtum (topline Dec 2026). DNTH212 Phase 1 in China (by partner); ex-China MAD planned Q2 2027. DNTH312 Phase 1-ready by YE2027."
+}

@@ -1,0 +1,114 @@
+{
+ "ticker": "CRMD",
+ "pipeline_url": "https://cormedix.com/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "DefenCath (taurolidine/heparin) - hemodialysis catheter lock",
+   "aliases": [
+    "taurolidine + heparin",
+    "CRMD003"
+   ],
+   "modality": "small molecule combination",
+   "moa": "antimicrobial taurolidine plus heparin catheter lock solution",
+   "indications": [
+    "hemodialysis catheter-related bloodstream infection"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://cormedix.com/cormedix-therapeutics-reports-second-quarter-2026-financial-results-and-provides-business-update/"
+  },
+  {
+   "name": "DefenCath - total parenteral nutrition",
+   "aliases": [
+    "taurolidine + heparin"
+   ],
+   "modality": "small molecule combination",
+   "moa": "antimicrobial taurolidine plus heparin catheter lock solution",
+   "indications": [
+    "CRBSI in total parenteral nutrition patients"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://cormedix.com/cormedix-therapeutics-reports-second-quarter-2026-financial-results-and-provides-business-update/"
+  },
+  {
+   "name": "Taurolidine/heparin catheter lock - oncology",
+   "aliases": [],
+   "modality": "small molecule combination",
+   "moa": "antimicrobial taurolidine plus heparin catheter lock solution",
+   "indications": [
+    "oncology catheter infections"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://cormedix.com/pipeline/"
+  },
+  {
+   "name": "Taurolidine/heparin catheter lock - pediatric hemodialysis",
+   "aliases": [],
+   "modality": "small molecule combination",
+   "moa": "antimicrobial taurolidine plus heparin catheter lock solution",
+   "indications": [
+    "pediatric hemodialysis catheter infections"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://cormedix.com/pipeline/"
+  },
+  {
+   "name": "Taurolidine - neuroblastoma",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "taurolidine",
+   "indications": [
+    "neuroblastoma"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://cormedix.com/pipeline/"
+  },
+  {
+   "name": "REZZAYO (rezafungin) - prophylaxis",
+   "aliases": [
+    "rezafungin"
+   ],
+   "modality": "small molecule",
+   "moa": "once-weekly echinocandin antifungal",
+   "indications": [
+    "prophylaxis of invasive fungal disease"
+   ],
+   "stage": "Filed",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Mundipharma",
+   "source": "https://cormedix.com/cormedix-therapeutics-reports-second-quarter-2026-financial-results-and-provides-business-update/"
+  },
+  {
+   "name": "Melinta anti-infective portfolio",
+   "aliases": [],
+   "modality": "various",
+   "moa": "hospital anti-infectives (acquired Melinta products)",
+   "indications": [
+    "hospital infections"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://cormedix.com/cormedix-therapeutics-reports-second-quarter-2026-financial-results-and-provides-business-update/"
+  }
+ ],
+ "notes": "Pipeline page (cormedix.com/pipeline/) lists only taurolidine/heparin program areas with no stage shown (stage columns empty); stages for oncology/pediatric/neuroblastoma unknown (stage recorded as unknown). Current info from Q2 2026 PR: REZZAYO sNDA for prophylaxis expected Q3 2026 (recorded as Filed; may not yet be accepted); DefenCath TPN in clinical development (stage recorded as unknown; PR says only clinical development). Melinta products not named individually. MOA for rezafungin not stated on page."
+}

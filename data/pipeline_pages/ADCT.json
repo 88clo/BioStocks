@@ -1,0 +1,87 @@
+{
+ "ticker": "ADCT",
+ "pipeline_url": "https://www.adctherapeutics.com/science-focus/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "ZYNLONTA",
+   "aliases": [
+    "loncastuximab tesirine",
+    "ADCT-402",
+    "lonca"
+   ],
+   "modality": "antibody-drug conjugate",
+   "moa": "CD19-directed ADC with PBD payload",
+   "indications": [
+    "r/r large B-cell lymphoma (3L+)"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "ex-US commercial partners (unnamed)",
+   "source": "https://ir.adctherapeutics.com/2026-10-08-ADC-Therapeutics-Announces-Comprehensive-Strategic-Financial-Restructuring-Marking-Key-Capital-Structure-Improvements"
+  },
+  {
+   "name": "ZYNLONTA + glofitamab",
+   "aliases": [],
+   "modality": "ADC + bispecific combination",
+   "moa": "CD19 ADC combined with CD20xCD3 bispecific",
+   "indications": [
+    "DLBCL"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.adctherapeutics.com/2026-10-08-ADC-Therapeutics-Announces-Comprehensive-Strategic-Financial-Restructuring-Marking-Key-Capital-Structure-Improvements"
+  },
+  {
+   "name": "ZYNLONTA (LOTIS-5)",
+   "aliases": [
+    "LOTIS-5"
+   ],
+   "modality": "antibody-drug conjugate combination",
+   "moa": "CD19-directed PBD ADC (LOTIS-5 study)",
+   "indications": [
+    "DLBCL"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.adctherapeutics.com/2026-10-08-ADC-Therapeutics-Announces-Comprehensive-Strategic-Financial-Restructuring-Marking-Key-Capital-Structure-Improvements"
+  },
+  {
+   "name": "ZYNLONTA (marginal zone lymphoma)",
+   "aliases": [],
+   "modality": "antibody-drug conjugate",
+   "moa": "CD19-directed PBD ADC monotherapy",
+   "indications": [
+    "marginal zone lymphoma"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.adctherapeutics.com/2026-10-08-ADC-Therapeutics-Announces-Comprehensive-Strategic-Financial-Restructuring-Marking-Key-Capital-Structure-Improvements"
+  },
+  {
+   "name": "ZYNLONTA IITs (FL, MZL, other B-cell)",
+   "aliases": [],
+   "modality": "antibody-drug conjugate",
+   "moa": "CD19-directed PBD ADC",
+   "indications": [
+    "follicular lymphoma",
+    "marginal zone lymphoma",
+    "other B-cell malignancies"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.adctherapeutics.com/2026-10-08-ADC-Therapeutics-Announces-Comprehensive-Strategic-Financial-Restructuring-Marking-Key-Capital-Structure-Improvements"
+  }
+ ],
+ "notes": "Pipeline page URL was linked from Oct 2026 release but WebFetch was blocked; content not verified. Programs from Oct 8 2026 restructuring release, which covers only ZYNLONTA: Phase 3 with glofitamab in DLBCL, Phase 3 monotherapy in MZL, LOTIS-5 (sBLA/regulatory path under discussion; stage recorded Phase 3 as approximation), LOTIS-7 (MZL data Nov/Dec 2026), IITs in FL/MZL. Fierce Biotech headlines indicate the company dropped its clinical solid tumor ADC and pivoted to preclinical programs, but preclinical programs were not named in sources read."
+}

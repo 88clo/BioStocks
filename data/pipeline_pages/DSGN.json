@@ -1,0 +1,77 @@
+{
+ "ticker": "DSGN",
+ "pipeline_url": null,
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "DT-216P2",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "GeneTAC increasing endogenous frataxin expression",
+   "indications": [
+    "Friedreich ataxia"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.designtx.com/news-releases/news-release-details/design-therapeutics-provides-restore-fa-clinical-development/"
+  },
+  {
+   "name": "DT-818",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "GeneTAC selectively reducing mutant DMPK transcription",
+   "indications": [
+    "myotonic dystrophy type 1"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.designtx.com/news-releases/news-release-details/design-therapeutics-provides-restore-fa-clinical-development/"
+  },
+  {
+   "name": "DT-168",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "GeneTAC small molecule (mechanism not stated)",
+   "indications": [
+    "Fuchs endothelial corneal dystrophy"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.designtx.com/news-releases/news-release-details/design-therapeutics-provides-restore-fa-clinical-development/"
+  },
+  {
+   "name": "Huntington's disease GeneTAC program",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "GeneTAC targeting HD gene (details not stated)",
+   "indications": [
+    "Huntington's disease"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.designtx.com/news-releases/news-release-details/design-therapeutics-provides-restore-fa-clinical-development/"
+  },
+  {
+   "name": "GeneTAC platform",
+   "aliases": [],
+   "modality": "small molecule platform",
+   "moa": "gene-targeted chimeras to up- or down-regulate disease genes",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.designtx.com/news-releases/news-release-details/design-therapeutics-provides-restore-fa-clinical-development/"
+  }
+ ],
+ "notes": "No pipeline page found (search returned IR news only; budget exhausted). Programs from Q2 2026 PR. DT-216P2 RESTORE-FA phase not stated in PR; registry lists Phase 2. DT-168 Phase 2 biomarker trial."
+}

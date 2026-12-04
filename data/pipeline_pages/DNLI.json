@@ -1,0 +1,207 @@
+{
+ "ticker": "DNLI",
+ "pipeline_url": null,
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "AVLAYAH",
+   "aliases": [
+    "tividenofusp alfa",
+    "DNL310",
+    "ETV:IDS"
+   ],
+   "modality": "BBB-penetrant enzyme fusion",
+   "moa": "Enzyme Transport Vehicle delivering IDS across BBB",
+   "indications": [
+    "Hunter syndrome (MPS II)"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "Zafinofusp alfa",
+   "aliases": [
+    "DNL126",
+    "ETV:SGSH"
+   ],
+   "modality": "BBB-penetrant enzyme fusion",
+   "moa": "ETV-delivered SGSH enzyme replacement",
+   "indications": [
+    "Sanfilippo syndrome type A (MPS IIIA)"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "DNL593",
+   "aliases": [
+    "PTV:PGRN"
+   ],
+   "modality": "BBB-penetrant protein fusion",
+   "moa": "Protein Transport Vehicle delivering progranulin",
+   "indications": [
+    "FTD-GRN"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": "Takeda (collaboration terminated Apr 2026)",
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "DNL952",
+   "aliases": [
+    "ETV:GAA"
+   ],
+   "modality": "BBB-penetrant enzyme fusion",
+   "moa": "ETV-delivered GAA enzyme replacement",
+   "indications": [
+    "late-onset Pompe disease"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "DNL628",
+   "aliases": [
+    "OTV:MAPT"
+   ],
+   "modality": "oligonucleotide conjugate",
+   "moa": "Oligonucleotide Transport Vehicle ASO lowering tau (MAPT)",
+   "indications": [
+    "Alzheimer's disease"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "DNL921",
+   "aliases": [
+    "ATV:Abeta"
+   ],
+   "modality": "BBB-penetrant antibody",
+   "moa": "Antibody Transport Vehicle anti-amyloid beta",
+   "indications": [
+    "Alzheimer's disease"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "BIIB122",
+   "aliases": [
+    "DNL151"
+   ],
+   "modality": "small molecule",
+   "moa": "LRRK2 kinase inhibitor",
+   "indications": [
+    "LRRK2-variant Parkinson's disease"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Biogen",
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "BIIB122 - idiopathic PD",
+   "aliases": [
+    "DNL151",
+    "LUMA"
+   ],
+   "modality": "small molecule",
+   "moa": "LRRK2 kinase inhibitor",
+   "indications": [
+    "idiopathic Parkinson's disease"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "discontinued",
+   "partner": "Biogen",
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "DNL111",
+   "aliases": [
+    "ETV:GCase"
+   ],
+   "modality": "BBB-penetrant enzyme fusion",
+   "moa": "ETV-delivered GCase enzyme",
+   "indications": [
+    "Parkinson's disease",
+    "Gaucher disease"
+   ],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "DNL622",
+   "aliases": [
+    "ETV:IDUA"
+   ],
+   "modality": "BBB-penetrant enzyme fusion",
+   "moa": "ETV-delivered IDUA enzyme replacement",
+   "indications": [
+    "MPS I"
+   ],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "DNL422",
+   "aliases": [
+    "OTV:SNCA"
+   ],
+   "modality": "oligonucleotide conjugate",
+   "moa": "OTV oligonucleotide lowering alpha-synuclein (SNCA)",
+   "indications": [
+    "Parkinson's disease"
+   ],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "TransportVehicle (TV) platform",
+   "aliases": [
+    "ETV",
+    "PTV",
+    "OTV",
+    "ATV"
+   ],
+   "modality": "BBB delivery platform",
+   "moa": "transferrin-receptor BBB transport of enzymes, proteins, ASOs, antibodies",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-reports-second-quarter-2026-financial"
+  }
+ ],
+ "notes": "No standalone pipeline page found via search (homepage only); programs from Q2 2026 PR. AVLAYAH accelerated approval March 2026; COMPASS Ph2/3 ongoing. DNL126 Phase 3 start-up, BLA expected 2027. BIIB122 idiopathic PD discontinued after LUMA Ph2b failed May 2026; BEACON Ph2a in LRRK2 carriers continues. DNL343 (registry, Ph3) not mentioned. 'Transferrin-receptor' in platform MOA not stated in source."
+}

@@ -1,0 +1,220 @@
+{
+ "ticker": "CRSP",
+ "pipeline_url": "https://crisprtx.com/pipeline",
+ "url_source": "known",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "CASGEVY",
+   "aliases": [
+    "exa-cel",
+    "CTX001",
+    "exagamglogene autotemcel"
+   ],
+   "modality": "ex vivo gene-edited cell therapy",
+   "moa": "CRISPR edit of BCL11A enhancer to raise fetal hemoglobin",
+   "indications": [
+    "sickle cell disease",
+    "transfusion-dependent beta thalassemia"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Vertex",
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "CTX310",
+   "aliases": [],
+   "modality": "in vivo gene editing",
+   "moa": "in vivo LNP CRISPR knockout of ANGPTL3",
+   "indications": [
+    "severe hypertriglyceridemia",
+    "refractory hypercholesterolemia"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "CTX340",
+   "aliases": [],
+   "modality": "in vivo gene editing",
+   "moa": "in vivo LNP CRISPR editing of AGT",
+   "indications": [
+    "refractory hypertension"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "CTX460",
+   "aliases": [],
+   "modality": "in vivo gene editing",
+   "moa": "in vivo SyNTase correction of SERPINA1",
+   "indications": [
+    "alpha-1 antitrypsin deficiency"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "CTX611",
+   "aliases": [
+    "SRSD107"
+   ],
+   "modality": "siRNA",
+   "moa": "long-acting Factor XI siRNA",
+   "indications": [
+    "thromboembolic disorders",
+    "total knee arthroplasty VTE prevention"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Sirius Therapeutics",
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "zugo-cel",
+   "aliases": [
+    "CTX112",
+    "zugocabtagene geleucel"
+   ],
+   "modality": "allogeneic CAR-T",
+   "moa": "allogeneic CRISPR-edited CD19 CAR-T",
+   "indications": [
+    "SLE",
+    "systemic sclerosis",
+    "inflammatory myositis",
+    "ITP",
+    "wAIHA",
+    "neuro-autoimmune diseases",
+    "B-cell malignancies"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": "Lilly (pirtobrutinib combination study)",
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "CTX321",
+   "aliases": [],
+   "modality": "in vivo gene editing",
+   "moa": "in vivo LNP CRISPR editing of LPA",
+   "indications": [
+    "elevated Lp(a)"
+   ],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "In vivo CAR-T (transient mRNA)",
+   "aliases": [],
+   "modality": "in vivo CAR-T",
+   "moa": "antibody-targeted LNP delivering redosable CAR mRNA",
+   "indications": [
+    "autoimmune disease",
+    "oncology"
+   ],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "In vivo CAR-T (integrating)",
+   "aliases": [],
+   "modality": "in vivo CAR-T",
+   "moa": "targeted LNP non-viral site-specific CAR integration",
+   "indications": [
+    "autoimmune disease",
+    "oncology"
+   ],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "CTX213",
+   "aliases": [],
+   "modality": "cell therapy",
+   "moa": "unencapsulated gene-edited iPSC-derived islet precursor cells",
+   "indications": [
+    "type 1 diabetes"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "In vivo HSC editing",
+   "aliases": [],
+   "modality": "in vivo gene editing",
+   "moa": "LNP-mediated in vivo hematopoietic stem cell editing",
+   "indications": [
+    "sickle cell disease",
+    "transfusion-dependent beta thalassemia"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "Additional Sirius siRNA targets",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "option on up to two additional siRNA targets",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Sirius Therapeutics",
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "SyNTase editing platform",
+   "aliases": [],
+   "modality": "gene editing platform",
+   "moa": "precise gene correction editing technology",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  },
+  {
+   "name": "Liver LNP delivery platform",
+   "aliases": [],
+   "modality": "delivery platform",
+   "moa": "proprietary liver-directed LNP for CRISPR/SyNTase",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.crisprtx.com/news-releases/news-release-details/crispr-therapeutics-provides-business-update-and-reports-15"
+  }
+ ],
+ "notes": "Fetch of known pipeline URL blocked (permission request unanswered); not confirmed. Programs from Q2 2026 business update PR. CTX310 is Phase 1b. In vivo HSC editing stage not stated (Discovery assumed). Registry items CTX131, VCTX211, CTX320 not mentioned in the Q2 2026 PR (CTX320 likely replaced by CTX321 - unverified)."
+}

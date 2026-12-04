@@ -1,0 +1,52 @@
+{
+ "ticker": "DERM",
+ "pipeline_url": null,
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Emrosi",
+   "aliases": [
+    "DFD-29",
+    "minocycline HCl modified-release 40 mg"
+   ],
+   "modality": "small molecule",
+   "moa": "low-dose modified-release oral minocycline",
+   "indications": [
+    "rosacea (inflammatory lesions)"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.journeymedicalcorp.com/new-events/press-releases/detail/102/journey-medical-corporation-reports-full-year-2025"
+  },
+  {
+   "name": "Qbrexza",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "not stated in source",
+   "indications": [],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.journeymedicalcorp.com/new-events/press-releases/detail/102/journey-medical-corporation-reports-full-year-2025"
+  },
+  {
+   "name": "Accutane",
+   "aliases": [
+    "isotretinoin"
+   ],
+   "modality": "small molecule",
+   "moa": "not stated in source",
+   "indications": [],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.journeymedicalcorp.com/new-events/press-releases/detail/102/journey-medical-corporation-reports-full-year-2025"
+  }
+ ],
+ "notes": "Commercial dermatology company; no pipeline page found (site has 'Our Brands' page https://journeymedicalcorp.com/our-brands/, not fetched). FY2025 PR names no development programs; markets eight branded products, only three named. Majority-controlled by Fortress Biotech."
+}

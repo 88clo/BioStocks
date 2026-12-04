@@ -1,0 +1,42 @@
+{
+ "ticker": "CTOR",
+ "pipeline_url": null,
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "LYMPHIR",
+   "aliases": [
+    "denileukin diftitox-cxdl",
+    "E7777"
+   ],
+   "modality": "fusion protein",
+   "moa": "IL-2/diphtheria toxin fusion protein targeting IL-2 receptor",
+   "indications": [
+    "cutaneous T-cell lymphoma"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.nasdaq.com/articles/citius-oncology-launches-lymphir-first-ctcl-systemic-therapy-over-7-years"
+  },
+  {
+   "name": "LYMPHIR + pembrolizumab (IIT)",
+   "aliases": [
+    "denileukin diftitox"
+   ],
+   "modality": "fusion protein",
+   "moa": "IL-2/diphtheria toxin fusion plus anti-PD-1",
+   "indications": [
+    "relapsed/refractory gynecologic cancers"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.barchart.com/story/news/663066/citius-oncology-announces-positive-topline-results-from-investigatorinitiated-phase-1-study-of-lymphir-in-combination-with-pembrolizumab-in-relapsed-or-refractory-gynecologic-cancers"
+  }
+ ],
+ "notes": "No pipeline page found (domain search returned nothing; page fetch of a third-party update was empty). Programs only from search-result titles (US launch Dec 2025 in CTCL; investigator-initiated Phase 1 combo with pembrolizumab in gyn cancers, ASCO 2026). MOA phrase not stated in titles (general knowledge of drug class) - verify. Other combo/expansion programs may exist."
+}

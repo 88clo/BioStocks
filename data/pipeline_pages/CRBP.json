@@ -1,0 +1,42 @@
+{
+ "ticker": "CRBP",
+ "pipeline_url": "https://www.corbuspharma.com/our-pipeline",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "CRB-701",
+   "aliases": [
+    "SYS6002"
+   ],
+   "modality": "antibody-drug conjugate",
+   "moa": "Nectin-4-targeted ADC",
+   "indications": [
+    "2L oropharyngeal SCC",
+    "1L oropharyngeal SCC",
+    "cervical cancer",
+    "urothelial cancer"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": "CSPC (China rights)",
+   "source": "https://www.corbuspharma.com/our-pipeline"
+  },
+  {
+   "name": "CRB-913",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "peripherally restricted CB1 inverse agonist",
+   "indications": [
+    "obesity"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.corbuspharma.com/our-pipeline"
+  }
+ ],
+ "notes": "CRB-701: 2L OPSCC Phase 3 (TEMPO-1, first patient expected Sept 2026), 1L OPSCC Phase 2, cervical Phase 1 complete/Phase 2 pending; CSPC sponsors China development. CRB-913 Phase 1 complete, Phase 2 expected 1H 2027. CRB-601 (in registry) not shown on pipeline page."
+}

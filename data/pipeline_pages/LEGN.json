@@ -1,0 +1,226 @@
+{
+"ticker": "LEGN",
+"pipeline_url": "https://legendbiotech.com/research-development/pipeline/",
+"url_source": "search result",
+"checked": "2026-12-04",
+"programs": [
+{
+"name": "Carvykti",
+"aliases": [
+"ciltacabtagene autoleucel",
+"cilta-cel"
+],
+"modality": "autologous CAR-T",
+"moa": "BCMA-directed autologous CAR-T",
+"indications": [
+"relapsed/refractory multiple myeloma",
+"newly diagnosed multiple myeloma (CARTITUDE-5/6/10)"
+],
+"stage": "Approved",
+"platform": false,
+"status": "partnered",
+"partner": "Janssen (Johnson & Johnson)",
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB1908",
+"aliases": [],
+"modality": "autologous CAR-T",
+"moa": "Claudin 18.2 CAR-T",
+"indications": [
+"R/R gastric cancer",
+"R/R pancreatic cancer"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2102",
+"aliases": [],
+"modality": "autologous CAR-T",
+"moa": "DLL3 CAR-T",
+"indications": [
+"2L+ small cell lung cancer",
+"large cell neuroendocrine carcinoma"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "partnered",
+"partner": "Novartis",
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2401",
+"aliases": [],
+"modality": "autologous CAR-T",
+"moa": "GPRC5D CAR-T",
+"indications": [
+"R/R multiple myeloma"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2402",
+"aliases": [],
+"modality": "autologous CAR-T",
+"moa": "CD19 x GPRC5D dual CAR-T",
+"indications": [
+"R/R multiple myeloma"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2403",
+"aliases": [],
+"modality": "autologous CAR-T (FAST CAR)",
+"moa": "GPRC5D FAST CAR-T",
+"indications": [
+"R/R multiple myeloma"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2502",
+"aliases": [],
+"modality": "autologous CAR-T (FAST CAR)",
+"moa": "FcRH5 FAST CAR-T",
+"indications": [
+"R/R multiple myeloma"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2404D",
+"aliases": [],
+"modality": "allogeneic CAR-γδ T",
+"moa": "CD19 x CD70 allogeneic CAR-γδ T",
+"indications": [
+"R/R autoimmune diseases"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2405",
+"aliases": [],
+"modality": "allogeneic CAR-NK",
+"moa": "CD19 x BCMA allogeneic CAR-NK",
+"indications": [
+"R/R autoimmune diseases"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2302",
+"aliases": [],
+"modality": "allogeneic CAR-αβ T",
+"moa": "CD20 allogeneic CAR-αβ T",
+"indications": [
+"R/R B-cell NHL"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2303",
+"aliases": [],
+"modality": "allogeneic CAR-γδ T",
+"moa": "CD19 x CD20 allogeneic CAR-γδ T",
+"indications": [
+"R/R B-cell NHL"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2406",
+"aliases": [],
+"modality": "allogeneic CAR-γδ T",
+"moa": "CD19 x CD20 allogeneic CAR-γδ T",
+"indications": [
+"R/R B-cell NHL"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2501",
+"aliases": [],
+"modality": "in vivo CAR-T",
+"moa": "in vivo CD19 x CD20 CAR-T after single IV infusion",
+"indications": [
+"R/R B-cell NHL",
+"B-cell malignancies"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/news-releases/news-release-details/legend-biotech-reports-third-quarter-2026-results-and-recent"
+},
+{
+"name": "LB2503",
+"aliases": [],
+"modality": "in vivo CAR-T",
+"moa": "in vivo GPRC5D CAR-T",
+"indications": [
+"R/R multiple myeloma"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+},
+{
+"name": "LB2505",
+"aliases": [],
+"modality": "in vivo CAR-T",
+"moa": "in vivo BCMA CAR-T",
+"indications": [
+"R/R autoimmune diseases"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://investors.legendbiotech.com/static-files/7b70db4e-5a3e-436c-955f-9bc39316ae41"
+}
+],
+"notes": "Pipeline page content is an image; programs from Q2 2026 results deck slide 12 (Aug 2026) and Q3 2026 PR. Most non-Carvykti programs are China investigator-initiated Phase 1 studies; LB1908 and LB2102 met primary endpoints with US INDs cleared. LB2501 US IND cleared Q3 2026, US Phase 1/2 planned. No preclinical programs named on slide. Registry entries LUCAR-DKS1, LCAR-AIO, G79/G79D, F33S not seen in company sources."
+}

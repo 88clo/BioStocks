@@ -1,0 +1,57 @@
+{
+ "ticker": "CTMX",
+ "pipeline_url": null,
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Varsetatug masetecan",
+   "aliases": [
+    "CX-2051",
+    "Varseta-M"
+   ],
+   "modality": "antibody-drug conjugate",
+   "moa": "masked EpCAM ADC with topoisomerase-1 payload",
+   "indications": [
+    "colorectal cancer",
+    "gastric/GEJ cancer",
+    "pancreatic ductal adenocarcinoma",
+    "biliary tract cancer"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.cytomx.com/news-releases/news-release-details/cytomx-therapeutics-announces-q3-2026-financial-results-and"
+  },
+  {
+   "name": "CX-801",
+   "aliases": [
+    "PROBODY interferon alpha-2b"
+   ],
+   "modality": "masked cytokine",
+   "moa": "masked interferon alpha-2b",
+   "indications": [
+    "melanoma"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.cytomx.com/news-releases/news-release-details/cytomx-therapeutics-announces-q3-2026-financial-results-and"
+  },
+  {
+   "name": "PROBODY therapeutic platform",
+   "aliases": [],
+   "modality": "conditional activation platform",
+   "moa": "tumor-protease-activated masked biologics",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "active",
+   "partner": "Regeneron (collaboration)",
+   "source": "https://ir.cytomx.com/news-releases/news-release-details/cytomx-therapeutics-announces-q3-2026-financial-results-and"
+  }
+ ],
+ "notes": "No pipeline page found in search (only IR news); programs from Q3 2026 PR. CX-2051: 2L mCRC Phase 1/2 combo planned by end-2026; potential registrational study 1H 2027. Pipeline also spans unnamed ADC/cytokine/T-cell engager programs. Regeneron collaboration ongoing (programs unnamed); Astellas collaboration concluded Q2 2026. CX-2051 discovered with ImmunoGen (AbbVie)."
+}

@@ -1,0 +1,133 @@
+{
+ "ticker": "CYTK",
+ "pipeline_url": "https://cytokinetics.com/medicines-research/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Aficamten - oHCM",
+   "aliases": [
+    "MYQORZO",
+    "CK-3773274"
+   ],
+   "modality": "small molecule",
+   "moa": "cardiac myosin inhibitor",
+   "indications": [
+    "obstructive hypertrophic cardiomyopathy"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://cytokinetics.com/wp-content/uploads/2026/05/Corporate-Presentation-051926.pdf"
+  },
+  {
+   "name": "Aficamten - nHCM (ACACIA-HCM)",
+   "aliases": [
+    "CK-3773274"
+   ],
+   "modality": "small molecule",
+   "moa": "cardiac myosin inhibitor",
+   "indications": [
+    "non-obstructive hypertrophic cardiomyopathy"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://cytokinetics.com/wp-content/uploads/2026/05/Corporate-Presentation-051926.pdf"
+  },
+  {
+   "name": "Aficamten - pediatric oHCM (CEDAR-HCM)",
+   "aliases": [
+    "CK-3773274"
+   ],
+   "modality": "small molecule",
+   "moa": "cardiac myosin inhibitor",
+   "indications": [
+    "pediatric obstructive HCM"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://cytokinetics.com/wp-content/uploads/2026/05/Corporate-Presentation-051926.pdf"
+  },
+  {
+   "name": "Omecamtiv mecarbil",
+   "aliases": [
+    "CK-1827452",
+    "COMET-HF"
+   ],
+   "modality": "small molecule",
+   "moa": "cardiac myosin activator",
+   "indications": [
+    "heart failure with reduced ejection fraction"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://cytokinetics.com/wp-content/uploads/2026/05/Corporate-Presentation-051926.pdf"
+  },
+  {
+   "name": "Ulacamten",
+   "aliases": [
+    "CK-586",
+    "CK-4021586",
+    "AMBER-HFpEF"
+   ],
+   "modality": "small molecule",
+   "moa": "cardiac myosin inhibitor, distinct mechanism from aficamten",
+   "indications": [
+    "HFpEF"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://cytokinetics.com/wp-content/uploads/2026/05/Corporate-Presentation-051926.pdf"
+  },
+  {
+   "name": "CK-089",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "not stated",
+   "indications": [
+    "muscular dystrophy"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://cytokinetics.com/wp-content/uploads/2026/05/Corporate-Presentation-051926.pdf"
+  },
+  {
+   "name": "Muscle biology-directed research",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "muscle biology research",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://cytokinetics.com/wp-content/uploads/2026/05/Corporate-Presentation-051926.pdf"
+  },
+  {
+   "name": "ALS program (COURAGE-ALS)",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "not named on page",
+   "indications": [
+    "ALS"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://cytokinetics.com/medicines-research/"
+  }
+ ],
+ "notes": "Pipeline from May 2026 corporate presentation slide; extraction warns column mapping may be imperfect. No partners shown in source (regional partners not captured). Ulacamten MOA wording: 'distinct mechanism from aficamten' (myosin inhibitor class inferred). CK-089 is small molecule? modality not stated. ALS page mentions COURAGE-ALS Phase 3 but no drug named (likely historical reldesemtiv - unverified). Registry CK-3828136 not seen in sources."
+}

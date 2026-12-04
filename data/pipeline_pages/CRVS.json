@@ -1,0 +1,145 @@
+{
+ "ticker": "CRVS",
+ "pipeline_url": "https://www.corvuspharma.com/our-science/our-pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Soquelitinib - PTCL",
+   "aliases": [
+    "CPI-818"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective ITK inhibitor",
+   "indications": [
+    "relapsed/refractory peripheral T cell lymphoma"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": "Angel Pharmaceuticals (greater China)",
+   "source": "https://investor.corvuspharma.com/news-releases/news-release-details/corvus-pharmaceuticals-provides-business-update-and-reports-29"
+  },
+  {
+   "name": "Soquelitinib - atopic dermatitis",
+   "aliases": [
+    "CPI-818",
+    "SIERRA1"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective ITK inhibitor",
+   "indications": [
+    "atopic dermatitis"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": "Angel Pharmaceuticals (China Phase 1b/2)",
+   "source": "https://investor.corvuspharma.com/news-releases/news-release-details/corvus-pharmaceuticals-provides-business-update-and-reports-29"
+  },
+  {
+   "name": "Soquelitinib - hidradenitis suppurativa",
+   "aliases": [
+    "CPI-818"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective ITK inhibitor",
+   "indications": [
+    "hidradenitis suppurativa"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investor.corvuspharma.com/news-releases/news-release-details/corvus-pharmaceuticals-provides-business-update-and-reports-29"
+  },
+  {
+   "name": "Soquelitinib - ALPS",
+   "aliases": [
+    "CPI-818"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective ITK inhibitor",
+   "indications": [
+    "autoimmune lymphoproliferative syndrome"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": "NIAID (CRADA)",
+   "source": "https://investor.corvuspharma.com/news-releases/news-release-details/corvus-pharmaceuticals-provides-business-update-and-reports-29"
+  },
+  {
+   "name": "Soquelitinib - asthma",
+   "aliases": [
+    "CPI-818"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective ITK inhibitor",
+   "indications": [
+    "asthma"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": "Angel Pharmaceuticals (China Phase 2)",
+   "source": "https://investor.corvuspharma.com/news-releases/news-release-details/corvus-pharmaceuticals-provides-business-update-and-reports-29"
+  },
+  {
+   "name": "Ciforadenant",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "oral adenosine A2a receptor antagonist",
+   "indications": [
+    "cancer"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": "Angel Pharmaceuticals (greater China)",
+   "source": "https://www.corvuspharma.com/our-science/our-pipeline/"
+  },
+  {
+   "name": "Mupadolimab",
+   "aliases": [],
+   "modality": "antibody",
+   "moa": "anti-CD73 antibody",
+   "indications": [
+    "non-small cell lung cancer"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": "Angel Pharmaceuticals (greater China)",
+   "source": "https://www.corvuspharma.com/our-science/our-pipeline/"
+  },
+  {
+   "name": "BTK inhibitor programs",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "BTK inhibitor",
+   "indications": [],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "Angel Pharmaceuticals (global rights)",
+   "source": "https://investor.corvuspharma.com/news-releases/news-release-details/corvus-pharmaceuticals-provides-business-update-and-reports-29"
+  },
+  {
+   "name": "Next-generation ITK inhibitors",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "ITK inhibitor",
+   "indications": [
+    "immunology",
+    "oncology"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investor.corvuspharma.com/news-releases/news-release-details/corvus-pharmaceuticals-provides-business-update-and-reports-29"
+  }
+ ],
+ "notes": "Pipeline page lists soquelitinib, ciforadenant, mupadolimab without stages; stages from Q3 2026 PR. Asthma Phase 2 is planned (start targeted Q1 2027), not yet started. Ciforadenant/mupadolimab described only as 'clinical-stage' (mupadolimab completed Phase 1; NSCLC evaluation). Soquelitinib T-cell lymphoma Phase 1/1b completed."
+}

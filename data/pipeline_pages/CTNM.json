@@ -1,0 +1,68 @@
+{
+ "ticker": "CTNM",
+ "pipeline_url": "https://contineum-tx.com/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "PIPE-791",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "oral LPA1 receptor antagonist",
+   "indications": [
+    "idiopathic pulmonary fibrosis",
+    "chronic pain"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.contineum-tx.com/news-releases/news-release-details/contineum-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "PIPE-307",
+   "aliases": [
+    "JNJ-5120"
+   ],
+   "modality": "small molecule",
+   "moa": "selective M1 muscarinic receptor antagonist",
+   "indications": [
+    "major depressive disorder"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Janssen (Johnson & Johnson)",
+   "source": "https://ir.contineum-tx.com/news-releases/news-release-details/contineum-therapeutics-reports-second-quarter-2026-financial"
+  },
+  {
+   "name": "CTX-343",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "peripherally restricted LPA1 antagonist",
+   "indications": [
+    "peripheral indications (unspecified)"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://contineum-tx.com/pipeline/"
+  },
+  {
+   "name": "Discovery programs",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "undisclosed targets",
+   "indications": [
+    "inflammatory and fibrotic diseases"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://contineum-tx.com/pipeline/"
+  }
+ ],
+ "notes": "PIPE-791: Phase 2 PROPEL-IPF; Phase 1b chronic pain topline April 2026. PIPE-307 Phase 2 MOONLIGHT-1 enrollment complete June 2026; Janssen controls development. CTX-343 clinical development deferred pending funding (pipeline page footnote); stage not readable."
+}

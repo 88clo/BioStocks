@@ -25,7 +25,7 @@
   var M=function(v){return v==null?'—':Math.abs(v)>=1000?'$'+(v/1000).toFixed(Math.abs(v)>=10000?0:1)+'B':'$'+Math.round(v)+'M';};
   var P=function(v){return v==null?'—':Math.round(v*100)+'%';};
   var TA={onc:'Oncology',heme:'Hematology',rare:'Rare disease',cns:'Neuro and psych',inf:'Infectious',eye:'Eye',cardio:'Cardio',metab:'Metabolic and renal',immuno:'Immunology',other:'Other'};
-  var STG=['Approved','Filed','Phase 3','Phase 2/3','Phase 2','Phase 1/2','Phase 1','Preclinical'];
+  var STG=['Approved','Filed','Phase 3','Phase 2/3','Phase 2','Phase 1/2','Phase 1','Preclinical','Platform'];
   var S={deal:'',stage:'',ta:'',min:30,q:'',all:false,open:{},n:60};
   var DAT=null;
   function rows(){DAT=DAT||J('assets-data');if(!DAT)return [];var q=S.q.toLowerCase();
@@ -74,8 +74,8 @@
     var tile=function(k,v,s){return '<div class="v3-tile"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>';};
     var fd=function(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}catch(e){return d;}};
     var h='<h2 style="margin:0 0 4px">Which pipeline assets could we buy?</h2>'+
-      '<p style="margin:0 0 6px;font-size:12.5px;color:#667085">Updated as of '+E(fd(DAT.built))+' · refreshed quarterly, next by '+E(fd(DAT.next))+'</p>'+
-      '<p style="margin:0 0 12px;max-width:900px">Every registered program at the '+DAT.n_co+' companies we cover, valued on the same basis as a lead program, then screened for a carve-out into a NewCo or a structured financing secured on the asset. Lead programs, licensed assets and programs with no recent trial are shown but not scored.</p>'+
+      '<p style="margin:0 0 6px;font-size:12.5px;color:#667085">Updated as of '+E(fd(DAT.built))+' · refreshed quarterly, next by '+E(fd(DAT.next))+' · company pipeline pages researched for '+Object.keys(DAT.pp||{}).length+' of '+DAT.n_co+' companies so far</p>'+
+      '<p style="margin:0 0 12px;max-width:900px">Every program at the '+DAT.n_co+' companies we cover, from the trial registry and each company’s pipeline page (including preclinical and platform work),, valued on the same basis as a lead program, then screened for a carve-out into a NewCo or a structured financing secured on the asset. Lead programs, licensed assets and programs with no recent trial are shown but not scored.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:6px">'+
       tile('Programs identified',A.length.toLocaleString(),'across '+DAT.n_co+' companies')+
       tile('Could be bought',buy.length,'non-lead, unlicensed, with human data')+
@@ -104,7 +104,7 @@
   // Company card, Pipeline and market: the same programs as this tab, so the two cannot disagree.
   window.PA_LIST=function(r){DAT=DAT||J('assets-data');if(!DAT||!r)return '';var t=r.ticker;
     var xs=DAT.assets.filter(function(a){return a.t===t;}),live=xs.filter(function(a){return !a.dm;}),old=xs.filter(function(a){return a.dm;});
-    var ord=['Approved','Filed','Phase 3','Phase 2/3','Phase 2','Phase 1/2','Phase 1','Preclinical'];
+    var ord=['Approved','Filed','Phase 3','Phase 2/3','Phase 2','Phase 1/2','Phase 1','Preclinical','Platform'];
     live.sort(function(a,b){return (b.ld-a.ld)||(ord.indexOf(a.st)-ord.indexOf(b.st));});
     var pu=(DAT.purl||{})[t],site=(DAT.site||{})[t];
     var link=pu?'<div style="margin-bottom:6px;font-size:12.5px"><a href="'+E(pu)+'" target="_blank" rel="noopener">Company pipeline page ↗</a></div>':site?'<div style="margin-bottom:6px;font-size:12.5px"><a href="'+E(site)+'" target="_blank" rel="noopener">Company website ↗</a> <span class="pa-k">(pipeline page not yet confirmed)</span></div>':'';
@@ -113,6 +113,6 @@
     if(!live.length&&!old.length)return link?'<div class="pa-card">'+link+'<div class="pa-k" style="font-size:12.5px">No registered programs found for this company.</div></div>':'';
     return '<div class="pa-card">'+link+live.map(row).join('')+
       (old.length?'<details style="margin-top:4px;font-size:12px"><summary class="pa-k">'+old.length+' older program'+(old.length>1?'s':'')+' with no new trial since 2022 (likely divested or discontinued)</summary>'+old.map(row).join('')+'</details>':'')+
-      '<div class="pa-k" style="font-size:11.5px;margin:4px 0 10px">Same list as Research › Pipeline assets · updated as of '+E(DAT.built)+'</div></div>';};
+      '<div class="pa-k" style="font-size:11.5px;margin:4px 0 10px">Same list as Research › Pipeline assets · updated as of '+E(DAT.built)+' · '+((DAT.pp||{})[t]?'includes preclinical and platform programs from the company’s pipeline materials':'clinical programs only: company pipeline page not yet researched')+'</div></div>';};
 })();
 </script>

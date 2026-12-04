@@ -1,0 +1,134 @@
+{
+ "ticker": "DRTS",
+ "pipeline_url": "https://alphatau.com/clinical-pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Alpha DaRT - cutaneous SCC (ReSTART, ADMIRE)",
+   "aliases": [
+    "Alpha DaRT",
+    "Ra-224",
+    "ReSTART",
+    "ADMIRE"
+   ],
+   "modality": "device/radiotherapy",
+   "moa": "intratumoral Ra-224 diffusing alpha-emitter radiotherapy",
+   "indications": [
+    "recurrent cutaneous squamous cell carcinoma",
+    "cSCC in immunocompromised patients",
+    "malignant skin and superficial tumors"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://alphatau.com/clinical-pipeline/"
+  },
+  {
+   "name": "Alpha DaRT - pancreatic cancer",
+   "aliases": [
+    "Alpha DaRT",
+    "Ra-224",
+    "ACAPELLA"
+   ],
+   "modality": "device/radiotherapy",
+   "moa": "intratumoral Ra-224 diffusing alpha-emitter radiotherapy",
+   "indications": [
+    "locally advanced/metastatic pancreatic adenocarcinoma"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://alphatau.com/clinical-pipeline/"
+  },
+  {
+   "name": "Alpha DaRT - prostate cancer",
+   "aliases": [
+    "Alpha DaRT",
+    "Ra-224"
+   ],
+   "modality": "device/radiotherapy",
+   "moa": "intratumoral Ra-224 diffusing alpha-emitter radiotherapy",
+   "indications": [
+    "locally recurrent prostate cancer"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://alphatau.com/clinical-pipeline/"
+  },
+  {
+   "name": "Alpha DaRT + checkpoint inhibitor - head & neck",
+   "aliases": [
+    "Alpha DaRT",
+    "Ra-224"
+   ],
+   "modality": "device/radiotherapy",
+   "moa": "intratumoral Ra-224 diffusing alpha-emitter radiotherapy",
+   "indications": [
+    "recurrent/metastatic HNSCC"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://alphatau.com/clinical-pipeline/"
+  },
+  {
+   "name": "Alpha DaRT - liver metastases",
+   "aliases": [
+    "Alpha DaRT",
+    "Ra-224"
+   ],
+   "modality": "device/radiotherapy",
+   "moa": "intratumoral Ra-224 diffusing alpha-emitter radiotherapy",
+   "indications": [
+    "liver metastases"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://alphatau.com/clinical-pipeline/"
+  },
+  {
+   "name": "Alpha DaRT - lung cancer",
+   "aliases": [
+    "Alpha DaRT",
+    "Ra-224"
+   ],
+   "modality": "device/radiotherapy",
+   "moa": "intratumoral Ra-224 diffusing alpha-emitter radiotherapy",
+   "indications": [
+    "recurrent lung cancer"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://alphatau.com/clinical-pipeline/"
+  },
+  {
+   "name": "Alpha DaRT - glioblastoma (REGAIN)",
+   "aliases": [
+    "Alpha DaRT",
+    "Ra-224",
+    "REGAIN"
+   ],
+   "modality": "device/radiotherapy",
+   "moa": "intratumoral Ra-224 diffusing alpha-emitter radiotherapy",
+   "indications": [
+    "recurrent glioblastoma"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://alphatau.com/clinical-pipeline/"
+  }
+ ],
+ "notes": "Pipeline page lists ~14 ongoing trials by indication/region but gives no phases; stages recorded as unknown (many are pilot/feasibility; ReSTART in US is a multicenter pivotal-type study per other sources - not verified this session). Grouped by indication. HNSCC with pembrolizumab showed 100% ORR (news title). Trials coming soon in England and Japan."
+}

@@ -1,0 +1,57 @@
+{
+ "ticker": "CPIX",
+ "pipeline_url": "https://www.cumberlandpharma.com/pipeline-products/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Dyscorban (ifetroban)",
+   "aliases": [
+    "ifetroban"
+   ],
+   "modality": "small molecule",
+   "moa": "oral thromboxane receptor antagonist",
+   "indications": [
+    "Duchenne muscular dystrophy cardiomyopathy"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.cumberlandpharma.com/pipeline-products/"
+  },
+  {
+   "name": "Fibroban (ifetroban)",
+   "aliases": [
+    "ifetroban"
+   ],
+   "modality": "small molecule",
+   "moa": "oral thromboxane receptor antagonist",
+   "indications": [
+    "idiopathic pulmonary fibrosis"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.cumberlandpharma.com/pipeline-products/"
+  },
+  {
+   "name": "Vasculan (ifetroban)",
+   "aliases": [
+    "ifetroban"
+   ],
+   "modality": "small molecule",
+   "moa": "oral thromboxane receptor antagonist",
+   "indications": [
+    "systemic sclerosis"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.cumberlandpharma.com/pipeline-products/"
+  }
+ ],
+ "notes": "Page does not state MOA; thromboxane receptor antagonist is the known ifetroban class (not stated on page). Search results mention plans to file an NDA for ifetroban in DMD and a strategic transaction integrating commercial business with Apotex; telavancin (approved) not on pipeline page. Cumberland Emerging Technologies linked but no programs described."
+}

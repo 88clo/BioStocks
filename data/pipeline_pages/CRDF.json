@@ -1,0 +1,122 @@
+{
+ "ticker": "CRDF",
+ "pipeline_url": "https://cardiffoncology.com/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Onvansertib - 1L RAS-mutated mCRC",
+   "aliases": [
+    "onvansertib",
+    "CRDF-004"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective PLK1 inhibitor",
+   "indications": [
+    "1L RAS-mutated metastatic colorectal cancer"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.cardiffoncology.com/news-releases/news-release-details/cardiff-oncology-reports-second-quarter-2026-results-and"
+  },
+  {
+   "name": "Onvansertib + trastuzumab deruxtecan",
+   "aliases": [
+    "onvansertib"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective PLK1 inhibitor",
+   "indications": [
+    "HER2-low breast cancer"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.cardiffoncology.com/news-releases/news-release-details/cardiff-oncology-reports-second-quarter-2026-results-and"
+  },
+  {
+   "name": "Onvansertib - mCRPC",
+   "aliases": [
+    "onvansertib"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective PLK1 inhibitor",
+   "indications": [
+    "metastatic castration-resistant prostate cancer"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://cardiffoncology.com/pipeline/"
+  },
+  {
+   "name": "Onvansertib - mPDAC",
+   "aliases": [
+    "onvansertib"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective PLK1 inhibitor",
+   "indications": [
+    "metastatic pancreatic cancer"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://cardiffoncology.com/pipeline/"
+  },
+  {
+   "name": "Onvansertib - CMML (IIT)",
+   "aliases": [
+    "onvansertib"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective PLK1 inhibitor",
+   "indications": [
+    "CMML"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "unknown",
+   "partner": "Mayo Clinic (investigator-initiated)",
+   "source": "https://cardiffoncology.com/pipeline/"
+  },
+  {
+   "name": "Onvansertib - medulloblastoma (IIT)",
+   "aliases": [
+    "onvansertib"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective PLK1 inhibitor",
+   "indications": [
+    "medulloblastoma"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://cardiffoncology.com/pipeline/"
+  },
+  {
+   "name": "Onvansertib + PARP inhibitor (IIT)",
+   "aliases": [
+    "onvansertib"
+   ],
+   "modality": "small molecule",
+   "moa": "oral selective PLK1 inhibitor",
+   "indications": [
+    "ovarian cancer"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "unknown",
+   "partner": "Dana-Farber (investigator-initiated)",
+   "source": "https://cardiffoncology.com/pipeline/"
+  }
+ ],
+ "notes": "Pipeline page appears outdated (mPDAC 'Q1 22'; mCRC lead program not shown; stages shown as 'Enrolling/Development' - phases for mCRPC/mPDAC/IITs are approximations, treat as uncertain). Current status from Q2 2026 PR: Phase 3 in 1L mCRC planned Q1 2027 subject to financing; license dispute with Nerviano Medical Sciences (licensor). Website field in input (cardiumtherapeutics.com) is wrong; company domain is cardiffoncology.com."
+}

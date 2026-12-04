@@ -1,0 +1,78 @@
+{
+ "ticker": "COYA",
+ "pipeline_url": "https://www.coyatherapeutics.com/pipeline/",
+ "url_source": "known",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "COYA 302",
+   "aliases": [],
+   "modality": "biologic combination",
+   "moa": "low-dose IL-2 plus CTLA-4 Ig; Treg enhancement",
+   "indications": [
+    "ALS",
+    "frontotemporal dementia"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.coyatherapeutics.com/news/news-details/2026/Coya-Therapeutics-Provides-a-Corporate-Update-and-Reports-Fiscal-2025-Financial-Results/default.aspx"
+  },
+  {
+   "name": "COYA 303",
+   "aliases": [
+    "COYA 301 + GLP-1 receptor agonist"
+   ],
+   "modality": "biologic combination",
+   "moa": "low-dose IL-2 plus GLP-1 RA; Treg enhancement",
+   "indications": [
+    "systemic and neurologic inflammation"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.coyatherapeutics.com/news/news-details/2026/Coya-Therapeutics-Provides-a-Corporate-Update-and-Reports-Fiscal-2025-Financial-Results/default.aspx"
+  },
+  {
+   "name": "Ready-to-use liquid IL-2 formulation",
+   "aliases": [],
+   "modality": "biologic",
+   "moa": "liquid low-dose IL-2 formulation",
+   "indications": [
+    "multiple (monotherapy and combinations)"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.coyatherapeutics.com/news/news-details/2026/Coya-Therapeutics-Provides-a-Corporate-Update-and-Reports-Fiscal-2025-Financial-Results/default.aspx"
+  },
+  {
+   "name": "Treg-derived exosome platform",
+   "aliases": [],
+   "modality": "exosome",
+   "moa": "Treg-derived exosomes",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "active",
+   "partner": "Houston Methodist Research Institute (sponsored research)",
+   "source": "https://ir.coyatherapeutics.com/news/news-details/2026/Coya-Therapeutics-Provides-a-Corporate-Update-and-Reports-Fiscal-2025-Financial-Results/default.aspx"
+  },
+  {
+   "name": "Autologous Treg cell therapy platform",
+   "aliases": [],
+   "modality": "cell therapy",
+   "moa": "autologous regulatory T cell therapy",
+   "indications": [],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://ir.coyatherapeutics.com/news/news-details/2026/Coya-Therapeutics-Provides-a-Corporate-Update-and-Reports-Fiscal-2025-Financial-Results/default.aspx"
+  }
+ ],
+ "notes": "Pipeline page fetch was blocked (permission request unanswered); known URL not confirmed. Programs from FY2025 results PR (2026). COYA 302 listed as Phase 2 (ALSTARS) in PR; registry says Phase 3. COYA 303 stage per PR preclinical; COYA 303 is COYA 301 + GLP-1 per 2025 PR title. COYA 301 (low-dose IL-2) appears in search titles but its current stage not seen. Platform stages not stated (Discovery assumed)."
+}

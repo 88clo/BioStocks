@@ -1,0 +1,295 @@
+{
+"ticker": "BHVN",
+"pipeline_url": "https://www.biohaven.com/pipeline/",
+"url_source": "search result",
+"checked": "2026-12-04",
+"programs": [
+{
+"name": "BHV-1300",
+"aliases": [],
+"modality": "bispecific extracellular degrader (MoDE)",
+"moa": "MoDE pan-IgG degrader",
+"indications": [
+"Graves' disease",
+"rheumatoid arthritis"
+],
+"stage": "Phase 3",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-1400",
+"aliases": [],
+"modality": "TRAP degrader",
+"moa": "Gd-IgA1 TRAP degrader",
+"indications": [
+"IgA nephropathy"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-1600",
+"aliases": [],
+"modality": "bifunctional MoDE degrader",
+"moa": "β1AR autoantibody degrader",
+"indications": [
+"peripartum cardiomyopathy"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-8000",
+"aliases": [],
+"modality": "small molecule",
+"moa": "brain-penetrant TYK2/JAK1 inhibitor",
+"indications": [
+"Parkinson's disease"
+],
+"stage": "Phase 3",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "Opakalim",
+"aliases": [
+"BHV-7000"
+],
+"modality": "small molecule",
+"moa": "Kv7.2/7.3 potassium channel activator",
+"indications": [
+"focal epilepsy"
+],
+"stage": "Phase 3",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-2100",
+"aliases": [],
+"modality": "small molecule (oral)",
+"moa": "TRPM3 antagonist",
+"indications": [
+"pain disorders"
+],
+"stage": "Phase 2",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "Taldefgrobep alfa",
+"aliases": [
+"BHV-2000"
+],
+"modality": "fusion protein",
+"moa": "anti-myostatin/activin signaling blocker",
+"indications": [
+"obesity"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-1510",
+"aliases": [],
+"modality": "antibody-drug conjugate",
+"moa": "Trop2 ADC ± PD-1",
+"indications": [
+"advanced/metastatic epithelial tumors"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-1530",
+"aliases": [],
+"modality": "antibody-drug conjugate",
+"moa": "FGFR3 ADC",
+"indications": [
+"urothelial cancer",
+"other tumors"
+],
+"stage": "Phase 1",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-1310",
+"aliases": [],
+"modality": "extracellular degrader (MoDE)",
+"moa": "MoDE pan-IgG degrader",
+"indications": [
+"myasthenia gravis"
+],
+"stage": "Preclinical",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-1320",
+"aliases": [],
+"modality": "not stated",
+"moa": "not stated",
+"indications": [
+"immune-mediated disease"
+],
+"stage": "Preclinical",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-1450",
+"aliases": [],
+"modality": "extracellular degrader",
+"moa": "IgG4 degrader",
+"indications": [
+"pemphigus",
+"MuSK myasthenia gravis",
+"LGI-1 encephalitis"
+],
+"stage": "Preclinical",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-1420",
+"aliases": [],
+"modality": "extracellular degrader",
+"moa": "PLA2R autoantibody degrader",
+"indications": [
+"membranous nephropathy"
+],
+"stage": "Preclinical",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-1440",
+"aliases": [],
+"modality": "extracellular degrader",
+"moa": "TSHR autoantibody degrader",
+"indications": [
+"Graves' disease",
+"thyroid eye disease"
+],
+"stage": "Preclinical",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-6500",
+"aliases": [],
+"modality": "extracellular degrader",
+"moa": "proinsulin autoantibody degrader",
+"indications": [
+"type 1 diabetes"
+],
+"stage": "Preclinical",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-1490",
+"aliases": [],
+"modality": "extracellular degrader",
+"moa": "IgM degrader",
+"indications": [
+"IgM neuropathy",
+"Waldenström's macroglobulinemia"
+],
+"stage": "Preclinical",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-8100",
+"aliases": [],
+"modality": "not stated",
+"moa": "PKM2 activator",
+"indications": [
+"neurodegenerative diseases"
+],
+"stage": "Preclinical",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "BHV-1955",
+"aliases": [],
+"modality": "intranasal peptide",
+"moa": "intranasal oxytocin",
+"indications": [
+"tinnitus"
+],
+"stage": "Preclinical",
+"platform": false,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "MoDE platform",
+"aliases": [],
+"modality": "extracellular protein degrader platform",
+"moa": "bispecifics routing targets to hepatic lysosomal degradation",
+"indications": [],
+"stage": "Discovery",
+"platform": true,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+},
+{
+"name": "TRAP degrader platform",
+"aliases": [],
+"modality": "extracellular degrader platform",
+"moa": "TRAP-based targeted degraders",
+"indications": [],
+"stage": "Discovery",
+"platform": true,
+"status": "active",
+"partner": null,
+"source": "https://www.biohaven.com/pipeline/"
+}
+],
+"notes": "Data are from the company pipeline page. Stages as labeled there: Phase 1B is mapped to Phase 1 for BHV-1400, BHV-1510 and BHV-1530. The registry lists BHV-1400 as Phase 3, which conflicts with the page's Phase 1B. Troriluzole (BHV-4157) did not appear on the pipeline page; it received a CRL in Nov 2025 per the input lead field. The page names no partners. The Kv7, TRPM3, TYK2/JAK1 and myostatin 'Innovation Engine' pages are not recorded separately. BHV-700 (in the registry) was not seen."
+}

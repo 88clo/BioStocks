@@ -1,0 +1,84 @@
+{
+ "ticker": "DRUG",
+ "pipeline_url": "https://www.brightmindsbio.com/pipeline2/index.html",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "BMB-101 - absence epilepsy/DEE",
+   "aliases": [
+    "BREAKTHROUGH"
+   ],
+   "modality": "small molecule",
+   "moa": "selective 5-HT2C receptor agonist",
+   "indications": [
+    "absence epilepsy",
+    "developmental epileptic encephalopathy"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.brightmindsbio.com/pipeline2/index.html"
+  },
+  {
+   "name": "BMB-101 - Prader-Willi syndrome",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "selective 5-HT2C receptor agonist",
+   "indications": [
+    "Prader-Willi syndrome"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.brightmindsbio.com/pipeline2/index.html"
+  },
+  {
+   "name": "BMB-105",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "5-HT2C receptor agonist",
+   "indications": [
+    "Prader-Willi syndrome"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.brightmindsbio.com/pipeline2/index.html"
+  },
+  {
+   "name": "BMB-201",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "5-HT2A/2C receptor agonist",
+   "indications": [
+    "depression",
+    "pain",
+    "headache"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.brightmindsbio.com/pipeline2/index.html"
+  },
+  {
+   "name": "BMB-202",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "5-HT2A receptor agonist",
+   "indications": [
+    "fast-onset depression"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.brightmindsbio.com/pipeline2/index.html"
+  }
+ ],
+ "notes": "Pipeline page at /pipeline2/index.html (unusual path; may be a legacy page). BMB-105 stage given only as 'clinical development'. Modality not stated on page (small molecules per company decks title '5-HT2C selective agonist'). Nov 2026 news: update about planned DEE study."
+}

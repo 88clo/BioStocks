@@ -1,0 +1,103 @@
+{
+ "ticker": "DBVT",
+ "pipeline_url": "https://dbv-technologies.com/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "VIASKIN Peanut (DBV712) - toddlers 1-3",
+   "aliases": [
+    "VP250",
+    "DBV712",
+    "EPITOPE"
+   ],
+   "modality": "epicutaneous immunotherapy patch",
+   "moa": "epicutaneous peanut allergen immunotherapy",
+   "indications": [
+    "peanut allergy (ages 1-3)"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://dbv-technologies.com/pipeline/"
+  },
+  {
+   "name": "VIASKIN Peanut (DBV712) - children 4-7",
+   "aliases": [
+    "VP250",
+    "DBV712",
+    "VITESSE"
+   ],
+   "modality": "epicutaneous immunotherapy patch",
+   "moa": "epicutaneous peanut allergen immunotherapy",
+   "indications": [
+    "peanut allergy (ages 4-7)"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://dbv-technologies.com/pipeline/"
+  },
+  {
+   "name": "VIASKIN Milk (DBV135)",
+   "aliases": [
+    "DBV135"
+   ],
+   "modality": "epicutaneous immunotherapy patch",
+   "moa": "epicutaneous milk allergen immunotherapy",
+   "indications": [
+    "cow's milk protein allergy"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://dbv-technologies.com/pipeline/"
+  },
+  {
+   "name": "VIASKIN Milk - eosinophilic esophagitis",
+   "aliases": [],
+   "modality": "epicutaneous immunotherapy patch",
+   "moa": "epicutaneous milk allergen immunotherapy",
+   "indications": [
+    "eosinophilic esophagitis"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://dbv-technologies.com/pipeline/"
+  },
+  {
+   "name": "Autoimmune & inflammatory programs",
+   "aliases": [],
+   "modality": "epicutaneous patch platform",
+   "moa": "VIASKIN skin immunotherapy for tolerance induction",
+   "indications": [
+    "autoimmune and inflammatory diseases"
+   ],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://dbv-technologies.com/pipeline/"
+  },
+  {
+   "name": "Vaccine programs",
+   "aliases": [],
+   "modality": "epicutaneous patch platform",
+   "moa": "VIASKIN patch technology applied to vaccines",
+   "indications": [
+    "vaccines"
+   ],
+   "stage": "Discovery",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://dbv-technologies.com/pipeline/"
+  }
+ ],
+ "notes": "Input website points to /product-candidates/; current page is /pipeline/. EPITOPE (1-3y) Phase 3 completed; VITESSE (4-7y) ongoing (BLA status not checked). Milk patch Phase 1/2 completed. EoE described as early-stage development. Stages for 'Multiple Programs' rows garbled (Discovery assumed)."
+}

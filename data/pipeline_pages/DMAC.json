@@ -1,0 +1,61 @@
+{
+ "ticker": "DMAC",
+ "pipeline_url": "https://www.diamedica.com/pipeline",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "DM199 - acute ischemic stroke",
+   "aliases": [
+    "rinvecalinase alfa",
+    "rhKLK1",
+    "ReMEDy2"
+   ],
+   "modality": "recombinant protein",
+   "moa": "recombinant human tissue kallikrein-1 (KLK1)",
+   "indications": [
+    "acute ischemic stroke"
+   ],
+   "stage": "Phase 2/3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.diamedica.com/investors/press-releases/detail/1723/diamedica-therapeutics-reports-full-year-2025-financial"
+  },
+  {
+   "name": "DM199 - preeclampsia",
+   "aliases": [
+    "rinvecalinase alfa",
+    "rhKLK1"
+   ],
+   "modality": "recombinant protein",
+   "moa": "recombinant human tissue kallikrein-1 (KLK1)",
+   "indications": [
+    "preeclampsia"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.diamedica.com/investors/press-releases/detail/1723/diamedica-therapeutics-reports-full-year-2025-financial"
+  },
+  {
+   "name": "DM199 - fetal growth restriction",
+   "aliases": [
+    "rinvecalinase alfa",
+    "rhKLK1"
+   ],
+   "modality": "recombinant protein",
+   "moa": "recombinant human tissue kallikrein-1 (KLK1)",
+   "indications": [
+    "early-onset fetal growth restriction"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.diamedica.com/investors/press-releases/detail/1723/diamedica-therapeutics-reports-full-year-2025-financial"
+  }
+ ],
+ "notes": "Pipeline page lists only DM199 (no stages in text); stages from FY2025 PR (March 2026). Preeclampsia Phase 2 is an investigator-sponsored trial plus planned company-sponsored Phase 2; FGR is Part 3 of the IST. No preclinical programs listed. Registry lists DM199 Phase 3 (likely ReMEDy2 Phase 2/3)."
+}

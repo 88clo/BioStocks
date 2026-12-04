@@ -58,7 +58,8 @@ def core(name):
     n = re.split(r':|\bor placebo\b|\bversus\b|\bvs\.?\b', n, flags=re.I)[0]
     n = re.sub(r'\b(test|reference|new|final|commercial|clinical|prototype)?\s*formulation\s*\w*', '', n, flags=re.I)
     m = CODE.search(n)
-    if m and not re.match(r'^(COVID|SARS|CD|IL|HLA|HER|PD|GLP|TNF|FAP|BCMA|KRAS|EGFR|ROR)-?\d', m.group(1)): return m.group(1)
+    if m and not re.match(r'^(COVID|SARS|CD|IL|HLA|HER|PD|GLP|TNF|FAP|BCMA|KRAS|EGFR|ROR)-?\d', m.group(1)):
+        return re.sub(r'^([A-Z]{1,6}-?\d{2,}[A-Z]?)-\d{3,4}$', r'\1', m.group(1))  # trial-number suffix: RGX-121-3102 -> RGX-121
     return n.strip()
 MOA_RE = re.compile(r'inhibitor|agonist|antagonist|antibod|monoclonal|bispecific|targeting|targets|degrader|modulator|activator|blocker|gene therapy|gene editing|CRISPR|siRNA|antisense|oligonucleotide|mRNA|CAR[- ]?T|cell therapy|vaccine|conjugate|ADC|enzyme replacement|radioligand|peptide|fusion protein|small molecule|AAV|lentivir', re.I)
 def norm(s):
@@ -257,6 +258,47 @@ for r in D:
                                    conds=[a.get('indication') or ''], n_trials=0, n_active=0, last_update='', first_start='', has_results=False,
                                    enrollment=0, partners=[], trials=[], src='Our notes', **rec))
 
+# 3b. company pipeline pages (data/pipeline_pages/<T>.json, researched quarterly): fills preclinical and platform
+#     programs the registry cannot see, gives the pipeline URL, and corrects stage, mechanism, partner and status.
+PP = {}
+PPDIR = os.path.join(ROOT, 'data', 'pipeline_pages')
+if os.path.isdir(PPDIR):
+    for f in os.listdir(PPDIR):
+        if f.endswith('.json'):
+            try: PP[f[:-5]] = json.load(open(os.path.join(PPDIR, f)))
+            except Exception: pass
+def pstage(st):
+    t = (st or '').lower()
+    if not t or t in ('unknown', 'n/a', 'na', 'none', 'undisclosed'): return None
+    for k, v in [('approved', 'Approved'), ('market', 'Approved'), ('filed', 'Filed'), ('bla', 'Filed'), ('nda', 'Filed'), ('2/3', 'Phase 2/3'), ('3', 'Phase 3'),
+                 ('1/2', 'Phase 1/2'), ('2', 'Phase 2'), ('1', 'Phase 1'), ('ind', 'Preclinical'), ('preclin', 'Preclinical'), ('discover', 'Preclinical'), ('research', 'Preclinical'), ('platform', 'Platform')]:
+        if k in t: return v
+    return 'Preclinical'
+for t, pg in PP.items():
+    if t not in BY: continue
+    xs = [a for a in assets_out if a['ticker'] == t]
+    for pr in pg.get('programs') or []:
+        names = [pr.get('name') or ''] + list(pr.get('aliases') or [])
+        ks = {norm(core(n)) for n in names if len(norm(core(n))) >= 3}
+        hit = next((a for a in xs if ks & ({norm(a['asset'])} | {norm(x) for x in a['aliases']})), None)
+        stg = 'Platform' if pr.get('platform') else pstage(pr.get('stage'))
+        ind = '; '.join(pr.get('indications') or [])
+        if stg is None and not hit: stg = 'Preclinical'
+        rec = dict(moa=pr.get('moa') or None, page_stage=stg, page_src=pr.get('source') or pg.get('pipeline_url'), modality=pr.get('modality'))
+        stt = (pr.get('status') or '').lower()
+        if hit:
+            hit.update({k: v for k, v in rec.items() if v}); hit['src'] = hit['src'] + ' + company page'
+            if ind and not hit.get('ind_note'): hit['ind_note'] = ind
+        else:
+            hit = dict(ticker=t, asset=(pr.get('name') or '')[:44], aliases=[x for x in pr.get('aliases') or []][:4], keys=sorted(ks), lead=is_lead(names, ks, lead_keys(BY[t])),
+                       max_ph=None, conds=list(pr.get('indications') or [])[:4], n_trials=0, n_active=0, last_update='', last_start='', has_results=False, enrollment=0,
+                       partners=[], trials=[], src='Company pipeline page', stage_note=None if stg == 'Platform' else stg, ind_note=ind, **rec)
+            assets_out.append(hit); xs.append(hit)
+        if stg == 'Platform': hit['platform'] = True
+        if pr.get('partner') and stt in ('partnered', 'out-licensed'): hit['partners'] = sorted(set(hit['partners']) | {pr['partner']})
+        if stt == 'discontinued': hit['page_discontinued'] = True
+    if pg.get('pipeline_url') and pg.get('url_source') != 'not found': BY[t]['_purl'] = pg['pipeline_url']
+
 # 4. comparables for peak sales ---------------------------------------------------------------------------------------------
 def words(s): return {w for w in re.findall(r'[a-z][a-z\-]{3,}', (s or '').lower()) if w not in STOP}
 COMP = [(words(' '.join([r.get('category') or '', r.get('indication') or '', r.get('indgroup') or '', r.get('ind_short') or ''])), r.get('peak_sales'), ta_class(r.get('indication') or '', r.get('ta')), r['ticker'])
@@ -278,14 +320,15 @@ def dev_cost(y):
 # 5. value and score --------------------------------------------------------------------------------------------------------
 for a in assets_out:
     r = BY[a['ticker']]
-    stage = STG(a.get('stage_note')) if a.get('stage_note') else STAGE_OF.get(min(a['max_ph'] or 0, 3) if (a['max_ph'] or 0) < 4 else 4, 'Preclinical')
+    stage = a['page_stage'] if a.get('page_stage') and a['page_stage'] != 'Platform' else STG(a.get('stage_note')) if a.get('stage_note') else STAGE_OF.get(min(a['max_ph'] or 0, 3) if (a['max_ph'] or 0) < 4 else 4, 'Preclinical')
     if (a['max_ph'] or 0) >= 4: stage = 'Approved'
+    if a.get('platform'): stage = 'Platform'
     a['stage'] = stage
     text = ' '.join(a['conds'] + [a.get('ind_note') or ''])
     cls = ta_class(text); a['ta'] = cls
-    pos = min(0.95, LOA[stage] * TA_ADJ[cls]) if stage != 'Approved' else 1.0
+    pos = min(0.95, LOA.get(stage, 0.03) * TA_ADJ[cls]) if stage != 'Approved' else 1.0
     peak, comps, basis = peak_for(a['conds'] + [a.get('ind_note') or ''], cls, a['ticker'])
-    y = YRS[stage]; df = 1 / (1 + DISC) ** y
+    y = YRS.get(stage, 10); df = 1 / (1 + DISC) ** y
     val = PS_MULT * peak * pos * df - 0.6 * dev_cost(y)
     mc = r.get('mc') or 0; cash = r.get('cash') or 0; debt = r.get('debt') or 0
     ev = mc - cash + debt
@@ -297,6 +340,7 @@ for a in assets_out:
     ls = a.get('last_start') or ''
     a['dormant'] = a['src'] == 'ClinicalTrials.gov' and a['n_active'] == 0 and a['n_trials'] > 0 and ((age is not None and age > 1460) or (ls and ls < '2022-12'))
     if a['dormant']: a['shelved'] = False
+    preclin = stage == 'Preclinical'
     human = (a['max_ph'] or 0) >= 1 or stage in ('Phase 1', 'Phase 1/2', 'Phase 2', 'Phase 2/3', 'Phase 3', 'Filed', 'Approved')
     partnered = bool(a['partners'])
     misfit = cls != a['lead_ta'] and cls != 'other'
@@ -305,7 +349,8 @@ for a in assets_out:
     crowd = sum(1 for cw, _, cc, tk in COMP if cc == cls and words(text) & cw and tk != a['ticker'])
     why_c, why_s = [], []
     c = s = 0.0
-    if not a['lead'] and not partnered and human and stage != 'Approved' and not a['dormant']:
+    if a.get('page_discontinued'): a['dormant'] = True
+    if not a['lead'] and not partnered and (human or preclin) and stage not in ('Approved', 'Platform') and not a['dormant']:
         # carve-out
         if a['shelved']: c += 30; why_c.append('no active trial in the registry for 18+ months: may be deprioritized, so the owner may sell on good terms')
         if misfit: c += 18; why_c.append(f"outside the company's core area ({a['lead_ta']} vs {cls}): non-strategic to the owner")
@@ -313,9 +358,11 @@ for a in assets_out:
         if a['has_results']: c += 8; why_c.append('trial results posted: data to diligence')
         if stage in ('Phase 2', 'Phase 1/2', 'Phase 2/3'): c += 12; why_c.append(f'{stage}: a NewCo can run the next proof-of-concept')
         if stage == 'Phase 1': c += 4
+        if preclin: c += 2; why_c.append('preclinical: a NewCo spin-out could fund IND-enabling work'); c -= 6
         c += min(20, max(0, rel) * 20); c -= min(12, crowd * 1.5)
         if rel > 0.3: why_c.append(f'risk-adjusted value is {rel:.0%} of the company\'s enterprise value')
-        # structured financing
+        # structured financing (needs a clinical program)
+        if preclin: s -= 100
         if stage in ('Phase 3', 'Phase 2/3'): s += 25; why_s.append(f'{stage}: late-stage spend suits milestone-based funding')
         elif stage == 'Phase 2': s += 14; why_s.append('Phase 2: fund the trial against milestones and a royalty')
         if short: s += 20; why_s.append(f'owner has about {rw:.0f} quarters of cash and a trial to pay for')
@@ -335,6 +382,7 @@ for a in assets_out:
     a['score'] = max(a['score_carve'], a['score_struct'])
     a['deal'] = ('Carve-out' if a['score_carve'] >= a['score_struct'] else 'Structured financing') if a['score'] > 0 else ''
     a['why'] = why_c if a['deal'] == 'Carve-out' else why_s
+    if stage == 'Platform' and not a.get('override'): a['override'] = {'status': 'platform', 'note': 'technology platform: valued through its programs, not on its own'}
     a['excluded'] = (a['override']['status'] + ': ' + a['override']['note'] if a.get('override') and a['override']['status'] not in ('lead', 'keep') else 'lead program' if a['lead'] else f"no new trial since {(a.get('last_start') or a['last_update'])[:4]}: likely divested or discontinued" if a['dormant'] else 'licensed to ' + ', '.join(a['partners'][:2]) if partnered else 'no human data' if not human else 'already approved' if stage == 'Approved' else '')
     a['crowd'] = crowd; a['value_rel'] = round(rel, 3)
     for k in ('keys',): a.pop(k, None)
@@ -358,6 +406,7 @@ def best_moa(a):
         if any(re.search(pat, w) for w in nm.split()): return lab + ' (from the drug name)', 'stem'
     return '', ''
 PURL = {t: r['website'] for t, r in BY.items() if 'pipeline' in (r.get('website') or '').lower()}
+PURL.update({t: r['_purl'] for t, r in BY.items() if r.get('_purl')})
 PURL.update(json.load(open(os.path.join(ROOT, 'data', 'notes', 'pipeline_urls.json'))) if os.path.exists(os.path.join(ROOT, 'data', 'notes', 'pipeline_urls.json')) else {})
 SITE = {t: re.match(r'https?://[^/]+', r.get('website') or '').group(0) for t, r in BY.items() if re.match(r'https?://[^/]+', r.get('website') or '')}
 V = []
@@ -370,5 +419,5 @@ for a in assets_out:
               'd': a['deal'], 'w': a['why'], 'x': a['excluded'], 'moa': best_moa(a)[0], 'ms': best_moa(a)[1], 'src': a['src'], 'dm': int(bool(a.get('dormant'))),
               'tr': [[x['nct'], x['ph'], x['st'], x['start'][:7], x['t'][:90], int(x['res'])] for x in a['trials'][:5]] if full else []})
 nq = TODAY.replace(day=1); nq = datetime.date(nq.year + (nq.month + 2) // 12, (nq.month + 2) % 12 + 1, 1)
-json.dump({'built': TODAY.isoformat(), 'next': nq.isoformat(), 'n_co': len({a['ticker'] for a in assets_out}), 'purl': PURL, 'site': SITE, 'assets': V}, open(os.path.join(ROOT, 'data', 'pipeline_assets_view.json'), 'w'), separators=(',', ':'))
+json.dump({'built': TODAY.isoformat(), 'next': nq.isoformat(), 'n_co': len({a['ticker'] for a in assets_out}), 'purl': PURL, 'site': SITE, 'pp': {t: (PP[t].get('checked') or '') for t in PP}, 'assets': V}, open(os.path.join(ROOT, 'data', 'pipeline_assets_view.json'), 'w'), separators=(',', ':'))
 print('view', os.path.getsize(os.path.join(ROOT, 'data', 'pipeline_assets_view.json')) // 1024, 'KB')

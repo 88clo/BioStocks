@@ -1,0 +1,77 @@
+{
+ "ticker": "CUE",
+ "pipeline_url": "https://www.cuebiopharma.com/pipeline/",
+ "url_source": "known",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "CUE-221",
+   "aliases": [],
+   "modality": "antibody",
+   "moa": "dual-mechanism anti-IgE antibody",
+   "indications": [
+    "chronic spontaneous urticaria",
+    "food allergy"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": "Ascendant Health Sciences (licensor)",
+   "source": "https://www.cuebiopharma.com/pipeline/"
+  },
+  {
+   "name": "CUE-401",
+   "aliases": [],
+   "modality": "bifunctional fusion protein",
+   "moa": "affinity-attenuated IL-2 plus TGF-beta to induce Tregs",
+   "indications": [
+    "autoimmune disease"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.cuebiopharma.com/pipeline/"
+  },
+  {
+   "name": "CUE-501",
+   "aliases": [],
+   "modality": "biologic",
+   "moa": "not stated on page",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "Boehringer Ingelheim",
+   "source": "https://www.cuebiopharma.com/pipeline/"
+  },
+  {
+   "name": "CUE-100 series",
+   "aliases": [
+    "CUE-101",
+    "CUE-102"
+   ],
+   "modality": "fusion protein",
+   "moa": "Immuno-STAT T-cell engagers (not detailed on page)",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "ImmunoScape",
+   "source": "https://www.cuebiopharma.com/pipeline/"
+  },
+  {
+   "name": "Undisclosed programs",
+   "aliases": [],
+   "modality": "unknown",
+   "moa": "undisclosed",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.cuebiopharma.com/pipeline/"
+  }
+ ],
+ "notes": "Known URL confirmed via search. CUE-221 in-licensed from Ascendant Health Sciences (per news title); Phase 2 met endpoints in CSU, Phase 2b/3 CSU and Phase 2 food allergy planned. Stage columns not readable for CUE-401/501/100. CUE-100 series alias mapping to CUE-101/102 is inferred, not stated on page."
+}

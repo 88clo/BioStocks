@@ -1,0 +1,79 @@
+{
+ "ticker": "DFTX",
+ "pipeline_url": "https://definiumtx.com/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "DT120 ODT - GAD",
+   "aliases": [
+    "MM120",
+    "lysergide",
+    "LSD",
+    "Panorama"
+   ],
+   "modality": "small molecule",
+   "moa": "oral disintegrating lysergide (psychedelic)",
+   "indications": [
+    "generalized anxiety disorder"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://definiumtx.com/"
+  },
+  {
+   "name": "DT120 ODT - MDD",
+   "aliases": [
+    "MM120",
+    "lysergide",
+    "Emerge"
+   ],
+   "modality": "small molecule",
+   "moa": "oral disintegrating lysergide (psychedelic)",
+   "indications": [
+    "major depressive disorder"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://definiumtx.com/pipeline/"
+  },
+  {
+   "name": "DT120 - PTSD/other",
+   "aliases": [
+    "MM120"
+   ],
+   "modality": "small molecule",
+   "moa": "oral disintegrating lysergide (psychedelic)",
+   "indications": [
+    "PTSD"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://definiumtx.com/pipeline/"
+  },
+  {
+   "name": "DT402",
+   "aliases": [
+    "MM402",
+    "R(-)-MDMA"
+   ],
+   "modality": "small molecule",
+   "moa": "R-enantiomer of MDMA, serotonergic prosocial",
+   "indications": [
+    "autism spectrum disorder"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://definiumtx.com/pipeline/"
+  }
+ ],
+ "notes": "Company formerly MindMed (MM120/MM402 renamed). Stages in pipeline chart image; text gives Phase 3 Panorama (GAD) positive topline and Phase 3 Emerge (MDD) positive topline (page banner). PTSD stage not stated. DT402 stage not stated on page; registry lists Phase 2. Breakthrough Therapy Designation for DT120 ODT in MDD (page title)."
+}

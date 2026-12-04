@@ -1,0 +1,125 @@
+{
+ "ticker": "CUVL",
+ "pipeline_url": "https://www.clinuvel.com/pharmaceuticals/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "SCENESSE (afamelanotide) - EPP",
+   "aliases": [
+    "afamelanotide",
+    "CUV1647"
+   ],
+   "modality": "peptide implant",
+   "moa": "melanocortin-1 receptor agonist",
+   "indications": [
+    "erythropoietic protoporphyria"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.clinuvel.com/pharmaceuticals/"
+  },
+  {
+   "name": "SCENESSE (afamelanotide) - vitiligo CUV105",
+   "aliases": [
+    "afamelanotide",
+    "CUV105"
+   ],
+   "modality": "peptide implant",
+   "moa": "melanocortin-1 receptor agonist",
+   "indications": [
+    "vitiligo"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.clinuvel.com/2025/05/clinuvel-recruits-200-patients-in-phase-iii-vitiligo-trial-cuv105-20250507/"
+  },
+  {
+   "name": "Afamelanotide - variegate porphyria",
+   "aliases": [],
+   "modality": "peptide",
+   "moa": "melanocortin-1 receptor agonist",
+   "indications": [
+    "variegate porphyria"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.clinuvel.com/pharmaceuticals/"
+  },
+  {
+   "name": "PRENUMBRA",
+   "aliases": [
+    "liquid afamelanotide"
+   ],
+   "modality": "peptide (liquid formulation)",
+   "moa": "melanocortin agonist",
+   "indications": [
+    "arterial ischaemic stroke"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "discontinued",
+   "partner": null,
+   "source": "https://www.clinuvel.com/pharmaceuticals/"
+  },
+  {
+   "name": "CUV9900",
+   "aliases": [],
+   "modality": "topical solution",
+   "moa": "not stated",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.clinuvel.com/pharmaceuticals/"
+  },
+  {
+   "name": "Xeroderma pigmentosum program",
+   "aliases": [],
+   "modality": "peptide",
+   "moa": "not stated",
+   "indications": [
+    "xeroderma pigmentosum"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "discontinued",
+   "partner": null,
+   "source": "https://www.clinuvel.com/pharmaceuticals/"
+  },
+  {
+   "name": "Parkinson's disease program",
+   "aliases": [],
+   "modality": "unknown",
+   "moa": "not stated",
+   "indications": [
+    "Parkinson's disease"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "discontinued",
+   "partner": null,
+   "source": "https://www.clinuvel.com/pharmaceuticals/"
+  },
+  {
+   "name": "New formulations / long-acting injectables",
+   "aliases": [],
+   "modality": "formulation platform",
+   "moa": "new melanocortin formulations, long-acting injectables",
+   "indications": [],
+   "stage": "Preclinical",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.clinuvel.com/wp-content/uploads/2025/09/20250929-clinuvel-advances-new-formulations-in-preclinical-program.pdf"
+  }
+ ],
+ "notes": "Pipeline graphic is an image (stages unreadable). XP, AIS and PD programs described as 'temporarily suspended' (recorded as discontinued status - more precisely suspended); PRENUMBRA AIS under longer-term plan. Vitiligo Phase 3 stage from news titles (200 patients recruited 2025). MOA (MC1R agonist) not stated on page. Dec 2026 news: building long-acting injectable manufacturing in Singapore."
+}
