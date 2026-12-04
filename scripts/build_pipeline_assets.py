@@ -15,7 +15,7 @@ import json, os, re, collections, statistics as st, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, 'data', 'data.json')))
 BY = {r['ticker']: r for r in D}
-TODAY = datetime.date(2026, 12, 4)
+TODAY = datetime.date.today()
 
 PH_ORD = {'EARLY_PHASE1': 0.5, 'PHASE1': 1, 'PHASE1/PHASE2': 1.5, 'PHASE2': 2, 'PHASE2/PHASE3': 2.5, 'PHASE3': 3, 'PHASE4': 4, 'NA': 0}
 STAGE_OF = {0: 'Preclinical', 0.5: 'Phase 1', 1: 'Phase 1', 1.5: 'Phase 1/2', 2: 'Phase 2', 2.5: 'Phase 2/3', 3: 'Phase 3', 3.5: 'Filed', 4: 'Approved'}
@@ -60,6 +60,7 @@ def core(name):
     m = CODE.search(n)
     if m and not re.match(r'^(COVID|SARS|CD|IL|HLA|HER|PD|GLP|TNF|FAP|BCMA|KRAS|EGFR|ROR)-?\d', m.group(1)): return m.group(1)
     return n.strip()
+MOA_RE = re.compile(r'inhibitor|agonist|antagonist|antibod|monoclonal|bispecific|targeting|targets|degrader|modulator|activator|blocker|gene therapy|gene editing|CRISPR|siRNA|antisense|oligonucleotide|mRNA|CAR[- ]?T|cell therapy|vaccine|conjugate|ADC|enzyme replacement|radioligand|peptide|fusion protein|small molecule|AAV|lentivir', re.I)
 def norm(s):
     s = re.sub(r'\((.*?)\)', ' ', s or '').lower()
     s = re.sub(r'\b\d+(\.\d+)?\s*(mg|mcg|µg|ug|g|ml|mg/kg|iu|units?|%|x10\^?\d+|vg/kg|vg)\b.*$', '', s)
@@ -113,7 +114,7 @@ for t in BY:
                 if NOISE.match(part) or re.search(r'placebo|sham|vehicle|^(experimental|active|treatment|cohort|arm|group|part|dose)\b', part, re.I) or len(part) < 3 or GENERIC.search(part): continue
                 k = norm(part)
                 if not k or k in SOC or any(k.startswith(x) for x in ('pembrolizumab', 'nivolumab')): continue
-                items.append(dict(name=part, key=k, others=[norm(o) for o in iv.get('otherNames') or [] if norm(o)], study=s, own=own, iit=iit,
+                items.append(dict(name=part, key=k, desc=iv.get('description') or '', others=[norm(o) for o in iv.get('otherNames') or [] if norm(o)], study=s, own=own, iit=iit,
                                   lead=lead, colls=colls))
                 if k not in seen_norm: seen_norm.add(k); ACROSS[k] += 1
     by_trial = collections.defaultdict(list)
@@ -204,12 +205,22 @@ for t, items in raw.items():
         partners |= {c for c, n in collc.items() if n >= max(2, 0.5 * len(studies))}
         conds = collections.Counter({c: n for c, n in conds.items() if not re.match(r'^(healthy|normal|hepatic impairment|renal impairment|drug interaction|bioavailability|bioequivalence|pharmacokinetic)', c, re.I)}) or conds
         mx = max(phases) if phases else 0
+        moa_reg = ''
+        for i in its:
+            for sent in re.split(r'(?<=[.;])\s', i.get('desc') or ''):
+                sent = re.sub(r'\s+', ' ', sent).strip()
+                if not MOA_RE.search(sent) or re.match(r'^(it is|this|patients|participants|subjects|the study|in this|after|before|during|each|all|if)\b', sent, re.I): continue
+                sent = re.sub(r'^.{0,40}?\b(is|are) (a|an|the)\s+', '', sent, count=1)
+                sent = re.split(r'\s(?:comprised|consisting|administered|given|dosed|that will|which will|for the treatment)\b', sent)[0].strip(' ,.;')
+                sent = sent.replace('\\[', '[').replace('\\]', ']').replace(' *', '')
+                if 8 < len(sent) < 130 and not re.search(r'\bwill be\b|specifically', sent): moa_reg = sent[0].upper() + sent[1:]; break
+            if moa_reg: break
         last_start = max((x['start'] for x in trials if x['start']), default='')
         assets_out.append(dict(ticker=t, asset=label, aliases=sorted({n for n in names if n != label})[:6], keys=sorted(keys),
                                lead=is_lead(list(names), keys, lk),
                                max_ph=mx, conds=[c for c, _ in conds.most_common(5)], n_trials=len(studies), n_active=act,
                                last_update=last.isoformat() if last else '', first_start=first.isoformat() if first else '',
-                               has_results=res, enrollment=enr, partners=sorted(partners)[:4], last_start=last_start, trials=sorted(trials, key=lambda x: x['start'], reverse=True)[:12], src='ClinicalTrials.gov'))
+                               has_results=res, enrollment=enr, moa_reg=moa_reg, partners=sorted(partners)[:4], last_start=last_start, trials=sorted(trials, key=lambda x: x['start'], reverse=True)[:12], src='ClinicalTrials.gov'))
 
 for t in BY:
     xs = [a for a in assets_out if a['ticker'] == t]
@@ -334,6 +345,21 @@ cnt = collections.Counter(a['ticker'] for a in assets_out)
 print(len(assets_out), 'assets across', len(cnt), 'companies;', sum(1 for a in assets_out if a['score'] > 0), 'buyable;', sum(1 for a in assets_out if a['lead']), 'leads')
 
 # 6. compact copy for the dashboard view (data/pipeline_assets_view.json) ------------------------------------------------
+STEMS = [(r'mab$', 'antibody'), (r'(tinib|rafenib|anib|lisib|ciclib)$', 'kinase inhibitor'), (r'nib$', 'small-molecule inhibitor'), (r'(cel|leucel|autoleucel)$', 'cell therapy'),
+         (r'(gene|vec|parvovec|deparvovec)\b', 'gene therapy'), (r'siran$', 'siRNA'), (r'rsen$|sen$', 'antisense oligonucleotide'), (r'tide$', 'peptide'),
+         (r'cept$', 'fusion protein'), (r'ase( alfa)?$', 'enzyme'), (r'vimab|ximab|zumab|umab', 'antibody'), (r'degrad', 'protein degrader')]
+def best_moa(a):
+    r = BY[a['ticker']]
+    if a.get('moa'): return a['moa'], 'notes'
+    if a['lead'] and r.get('moa_short'): return r['moa_short'], 'notes'
+    if a.get('moa_reg'): return a['moa_reg'][:150], 'registry'
+    nm = (a['asset'] + ' ' + ' '.join(a['aliases'])).lower()
+    for pat, lab in STEMS:
+        if any(re.search(pat, w) for w in nm.split()): return lab + ' (from the drug name)', 'stem'
+    return '', ''
+PURL = {t: r['website'] for t, r in BY.items() if 'pipeline' in (r.get('website') or '').lower()}
+PURL.update(json.load(open(os.path.join(ROOT, 'data', 'notes', 'pipeline_urls.json'))) if os.path.exists(os.path.join(ROOT, 'data', 'notes', 'pipeline_urls.json')) else {})
+SITE = {t: re.match(r'https?://[^/]+', r.get('website') or '').group(0) for t, r in BY.items() if re.match(r'https?://[^/]+', r.get('website') or '')}
 V = []
 for a in assets_out:
     full = a['score'] > 0
@@ -341,7 +367,8 @@ for a in assets_out:
               'c': a['conds'][:3 if full else 2], 'nt': a['n_trials'], 'na': a['n_active'], 'lu': a['last_update'][:7], 'res': int(a['has_results']),
               'pr': a['partners'][:2], 'pos': a['pos'], 'pk': round(a['peak'] / 1e6), 'pb': a['peak_basis'], 'cp': a['comps'][:4] if full else [],
               'y': a['yrs'], 'v': round(a['value'] / 1e6), 'vr': a['value_rel'], 'sc': a['score'], 'scc': a['score_carve'], 'scs': a['score_struct'],
-              'd': a['deal'], 'w': a['why'], 'x': a['excluded'], 'moa': a.get('moa') or '', 'src': a['src'],
+              'd': a['deal'], 'w': a['why'], 'x': a['excluded'], 'moa': best_moa(a)[0], 'ms': best_moa(a)[1], 'src': a['src'], 'dm': int(bool(a.get('dormant'))),
               'tr': [[x['nct'], x['ph'], x['st'], x['start'][:7], x['t'][:90], int(x['res'])] for x in a['trials'][:5]] if full else []})
-json.dump({'built': TODAY.isoformat(), 'n_co': len({a['ticker'] for a in assets_out}), 'assets': V}, open(os.path.join(ROOT, 'data', 'pipeline_assets_view.json'), 'w'), separators=(',', ':'))
+nq = TODAY.replace(day=1); nq = datetime.date(nq.year + (nq.month + 2) // 12, (nq.month + 2) % 12 + 1, 1)
+json.dump({'built': TODAY.isoformat(), 'next': nq.isoformat(), 'n_co': len({a['ticker'] for a in assets_out}), 'purl': PURL, 'site': SITE, 'assets': V}, open(os.path.join(ROOT, 'data', 'pipeline_assets_view.json'), 'w'), separators=(',', ':'))
 print('view', os.path.getsize(os.path.join(ROOT, 'data', 'pipeline_assets_view.json')) // 1024, 'KB')

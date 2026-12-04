@@ -13,7 +13,8 @@
 .pa-co{background:#e7f0ff;color:#1d3f8a}.pa-sf{background:#fdf0e1;color:#8a4b0f}
 .pa-det td{background:#fafbfc;font-size:12.5px;line-height:1.5}
 .pa-det ul{margin:4px 0 6px 18px;padding:0}.pa-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
-.pa-k{color:#667085}.pa-tr{font-size:11.5px;width:100%;border-collapse:collapse}.pa-tr td{padding:2px 6px 2px 0;border:0;background:none}
+.pa-k{color:#667085}.pa-moa{font-size:11.5px;color:#667085;margin-top:2px}
+.pa-card .asset-row{padding:5px 0;border-bottom:1px solid rgba(128,128,128,.15);font-size:12.5px}.pa-card .pa-moa{display:inline}.pa-tr{font-size:11.5px;width:100%;border-collapse:collapse}.pa-tr td{padding:2px 6px 2px 0;border:0;background:none}
 @media(max-width:800px){.pa-g{grid-template-columns:1fr}.pa-hide{display:none}}
 </style>
 <script>
@@ -40,7 +41,7 @@
     return '<tr class="pa-det"><td colspan="9"><div class="pa-g"><div>'+
       '<b>Why it could be bought'+(a.d?' ('+E(a.d.toLowerCase())+')':'')+'</b><ul>'+(why||'<li>No buy case: '+E(a.x||'scores zero')+'</li>')+'</ul>'+
       '<div><span class="pa-k">Carve-out score</span> '+a.scc+' · <span class="pa-k">structured-financing score</span> '+a.scs+'</div>'+
-      (a.moa?'<div><span class="pa-k">Mechanism:</span> '+E(a.moa)+'</div>':'')+
+      (a.moa?'<div><span class="pa-k">Mechanism:</span> '+E(a.moa)+(a.ms==='registry'?' (from the trial registry)':'')+'</div>':'')+
       ((a.al||[]).length?'<div><span class="pa-k">Also registered as:</span> '+E(a.al.join(', '))+'</div>':'')+
       (tr?'<div style="margin-top:6px"><b>Registered trials</b> ('+a.nt+', '+a.na+' active)</div><table class="pa-tr">'+tr+'</table>':'')+
       '</div><div><b>Value, on our lead-program basis</b>'+
@@ -55,11 +56,11 @@
       '<div class="v3-int" style="margin-top:6px;color:#667085">Source: '+E(a.src)+'. Registry phase is the highest registered trial; check the company’s latest 10-K before acting.</div>'+
       '</div></div></td></tr>';}
   function table(){var R=rows(),sh=R.slice(0,S.n);
-    var h='<table class="brf-t" style="font-size:12.5px;width:100%"><tr><th class="r">Score</th><th>Asset</th><th>Owner</th><th>Stage</th><th>Indication</th><th class="r pa-hide">Value</th><th class="r pa-hide">Share of EV</th><th>Deal</th><th class="pa-hide">Main reason</th></tr>';
+    var h='<table class="brf-t" style="font-size:12.5px;width:100%"><tr><th class="r">Score</th><th>Asset</th><th>Owner</th><th>Stage</th><th>Indication · mechanism</th><th class="r pa-hide">Value</th><th class="r pa-hide">Share of EV</th><th>Deal</th><th class="pa-hide">Main reason</th></tr>';
     sh.forEach(function(a,i){var k=a.t+'|'+a.a,cl=a.sc>=60?'pa-hi':a.sc>=40?'pa-md':'pa-lo';
       h+='<tr class="pa-row" data-k="'+E(k)+'"><td class="r"><span class="pa-sc '+cl+'">'+(a.sc>0?Math.round(a.sc):'—')+'</span></td><td><b>'+E(a.a)+'</b>'+(a.ld?' <span class="pa-tag">lead</span>':'')+'</td>'+
-        '<td><span class="tk" data-tk="'+E(a.t)+'">'+E(a.t)+'</span></td><td style="white-space:nowrap">'+E(a.st)+'</td><td>'+E((a.c||[]).slice(0,2).join('; '))+'</td>'+
-        '<td class="r pa-hide">'+M(a.v)+'</td><td class="r pa-hide">'+(a.vr?P(a.vr):'—')+'</td>'+
+        '<td><span class="tk" data-tk="'+E(a.t)+'">'+E(a.t)+'</span></td><td style="white-space:nowrap">'+E(a.st)+'</td><td>'+E((a.c||[]).slice(0,2).join('; '))+(a.moa?'<div class="pa-moa">'+E(a.moa)+'</div>':'')+'</td>'+
+        '<td class="r pa-hide">'+M(a.v)+'</td><td class="r pa-hide">'+(a.vr?(a.vr>3?'>300%':P(a.vr)):'—')+'</td>'+
         '<td>'+(a.d?'<span class="pa-tag '+(a.d==='Carve-out'?'pa-co':'pa-sf')+'">'+E(a.d)+'</span>':'<span class="pa-k" style="font-size:11.5px">'+E(a.x||'')+'</span>')+'</td>'+
         '<td class="pa-hide" style="font-size:12px">'+E((a.w||[])[0]||'')+'</td></tr>';
       if(S.open[k])h+=det(a);});
@@ -71,7 +72,9 @@
     var A=DAT.assets,buy=A.filter(function(a){return a.sc>0;}),hi=A.filter(function(a){return a.sc>=60;});
     var opt=function(v,l,cur){return '<option value="'+E(v)+'"'+(v===cur?' selected':'')+'>'+E(l)+'</option>';};
     var tile=function(k,v,s){return '<div class="v3-tile"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>';};
+    var fd=function(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}catch(e){return d;}};
     var h='<h2 style="margin:0 0 4px">Which pipeline assets could we buy?</h2>'+
+      '<p style="margin:0 0 6px;font-size:12.5px;color:#667085">Updated as of '+E(fd(DAT.built))+' · refreshed quarterly, next by '+E(fd(DAT.next))+'</p>'+
       '<p style="margin:0 0 12px;max-width:900px">Every registered program at the '+DAT.n_co+' companies we cover, valued on the same basis as a lead program, then screened for a carve-out into a NewCo or a structured financing secured on the asset. Lead programs, licensed assets and programs with no recent trial are shown but not scored.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:6px">'+
       tile('Programs identified',A.length.toLocaleString(),'across '+DAT.n_co+' companies')+
@@ -98,5 +101,18 @@
     on('pa-ta','change',function(el){S.ta=el.value;});on('pa-min','change',function(el){S.min=+el.value;});on('pa-all','change',function(el){S.all=el.checked;});
     wire();}
   window.BRF_PAGES.assets={html:html,after:bind};
+  // Company card, Pipeline and market: the same programs as this tab, so the two cannot disagree.
+  window.PA_LIST=function(r){DAT=DAT||J('assets-data');if(!DAT||!r)return '';var t=r.ticker;
+    var xs=DAT.assets.filter(function(a){return a.t===t;}),live=xs.filter(function(a){return !a.dm;}),old=xs.filter(function(a){return a.dm;});
+    var ord=['Approved','Filed','Phase 3','Phase 2/3','Phase 2','Phase 1/2','Phase 1','Preclinical'];
+    live.sort(function(a,b){return (b.ld-a.ld)||(ord.indexOf(a.st)-ord.indexOf(b.st));});
+    var pu=(DAT.purl||{})[t],site=(DAT.site||{})[t];
+    var link=pu?'<div style="margin-bottom:6px;font-size:12.5px"><a href="'+E(pu)+'" target="_blank" rel="noopener">Company pipeline page ↗</a></div>':site?'<div style="margin-bottom:6px;font-size:12.5px"><a href="'+E(site)+'" target="_blank" rel="noopener">Company website ↗</a> <span class="pa-k">(pipeline page not yet confirmed)</span></div>':'';
+    var row=function(a){var tag=a.ld?'<span class="asset-star">★</span> ':'';var st=/^(partnered|marketed|divested|discontinued|licensed)/.test(a.x||'')?' <span class="pa-tag">'+E((a.x||'').split(':')[0])+'</span>':a.sc>0?' <span class="pa-tag '+(a.d==='Carve-out'?'pa-co':'pa-sf')+'">buy score '+Math.round(a.sc)+'</span>':'';
+      return '<div class="asset-row'+(a.ld?' asset-key':'')+'">'+tag+'<span class="asset-stage">'+E(a.st)+'</span> <b>'+E(a.a)+'</b>'+(a.moa?' — <span class="pa-moa">'+E(a.moa)+'</span>':'')+' — '+E((a.c||[]).slice(0,2).join('; '))+st+'</div>';};
+    if(!live.length&&!old.length)return link?'<div class="pa-card">'+link+'<div class="pa-k" style="font-size:12.5px">No registered programs found for this company.</div></div>':'';
+    return '<div class="pa-card">'+link+live.map(row).join('')+
+      (old.length?'<details style="margin-top:4px;font-size:12px"><summary class="pa-k">'+old.length+' older program'+(old.length>1?'s':'')+' with no new trial since 2022 (likely divested or discontinued)</summary>'+old.map(row).join('')+'</details>':'')+
+      '<div class="pa-k" style="font-size:11.5px;margin:4px 0 10px">Same list as Research › Pipeline assets · updated as of '+E(DAT.built)+'</div></div>';};
 })();
 </script>

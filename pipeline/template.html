@@ -4959,7 +4959,7 @@ function openDrawer(i){
 
   const thesisHtml=`<div class="thesis ${thesisCls}"><div class="tlabel">${callBadge}${(()=>{let s=null;try{s=scen(r);}catch(e){}return s&&s.ER!=null?`<span class="up ${s.ER>=0?'pos':'neg'}" style="font-size:13px">expected ${s.ER>=0?'+':''}${Math.round(s.ER*100)}%</span>`:'';})()}</div>${r.th_view?thesis3Html(r):`<p>${thesis}</p>`+thesis3Html(r,{noView:1})}</div>`;
 
-  const assetsListHtml=(Array.isArray(r.assets)&&r.assets.length>1)?`<div class="assets-list">${r.assets.map(a=>`<div class="asset-row${a.key?' asset-key':''}">${a.key?'<span class=\"asset-star\">★</span> ':''}${a.stage?`<span class=\"asset-stage\">${esc(a.stage)}</span> `:''}<b>${esc(a.name)}</b> — ${esc(a.moa)} — ${esc(a.indication)}</div>`).join('')}</div><div class="assets-note">★ = key asset</div>`:'';
+  const assetsListHtml=(typeof window.PA_LIST==='function'&&window.PA_LIST(r))||((Array.isArray(r.assets)&&r.assets.length>1)?`<div class="assets-list">${r.assets.map(a=>`<div class="asset-row${a.key?' asset-key':''}">${a.key?'<span class=\"asset-star\">★</span> ':''}${a.stage?`<span class=\"asset-stage\">${esc(a.stage)}</span> `:''}<b>${esc(a.name)}</b> — ${esc(a.moa)} — ${esc(a.indication)}</div>`).join('')}</div><div class="assets-note">★ = key asset</div>`:'');
 
   const assetKV=`<dl class="kv">
     <dt>Drug</dt><dd>${esc(r.drug||'—')}</dd>

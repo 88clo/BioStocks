@@ -24,11 +24,11 @@ def get(url):
     return None
 
 FIELDS = ','.join(['NCTId', 'BriefTitle', 'Phase', 'OverallStatus', 'Condition', 'InterventionName', 'InterventionType',
-                   'InterventionOtherName', 'ArmGroupType', 'ArmGroupInterventionName', 'ArmGroupLabel', 'LeadSponsorName', 'CollaboratorName',
+                   'InterventionOtherName', 'InterventionDescription', 'ArmGroupType', 'ArmGroupInterventionName', 'ArmGroupLabel', 'LeadSponsorName', 'CollaboratorName',
                    'StartDate', 'PrimaryCompletionDate', 'LastUpdatePostDate', 'HasResults', 'EnrollmentCount', 'StudyType'])
 
 def fetch(t, name):
-    q = sponsor_name(name)
+    q = sponsor_name(name) if ' ' in (name or '') and re.search(SUFFIX, name or '', re.I) else (name or '')
     studies, token = [], None
     while True:
         url = ('https://clinicaltrials.gov/api/v2/studies?' + urllib.parse.urlencode({
@@ -46,9 +46,14 @@ if __name__ == '__main__':
     n = 0
     for r in D:
         t = r['ticker']; p = os.path.join(OUT, t + '.json')
-        if os.path.exists(p) and time.time() - os.path.getmtime(p) < 7 * 86400: continue
+        if os.path.exists(p) and time.time() - os.path.getmtime(p) < float(os.environ.get('CTG_MAX_AGE_H', 168)) * 3600: continue
         res = fetch(t, r.get('name') or t)
         if res is None: print('FAIL', t); continue
+        if not res['studies']:  # registry sponsor names are often shorter ("Autolus" for "Autolus Therapeutics plc")
+            w = res['query'].split()
+            for q in ([' '.join(w[:2])] if len(w) > 2 else []) + ([w[0]] if len(w[0]) > 5 else []):
+                alt = fetch(t, q)
+                if alt and alt['studies']: alt['query'] = q; res = alt; break
         json.dump(res, open(p, 'w'))
         n += 1
         print(t, res['query'], len(res['studies']), flush=True)
