@@ -1,0 +1,95 @@
+{
+ "ticker": "ARMP",
+ "pipeline_url": "https://www.armatapharma.com/pipeline/pipeline-overview/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "AP-SA02",
+   "aliases": [],
+   "modality": "bacteriophage cocktail (IV)",
+   "moa": "Lytic phage cocktail targeting Staphylococcus aureus",
+   "indications": [
+    "Complicated S. aureus bacteremia"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": "US Department of Defense (funding via MTEC/NMRC, Defense Health Agency)",
+   "source": "https://finviz.com/news/369775/armata-pharmaceuticals-achieves-key-progress-across-clinical-regulatory-and-manufacturing-activities-supporting-planned-phase-3-initiation-of-ap-sa02"
+  },
+  {
+   "name": "AP-SA02",
+   "aliases": [],
+   "modality": "bacteriophage cocktail",
+   "moa": "Lytic phage cocktail targeting Staphylococcus aureus",
+   "indications": [
+    "Prosthetic joint infection"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.armatapharma.com/pipeline/pipeline-overview/"
+  },
+  {
+   "name": "AP-PA02",
+   "aliases": [
+    "PA02"
+   ],
+   "modality": "bacteriophage cocktail",
+   "moa": "Lytic phage cocktail targeting Pseudomonas aeruginosa",
+   "indications": [
+    "Cystic fibrosis P. aeruginosa infection"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Cystic Fibrosis Foundation",
+   "source": "https://www.armatapharma.com/pipeline/pipeline-overview/"
+  },
+  {
+   "name": "AP-PA02",
+   "aliases": [
+    "PA02"
+   ],
+   "modality": "bacteriophage cocktail",
+   "moa": "Lytic phage cocktail targeting Pseudomonas aeruginosa",
+   "indications": [
+    "Non-CF bronchiectasis"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.armatapharma.com/pipeline/pipeline-overview/"
+  },
+  {
+   "name": "AP-PA03",
+   "aliases": [],
+   "modality": "bacteriophage cocktail",
+   "moa": "Lytic phage cocktail targeting Pseudomonas aeruginosa",
+   "indications": [
+    "Pneumonia"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.armatapharma.com/pipeline/pipeline-overview/"
+  },
+  {
+   "name": "Phage discovery and synthetic biology platform",
+   "aliases": [],
+   "modality": "natural and synthetic bacteriophage platform",
+   "moa": "Phage discovery, host adaptation, synthetic phage engineering",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.armatapharma.com/pipeline/pipeline-overview/"
+  }
+ ],
+ "notes": "AP-SA02 Phase 1b/2a diSArm complete; Phase 3 superiority study in complicated SAB planned 2H 2026 (Jul 20, 2026 release); QIDP, Fast Track. Pipeline page links an 'Other Programs' page not reviewed."
+}

@@ -1,0 +1,108 @@
+{
+ "ticker": "CAMP",
+ "pipeline_url": "https://www.camp4tx.com/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "CMP-002",
+   "aliases": [],
+   "modality": "antisense oligonucleotide",
+   "moa": "Targets SYNGAP1 regulatory RNA to upregulate SYNGAP1 protein",
+   "indications": [
+    "SYNGAP1-related disorders"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.sec.gov/Archives/edgar/data/0001736730/000162828026071050/camp4reportsthirdquarter20.htm"
+  },
+  {
+   "name": "SHANK3 program",
+   "aliases": [],
+   "modality": "RNA therapeutic",
+   "moa": "Targets SHANK3 regulatory RNA to upregulate SHANK3",
+   "indications": [
+    "Phelan-McDermid syndrome"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.camp4tx.com/pipeline/"
+  },
+  {
+   "name": "CNS Program 1",
+   "aliases": [],
+   "modality": "unknown",
+   "moa": "Undisclosed target; protein upregulation",
+   "indications": [
+    "CNS haploinsufficiency disorder"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.camp4tx.com/pipeline/"
+  },
+  {
+   "name": "CNS Program 2",
+   "aliases": [],
+   "modality": "unknown",
+   "moa": "Undisclosed target; protein upregulation",
+   "indications": [
+    "CNS haploinsufficiency disorder"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.camp4tx.com/pipeline/"
+  },
+  {
+   "name": "CMP-001",
+   "aliases": [],
+   "modality": "RNA therapeutic",
+   "moa": "Upregulates CPS1 via regulatory RNA targeting",
+   "indications": [
+    "urea cycle disorders"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": "seeking partner",
+   "source": "https://www.camp4tx.com/pipeline/"
+  },
+  {
+   "name": "GSK collaboration programs",
+   "aliases": [],
+   "modality": "antisense oligonucleotide",
+   "moa": "Undisclosed regRNA-targeting ASOs",
+   "indications": [
+    "neurodegenerative diseases",
+    "kidney diseases"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "GSK",
+   "source": "https://www.camp4tx.com/pipeline/"
+  },
+  {
+   "name": "RAP Platform",
+   "aliases": [],
+   "modality": "platform",
+   "moa": "Maps regulatory RNAs to enable targeted protein upregulation",
+   "indications": [
+    "haploinsufficient and partial loss-of-function disorders"
+   ],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.sec.gov/Archives/edgar/data/0001736730/000162828026071050/camp4reportsthirdquarter20.htm"
+  }
+ ],
+ "notes": "CMP-002 ASCEND Phase 1/2 cleared in AU, AR, UK, EU; first patient dosing expected by YE2026 (Q3 2026 PR, Nov 5, 2026). CMP-001 (CPS1, UCD) listed as Phase 1/2 with company seeking partners. SHANK3 development candidate expected 2027. CNS programs listed as discovery/preclinical. Registry entry 'CPS-001' likely corresponds to CMP-001 (CPS1 target) - not confirmed by source."
+}

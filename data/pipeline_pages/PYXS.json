@@ -1,0 +1,94 @@
+{
+ "ticker": "PYXS",
+ "pipeline_url": "https://pyxisoncology.com/portfolio",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Micvotabart pelidotin",
+   "aliases": [
+    "MICVO",
+    "PYX-201"
+   ],
+   "modality": "antibody-drug conjugate",
+   "moa": "EDB-fibronectin-targeted ADC with auristatin payload",
+   "indications": [
+    "2L+ R/M HNSCC (monotherapy)"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://pyxisoncology.com/portfolio"
+  },
+  {
+   "name": "Micvotabart pelidotin + pembrolizumab",
+   "aliases": [
+    "MICVO",
+    "PYX-201"
+   ],
+   "modality": "antibody-drug conjugate",
+   "moa": "EDB-fibronectin-targeted ADC combined with anti-PD-1",
+   "indications": [
+    "1L R/M HNSCC",
+    "Solid tumors"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/416727/pyxis-oncology-reports-third-quarter-2026-financial-results-and-highlights-progress-toward-pivotal-development-of-micvotabart-pelidotin-micvo"
+  },
+  {
+   "name": "PYX-106",
+   "aliases": [],
+   "modality": "monoclonal antibody",
+   "moa": "Anti-Siglec-15 antibody",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.fiercebiotech.com/biotech/pyxis-puts-2-drugs-backburner-and-third-scrapheap-rally-resources-behind-lead-cancer"
+  },
+  {
+   "name": "PYX-203",
+   "aliases": [],
+   "modality": "antibody-drug conjugate",
+   "moa": "CD123-directed ADC",
+   "indications": [
+    "Acute myeloid leukemia"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "unknown",
+   "partner": "Pfizer (in-licensed)",
+   "source": "https://www.fiercebiotech.com/biotech/pyxis-puts-2-drugs-backburner-and-third-scrapheap-rally-resources-behind-lead-cancer"
+  },
+  {
+   "name": "PYX-102",
+   "aliases": [],
+   "modality": "monoclonal antibody",
+   "moa": "Anti-KLRG1 antibody boosting T and NK cell activity",
+   "indications": [],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.fiercebiotech.com/biotech/pyxis-puts-2-drugs-backburner-and-third-scrapheap-rally-resources-behind-lead-cancer"
+  },
+  {
+   "name": "PYX-202",
+   "aliases": [],
+   "modality": "antibody-drug conjugate",
+   "moa": "DLK1-directed ADC",
+   "indications": [],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "discontinued",
+   "partner": "LegoChem Biosciences (in-licensed)",
+   "source": "https://www.fiercebiotech.com/biotech/pyxis-puts-2-drugs-backburner-and-third-scrapheap-rally-resources-behind-lead-cancer"
+  }
+ ],
+ "notes": "Current portfolio page and Q3 2026 release (Nov 5, 2026) list only MICVO; global pivotal Phase 3 'Headliner' in 2L+ HNSCC planned mid-2027 (FDA Fast Track). PYX-106, PYX-203, PYX-102, PYX-202 come only from an undated (~2023) FierceBiotech article: PYX-203/PYX-102 paused, PYX-202 discontinued, PYX-106 then prioritized; none appear on current materials, so likely deprioritized/discontinued (status unknown)."
+}

@@ -1,0 +1,124 @@
+{
+ "ticker": "SEPN",
+ "pipeline_url": "https://finviz.com/news/419411/septerna-highlights-business-progress-and-reports-third-quarter-2026-financial-results",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "SEP-479",
+   "aliases": [],
+   "modality": "oral small molecule",
+   "moa": "PTH1R agonist",
+   "indications": [
+    "hypoparathyroidism"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419411/septerna-highlights-business-progress-and-reports-third-quarter-2026-financial-results"
+  },
+  {
+   "name": "SEP-631",
+   "aliases": [],
+   "modality": "oral small molecule",
+   "moa": "MRGPRX2 negative allosteric modulator",
+   "indications": [
+    "chronic spontaneous urticaria",
+    "chronic inducible urticaria",
+    "mast cell-driven diseases"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419411/septerna-highlights-business-progress-and-reports-third-quarter-2026-financial-results"
+  },
+  {
+   "name": "SEP-204",
+   "aliases": [
+    "TSHR NAM program"
+   ],
+   "modality": "oral small molecule",
+   "moa": "TSHR negative allosteric modulator",
+   "indications": [
+    "Graves' disease",
+    "thyroid eye disease"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419411/septerna-highlights-business-progress-and-reports-third-quarter-2026-financial-results"
+  },
+  {
+   "name": "Novo Nordisk obesity/cardiometabolic collaboration (lead development candidate)",
+   "aliases": [],
+   "modality": "oral small molecule",
+   "moa": "GPCR-targeted oral small molecules (targets undisclosed)",
+   "indications": [
+    "obesity",
+    "type 2 diabetes",
+    "cardiometabolic diseases"
+   ],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Novo Nordisk",
+   "source": "https://finviz.com/news/419411/septerna-highlights-business-progress-and-reports-third-quarter-2026-financial-results"
+  },
+  {
+   "name": "PTH1R agonist for osteoporosis",
+   "aliases": [],
+   "modality": "oral small molecule",
+   "moa": "PTH1R agonist",
+   "indications": [
+    "osteoporosis"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419411/septerna-highlights-business-progress-and-reports-third-quarter-2026-financial-results"
+  },
+  {
+   "name": "Other wholly owned discovery programs",
+   "aliases": [],
+   "modality": "oral small molecule",
+   "moa": "GPCR modulators (undisclosed)",
+   "indications": [
+    "multiple therapeutic areas"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419411/septerna-highlights-business-progress-and-reports-third-quarter-2026-financial-results"
+  },
+  {
+   "name": "Vertex collaboration program",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "undisclosed",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Vertex",
+   "source": "https://finviz.com/news/334311/septerna-highlights-pipeline-progress-and-reports-fourth-quarter-and-full-year-2025-financial-results"
+  },
+  {
+   "name": "Native Complex Platform",
+   "aliases": [],
+   "modality": "drug discovery platform",
+   "moa": "Native-state GPCR complexes for oral small-molecule discovery",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/334311/septerna-highlights-pipeline-progress-and-reports-fourth-quarter-and-full-year-2025-financial-results"
+  }
+ ],
+ "notes": "Known pipeline page https://www.septerna.com/pipeline not returned in search/fetched; based on Q3 2026 PR (Nov 9, 2026) and FY2025 PR (Mar 9, 2026). SEP-631 Phase 1 completed (positive, Mar 2026); company evaluating capital-efficient signal-finding studies rather than previously planned Phase 2b in CSU. SEP-204 Phase 1 planned Q1 2027. Novo Nordisk took one development candidate into IND-enabling tox. Vertex collaboration only evidenced by a $12.5M milestone paid in 2025; not mentioned in Q3 2026 PR."
+}

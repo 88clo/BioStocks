@@ -1,0 +1,54 @@
+{
+ "ticker": "SLBT",
+ "pipeline_url": null,
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "GDT (gamma delta T) cell therapy",
+   "aliases": [
+    "\u03b3\u03b4 T cell platform"
+   ],
+   "modality": "cell therapy",
+   "moa": "Unmodified allogeneic gamma delta T cells targeting solid tumors",
+   "indications": [
+    "glioblastoma",
+    "pancreatic cancer"
+   ],
+   "stage": "Preclinical",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/395137/sl-science-presents-preclinical-data-at-the-85th-annual-meeting-of-the-japanese-cancer-association-showing-t-cells-target-chemotherapy-resistant-glioblastoma"
+  },
+  {
+   "name": "GDT cell-derived exosomes",
+   "aliases": [],
+   "modality": "exosome",
+   "moa": "Exosomes derived from gamma delta T cells",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.rttnews.com/3703123/sl-science-reports-higher-revenue-expands-gross-margin-in-first-half-2026.aspx"
+  },
+  {
+   "name": "CD19 Armed-T",
+   "aliases": [
+    "Armed-T"
+   ],
+   "modality": "cell therapy",
+   "moa": "CD19-targeted armed T cell therapy (in-licensed)",
+   "indications": [
+    "hematologic cancers"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.rttnews.com/3703123/sl-science-reports-higher-revenue-expands-gross-margin-in-first-half-2026.aspx"
+  }
+ ],
+ "notes": "No official pipeline page found; sources are news releases (Sep 2026 JCA preclinical data; H1 2026 results). Orphan drug designation request for GDT in glioblastoma submitted Jul 2026; FDA DMFs for GDT cells and exosomes. Company is Taiwan-based; revenue mostly wholesale distribution, plant extract and milk-derived exosome products."
+}

@@ -1,0 +1,156 @@
+{
+ "ticker": "STRO",
+ "pipeline_url": "https://www.sutrobio.com/wp-content/uploads/2026/02/STRO_February2026_PIPELINE_FINAL.pdf",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "STRO-004",
+   "aliases": [],
+   "modality": "ADC",
+   "moa": "Tissue Factor-targeted exatecan ADC, DAR8",
+   "indications": [
+    "advanced solid tumors"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.sutrobio.com/press-releases/detail/239/sutro-biopharma-reports-third-quarter-2026-financial-results-and-business-highlights"
+  },
+  {
+   "name": "STRO-006",
+   "aliases": [],
+   "modality": "ADC",
+   "moa": "Integrin beta6 (avb6)-targeted exatecan ADC, DAR8",
+   "indications": [
+    "head and neck cancer",
+    "NSCLC",
+    "esophageal/gastric cancer",
+    "colorectal cancer",
+    "endometrial cancer",
+    "urothelial cancer",
+    "breast cancer"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.sutrobio.com/press-releases/detail/239/sutro-biopharma-reports-third-quarter-2026-financial-results-and-business-highlights"
+  },
+  {
+   "name": "STRO-227",
+   "aliases": [],
+   "modality": "dual-payload ADC",
+   "moa": "PTK7-targeted ADC with MMAE plus exatecan payloads",
+   "indications": [
+    "solid tumors"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.sutrobio.com/press-releases/detail/239/sutro-biopharma-reports-third-quarter-2026-financial-results-and-business-highlights"
+  },
+  {
+   "name": "STRO-00Y",
+   "aliases": [],
+   "modality": "dual-payload ADC",
+   "moa": "Undisclosed-target dual-payload ADC",
+   "indications": [
+    "solid tumors"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.sutrobio.com/wp-content/uploads/2026/02/STRO_February2026_PIPELINE_FINAL.pdf"
+  },
+  {
+   "name": "Astellas iADC #1 (TROP2)",
+   "aliases": [],
+   "modality": "dual-payload immunostimulatory ADC",
+   "moa": "TROP2-targeted dual-payload immunostimulatory ADC",
+   "indications": [
+    "cancer"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Astellas",
+   "source": "https://ir.sutrobio.com/press-releases/detail/239/sutro-biopharma-reports-third-quarter-2026-financial-results-and-business-highlights"
+  },
+  {
+   "name": "Astellas iADC #2 (B7-H3)",
+   "aliases": [],
+   "modality": "dual-payload immunostimulatory ADC",
+   "moa": "B7-H3-targeted dual-payload immunostimulatory ADC",
+   "indications": [
+    "cancer"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Astellas",
+   "source": "https://ir.sutrobio.com/press-releases/detail/239/sutro-biopharma-reports-third-quarter-2026-financial-results-and-business-highlights"
+  },
+  {
+   "name": "VAX-31",
+   "aliases": [],
+   "modality": "conjugate vaccine",
+   "moa": "31-valent pneumococcal conjugate vaccine",
+   "indications": [
+    "invasive pneumococcal disease"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": null,
+   "source": "https://www.sutrobio.com/wp-content/uploads/2026/02/STRO_February2026_PIPELINE_FINAL.pdf"
+  },
+  {
+   "name": "VAX-24",
+   "aliases": [],
+   "modality": "conjugate vaccine",
+   "moa": "24-valent pneumococcal conjugate vaccine",
+   "indications": [
+    "invasive pneumococcal disease"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": null,
+   "source": "https://www.sutrobio.com/wp-content/uploads/2026/02/STRO_February2026_PIPELINE_FINAL.pdf"
+  },
+  {
+   "name": "Luveltamab tazevibulin",
+   "aliases": [
+    "luvelta",
+    "STRO-002"
+   ],
+   "modality": "ADC",
+   "moa": "ADC (target not stated in source)",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "discontinued",
+   "partner": null,
+   "source": "https://www.sutrobio.com/sutro-biopharma-announces-strategic-portfolio-review-resulting-in-the-prioritization-of-its-next-generation-adc-pipeline/"
+  },
+  {
+   "name": "STRO-003",
+   "aliases": [],
+   "modality": "ADC",
+   "moa": "ROR1-targeted ADC",
+   "indications": [
+    "cancer"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Ipsen",
+   "source": "https://www.sutrobio.com/sutro-biopharma-announces-strategic-portfolio-review-resulting-in-the-prioritization-of-its-next-generation-adc-pipeline/"
+  }
+ ],
+ "notes": "Q3 2026 PR (Nov 12, 2026) is the primary source; STRO-006 first patient dosed Oct 2026; STRO-227 Phase 1 expected early 2027. Astellas programs described as clinical (stage recorded as Phase 1 by inference; not stated). VAX-24/VAX-31 listed as partnered; partner not named in chart. Luvelta deprioritized Mar 2025, seeking out-license (status=discontinued for internal development); STRO-003 Ipsen status from Mar 2025 release only - may be stale."
+}

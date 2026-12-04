@@ -1,0 +1,128 @@
+{
+ "ticker": "XLO",
+ "pipeline_url": "https://finviz.com/news/419918/xilio-therapeutics-reports-third-quarter-2026-financial-results-and-provides-pipeline-and-business-updates",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "XTX501",
+   "aliases": [],
+   "modality": "bispecific antibody fusion protein",
+   "moa": "PD-1 blockade plus tumor-activated masked alpha-optimized IL-2",
+   "indications": [
+    "metastatic NSCLC",
+    "advanced solid tumors"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419918/xilio-therapeutics-reports-third-quarter-2026-financial-results-and-provides-pipeline-and-business-updates"
+  },
+  {
+   "name": "XTX602",
+   "aliases": [
+    "CLDN18.2 masked T cell engager",
+    "XTX601 (earlier CLDN18.2 TCE naming)"
+   ],
+   "modality": "masked multi-specific T cell engager",
+   "moa": "Dual-masked CLDN18.2 x CD3 TCE with CD2 co-stimulation",
+   "indications": [
+    "gastric cancer",
+    "pancreatic cancer",
+    "esophageal cancer"
+   ],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419918/xilio-therapeutics-reports-third-quarter-2026-financial-results-and-provides-pipeline-and-business-updates"
+  },
+  {
+   "name": "XTX701",
+   "aliases": [
+    "PSMA/STEAP1 masked T cell engager"
+   ],
+   "modality": "masked multi-specific T cell engager",
+   "moa": "Masked PSMA x STEAP1 TCE with CD2 co-stimulation",
+   "indications": [
+    "metastatic castration-resistant prostate cancer"
+   ],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419918/xilio-therapeutics-reports-third-quarter-2026-financial-results-and-provides-pipeline-and-business-updates"
+  },
+  {
+   "name": "AbbVie masked T cell engager program",
+   "aliases": [],
+   "modality": "masked T cell engager",
+   "moa": "Tumor-activated masked TCE (target undisclosed)",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "AbbVie",
+   "source": "https://finviz.com/news/419918/xilio-therapeutics-reports-third-quarter-2026-financial-results-and-provides-pipeline-and-business-updates"
+  },
+  {
+   "name": "Efarindodekin alfa",
+   "aliases": [
+    "masked IL-12"
+   ],
+   "modality": "masked cytokine",
+   "moa": "Tumor-activated masked IL-12",
+   "indications": [
+    "advanced solid tumors"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Gilead",
+   "source": "https://finviz.com/news/419918/xilio-therapeutics-reports-third-quarter-2026-financial-results-and-provides-pipeline-and-business-updates"
+  },
+  {
+   "name": "Vilastobart",
+   "aliases": [],
+   "modality": "unknown",
+   "moa": "unknown (not described in sources fetched)",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://finviz.com/news/419918/xilio-therapeutics-reports-third-quarter-2026-financial-results-and-provides-pipeline-and-business-updates"
+  },
+  {
+   "name": "XTX202",
+   "aliases": [],
+   "modality": "unknown",
+   "moa": "unknown (not described in sources fetched)",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://lite.aol.com/tech/story/0022/20260323/9676136.htm"
+  },
+  {
+   "name": "Masked T cell engager platform (ATACR / SEECR formats)",
+   "aliases": [
+    "ATACR",
+    "SEECR"
+   ],
+   "modality": "protein engineering platform",
+   "moa": "Modular masking of CD3/antigen/co-stim domains, tumor-selective activation",
+   "indications": [
+    "solid tumors"
+   ],
+   "stage": "Preclinical",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://lite.aol.com/tech/story/0022/20260323/9676136.htm"
+  }
+ ],
+ "notes": "Input website xtalbio.com is wrong (Xilio is xiliotx.com). No official pipeline page fetched; based on Q3 2026 results PR (Nov 10, 2026) and FY2025 PR (Mar 23, 2026). Vilastobart (registry: Phase 2) and XTX202 appear only as declining R&D expense lines, no current development described (likely deprioritized; status unknown). XTX501 first patient dosed Oct 2026. 1-for-14 reverse split Mar 2026. Roche collaboration referenced only in risk factors."
+}

@@ -1,0 +1,41 @@
+{
+ "ticker": "BLTE",
+ "pipeline_url": "https://belitebio.com",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Tinlarebant",
+   "aliases": [
+    "LBS-008"
+   ],
+   "modality": "small molecule (oral)",
+   "moa": "Oral RBP4-derived agent reducing toxin accumulation in the eye",
+   "indications": [
+    "Stargardt disease (STGD1)",
+    "geographic atrophy (dry AMD)"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://belitebio.com"
+  },
+  {
+   "name": "LBS-009",
+   "aliases": [],
+   "modality": "unknown",
+   "moa": "Undisclosed; metabolic disease program",
+   "indications": [
+    "non-alcoholic fatty liver disease",
+    "type 2 diabetes"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://belitebio.com"
+  }
+ ],
+ "notes": "Pipeline from company homepage. News indicates NDA submission initiated for tinlarebant in STGD1 (Q1 2026) and China NMPA NDA with priority review; stage kept as company chart states (Phase 3). LBS-009 indication shown as 'non-fatty liver disease' on site (likely NAFLD)."
+}

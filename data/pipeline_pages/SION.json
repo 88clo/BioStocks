@@ -1,0 +1,67 @@
+{
+ "ticker": "SION",
+ "pipeline_url": "https://www.sionnatx.com/pipeline",
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "SION-451",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "CFTR NBD1 stabilizer",
+   "indications": [
+    "cystic fibrosis (F508del homozygous)"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.sionnatx.com/news-releases/news-release-details/sionna-therapeutics-reports-third-quarter-2026-financial-results"
+  },
+  {
+   "name": "SION-2222",
+   "aliases": [
+    "galicaftor"
+   ],
+   "modality": "small molecule",
+   "moa": "TMD1-directed CFTR corrector (combined with SION-451)",
+   "indications": [
+    "cystic fibrosis (F508del homozygous)"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.sionnatx.com/news-releases/news-release-details/sionna-therapeutics-reports-third-quarter-2026-financial-results"
+  },
+  {
+   "name": "SION-719",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "CFTR NBD1 stabilizer, add-on to Trikafta",
+   "indications": [
+    "cystic fibrosis"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "discontinued",
+   "partner": null,
+   "source": "https://investors.sionnatx.com/news-releases/news-release-details/sionna-therapeutics-reports-third-quarter-2026-financial-results"
+  },
+  {
+   "name": "SION-109",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "Complementary CFTR modulator",
+   "indications": [
+    "cystic fibrosis"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://investors.sionnatx.com/news-releases/news-release-details/sionna-therapeutics-reports-third-quarter-2026-financial-results"
+  }
+ ],
+ "notes": "Known pipeline page (sionnatx.com/pipeline) not fetched/verified; data from Q3 2026 PR (Nov 10, 2026). SION-451+SION-2222 combo Phase 1 HV complete; Phase 2 AscenSION CF to start Q1 2027. SION-719 Phase 2a PreciSION CF missed key activity endpoint and was deprioritized (marked discontinued). ~46% workforce reduction Sep 2026; cash runway into 2H 2029."
+}

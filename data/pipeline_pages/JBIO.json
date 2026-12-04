@@ -1,0 +1,64 @@
+{
+ "ticker": "JBIO",
+ "pipeline_url": "https://www.sec.gov/Archives/edgar/data/0001798749/000119312526459287/d157312dex991.htm",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "JADE101",
+   "aliases": [],
+   "modality": "monoclonal antibody (half-life extended, SC)",
+   "moa": "Anti-APRIL antibody",
+   "indications": [
+    "IgA nephropathy"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.sec.gov/Archives/edgar/data/0001798749/000119312526459287/d157312dex991.htm"
+  },
+  {
+   "name": "JADE201",
+   "aliases": [],
+   "modality": "monoclonal antibody (half-life extended, afucosylated)",
+   "moa": "Anti-BAFF-R B-cell depleting antibody",
+   "indications": [
+    "rheumatoid arthritis",
+    "autoimmune diseases"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.sec.gov/Archives/edgar/data/0001798749/000119312526459287/d157312dex991.htm"
+  },
+  {
+   "name": "JADE301",
+   "aliases": [],
+   "modality": "monoclonal antibody (half-life extended)",
+   "moa": "Anti-IFN-beta antibody",
+   "indications": [
+    "dermatomyositis"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.sec.gov/Archives/edgar/data/0001798749/000119312526459287/d157312dex991.htm"
+  },
+  {
+   "name": "JADE-003",
+   "aliases": [],
+   "modality": "antibody",
+   "moa": "undisclosed",
+   "indications": [],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://finviz.com/news/185491/jade-biosciences-announces-jade201-a-potentially-best-in-class-half-life-extended-afucosylated-anti-baff-receptor-monoclonal-antibody-in-development-for-autoimmune-diseases"
+  }
+ ],
+ "notes": "No official pipeline page fetched; based on Q3 2026 8-K PR (Nov 13, 2026). JADE101: Phase 2 JUNIPER enrolling, registrational Phase 3 EVERGREEN expected to start Q4 2026 (registry already lists Phase 3). JADE301 Phase 1 expected to start Q4 2026. Assets originate from Paragon Therapeutics licenses (Fairmount). JADE-003 undisclosed antibody discovery program seen only in Oct 2025 PR; not mentioned in Q3 2026 PR (status unknown)."
+}

@@ -1,0 +1,65 @@
+{
+ "ticker": "EPRX",
+ "pipeline_url": "https://www.eupraxiapharma.com/clinical-research/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "EP-104GI",
+   "aliases": [],
+   "modality": "extended-release microsphere formulation (Diffusphere)",
+   "moa": "Sustained local anti-inflammatory delivery to esophagus via endoscopic injection",
+   "indications": [
+    "Eosinophilic esophagitis"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.rttnews.com/3713130/eupraxia-reports-wider-q3-loss-phase-2b-eoe-trial-interim-results-expected-in-december.aspx"
+  },
+  {
+   "name": "EP-104IAR",
+   "aliases": [],
+   "modality": "extended-release corticosteroid microsphere (fluticasone propionate)",
+   "moa": "Intra-articular sustained-release corticosteroid",
+   "indications": [
+    "Knee osteoarthritis pain"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://investors.eupraxiapharma.com/news-releases/news-release-details/eupraxia-pharmaceuticals-reports-first-quarter-2026-financial"
+  },
+  {
+   "name": "Other long-acting formulations",
+   "aliases": [],
+   "modality": "Diffusphere extended-release formulations",
+   "moa": "Unspecified",
+   "indications": [
+    "Inflammatory joint conditions",
+    "Oncology",
+    "Additional GI indications"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.eupraxiapharma.com/news-releases/news-release-details/eupraxia-pharmaceuticals-reports-first-quarter-2026-financial"
+  },
+  {
+   "name": "Diffusphere",
+   "aliases": [],
+   "modality": "polymer microsphere drug delivery platform",
+   "moa": "Targeted extended-release local drug delivery",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.eupraxiapharma.com/news-releases/news-release-details/eupraxia-pharmaceuticals-reports-first-quarter-2026-financial"
+  }
+ ],
+ "notes": "Pipeline chart on clinical-research page is an image; not fully readable. EP-104GI RESOLVE Phase 2b portion (120 pts enrolled Oct 2026), interim analysis Dec 2026 (RTTNews, Nov 11, 2026); earlier Phase 1b/2a portion. EP-104IAR: Phase 2b SPRINGBOARD completed; company announced Phase 3 program initiation in Feb 2024 (https://www.newswire.ca/news-releases/eupraxia-pharmaceuticals-initiates-phase-3-development-program-for-ep-104iar-829649948.html) but Q1 2026 release describes no next step, so current status unknown."
+}

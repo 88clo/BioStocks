@@ -1,0 +1,143 @@
+{
+ "ticker": "IAM",
+ "pipeline_url": "https://www.iambic.ai/pipeline",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "IAM1363",
+   "aliases": [
+    "IAM-1363"
+   ],
+   "modality": "oral small molecule",
+   "moa": "Selective brain-penetrant HER2 TKI, sparing EGFR",
+   "indications": [
+    "HER2+ breast cancer",
+    "HER2+ gastroesophageal cancer",
+    "HER2-altered NSCLC",
+    "HER2-altered cancers"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.globenewswire.com/news-release/2026/11/16/3403472/0/en/index.html"
+  },
+  {
+   "name": "IAM217",
+   "aliases": [],
+   "modality": "oral small molecule",
+   "moa": "Brain-penetrant KIF18A inhibitor",
+   "indications": [
+    "triple-negative breast cancer",
+    "ovarian cancer",
+    "chromosomally unstable solid tumors"
+   ],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.globenewswire.com/news-release/2026/11/16/3403472/0/en/index.html"
+  },
+  {
+   "name": "IAM-C1",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "Selective dual CDK2/CDK4 inhibitor",
+   "indications": [
+    "HR+/HER2- breast cancer",
+    "CCNE1-amplified cancers"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.globenewswire.com/news-release/2026/11/16/3403472/0/en/index.html"
+  },
+  {
+   "name": "Wholly owned discovery programs",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "Hard-to-drug targets (undisclosed)",
+   "indications": [
+    "oncology",
+    "metabolic diseases",
+    "endocrine diseases",
+    "neurology",
+    "immunology and inflammation"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.globenewswire.com/news-release/2026/11/16/3403472/0/en/index.html"
+  },
+  {
+   "name": "AbbVie collaboration",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "AI-discovered small molecules (undisclosed targets)",
+   "indications": [
+    "immunology",
+    "neuroscience",
+    "oncology"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "AbbVie",
+   "source": "https://www.globenewswire.com/news-release/2026/11/16/3403472/0/en/index.html"
+  },
+  {
+   "name": "Bayer collaboration",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "Platform applied to hard-to-drug targets",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Bayer",
+   "source": "https://www.globenewswire.com/news-release/2026/11/16/3403472/0/en/index.html"
+  },
+  {
+   "name": "Takeda collaboration",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "AI-driven drug discovery (undisclosed)",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Takeda",
+   "source": "https://www.globenewswire.com/news-release/2026/11/16/3403472/0/en/index.html"
+  },
+  {
+   "name": "Enchant",
+   "aliases": [
+    "Enchant v3"
+   ],
+   "modality": "AI platform",
+   "moa": "Multimodal foundation model predicting preclinical/clinical endpoints",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.globenewswire.com/news-release/2026/11/16/3403472/0/en/index.html"
+  },
+  {
+   "name": "NeuralPLexer",
+   "aliases": [],
+   "modality": "AI platform",
+   "moa": "AI model providing protein-ligand structural insights",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.globenewswire.com/news-release/2026/11/16/3403472/0/en/index.html"
+  }
+ ],
+ "notes": "IPO'd on Nasdaq Oct 15, 2026 ($172.5M gross). Pipeline page plus Q3 2026 PR (Nov 16, 2026). IAM217: IND submitted Sep 30, 2026, FDA safe-to-proceed for Phase 1/2 (not yet dosed per PR; registry lists Phase 2). IAM1363 registrational trial in HER2+ breast cancer planned 2027. IAM-C1 IND expected Q4 2026. Other partners named without program detail: Lundbeck, Revolution Medicines, Jazz, NVIDIA, Lambda. Takeda/Bayer collaborations stage not stated."
+}

@@ -1,0 +1,77 @@
+{
+ "ticker": "TNYA",
+ "pipeline_url": "https://www.tenayatherapeutics.com/our-programs/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "TN-201",
+   "aliases": [],
+   "modality": "AAV gene therapy",
+   "moa": "Delivers functional MYBPC3 gene to restore MyBP-C protein",
+   "indications": [
+    "MYBPC3-associated hypertrophic cardiomyopathy"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.tenayatherapeutics.com/our-programs/"
+  },
+  {
+   "name": "TN-401",
+   "aliases": [],
+   "modality": "AAV9 gene therapy",
+   "moa": "Delivers functional PKP2 gene to restore plakophilin-2",
+   "indications": [
+    "PKP2-associated arrhythmogenic right ventricular cardiomyopathy"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/415877/tenaya-therapeutics-reports-third-quarter-2026-financial-results-and-provides-business-update"
+  },
+  {
+   "name": "TN-301",
+   "aliases": [],
+   "modality": "small molecule",
+   "moa": "Highly selective HDAC6 inhibitor",
+   "indications": [
+    "Heart failure with preserved ejection fraction"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.tenayatherapeutics.com/our-programs/"
+  },
+  {
+   "name": "Early-stage preclinical programs",
+   "aliases": [],
+   "modality": "gene addition, gene editing, gene silencing, cellular regeneration",
+   "moa": "Unspecified targets",
+   "indications": [
+    "Rare and prevalent heart diseases"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.tenayatherapeutics.com/our-programs/"
+  },
+  {
+   "name": "Precision Medicine platform",
+   "aliases": [],
+   "modality": "discovery platform",
+   "moa": "Target discovery platform (source of TN-301)",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.tenayatherapeutics.com/our-programs/"
+  }
+ ],
+ "notes": "TN-301 Phase 1 in healthy volunteers completed per programs page; Q3 2026 release (Nov 4, 2026) describes study-enabling work and plans a Phase 2 in 2H 2027. TN-401 RIDGE-1 Phase 1b/2, RMAT Sep 2026. TN-201 MyPEAK-1 Phase 1b/2, pivotal planning with FDA. Q3 2026 collaboration revenue $1.7M, counterparty unnamed."
+}

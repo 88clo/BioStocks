@@ -1,0 +1,86 @@
+{
+ "ticker": "TARA",
+ "pipeline_url": "https://protaratx.com/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "TARA-002",
+   "aliases": [
+    "OK-432 (same master cell bank)"
+   ],
+   "modality": "cell-based therapy (inactivated S. pyogenes)",
+   "moa": "Group A Streptococcus pyogenes-derived immunopotentiator",
+   "indications": [
+    "NMIBC CIS, BCG-unresponsive (ADVANCED-2 registrational cohort)",
+    "NMIBC CIS, BCG-naive (ADVANCED-2)"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/418330/protara-therapeutics-announces-third-quarter-2026-financial-results-and-provides-a-business-update"
+  },
+  {
+   "name": "TARA-002 (ADVANCED-3)",
+   "aliases": [
+    "ADV-3"
+   ],
+   "modality": "cell-based therapy",
+   "moa": "Group A Streptococcus pyogenes-derived immunopotentiator",
+   "indications": [
+    "High-grade high-risk NMIBC (BCG-naive and BCG-exposed)"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://protaratx.com/pipeline/"
+  },
+  {
+   "name": "TARA-002 systemic administration",
+   "aliases": [],
+   "modality": "cell-based therapy",
+   "moa": "Group A Streptococcus pyogenes-derived immunopotentiator, systemic",
+   "indications": [
+    "High-risk NMIBC"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://protaratx.com/pipeline/"
+  },
+  {
+   "name": "TARA-002 (STARBORN-1)",
+   "aliases": [],
+   "modality": "cell-based therapy",
+   "moa": "Group A Streptococcus pyogenes-derived immunopotentiator, intralesional sclerosant",
+   "indications": [
+    "Lymphatic malformations (pediatric macrocystic/mixed)"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/418330/protara-therapeutics-announces-third-quarter-2026-financial-results-and-provides-a-business-update"
+  },
+  {
+   "name": "IV Choline Chloride",
+   "aliases": [
+    "Choline Chloride for Injection"
+   ],
+   "modality": "small molecule (IV phospholipid substrate replacement)",
+   "moa": "Choline replacement for choline deficiency",
+   "indications": [
+    "Intestinal failure on parenteral support with choline deficiency"
+   ],
+   "stage": "Phase 2/3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/418330/protara-therapeutics-announces-third-quarter-2026-financial-results-and-provides-a-business-update"
+  }
+ ],
+ "notes": "Pipeline page lists programs but stages not readable in text; stages from Q3 2026 release (Nov 6, 2026). ADVANCED-3 being redesigned as multi-cohort open-label study. STARBORN-1 registrational (Breakthrough designation), rolling BLA expected 2H 2027. THRIVE-3 is seamless Phase 2b/3; Phase 2b enrollment complete. Novex Innovations is manufacturer (Protara acquiring TARA-002 manufacturing assets), not a development partner."
+}

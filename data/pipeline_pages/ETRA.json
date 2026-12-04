@@ -1,0 +1,55 @@
+{
+ "ticker": "ETRA",
+ "pipeline_url": null,
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Ipsoprubart",
+   "aliases": [
+    "ELA026"
+   ],
+   "modality": "monoclonal antibody",
+   "moa": "Pan-SIRP antibody depleting SIRP+ myeloid cells and SIRPγ+ T cells",
+   "indications": [
+    "secondary hemophagocytic lymphohistiocytosis (sHLH)"
+   ],
+   "stage": "Phase 2/3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/422054/electra-therapeutics-reports-third-quarter-2026-financial-results-and-recent-portfolio-highlights"
+  },
+  {
+   "name": "Ipsoprubart (T/NK malignancies)",
+   "aliases": [
+    "ELA026"
+   ],
+   "modality": "monoclonal antibody",
+   "moa": "Pan-SIRP depleting antibody",
+   "indications": [
+    "relapsed/refractory T/NK cell malignancies"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/422054/electra-therapeutics-reports-third-quarter-2026-financial-results-and-recent-portfolio-highlights"
+  },
+  {
+   "name": "ELA822",
+   "aliases": [],
+   "modality": "monoclonal antibody",
+   "moa": "SIRPγ-specific antibody depleting activated pathogenic T cells",
+   "indications": [
+    "chronic T cell-mediated immune and inflammatory diseases"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/422054/electra-therapeutics-reports-third-quarter-2026-financial-results-and-recent-portfolio-highlights"
+  }
+ ],
+ "notes": "Recent IPO (Sep 2026). No official pipeline page found in search; data from Q3 2026 PR (Nov 12, 2026). sHLH program is global registrational SURPASS Phase 2/3. ELA822 Phase 1 healthy volunteers started Sep 2026; first-in-disease trial planned mid-2027."
+}

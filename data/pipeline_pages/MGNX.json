@@ -1,0 +1,209 @@
+{
+ "ticker": "MGNX",
+ "pipeline_url": "https://macrogenics.com/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "MGC026",
+   "aliases": [],
+   "modality": "Antibody-drug conjugate",
+   "moa": "B7-H3 ADC with TOP1 inhibitor payload",
+   "indications": [
+    "Solid tumors",
+    "SCCHN"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.morningstar.com/news/globe-newswire/9876828/macrogenics-reports-third-quarter-2026-financial-results-and-highlights-recent-corporate-progress"
+  },
+  {
+   "name": "MGC028",
+   "aliases": [],
+   "modality": "Antibody-drug conjugate",
+   "moa": "ADAM9 ADC with TOP1 inhibitor payload",
+   "indications": [
+    "Solid tumors"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.morningstar.com/news/globe-newswire/9876828/macrogenics-reports-third-quarter-2026-financial-results-and-highlights-recent-corporate-progress"
+  },
+  {
+   "name": "MGC030",
+   "aliases": [],
+   "modality": "Antibody-drug conjugate",
+   "moa": "Undisclosed-target ADC with TOP1 inhibitor payload",
+   "indications": [
+    "Urothelial",
+    "Colorectal",
+    "Gastric/GEJ",
+    "Esophageal",
+    "Pancreatic cancer"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.morningstar.com/news/globe-newswire/9876828/macrogenics-reports-third-quarter-2026-financial-results-and-highlights-recent-corporate-progress"
+  },
+  {
+   "name": "Lorigerlimab",
+   "aliases": [
+    "MGD019"
+   ],
+   "modality": "Bispecific DART antibody",
+   "moa": "PD-1 x CTLA-4 bispecific checkpoint inhibitor",
+   "indications": [
+    "Platinum-resistant ovarian cancer",
+    "Clear cell gynecologic cancer"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.morningstar.com/news/globe-newswire/9876828/macrogenics-reports-third-quarter-2026-financial-results-and-highlights-recent-corporate-progress"
+  },
+  {
+   "name": "MGD024",
+   "aliases": [],
+   "modality": "Bispecific DART T-cell engager",
+   "moa": "CD123 x CD3 T-cell engager",
+   "indications": [
+    "CD123+ hematologic malignancies"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Gilead (exclusive option)",
+   "source": "https://macrogenics.com/pipeline/"
+  },
+  {
+   "name": "Gilead bispecific (undisclosed, TRIDENT)",
+   "aliases": [],
+   "modality": "Trispecific/bispecific TRIDENT antibody",
+   "moa": "Undisclosed target",
+   "indications": [
+    "Solid tumors"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Gilead",
+   "source": "https://macrogenics.com/pipeline/"
+  },
+  {
+   "name": "Gilead bispecific (undisclosed, DART T-cell engager)",
+   "aliases": [],
+   "modality": "Bispecific DART T-cell engager",
+   "moa": "Undisclosed target T-cell engager",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Gilead",
+   "source": "https://macrogenics.com/pipeline/"
+  },
+  {
+   "name": "MGD032",
+   "aliases": [],
+   "modality": "T-cell engager",
+   "moa": "Next-generation T-cell engager, undisclosed target",
+   "indications": [],
+   "stage": "IND-enabling",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.morningstar.com/news/globe-newswire/9876828/macrogenics-reports-third-quarter-2026-financial-results-and-highlights-recent-corporate-progress"
+  },
+  {
+   "name": "Next-gen T-cell engager and ADC platforms (unnamed preclinical programs)",
+   "aliases": [],
+   "modality": "T-cell engagers / ADCs",
+   "moa": "Proprietary platforms for next-gen TCEs and ADCs",
+   "indications": [],
+   "stage": "Preclinical",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.morningstar.com/news/globe-newswire/9876828/macrogenics-reports-third-quarter-2026-financial-results-and-highlights-recent-corporate-progress"
+  },
+  {
+   "name": "DART platform",
+   "aliases": [],
+   "modality": "Bispecific antibody platform",
+   "moa": "Dual-affinity re-targeting bispecific format",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://macrogenics.com/pipeline/"
+  },
+  {
+   "name": "TRIDENT platform",
+   "aliases": [],
+   "modality": "Multispecific antibody platform",
+   "moa": "Trivalent multispecific antibody format",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://macrogenics.com/pipeline/"
+  },
+  {
+   "name": "Vobramitamab duocarmazine",
+   "aliases": [],
+   "modality": "Antibody-drug conjugate",
+   "moa": "unknown (mentioned only re lower R&D costs)",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.morningstar.com/news/globe-newswire/9876828/macrogenics-reports-third-quarter-2026-financial-results-and-highlights-recent-corporate-progress"
+  },
+  {
+   "name": "ZYNYZ",
+   "aliases": [],
+   "modality": "unknown",
+   "moa": "Royalty asset licensed to Incyte",
+   "indications": [],
+   "stage": "Approved",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "Incyte",
+   "source": "https://macrogenics.com/pipeline/"
+  },
+  {
+   "name": "MARGENZA",
+   "aliases": [],
+   "modality": "unknown",
+   "moa": "Product sold to TerSera",
+   "indications": [],
+   "stage": "Approved",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "TerSera (sold)",
+   "source": "https://macrogenics.com/pipeline/"
+  },
+  {
+   "name": "TZIELD",
+   "aliases": [],
+   "modality": "unknown",
+   "moa": "Product sold to Provention Bio (now Sanofi)",
+   "indications": [],
+   "stage": "Approved",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "Sanofi (via Provention Bio; sold)",
+   "source": "https://macrogenics.com/pipeline/"
+  }
+ ],
+ "notes": "Pipeline page lists 7 programs but phase columns did not render; stages taken from Q3 2026 earnings release (Nov 12, 2026). Gilead exercised option on a bispecific program (Aug 2026). MGC026 strategy under review (competitive landscape/collaboration). CDMO manufacturing sold to Bora in Q3 2026. Vobramitamab duocarmazine mentioned only as reduced R&D cost, status unclear. ZYNYZ/MARGENZA/TZIELD are royalty/sold assets, not active pipeline. MGA271 and margetuximab registry entries not seen as active programs in sources."
+}

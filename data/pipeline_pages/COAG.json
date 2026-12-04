@@ -1,0 +1,71 @@
+{
+ "ticker": "COAG",
+ "pipeline_url": null,
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Sutacimig",
+   "aliases": [
+    "HMB-001"
+   ],
+   "modality": "bispecific antibody",
+   "moa": "Bispecific binding FVIIa and TLT-1 on platelets, amplifies thrombin generation",
+   "indications": [
+    "Glanzmann thrombasthenia"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419865/hemab-therapeutics-reports-third-quarter-2026-financial-results-and-provides-corporate-update"
+  },
+  {
+   "name": "Sutacimig",
+   "aliases": [
+    "HMB-001"
+   ],
+   "modality": "bispecific antibody",
+   "moa": "Bispecific binding FVIIa and TLT-1 on platelets, amplifies thrombin generation",
+   "indications": [
+    "Factor VII deficiency"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419865/hemab-therapeutics-reports-third-quarter-2026-financial-results-and-provides-corporate-update"
+  },
+  {
+   "name": "HMB-002",
+   "aliases": [],
+   "modality": "monovalent antibody",
+   "moa": "Binds VWF C-terminal CK domain, shields from degradation",
+   "indications": [
+    "Von Willebrand disease"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419865/hemab-therapeutics-reports-third-quarter-2026-financial-results-and-provides-corporate-update"
+  },
+  {
+   "name": "HMB-003",
+   "aliases": [],
+   "modality": "fatty-acid-conjugated peptide",
+   "moa": "Long-acting direct plasmin inhibitor blocking fibrinolysis",
+   "indications": [
+    "Heavy menstrual bleeding",
+    "Hereditary hemorrhagic telangiectasia",
+    "Peri-operative bleeding"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/419865/hemab-therapeutics-reports-third-quarter-2026-financial-results-and-provides-corporate-update"
+  }
+ ],
+ "notes": "Official pipeline page not found in search results; used Q3 2026 release (Nov 10, 2026) and Q2 2026 8-K EX-99.1 (https://sec.gov/Archives/edgar/data/2114044/000119312526343421/d180684dex991.htm). Sutacimig Phase 3 SOLARA in GT initiated (run-in Q4 2026); FVIID Phase 2b. HMB-003 first participant dosed Sep 2026 (healthy volunteers); HHT and peri-operative bleeding are future indications without stage. No discovery/platform programs disclosed."
+}

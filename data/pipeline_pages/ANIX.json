@@ -1,0 +1,43 @@
+{
+ "ticker": "ANIX",
+ "pipeline_url": "https://anixa.com/pipeline",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Lira-cel",
+   "aliases": [
+    "liraltagene autoleucel",
+    "FSHR CAR-T"
+   ],
+   "modality": "CAR-T cell therapy",
+   "moa": "CAR-T targeting follicle stimulating hormone receptor (FSHR)",
+   "indications": [
+    "recurrent ovarian cancer"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": "Moffitt Cancer Center; The Wistar Institute",
+   "source": "https://anixa.com/pipeline"
+  },
+  {
+   "name": "Breast cancer vaccine",
+   "aliases": [
+    "alpha-lactalbumin vaccine"
+   ],
+   "modality": "vaccine",
+   "moa": "Immunization against alpha-lactalbumin",
+   "indications": [
+    "breast cancer",
+    "triple-negative breast cancer"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": "Cleveland Clinic; US Department of Defense",
+   "source": "https://anixa.com/pipeline"
+  }
+ ],
+ "notes": "Pipeline page lists only two programs. Breast cancer vaccine Phase 1 complete; neoadjuvant Phase 2 in preparation (IND transferred from Cleveland Clinic). Lira-cel Phase 1 dose escalation ongoing."
+}

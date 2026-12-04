@@ -1,0 +1,158 @@
+{
+ "ticker": "IPHA",
+ "pipeline_url": "https://s28.q4cdn.com/864950573/files/doc_presentation/2026/11/Innate-Corporate-Deck-November-2026.pdf",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Lacutamab",
+   "aliases": [],
+   "modality": "Monoclonal antibody",
+   "moa": "Cytotoxic anti-KIR3DL2 antibody",
+   "indications": [
+    "Sezary syndrome",
+    "Mycosis fungoides (CTCL)",
+    "Peripheral T-cell lymphoma"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Sobi",
+   "source": "https://s28.q4cdn.com/864950573/files/doc_presentation/2026/11/Innate-Corporate-Deck-November-2026.pdf"
+  },
+  {
+   "name": "Monalizumab",
+   "aliases": [],
+   "modality": "Monoclonal antibody",
+   "moa": "Anti-NKG2A checkpoint inhibitor, combined with durvalumab",
+   "indications": [
+    "Unresectable stage III NSCLC"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "partnered",
+   "partner": "AstraZeneca",
+   "source": "https://s28.q4cdn.com/864950573/files/doc_presentation/2026/11/Innate-Corporate-Deck-November-2026.pdf"
+  },
+  {
+   "name": "IPH4502",
+   "aliases": [],
+   "modality": "Antibody-drug conjugate",
+   "moa": "Nectin-4 ADC, DAR8 exatecan (TOP1i) payload",
+   "indications": [
+    "Solid tumors",
+    "Urothelial cancer (post-EV)",
+    "NSCLC",
+    "HNSCC"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://s28.q4cdn.com/864950573/files/doc_presentation/2026/11/Innate-Corporate-Deck-November-2026.pdf"
+  },
+  {
+   "name": "Preclinical ADC pipeline",
+   "aliases": [],
+   "modality": "Antibody-drug conjugate",
+   "moa": "Bispecific and dual-payload ADCs on proprietary linker technology",
+   "indications": [
+    "Solid tumors"
+   ],
+   "stage": "Preclinical",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://s28.q4cdn.com/864950573/files/doc_presentation/2026/11/Innate-Corporate-Deck-November-2026.pdf"
+  },
+  {
+   "name": "IPH5201",
+   "aliases": [],
+   "modality": "Monoclonal antibody",
+   "moa": "Anti-CD39 antibody",
+   "indications": [
+    "Neoadjuvant NSCLC"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "partnered",
+   "partner": "AstraZeneca",
+   "source": "https://www.biospace.com/press-releases/innate-pharma-reports-full-year-2025-financial-results-and-business-update"
+  },
+  {
+   "name": "IPH5301",
+   "aliases": [],
+   "modality": "Monoclonal antibody",
+   "moa": "Anti-CD73 antibody",
+   "indications": [
+    "Cancer (CHANCES trial)"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": "Institut Paoli-Calmettes (investigator-sponsored)",
+   "source": "https://www.biospace.com/press-releases/innate-pharma-reports-full-year-2025-financial-results-and-business-update"
+  },
+  {
+   "name": "IPH6501",
+   "aliases": [],
+   "modality": "Multispecific NK cell engager (ANKET)",
+   "moa": "Anti-CD20 tetraspecific NK cell engager with IL-2 variant",
+   "indications": [
+    "B-cell non-Hodgkin lymphoma"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "discontinued",
+   "partner": null,
+   "source": "https://www.fiercebiotech.com/biotech/innate-ends-work-nk-cell-engager-phase-12-trial-part-ongoing-pipeline-refocus"
+  },
+  {
+   "name": "IPH6101",
+   "aliases": [
+    "SAR443579",
+    "SAR'579"
+   ],
+   "modality": "Multispecific NK cell engager (ANKET)",
+   "moa": "Anti-CD123 trifunctional NK cell engager",
+   "indications": [
+    "Hematologic malignancies"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.biospace.com/press-releases/innate-pharma-reports-full-year-2025-financial-results-and-business-update"
+  },
+  {
+   "name": "IPH6401",
+   "aliases": [
+    "SAR445514",
+    "SAR'514"
+   ],
+   "modality": "Multispecific NK cell engager (ANKET)",
+   "moa": "Anti-BCMA trifunctional NK cell engager",
+   "indications": [
+    "Hematologic malignancies"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Sanofi (deprioritized)",
+   "source": "https://www.biospace.com/press-releases/innate-pharma-reports-full-year-2025-financial-results-and-business-update"
+  },
+  {
+   "name": "ANKET",
+   "aliases": [],
+   "modality": "Multispecific NK cell engager platform",
+   "moa": "Antibody-based NK cell engager technology",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.biospace.com/press-releases/innate-pharma-reports-full-year-2025-financial-results-and-business-update"
+  }
+ ],
+ "notes": "Primary source: Innate Corporate Deck Nov 2026, which shows a reshaped company focused on 3 clinical assets (lacutamab licensed to Sobi effective Sep 2026; monalizumab with AZ, PACIFIC-9 readout H1 2027; IPH4502 wholly owned) plus a preclinical ADC pipeline. IPH5201, IPH5301, IPH6101, IPH6401 and IPH6501 come from the FY2025 release (Mar 2026) and the Fierce article; they are not on the Nov 2026 deck overview, so their current status may have changed. IPH6501 was discontinued after dose escalation. IPH6101 rights returned by Sanofi in 2025; IPH6401 deprioritized by Sanofi, which keeps the rights."
+}

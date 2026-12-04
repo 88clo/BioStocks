@@ -1,0 +1,118 @@
+{
+ "ticker": "NBTX",
+ "pipeline_url": "https://nanobiotix.com/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "JNJ-1900 (NBTXR3) - NANORAY-312",
+   "aliases": [
+    "NBTXR3",
+    "JNJ-1900",
+    "RT-R3"
+   ],
+   "modality": "radioenhancer nanoparticle (hafnium oxide)",
+   "moa": "Intratumoral hafnium oxide nanoparticle amplifying radiotherapy dose locally",
+   "indications": [
+    "locally advanced head and neck cancer (platinum-ineligible)"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Johnson & Johnson (Janssen)",
+   "source": "https://mfn.se/all/a/nanobiotix/nanobiotix-provides-first-half-2026-operational-and-financial-update-8e2b4a94"
+  },
+  {
+   "name": "JNJ-1900 (NBTXR3) - LUMIRAY",
+   "aliases": [
+    "NBTXR3"
+   ],
+   "modality": "radioenhancer nanoparticle (hafnium oxide)",
+   "moa": "Radiotherapy-activated hafnium oxide nanoparticle",
+   "indications": [
+    "locally advanced head and neck cancer"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Johnson & Johnson (Janssen)",
+   "source": "https://mfn.se/all/a/nanobiotix/nanobiotix-provides-first-half-2026-operational-and-financial-update-8e2b4a94"
+  },
+  {
+   "name": "JNJ-1900 (NBTXR3) - CONVERGE",
+   "aliases": [
+    "NBTXR3"
+   ],
+   "modality": "radioenhancer nanoparticle (hafnium oxide)",
+   "moa": "Radiotherapy-activated hafnium oxide nanoparticle",
+   "indications": [
+    "stage III unresectable NSCLC"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Johnson & Johnson (Janssen)",
+   "source": "https://mfn.se/all/a/nanobiotix/nanobiotix-provides-first-half-2026-operational-and-financial-update-8e2b4a94"
+  },
+  {
+   "name": "NBTXR3 - MD Anderson investigator studies",
+   "aliases": [
+    "MDA-0123",
+    "MDA-0541",
+    "MDA-0618",
+    "MDA-1001",
+    "MDA-0122"
+   ],
+   "modality": "radioenhancer nanoparticle (hafnium oxide)",
+   "moa": "Radiotherapy-activated nanoparticle, alone or with anti-PD-1/chemo",
+   "indications": [
+    "recurrent NSCLC (re-irradiation)",
+    "R/M head and neck cancer",
+    "advanced solid tumors",
+    "pancreatic cancer",
+    "esophageal cancer"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": "MD Anderson Cancer Center",
+   "source": "https://nanobiotix.com/pipeline/"
+  },
+  {
+   "name": "NBTXR3 - Study 1100 (with anti-PD-1)",
+   "aliases": [
+    "Study 1100"
+   ],
+   "modality": "radioenhancer nanoparticle (hafnium oxide)",
+   "moa": "Radiotherapy-activated nanoparticle followed by anti-PD-1",
+   "indications": [
+    "R/M head and neck cancer (IO-naive and IO-resistant)",
+    "IO-resistant solid tumors"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://nanobiotix.com/pipeline/"
+  },
+  {
+   "name": "Nanoprimer (Curadigm)",
+   "aliases": [
+    "Curadigm Nanoprimer"
+   ],
+   "modality": "lipid nanoparticle platform",
+   "moa": "Transiently occupies liver clearance pathways to boost co-administered drug bioavailability",
+   "indications": [
+    "RNA/peptide vaccines",
+    "oncolytic viruses",
+    "LNP-DNA delivery"
+   ],
+   "stage": "Preclinical",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.biospace.com/press-releases/nanobiotix-announces-curadigm-nanoprimer-platform-advancements-with-updated-plans-for-internal-pipeline-development-and-external-collaborations"
+  }
+ ],
+ "notes": "NBTXR3 is worldwide-licensed to Janssen/J&J (2023) and now named JNJ-1900; NANORAY-312 sponsorship transferred to J&J in H1 2025. Pipeline web page appears stale (milestones dated 2024-2025, phase markers not readable); stages taken from H1 2026 update (Sep 24, 2026). Completed studies (Act.In.Sarc STS, rectal 1001, H&N 1002, liver 103) omitted as programs. H1 2026 PR mentions three patent platforms (oncology, bioavailability, CNS) without CNS program details. Study 1100 and grouped MD Anderson studies: phase not legible on page (stage unknown); H1 2026 PR states the MDA re-irradiation NSCLC study is Phase 1 with dose escalation/expansion completed."
+}

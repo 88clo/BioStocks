@@ -1,0 +1,83 @@
+{
+ "ticker": "CAPR",
+ "pipeline_url": "https://www.capricor.com/pipeline",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Deramiocel",
+   "aliases": [
+    "CAP-1002"
+   ],
+   "modality": "allogeneic cardiosphere-derived cell therapy",
+   "moa": "Allogeneic cardiosphere-derived cells",
+   "indications": [
+    "Duchenne muscular dystrophy (incl. cardiomyopathy, upper limb impairment)"
+   ],
+   "stage": "Filed",
+   "platform": false,
+   "status": "active",
+   "partner": "Nippon Shinyaku / NS Pharma (US distribution; in contractual dispute)",
+   "source": "https://www.cgtlive.com/view/fda-issues-second-complete-response-letter-deramiocel-dmd"
+  },
+  {
+   "name": "Deramiocel",
+   "aliases": [
+    "CAP-1002"
+   ],
+   "modality": "allogeneic cardiosphere-derived cell therapy",
+   "moa": "Allogeneic cardiosphere-derived cells",
+   "indications": [
+    "Becker muscular dystrophy"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.capricor.com/pipeline"
+  },
+  {
+   "name": "StealthX exosome-based vaccine",
+   "aliases": [],
+   "modality": "exosome-based vaccine",
+   "moa": "Engineered exosome vaccine",
+   "indications": [
+    "SARS-CoV-2"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.capricor.com/pipeline"
+  },
+  {
+   "name": "StealthX therapeutic exosomes",
+   "aliases": [
+    "StealthX platform"
+   ],
+   "modality": "engineered exosome platform",
+   "moa": "Exosome delivery of oligonucleotides, proteins, small molecules",
+   "indications": [],
+   "stage": "Preclinical",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.capricor.com/investors/news-events/press-releases/detail/359/capricor-therapeutics-reports-third-quarter-2026-financial"
+  },
+  {
+   "name": "CDC-Exosomes",
+   "aliases": [],
+   "modality": "CDC-derived exosomes",
+   "moa": "Exosomes derived from cardiosphere-derived cells",
+   "indications": [
+    "Duchenne muscular dystrophy"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.capricor.com/pipeline"
+  }
+ ],
+ "notes": "Deramiocel DMD BLA received a second Complete Response Letter ~Nov 20-22, 2026 (PDUFA Nov 22, 2026) citing insufficient evidence of effectiveness; stage kept as 'Filed' pending company's next steps; EU/Japan regulatory engagement started. Pipeline page still shows Phase 3 (HOPE-3). Q3 2026 release (Nov 10, 2026): StealthX platform slowed to prioritize deramiocel; vaccine program not mentioned (status unknown). NS Pharma distribution relationship in arbitration (expected mid-2027)."
+}

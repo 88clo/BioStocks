@@ -1,0 +1,168 @@
+{
+ "ticker": "ALEC",
+ "pipeline_url": "https://alector.com/?p=11",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "AL137",
+   "aliases": [],
+   "modality": "antibody with ABC brain shuttle",
+   "moa": "Anti-amyloid beta antibody with blood-brain barrier carrier",
+   "indications": [
+    "Alzheimer's disease"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://alector.com/?p=11"
+  },
+  {
+   "name": "AL164",
+   "aliases": [
+    "AL064"
+   ],
+   "modality": "siRNA with ABC",
+   "moa": "Anti-tau siRNA delivered via Alector Brain Carrier",
+   "indications": [
+    "Alzheimer's disease",
+    "Tauopathies"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://alector.com/?p=11"
+  },
+  {
+   "name": "AL050",
+   "aliases": [],
+   "modality": "enzyme replacement therapy with ABC",
+   "moa": "Brain-penetrant GCase enzyme replacement",
+   "indications": [
+    "Parkinson's disease",
+    "Gaucher disease",
+    "Lewy body dementia"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "Genentech",
+   "source": "https://alector.com/?p=11"
+  },
+  {
+   "name": "ADP062",
+   "aliases": [
+    "AL062"
+   ],
+   "modality": "siRNA",
+   "moa": "Anti-alpha-synuclein siRNA",
+   "indications": [
+    "Parkinson's disease"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://alector.com/?p=11"
+  },
+  {
+   "name": "ADP065",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "Anti-NLRP3 siRNA",
+   "indications": [
+    "Alzheimer's disease",
+    "Parkinson's disease"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://alector.com/?p=11"
+  },
+  {
+   "name": "Alector Brain Carrier",
+   "aliases": [
+    "ABC"
+   ],
+   "modality": "blood-brain barrier delivery platform",
+   "moa": "Shuttle for brain delivery of antibodies, enzymes, siRNA",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://alector.com/?p=11"
+  },
+  {
+   "name": "Latozinemab",
+   "aliases": [
+    "AL001"
+   ],
+   "modality": "antibody",
+   "moa": "",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "discontinued",
+   "partner": null,
+   "source": "https://www.panabee.com/news/alector-earnings-q3-2026"
+  },
+  {
+   "name": "Nivisnebart",
+   "aliases": [
+    "AL101",
+    "GSK4527226"
+   ],
+   "modality": "antibody",
+   "moa": "",
+   "indications": [
+    "Early Alzheimer's disease"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "discontinued",
+   "partner": "GSK",
+   "source": "https://www.barchart.com/story/news/1599373/alector-to-discontinue-phase-2-progress-ad-trial-of-nivisnebart-al101-gsk4527226-in-early-alzheimers-disease-following-interim-futility-analysis"
+  },
+  {
+   "name": "AL002",
+   "aliases": [],
+   "modality": "",
+   "moa": "",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "discontinued",
+   "partner": null,
+   "source": "https://www.panabee.com/news/alector-earnings-q3-2026"
+  },
+  {
+   "name": "AL003",
+   "aliases": [],
+   "modality": "",
+   "moa": "",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "discontinued",
+   "partner": null,
+   "source": "https://www.panabee.com/news/alector-earnings-q3-2026"
+  },
+  {
+   "name": "AL044",
+   "aliases": [],
+   "modality": "",
+   "moa": "",
+   "indications": [],
+   "stage": "unknown",
+   "platform": false,
+   "status": "discontinued",
+   "partner": null,
+   "source": "https://www.panabee.com/news/alector-earnings-q3-2026"
+  }
+ ],
+ "notes": "Company pivoted to a pure-play preclinical ABC platform model (Q3 2026, per Panabee AI-generated summary dated Nov 5, 2026); all legacy clinical programs (latozinemab/AL001, nivisnebart/AL101, AL002, AL003, AL044) discontinued. AL137 first-in-human targeted Apr 2027; AL164 and AL062 clinical studies targeted Q2 2028. 'Research pipeline' items (ADP062, ADP065) mapped to Discovery. Pipeline URL is alector.com/?p=11 (likely resolves to alector.com/pipeline). Spur Therapeutics has milestone/royalty obligations related to AL050 per Panabee."
+}

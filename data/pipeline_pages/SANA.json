@@ -1,0 +1,90 @@
+{
+ "ticker": "SANA",
+ "pipeline_url": "https://sana.com/our-pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "UP421",
+   "aliases": [],
+   "modality": "cell therapy (hypoimmune primary islet cells)",
+   "moa": "HIP-modified allogeneic primary islets evading immune rejection without immunosuppression",
+   "indications": [
+    "type 1 diabetes"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": "Uppsala University Hospital (investigator-sponsored)",
+   "source": "https://sana.com/our-pipeline/"
+  },
+  {
+   "name": "SC451",
+   "aliases": [],
+   "modality": "cell therapy (iPSC-derived islet cells)",
+   "moa": "HIP-modified stem cell-derived islets, no immunosuppression needed",
+   "indications": [
+    "type 1 diabetes"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": "Mayo Clinic (collaboration)",
+   "source": "https://sana.com/our-pipeline/"
+  },
+  {
+   "name": "SG293",
+   "aliases": [],
+   "modality": "in vivo CAR-T (fusosome)",
+   "moa": "CD8-targeted fusosome generating CD19 CAR T cells in vivo",
+   "indications": [
+    "non-Hodgkin lymphoma",
+    "B cell-mediated autoimmune diseases"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://sana.com/our-pipeline/"
+  },
+  {
+   "name": "SG227",
+   "aliases": [],
+   "modality": "in vivo CAR-T (fusosome)",
+   "moa": "CD8-targeted fusosome generating BCMA CAR T cells in vivo",
+   "indications": [
+    "multiple myeloma"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://sana.com/our-pipeline/"
+  },
+  {
+   "name": "Hypoimmune (HIP) platform",
+   "aliases": [],
+   "modality": "platform (gene-edited cells)",
+   "moa": "Gene edits enabling allogeneic cells to evade immune detection",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/417700/sana-biotechnology-reports-third-quarter-2026-financial-results-and-business-updates"
+  },
+  {
+   "name": "Fusogen / fusosome platform",
+   "aliases": [],
+   "modality": "platform (in vivo delivery)",
+   "moa": "Targeted fusosomes delivering genetic payloads to specific cells in vivo",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/417700/sana-biotechnology-reports-third-quarter-2026-financial-results-and-business-updates"
+  }
+ ],
+ "notes": "Pipeline page plus Q3 2026 PR (Nov 5, 2026). SC451 IND/Phase 1/2 start expected as early as 2026; SG293 clinic 1Q 2027. UP421 is an investigator-sponsored first-in-human study (stage recorded as Phase 1; page says 'clinical'). Allogeneic CAR-T programs suspended (unnamed in source); SC291 from registry not listed in current sources."
+}
