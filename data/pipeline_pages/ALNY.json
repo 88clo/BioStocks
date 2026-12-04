@@ -1,0 +1,470 @@
+{
+ "ticker": "ALNY",
+ "pipeline_url": "https://www.alnylam.com/alnylam-rnai-pipeline",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "Patisiran",
+   "aliases": [
+    "ONPATTRO"
+   ],
+   "modality": "siRNA",
+   "moa": "TTR silencing siRNA",
+   "indications": [
+    "hATTR amyloidosis polyneuropathy"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "Vutrisiran",
+   "aliases": [
+    "AMVUTTRA"
+   ],
+   "modality": "siRNA",
+   "moa": "TTR silencing siRNA",
+   "indications": [
+    "ATTR cardiomyopathy",
+    "hATTR polyneuropathy"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "Nucresiran",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "TTR silencing siRNA",
+   "indications": [
+    "ATTR cardiomyopathy",
+    "hATTR polyneuropathy"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.alnylam.com/sites/default/files/pdfs/alnylam-q1-2026-earnings-presentation.pdf"
+  },
+  {
+   "name": "Inclisiran",
+   "aliases": [
+    "Leqvio"
+   ],
+   "modality": "siRNA",
+   "moa": "PCSK9 silencing siRNA",
+   "indications": [
+    "Hypercholesterolemia"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "Zilebesiran",
+   "aliases": [
+    "ALN-AGT01",
+    "REVERSIR"
+   ],
+   "modality": "siRNA",
+   "moa": "Angiotensinogen (AGT) silencing siRNA",
+   "indications": [
+    "Hypertension"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Roche (Alnylam-led, US profit split)",
+   "source": "https://investors.alnylam.com/sites/default/files/pdfs/alnylam-q1-2026-earnings-presentation.pdf"
+  },
+  {
+   "name": "ALN-4324",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "GRB14 silencing siRNA",
+   "indications": [
+    "Type 2 diabetes"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.alnylam.com/sites/default/files/pdfs/alnylam-q1-2026-earnings-presentation.pdf"
+  },
+  {
+   "name": "Rapirosiran",
+   "aliases": [
+    "ALN-HSD"
+   ],
+   "modality": "siRNA",
+   "moa": "HSD17B13 silencing siRNA",
+   "indications": [
+    "MASH"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-PNP",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "PNPLA3 silencing siRNA",
+   "indications": [
+    "MASH"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-CIDEB",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "CIDEB silencing siRNA",
+   "indications": [
+    "MASH"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-ANG3",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "ANGPTL3 silencing siRNA",
+   "indications": [
+    "Diabetic kidney disease"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-2232",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "ACVR1C silencing siRNA",
+   "indications": [
+    "Obesity"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.alnylam.com/sites/default/files/pdfs/alnylam-q1-2026-earnings-presentation.pdf"
+  },
+  {
+   "name": "ALN-6222",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "INHBE silencing siRNA",
+   "indications": [
+    "Obesity"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-APOC3",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "APOC3 silencing siRNA",
+   "indications": [
+    "Dyslipidemia"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "Cemdisiran",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "Complement C5 silencing siRNA (+/- pozelimab)",
+   "indications": [
+    "Myasthenia gravis",
+    "Paroxysmal nocturnal hemoglobinuria",
+    "Geographic atrophy"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "Mivelsiran",
+   "aliases": [
+    "ALN-APP"
+   ],
+   "modality": "siRNA",
+   "moa": "Amyloid precursor protein silencing siRNA (CNS)",
+   "indications": [
+    "Cerebral amyloid angiopathy",
+    "Alzheimer's disease"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.alnylam.com/sites/default/files/pdfs/alnylam-q1-2026-earnings-presentation.pdf"
+  },
+  {
+   "name": "ALN-SOD",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "SOD1 silencing siRNA",
+   "indications": [
+    "SOD1 ALS"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Partner-led with profit split (partner not named on page)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "Brezosiran",
+   "aliases": [
+    "ALN-HTT02"
+   ],
+   "modality": "siRNA",
+   "moa": "Huntingtin silencing siRNA (CNS)",
+   "indications": [
+    "Huntington's disease"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Regeneron (Alnylam-led, profit split)",
+   "source": "https://investors.alnylam.com/sites/default/files/pdfs/alnylam-q1-2026-earnings-presentation.pdf"
+  },
+  {
+   "name": "ALN-5288",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "MAPT (tau) silencing siRNA",
+   "indications": [
+    "Alzheimer's disease"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Partnered, Alnylam-led profit split (partner not named on page)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-SNCA",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "Alpha-synuclein silencing siRNA",
+   "indications": [
+    "Parkinson's disease"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "Fitusiran",
+   "aliases": [
+    "Qfitlia"
+   ],
+   "modality": "siRNA",
+   "moa": "Antithrombin silencing siRNA",
+   "indications": [
+    "Hemophilia A or B"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-6400",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "Plasminogen (PLG) silencing siRNA",
+   "indications": [
+    "Hereditary hemorrhagic telangiectasia",
+    "von Willebrand disease"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investors.alnylam.com/sites/default/files/pdfs/alnylam-q1-2026-earnings-presentation.pdf"
+  },
+  {
+   "name": "AG-236",
+   "aliases": [
+    "ALN-TMP"
+   ],
+   "modality": "siRNA",
+   "moa": "TMPRSS6 silencing siRNA",
+   "indications": [
+    "Polycythemia vera"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-CFB",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "Complement factor B silencing siRNA",
+   "indications": [
+    "Paroxysmal nocturnal hemoglobinuria"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "Givosiran",
+   "aliases": [
+    "GIVLAARI"
+   ],
+   "modality": "siRNA",
+   "moa": "ALAS1 silencing siRNA",
+   "indications": [
+    "Acute hepatic porphyria"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "Lumasiran",
+   "aliases": [
+    "OXLUMO"
+   ],
+   "modality": "siRNA",
+   "moa": "Glycolate oxidase (HAO1) silencing siRNA",
+   "indications": [
+    "Primary hyperoxaluria type 1"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "Elebsiran",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "HBV-targeting siRNA (+ tobevibart)",
+   "indications": [
+    "Hepatitis D"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-BCAT",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "Beta-catenin silencing siRNA",
+   "indications": [
+    "Hepatocellular carcinoma"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-4285",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "undisclosed",
+   "indications": [
+    "Healthy volunteers"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-4915",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "undisclosed",
+   "indications": [
+    "Healthy volunteers"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "ALN-F1202",
+   "aliases": [],
+   "modality": "siRNA",
+   "moa": "undisclosed",
+   "indications": [
+    "Healthy volunteers"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "out-licensed (milestones/royalties)",
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  },
+  {
+   "name": "RNAi therapeutics platform (GalNAc/CNS/adipose delivery)",
+   "aliases": [],
+   "modality": "siRNA platform",
+   "moa": "RNA interference gene silencing",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.alnylam.com/alnylam-rnai-pipeline"
+  }
+ ],
+ "notes": "Pipeline page phase columns are images; stages only recorded where confirmed by Q1 2026 earnings deck (Apr 30, 2026) or commercial status; others 'unknown'. Partner footnote types from page; partner company names only where deck stated (Roche zilebesiran, Regeneron HTT02). For out-licensed rows marked footnote 1 the precise footnote-to-row mapping was parsed from page text and may be imperfect (e.g., cemdisiran indications, ALN-F1202). Target names in MOA for some ALN codes (e.g., HSD17B13, PNPLA3, ANGPTL3, APOC3, CFB, TMPRSS6, ALAS1, HAO1, BCAT=beta-catenin) inferred from program code naming rather than stated on page - moderate confidence. ALN-HTT02 shown as Brezosiran on page. 3-4 IND filings planned 2026."
+}

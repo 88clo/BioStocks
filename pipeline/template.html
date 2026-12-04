@@ -3083,7 +3083,11 @@ function valParts(r){
   // Other programs (Nov 25 2026): the model valued only the lead, so a company whose second program is the bigger prize (CRVS:
   // soquelitinib in atopic dermatitis behind PTCL) was undervalued next to single-asset peers. r.programs = [{name, peak, pos, y}]
   // adds each at the same sales multiple, discounted to its own approval year, less 60% of typical spend to get there.
-  let other=0;(r.programs||[]).forEach(p=>{if(!(p.peak>0&&p.pos>0))return;const yy=p.y||6,v2=PM*p.peak*p.pos/Math.pow(1+state.discRate,yy)-0.6*devCost(yy)*.5;other+=Math.max(0,v2);N.push('+ '+p.name+' '+fmtB(p.peak)+' peak × '+Math.round(p.pos*100)+'% PoS, '+yy+' yrs');});
+  // Dec 4 2026 (PM): a company is valued on its lead program only. Non-lead pipeline programs are not valued until we can size
+  // them on their own fundamentals; approved products and royalties (kind:'marketed') are existing cash flows and still count.
+  const skipped=(r.programs||[]).filter(p=>p.kind!=='marketed'&&p.peak>0&&p.pos>0);
+  if(skipped.length)N.push('not valued (lead-only): '+skipped.map(p=>p.name).join('; '));
+  let other=0;(r.programs||[]).forEach(p=>{if(!(p.peak>0&&p.pos>0)||p.kind!=='marketed')return;const yy=p.y||6,v2=PM*p.peak*p.pos/Math.pow(1+state.discRate,yy)-0.6*devCost(yy)*.5;other+=Math.max(0,v2);N.push('+ '+p.name+' '+fmtB(p.peak)+' peak × '+Math.round(p.pos*100)+'% PoS, '+yy+' yrs');});
   book+=other;
   if(r._fin)N.push('Financing: '+(Math.round(r._fin.rw*10)/10)+' quarters of cash; raising '+fmtB(r._fin.R)+' to reach 8 quarters at ~15% below today\u2019s price would hand new holders '+Math.round(r._fin.dil*100)+'% of the company (≈ '+fmtB(r._fin.cost)+' of our value). Not in the call; see the financing check');
   const prev=r.prevalence, sf=(typeof prev==='number'&&prev>0&&prev<50000)?.6:(typeof prev==='number'&&prev>2e6)?1.5:1;

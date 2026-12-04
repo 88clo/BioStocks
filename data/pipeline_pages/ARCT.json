@@ -1,0 +1,186 @@
+{
+ "ticker": "ARCT",
+ "pipeline_url": null,
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "ARCT-032",
+   "aliases": [
+    "LUNAR-CF"
+   ],
+   "modality": "Inhaled mRNA therapeutic (LNP)",
+   "moa": "Delivers CFTR mRNA to restore CFTR function",
+   "indications": [
+    "Cystic fibrosis"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": "Cystic Fibrosis Foundation (support); Thermo Fisher (Phase 3 manufacturing if advanced)",
+   "source": "https://www.nasdaq.com/articles/arcturus-q2-loss-widens-arct-032-phase-3-decision-expected-q4-2026"
+  },
+  {
+   "name": "ARCT-810",
+   "aliases": [
+    "LUNAR-OTC"
+   ],
+   "modality": "mRNA therapeutic (LNP)",
+   "moa": "Replaces ornithine transcarbamylase enzyme via mRNA",
+   "indications": [
+    "OTC deficiency"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.nasdaq.com/articles/arcturus-q2-loss-widens-arct-032-phase-3-decision-expected-q4-2026"
+  },
+  {
+   "name": "KOSTAIVE",
+   "aliases": [
+    "ARCT-154"
+   ],
+   "modality": "Self-amplifying mRNA vaccine (STARR/LUNAR)",
+   "moa": "sa-mRNA SARS-CoV-2 vaccine",
+   "indications": [
+    "COVID-19"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "Meiji (Japan); CSL Seqirus collaboration terminated",
+   "source": "https://www.nasdaq.com/articles/arcturus-q2-loss-widens-arct-032-phase-3-decision-expected-q4-2026"
+  },
+  {
+   "name": "ARCT-2303",
+   "aliases": [],
+   "modality": "Self-amplifying mRNA vaccine",
+   "moa": "Monovalent XBB.1.5 SARS-CoV-2 sa-mRNA vaccine",
+   "indications": [
+    "COVID-19"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://arcturustherapeuticsinc.gcs-web.com/static-files/e3cd08ed-8adb-4902-812b-678dbbe77c9b"
+  },
+  {
+   "name": "ARCT-2301",
+   "aliases": [],
+   "modality": "Self-amplifying mRNA vaccine",
+   "moa": "Bivalent SARS-CoV-2 sa-mRNA vaccine",
+   "indications": [
+    "COVID-19"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "unknown",
+   "partner": "Meiji (sponsor)",
+   "source": "https://arcturustherapeuticsinc.gcs-web.com/static-files/e3cd08ed-8adb-4902-812b-678dbbe77c9b"
+  },
+  {
+   "name": "LUNAR-qsFLU",
+   "aliases": [],
+   "modality": "Self-amplifying mRNA vaccine",
+   "moa": "Quadrivalent seasonal influenza sa-mRNA vaccine",
+   "indications": [
+    "Seasonal influenza"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://arcturustherapeuticsinc.gcs-web.com/static-files/e3cd08ed-8adb-4902-812b-678dbbe77c9b"
+  },
+  {
+   "name": "ARCT-2304",
+   "aliases": [
+    "LUNAR-pandFLU"
+   ],
+   "modality": "Self-amplifying mRNA vaccine",
+   "moa": "H5N1 pandemic influenza sa-mRNA vaccine",
+   "indications": [
+    "Pandemic influenza (H5N1)"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "unknown",
+   "partner": "BARDA (funding)",
+   "source": "https://arcturustherapeuticsinc.gcs-web.com/static-files/e3cd08ed-8adb-4902-812b-678dbbe77c9b"
+  },
+  {
+   "name": "RSV and EBV vaccine programs",
+   "aliases": [],
+   "modality": "mRNA vaccine",
+   "moa": "unknown",
+   "indications": [
+    "RSV",
+    "Epstein-Barr virus"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.nasdaq.com/articles/arcturus-q2-loss-widens-arct-032-phase-3-decision-expected-q4-2026"
+  },
+  {
+   "name": "Lyme disease vaccine",
+   "aliases": [],
+   "modality": "mRNA vaccine",
+   "moa": "unknown",
+   "indications": [
+    "Lyme disease"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://arcturustherapeuticsinc.gcs-web.com/static-files/e3cd08ed-8adb-4902-812b-678dbbe77c9b"
+  },
+  {
+   "name": "Gonorrhea vaccine",
+   "aliases": [],
+   "modality": "mRNA vaccine",
+   "moa": "unknown",
+   "indications": [
+    "Gonorrhea"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://arcturustherapeuticsinc.gcs-web.com/static-files/e3cd08ed-8adb-4902-812b-678dbbe77c9b"
+  },
+  {
+   "name": "LUNAR delivery platform",
+   "aliases": [
+    "LUNAR"
+   ],
+   "modality": "Lipid nanoparticle delivery platform",
+   "moa": "Proprietary LNP for RNA delivery",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://arcturustherapeuticsinc.gcs-web.com/static-files/e3cd08ed-8adb-4902-812b-678dbbe77c9b"
+  },
+  {
+   "name": "STARR self-amplifying mRNA platform",
+   "aliases": [
+    "STARR"
+   ],
+   "modality": "Self-amplifying mRNA platform",
+   "moa": "Self-transcribing and replicating RNA",
+   "indications": [],
+   "stage": "unknown",
+   "platform": true,
+   "status": "active",
+   "partner": null,
+   "source": "https://arcturustherapeuticsinc.gcs-web.com/static-files/e3cd08ed-8adb-4902-812b-678dbbe77c9b"
+  }
+ ],
+ "notes": "No pipeline page in results. Current info from Aug 21, 2026 Nasdaq article: focus on liver/respiratory rare disease; ARCT-032 Phase 2, Phase 3 go/no-go Q4 2026; ARCT-810 Phase 2 complete, data/regulatory plan Q3 2026; CSL Seqirus collaboration terminated, global rights to KOSTAIVE and flu/RSV/EBV portfolio returned. Vaccine program stages (ARCT-2301/2303/2304, qsFLU) are from Q1 2024 10-Q - stale, status unknown; BioSpace headline indicates early-stage pipeline pruned. KOSTAIVE approved Japan Nov 2023 (per 10-Q); Registry's ARCT-2138 not matched to a named program in sources. Lyme/gonorrhea discovery programs from 2024 10-Q, likely stale."
+}

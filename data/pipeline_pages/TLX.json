@@ -1,0 +1,298 @@
+{
+ "ticker": "TLX",
+ "pipeline_url": "https://telixpharma.com/our-pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "TLX591-Tx",
+   "aliases": [
+    "177Lu rosopatamab tetraxetan",
+    "ProstACT Global"
+   ],
+   "modality": "radiolabeled mAb (177Lu)",
+   "moa": "PSMA-targeted radioantibody conjugate",
+   "indications": [
+    "mCRPC"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://announcements.asx.com.au/asxpdf/20260721/pdf/071wnlf52p9nhp.pdf"
+  },
+  {
+   "name": "TLX250-Tx",
+   "aliases": [
+    "177Lu girentuximab tetraxetan",
+    "LUTEON"
+   ],
+   "modality": "radiolabeled mAb (177Lu)",
+   "moa": "CAIX-targeted radioantibody conjugate",
+   "indications": [
+    "Clear cell RCC",
+    "CAIX-expressing tumors"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://announcements.asx.com.au/asxpdf/20260721/pdf/071wnlf52p9nhp.pdf"
+  },
+  {
+   "name": "TLX597-Tx",
+   "aliases": [
+    "177Lu-DOTA-HYNIC-panPSMA",
+    "OPTIMAL-PSMA",
+    "OPTIMAL-e"
+   ],
+   "modality": "radioligand small molecule (177Lu)",
+   "moa": "PSMA-targeted radioligand",
+   "indications": [
+    "mCRPC",
+    "mHSPC"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://announcements.asx.com.au/asxpdf/20260721/pdf/071wnlf52p9nhp.pdf"
+  },
+  {
+   "name": "TLX592-Tx",
+   "aliases": [],
+   "modality": "radiolabeled mAb (225Ac)",
+   "moa": "PSMA-targeted alpha radioantibody",
+   "indications": [
+    "mCRPC"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://telixpharma.com/our-pipeline/"
+  },
+  {
+   "name": "TLX090-Tx",
+   "aliases": [],
+   "modality": "radiopharmaceutical small molecule (153Sm)",
+   "moa": "Bone-seeking radiopharmaceutical",
+   "indications": [
+    "Bone metastases pain palliation"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://telixpharma.com/our-pipeline/"
+  },
+  {
+   "name": "TLX252-Tx",
+   "aliases": [],
+   "modality": "radiolabeled mAb (225Ac)",
+   "moa": "CAIX-targeted alpha radioantibody",
+   "indications": [
+    "Clear cell RCC",
+    "CAIX-expressing tumors"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://telixpharma.com/our-pipeline/"
+  },
+  {
+   "name": "TLX101-Tx",
+   "aliases": [
+    "131I-iodofalan",
+    "IPAX BrIGHT",
+    "IPAX-215"
+   ],
+   "modality": "radiolabeled small molecule (131I)",
+   "moa": "LAT1-targeted radiotherapy",
+   "indications": [
+    "Recurrent glioblastoma",
+    "Newly diagnosed glioblastoma"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://announcements.asx.com.au/asxpdf/20260721/pdf/071wnlf52p9nhp.pdf"
+  },
+  {
+   "name": "TLX102-Tx",
+   "aliases": [],
+   "modality": "radiolabeled small molecule (211At)",
+   "moa": "LAT1-targeted alpha therapy",
+   "indications": [
+    "Glioblastoma",
+    "Leptomeningeal disease"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://telixpharma.com/our-pipeline/"
+  },
+  {
+   "name": "TLX66-Tx",
+   "aliases": [],
+   "modality": "radiolabeled mAb (90Y)",
+   "moa": "CD66-targeted radioantibody (conditioning)",
+   "indications": [
+    "AML"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://telixpharma.com/our-pipeline/"
+  },
+  {
+   "name": "TLX400-Tx",
+   "aliases": [],
+   "modality": "radioligand small molecule (177Lu)",
+   "moa": "FAP-targeted radioligand",
+   "indications": [
+    "Pan-tumor"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://telixpharma.com/our-pipeline/"
+  },
+  {
+   "name": "TLX300-Tx",
+   "aliases": [],
+   "modality": "radiolabeled mAb (isotope undisclosed)",
+   "moa": "PDGFR\u03b1-targeted radioantibody",
+   "indications": [
+    "Soft tissue sarcoma"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://telixpharma.com/our-pipeline/"
+  },
+  {
+   "name": "Illuccix",
+   "aliases": [
+    "TLX591-Px",
+    "Ga-68 gozetotide kit",
+    "PSMA-11"
+   ],
+   "modality": "PET imaging agent (68Ga)",
+   "moa": "PSMA-targeted PET imaging",
+   "indications": [
+    "Prostate cancer staging"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://announcements.asx.com.au/asxpdf/20260721/pdf/071wnlf52p9nhp.pdf"
+  },
+  {
+   "name": "Gozellix",
+   "aliases": [
+    "Ga-68 gozetotide",
+    "BiPASS"
+   ],
+   "modality": "PET imaging agent (68Ga)",
+   "moa": "PSMA-targeted PET imaging",
+   "indications": [
+    "Prostate cancer imaging"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://announcements.asx.com.au/asxpdf/20260721/pdf/071wnlf52p9nhp.pdf"
+  },
+  {
+   "name": "TLX593-Px",
+   "aliases": [],
+   "modality": "PET imaging agent (68Ga/18F AlFluor)",
+   "moa": "PSMA-targeted PET imaging",
+   "indications": [
+    "mCRPC"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://telixpharma.com/our-pipeline/"
+  },
+  {
+   "name": "Zircaix",
+   "aliases": [
+    "TLX250-Px",
+    "89Zr-DFO-girentuximab"
+   ],
+   "modality": "PET imaging agent (89Zr mAb)",
+   "moa": "CAIX-targeted PET imaging",
+   "indications": [
+    "Clear cell RCC (kidney mass characterization)"
+   ],
+   "stage": "Filed",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://announcements.asx.com.au/asxpdf/20260721/pdf/071wnlf52p9nhp.pdf"
+  },
+  {
+   "name": "Pixclara",
+   "aliases": [
+    "TLX101-Px",
+    "18F-FET",
+    "floretyrosine F18",
+    "Pixlumi (EU)"
+   ],
+   "modality": "PET imaging agent (18F)",
+   "moa": "LAT1-targeted amino acid PET imaging",
+   "indications": [
+    "Glioma",
+    "Brain metastases"
+   ],
+   "stage": "Filed",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://announcements.asx.com.au/asxpdf/20260721/pdf/071wnlf52p9nhp.pdf"
+  },
+  {
+   "name": "Scintimun",
+   "aliases": [
+    "TLX66-Px"
+   ],
+   "modality": "SPECT imaging agent (99mTc mAb)",
+   "moa": "CD66-targeted granulocyte imaging",
+   "indications": [
+    "Osteomyelitis"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://telixpharma.com/our-pipeline/"
+  },
+  {
+   "name": "Regeneron collaboration",
+   "aliases": [],
+   "modality": "radiopharmaceutical",
+   "moa": "Next-generation radiopharmaceutical therapies",
+   "indications": [
+    "Lung cancer"
+   ],
+   "stage": "Discovery",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Regeneron",
+   "source": "https://announcements.asx.com.au/asxpdf/20260721/pdf/071wnlf52p9nhp.pdf"
+  }
+ ],
+ "notes": "Pipeline page stage columns not readable; stages from Jul 21, 2026 Q2 ASX release where available, else unknown. Phase 3 recorded for 'pivotal' programs TLX591-Tx (ProstACT Global; Part 2 US start pending IND amendment review), TLX250-Tx (LUTEON), TLX101-Tx (IPAX BrIGHT). Pixclara NDA resubmitted, PDUFA Sep 11, 2026 - outcome not checked (may now be approved). Zircaix BLA resubmission expected shortly as of Jul 2026 (stage 'Filed' approximate). Illuccix: Japan NDA in preparation. Gozellix FDA-approved; BiPASS Ph3 for expanded use. Regeneron collaboration stage not stated (Discovery assumed). Pipeline page states only Illuccix, Gozellix, Scintimun have marketing authorisation. Telix also operates Telix Manufacturing Solutions (TMS) - not a drug program."
+}

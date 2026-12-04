@@ -1,0 +1,102 @@
+{
+ "ticker": "INVA",
+ "pipeline_url": null,
+ "url_source": "not found",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "NUZOLVENCE",
+   "aliases": [
+    "zoliflodacin"
+   ],
+   "modality": "Small molecule (oral, single dose)",
+   "moa": "Single-dose oral antibacterial vs N. gonorrhoeae",
+   "indications": [
+    "Uncomplicated urogenital gonorrhea"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "GARDP (LMIC rights); NIAID",
+   "source": "https://accesstomedicinefoundation.org/medialibrary/companies/innoviva_amr-benchmark-2026_report-card-1772704437.pdf"
+  },
+  {
+   "name": "XACDURO",
+   "aliases": [
+    "sulbactam-durlobactam"
+   ],
+   "modality": "Small molecule combination (IV)",
+   "moa": "Sulbactam plus durlobactam antibacterial combination",
+   "indications": [
+    "HABP/VABP due to Acinetobacter baumannii-calcoaceticus complex"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "Pfizer/Zai Lab (China rights)",
+   "source": "https://accesstomedicinefoundation.org/medialibrary/companies/innoviva_amr-benchmark-2026_report-card-1772704437.pdf"
+  },
+  {
+   "name": "XERAVA",
+   "aliases": [
+    "eravacycline"
+   ],
+   "modality": "Small molecule (IV)",
+   "moa": "Eravacycline antibacterial",
+   "indications": [
+    "Complicated intra-abdominal infections"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investor.inva.com/node/20301/pdf"
+  },
+  {
+   "name": "GIAPREZA",
+   "aliases": [
+    "angiotensin II"
+   ],
+   "modality": "Peptide (IV)",
+   "moa": "Synthetic angiotensin II vasoconstrictor",
+   "indications": [
+    "Septic or distributive shock"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://investor.inva.com/node/20301/pdf"
+  },
+  {
+   "name": "ZEVTERA",
+   "aliases": [],
+   "modality": "Small molecule (IV)",
+   "moa": "Antibacterial (mechanism not stated in source)",
+   "indications": [
+    "Bacterial infections"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Basilea (in-licensed, US rights)",
+   "source": "https://accesstomedicinefoundation.org/medialibrary/companies/innoviva_amr-benchmark-2026_report-card-1772704437.pdf"
+  },
+  {
+   "name": "RELVAR/BREO ELLIPTA and ANORO ELLIPTA royalties",
+   "aliases": [],
+   "modality": "Inhaled respiratory products (royalty)",
+   "moa": "Royalty interest in GSK respiratory products",
+   "indications": [
+    "COPD",
+    "Asthma"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "GSK",
+   "source": "https://investor.inva.com/node/20301/pdf"
+  }
+ ],
+ "notes": "No pipeline page or current earnings release in results. Zoliflodacin approved Dec 2025 as NUZOLVENCE (per Access to Medicine 2026 report card). Innoviva reported no active in-house discovery programme. Mechanisms kept generic where sources did not state them. Strategic investments (e.g., Armata) not named in sources seen."
+}

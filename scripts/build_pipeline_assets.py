@@ -1,15 +1,14 @@
-"""Turn cached ClinicalTrials.gov studies (data/ctgov) plus our own asset notes into one record per pipeline asset,
-value each asset with the same model we use for lead programs, and score how attractive it would be to buy.
-Output: data/pipeline_assets.json  (read by pipeline/assets.html at build time)
+"""Turn cached ClinicalTrials.gov studies (data/ctgov), company pipeline pages (data/pipeline_pages) and our asset notes into one
+record per pipeline program, and score how attractive each non-lead program would be to buy.
+Output: data/pipeline_assets.json and data/pipeline_assets_view.json (read by pipeline/assets.html and the company card).
 
-Valuation (same conventions as valParts in template.html):
-  value = 3x peak sales x PoS / 1.15^years - 60% x development cost still to spend
-  PoS: industry likelihood of approval from each stage (BIO/Informa 2011-2020), adjusted by therapy area
-  peak: median peak-sales estimate of the lead programs in our universe that treat the same indication (comparables);
-        therapy-area median when fewer than two comparables
-Buy lenses (non-lead, not licensed to a large partner):
-  carve-out    favours shelved or off-strategy assets with human data, owners short of cash, value the market ignores
-  structured   favours live mid/late-stage assets that need a funded trial the owner cannot pay for alone
+Policy (Dec 4 2026, PM): non-lead programs are NOT valued. A company's value is its lead program. The internal value fields
+below are kept only for a future version that sizes each program on its own fundamentals; nothing reads them.
+Buy lenses (non-lead, not licensed to a large partner, not shelved for years):
+  carve-out    programs gone quiet or off-strategy for the owner, owners short of cash, posted results, preclinical spin-outs
+  structured   live Phase 2/3 programs that need a funded trial the owner cannot pay for alone
+Both are marked down when many of our companies' lead programs compete in the same indication.
+Refresh quarterly: scripts/fetch_ctgov_pipelines.py, re-research data/pipeline_pages, then this script and scripts/build.py.
 """
 import json, os, re, collections, statistics as st, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,6 +23,7 @@ LOA = {'Approved': 1.0, 'Filed': 0.906, 'Phase 3': 0.578, 'Phase 2/3': 0.40, 'Ph
 TA_ADJ = {'onc': 0.7, 'heme': 1.5, 'rare': 1.3, 'cns': 0.85, 'inf': 1.15, 'eye': 1.0, 'cardio': 0.9, 'metab': 1.0, 'immuno': 1.05, 'other': 1.0}
 DEV_COST = {10: 280e6, 8: 250e6, 7: 220e6, 6: 200e6, 4: 160e6, 3: 120e6, 1: 50e6, 0: 0}
 PS_MULT, DISC = 3.0, 0.15
+TA_NAME = {'onc': 'oncology', 'heme': 'hematology', 'rare': 'rare disease', 'cns': 'neuro/psych', 'inf': 'infectious disease', 'eye': 'eye', 'cardio': 'cardiovascular', 'metab': 'metabolic/renal', 'immuno': 'immunology', 'other': 'other'}
 
 NOISE = re.compile(r'^(placebo|matching placebo|vehicle|saline|normal saline|sham|standard of care|soc|best supportive care|usual care|'
                    r'investigator.?s choice|observation|no intervention|control|dextrose|water|sugar pill|diluent|sodium chloride)\b', re.I)
@@ -353,14 +353,13 @@ for a in assets_out:
     if not a['lead'] and not partnered and (human or preclin) and stage not in ('Approved', 'Platform') and not a['dormant']:
         # carve-out
         if a['shelved']: c += 30; why_c.append('no active trial in the registry for 18+ months: may be deprioritized, so the owner may sell on good terms')
-        if misfit: c += 18; why_c.append(f"outside the company's core area ({a['lead_ta']} vs {cls}): non-strategic to the owner")
+        if misfit: c += 18; why_c.append(f"outside the owner's core area ({TA_NAME.get(a['lead_ta'], a['lead_ta'])} lead, {TA_NAME.get(cls, cls)} program): non-strategic to the owner")
         if short: c += 15; why_c.append(f"owner has about {rw:.0f} quarters of cash")
         if a['has_results']: c += 8; why_c.append('trial results posted: data to diligence')
         if stage in ('Phase 2', 'Phase 1/2', 'Phase 2/3'): c += 12; why_c.append(f'{stage}: a NewCo can run the next proof-of-concept')
         if stage == 'Phase 1': c += 4
         if preclin: c += 2; why_c.append('preclinical: a NewCo spin-out could fund IND-enabling work'); c -= 6
-        c += min(20, max(0, rel) * 20); c -= min(12, crowd * 1.5)
-        if rel > 0.3: why_c.append(f'risk-adjusted value is {rel:.0%} of the company\'s enterprise value')
+        c -= min(12, crowd * 1.5)
         # structured financing (needs a clinical program)
         if preclin: s -= 100
         if stage in ('Phase 3', 'Phase 2/3'): s += 25; why_s.append(f'{stage}: late-stage spend suits milestone-based funding')
@@ -368,11 +367,9 @@ for a in assets_out:
         if short: s += 20; why_s.append(f'owner has about {rw:.0f} quarters of cash and a trial to pay for')
         elif isinstance(rw, (int, float)) and rw < 10: s += 8
         if a['has_results']: s += 6
-        s += min(20, max(0, rel) * 20)
-        if rel > 0.3: why_s.append(f'risk-adjusted value is {rel:.0%} of the owner\'s enterprise value: the market gives it little credit')
+
         if a['n_active'] > 0: s += 15; why_s.append(f"{a['n_active']} active trial{'s' if a['n_active'] > 1 else ''}: a live program that needs funding"); s -= min(10, crowd * 1.2)
         if a['shelved']: s -= 20
-    if val <= 0: c -= 15; s -= 15
     o = next((v for k, v in (OVR.get(a['ticker']) or {}).items() if k.startswith('_') is False and (k in norm(a['asset']) or any(k in norm(x) for x in a['aliases']))), None)
     if o:
         a['override'] = o
@@ -414,8 +411,7 @@ for a in assets_out:
     full = a['score'] > 0
     V.append({'t': a['ticker'], 'a': a['asset'], 'al': a['aliases'][:3] if full else [], 'ld': int(a['lead']), 'st': a['stage'], 'ta': a['ta'],
               'c': a['conds'][:3 if full else 2], 'nt': a['n_trials'], 'na': a['n_active'], 'lu': a['last_update'][:7], 'res': int(a['has_results']),
-              'pr': a['partners'][:2], 'pos': a['pos'], 'pk': round(a['peak'] / 1e6), 'pb': a['peak_basis'], 'cp': a['comps'][:4] if full else [],
-              'y': a['yrs'], 'v': round(a['value'] / 1e6), 'vr': a['value_rel'], 'sc': a['score'], 'scc': a['score_carve'], 'scs': a['score_struct'],
+              'pr': a['partners'][:2], 'cr': a['crowd'], 'sc': a['score'], 'scc': a['score_carve'], 'scs': a['score_struct'],
               'd': a['deal'], 'w': a['why'], 'x': a['excluded'], 'moa': best_moa(a)[0], 'ms': best_moa(a)[1], 'src': a['src'], 'dm': int(bool(a.get('dormant'))),
               'tr': [[x['nct'], x['ph'], x['st'], x['start'][:7], x['t'][:90], int(x['res'])] for x in a['trials'][:5]] if full else []})
 nq = TODAY.replace(day=1); nq = datetime.date(nq.year + (nq.month + 2) // 12, (nq.month + 2) % 12 + 1, 1)

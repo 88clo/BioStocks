@@ -38,17 +38,14 @@
   function det(a){var r=co(a.t)||{},yr=a.y,rw=r.runway_q;
     var why=(a.w||[]).map(function(x){return '<li>'+E(x)+'</li>';}).join('');
     var tr=(a.tr||[]).map(function(x){return '<tr><td><a href="https://clinicaltrials.gov/study/'+E(x[0])+'" target="_blank" rel="noopener">'+E(x[0])+'</a></td><td>'+E(x[1])+'</td><td>'+E(String(x[2]).toLowerCase().replace(/_/g,' '))+'</td><td>'+E(x[3])+'</td><td>'+E(x[4])+(x[5]?' · results posted':'')+'</td></tr>';}).join('');
-    return '<tr class="pa-det"><td colspan="9"><div class="pa-g"><div>'+
+    return '<tr class="pa-det"><td colspan="7"><div class="pa-g"><div>'+
       '<b>Why it could be bought'+(a.d?' ('+E(a.d.toLowerCase())+')':'')+'</b><ul>'+(why||'<li>No buy case: '+E(a.x||'scores zero')+'</li>')+'</ul>'+
       '<div><span class="pa-k">Carve-out score</span> '+a.scc+' · <span class="pa-k">structured-financing score</span> '+a.scs+'</div>'+
       (a.moa?'<div><span class="pa-k">Mechanism:</span> '+E(a.moa)+(a.ms==='registry'?' (from the trial registry)':'')+'</div>':'')+
       ((a.al||[]).length?'<div><span class="pa-k">Also registered as:</span> '+E(a.al.join(', '))+'</div>':'')+
       (tr?'<div style="margin-top:6px"><b>Registered trials</b> ('+a.nt+', '+a.na+' active)</div><table class="pa-tr">'+tr+'</table>':'')+
-      '</div><div><b>Value, on our lead-program basis</b>'+
-      '<div><span class="pa-k">Odds of approval</span> '+P(a.pos)+' ('+E(a.st)+', '+E(TA[a.ta]||a.ta)+')</div>'+
-      '<div><span class="pa-k">Peak sales</span> '+M(a.pk)+(a.pb==='comparables'&&(a.cp||[]).length?' (median of comparable programs: '+a.cp.map(function(t){return '<span class="tk" data-tk="'+E(t)+'">'+E(t)+'</span>';}).join(', ')+')':' (therapy-area median)')+'</div>'+
-      '<div><span class="pa-k">Years to approval</span> '+yr+'</div>'+
-      '<div><span class="pa-k">Risk-adjusted value</span> '+M(a.v)+(a.vr?' · '+(a.vr>3?'more than 3x':P(a.vr)+' of')+' the owner’s enterprise value'+(a.vr>3?' (the market values the company near its cash)':''):'')+'</div>'+
+      '</div><div><b>Value</b><div class="pa-k">Not valued. For now a company is valued on its lead program only; non-lead programs will be sized on their own fundamentals later.</div>'+
+      '<div><span class="pa-k">Lead programs of other companies we cover in the same area and indication:</span> '+(a.cr||0)+'</div>'+
       '<div style="margin-top:6px"><b>The owner</b></div>'+
       '<div><span class="tk" data-tk="'+E(a.t)+'">'+E(a.t)+'</span> '+E(name(a.t))+(r.call?' · our call '+E(r.call):'')+'</div>'+
       '<div><span class="pa-k">Market cap / cash</span> '+M(r.mc/1e6)+' / '+M(r.cash/1e6)+(typeof rw==='number'&&rw<99?' · about '+Math.round(rw)+' quarters of cash':'')+'</div>'+
@@ -56,11 +53,10 @@
       '<div class="v3-int" style="margin-top:6px;color:#667085">Source: '+E(a.src)+'. Registry phase is the highest registered trial; check the company’s latest 10-K before acting.</div>'+
       '</div></div></td></tr>';}
   function table(){var R=rows(),sh=R.slice(0,S.n);
-    var h='<table class="brf-t" style="font-size:12.5px;width:100%"><tr><th class="r">Score</th><th>Asset</th><th>Owner</th><th>Stage</th><th>Indication · mechanism</th><th class="r pa-hide">Value</th><th class="r pa-hide">Share of EV</th><th>Deal</th><th class="pa-hide">Main reason</th></tr>';
+    var h='<table class="brf-t" style="font-size:12.5px;width:100%"><tr><th class="r">Score</th><th>Asset</th><th>Owner</th><th>Stage</th><th>Indication · mechanism</th><th>Deal</th><th class="pa-hide">Main reason</th></tr>';
     sh.forEach(function(a,i){var k=a.t+'|'+a.a,cl=a.sc>=60?'pa-hi':a.sc>=40?'pa-md':'pa-lo';
       h+='<tr class="pa-row" data-k="'+E(k)+'"><td class="r"><span class="pa-sc '+cl+'">'+(a.sc>0?Math.round(a.sc):'—')+'</span></td><td><b>'+E(a.a)+'</b>'+(a.ld?' <span class="pa-tag">lead</span>':'')+'</td>'+
         '<td><span class="tk" data-tk="'+E(a.t)+'">'+E(a.t)+'</span></td><td style="white-space:nowrap">'+E(a.st)+'</td><td>'+E((a.c||[]).slice(0,2).join('; '))+(a.moa?'<div class="pa-moa">'+E(a.moa)+'</div>':'')+'</td>'+
-        '<td class="r pa-hide">'+M(a.v)+'</td><td class="r pa-hide">'+(a.vr?(a.vr>3?'>300%':P(a.vr)):'—')+'</td>'+
         '<td>'+(a.d?'<span class="pa-tag '+(a.d==='Carve-out'?'pa-co':'pa-sf')+'">'+E(a.d)+'</span>':'<span class="pa-k" style="font-size:11.5px">'+E(a.x||'')+'</span>')+'</td>'+
         '<td class="pa-hide" style="font-size:12px">'+E((a.w||[])[0]||'')+'</td></tr>';
       if(S.open[k])h+=det(a);});
@@ -75,13 +71,13 @@
     var fd=function(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}catch(e){return d;}};
     var h='<h2 style="margin:0 0 4px">Which pipeline assets could we buy?</h2>'+
       '<p style="margin:0 0 6px;font-size:12.5px;color:#667085">Updated as of '+E(fd(DAT.built))+' · refreshed quarterly, next by '+E(fd(DAT.next))+' · company pipeline pages researched for '+Object.keys(DAT.pp||{}).length+' of '+DAT.n_co+' companies so far</p>'+
-      '<p style="margin:0 0 12px;max-width:900px">Every program at the '+DAT.n_co+' companies we cover, from the trial registry and each company’s pipeline page (including preclinical and platform work),, valued on the same basis as a lead program, then screened for a carve-out into a NewCo or a structured financing secured on the asset. Lead programs, licensed assets and programs with no recent trial are shown but not scored.</p>'+
+      '<p style="margin:0 0 12px;max-width:900px">Every program at the '+DAT.n_co+' companies we cover, from the trial registry and each company’s pipeline page (including preclinical and platform work), screened for a carve-out into a NewCo or a structured financing secured on the asset. Programs are not valued: a company’s value is its lead program. Lead programs, licensed assets and programs with no recent trial are shown but not scored.</p>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:6px">'+
       tile('Programs identified',A.length.toLocaleString(),'across '+DAT.n_co+' companies')+
       tile('Could be bought',buy.length,'non-lead, unlicensed, with human data')+
       tile('Strong candidates',hi.length,'score 60 or more')+
       tile('Carve-out / structured',buy.filter(function(a){return a.d==='Carve-out';}).length+' / '+buy.filter(function(a){return a.d==='Structured financing';}).length,'best-fit deal type')+'</div>'+
-      '<div class="v3-int brf-note" style="max-width:1000px;font-size:12.5px">How it works. Programs come from ClinicalTrials.gov (every interventional trial each company sponsors, grouped by drug name and alias) plus our asset notes and hand corrections. Value = 3x peak sales × odds of approval, discounted at 15% to approval, less 60% of the development cost still to spend: the same formula as our lead programs. Odds are industry rates by stage, adjusted by therapy area; peak sales are the median of our own estimates for lead programs in the same indication, or the therapy-area median. Carve-out favours shelved or off-strategy programs with human data at owners short of cash; structured financing favours live mid- or late-stage programs that need a funded trial. Both reward value the market ignores and penalise crowded indications.</div>'+
+      '<div class="v3-int brf-note" style="max-width:1000px;font-size:12.5px">How it works. Programs come from ClinicalTrials.gov (every interventional trial each company sponsors, grouped by drug name and alias), each company’s pipeline page or latest filings, our asset notes and hand corrections. Scores use the program’s own facts and the owner’s situation, not a value estimate: carve-out favours programs that have gone quiet or sit outside the owner’s core area, owners short of cash, and programs with posted results; structured financing favours live Phase 2 and 3 programs that need a funded trial. Both are marked down where many of our companies’ lead programs compete in the same indication.</div>'+
       '<div class="pa-f">'+
       '<input type="search" id="pa-q" placeholder="Search asset, company, indication" value="'+E(S.q)+'" aria-label="Search assets">'+
       '<select id="pa-deal" aria-label="Deal type">'+opt('','All deal types',S.deal)+opt('Carve-out','Carve-out',S.deal)+opt('Structured financing','Structured financing',S.deal)+'</select>'+

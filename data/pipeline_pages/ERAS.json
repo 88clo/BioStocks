@@ -1,0 +1,104 @@
+{
+ "ticker": "ERAS",
+ "pipeline_url": "https://www.erasca.com/pipeline",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "ERAS-0015",
+   "aliases": [
+    "AURORAS-1"
+   ],
+   "modality": "small molecule (oral)",
+   "moa": "Pan-RAS molecular glue via cyclophilin A",
+   "indications": [
+    "RAS-mutant solid tumors"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://finviz.com/news/273350/erasca-announces-promising-early-clinical-data-for-eras-0015-and-2026-2027-milestones"
+  },
+  {
+   "name": "ERAS-4001",
+   "aliases": [
+    "BOREALIS-1"
+   ],
+   "modality": "small molecule (oral)",
+   "moa": "Pan-KRAS inhibitor (GDP- and GTP-bound)",
+   "indications": [
+    "KRAS-mutant solid tumors"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": "In-licensed (licensors not named)",
+   "source": "https://finviz.com/news/273350/erasca-announces-promising-early-clinical-data-for-eras-0015-and-2026-2027-milestones"
+  },
+  {
+   "name": "ERAS-12",
+   "aliases": [],
+   "modality": "bispecific antibody",
+   "moa": "EGFR domain II/III bispecific antibody",
+   "indications": [
+    "Head and neck squamous cell carcinoma",
+    "Colorectal cancer"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.erasca.com/pipeline"
+  },
+  {
+   "name": "Naporafenib",
+   "aliases": [
+    "SEACRAFT-2"
+   ],
+   "modality": "small molecule",
+   "moa": "unknown",
+   "indications": [
+    "NRAS-mutant melanoma"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://finviz.com/news/55642/erasca-announces-early-clinical-advancement-and-prioritization-of-ras-targeting-franchise-coupled-with-more-than-3-years-of-projected-cash-runway"
+  },
+  {
+   "name": "ERAS-007",
+   "aliases": [
+    "HERKULES-3"
+   ],
+   "modality": "small molecule",
+   "moa": "unknown",
+   "indications": [
+    "Colorectal cancer"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.erasca.com/pipeline"
+  },
+  {
+   "name": "ERAS-801",
+   "aliases": [
+    "THUNDERBBOLT-1"
+   ],
+   "modality": "small molecule",
+   "moa": "unknown",
+   "indications": [
+    "Recurrent glioblastoma"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.erasca.com/pipeline"
+  }
+ ],
+ "notes": "Priority programs: ERAS-0015 and ERAS-4001 (Phase 1). ERAS-12: lead candidate identified; company exploring strategic alternatives/seeking partner. Naporafenib deprioritized May 2025, seeking partner; SEACRAFT-1/2 open but not enrolling. Naporafenib MOA not stated in fetched sources. ERAS-007 and ERAS-801 appear only in body text of pipeline page (possibly legacy text); not in pipeline table, likely discontinued/deprioritized - unconfirmed."
+}

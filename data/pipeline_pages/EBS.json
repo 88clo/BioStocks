@@ -1,0 +1,273 @@
+{
+ "ticker": "EBS",
+ "pipeline_url": "https://www.emergentbiosolutions.com/products-services/pipeline/",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "ACAM2000",
+   "aliases": [],
+   "modality": "live vaccinia vaccine",
+   "moa": "Smallpox/mpox immunization",
+   "indications": [
+    "smallpox prevention",
+    "mpox prevention"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "US government (HHS/ASPR SNS contract)",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "ANTHRASIL",
+   "aliases": [],
+   "modality": "polyclonal antibody (IVIG)",
+   "moa": "Anti-anthrax toxin polyclonal antibodies",
+   "indications": [
+    "inhalational anthrax"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "HHS",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "BAT",
+   "aliases": [
+    "botulism antitoxin heptavalent"
+   ],
+   "modality": "equine antitoxin",
+   "moa": "Neutralizes botulinum toxins A-G",
+   "indications": [
+    "botulism"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "HHS",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "BioThrax",
+   "aliases": [
+    "anthrax vaccine adsorbed"
+   ],
+   "modality": "vaccine",
+   "moa": "Anthrax immunization",
+   "indications": [
+    "anthrax pre- and post-exposure prophylaxis"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "US Department of War IDIQ",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "CYFENDUS",
+   "aliases": [],
+   "modality": "adjuvanted vaccine",
+   "moa": "Anthrax immunization",
+   "indications": [
+    "anthrax post-exposure prophylaxis"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "BARDA",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "Ebanga",
+   "aliases": [
+    "ansuvimab-zykl"
+   ],
+   "modality": "monoclonal antibody",
+   "moa": "Anti-Zaire ebolavirus antibody",
+   "indications": [
+    "Zaire ebolavirus infection"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "BARDA",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "Raxibacumab",
+   "aliases": [],
+   "modality": "monoclonal antibody",
+   "moa": "Anti-anthrax protective antigen antibody",
+   "indications": [
+    "inhalational anthrax treatment and prophylaxis"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "US government",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "TEMBEXA",
+   "aliases": [
+    "brincidofovir"
+   ],
+   "modality": "oral small molecule antiviral",
+   "moa": "Antiviral (nucleotide analog)",
+   "indications": [
+    "smallpox"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "BARDA",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "CNJ-016",
+   "aliases": [
+    "VIGIV",
+    "vaccinia immune globulin"
+   ],
+   "modality": "polyclonal antibody (IVIG)",
+   "moa": "Vaccinia immune globulin",
+   "indications": [
+    "complications of vaccinia vaccination"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "HHS",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "NARCAN Nasal Spray",
+   "aliases": [
+    "naloxone"
+   ],
+   "modality": "intranasal",
+   "moa": "Opioid antagonist",
+   "indications": [
+    "opioid overdose reversal"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "KLOXXADO Nasal Spray",
+   "aliases": [
+    "naloxone 8 mg"
+   ],
+   "modality": "intranasal",
+   "moa": "Opioid antagonist",
+   "indications": [
+    "opioid overdose"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": "Hikma (in-licensed)",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "EBS-MARV",
+   "aliases": [
+    "EBS-Marburg"
+   ],
+   "modality": "rVSV-vectored vaccine",
+   "moa": "Marburg virus immunization",
+   "indications": [
+    "Marburg virus disease prevention"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "discontinued",
+   "partner": "Auro Vaccines; NIAID",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "EBS-SUDV",
+   "aliases": [
+    "EBS-Sudan"
+   ],
+   "modality": "rVSV-vectored vaccine",
+   "moa": "Sudan virus immunization",
+   "indications": [
+    "Sudan virus disease prevention"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "discontinued",
+   "partner": "Auro Vaccines; NIAID",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "Pan-Ebola mAbs",
+   "aliases": [
+    "IBT-T02"
+   ],
+   "modality": "two-antibody chimeric mAb cocktail",
+   "moa": "Anti-ebolavirus antibodies",
+   "indications": [
+    "Sudan ebolavirus disease treatment"
+   ],
+   "stage": "Preclinical",
+   "platform": false,
+   "status": "discontinued",
+   "partner": "Integrated Biotherapeutics; BARDA-funded",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "WEVEE-VLP",
+   "aliases": [
+    "WEVEE VLP"
+   ],
+   "modality": "recombinant virus-like particle vaccine",
+   "moa": "Equine encephalitis immunization",
+   "indications": [
+    "Western, Eastern and Venezuelan equine encephalitis prevention"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "discontinued",
+   "partner": "NIAID Vaccine Research Center",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "EBS-LASV",
+   "aliases": [
+    "EBS-Lassa"
+   ],
+   "modality": "rVSV-vectored vaccine",
+   "moa": "Lassa virus immunization",
+   "indications": [
+    "Lassa fever prevention"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "discontinued",
+   "partner": "CEPI (funding ended)",
+   "source": "https://www.lobbyregister.bundestag.de/media/88/22/796815/Emergent-Annual-Report-2025.pdf"
+  },
+  {
+   "name": "UniFlu",
+   "aliases": [],
+   "modality": "vaccine",
+   "moa": "Universal influenza vaccine",
+   "indications": [
+    "influenza"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "unknown",
+   "partner": null,
+   "source": "https://www.emergentbiosolutions.com/products-services/pipeline/"
+  }
+ ],
+ "notes": "Pipeline page lists UniFlu, WEVEE VLP, EBS-Lassa, EBS-Marburg, EBS-Sudan, Pan-Ebola mAb with no readable stages (page possibly stale). FY2025 10-K (Feb 2026): EBS-MARV, EBS-SUDV, Pan-Ebola mAbs and WEVEE-VLP 'deprioritized end of 2025' (recorded as discontinued - may be paused rather than terminated); EBS-LASV discontinued 2025. UniFlu not mentioned in visible 10-K text - status unknown. Only first 100k chars of 10-K read. MOAs for marketed products partly generic."
+}

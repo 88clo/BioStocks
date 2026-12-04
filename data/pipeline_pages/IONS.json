@@ -1,0 +1,393 @@
+{
+ "ticker": "IONS",
+ "pipeline_url": "https://neurology.ionis.com/our-pipeline",
+ "url_source": "search result",
+ "checked": "2026-12-04",
+ "programs": [
+  {
+   "name": "TRYNGOLZA",
+   "aliases": [
+    "olezarsen"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "APOC3-targeting antisense",
+   "indications": [
+    "familial chylomicronemia syndrome",
+    "severe hypertriglyceridemia (sNDA submitted)"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "DAWNZERA",
+   "aliases": [
+    "donidalorsen"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "RNA-targeted (target not stated in source)",
+   "indications": [
+    "hereditary angioedema prophylaxis"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "WAINUA",
+   "aliases": [
+    "eplontersen"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "unknown (not stated in source)",
+   "indications": [
+    "ATTRv polyneuropathy"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "partnered",
+   "partner": "AstraZeneca",
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "Eplontersen (ATTR-CM)",
+   "aliases": [
+    "CARDIO-TTRansform"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "unknown (not stated in source)",
+   "indications": [
+    "ATTR cardiomyopathy"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "partnered",
+   "partner": "AstraZeneca (implied in source)",
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "SPINRAZA",
+   "aliases": [
+    "nusinersen",
+    "nusinersen high dose"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "unknown (not stated in source)",
+   "indications": [
+    "spinal muscular atrophy"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Biogen (royalties)",
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "QALSODY",
+   "aliases": [
+    "tofersen"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "SOD1-targeting antisense",
+   "indications": [
+    "SOD1 ALS",
+    "presymptomatic SOD1 ALS"
+   ],
+   "stage": "Approved",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Biogen (royalties)",
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "Zilganersen",
+   "aliases": [],
+   "modality": "antisense oligonucleotide",
+   "moa": "unknown (not stated in source)",
+   "indications": [
+    "Alexander disease"
+   ],
+   "stage": "Filed",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "Bepirovirsen",
+   "aliases": [],
+   "modality": "antisense oligonucleotide",
+   "moa": "unknown (not stated in source)",
+   "indications": [
+    "chronic hepatitis B"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "partnered",
+   "partner": "partner not named in source",
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "Pelacarsen",
+   "aliases": [],
+   "modality": "antisense oligonucleotide",
+   "moa": "Lp(a)-lowering antisense",
+   "indications": [
+    "Lp(a)-driven cardiovascular disease"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "partnered",
+   "partner": "partner not named in source",
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "Ulefnersen",
+   "aliases": [
+    "ION363",
+    "FUSION"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "FUS-targeting antisense",
+   "indications": [
+    "FUS-ALS"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Otsuka",
+   "source": "https://neurology.ionis.com/our-pipeline"
+  },
+  {
+   "name": "Sefaxersen",
+   "aliases": [
+    "IMAGINATION"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "unknown (not stated in source)",
+   "indications": [
+    "IgA nephropathy"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "Obudanersen",
+   "aliases": [
+    "ION582",
+    "REVEAL"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "UBE3A-ATS targeting antisense",
+   "indications": [
+    "Angelman syndrome"
+   ],
+   "stage": "Phase 3",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://neurology.ionis.com/our-pipeline"
+  },
+  {
+   "name": "Salanersen",
+   "aliases": [
+    "BIIB115"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "SMN2-targeting antisense",
+   "indications": [
+    "spinal muscular atrophy"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Biogen",
+   "source": "https://neurology.ionis.com/our-pipeline"
+  },
+  {
+   "name": "Sapablursen",
+   "aliases": [],
+   "modality": "antisense oligonucleotide",
+   "moa": "unknown (not stated in source)",
+   "indications": [
+    "polycythemia vera"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "out-licensed",
+   "partner": "Ono Pharmaceutical",
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "Opemalirsen",
+   "aliases": [],
+   "modality": "antisense oligonucleotide",
+   "moa": "unknown (not stated in source)",
+   "indications": [
+    "APOL1-mediated chronic kidney disease"
+   ],
+   "stage": "unknown",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "Tonlamarsen",
+   "aliases": [],
+   "modality": "antisense oligonucleotide",
+   "moa": "unknown (not stated in source)",
+   "indications": [
+    "uncontrolled hypertension"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://ir.ionis.com/node/34176/pdf"
+  },
+  {
+   "name": "Diranersen",
+   "aliases": [
+    "BIIB080",
+    "IONIS-MAPTRx",
+    "CELIA"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "Tau (MAPT)-targeting antisense",
+   "indications": [
+    "Alzheimer's disease"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Biogen",
+   "source": "https://neurology.ionis.com/our-pipeline"
+  },
+  {
+   "name": "Tominersen",
+   "aliases": [
+    "IONIS-HTTRx",
+    "RG6042",
+    "GENERATION HD2"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "HTT-targeting antisense",
+   "indications": [
+    "Huntington's disease"
+   ],
+   "stage": "Phase 2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://neurology.ionis.com/our-pipeline"
+  },
+  {
+   "name": "ION717",
+   "aliases": [
+    "PrProfile"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "PRNP-targeting antisense",
+   "indications": [
+    "prion disease"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://neurology.ionis.com/our-pipeline"
+  },
+  {
+   "name": "ION440",
+   "aliases": [
+    "ATTUNE"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "MECP2-targeting antisense",
+   "indications": [
+    "MECP2 duplication syndrome"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://neurology.ionis.com/our-pipeline"
+  },
+  {
+   "name": "ION356",
+   "aliases": [
+    "ORBIT"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "PLP1-targeting antisense",
+   "indications": [
+    "Pelizaeus-Merzbacher disease"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://neurology.ionis.com/our-pipeline"
+  },
+  {
+   "name": "ION464",
+   "aliases": [
+    "BIIB101",
+    "HORIZON"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "SNCA-targeting antisense",
+   "indications": [
+    "multiple system atrophy",
+    "Parkinson's disease"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://neurology.ionis.com/our-pipeline"
+  },
+  {
+   "name": "ION337",
+   "aliases": [
+    "ASCEND"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "SCN1A-targeting antisense",
+   "indications": [
+    "Dravet syndrome"
+   ],
+   "stage": "Phase 1/2",
+   "platform": false,
+   "status": "active",
+   "partner": null,
+   "source": "https://neurology.ionis.com/our-pipeline"
+  },
+  {
+   "name": "ION892",
+   "aliases": [
+    "RG6627",
+    "RO7812653"
+   ],
+   "modality": "antisense oligonucleotide",
+   "moa": "APOE-targeting antisense",
+   "indications": [
+    "Alzheimer's disease"
+   ],
+   "stage": "Phase 1",
+   "platform": false,
+   "status": "partnered",
+   "partner": "Roche",
+   "source": "https://neurology.ionis.com/our-pipeline"
+  }
+ ],
+ "notes": "Only the neurology pipeline page appeared in search; the main ionispharma.com/ionis.com pipeline page was not fetched, so preclinical and some cardiometabolic/other programs may be missing. Other source: Q4/FY2025 release (Feb 25, 2026) - stages as of then: olezarsen sHTG sNDA submitted (US decision 2026); zilganersen NDA submitted (decision 2H 2026); bepirovirsen Phase 3 met primary endpoint, filings from Q1 2026; pelacarsen HORIZON data mid-2026; salanersen and sapablursen Phase 3 initiation planned 2026; SPINRAZA high dose US PDUFA Apr 3, 2026. Neurology page shows conflicting stage footnotes (ION356 Phase 2 vs Phase 1b; ION464 Phase 2 vs Phase 1; salanersen Phase 2 vs Phase 1) - lower/footnote stage recorded for ION356/ION464. Tominersen listed as Ionis-owned on neurology page despite Roche code RG6042. Partners for bepirovirsen/pelacarsen not named in source. Gene editing mentioned without named programs. Modality assumed antisense for all (Ionis platform) - not stated per program."
+}
