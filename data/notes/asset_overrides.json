@@ -1,0 +1,107 @@
+{
+ "_about": "Hand corrections to the registry-derived asset list (Dec 4 2026). status: lead | marketed | partnered | divested | discontinued. Applied by scripts/build_pipeline_assets.py.",
+ "VRCA": {
+  "vp102": {
+   "status": "marketed",
+   "note": "VP-102 is cantharidin, sold as YCANTH; warts is a lifecycle indication of the marketed product"
+  },
+  "to208": {
+   "status": "marketed",
+   "note": "cantharidin (YCANTH) formulation"
+  },
+  "cantharidin": {
+   "status": "marketed",
+   "note": "YCANTH"
+  }
+ },
+ "VNDA": {
+  "tasimelteon": {
+   "status": "marketed",
+   "note": "HETLIOZ"
+  },
+  "ponesimod": {
+   "status": "marketed",
+   "note": "PONVORY, approved in MS; psoriasis is a lifecycle study"
+  },
+  "trichostatina": {
+   "status": "discontinued",
+   "note": "academic-era compound with no current program"
+  }
+ },
+ "IRD": {
+  "phentolamineophthalmicsolution": {
+   "status": "marketed",
+   "note": "phentolamine ophthalmic is RYZUMVI, partnered with Viatris"
+  }
+ },
+ "OCUL": {
+  "otxtki": {
+   "status": "lead",
+   "note": "OTX-TKI is AXPAXLI, the lead"
+  },
+  "intravitrealinjectionofaxitinib": {
+   "status": "lead",
+   "note": "AXPAXLI (axitinib implant), the lead, in diabetic retinopathy"
+  }
+ },
+ "ABEO": {
+  "abo102": {
+   "status": "partnered",
+   "note": "licensed to Ultragenyx (UX111)"
+  }
+ },
+ "SPRO": {
+  "spr994": {
+   "status": "partnered",
+   "note": "tebipenem HBr is licensed to GSK"
+  }
+ },
+ "PRQR": {
+  "sepofarsen": {
+   "status": "divested",
+   "note": "sold to Laboratoires Thea in 2022"
+  }
+ },
+ "IVVD": {
+  "vyd222": {
+   "status": "marketed",
+   "note": "pemivibart, authorized as PEMGARDA"
+  }
+ },
+ "BIOA": {
+  "bge105": {
+   "status": "discontinued",
+   "note": "azelaprag development stopped in 2024 after liver-enzyme findings"
+  }
+ },
+ "RZLT": {
+  "rz358": {
+   "status": "lead",
+   "note": "RZ358 is ersodetug, the lead"
+  }
+ },
+ "NMRA": {
+  "nmra335140": {
+   "status": "lead",
+   "note": "NMRA-335140 is navacaprant, the lead"
+  }
+ },
+ "IONS": {
+  "ion682884": {
+   "status": "partnered",
+   "note": "eplontersen (WAINUA), approved and partnered with AstraZeneca"
+  }
+ },
+ "ALEC": {
+  "al001": {
+   "status": "discontinued",
+   "note": "latozinemab missed in the INFRONT-3 Phase 3"
+  }
+ },
+ "MGNX": {
+  "margetuximab": {
+   "status": "divested",
+   "note": "MARGENZA was sold to TerSera"
+  }
+ }
+}

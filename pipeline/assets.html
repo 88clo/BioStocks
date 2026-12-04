@@ -1,0 +1,102 @@
+<!-- Pipeline assets view (Dec 4 2026): every registered program of every covered company, valued like a lead and screened
+     for what we could buy: a carve-out into a NewCo, or structured financing secured on the asset. Data: data/pipeline_assets_view.json,
+     built by scripts/build_pipeline_assets.py from ClinicalTrials.gov plus our asset notes and hand corrections. -->
+<script type="application/json" id="assets-data">{{DATA:pipeline_assets_view}}</script>
+<style>
+.pa-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 12px}
+.pa-f select,.pa-f input{font:inherit;font-size:13px;padding:6px 8px;border:1px solid #d0d5dd;border-radius:6px;background:#fff;min-height:34px}
+.pa-f input[type=search]{min-width:220px}
+.pa-row{cursor:pointer}.pa-row:hover td{background:rgba(0,70,60,.04)}
+.pa-sc{display:inline-block;min-width:34px;text-align:center;font-weight:600;border-radius:5px;padding:1px 5px;font-variant-numeric:tabular-nums}
+.pa-hi{background:#d9f2e4;color:#0b5132}.pa-md{background:#eef3e1;color:#3d5216}.pa-lo{background:#f2f4f7;color:#475467}
+.pa-tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:#f2f4f7;color:#344054;white-space:nowrap}
+.pa-co{background:#e7f0ff;color:#1d3f8a}.pa-sf{background:#fdf0e1;color:#8a4b0f}
+.pa-det td{background:#fafbfc;font-size:12.5px;line-height:1.5}
+.pa-det ul{margin:4px 0 6px 18px;padding:0}.pa-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.pa-k{color:#667085}.pa-tr{font-size:11.5px;width:100%;border-collapse:collapse}.pa-tr td{padding:2px 6px 2px 0;border:0;background:none}
+@media(max-width:800px){.pa-g{grid-template-columns:1fr}.pa-hide{display:none}}
+</style>
+<script>
+(function(){
+  window.BRF_PAGES=window.BRF_PAGES||{};
+  var J=function(id){try{return JSON.parse(document.getElementById(id).textContent);}catch(e){return null;}};
+  var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var M=function(v){return v==null?'—':Math.abs(v)>=1000?'$'+(v/1000).toFixed(Math.abs(v)>=10000?0:1)+'B':'$'+Math.round(v)+'M';};
+  var P=function(v){return v==null?'—':Math.round(v*100)+'%';};
+  var TA={onc:'Oncology',heme:'Hematology',rare:'Rare disease',cns:'Neuro and psych',inf:'Infectious',eye:'Eye',cardio:'Cardio',metab:'Metabolic and renal',immuno:'Immunology',other:'Other'};
+  var STG=['Approved','Filed','Phase 3','Phase 2/3','Phase 2','Phase 1/2','Phase 1','Preclinical'];
+  var S={deal:'',stage:'',ta:'',min:30,q:'',all:false,open:{},n:60};
+  var DAT=null;
+  function rows(){DAT=DAT||J('assets-data');if(!DAT)return [];var q=S.q.toLowerCase();
+    return DAT.assets.filter(function(a){
+      if(!S.all&&!(a.sc>0))return false; if(!S.all&&a.sc<S.min)return false;
+      if(S.deal&&a.d!==S.deal)return false; if(S.stage&&a.st!==S.stage)return false; if(S.ta&&a.ta!==S.ta)return false;
+      if(q&&[a.t,a.a,(a.al||[]).join(' '),(a.c||[]).join(' '),a.moa].join(' ').toLowerCase().indexOf(q)<0)return false; return true;});}
+  function name(t){var i=(window.BRF&&window.BRF.IDX||{})[t];var r=(i!=null&&typeof DATA!=='undefined')?DATA[i]:null;return r?(r.nick||r.name||t):t;}
+  function co(t){var i=(window.BRF&&window.BRF.IDX||{})[t];return (i!=null&&typeof DATA!=='undefined')?DATA[i]:null;}
+  function det(a){var r=co(a.t)||{},yr=a.y,rw=r.runway_q;
+    var why=(a.w||[]).map(function(x){return '<li>'+E(x)+'</li>';}).join('');
+    var tr=(a.tr||[]).map(function(x){return '<tr><td><a href="https://clinicaltrials.gov/study/'+E(x[0])+'" target="_blank" rel="noopener">'+E(x[0])+'</a></td><td>'+E(x[1])+'</td><td>'+E(String(x[2]).toLowerCase().replace(/_/g,' '))+'</td><td>'+E(x[3])+'</td><td>'+E(x[4])+(x[5]?' · results posted':'')+'</td></tr>';}).join('');
+    return '<tr class="pa-det"><td colspan="9"><div class="pa-g"><div>'+
+      '<b>Why it could be bought'+(a.d?' ('+E(a.d.toLowerCase())+')':'')+'</b><ul>'+(why||'<li>No buy case: '+E(a.x||'scores zero')+'</li>')+'</ul>'+
+      '<div><span class="pa-k">Carve-out score</span> '+a.scc+' · <span class="pa-k">structured-financing score</span> '+a.scs+'</div>'+
+      (a.moa?'<div><span class="pa-k">Mechanism:</span> '+E(a.moa)+'</div>':'')+
+      ((a.al||[]).length?'<div><span class="pa-k">Also registered as:</span> '+E(a.al.join(', '))+'</div>':'')+
+      (tr?'<div style="margin-top:6px"><b>Registered trials</b> ('+a.nt+', '+a.na+' active)</div><table class="pa-tr">'+tr+'</table>':'')+
+      '</div><div><b>Value, on our lead-program basis</b>'+
+      '<div><span class="pa-k">Odds of approval</span> '+P(a.pos)+' ('+E(a.st)+', '+E(TA[a.ta]||a.ta)+')</div>'+
+      '<div><span class="pa-k">Peak sales</span> '+M(a.pk)+(a.pb==='comparables'&&(a.cp||[]).length?' (median of comparable programs: '+a.cp.map(function(t){return '<span class="tk" data-tk="'+E(t)+'">'+E(t)+'</span>';}).join(', ')+')':' (therapy-area median)')+'</div>'+
+      '<div><span class="pa-k">Years to approval</span> '+yr+'</div>'+
+      '<div><span class="pa-k">Risk-adjusted value</span> '+M(a.v)+(a.vr?' · '+(a.vr>3?'more than 3x':P(a.vr)+' of')+' the owner’s enterprise value'+(a.vr>3?' (the market values the company near its cash)':''):'')+'</div>'+
+      '<div style="margin-top:6px"><b>The owner</b></div>'+
+      '<div><span class="tk" data-tk="'+E(a.t)+'">'+E(a.t)+'</span> '+E(name(a.t))+(r.call?' · our call '+E(r.call):'')+'</div>'+
+      '<div><span class="pa-k">Market cap / cash</span> '+M(r.mc/1e6)+' / '+M(r.cash/1e6)+(typeof rw==='number'&&rw<99?' · about '+Math.round(rw)+' quarters of cash':'')+'</div>'+
+      ((a.pr||[]).length?'<div><span class="pa-k">Partner on record:</span> '+E(a.pr.join(', '))+'</div>':'')+
+      '<div class="v3-int" style="margin-top:6px;color:#667085">Source: '+E(a.src)+'. Registry phase is the highest registered trial; check the company’s latest 10-K before acting.</div>'+
+      '</div></div></td></tr>';}
+  function table(){var R=rows(),sh=R.slice(0,S.n);
+    var h='<table class="brf-t" style="font-size:12.5px;width:100%"><tr><th class="r">Score</th><th>Asset</th><th>Owner</th><th>Stage</th><th>Indication</th><th class="r pa-hide">Value</th><th class="r pa-hide">Share of EV</th><th>Deal</th><th class="pa-hide">Main reason</th></tr>';
+    sh.forEach(function(a,i){var k=a.t+'|'+a.a,cl=a.sc>=60?'pa-hi':a.sc>=40?'pa-md':'pa-lo';
+      h+='<tr class="pa-row" data-k="'+E(k)+'"><td class="r"><span class="pa-sc '+cl+'">'+(a.sc>0?Math.round(a.sc):'—')+'</span></td><td><b>'+E(a.a)+'</b>'+(a.ld?' <span class="pa-tag">lead</span>':'')+'</td>'+
+        '<td><span class="tk" data-tk="'+E(a.t)+'">'+E(a.t)+'</span></td><td style="white-space:nowrap">'+E(a.st)+'</td><td>'+E((a.c||[]).slice(0,2).join('; '))+'</td>'+
+        '<td class="r pa-hide">'+M(a.v)+'</td><td class="r pa-hide">'+(a.vr?P(a.vr):'—')+'</td>'+
+        '<td>'+(a.d?'<span class="pa-tag '+(a.d==='Carve-out'?'pa-co':'pa-sf')+'">'+E(a.d)+'</span>':'<span class="pa-k" style="font-size:11.5px">'+E(a.x||'')+'</span>')+'</td>'+
+        '<td class="pa-hide" style="font-size:12px">'+E((a.w||[])[0]||'')+'</td></tr>';
+      if(S.open[k])h+=det(a);});
+    h+='</table>';
+    if(R.length>S.n)h+='<p><button type="button" class="pa-more" style="font:inherit;padding:6px 12px;border-radius:6px;border:1px solid #d0d5dd;background:#fff;cursor:pointer">Show 60 more ('+(R.length-S.n)+' left)</button></p>';
+    if(!R.length)h='<p class="brf-note">No assets match these filters.</p>';
+    return '<div class="pa-count" style="font-size:12.5px;color:#667085;margin-bottom:6px">'+R.length+' assets</div>'+h;}
+  function html(){DAT=DAT||J('assets-data');if(!DAT)return '<div class="brf-note">No pipeline data.</div>';
+    var A=DAT.assets,buy=A.filter(function(a){return a.sc>0;}),hi=A.filter(function(a){return a.sc>=60;});
+    var opt=function(v,l,cur){return '<option value="'+E(v)+'"'+(v===cur?' selected':'')+'>'+E(l)+'</option>';};
+    var tile=function(k,v,s){return '<div class="v3-tile"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>';};
+    var h='<h2 style="margin:0 0 4px">Which pipeline assets could we buy?</h2>'+
+      '<p style="margin:0 0 12px;max-width:900px">Every registered program at the '+DAT.n_co+' companies we cover, valued on the same basis as a lead program, then screened for a carve-out into a NewCo or a structured financing secured on the asset. Lead programs, licensed assets and programs with no recent trial are shown but not scored.</p>'+
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:6px">'+
+      tile('Programs identified',A.length.toLocaleString(),'across '+DAT.n_co+' companies')+
+      tile('Could be bought',buy.length,'non-lead, unlicensed, with human data')+
+      tile('Strong candidates',hi.length,'score 60 or more')+
+      tile('Carve-out / structured',buy.filter(function(a){return a.d==='Carve-out';}).length+' / '+buy.filter(function(a){return a.d==='Structured financing';}).length,'best-fit deal type')+'</div>'+
+      '<div class="v3-int brf-note" style="max-width:1000px;font-size:12.5px">How it works. Programs come from ClinicalTrials.gov (every interventional trial each company sponsors, grouped by drug name and alias) plus our asset notes and hand corrections. Value = 3x peak sales × odds of approval, discounted at 15% to approval, less 60% of the development cost still to spend: the same formula as our lead programs. Odds are industry rates by stage, adjusted by therapy area; peak sales are the median of our own estimates for lead programs in the same indication, or the therapy-area median. Carve-out favours shelved or off-strategy programs with human data at owners short of cash; structured financing favours live mid- or late-stage programs that need a funded trial. Both reward value the market ignores and penalise crowded indications.</div>'+
+      '<div class="pa-f">'+
+      '<input type="search" id="pa-q" placeholder="Search asset, company, indication" value="'+E(S.q)+'" aria-label="Search assets">'+
+      '<select id="pa-deal" aria-label="Deal type">'+opt('','All deal types',S.deal)+opt('Carve-out','Carve-out',S.deal)+opt('Structured financing','Structured financing',S.deal)+'</select>'+
+      '<select id="pa-stage" aria-label="Stage">'+opt('','All stages',S.stage)+STG.map(function(s){return opt(s,s,S.stage);}).join('')+'</select>'+
+      '<select id="pa-ta" aria-label="Therapy area">'+opt('','All areas',S.ta)+Object.keys(TA).map(function(k){return opt(k,TA[k],S.ta);}).join('')+'</select>'+
+      '<select id="pa-min" aria-label="Minimum score">'+[0,30,40,50,60].map(function(v){return opt(String(v),v?'Score '+v+'+':'Any score',String(S.min));}).join('')+'</select>'+
+      '<label style="font-size:13px"><input type="checkbox" id="pa-all"'+(S.all?' checked':'')+'> Show every program, including leads and excluded</label></div>'+
+      '<div id="pa-tab">'+table()+'</div>';
+    return '<div class="brf-doc" style="max-width:1400px">'+h+'</div>';}
+  function bind(doc){var box=doc.querySelector('#pa-tab');if(!box)return;
+    var re=function(){box.innerHTML=table();wire();};
+    var wire=function(){box.querySelectorAll('.pa-row').forEach(function(tr){tr.onclick=function(e){if(e.target.closest('.tk'))return;var k=tr.dataset.k;S.open[k]=!S.open[k];re();};});
+      box.querySelectorAll('.tk[data-tk]').forEach(function(x){x.onclick=function(ev){ev.stopPropagation();var i=(window.BRF&&window.BRF.IDX||{})[x.dataset.tk];if(i!=null&&typeof openDrawer==='function')try{openDrawer(i);}catch(err){}};});
+      var mb=box.querySelector('.pa-more');if(mb)mb.onclick=function(){S.n+=60;re();};};
+    var on=function(id,ev,fn){var el=doc.querySelector('#'+id);if(el)el.addEventListener(ev,function(){fn(el);S.n=60;re();});};
+    on('pa-q','input',function(el){S.q=el.value;});on('pa-deal','change',function(el){S.deal=el.value;});on('pa-stage','change',function(el){S.stage=el.value;});
+    on('pa-ta','change',function(el){S.ta=el.value;});on('pa-min','change',function(el){S.min=+el.value;});on('pa-all','change',function(el){S.all=el.checked;});
+    wire();}
+  window.BRF_PAGES.assets={html:html,after:bind};
+})();
+</script>
