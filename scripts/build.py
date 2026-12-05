@@ -41,3 +41,15 @@ if "--no-audit" not in sys.argv and (root / "scripts/sync_calls.py").exists():
     except Exception as e:
         print("sync_calls skipped:", e)
 
+# NOSCRIPT_BANNER: previews that do not run scripts (e.g. the iPad file preview) show a pointer instead of an empty table
+_ix = root / "index.html"
+_h = _ix.read_text(encoding="utf-8")
+_nb = ('<noscript><div style="position:sticky;top:0;z-index:99999;background:#fff4d6;color:#4a3a00;'
+       'font:15px/1.5 -apple-system,system-ui,sans-serif;padding:14px 18px;border-bottom:1px solid #e6cf8a">'
+       '<b>This preview does not run the dashboard.</b> Open the file in Safari or Chrome, or use the published link, '
+       'to see the live dashboard. The numbers below are a stale placeholder.</div></noscript>')
+if "This preview does not run the dashboard" not in _h:
+    _h = _h.replace("<body", "\x00", 1)
+    _i = _h.index("\x00"); _j = _h.index(">", _i)
+    _h = _h[:_i] + "<body" + _h[_i+1:_j+1] + _nb + _h[_j+1:]
+    _ix.write_text(_h, encoding="utf-8")
