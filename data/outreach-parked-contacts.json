@@ -1,0 +1,952 @@
+{
+"MGX": {
+"name": "Pamela Wapnick",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1785279/000119312526455441/mgx-20260930.htm",
+"hits": []
+},
+"GMAB": {
+"name": null,
+"title": null,
+"form": "20-F",
+"d": "2026-02-17",
+"url": "https://www.sec.gov/Archives/edgar/data/1434265/000143426526000014/gmab-20251231_d2.htm",
+"hits": []
+},
+"ESLA": {
+"name": "Peter Xu",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1844417/000121390026120047/ea0309377-10q_estrella.htm",
+"hits": []
+},
+"XCUR": {
+"name": "Gyuyeob Lee",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-20",
+"url": "https://www.sec.gov/Archives/edgar/data/1698530/000119312526470486/xcur-20260930.htm",
+"hits": [
+{
+"d": "2026-02-17",
+"url": "https://www.sec.gov/Archives/edgar/data/1698530/000169853026000013/xcur-20260211.htm",
+"s": [
+"(the \u201cCompany\u201d) appointed Jung Soo Kim as the Chief Executive Officer and President of the Company, and also appointed Gyuyeob Lee as the Interim Chief Financial Officer and Secretary of the Company, each effective as of February 11, 2026.",
+"These appointments replaced Andy Yoo, who resigned as Chief Executive Officer and President of the Company, and Seung Ik Baik, who resigned as Chief Financial Officer and Secretary of the Company, each effective February 9, 2026.",
+"Lee, the Board approved that the Chief Executive Officer and Interim Chief Financial Officer services are provided to the Company pursuant to executive services agreements to be entered into between the Company and Innocircle Advisors Inc."
+]
+},
+{
+"d": "2026-02-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1698530/000169853026000009/xcur-20260206.htm",
+"s": [
+"Executive Management Change On February 6, 2026, Andy Yoo resigned as Chief Executive Officer and President of the Company, and Seung Ik Baik resigned as Chief Financial Officer and Secretary of the Company, each effective February 9, 2026."
+]
+},
+{
+"d": "2025-06-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1698530/000169853025000047/xcur-20250606.htm",
+"s": [
+"Appointment of Principal Officers Executive Management Updates As of June 6, 2025, the Board of Directors of the Company approved severance packages and adjustments to the annual base salaries of the Company\u2019s Chief Executive Officer, Andy Yoo, and its Chief Financial Officer, Seung Ik Baik."
+]
+}
+]
+},
+"KPTI": {
+"name": null,
+"title": null,
+"form": null,
+"d": null,
+"url": null,
+"hits": []
+},
+"ATNM": {
+"name": "Matthew David",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1388320/000121390026120788/ea0308770-10q_actinium.htm",
+"hits": [
+{
+"d": "2026-10-15",
+"url": "https://www.sec.gov/Archives/edgar/data/1388320/000121390026109884/ea0308542-8k_actinium.htm",
+"s": [
+"Appointment of Chief Financial Officer On October 14, 2026, Matt David, M.D., age 49, commenced service as Chief Financial Officer and principal financial officer of Actinium Pharmaceuticals, Inc."
+]
+},
+{
+"d": "2026-02-13",
+"url": "https://www.sec.gov/Archives/edgar/data/1388320/000121390026016559/ea0277127-8k_actinium.htm",
+"s": [
+"On February 11, 2026, Steve O\u2019Loughlin tendered his resignation as the Chief Financial Officer of Actinium Pharmaceuticals, Inc.",
+"O\u2019Loughlin\u2019s resignation as the principal financial officer of the Company, the Board appointed Sandesh Seth, the current Chairman and Chief Executive Officer of the Company, to serve as the principal financial officer, effective as of the Effective Date."
+]
+}
+]
+},
+"TCRX": {
+"name": "Gavin MacBeath",
+"title": "CEO, also principal financial officer",
+"form": "10-Q",
+"d": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1783328/000119312526456919/tcrx-20260930.htm",
+"hits": [
+{
+"d": "2026-09-02",
+"url": "https://www.sec.gov/Archives/edgar/data/1783328/000119312526379343/d309786d8k.htm",
+"s": [
+"Appointment of Principal Financial Officer and Principal Accounting Officer As of the Effective Date, Gavin MacBeath, Ph.D., the Company\u2019s Chief Executive Officer, assumed the duties of the principal financial officer and principal accounting officer of the Company."
+]
+},
+{
+"d": "2026-04-02",
+"url": "https://www.sec.gov/Archives/edgar/data/1783328/000119312526138973/d923169d8k.htm",
+"s": [
+"Amello, the Chief Financial Officer and principal financial officer of the Company, as the Company\u2019s principal accounting officer, effective April 10, 2026."
+]
+}
+]
+},
+"ELTX": {
+"name": "Preetam Shah",
+"title": "Chief Strategy & Financial Officer",
+"form": "10-Q",
+"d": "2026-11-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1601485/000160148526000066/eltx-20260930.htm",
+"hits": []
+},
+"ONCY": {
+"name": "Kirk Look",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-13",
+"url": "https://www.sec.gov/Archives/edgar/data/1129928/000112992826000086/oncy-20260930.htm",
+"hits": []
+},
+"ACTU": {
+"name": "Paul Lytle",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-13",
+"url": "https://www.sec.gov/Archives/edgar/data/1652935/000168316826008697/actuate_i10q-093026.htm",
+"hits": []
+},
+"RNXT": {
+"name": "Mark Voll",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1574094/000119312526449910/rnxt-20260930.htm",
+"hits": [
+{
+"d": "2026-02-06",
+"url": "https://www.sec.gov/Archives/edgar/data/1574094/000149315226005437/form8-k.htm",
+"s": [
+"On February 4, 2026, the Board appointed Mark Voll, a consultant to the Company, as the Company\u2019s Chief Financial Officer, effective immediately."
+]
+}
+]
+},
+"RVMD": {
+"name": "Jack Anders",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-04",
+"url": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526447253/rvmd-20260930.htm",
+"hits": []
+},
+"TVRD": {
+"name": "Dan Conn",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-13",
+"url": "https://www.sec.gov/Archives/edgar/data/1346830/000110465926126508/tvrd-20260930x10q.htm",
+"hits": []
+},
+"KYNB": {
+"name": "David DeLucia",
+"title": "SVP & CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/921299/000119312526463519/kynb-20260930.htm",
+"hits": []
+},
+"RADX": {
+"name": null,
+"title": null,
+"form": "20-F",
+"d": "2026-09-30",
+"url": "https://www.sec.gov/Archives/edgar/data/1949257/000121390026105181/ea0306842-20f_radiopharm.htm",
+"hits": []
+},
+"TELO": {
+"name": "Andriy Mushak",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-06",
+"url": "https://www.sec.gov/Archives/edgar/data/1971532/000149315226050489/form10-q.htm",
+"hits": [
+{
+"d": "2026-06-08",
+"url": "https://www.sec.gov/Archives/edgar/data/1971532/000149315226027752/form8-k.htm",
+"s": [
+"Compensatory Arrangements of Certain Officers Appointment of Andriy Mushak as the Fractional Chief Financial Officer Effective June 6, 2026, Alan Weichselbaum will be no longer serving as the Chief Financial Officer of Telomir Pharmaceuticals, Inc.",
+"On June 3, 2026, the board of directors of the Company appointed Andriy Mushak to serve as the Company\u2019s fractional Chief Financial Officer, effective as of June 6, 2026 (the \u201cEffective Date\u201d)."
+]
+}
+]
+},
+"ATOS": {
+"name": "Mark J. Daniel",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1488039/000119312526454468/atos-20260930.htm",
+"hits": [
+{
+"d": "2025-10-14",
+"url": "https://www.sec.gov/Archives/edgar/data/1488039/000119312525238065/atos-20251014.htm",
+"s": [
+"Mark Daniel as the Chief Financial Officer of the Company (\u201cCFO\u201d), effective immediately."
+]
+}
+]
+},
+"LONA": {
+"name": "Robert Renninger",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1620463/000119312526463518/lona-20260930.htm",
+"hits": []
+},
+"CNTX": {
+"name": "Jennifer Minai-Azary",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1842952/000162828026072730/cntx-20260930.htm",
+"hits": []
+},
+"NXTC": {
+"name": "Steven P. Cobourn",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1661059/000110465926125220/nxtc-20260930x10q.htm",
+"hits": []
+},
+"CVM": {
+"name": "Patricia Prichep",
+"title": "Principal Financial Officer",
+"form": "10-Q",
+"d": "2026-08-14",
+"url": "https://www.sec.gov/Archives/edgar/data/725363/000165495426007657/cvm_10q.htm",
+"hits": []
+},
+"BYSI": {
+"name": "Na Li",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1677940/000117184326007435/bysi20260930_10q.htm",
+"hits": [
+{
+"d": "2026-06-04",
+"url": "https://www.sec.gov/Archives/edgar/data/1677940/000117184326003908/f8k_060426.htm",
+"s": [
+"(c) Appointment of Chief Executive Officer and Chief Financial Officer.",
+"Na Li, age 49, is appointed Chief Financial Officer of the Company, effective July 1, 2026.",
+"Li in connection with her appointment as Chief Financial Officer."
+]
+}
+]
+},
+"LTRN": {
+"name": "David R. Margrave",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-17",
+"url": "https://www.sec.gov/Archives/edgar/data/1763950/000149315226052848/form10-q.htm",
+"hits": []
+},
+"APLM": {
+"name": null,
+"title": null,
+"form": "20-F",
+"d": "2026-04-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1944885/000119312526177357/aplm-20251231.htm",
+"hits": []
+},
+"IMMP": {
+"name": "Marc Voigt",
+"title": "CEO & CFO",
+"form": "20-F",
+"d": "2026-10-23",
+"url": "https://www.sec.gov/Archives/edgar/data/1506184/000119312526429413/d109552d20f.htm",
+"hits": []
+},
+"EVAX": {
+"name": "Thomas Frederik Schmidt",
+"title": "CFO",
+"form": "20-F",
+"d": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1828253/000117184326001346/evax20251231_20f.htm",
+"hits": []
+},
+"OSTX": {
+"name": "Francis Knuettel II",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1795091/000121390026120639/ea0312267-10q_ostherapies.htm",
+"hits": [
+{
+"d": "2026-10-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1795091/000121390026106849/ea0307611-8k_ostherapies.htm",
+"s": [
+"Effective September 29, 2026, the Board of Directors of OS Therapies Incorporated (the \u201cCompany\u201d) appointed Francis (Frank) Knuettel II to serve as Chief Financial Officer of the Company and Kerry Clem to serve as Chief Commercial Officer of the Company.",
+"Knuettel\u2019s appointment as Chief Financial Officer, the Company entered into an employment agreement with Mr."
+]
+}
+]
+},
+"PLRX": {
+"name": "Keith Cummings",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1746473/000174647326000125/plrx-20260930.htm",
+"hits": [
+{
+"d": "2026-04-17",
+"url": "https://www.sec.gov/Archives/edgar/data/1746473/000174647326000050/plrx-20260414.htm",
+"s": [
+"Pursuant to the Repricing, effective as of the Effective Date, all options granted on or before March 1, 2025 pursuant to the 2015 Plan, the 2020 Plan, or the 2022 Plan that are held by employees as of the Effective Date, including the Company\u2019s executive officers, namely, Bernard Coulie, M.D., Ph.D., the Company\u2019s President and Chief Executive Officer, Keith Cummings, M.D., MBA, the Company\u2019s Chi"
+]
+}
+]
+},
+"INMB": {
+"name": "Cory Ellspermann",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1711754/000121390026116359/ea0309228-10q_inmune.htm",
+"hits": []
+},
+"PTHS": {
+"name": "John M. Gay",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1919246/000191924626000135/pths-20260930.htm",
+"hits": [
+{
+"d": "2026-05-21",
+"url": "https://www.sec.gov/Archives/edgar/data/1919246/000191924626000078/pths-20260515.htm",
+"s": [
+"As previously disclosed, the Board terminated Francis Knuettel II from his position as Chief Financial Officer, Treasurer and Secretary of the Company, effective April 10, 2026."
+]
+},
+{
+"d": "2026-04-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1919246/000191924626000058/pths-20260410.htm",
+"s": [
+"Gay, age 49, to serve as Chief Financial Officer of the Company, effective April 10, 2026.",
+"Gay as Chief Financial Officer, the Board terminated Francis Knuettel II from his position as Chief Financial Officer of the Company, effective April 10, 2026."
+]
+},
+{
+"d": "2025-12-23",
+"url": "https://www.sec.gov/Archives/edgar/data/1919246/000175392625001964/g085052_8k.htm",
+"s": [
+"Einhorn, age 66, is an employee of Danforth Advisors, LLC, serving as a fractional Chief Financial Officer and Strategic Advisor since April 2022, where he provides CFO advisory services and interim finance leadership to public and private biotechnology and commercial pharmaceutical companies, including recent roles as Interim CFO of Cognition Therapeutics, Inc., Head of Finance at ITF Therapeutic"
+]
+},
+{
+"d": "2025-07-02",
+"url": "https://www.sec.gov/Archives/edgar/data/1919246/000175392625001055/g084856_8k.htm",
+"s": [
+"In connection with the Merger and pursuant to the Merger Agreement, at the Effective Time, the following individuals were appointed to serve as executive officers of the Company: Name of Executive Officer Age Position Scott Plesha 61 Chief Executive Officer, President and Director Francis Knuettel II 59 Chief Financial Officer (principal financial officer and principal accounting officer) Sai Rang"
+]
+}
+]
+},
+"EYPT": {
+"name": "George O. Elston",
+"title": "EVP & CFO",
+"form": "10-Q",
+"d": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1314102/000119312526458319/eypt-20260930.htm",
+"hits": []
+},
+"KLRS": {
+"name": "Liisa Bayko",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1754068/000119312526455378/klrs-20260930.htm",
+"hits": [
+{
+"d": "2026-07-20",
+"url": "https://www.sec.gov/Archives/edgar/data/1754068/000119312526308382/d125092d8k.htm",
+"s": [
+"Appointment of Chief Financial Officer On July 16, 2026, the Board of Directors (the \u201cBoard\u201d) of Kalaris Therapeutics, Inc.",
+"(the \u201cCompany\u201d) appointed Liisa Bayko as Chief Financial Officer and Treasurer of the Company, effective as of July 20, 2026 (the \u201cEffective Date\u201d).",
+"Prior to her appointment as Chief Financial Officer and Treasurer of the Company, Ms.",
+"Bayko was appointed as the Chief Financial Officer and Treasurer of the Company."
+]
+},
+{
+"d": "2026-04-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1754068/000119312526151215/d108368d8k.htm",
+"s": [
+"Resignation of Chief Financial Officer On April 8, 2026, Matthew Gall notified Kalaris Therapeutics, Inc.",
+"(the \u201cCompany\u201d) of his decision to resign as the Chief Financial Officer of the Company, effective April 14, 2026 (the \u201cSeparation Date\u201d).",
+"Appointment of Principal Financial Officer As a result of Mr.",
+"Gall\u2019s resignation, Brett Hagen, the Company\u2019s Chief Accounting Officer and principal accounting officer, will also serve as the Company\u2019s principal financial officer, effective as of the Separation Date."
+]
+},
+{
+"d": "2025-11-03",
+"url": "https://www.sec.gov/Archives/edgar/data/1754068/000119312525261697/d14509d8k.htm",
+"s": [
+"(the \u201cCompany\u201d) appointed Matthew Gall as Chief Financial Officer and Treasurer of the Company, effective as of November 3, 2025 (the \u201cEffective Date\u201d).",
+"Prior to his appointment as Chief Financial Officer and Treasurer of the Company, Mr.",
+"Gall was appointed as the Chief Financial Officer and Treasurer of the Company.",
+"Gall\u2019s designation as principal financial officer, Brett Hagan, the Company\u2019s Senior Vice President, Finance and Chief Accounting Officer, ceased to serve as the Company\u2019s principal financial officer, effective as of the Effective Date."
+]
+}
+]
+},
+"PTN": {
+"name": "Stephen T. Wills",
+"title": "EVP, CFO & COO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/911216/000149315226052443/form10-q.htm",
+"hits": []
+},
+"ALDX": {
+"name": "Michael Alfieri",
+"title": "Head of Finance, principal financial officer",
+"form": "10-Q",
+"d": "2026-11-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1341235/000119312526449742/aldx-20260930.htm",
+"hits": []
+},
+"NSRX": {
+"name": "Eyal Rubin",
+"title": "EVP & CFO",
+"form": "20-F",
+"d": "2026-03-25",
+"url": "https://www.sec.gov/Archives/edgar/data/2029039/000149315226012559/form20-f.htm",
+"hits": []
+},
+"JSPR": {
+"name": "Jeet Mahal",
+"title": "President, CEO & interim CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1788028/000121390026120161/ea0310332-10q_jasper.htm",
+"hits": [
+{
+"d": "2026-09-28",
+"url": "https://www.sec.gov/Archives/edgar/data/1788028/000121390026104101/ea0306856-8k_jasper.htm",
+"s": [
+"On September 23, 2026, Herb Cross submitted his resignation, effective as of October 9, 2026, as Chief Financial Officer, Principal Financial Officer, Principal Accounting Officer and Corporate Secretary of Jasper Therapeutics, Inc.",
+"On September 28, 2026, the board of directors of the Company appointed Jeet Mahal, the Company\u2019s President and Chief Executive Officer, as interim Principal Financial Officer, Rick Ruiz, the Company\u2019s Vice President, Finance, as interim Principal Accounting Officer and Matthew Ros, the Company\u2019s Chief Operating Officer, as the interim Corporate Secretary, each effective as of Mr."
+]
+}
+]
+},
+"ACET": {
+"name": "Nick Harvey",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1720580/000172058026000066/acet-20260930.htm",
+"hits": []
+},
+"CNTB": {
+"name": "Lisa Peraza",
+"title": "SVP of Finance",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1835268/000183526826000047/cntb-20260930.htm",
+"hits": []
+},
+"IMA": {
+"name": "Yanina Grant-Huerta",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1835579/000119312526453624/ima-20260930.htm",
+"hits": [
+{
+"d": "2026-07-23",
+"url": "https://www.sec.gov/Archives/edgar/data/1835579/000119312526314167/d143178d8k.htm",
+"s": [
+"On July 20, 2026, ImageneBio, Inc., a Delaware corporation (the \u201cCompany\u201d), based in part on the recommendation of Kristin Yarema, Ph.D., the Company\u2019s Chief Executive Officer, appointed Yanina Grant-Huerta as the Company\u2019s Chief Financial Officer, principal financial officer and principal accounting officer, effective July 20, 2026.",
+"Kristin Yarema, Ph.D., the Company\u2019s Chief Executive Officer, had been serving as the interim principal financial officer of the Company until the appointment of Ms.",
+"In connection with her employment with the Company and appointment as the Company\u2019s Chief Financial Officer, the Company entered into an employment agreement with Ms."
+]
+},
+{
+"d": "2025-10-22",
+"url": "https://www.sec.gov/Archives/edgar/data/1835579/000119312525245823/d55570d8k.htm",
+"s": [
+"(the \u201cCompany\u201d) appointed Kristin Yarema, Ph.D., the Company\u2019s Chief Executive Officer, as the Company\u2019s interim principal financial officer, effective immediately."
+]
+},
+{
+"d": "2025-10-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1835579/000119312525237161/d25863d8k.htm",
+"s": [
+"On October 10, 2025, Jotin Marango, M.D., Ph.D., our Chief Financial Officer and principal financial officer, provided notice of his resignation, effective October 20, 2025."
+]
+}
+]
+},
+"ENLV": {
+"name": null,
+"title": null,
+"form": "20-F",
+"d": "2026-03-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1596812/000121390026033857/ea0282960-20f_enlivex.htm",
+"hits": []
+},
+"SCYX": {
+"name": "Sanjay Subramanian",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1178253/000119312526448644/scyx-20260930.htm",
+"hits": [
+{
+"d": "2026-09-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1178253/000117825326000031/scyx-20260909.htm",
+"s": [
+"Departure of Chief Financial Officer On September 9, 2026, the then-current Chief Financial Officer of SCYNEXIS, Inc.",
+"Macleod ceased serving as the Company\u2019s Chief Financial Officer, principal financial officer and principal accounting officer effective September 9, 2026.",
+"Appointment of New Chief Financial Officer On September 10, 2026, the Company announced that Sanjay Subramanian, MBA, has been appointed to serve as SCYNEXIS\u2019s Chief Financial Officer, in which role he will be SCYNEXIS\u2019s principal financial officer and principal accounting officer.",
+"Subramanian are parties to an employment agreement, effective as of September 9, 2026, setting forth the terms of his employment as SCYNEXIS\u2019s Chief Financial Officer."
+]
+}
+]
+},
+"MCRB": {
+"name": "Marella Thorell",
+"title": "EVP & CFO",
+"form": "10-Q",
+"d": "2026-11-04",
+"url": "https://www.sec.gov/Archives/edgar/data/1609809/000119312526446427/mcrb-20260930.htm",
+"hits": [
+{
+"d": "2026-10-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1609809/000119312526432004/d153649d8k.htm",
+"s": [
+"(the \u201cCompany\u201d), resigned from her positions as Executive Vice President and Chief Financial Officer of the Company, effective November 15, 2026 (the \u201cEffective Date\u201d)."
+]
+},
+{
+"d": "2025-07-22",
+"url": "https://www.sec.gov/Archives/edgar/data/1609809/000119312525162552/d40383d8k.htm",
+"s": [
+"Appointment of New Co-Chief Executive Officers On July 17, 2025, the Company\u2019s Executive Vice President and Chief Financial Officer, Marella Thorell, and the Company\u2019s Executive Vice President and Chief Legal Officer, Thomas J."
+]
+}
+]
+},
+"ALGS": {
+"name": "Lesley Ann Calhoun",
+"title": "COO & CFO",
+"form": "10-Q",
+"d": "2026-11-06",
+"url": "https://www.sec.gov/Archives/edgar/data/1799448/000119312526450798/algs-20260930.htm",
+"hits": [
+{
+"d": "2026-02-04",
+"url": "https://www.sec.gov/Archives/edgar/data/1799448/000119312526037558/d12642d8k.htm",
+"s": [
+"Aneja succeeds Lesley Ann Calhoun, who continues to serve as the Company\u2019s Executive Vice President, Chief Operating Officer & Chief Financial Officer."
+]
+}
+]
+},
+"TVGN": {
+"name": "Kirti Desai",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1860871/000149315226052607/form10-q.htm",
+"hits": []
+},
+"DCOY": {
+"name": "Mark J. Rosenblum",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1615219/000119312526458490/dcoy-20260930.htm",
+"hits": []
+},
+"NNVC": {
+"name": "Meeta Vyas",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1379006/000110465926128532/nnvc-20260930x10q.htm",
+"hits": [
+{
+"d": "2026-09-29",
+"url": "https://www.sec.gov/Archives/edgar/data/1379006/000110465926111952/tm2626486d1_8k.htm",
+"s": [
+"Vyas entered into on May 31, 2013, (the \u201cVyas Employment Agreement\u201d) to continue to serve as the Chief Financial Officer of the Registrant, effective July 1, 2026."
+]
+},
+{
+"d": "2025-10-01",
+"url": "https://www.sec.gov/Archives/edgar/data/1379006/000110465925095676/tm2527703d1_8k.htm",
+"s": [
+"Vyas entered into on May 31, 2013, (the \u201cVyas Employment Agreement\u201d) to continue to serve as the Chief Financial Officer of the Registrant, effective July 1, 2025."
+]
+}
+]
+},
+"MREO": {
+"name": "Christine Fox",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1719714/000119312526452745/mreo-20260930.htm",
+"hits": []
+},
+"EDSA": {
+"name": "Peter J. Weiler",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-08-13",
+"url": "https://www.sec.gov/Archives/edgar/data/1540159/000117184326005502/edsa20260630_10q.htm",
+"hits": []
+},
+"INKT": {
+"name": "Melissa Orilall",
+"title": "Principal Financial Officer",
+"form": "10-Q",
+"d": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1840229/000119312526457280/inkt-20260930.htm",
+"hits": [
+{
+"d": "2026-03-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1840229/000119312526116219/inkt-20260313.htm",
+"s": [
+"Appointment of Principal Financial Officer Effective March 13, 2026, MiNK Therapeutics Inc.'s (the \u201cCompany\u201d) Board of Directors appointed Melissa Orilall, Agenus Inc.'s (\"Agenus\") current Vice President, Global Financial Operations to serve as the Company's Principal Financial Officer."
+]
+}
+]
+},
+"RNTX": {
+"name": "Timothy M. Cunningham",
+"title": "Interim CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1420565/000119312526461944/rntx-20260930.htm",
+"hits": []
+},
+"AARD": {
+"name": "Nelson Sun",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-13",
+"url": "https://www.sec.gov/Archives/edgar/data/1774857/000119312526458957/ck0001774857-20260930.htm",
+"hits": [
+{
+"d": "2026-02-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1774857/000119312526047757/ck0001774857-20260209.htm",
+"s": [
+"Appointment of Chief Operating Officer Effective February 9, 2026, the Company\u2019s Board of Directors (the \u201cBoard\u201d) appointed Nelson Sun, the Company\u2019s current Chief Financial Officer, as the Company\u2019s Chief Operating Officer."
+]
+}
+]
+},
+"BMEA": {
+"name": "Rainer Erdtmann",
+"title": "COO, principal financial officer",
+"form": "10-Q",
+"d": "2026-11-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1840439/000119312526455592/bmea-20260930.htm",
+"hits": []
+},
+"EXOZ": {
+"name": "Fouad Nawaz",
+"title": "VP of Finance",
+"form": "10-Q",
+"d": "2026-11-13",
+"url": "https://www.sec.gov/Archives/edgar/data/2010788/000149315226051689/form10-q.htm",
+"hits": []
+},
+"VERU": {
+"name": "Michele Greco",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-08-10",
+"url": "https://www.sec.gov/Archives/edgar/data/863894/000143774926026664/veru20260630_10q.htm",
+"hits": []
+},
+"IBIO": {
+"name": "Felipe Duran",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1420720/000142072026000036/ibio-20260930x10q.htm",
+"hits": []
+},
+"IXHL": {
+"name": "Joseph Swan",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1873875/000162828026073147/ixhl-20260930.htm",
+"hits": []
+},
+"FLNA": {
+"name": "Eric J. Schoen",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1069530/000143774926035262/sava20260930_10q.htm",
+"hits": []
+},
+"GRCE": {
+"name": "Robert DelAversano",
+"title": "Principal Financial Officer",
+"form": "10-Q",
+"d": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1444192/000114036126043299/ef20080550_10q.htm",
+"hits": []
+},
+"ABOS": {
+"name": "Matthew Zuga",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-10-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1576885/000162828026067276/abos-20260930.htm",
+"hits": [
+{
+"d": "2026-11-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1576885/000162828026075994/abos-20261123.htm",
+"s": [
+"On November 25, 2026, the Board appointed Matthew Zuga to serve as President of the Company, effective November 30, 2026, in addition to his current roles as Chief Financial Officer and Chief Business Officer."
+]
+}
+]
+},
+"ANVS": {
+"name": "Maria Maccecchini",
+"title": "President & CEO, also principal financial officer",
+"form": "10-Q",
+"d": "2026-11-13",
+"url": "https://www.sec.gov/Archives/edgar/data/1477845/000110465926127105/anvs-20260930x10q.htm",
+"hits": [
+{
+"d": "2026-03-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1477845/000110465926034611/tm269828d1_8k.htm",
+"s": [
+"Compensatory Arrangements Effective March 23, 2026, Mark Guerin is no longer employed as as Chief Financial Officer of Annovis Bio, Inc.",
+"The Company anticipates that the board of directors of the Company will appoint Maria Maccecchini, Chief Executive Officer of the Company, to serve as Acting Chief Financial Officer of the Company until a replacement can be identified."
+]
+},
+{
+"d": "2025-09-29",
+"url": "https://www.sec.gov/Archives/edgar/data/1477845/000110465925094522/tm2527170d1_8k.htm",
+"s": [
+"(the \u201cCompany\u201d) appointed Mark Guerin, age 57, as Chief Financial Officer of the Company."
+]
+},
+{
+"d": "2025-08-15",
+"url": "https://www.sec.gov/Archives/edgar/data/1477845/000110465925079248/tm2523187d1_8k.htm",
+"s": [
+"(the \u201cCompany\u201d) received the resignation of Andrew Walsh as Vice President of Finance, the Company\u2019s Principal Financial Officer, effective August 22, 2025.",
+"On August 15, 2025, the board of directors of the Company, by unanimous consent, appointed Maria Maccecchini, Chief Executive Officer of the Company, to serve as Acting Chief Financial Officer of the Company."
+]
+}
+]
+},
+"PMN": {
+"name": "Daniel Geffken",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1374339/000110465926126263/pmn-20260930x10q.htm",
+"hits": []
+},
+"CRVO": {
+"name": "William Elder",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-06",
+"url": "https://www.sec.gov/Archives/edgar/data/1053691/000143774926035571/crvo20260930_10q.htm",
+"hits": []
+},
+"GANX": {
+"name": "Jeanette Weidner",
+"title": "VP Finance, principal financial officer",
+"form": "10-Q",
+"d": "2026-11-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1819411/000110465926125167/ganx-20260930x10q.htm",
+"hits": [
+{
+"d": "2026-09-28",
+"url": "https://www.sec.gov/Archives/edgar/data/1819411/000110465926111391/tm2626106d1_8k.htm",
+"s": [
+"Resignation of Principal Financial Officer On September 22, 2026, Gianluca Fuggetta, Senior Vice President of Finance, principal financial officer, and principal accounting officer of Gain Therapeutics, Inc.",
+"Appointment of Interim Chief Financial Officer On September 24, 2026, the Company\u2019s board of directors appointed Gene Mack, the Company\u2019s current President and Chief Executive Officer, to serve as the Company\u2019s interim Chief Financial Officer, effective as of October 1, 2026.",
+"Mack will continue in his roles as President and Chief Executive Officer and will assume the duties of the Company\u2019s principal financial officer and principal accounting officer until his successor is appointed or until his earlier resignation or removal, and until such time as a permanent replacement is named.",
+"Mack was selected as the Company\u2019s interim Chief Financial Officer."
+]
+}
+]
+},
+"IGC": {
+"name": "Claudia Grimaldi",
+"title": "VP & CCO, principal financial officer",
+"form": "10-Q",
+"d": "2026-11-06",
+"url": "https://www.sec.gov/Archives/edgar/data/1326205/000118518526005237/igc10q093026.htm",
+"hits": []
+},
+"MIRA": {
+"name": "Andriy Mushak",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1904286/000149315226052357/form10-q.htm",
+"hits": [
+{
+"d": "2026-06-08",
+"url": "https://www.sec.gov/Archives/edgar/data/1904286/000149315226027751/form8-k.htm",
+"s": [
+"Appointment of Andriy Mushak as the Fractional Chief Financial Officer Effective June 6, 2026, Alan Weichselbaum will be no longer serving as the Chief Financial Officer of Mira Pharmaceuticals, Inc.",
+"On June 2, 2026, the board of directors of the Company appointed Andriy Mushak to serve as the Company\u2019s fractional Chief Financial Officer, effective as of June 6, 2026 (the \u201cEffective Date\u201d)."
+]
+}
+]
+},
+"DWTX": {
+"name": "Angela Walsh",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-06",
+"url": "https://www.sec.gov/Archives/edgar/data/1818844/000110465926123635/dwtx-20260930x10q.htm",
+"hits": []
+},
+"TNXP": {
+"name": "Bradley Saenger",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1430306/000199937126024873/tnxp-10q_093026.htm",
+"hits": []
+},
+"SCLX": {
+"name": "Stephen Ma",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-08-14",
+"url": "https://www.sec.gov/Archives/edgar/data/1820190/000119312526352464/sclx-20260630.htm",
+"hits": [
+{
+"d": "2025-12-11",
+"url": "https://www.sec.gov/Archives/edgar/data/1820190/000119312525316239/sclx-20251211.htm",
+"s": [
+"As further described in Item 5.07 to this Current Report on Form 8-K, at the Special Meeting, the Company\u2019s stockholders approved a one-time repricing (the \u201cOption Repricing\u201d) of certain outstanding stock options granted to, and held by, certain of the Company\u2019s current employees, including its executive officers and named executive officers (namely, Henry Ji, Ph.D., the Company\u2019s Chairperson, Chi"
+]
+},
+{
+"d": "2025-10-07",
+"url": "https://www.sec.gov/Archives/edgar/data/1820190/000119312525233450/sclx-20251001.htm",
+"s": [
+"Ma previously served as the Company\u2019s Chief Accounting Officer from May 2023 until his appointment as the Company\u2019s Chief Financial Officer and as Vice President of Finance from January 2022 to April 2023.",
+"Ma was appointed as Chief Financial Officer of Semnur Pharmaceuticals, Inc.",
+"Ma in connection with his prior appointment as Chief Financial Officer."
+]
+},
+{
+"d": "2025-09-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1820190/000119312525220435/d49493d8k.htm",
+"s": [
+"Additionally, as of immediately following the Effective Time, the Board has appointed Stephen Ma, the Chief Financial Officer, Senior Vice President and Secretary of the Company, to fill the vacancy on the Board resulting from the resignations and decrease in the size of the Board."
+]
+}
+]
+},
+"VTGN": {
+"name": "Nick B. Tressler",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-13",
+"url": "https://www.sec.gov/Archives/edgar/data/1411685/000162828026073833/vtgn-20260930.htm",
+"hits": [
+{
+"d": "2025-12-03",
+"url": "https://www.sec.gov/Archives/edgar/data/1411685/000162828025055083/vtgn-20251128.htm",
+"s": [
+"Tressler to serve as the Company\u2019s Chief Financial Officer and Treasurer, effective December 1, 2025 (the \u201c Effective Date \u201d).",
+"Tressler and any other person pursuant to which he was appointed as the Company\u2019s Chief Financial Officer, Treasurer and principal financial and accounting officer, and Mr."
+]
+},
+{
+"d": "2025-09-15",
+"url": "https://www.sec.gov/Archives/edgar/data/1411685/000141168525000081/vtgn-20250909.htm",
+"s": [
+"Anderson, the Company\u2019s Chief Financial Officer and principal financial and accounting officer, of her decision to resign from the Company effective October 15, 2025."
+]
+}
+]
+},
+"AYTU": {
+"name": "Ryan J. Selhorn",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1385818/000143774926037188/aytu20260930_10q.htm",
+"hits": []
+},
+"LPCN": {
+"name": "Mahesh V. Patel",
+"title": "President & CEO, also principal financial officer",
+"form": "10-Q",
+"d": "2026-11-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1535955/000149315226050097/form10-q.htm",
+"hits": []
+},
+"RVPH": {
+"name": "Narayan Prabhu",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-13",
+"url": "https://www.sec.gov/Archives/edgar/data/1742927/000143774926036648/rvph20260930_10q.htm",
+"hits": []
+},
+"SER": {
+"name": "Gregory S. Curhan",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1708599/000170859926000068/ser-20260930.htm",
+"hits": []
+},
+"TLPH": {
+"name": "Raffi Asadorian",
+"title": "CFO",
+"form": "10-Q",
+"d": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1427925/000143774926036598/acrx20260930_10q.htm",
+"hits": []
+}
+}

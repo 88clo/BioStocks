@@ -1,0 +1,204 @@
+<!-- CFO outreach (Dec 7 2026): one finance contact per company, a ready LinkedIn note, and shared Sent / Connected ticks.
+     Folded in from the separate "CFO outreach — Enavate" dashboard. Data: data/outreach.json, built by scripts/build_outreach.py.
+     Ticks live in this artifact's database at data/team/outreach/<ticker>; outside the published page the Dec 7 snapshot is shown read-only. -->
+<script type="application/json" id="outreach-data">{{DATA:outreach}}</script>
+<style>
+.or-bars{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:6px 12px;align-items:center;margin:4px 0 6px}
+.or-bars .l{font-size:12.5px;color:var(--text)}.or-bars .n{font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--dim);text-align:right}.or-bars .n b{color:var(--text);font-weight:600}
+.or-bar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--line)}
+.or-bar span{display:block;height:100%;flex:none}
+.or-s{background:#e3b505}.or-c{background:#16a34a}.or-x{background:transparent}.or-gap{background:var(--bg)}
+.or-key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11.5px;color:var(--dim);margin:2px 0 0}
+.or-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.or-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.or-f input[type=search]{flex:1 1 240px;min-width:0;max-width:340px;font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);min-height:34px}
+.or-f select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);min-height:34px}
+.or-seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.or-seg button{font:inherit;font-size:12.5px;padding:6px 11px;border:0;background:var(--panel);color:var(--text);cursor:pointer;min-height:32px}
+.or-seg button+button{border-left:1px solid var(--line)}
+.or-seg button.on{background:#1f6f78;color:#fff}
+.or-f label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.or-f input[type=checkbox]{width:16px;height:16px;margin:0}
+.or-count{font-size:12px;color:var(--dim);margin:0 0 6px}
+.or-ro{font-size:12.5px;color:var(--dim);background:var(--raised);border-radius:8px;padding:7px 11px;margin:0 0 10px}
+.or-err{color:var(--short)}
+table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.or-t th{text-transform:none;letter-spacing:0;text-align:left;font-weight:500;color:var(--dim);font-size:11.5px;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel)}
+.or-t td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.42}
+.or-t tr.or-a td{padding:9px 12px;font-weight:600;font-size:13.5px;border-bottom:0;background:color-mix(in srgb,var(--ac) 16%,var(--panel));box-shadow:inset 4px 0 0 var(--ac)}
+.or-t tr.or-a td span,.or-t tr.or-g td span{font-weight:400;font-size:12px;margin-left:8px}
+.or-t tr.or-a td span{color:var(--dim)}
+.or-t tr.or-g td{padding:5px 12px 5px 20px;font-size:12.5px;font-weight:600;background:#111;color:#fff;border-bottom:0}
+.or-t tr.or-g td span{color:rgba(255,255,255,.72)}
+.or-t tr.or-r.l td{background:color-mix(in srgb,#16a34a 7%,var(--panel))}
+.or-t tr.or-r.w td{background:color-mix(in srgb,#e3b505 9%,var(--panel))}
+.or-t tr.or-r.s td{background:color-mix(in srgb,#dc2626 6%,var(--panel))}
+.or-t td.c0{width:150px}.or-t td.c1{width:15%}.or-t td.c2{width:20%}.or-t td.c4{width:140px}
+.or-chk label{display:flex;align-items:center;gap:7px;font-size:12.5px;min-height:28px;cursor:pointer;white-space:nowrap}
+.or-chk input{width:16px;height:16px;margin:0;accent-color:#16a34a;cursor:pointer}.or-chk input:disabled{cursor:default}
+.or-m{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.35}
+.or-to{font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.35}
+.or-nm{font-weight:600}
+.or-tag{display:inline-block;font-size:10.5px;font-weight:600;padding:0 6px;border-radius:7px;margin:4px 4px 0 0;background:color-mix(in srgb,var(--long) 14%,transparent);color:var(--long)}
+.or-tag.pk{background:var(--raised);color:var(--dim)}.or-tag.no{background:color-mix(in srgb,var(--short) 12%,transparent);color:var(--short)}
+.or-note{margin:0;font-size:13px;line-height:1.48;max-width:70ch}
+.or-none{color:var(--dim);font-size:12.5px}
+.or-t details{margin-top:4px}
+.or-t summary{cursor:pointer;font-size:11.5px;color:var(--dim);list-style:none;display:inline-flex;align-items:center;gap:4px;min-height:24px}
+.or-t summary::-webkit-details-marker{display:none}
+.or-t summary::before{content:'▸';font-size:9px}.or-t details[open]>summary::before{content:'▾'}
+.or-bh{font-size:10.5px;font-weight:600;color:var(--text);margin:6px 0 1px;text-transform:uppercase;letter-spacing:.03em}
+.or-bl{margin:0;padding-left:1.05em;font-size:12px;line-height:1.38;color:var(--dim)}.or-bl li{margin:2px 0}.or-bl b{color:var(--text);font-weight:600}
+.or-src{display:inline-block;margin-top:5px;font-size:11px;color:var(--dim);text-decoration:underline}
+.or-act{display:flex;flex-direction:column;gap:6px}
+.or-btn{font:inherit;font-size:12.5px;min-height:32px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.or-btn:hover{border-color:var(--dim)}.or-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.or-btn.pri{background:#1f6f78;color:#fff;border-color:#1f6f78}
+.or-ch{font-size:11px;color:var(--dim);text-align:center}.or-ch.over{color:#b7791f}
+.or-t tr.or-r.done .or-note{color:var(--dim)}
+.or-meth{font-size:11.5px;color:var(--dim);max-width:900px;margin-top:14px;line-height:1.55}
+@media(max-width:900px){.or-bars{grid-template-columns:110px minmax(0,1fr)}.or-bars .n{grid-column:2;text-align:left}
+ .or-t thead{display:none}.or-t,.or-t tbody,.or-t tr,.or-t td{display:block;width:auto!important}.or-t td{border:0;padding:3px 10px}.or-t tr.or-r{padding:8px 0;border-bottom:1px solid var(--line)}.or-act{flex-direction:row;flex-wrap:wrap}}
+</style>
+<script>
+(function(){
+  window.BRF_PAGES=window.BRF_PAGES||{};
+  var DAT=null;try{DAT=JSON.parse(document.getElementById('outreach-data').textContent);}catch(e){}
+  var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var ACOL={'Immunology & inflammation':'#7c5cff','Oncology':'#d64545','Neuroscience & neuromuscular':'#0e9c6b','Eye, skin, blood & GI':'#c2185b','Cardiometabolic & renal':'#e08a00','Respiratory':'#1d8fd1','Infectious disease':'#a0522d','Platforms':'#607d8b','Other':'#888'};
+  var AREAS=['Immunology & inflammation','Oncology','Neuroscience & neuromuscular','Eye, skin, blood & GI','Cardiometabolic & renal','Respiratory','Infectious disease','Platforms','Other'];
+  var CR={'STRONG BUY':0,'LONG':1,'WATCH':2,'HOLD':3,'AVOID':4,'SHORT':5,'STRONG SHORT':6};
+  var MOVE={new:'New CFO',join:'Joined as CFO',promo:'Promoted to CFO',named:'Named CFO',upcoming:'Starts Dec 18',upcoming_interim:'Interim CFO from Jan 1',expanded:'Expanded role',ceo:'Moved to CEO',president:'Now President',interimceo:'Interim CEO',spin:'New CFO (spin-off)'};
+  var S={q:'',area:'',call:'',st:'',mv:false,pk:false};
+  // Progress: live from the database when the published page can reach it, else the Dec 7 snapshot (read-only).
+  var PROG={},LIVE=false,CANW=false,DB=null,MSG='';
+  if(DAT&&DAT.snap)Object.keys(DAT.snap).forEach(function(k){PROG[k]=DAT.snap[k];});
+  var yes=function(v){return v===true||v==='true';};
+  var safe=function(u){return /^https:\/\//.test(u||'')?u:'';};
+  function live(t){var i=(window.BRF&&window.BRF.IDX||{})[t];return (i!=null&&typeof DATA!=='undefined')?DATA[i]:null;}
+  function callOf(r){var d=live(r.t);return String((d&&d.call)||r.call||'').toUpperCase();}
+  function side(c){return /BUY|LONG/.test(c)?'l':/SHORT|AVOID/.test(c)?'s':'w';}
+  function rank(r){var c=callOf(r);return CR[c]!=null?CR[c]:r.rk;}
+  function state(r){var p=PROG[r.t]||{};return yes(p.connected)?'c':yes(p.sent)?'s':'n';}
+  function rows(){if(!DAT)return [];var q=S.q.trim().toLowerCase();
+    return DAT.rows.filter(function(r){
+      if(r.pk&&!S.pk)return false;
+      if(S.area&&r.ar!==S.area)return false;
+      if(S.call&&side(callOf(r))!==S.call)return false;
+      if(S.mv&&!r.mv)return false;
+      if(S.st){var st=state(r);if(S.st==='todo'&&st!=='n')return false;if(S.st==='sent'&&st!=='s')return false;if(S.st==='conn'&&st!=='c')return false;}
+      if(q&&[r.t,r.co,r.nm,r.br,r.be,r.bf].join(' ').toLowerCase().indexOf(q)<0)return false;
+      return true;
+    }).sort(function(a,b){return (a.ai-b.ai)||(a.tai-b.tai)||(rank(a)-rank(b))||((b.er==null?-9:b.er)-(a.er==null?-9:a.er))||(a.pk?1:0)-(b.pk?1:0)||a.t.localeCompare(b.t);});}
+  // --- progress bars: one block per run of companies in list order; white gaps between areas
+  function bar(R,mode){var runs=[];R.forEach(function(r){var s=state(r),k=mode==='c'?(s==='c'?'c':'x'):(s==='n'?'x':'s'),L=runs[runs.length-1];
+      if(L&&L.k===k&&L.ar===r.ar&&L.ta===r.ta)L.n++;else runs.push({k:k,ar:r.ar,ta:r.ta,tl:r.tl,n:1});});
+    var gaps=runs.filter(function(x,i){return i&&x.ar!==runs[i-1].ar;}).length,unit='(100% - '+(gaps*2)+'px) / '+(R.length||1);
+    var word={s:'request sent',c:'connected',x:mode==='c'?'not connected':'not yet'};
+    return runs.map(function(x,i){return (i&&x.ar!==runs[i-1].ar?'<span class="or-gap" style="width:2px"></span>':'')+'<span class="or-'+x.k+'" style="width:calc('+unit+' * '+x.n+')" title="'+E(x.ar+' · '+x.tl+': '+x.n+' '+word[x.k])+'"></span>';}).join('');}
+  function topHtml(){var R=rows(),n=R.length,s=0,c=0,nt=0;R.forEach(function(r){var st=state(r);if(st!=='n')s++;if(st==='c')c++;var p=PROG[r.t];if(p&&/\(note\)/.test(p.to||''))nt++;});
+    var pc=function(a,b){return b?Math.round(100*a/b):0;};
+    var tile=function(k,v,sub){return '<div class="v3-tile"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>';};
+    return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px">'+
+      tile('Requests sent',s+' <span style="font-size:13px;font-weight:400;color:var(--dim)">of '+n+'</span>',pc(s,n)+'% of the companies shown')+
+      tile('Connected',c,pc(c,n)+'% of shown · '+pc(c,s)+'% of requests')+
+      tile('Still to send',n-s,'companies with no request yet')+
+      tile('Sent with a note',nt,'the rest went without a note')+'</div>'+
+      '<div class="or-bars"><div class="l">Requests sent</div><div class="or-bar" role="img" aria-label="Requests sent by company, in list order">'+bar(R,'s')+'</div><div class="n"><b>'+s+'</b> of '+n+' ('+pc(s,n)+'%)</div>'+
+      '<div class="l">Connections made</div><div class="or-bar" role="img" aria-label="Connections made by company, in list order">'+bar(R,'c')+'</div><div class="n"><b>'+c+'</b> of '+n+' ('+pc(c,n)+'%)</div></div>'+
+      '<div class="or-key"><span><i class="or-s"></i>Request sent</span><span><i class="or-c"></i>Connected</span><span><i style="background:var(--line)"></i>Not yet</span><span>Both bars follow the list below, in the same order and with the same filters; white gaps separate areas. Hover a block for its sub-group.</span></div>';}
+  // --- one company row
+  function lines(v){return typeof v==='string'?v.split('\n').map(function(x){return x.trim();}).filter(Boolean):[];}
+  function rowHtml(r){var p=PROG[r.t]||{},st=state(r),c=callOf(r),b=window.BRF||{};
+    var dis=(LIVE&&CANW)?'':' disabled';
+    var when=st==='c'?p.connected_at:st==='s'?p.sent_at:null,wd=when?new Date(when):null;
+    var h='<tr class="or-r '+side(c)+(st==='c'?' done':'')+'" data-t="'+E(r.t)+'" style="--ac:'+(ACOL[r.ar]||ACOL.Other)+'">';
+    h+='<td class="c0"><div class="or-chk"><label><input type="checkbox" data-k="sent"'+(st!=='n'?' checked':'')+dis+' aria-label="Sent: '+E(r.t)+'">Sent</label><label><input type="checkbox" data-k="connected"'+(st==='c'?' checked':'')+dis+' aria-label="Connected: '+E(r.t)+'">Connected</label></div>'+
+      (wd&&!isNaN(wd)?'<div class="or-m">'+(st==='c'?'Connected ':'Sent ')+wd.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</div>':'')+
+      (typeof p.to==='string'&&p.to.trim()?'<div class="or-to">To '+E(p.to)+'</div>':'')+'</td>';
+    h+='<td class="c1"><div><span class="tk" data-tk="'+E(r.t)+'">'+E(r.t)+'</span></div><div class="or-m">'+E(r.co)+'</div><div style="margin-top:3px">'+(b.cb?b.cb(c):E(c))+'</div>'+
+      (r.pk?'<span class="or-tag pk" title="Not in the covered universe ($50M–$30B); shown here so you can still reach them">Parked · '+E(r.pk)+'</span>':'')+'</td>';
+    var bg=[['Career',lines(r.br)],['Education',lines(r.be)],['Boards, credentials & more',lines(r.bf)]].filter(function(g){return g[1].length;});
+    h+='<td class="c2"><div class="or-nm">'+E(r.nm||'—')+'</div><div class="or-m">'+E(r.ti||'')+'</div>';
+    if(bg.length){h+='<details><summary>Background</summary>'+bg.map(function(g){return '<div class="or-bh">'+E(g[0])+'</div><ul class="or-bl">'+g[1].map(function(t){return '<li>'+E(t)+'</li>';}).join('')+'</ul>';}).join('')+
+      (safe(r.bs)?'<a class="or-src" href="'+E(r.bs)+'" target="_blank" rel="noopener noreferrer">From '+E(r.bfm||'SEC filing')+' ↗</a>':'')+'</details>';}
+    if(r.mv)h+='<span class="or-tag">'+E(MOVE[r.mv]||'New role')+(r.md?' · '+E(fmtM(r.md)):'')+'</span>';
+    if(r.no)h+='<span class="or-tag no">No outreach: '+E(r.no)+'</span>';
+    h+='</td><td class="c3">'+(r.note?'<p class="or-note">'+E(r.note)+'</p>':'<div class="or-none">No note written: '+(r.pk?'parked names were added without one':'none yet')+'. Send the request without a note.</div>');
+    var ins=(r.ins||[]).slice();if(r.src)ins.push('Contact: '+r.src);
+    if(ins.length)h+='<details><summary>Context</summary><ul class="or-bl">'+ins.map(function(t){var m=/^([^:]{3,12}): ([\s\S]*)$/.exec(t);return '<li>'+(m?'<b>'+E(m[1])+':</b> '+E(m[2]):E(t))+'</li>';}).join('')+'</ul></details>';
+    h+='</td><td class="c4"><div class="or-act">';
+    var u=safe(r.u);
+    if(u)h+='<a class="or-btn pri" data-open href="'+E(u)+'" target="_blank" rel="noopener noreferrer" title="'+(r.uk==='profile'?'Copies the note and opens their profile':r.uk==='profile_check'?'Copies the note and opens the likely profile; check the name and company':'Copies the note and opens a LinkedIn search')+'">'+(r.note?'Copy + open ↗':'Open LinkedIn ↗')+'</a>';
+    if(r.note)h+='<button type="button" class="or-btn" data-copy>Copy note</button>';
+    h+='<div class="or-ch'+(r.ch>200?' over':'')+'">'+(r.note?r.ch+' chars · ':'')+(r.uk==='profile'?'profile':r.uk==='profile_check'?'profile, check':'search')+'</div></div></td></tr>';
+    return h;}
+  function fmtM(d){var t=new Date(d+'T12:00:00');return isNaN(t)?d:t.toLocaleDateString('en-US',{month:'short',year:'numeric'});}
+  function tableHtml(){var R=rows();if(!R.length)return '<div class="or-ro">No company matches these filters.</div>';
+    var ca={},cs={};R.forEach(function(r){ca[r.ar]=(ca[r.ar]||0)+1;var k=r.ar+'|'+r.ta;cs[k]=(cs[k]||0)+1;});
+    var sentA={},sentS={};R.forEach(function(r){if(state(r)!=='n'){sentA[r.ar]=(sentA[r.ar]||0)+1;sentS[r.ar+'|'+r.ta]=(sentS[r.ar+'|'+r.ta]||0)+1;}});
+    var h='<table class="or-t"><thead><tr><th>Progress</th><th>Company</th><th>Contact</th><th>Note</th><th>Send</th></tr></thead><tbody>',la=null,ls=null;
+    R.forEach(function(r){var ac=ACOL[r.ar]||ACOL.Other;
+      if(r.ar!==la){la=r.ar;ls=null;h+='<tr class="or-a" style="--ac:'+ac+'"><td colspan="5">'+E(r.ar)+'<span>'+ca[r.ar]+' companies · '+(sentA[r.ar]||0)+' sent</span></td></tr>';}
+      if(r.ta!==ls){ls=r.ta;var k=r.ar+'|'+r.ta;h+='<tr class="or-g"><td colspan="5">'+E(r.tl)+'<span>'+cs[k]+' · '+(sentS[k]||0)+' sent</span></td></tr>';}
+      h+=rowHtml(r);});
+    return h+'</tbody></table>';}
+  function html(){if(!DAT)return '<div class="v3"><h2>CFO outreach</h2><p class="v3-sub">No outreach data in this build.</p></div>';
+    var opt=function(v,l,cur){return '<option value="'+E(v)+'"'+(v===cur?' selected':'')+'>'+E(l)+'</option>';};
+    var seg=function(v,l){return '<button type="button" data-call="'+v+'" class="'+(S.call===v?'on':'')+'">'+l+'</button>';};
+    var sec=function(n,t,sub,body){return '<div class="v3-sec"><div class="v3-hd"><b><span class="v3-q">'+n+'</span>'+t+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div>'+body+'</div>';};
+    return '<div class="v3 v3-wide"><h2>CFO outreach</h2><div class="v3-sub">One finance contact for each of the '+DAT.n_cov+' companies we cover, with a LinkedIn link and a first note. Sent and Connected ticks are shared with everyone who opens this dashboard; only its editors can tick them.</div>'+
+      '<div id="or-ro">'+roHtml()+'</div>'+
+      sec(1,'How far along are we?','counts and bars follow the filters below','<div id="or-top">'+topHtml()+'</div>')+
+      sec(2,'Who is next?','grouped by area and sub-group as on Companies: longs first, then by our upside. Click a ticker for its card',
+        '<div class="or-f"><input type="search" id="or-q" placeholder="Search ticker, name, school or past employer" aria-label="Search outreach" value="'+E(S.q)+'">'+
+        '<select id="or-area" aria-label="Area">'+opt('','All areas',S.area)+AREAS.map(function(a){return opt(a,a,S.area);}).join('')+'</select>'+
+        '<span class="or-seg" role="group" aria-label="Our call">'+seg('','All calls')+seg('l','Long')+seg('w','Watch')+seg('s','Short / avoid')+'</span>'+
+        '<select id="or-st" aria-label="Status">'+opt('','Any status',S.st)+opt('todo','Not sent yet',S.st)+opt('sent','Sent, not connected',S.st)+opt('conn','Connected',S.st)+'</select>'+
+        '<label><input type="checkbox" id="or-mv"'+(S.mv?' checked':'')+'> Recent moves</label>'+
+        '<label title="Companies below $50M or above $30B market cap, outside the covered universe"><input type="checkbox" id="or-pk"'+(S.pk?' checked':'')+'> Include parked ('+DAT.n_pk+')</label></div>'+
+        '<div class="or-count" id="or-count">'+countTxt()+'</div><div id="or-tab">'+tableHtml()+'</div>')+
+      '<div class="or-meth">Contacts are whoever signed each company’s latest 10-Q or 10-K as principal financial officer, with 8-K officer changes through Dec 4 2026 (parked names: latest periodic filing, read Dec 7). LinkedIn buttons open the person’s profile where we matched one (“profile, check” where the match is likely but worth a look), otherwise a name and company search. Notes stay under LinkedIn’s 300-character limit; the count turns amber past the 200 a free account allows. Backgrounds come from each person’s bio in the company’s latest proxy, 10-K, 20-F or appointment 8-K. Row colour follows our live call: green long, amber watch, red short or avoid.</div></div>';}
+  function countTxt(){var R=rows();return 'Showing '+R.length+' of '+(DAT.n_cov+(S.pk?DAT.n_pk:0))+' companies';}
+  function roHtml(){if(MSG)return '<div class="or-ro or-err">'+E(MSG)+'</div>';if(LIVE&&CANW)return '';
+    if(LIVE)return '<div class="or-ro">Ticks are live. Only editors of this dashboard can change them.</div>';
+    return '<div class="or-ro">Showing ticks saved Dec 7. Open the published dashboard to see live ticks and tick companies off.</div>';}
+  var ROOT=null;
+  function refresh(full){if(!ROOT||!document.body.contains(ROOT))return;
+    var t=ROOT.querySelector('#or-top');if(t)t.innerHTML=topHtml();
+    var c=ROOT.querySelector('#or-count');if(c)c.textContent=countTxt();
+    var r=ROOT.querySelector('#or-ro');if(r)r.innerHTML=roHtml();
+    if(full!==false){var b=ROOT.querySelector('#or-tab');if(b){b.innerHTML=tableHtml();wire();}}}
+  function copy(t,done){try{navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}catch(e){done(false);}}
+  function save(t,next){if(!DB)return;var prev=PROG[t]||{},now=new Date().toISOString();
+    var row={ticker:t,sent:next.sent,connected:next.connected,to:typeof prev.to==='string'?prev.to:null,sent_at:next.sent?(prev.sent_at||now):null,connected_at:next.connected?(prev.connected_at||now):null};
+    PROG[t]=row;refresh();
+    DB.doc('data/team/outreach/'+t).set(row).then(function(){MSG='';},function(e){MSG='That tick was not saved'+(e&&e.code==='invalid_argument'?': only editors of this dashboard can save progress.':'. Try again.');PROG[t]=prev;if(e&&e.code==='invalid_argument')CANW=false;refresh();});}
+  function wire(){if(!ROOT)return;var box=ROOT.querySelector('#or-tab');if(!box)return;
+    box.querySelectorAll('tr.or-r').forEach(function(tr){var t=tr.getAttribute('data-t'),r=null;DAT.rows.some(function(x){if(x.t===t){r=x;return true;}});
+      tr.querySelectorAll('input[data-k]').forEach(function(i){i.onchange=function(){var st=state(r),next={sent:st!=='n',connected:st==='c'},k=i.getAttribute('data-k');next[k]=i.checked;
+        if(k==='connected'&&i.checked)next.sent=true;if(k==='sent'&&!i.checked)next.connected=false;save(t,next);};});
+      var a=tr.querySelector('[data-open]');if(a&&r.note)a.addEventListener('click',function(){copy(r.note,function(ok){a.textContent=ok?'Copied ✓ ↗':'Open ↗';setTimeout(function(){a.textContent='Copy + open ↗';},2500);});});
+      var b=tr.querySelector('[data-copy]');if(b)b.onclick=function(){copy(r.note,function(ok){b.textContent=ok?'Copied ✓':'Select to copy';setTimeout(function(){b.textContent='Copy note';},1600);});};
+      var k=tr.querySelector('.tk[data-tk]');if(k)k.onclick=function(ev){ev.stopPropagation();var ix=(window.BRF&&window.BRF.IDX||{})[t];if(ix!=null&&typeof openDrawer==='function')try{openDrawer(ix);}catch(e){}};});}
+  function bind(doc){ROOT=doc.querySelector('#or-tab')?doc:document;var re=function(){refresh();};
+    var on=function(id,ev,fn){var el=ROOT.querySelector('#'+id);if(el)el.addEventListener(ev,function(){fn(el);re();});};
+    var qt=null,q=ROOT.querySelector('#or-q');if(q)q.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){S.q=q.value;re();},150);});
+    on('or-area','change',function(el){S.area=el.value;});on('or-st','change',function(el){S.st=el.value;});
+    on('or-mv','change',function(el){S.mv=el.checked;});on('or-pk','change',function(el){S.pk=el.checked;});
+    ROOT.querySelectorAll('.or-seg button').forEach(function(b){b.onclick=function(){S.call=b.getAttribute('data-call');ROOT.querySelectorAll('.or-seg button').forEach(function(x){x.classList.toggle('on',x===b);});re();};});
+    wire();}
+  window.BRF_PAGES.outreach={html:html,after:bind};
+  // Connect once to the shared database (published page only); the snapshot stays on screen until it answers.
+  (function connect(){if(!window.claude||typeof window.claude.use!=='function')return;
+    Promise.all([window.claude.use('db'),window.claude.use('user').catch(function(){return null;})]).then(function(x){var db=x[0],us=x[1];if(!db)return;DB=db;
+      var pw=us&&typeof us.can==='function'?Promise.resolve(us.can('data.write')).catch(function(){return null;}):Promise.resolve(null);
+      pw.then(function(w){CANW=w!==false;refresh();});
+      var timer=setTimeout(function(){if(!LIVE){MSG='The shared ticks cannot be reached yet; showing the Dec 7 snapshot.';refresh(false);}},10000);
+      db.collection('data/team/outreach').onSnapshot(function(snap){var P={};snap.docs.forEach(function(d){if(d.exists)P[d.id]=d.data();});
+        if(snap.metadata&&snap.metadata.fromCache&&!snap.size)return;
+        if(!snap.metadata||!snap.metadata.fromCache){clearTimeout(timer);if(/cannot be reached/.test(MSG))MSG='';}
+        PROG=P;LIVE=true;refresh();},function(e){clearTimeout(timer);MSG='The shared ticks could not be loaded; showing the Dec 7 snapshot.';refresh(false);});
+    }).catch(function(){});})();
+})();
+</script>

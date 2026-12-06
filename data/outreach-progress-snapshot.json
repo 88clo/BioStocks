@@ -1,0 +1,914 @@
+{
+"ACRS": {
+"ticker": "ACRS",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CEO Neal Walker (no note)"
+},
+"ARQT": {
+"ticker": "ARQT",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CEO Todd Watanabe (no note)"
+},
+"ATTO": {
+"ticker": "ATTO",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CEO Tao Fu (no note)"
+},
+"BBTX": {
+"ticker": "BBTX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CEO Shanshan Xu (no note)"
+},
+"CRVS": {
+"ticker": "CRVS",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CEO Richard Miller (no note)"
+},
+"EVMN": {
+"ticker": "EVMN",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CEO Luis Pena (no note)"
+},
+"INCY": {
+"ticker": "INCY",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CFO Suky Upadhyay (note); CEO Bill Meury (no note)"
+},
+"KYMR": {
+"ticker": "KYMR",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CEO Nello Mainolfi (no note)"
+},
+"MLTX": {
+"ticker": "MLTX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CEO Jorge Santos da Silva (no note)"
+},
+"ORKA": {
+"ticker": "ORKA",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO Arjun Agarwal (connected); CEO Lawrence Klein (no note)"
+},
+"PTGX": {
+"ticker": "PTGX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CEO Dinesh Patel (no note)"
+},
+"QTTB": {
+"ticker": "QTTB",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CBO Maria Marzilli (note); CEO Jodie Morrison (no note)"
+},
+"TRXB": {
+"ticker": "TRXB",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CEO Johnston Erwin (no note)"
+},
+"TTRX": {
+"ticker": "TTRX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CEO Bradley Burnam (no note)"
+},
+"ZURA": {
+"ticker": "ZURA",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:53:00Z",
+"connected_at": null,
+"to": "CEO Sandeep Kulkarni (no note)"
+},
+"ALMS": {
+"ticker": "ALMS",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:32:41Z",
+"connected_at": null,
+"to": "CFO John Schroer (note); CEO Martin Babler (no note)"
+},
+"AVTX": {
+"ticker": "AVTX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:30:49Z",
+"connected_at": null,
+"to": "CFO Christopher Sullivan (note); CEO Garry Neil (no note)"
+},
+"IFRX": {
+"ticker": "IFRX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T16:32:39Z",
+"connected_at": null,
+"to": "CEO Niels Riedemann (note)"
+},
+"NKTR": {
+"ticker": "NKTR",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T16:33:04Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO Jennifer Ruddock (note); CEO Howard Robin (no note)"
+},
+"ACRV": {
+"ticker": "ACRV",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CEO Peter Blume-Jensen (no note)"
+},
+"ALXO": {
+"ticker": "ALXO",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO Harish Shantharam (no note)"
+},
+"ANAB": {
+"ticker": "ANAB",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Christopher Murphy (no note)"
+},
+"ANIX": {
+"ticker": "ANIX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Michael Catelani (no note)"
+},
+"CELC": {
+"ticker": "CELC",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Vicky Hahne (no note)"
+},
+"CGEN": {
+"ticker": "CGEN",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO David Silberman (no note)"
+},
+"CORT": {
+"ticker": "CORT",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Atabak Mokari (no note)"
+},
+"FTH": {
+"ticker": "FTH",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Brian Stephenson (no note)"
+},
+"GLSI": {
+"ticker": "GLSI",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "Christine Fischette (no note)"
+},
+"GNLX": {
+"ticker": "GNLX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Matthew Pulisic (no note)"
+},
+"IAM": {
+"ticker": "IAM",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Michael Secora (no note)"
+},
+"KZIA": {
+"ticker": "KZIA",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO James Levine (no note)"
+},
+"OKUR": {
+"ticker": "OKUR",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Jason Leverone (no note)"
+},
+"OLMA": {
+"ticker": "OLMA",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Jason O'Byrne (no note)"
+},
+"PBYI": {
+"ticker": "PBYI",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Maximo Nougues (no note)"
+},
+"PMVP": {
+"ticker": "PMVP",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Michael Carulli (no note)"
+},
+"RLAY": {
+"ticker": "RLAY",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Thomas Catinazzo (no note)"
+},
+"ZNTL": {
+"ticker": "ZNTL",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:25:00Z",
+"connected_at": null,
+"to": "CFO Vincent Vultaggio (no note)"
+},
+"ACAD": {
+"ticker": "ACAD",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO Mark Schneyer (no note)"
+},
+"ACIU": {
+"ticker": "ACIU",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO Christopher Roberts (no note)"
+},
+"ACOG": {
+"ticker": "ACOG",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "Interim CFO Henry Du (no note)"
+},
+"ALEC": {
+"ticker": "ALEC",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO Neil Berkley (no note)"
+},
+"ARVN": {
+"ticker": "ARVN",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO Andrew Saik (no note)"
+},
+"ASPE": {
+"ticker": "ASPE",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO Dalen Meeter (no note)"
+},
+"ATHE": {
+"ticker": "ATHE",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "Mark Hochstetler (no note)"
+},
+"AVXL": {
+"ticker": "AVXL",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "PFO Sandra Boenisch (no note)"
+},
+"AXSM": {
+"ticker": "AXSM",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO Nick Pizzie (no note)"
+},
+"CGTX": {
+"ticker": "CGTX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO John Doyle (no note)"
+},
+"COYA": {
+"ticker": "COYA",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO David Snyder (no note)"
+},
+"DSGN": {
+"ticker": "DSGN",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CEO Pratik Shah (no note)"
+},
+"KRSA": {
+"ticker": "KRSA",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO Mark Vignola (no note)"
+},
+"LRMR": {
+"ticker": "LRMR",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO Michael Celano (no note)"
+},
+"MNOV": {
+"ticker": "MNOV",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CEO Yuichi Iwaki (no note)"
+},
+"NMRA": {
+"ticker": "NMRA",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO Michael Milligan (no note)"
+},
+"PRTA": {
+"ticker": "PRTA",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "COO Brandon Smith (no note)"
+},
+"PTCT": {
+"ticker": "PTCT",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO Pierre Gravier (no note)"
+},
+"QURE": {
+"ticker": "QURE",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "CFO Christian Klemt (no note)"
+},
+"VYGR": {
+"ticker": "VYGR",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:30:00Z",
+"connected_at": null,
+"to": "President Robin Swartz (no note)"
+},
+"BLTE": {
+"ticker": "BLTE",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Hao-Yuan Chuang (no note)"
+},
+"FDMT": {
+"ticker": "FDMT",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO Kristian Humer (no note)"
+},
+"HROW": {
+"ticker": "HROW",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Andrew Boll (no note)"
+},
+"IRD": {
+"ticker": "IRD",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Robert Gagnon (no note)"
+},
+"KOD": {
+"ticker": "KOD",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO John Borgeson (no note)"
+},
+"LCTX": {
+"ticker": "LCTX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Jill Howe (no note)"
+},
+"LENZ": {
+"ticker": "LENZ",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "Interim CEO Dan Chevallard (no note)"
+},
+"MGTX": {
+"ticker": "MGTX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Richard Giroux (no note)"
+},
+"OCGN": {
+"ticker": "OCGN",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Rita Johnson-Greene (no note)"
+},
+"OCS": {
+"ticker": "OCS",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Sylvia Cheung (no note)"
+},
+"OCUL": {
+"ticker": "OCUL",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Jason Robins (no note)"
+},
+"OKYO": {
+"ticker": "OKYO",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Keeren Shah (no note)"
+},
+"OTLK": {
+"ticker": "OTLK",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Kevin Lundquist (no note)"
+},
+"SGP": {
+"ticker": "SGP",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Jean-Frederic Viret (no note)"
+},
+"SRZN": {
+"ticker": "SRZN",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": null,
+"to": "CFO Andrew Maleki (no note)"
+},
+"TARS": {
+"ticker": "TARS",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:38:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO Jeffrey Farrow (no note)"
+},
+"ASND": {
+"ticker": "ASND",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Scott T. Smith (no note)"
+},
+"BEAM": {
+"ticker": "BEAM",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Sravan Kumar Emany (no note)"
+},
+"BMRN": {
+"ticker": "BMRN",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Brian R. Mueller (no note)"
+},
+"CUVL": {
+"ticker": "CUVL",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO Peter Vaughan (no note)"
+},
+"DNLI": {
+"ticker": "DNLI",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Alexander O. Schuth (no note)"
+},
+"ENTX": {
+"ticker": "ENTX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Dana Yaacov-Garbeli (no note)"
+},
+"FBIO": {
+"ticker": "FBIO",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO David Jin (no note)"
+},
+"IRON": {
+"ticker": "IRON",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Jean M. Franchi (no note)"
+},
+"KMDA": {
+"ticker": "KMDA",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Chaime Orlev (no note)"
+},
+"KRRO": {
+"ticker": "KRRO",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "Oliver Dolan (no note)"
+},
+"MBX": {
+"ticker": "MBX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "Richard Bartram (no note)"
+},
+"MNPR": {
+"ticker": "MNPR",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Quan Anh Vu (no note)"
+},
+"PLYX": {
+"ticker": "PLYX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO G. Michael Landis (no note)"
+},
+"PRME": {
+"ticker": "PRME",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO Svetlana Makhni (no note)"
+},
+"RARE": {
+"ticker": "RARE",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Howard Horn (no note)"
+},
+"SEPN": {
+"ticker": "SEPN",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Gilbert M. Labrucherie (no note)"
+},
+"SPRB": {
+"ticker": "SPRB",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Samir M. Gharib (no note)"
+},
+"XERS": {
+"ticker": "XERS",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Steven M. Pieper (no note)"
+},
+"ZVRA": {
+"ticker": "ZVRA",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:55:00Z",
+"connected_at": null,
+"to": "CFO Justin A. Renz (no note)"
+},
+"APMD": {
+"ticker": "APMD",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:57:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO Michael Kelly (no note)"
+},
+"ARCT": {
+"ticker": "ARCT",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:57:00Z",
+"connected_at": null,
+"to": "CFO Dennis M. Mulroy (no note)"
+},
+"AVLN": {
+"ticker": "AVLN",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:57:00Z",
+"connected_at": null,
+"to": "CFO Douglas R. Carlson (no note)"
+},
+"CTNM": {
+"ticker": "CTNM",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:57:00Z",
+"connected_at": null,
+"to": "CFO Peter T. Slover (no note)"
+},
+"SION": {
+"ticker": "SION",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:57:00Z",
+"connected_at": null,
+"to": "CFO Elena H. Ridloff (no note)"
+},
+"TRVI": {
+"ticker": "TRVI",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-05T18:57:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO David C. Hastings (no note)"
+},
+"UTHR": {
+"ticker": "UTHR",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:57:00Z",
+"connected_at": null,
+"to": "CFO James C. Edgemond (no note)"
+},
+"VCRE": {
+"ticker": "VCRE",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-05T18:57:00Z",
+"connected_at": null,
+"to": "CFO Hans Jeppsson (no note)"
+},
+"ABUS": {
+"ticker": "ABUS",
+"sent": true,
+"connected": true,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": "2026-12-06T17:50:00Z",
+"to": "CFO Tuan Nguyen (no note)"
+},
+"ASMB": {
+"ticker": "ASMB",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "CFO Jeanette M. Bjorkquist (no note)"
+},
+"AVIR": {
+"ticker": "AVIR",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "Jonae Barnes (no note)"
+},
+"DTIL": {
+"ticker": "DTIL",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "CFO Naresh Tanna (no note)"
+},
+"EBS": {
+"ticker": "EBS",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "Interim CFO (from Jan 2027) Frank Vargo (no note)"
+},
+"ENTA": {
+"ticker": "ENTA",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "Interim CFO Harry R. Trout III (no note)"
+},
+"INO": {
+"ticker": "INO",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "Shawn Bridy (no note)"
+},
+"IVVD": {
+"ticker": "IVVD",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "Michael Tentilucci (no note)"
+},
+"NVAX": {
+"ticker": "NVAX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "Christopher Dunne (no note)"
+},
+"PCVX": {
+"ticker": "PCVX",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "CFO Andrew L. Guggenhime (no note)"
+},
+"PGEN": {
+"ticker": "PGEN",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "CFO Harry Thomasian Jr. (no note)"
+},
+"SIGA": {
+"ticker": "SIGA",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "CFO Daniel J. Luckshire (no note)"
+},
+"VIR": {
+"ticker": "VIR",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "EVP & CFO Aziz Sawaf (no note)"
+},
+"VXRT": {
+"ticker": "VXRT",
+"sent": true,
+"connected": false,
+"sent_at": "2026-12-06T11:50:00Z",
+"connected_at": null,
+"to": "CFO Jeroen Grasman (no note)"
+}
+}
