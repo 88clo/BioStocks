@@ -30,6 +30,7 @@ def close(t):
 held = {p["t"]: p for p in seg["positions"] if p["side"] in ("l", "s")}
 rankL = {x["t"]: x for x in LIVE["L"]}; rankS = {x["t"]: x for x in LIVE["S"]}
 trades, keep = [], {}
+sideof = {t: p["side"] for t, p in held.items()}  # side of every kept/added name (Dec 7 2026 fix: added names are not in held)
 for t, p in held.items():
     live = (rankL if p["side"] == "l" else rankS).get(t); lim = 25 if p["side"] == "l" else 8
     cw = abs(p["shares"] * close(t)) / nav
@@ -41,11 +42,11 @@ for t, p in held.items():
         keep[t] = live["w"]
     else: keep[t] = cw
 for side, L, n in (("l", LIVE["L"], 15), ("s", LIVE["S"], 5)):
-    have = [t for t in keep if held[t]["side"] == side] if keep else []
+    have = [t for t in keep if sideof[t] == side] if keep else []
     for x in L:
         if len(have) >= n: break
         if x["t"] in keep or x["w"] < 0.01: continue
-        keep[x["t"]] = x["w"]; have.append(x["t"])
+        keep[x["t"]] = x["w"]; have.append(x["t"]); sideof[x["t"]] = side
         trades.append({"t": x["t"], "act": "add", "side": side, "from": 0, "to": round(x["w"], 4), "why": "live rank #%d, score %.1f" % (x["rank"], x["score"])})
 print(f"as of {asof}, NAV {nav/1e6:.1f}M: {len(trades)} trades")
 for tr in trades: print(f"  {tr['act']:6} {tr['t']:6} {tr['side']} {tr['from']*100:5.1f}% -> {tr['to']*100:5.1f}%  ({tr['why']})")
@@ -54,7 +55,7 @@ json.dump({"asof": asof, "nav": nav, "trades": trades, "rule": __doc__.split("Ru
 if DRY or not trades: sys.exit(0)
 pos = []
 for t, w in keep.items():
-    side = held[t]["side"] if t in held else ("l" if t in rankL else "s"); px = close(t)
+    side = sideof[t]; px = close(t)
     info = (rankL if side == "l" else rankS).get(t, {})
     base = dict(held.get(t, {})); base.update({"t": t, "side": side, "w": round(w * (1 if side == "l" else -1), 4), "usd": round(w * nav), "px0": round(px, 4), "d0": asof,
                  "shares": round(w * nav / px), "call": info.get("call", base.get("call")), "conv": info.get("score", base.get("conv")), "toc": info.get("toc", base.get("toc"))})

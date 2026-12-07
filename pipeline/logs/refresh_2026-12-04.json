@@ -1,0 +1,57 @@
+{
+ "prices": {},
+ "bs": {},
+ "splits": [],
+ "band": [
+  [
+   "ACRV",
+   "leaves band",
+   42
+  ],
+  [
+   "ROIV",
+   "leaves band",
+   34192
+  ],
+  [
+   "INSM",
+   "leaves band",
+   37394
+  ],
+  [
+   "ALDX",
+   "back in band (parked)",
+   51
+  ],
+  [
+   "TVGN",
+   "back in band (parked)",
+   59
+  ],
+  [
+   "IBIO",
+   "back in band (parked)",
+   52
+  ],
+  [
+   "ANVS",
+   "back in band (parked)",
+   69
+  ],
+  [
+   "TNXP",
+   "back in band (parked)",
+   53
+  ]
+ ],
+ "big_moves": [
+  [
+   "ATYR",
+   4.41,
+   5.58,
+   26.5
+  ]
+ ],
+ "asof": "2026-12-04",
+ "quarter_fills": 0
+}

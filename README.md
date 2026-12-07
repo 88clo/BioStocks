@@ -86,6 +86,7 @@ Upside above +1,000% is flagged ⚠ (usually a tiny cap against large modelled s
 | backup-112326-v1.html | Nov 22 evening version, before the grouped Companies table, all-area returns chart, clusters and calendar |
 | backup-112226-v5.html | Nov 22 five pages, before priority list, card valuation/peers, one-pager, returns over time, search |
 | backup-113026-weekly.html | Nov 30 weekly run, the page before this week's refresh and rebalance (Nov 30 fifth-pass build) |
+| backup-120726-weekly.html | Dec 7 weekly run, the page before this week's refresh and rebalance |
 
 ## Layout
 

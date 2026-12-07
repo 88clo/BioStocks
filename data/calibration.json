@@ -1,12 +1,21 @@
 {
- "w": 0.5,
- "n": 0,
- "brier_ours": null,
- "brier_market": null,
- "w_raw": null,
+ "w": 0.494,
+ "n": 1,
+ "brier_ours": 0.1528,
+ "brier_market": 0.0954,
+ "w_raw": 0.384,
  "prior_events": 20,
- "by_type": [],
+ "by_type": [
+  {
+   "type": "Ph3 readout",
+   "n": 1,
+   "our_avg_p": 0.609,
+   "came_good": 1.0,
+   "brier_ours": 0.1528,
+   "brier_market": 0.0954
+  }
+ ],
  "lessons": [],
- "built": "2026-11-30",
- "basis": "No resolved events with a clear outcome yet: our PoS and the market's implied PoS are weighted equally until the record builds."
+ "built": "2026-12-07",
+ "basis": "1 resolved events: our Brier 0.153 vs the market's 0.095."
 }
