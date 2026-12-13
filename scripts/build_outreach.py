@@ -8,6 +8,20 @@ C = json.load(open(D / 'outreach-contacts.json')); C = C if isinstance(C, list) 
 PN = json.load(open(D / 'outreach-parked-contacts.json'))
 PK = json.load(open(D / 'parked-data.json'))
 SNAP = json.load(open(D / 'outreach-progress-snapshot.json'))
+CG = json.load(open(D / 'outreach-congrats.json'))  # ticker -> recent milestone to congratulate on (None: nothing recent)
+def short_note(r):
+    fi, co, m = r.get('fi'), r.get('co'), CG.get(r['t'])
+    if not fi: return ''
+    role = 'congrats on the new' in (r.get('note') or '') or 'congrats on the expanded' in (r.get('note') or '')
+    if m and role: lead = 'congrats on the new role, and on ' + m + '.'
+    elif m: lead = 'congrats on ' + m + '.'
+    elif role: lead = 'congrats on the new role.'
+    else: lead = ''
+    tail = 'have followed ' + co + (' closely.' if (m or role) else ' for a while.')
+    for who, close in (('I invest in biotech at Enavate in NYC and ', 'Would be glad to stay in touch.'), ('I invest in biotech at Enavate and ', 'Would be glad to stay in touch.'), ('I invest in biotech at Enavate and ', 'Glad to connect.')):
+        n = 'Hi ' + fi + ', ' + ((lead + ' ') if lead else '') + who + tail + ' ' + close
+        if len(n) <= 200: return n
+    return n
 CR = {'STRONG BUY': 0, 'LONG': 1, 'WATCH': 2, 'HOLD': 3, 'AVOID': 4, 'SHORT': 5, 'STRONG SHORT': 6}
 TA = {r['ta']: (r['area'], r['area_i'], r['ta_i'], r['ta_label']) for r in C}
 def first(n):
@@ -37,5 +51,7 @@ for p in PK['rows']:
     if not nm: x['src'] = 'No finance officer found in the latest filing; the button searches LinkedIn for the CFO.'
     rows.append(x)
 out = {'asof': '2026-12-07', 'n_cov': len(C), 'n_pk': len(PK['rows']), 'rows': rows, 'snap': SNAP}
+for x in rows:
+    x['n2'] = short_note(x); x['c2'] = len(x['n2'])
 (D / 'outreach.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print('outreach.json', len(rows), 'rows', (D / 'outreach.json').stat().st_size // 1024, 'KB')

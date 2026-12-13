@@ -42,6 +42,9 @@ table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(-
 .or-tag{display:inline-block;font-size:10.5px;font-weight:600;padding:0 6px;border-radius:7px;margin:4px 4px 0 0;background:color-mix(in srgb,var(--long) 14%,transparent);color:var(--long)}
 .or-tag.pk{background:var(--raised);color:var(--dim)}.or-tag.no{background:color-mix(in srgb,var(--short) 12%,transparent);color:var(--short)}
 .or-note{margin:0;font-size:13px;line-height:1.48;max-width:70ch}
+.or-nl{font-size:10.5px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.03em;margin:0 0 2px}
+.or-nl+.or-note{margin-bottom:8px}
+.or-nb{opacity:.62}
 .or-none{color:var(--dim);font-size:12.5px}
 .or-t details{margin-top:4px}
 .or-t summary{cursor:pointer;font-size:11.5px;color:var(--dim);list-style:none;display:inline-flex;align-items:center;gap:4px;min-height:24px}
@@ -69,7 +72,7 @@ table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(-
   var AREAS=['Immunology & inflammation','Oncology','Neuroscience & neuromuscular','Eye, skin, blood & GI','Cardiometabolic & renal','Respiratory','Infectious disease','Platforms','Other'];
   var CR={'STRONG BUY':0,'LONG':1,'WATCH':2,'HOLD':3,'AVOID':4,'SHORT':5,'STRONG SHORT':6};
   var MOVE={new:'New CFO',join:'Joined as CFO',promo:'Promoted to CFO',named:'Named CFO',upcoming:'Starts Dec 18',upcoming_interim:'Interim CFO from Jan 1',expanded:'Expanded role',ceo:'Moved to CEO',president:'Now President',interimceo:'Interim CEO',spin:'New CFO (spin-off)'};
-  var S={q:'',area:'',call:'',st:'',mv:false,pk:false};
+  var S={q:'',area:'',call:'',st:'',mv:false,pk:false,nt:'n2'};
   // Progress: live from the database when the published page can reach it, else the Dec 7 snapshot (read-only).
   var PROG={},LIVE=false,CANW=false,DB=null,MSG='';
   if(DAT&&DAT.snap)Object.keys(DAT.snap).forEach(function(k){PROG[k]=DAT.snap[k];});
@@ -124,15 +127,19 @@ table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(-
       (safe(r.bs)?'<a class="or-src" href="'+E(r.bs)+'" target="_blank" rel="noopener noreferrer">From '+E(r.bfm||'SEC filing')+' ↗</a>':'')+'</details>';}
     if(r.mv)h+='<span class="or-tag">'+E(MOVE[r.mv]||'New role')+(r.md?' · '+E(fmtM(r.md)):'')+'</span>';
     if(r.no)h+='<span class="or-tag no">No outreach: '+E(r.no)+'</span>';
-    h+='</td><td class="c3">'+(r.note?'<p class="or-note">'+E(r.note)+'</p>':'<div class="or-none">No note written: '+(r.pk?'parked names were added without one':'none yet')+'. Send the request without a note.</div>');
+    var nts=[['n2','Short congrats',r.n2,r.c2],['note','Detailed',r.note,r.ch]].filter(function(x){return x[2];});
+    h+='</td><td class="c3">'+(nts.length?nts.map(function(x){return '<div class="or-nl">'+x[1]+' · '+x[3]+' chars</div><p class="or-note'+(x[0]===S.nt||nts.length===1?'':' or-nb')+'">'+E(x[2])+'</p>';}).join(''):'<div class="or-none">No note: no named contact. Send the request without a note.</div>');
     var ins=(r.ins||[]).slice();if(r.src)ins.push('Contact: '+r.src);
     if(ins.length)h+='<details><summary>Context</summary><ul class="or-bl">'+ins.map(function(t){var m=/^([^:]{3,12}): ([\s\S]*)$/.exec(t);return '<li>'+(m?'<b>'+E(m[1])+':</b> '+E(m[2]):E(t))+'</li>';}).join('')+'</ul></details>';
     h+='</td><td class="c4"><div class="or-act">';
     var u=safe(r.u);
-    if(u)h+='<a class="or-btn pri" data-open href="'+E(u)+'" target="_blank" rel="noopener noreferrer" title="'+(r.uk==='profile'?'Copies the note and opens their profile':r.uk==='profile_check'?'Copies the note and opens the likely profile; check the name and company':'Copies the note and opens a LinkedIn search')+'">'+(r.note?'Copy + open ↗':'Open LinkedIn ↗')+'</a>';
-    if(r.note)h+='<button type="button" class="or-btn" data-copy>Copy note</button>';
-    h+='<div class="or-ch'+(r.ch>200?' over':'')+'">'+(r.note?r.ch+' chars · ':'')+(r.uk==='profile'?'profile':r.uk==='profile_check'?'profile, check':'search')+'</div></div></td></tr>';
+    var pick=noteOf(r);
+    if(u)h+='<a class="or-btn pri" data-open href="'+E(u)+'" target="_blank" rel="noopener noreferrer" title="'+(pick?'Copies the '+(pick===r.n2?'short congrats':'detailed')+' note and opens ':'Opens ')+(r.uk==='profile'?'their profile':r.uk==='profile_check'?'the likely profile; check the name and company':'a LinkedIn search')+'">'+(pick?'Copy + open ↗':'Open LinkedIn ↗')+'</a>';
+    if(r.n2)h+='<button type="button" class="or-btn" data-copy="n2">Copy short</button>';
+    if(r.note)h+='<button type="button" class="or-btn" data-copy="note">Copy detailed</button>';
+    h+='<div class="or-ch">'+(r.uk==='profile'?'profile':r.uk==='profile_check'?'profile, check':'search')+'</div></div></td></tr>';
     return h;}
+  function noteOf(r){return (S.nt==='note'?(r.note||r.n2):(r.n2||r.note))||'';}
   function fmtM(d){var t=new Date(d+'T12:00:00');return isNaN(t)?d:t.toLocaleDateString('en-US',{month:'short',year:'numeric'});}
   function tableHtml(){var R=rows();if(!R.length)return '<div class="or-ro">No company matches these filters.</div>';
     var ca={},cs={};R.forEach(function(r){ca[r.ar]=(ca[r.ar]||0)+1;var k=r.ar+'|'+r.ta;cs[k]=(cs[k]||0)+1;});
@@ -155,10 +162,10 @@ table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(-
         '<select id="or-area" aria-label="Area">'+opt('','All areas',S.area)+AREAS.map(function(a){return opt(a,a,S.area);}).join('')+'</select>'+
         '<span class="or-seg" role="group" aria-label="Our call">'+seg('','All calls')+seg('l','Long')+seg('w','Watch')+seg('s','Short / avoid')+'</span>'+
         '<select id="or-st" aria-label="Status">'+opt('','Any status',S.st)+opt('todo','Not sent yet',S.st)+opt('sent','Sent, not connected',S.st)+opt('conn','Connected',S.st)+'</select>'+
-        '<label><input type="checkbox" id="or-mv"'+(S.mv?' checked':'')+'> Recent moves</label>'+
+        '<span class="or-seg" role="group" aria-label="Note that Copy + open copies" id="or-nt"><button type="button" data-nt="n2" class="'+(S.nt==='n2'?'on':'')+'">Short congrats</button><button type="button" data-nt="note" class="'+(S.nt==='note'?'on':'')+'">Detailed note</button></span>'+'<label><input type="checkbox" id="or-mv"'+(S.mv?' checked':'')+'> Recent moves</label>'+
         '<label title="Companies below $50M or above $30B market cap, outside the covered universe"><input type="checkbox" id="or-pk"'+(S.pk?' checked':'')+'> Include parked ('+DAT.n_pk+')</label></div>'+
         '<div class="or-count" id="or-count">'+countTxt()+'</div><div id="or-tab">'+tableHtml()+'</div>')+
-      '<div class="or-meth">Contacts are whoever signed each company’s latest 10-Q or 10-K as principal financial officer, with 8-K officer changes through Dec 4 2026 (parked names: latest periodic filing, read Dec 7). LinkedIn buttons open the person’s profile where we matched one (“profile, check” where the match is likely but worth a look), otherwise a name and company search. Notes stay under LinkedIn’s 300-character limit; the count turns amber past the 200 a free account allows. Backgrounds come from each person’s bio in the company’s latest proxy, 10-K, 20-F or appointment 8-K. Row colour follows our live call: green long, amber watch, red short or avoid.</div></div>';}
+      '<div class="or-meth">Contacts are whoever signed each company’s latest 10-Q or 10-K as principal financial officer, with 8-K officer changes through Dec 4 2026 (parked names: latest periodic filing, read Dec 7). LinkedIn buttons open the person’s profile where we matched one (“profile, check” where the match is likely but worth a look), otherwise a name and company search. Each company has two notes: a short congratulatory one (under 200 characters, nothing asked) and the detailed one with a data point and a question (under LinkedIn’s 300-character limit). The Short / Detailed switch sets which one Copy + open copies; the other stays dimmed beside it. Backgrounds come from each person’s bio in the company’s latest proxy, 10-K, 20-F or appointment 8-K. Row colour follows our live call: green long, amber watch, red short or avoid.</div></div>';}
   function countTxt(){var R=rows();return 'Showing '+R.length+' of '+(DAT.n_cov+(S.pk?DAT.n_pk:0))+' companies';}
   function roHtml(){if(MSG)return '<div class="or-ro or-err">'+E(MSG)+'</div>';if(LIVE&&CANW)return '';
     if(LIVE)return '<div class="or-ro">Ticks are live. Only editors of this dashboard can change them.</div>';
@@ -178,15 +185,16 @@ table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(-
     box.querySelectorAll('tr.or-r').forEach(function(tr){var t=tr.getAttribute('data-t'),r=null;DAT.rows.some(function(x){if(x.t===t){r=x;return true;}});
       tr.querySelectorAll('input[data-k]').forEach(function(i){i.onchange=function(){var st=state(r),next={sent:st!=='n',connected:st==='c'},k=i.getAttribute('data-k');next[k]=i.checked;
         if(k==='connected'&&i.checked)next.sent=true;if(k==='sent'&&!i.checked)next.connected=false;save(t,next);};});
-      var a=tr.querySelector('[data-open]');if(a&&r.note)a.addEventListener('click',function(){copy(r.note,function(ok){a.textContent=ok?'Copied ✓ ↗':'Open ↗';setTimeout(function(){a.textContent='Copy + open ↗';},2500);});});
-      var b=tr.querySelector('[data-copy]');if(b)b.onclick=function(){copy(r.note,function(ok){b.textContent=ok?'Copied ✓':'Select to copy';setTimeout(function(){b.textContent='Copy note';},1600);});};
+      var a=tr.querySelector('[data-open]');if(a&&noteOf(r))a.addEventListener('click',function(){copy(noteOf(r),function(ok){a.textContent=ok?'Copied ✓ ↗':'Open ↗';setTimeout(function(){a.textContent='Copy + open ↗';},2500);});});
+      tr.querySelectorAll('[data-copy]').forEach(function(b){var k=b.getAttribute('data-copy'),lab=b.textContent;b.onclick=function(){copy(r[k],function(ok){b.textContent=ok?'Copied ✓':'Select to copy';setTimeout(function(){b.textContent=lab;},1600);});};});
       var k=tr.querySelector('.tk[data-tk]');if(k)k.onclick=function(ev){ev.stopPropagation();var ix=(window.BRF&&window.BRF.IDX||{})[t];if(ix!=null&&typeof openDrawer==='function')try{openDrawer(ix);}catch(e){}};});}
   function bind(doc){ROOT=doc.querySelector('#or-tab')?doc:document;var re=function(){refresh();};
     var on=function(id,ev,fn){var el=ROOT.querySelector('#'+id);if(el)el.addEventListener(ev,function(){fn(el);re();});};
     var qt=null,q=ROOT.querySelector('#or-q');if(q)q.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){S.q=q.value;re();},150);});
     on('or-area','change',function(el){S.area=el.value;});on('or-st','change',function(el){S.st=el.value;});
     on('or-mv','change',function(el){S.mv=el.checked;});on('or-pk','change',function(el){S.pk=el.checked;});
-    ROOT.querySelectorAll('.or-seg button').forEach(function(b){b.onclick=function(){S.call=b.getAttribute('data-call');ROOT.querySelectorAll('.or-seg button').forEach(function(x){x.classList.toggle('on',x===b);});re();};});
+    ROOT.querySelectorAll('.or-seg button[data-call]').forEach(function(b){b.onclick=function(){S.call=b.getAttribute('data-call');ROOT.querySelectorAll('.or-seg button[data-call]').forEach(function(x){x.classList.toggle('on',x===b);});re();};});
+    ROOT.querySelectorAll('.or-seg button[data-nt]').forEach(function(b){b.onclick=function(){S.nt=b.getAttribute('data-nt');ROOT.querySelectorAll('.or-seg button[data-nt]').forEach(function(x){x.classList.toggle('on',x===b);});re();};});
     wire();}
   window.BRF_PAGES.outreach={html:html,after:bind};
   // Connect once to the shared database (published page only); the snapshot stays on screen until it answers.
