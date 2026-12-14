@@ -1,0 +1,101 @@
+{
+ "prices": {},
+ "bs": {
+  "DRTS": {
+   "from": "2026-06-30",
+   "to": "2026-09-30",
+   "cash_old": 104800000.0,
+   "cash_new": 95724000.0
+  },
+  "RTSN": {
+   "from": "2026-06-30",
+   "to": "2026-09-30",
+   "cash_old": 13493037.0,
+   "cash_new": 9190083.0
+  }
+ },
+ "splits": [],
+ "band": [
+  [
+   "ACRV",
+   "leaves band",
+   16
+  ],
+  [
+   "PDSB",
+   "leaves band",
+   44
+  ],
+  [
+   "LGVN",
+   "leaves band",
+   45
+  ],
+  [
+   "GOSS",
+   "leaves band",
+   50
+  ],
+  [
+   "IMUX",
+   "leaves band",
+   33
+  ],
+  [
+   "ROIV",
+   "leaves band",
+   31660
+  ],
+  [
+   "CABA",
+   "leaves band",
+   46
+  ],
+  [
+   "HRTX",
+   "leaves band",
+   49
+  ],
+  [
+   "NMRA",
+   "leaves band",
+   42
+  ],
+  [
+   "INSM",
+   "leaves band",
+   37350
+  ],
+  [
+   "ALDX",
+   "back in band (parked)",
+   58
+  ],
+  [
+   "INKT",
+   "back in band (parked)",
+   60
+  ],
+  [
+   "ANVS",
+   "back in band (parked)",
+   78
+  ]
+ ],
+ "big_moves": [
+  [
+   "CABA",
+   0.919,
+   0.2699,
+   -70.6
+  ],
+  [
+   "VOGX",
+   11.09,
+   14.8,
+   33.5
+  ]
+ ],
+ "asof": "2026-12-14",
+ "quarter_fills": 0
+}

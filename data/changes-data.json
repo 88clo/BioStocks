@@ -1,569 +1,1742 @@
 {
- "from": "2026-11-22_refresh",
- "to": "2026-11-23_valuation-v2",
+ "from": "2026-11-23_valuation-v2",
+ "to": "2026-12-14_refresh",
  "calls": [
   {
-   "t": "AUTL",
+   "t": "AGIO",
    "from": "LONG",
    "to": "STRONG BUY",
-   "up": 1150
+   "up": 53.68509085482627
   },
   {
-   "t": "ALLO",
+   "t": "KROS",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": 2.8721393709110643
+  },
+  {
+   "t": "AUTL",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 21.429092348112967
+  },
+  {
+   "t": "CLLS",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -6.023195207579554
+  },
+  {
+   "t": "LYEL",
    "from": "STRONG BUY",
    "to": "LONG",
-   "up": 156.41025641025644
+   "up": 53.62989872943857
   },
   {
-   "t": "DMRA",
+   "t": "ATRA",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -19.6316544981623
+  },
+  {
+   "t": "IPHA",
+   "from": "STRONG SHORT",
+   "to": "WATCH",
+   "up": -14.79938712374359
+  },
+  {
+   "t": "CTOR",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -13.641517367190815
+  },
+  {
+   "t": "SLS",
+   "from": "STRONG SHORT",
+   "to": "WATCH",
+   "up": -36.43536381192502
+  },
+  {
+   "t": "KURA",
    "from": "WATCH",
-   "to": "SHORT",
-   "up": -69.6048632218845
+   "to": "LONG",
+   "up": 52.27419950270822
+  },
+  {
+   "t": "SLBT",
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -47.55689899412536
+  },
+  {
+   "t": "LEGN",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 32.08820465355262
   },
   {
    "t": "RIGL",
-   "from": "SHORT",
-   "to": "HOLD",
-   "up": 28.205128205128215
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -15.268369179196329
   },
   {
    "t": "ANTX",
-   "from": "HOLD",
-   "to": "SHORT",
-   "up": -44.75138121546961
+   "from": "SHORT",
+   "to": "AVOID",
+   "up": -15.389605847996746
+  },
+  {
+   "t": "CCCC",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 89.4644993794802
   },
   {
    "t": "GERN",
-   "from": "STRONG BUY",
-   "to": "LONG",
-   "up": 185.71428571428572
-  },
-  {
-   "t": "ELVN",
-   "from": "SHORT",
+   "from": "LONG",
    "to": "WATCH",
-   "up": -44.44444444444444
+   "up": -4.114448964375805
   },
   {
    "t": "ADAG",
-   "from": "LONG",
-   "to": "HOLD",
-   "up": 49.25373134328359
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": 5.318477664809462
   },
   {
    "t": "XLO",
-   "from": "LONG",
-   "to": "HOLD",
-   "up": -3.8461538461538436
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": 11.236207999849235
   },
   {
    "t": "CMPX",
-   "from": "LONG",
-   "to": "STRONG BUY",
-   "up": 426.3157894736843
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 32.65164739458599
   },
   {
    "t": "ZYME",
-   "from": "WATCH",
-   "to": "LONG",
-   "up": 88.67924528301887
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -27.225380104880255
+  },
+  {
+   "t": "NBP",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 5.055477036905187
+  },
+  {
+   "t": "AGEN",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 0.7089058160316908
+  },
+  {
+   "t": "LNTH",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -14.716016012402907
+  },
+  {
+   "t": "EXEL",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": 2.198218133328922
   },
   {
    "t": "CRDF",
-   "from": "LONG",
-   "to": "HOLD",
-   "up": 36.98630136986301
+   "from": "HOLD",
+   "to": "LONG",
+   "up": 99.74151565480626
   },
   {
-   "t": "AKTS",
-   "from": "AVOID",
-   "to": "SHORT",
-   "up": -45.05494505494505
-  },
-  {
-   "t": "GLSI",
-   "from": "WATCH",
-   "to": "SHORT",
-   "up": -75.42997542997543
-  },
-  {
-   "t": "ALXO",
+   "t": "URGN",
    "from": "LONG",
    "to": "WATCH",
-   "up": 20.481927710843383
+   "up": -23.68858687902535
+  },
+  {
+   "t": "TARA",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "up": 196.86396321877288
+  },
+  {
+   "t": "ENGN",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 4.991380914038701
+  },
+  {
+   "t": "XNCR",
+   "from": "STRONG SHORT",
+   "to": "WATCH",
+   "up": -39.96126468678562
+  },
+  {
+   "t": "ORIC",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": 4.973219997178546
+  },
+  {
+   "t": "JANX",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 2.2473920650093904
+  },
+  {
+   "t": "CADL",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 69.52909255634607
+  },
+  {
+   "t": "CELC",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 12.850481772993017
+  },
+  {
+   "t": "ARVN",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 41.566194779877485
+  },
+  {
+   "t": "OKUR",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -2.544524650477664
+  },
+  {
+   "t": "ACRV",
+   "from": "STRONG BUY",
+   "to": "HOLD",
+   "up": null
+  },
+  {
+   "t": "MGNX",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -33.204453812630085
+  },
+  {
+   "t": "ZNTL",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 137.70252226989732
+  },
+  {
+   "t": "CGEN",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -23.12740472615956
   },
   {
    "t": "GNLX",
-   "from": "AVOID",
-   "to": "SHORT",
-   "up": -52.15311004784689
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": -9.98573238120547
+  },
+  {
+   "t": "ANIX",
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -40.700637479728016
+  },
+  {
+   "t": "PMVP",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 31.44304558784978
+  },
+  {
+   "t": "FTH",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 11.4019742138884
+  },
+  {
+   "t": "NBTX",
+   "from": "SHORT",
+   "to": "STRONG SHORT",
+   "up": -35.46374281658695
+  },
+  {
+   "t": "BCAX",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -6.213646651776439
+  },
+  {
+   "t": "CHRS",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 2.4386248555978263
   },
   {
    "t": "PYXS",
-   "from": "HOLD",
-   "to": "STRONG SHORT",
-   "up": -73.6842105263158
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "up": -24.236789182331396
   },
   {
-   "t": "CGEM",
-   "from": "HOLD",
-   "to": "SHORT",
-   "up": -35.483870967741936
+   "t": "SMMT",
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": -32.35556053965219
+  },
+  {
+   "t": "AVBP",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -9.13893119000736
+  },
+  {
+   "t": "CBIO",
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": -35.519253973333086
+  },
+  {
+   "t": "FHTX",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -33.31741748926632
   },
   {
    "t": "WHWK",
-   "from": "AVOID",
-   "to": "SHORT",
-   "up": -41.17647058823529
+   "from": "SHORT",
+   "to": "AVOID",
+   "up": -31.985608059645333
   },
   {
    "t": "BDTX",
-   "from": "STRONG BUY",
-   "to": "LONG",
-   "up": 163.15789473684214
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 14.17543261612666
   },
   {
    "t": "MAIA",
-   "from": "STRONG BUY",
-   "to": "LONG",
-   "up": 177.77777777777777
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 17.150330398054624
+  },
+  {
+   "t": "EIKN",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 21.091869958318533
+  },
+  {
+   "t": "PBYI",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -15.244163521346966
+  },
+  {
+   "t": "MOLN",
+   "from": "HOLD",
+   "to": "AVOID",
+   "up": -17.20626004136483
   },
   {
    "t": "IMCR",
-   "from": "WATCH",
-   "to": "LONG",
-   "up": 56.25
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 7.944873025541854
+  },
+  {
+   "t": "IOVA",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -7.172671688217469
+  },
+  {
+   "t": "REPL",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -34.18210777487685
   },
   {
    "t": "HURA",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -97.68999768999768
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -34.869892197522546
   },
   {
    "t": "DRTS",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -70.23809523809523
+   "from": "STRONG SHORT",
+   "to": "WATCH",
+   "up": -36.28763708417211
+  },
+  {
+   "t": "NTHI",
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -45.871316488879856
   },
   {
    "t": "KZIA",
-   "from": "HOLD",
-   "to": "SHORT",
-   "up": -47.089947089947096
+   "from": "SHORT",
+   "to": "AVOID",
+   "up": -15.171023543821471
+  },
+  {
+   "t": "ERAS",
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": -37.98347667693107
+  },
+  {
+   "t": "ANL",
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": -33.71013131921502
+  },
+  {
+   "t": "IMNM",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 9.34559417060239
+  },
+  {
+   "t": "PBLS",
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": -34.12625269408795
+  },
+  {
+   "t": "MIST",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 112.50738927101062
+  },
+  {
+   "t": "CYTK",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -25.530522427165465
   },
   {
    "t": "RCKT",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -7.9313068765615835
+  },
+  {
+   "t": "RNA",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -1.2334030420442677
+  },
+  {
+   "t": "TNYA",
    "from": "LONG",
-   "to": "HOLD",
-   "up": 31.578947368421062
+   "to": "WATCH",
+   "up": 14.379838382551924
   },
   {
    "t": "LGVN",
-   "from": "AVOID",
-   "to": "STRONG SHORT",
-   "up": -86.64886515353804
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -37.7895643576021
   },
   {
    "t": "DMAC",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -82.174688057041
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "up": -28.040271189027777
   },
   {
    "t": "TECX",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": 5.542246016961339
+  },
+  {
+   "t": "TENX",
+   "from": "AVOID",
+   "to": "LONG",
+   "up": 17.726065785653923
+  },
+  {
+   "t": "IKT",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": 4.779404015169164
+  },
+  {
+   "t": "GOSS",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": 28.930874202562862
+  },
+  {
+   "t": "HUMA",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 47.83399653474483
+  },
+  {
+   "t": "PVLA",
    "from": "LONG",
-   "to": "HOLD",
-   "up": 38.888888888888886
+   "to": "WATCH",
+   "up": 2.472490714046849
+  },
+  {
+   "t": "MANE",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -16.700045153188192
   },
   {
    "t": "ABSI",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -86.54104979811575
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "up": -37.215011174847035
   },
   {
    "t": "CNXU",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -96.37155297532655
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -47.36144267083649
   },
   {
-   "t": "INCY",
-   "from": "SHORT",
+   "t": "ABEO",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 45.431344947903355
+  },
+  {
+   "t": "DERM",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 97.11833688518053
+  },
+  {
+   "t": "FBIO",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 30.153315215950926
+  },
+  {
+   "t": "VRCA",
+   "from": "STRONG BUY",
    "to": "WATCH",
-   "up": 8.695652173913038
+   "up": 4.773550923819769
+  },
+  {
+   "t": "EOLS",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 0.9436022117986775
   },
   {
    "t": "LCTX",
-   "from": "HOLD",
-   "to": "STRONG SHORT",
-   "up": -76.79814385150812
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -24.96923514830217
+  },
+  {
+   "t": "FDMT",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 101.95186751987207
+  },
+  {
+   "t": "OTLK",
+   "from": "AVOID",
+   "to": "LONG",
+   "up": 19.283477977401354
+  },
+  {
+   "t": "KOD",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -3.886336960136705
+  },
+  {
+   "t": "OCS",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -10.47370774492855
   },
   {
    "t": "SRZN",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -81.4814814814815
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "up": -37.40622722224251
   },
   {
-   "t": "BLTE",
-   "from": "LONG",
+   "t": "OCGN",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 49.42898458231406
+  },
+  {
+   "t": "TARS",
+   "from": "STRONG BUY",
    "to": "WATCH",
-   "up": -23.664122137404576
+   "up": 11.766127803145498
+  },
+  {
+   "t": "LENZ",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 75.38967647649693
+  },
+  {
+   "t": "PHAT",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 99.2084939724732
+  },
+  {
+   "t": "ARDX",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 30.091603554053272
   },
   {
    "t": "IRWD",
-   "from": "WATCH",
-   "to": "LONG",
-   "up": 177.77777777777777
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 4.437706974630706
   },
   {
-   "t": "SEPN",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -68.75
+   "t": "SPRY",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 2.2918120757197125
+  },
+  {
+   "t": "PHVS",
+   "from": "WATCH",
+   "to": "LONG",
+   "up": 22.82779295791675
+  },
+  {
+   "t": "BCRX",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -15.308303749168548
+  },
+  {
+   "t": "EVMN",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -13.376006850973765
   },
   {
    "t": "TRAX",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -71.59090909090908
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "up": -30.70881417239596
+  },
+  {
+   "t": "AGMB",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 85.57628311829357
   },
   {
    "t": "STTK",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -75.60975609756098
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "up": -29.013068809022446
   },
   {
    "t": "EPRX",
-   "from": "HOLD",
-   "to": "SHORT",
-   "up": -46.23655913978495
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": 5.410968441492714
+  },
+  {
+   "t": "ABVX",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "up": 53.947629389066435
+  },
+  {
+   "t": "SYRE",
+   "from": "WATCH",
+   "to": "STRONG SHORT",
+   "up": -31.832903207020752
   },
   {
    "t": "ODTX",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -3.6524177413981618
+  },
+  {
+   "t": "PALI",
    "from": "LONG",
-   "to": "HOLD",
-   "up": 4.166666666666674
+   "to": "WATCH",
+   "up": 21.886437953562865
   },
   {
    "t": "EQ",
-   "from": "AVOID",
-   "to": "SHORT",
-   "up": -55.15695067264574
+   "from": "SHORT",
+   "to": "AVOID",
+   "up": -27.089805067880956
+  },
+  {
+   "t": "VRDN",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -25.22800999169631
+  },
+  {
+   "t": "MNKD",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -40.01454613390854
   },
   {
    "t": "SANA",
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "up": -31.9928240481109
+  },
+  {
+   "t": "IPSC",
    "from": "AVOID",
-   "to": "STRONG SHORT",
-   "up": -75.06234413965088
+   "to": "WATCH",
+   "up": -29.164078549577955
+  },
+  {
+   "t": "VTVT",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 27.29324249107883
   },
   {
    "t": "SABS",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": 6.2063840696675365
+  },
+  {
+   "t": "MGTX",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -12.432862038052917
+  },
+  {
+   "t": "VERA",
    "from": "LONG",
-   "to": "HOLD",
-   "up": 14.942528735632177
+   "to": "WATCH",
+   "up": -20.711683825839998
+  },
+  {
+   "t": "JBIO",
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": -8.047789655476523
+  },
+  {
+   "t": "AUPH",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -10.57568060782201
+  },
+  {
+   "t": "NKTX",
+   "from": "AVOID",
+   "to": "LONG",
+   "up": 29.370211812531878
   },
   {
    "t": "ELOX",
-   "from": "HOLD",
-   "to": "SHORT",
-   "up": -49.23857868020305
+   "from": "SHORT",
+   "to": "AVOID",
+   "up": -16.725059101133176
   },
   {
-   "t": "ANNX",
+   "t": "GENB",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -9.317795528043272
+  },
+  {
+   "t": "ATYR",
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -42.99514378130068
+  },
+  {
+   "t": "DNTH",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": 1.8170460420472878
+  },
+  {
+   "t": "RNAC",
    "from": "STRONG BUY",
    "to": "LONG",
-   "up": 194.11764705882354
+   "up": 168.70252357187275
+  },
+  {
+   "t": "IMUX",
+   "from": "LONG",
+   "to": "AVOID",
+   "up": 50.977022442808085
   },
   {
    "t": "TLSA",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -9.941412459443487
+  },
+  {
+   "t": "LKFT",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -9.37018264031514
+  },
+  {
+   "t": "CRDL",
    "from": "LONG",
-   "to": "HOLD",
-   "up": -13.793103448275868
+   "to": "WATCH",
+   "up": -1.571174259324315
+  },
+  {
+   "t": "PRQR",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": 2.4072994838129746
+  },
+  {
+   "t": "ROIV",
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": -35.611947965740384
+  },
+  {
+   "t": "CABA",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 169.03187220059377
+  },
+  {
+   "t": "ADMA",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -17.704068269360913
+  },
+  {
+   "t": "PHAR",
+   "from": "WATCH",
+   "to": "LONG",
+   "up": 22.15081452910934
+  },
+  {
+   "t": "PRME",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -3.7867187697996907
+  },
+  {
+   "t": "ELDN",
+   "from": "WATCH",
+   "to": "LONG",
+   "up": 31.43458894585185
   },
   {
    "t": "QTTB",
-   "from": "LONG",
-   "to": "STRONG BUY",
-   "up": 316.6666666666667
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 14.935438724610561
+  },
+  {
+   "t": "NKTR",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 37.260047390075314
   },
   {
    "t": "ACRS",
-   "from": "HOLD",
-   "to": "SHORT",
-   "up": -64.02877697841727
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": -24.64336801291892
   },
   {
    "t": "TTRX",
+   "from": "STRONG SHORT",
+   "to": "WATCH",
+   "up": -0.2096214676227004
+  },
+  {
+   "t": "MLTX",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 7.512221442336342
+  },
+  {
+   "t": "XBIT",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": 13.440100113073438
+  },
+  {
+   "t": "CUE",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 47.28376893910075
+  },
+  {
+   "t": "IMVT",
    "from": "HOLD",
-   "to": "STRONG SHORT",
-   "up": -75.72815533980582
+   "to": "WATCH",
+   "up": -17.67785798390894
+  },
+  {
+   "t": "ANAB",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 1.2024620092971894
   },
   {
    "t": "ARTV",
-   "from": "HOLD",
-   "to": "STRONG BUY",
-   "up": 488.2352941176471
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 12.638420433277062
+  },
+  {
+   "t": "INVA",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -11.008084588050883
   },
   {
    "t": "ARMP",
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -49.1
+  },
+  {
+   "t": "SPRO",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 30.868338143342665
+  },
+  {
+   "t": "PYPD",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": -0.39435525739529576
+  },
+  {
+   "t": "CRMD",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -5.36425125893696
+  },
+  {
+   "t": "SIGA",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 9.053369250024911
+  },
+  {
+   "t": "ABUS",
    "from": "HOLD",
-   "to": "STRONG SHORT",
-   "up": -83.76623376623377
+   "to": "WATCH",
+   "up": -7.548748836374486
   },
   {
    "t": "AVIR",
-   "from": "LONG",
-   "to": "HOLD",
-   "up": 28.205128205128215
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": 12.489819353706565
   },
   {
-   "t": "ENTA",
+   "t": "PCVX",
+   "from": "WATCH",
+   "to": "LONG",
+   "up": 25.542547786700354
+  },
+  {
+   "t": "NVAX",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -17.755919807709024
+  },
+  {
+   "t": "IVVD",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -9.137362757013479
+  },
+  {
+   "t": "PGEN",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": -7.422619063196489
+  },
+  {
+   "t": "INO",
    "from": "LONG",
    "to": "WATCH",
-   "up": 49.25373134328359
+   "up": -16.026876127382263
+  },
+  {
+   "t": "VXRT",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -19.180566720305904
+  },
+  {
+   "t": "PROK",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 22.823976340011164
+  },
+  {
+   "t": "BHC",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -7.793821214944807
+  },
+  {
+   "t": "GYRE",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 5.11772319084165
+  },
+  {
+   "t": "BEAM",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 14.322109217591429
+  },
+  {
+   "t": "KMDA",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -0.19370952450343484
+  },
+  {
+   "t": "VCRE",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 138.26300182852373
+  },
+  {
+   "t": "SION",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -5.815168693767713
+  },
+  {
+   "t": "CTNM",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": 8.624803578385887
   },
   {
    "t": "PLX",
-   "from": "HOLD",
-   "to": "SHORT",
-   "up": -47.36842105263158
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": -1.9392095716745605
+  },
+  {
+   "t": "ENTX",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -6.899229839737286
   },
   {
    "t": "AMPH",
-   "from": "STRONG SHORT",
-   "to": "AVOID",
-   "up": 127.2727272727273
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": 1.8891794098511574
+  },
+  {
+   "t": "IONS",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -25.699743097200507
+  },
+  {
+   "t": "ARWR",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -27.049842026677002
+  },
+  {
+   "t": "EDIT",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -17.337646849876286
+  },
+  {
+   "t": "RARE",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -26.996217312552762
+  },
+  {
+   "t": "ZVRA",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 7.727482335744984
   },
   {
    "t": "PLYX",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -87.26114649681529
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -44.96383773465059
+  },
+  {
+   "t": "SPRB",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 82.67497279501168
+  },
+  {
+   "t": "RZLT",
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "up": -19.595300961007535
+  },
+  {
+   "t": "MBX",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -21.534062230174733
+  },
+  {
+   "t": "ARCT",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -14.380109309502165
+  },
+  {
+   "t": "NAMS",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -11.481561741103352
+  },
+  {
+   "t": "AMRN",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "up": 47.73199711906904
+  },
+  {
+   "t": "MDGL",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -21.75358205384592
+  },
+  {
+   "t": "ALT",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 66.70830853809531
+  },
+  {
+   "t": "GALT",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 38.21564774146069
+  },
+  {
+   "t": "VKTX",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -25.386327377446214
+  },
+  {
+   "t": "KLRA",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 10.095011814954491
+  },
+  {
+   "t": "BIOA",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 8.139340219438186
   },
   {
    "t": "VANI",
-   "from": "LONG",
-   "to": "STRONG SHORT",
-   "up": -85.81560283687944
+   "from": "STRONG SHORT",
+   "to": "WATCH",
+   "up": -11.124476999735666
+  },
+  {
+   "t": "GUTS",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 12.940266338945383
   },
   {
    "t": "RANI",
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": 3.9053131047650735
+  },
+  {
+   "t": "DYN",
    "from": "LONG",
-   "to": "SHORT",
-   "up": -36.30573248407644
+   "to": "WATCH",
+   "up": 14.95554150397167
   },
   {
    "t": "TRDA",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": 4.218492177114075
+  },
+  {
+   "t": "CAPR",
    "from": "LONG",
    "to": "HOLD",
-   "up": 20.481927710843383
+   "up": null
+  },
+  {
+   "t": "PEPG",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -7.025652026932261
   },
   {
    "t": "MENS",
-   "from": "AVOID",
-   "to": "STRONG SHORT",
-   "up": -98.90841611177818
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -49.1
   },
   {
-   "t": "OVID",
-   "from": "HOLD",
-   "to": "SHORT",
-   "up": -42.19653179190751
+   "t": "XENE",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "up": 45.11019715103694
   },
   {
-   "t": "STOK",
+   "t": "BHVN",
    "from": "LONG",
    "to": "WATCH",
-   "up": 49.25373134328359
+   "up": 14.99952817372221
+  },
+  {
+   "t": "DRUG",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -0.301623836812992
   },
   {
    "t": "CAMP",
-   "from": "AVOID",
-   "to": "SHORT",
-   "up": -63.76811594202898
+   "from": "SHORT",
+   "to": "AVOID",
+   "up": -32.226980781040595
   },
   {
-   "t": "NGEN",
+   "t": "HRMY",
    "from": "STRONG BUY",
-   "to": "LONG",
-   "up": 194.11764705882354
+   "to": "WATCH",
+   "up": 11.483817201967508
+  },
+  {
+   "t": "AXSM",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -25.277369528897335
+  },
+  {
+   "t": "AVXL",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": 17.409642402493652
+  },
+  {
+   "t": "VYGR",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 14.470877923685531
+  },
+  {
+   "t": "ACOG",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": -5.909977142061851
+  },
+  {
+   "t": "COYA",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": 48.71773945175158
   },
   {
    "t": "MNOV",
-   "from": "AVOID",
-   "to": "SHORT",
-   "up": -54.54545454545454
+   "from": "SHORT",
+   "to": "AVOID",
+   "up": -28.660443619769094
   },
   {
    "t": "CGTX",
-   "from": "AVOID",
-   "to": "SHORT",
-   "up": -43.18181818181818
+   "from": "SHORT",
+   "to": "AVOID",
+   "up": -24.011125624965054
   },
   {
-   "t": "ALEC",
-   "from": "AVOID",
-   "to": "SHORT",
-   "up": -60.1593625498008
+   "t": "ATHE",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -3.82040435536265
+  },
+  {
+   "t": "TSHA",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": -1.9865176830637932
   },
   {
    "t": "ACAD",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -14.64702443549929
+  },
+  {
+   "t": "LXRX",
    "from": "LONG",
-   "to": "HOLD",
-   "up": -19.999999999999996
+   "to": "WATCH",
+   "up": 12.44218213895605
   },
   {
    "t": "OKYO",
-   "from": "LONG",
-   "to": "HOLD",
-   "up": 6.382978723404253
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -17.625429611520925
+  },
+  {
+   "t": "ANIK",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 109.49411612823981
   },
   {
    "t": "NTRB",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -94.2824471126358
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -46.711565025375364
+  },
+  {
+   "t": "HRTX",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": -2.9438931392414833
+  },
+  {
+   "t": "COLL",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": -27.14300497344852
+  },
+  {
+   "t": "CING",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 43.03099940218507
+  },
+  {
+   "t": "NMRA",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 40.84337779700349
   },
   {
    "t": "NBIX",
-   "from": "SHORT",
-   "to": "HOLD",
-   "up": -6.542056074766355
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -3.216231101305496
+  },
+  {
+   "t": "SPTX",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -9.262175695619113
+  },
+  {
+   "t": "HELP",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 37.27936429209529
+  },
+  {
+   "t": "NRXP",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -26.076905380275328
+  },
+  {
+   "t": "LBRX",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 5.767121064467529
+  },
+  {
+   "t": "VNDA",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": -2.3596729968787478
+  },
+  {
+   "t": "NERV",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 75.77325140453539
+  },
+  {
+   "t": "MPLT",
+   "from": "AVOID",
+   "to": "LONG",
+   "up": 97.97438550833637
   },
   {
    "t": "EBS",
-   "from": "WATCH",
-   "to": "STRONG BUY",
-   "up": 488.2352941176471
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": 11.859030248341371
+  },
+  {
+   "t": "BRVE",
+   "from": "AVOID",
+   "to": "WATCH",
+   "up": -36.490673038568744
+  },
+  {
+   "t": "APMD",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "up": 35.88320912157583
+  },
+  {
+   "t": "LTGO",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": 2.5641272422536776
   },
   {
    "t": "ATTO",
-   "from": "HOLD",
-   "to": "SHORT",
-   "up": -42.52873563218391
+   "from": "SHORT",
+   "to": "WATCH",
+   "up": -21.15506106672569
   },
   {
    "t": "BLSM",
+   "from": "WATCH",
+   "to": "LONG",
+   "up": 43.96096154842195
+  },
+  {
+   "t": "VOGX",
    "from": "LONG",
    "to": "WATCH",
-   "up": 36.98630136986301
+   "up": 4.5984168055050345
+  },
+  {
+   "t": "CUVL",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "up": -4.455692304789194
+  },
+  {
+   "t": "VRXA",
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -49.1
+  },
+  {
+   "t": "MSLE",
+   "from": "LONG",
+   "to": "WATCH",
+   "up": 32.439303136181664
+  },
+  {
+   "t": "YARW",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -3.791353059177871
   },
   {
    "t": "ALNY",
-   "from": "HOLD",
-   "to": "LONG",
-   "up": 96.078431372549
+   "from": "LONG",
+   "to": "SHORT",
+   "up": -16.687887641555378
   },
   {
-   "t": "INSM",
-   "from": "HOLD",
-   "to": "WATCH",
-   "up": -25.92592592592593
-  },
-  {
-   "t": "ADRX",
+   "t": "BNTX",
    "from": "HOLD",
    "to": "WATCH",
-   "up": 42.85714285714286
+   "up": -7.52266948512299
   },
   {
-   "t": "KRSA",
-   "from": "HOLD",
-   "to": "STRONG SHORT",
-   "up": -77.92494481236203
-  },
-  {
-   "t": "ETRA",
+   "t": "HROW",
    "from": "HOLD",
    "to": "WATCH",
-   "up": 36.98630136986301
+   "up": -13.308050738388417
   },
   {
-   "t": "TRXB",
+   "t": "IAM",
    "from": "HOLD",
    "to": "SHORT",
-   "up": -39.02439024390244
+   "up": -25.510476903897285
+  },
+  {
+   "t": "CTY",
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "up": -36.2563621773155
+  },
+  {
+   "t": "WWB",
+   "from": "HOLD",
+   "to": "WATCH",
+   "up": -15.03988529760284
   },
   {
    "t": "BBTX",
-   "from": "SHORT",
-   "to": "STRONG SHORT",
-   "up": -71.26436781609196
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "up": -28.798027915483715
   },
   {
    "t": "RTSN",
-   "from": "AVOID",
-   "to": "STRONG SHORT",
-   "up": -84.59167950693374
+   "from": "STRONG SHORT",
+   "to": "AVOID",
+   "up": -27.015504934527158
   }
  ],
  "moves": [
   {
-   "t": "CRSP",
-   "r": 0.0,
+   "t": "SLGL",
+   "r": 278.4,
    "call": "WATCH"
   },
   {
-   "t": "AGIO",
-   "r": 0.0,
-   "call": "LONG"
+   "t": "SMMT",
+   "r": 131.7,
+   "call": "WATCH"
   },
   {
-   "t": "COAG",
-   "r": 0.0,
+   "t": "VRXA",
+   "r": 116.3,
+   "call": "AVOID"
+  },
+  {
+   "t": "TRXB",
+   "r": 95.0,
    "call": "SHORT"
   },
   {
-   "t": "XFOR",
-   "r": 0.0,
-   "call": "LONG"
+   "t": "OKYO",
+   "r": 89.7,
+   "call": "WATCH"
   },
   {
-   "t": "KROS",
-   "r": 0.0,
+   "t": "IMUX",
+   "r": -88.9,
    "call": "AVOID"
   },
   {
-   "t": "AUTL",
-   "r": 0.0,
-   "call": "STRONG BUY"
+   "t": "CUE",
+   "r": 88.2,
+   "call": "WATCH"
   },
   {
-   "t": "CLLS",
-   "r": 0.0,
+   "t": "IVA",
+   "r": -78.4,
    "call": "LONG"
   },
   {
-   "t": "NRIX",
-   "r": 0.0,
+   "t": "CBIO",
+   "r": 76.2,
+   "call": "WATCH"
+  },
+  {
+   "t": "CAPR",
+   "r": -74.5,
+   "call": "HOLD"
+  },
+  {
+   "t": "CABA",
+   "r": -71.2,
    "call": "LONG"
   },
   {
-   "t": "ALLO",
-   "r": 0.0,
-   "call": "LONG"
-  },
-  {
-   "t": "ADCT",
-   "r": 0.0,
-   "call": "AVOID"
-  },
-  {
-   "t": "LYEL",
-   "r": 0.0,
-   "call": "STRONG BUY"
-  },
-  {
-   "t": "ATRA",
-   "r": 0.0,
+   "t": "ACRV",
+   "r": -68.2,
    "call": "HOLD"
   }
  ],
- "catalysts": [],
+ "catalysts": [
+  {
+   "t": "SNDX",
+   "from": "2026-12-31",
+   "to": "2027-03-31",
+   "cat": "Axatilimab + ruxolitinib Ph2 topline (cGVHD) 1Q27; revumenib frontline registrational path"
+  },
+  {
+   "t": "LEGN",
+   "from": null,
+   "to": "2026-12-23",
+   "cat": "Competitor anito-cel (4L+ MM) FDA decision Dec 23 2026; CARTITUDE-5/-6 timing undisclosed"
+  },
+  {
+   "t": "CADL",
+   "from": "2027-06-30",
+   "to": "2027-03-31",
+   "cat": "FDA dialogue outcome 1Q27; BLA submission mid-2027"
+  },
+  {
+   "t": "ACRV",
+   "from": "2026-12-31",
+   "to": "2027-06-30",
+   "cat": "ACR-2316 dose-expansion data and Ph2 registrational path decision (mid-2027)"
+  },
+  {
+   "t": "PMVP",
+   "from": null,
+   "to": "2027-03-31",
+   "cat": "Rezatapopt NDA submission (accelerated approval, TP53 Y220C ovarian) Q1 2027"
+  },
+  {
+   "t": "SLGL",
+   "from": "2026-11-30",
+   "to": "2027-06-30",
+   "cat": "Patidegib gel NDA submission (Q2 2027); potential FDA approval Q4 2027"
+  },
+  {
+   "t": "DERM",
+   "from": "2026-12-31",
+   "to": "2027-03-31",
+   "cat": "Emrosi commercial ramp; largest-PBM formulary coverage starts Jan 1 2027"
+  },
+  {
+   "t": "OCUL",
+   "from": "2026-12-31",
+   "to": "2027-06-30",
+   "cat": "AXPAXLI rolling NDA completion (into 2027; timing not guided), then FDA acceptance"
+  },
+  {
+   "t": "PHAT",
+   "from": "2026-12-31",
+   "to": "2027-06-30",
+   "cat": "VOQUEZNA EoE End-of-Phase 2 FDA meeting and Ph3 design (24-wk OLE data first); FDA exclusivity determination"
+  },
+  {
+   "t": "PHVS",
+   "from": null,
+   "to": "2027-04-23",
+   "cat": "Deucrictibant IR on-demand PDUFA Apr 23 2027; CREAATE Part 1 topline 1Q27; XR NDA 1H27"
+  },
+  {
+   "t": "EPRX",
+   "from": "2026-12-31",
+   "to": "2027-06-30",
+   "cat": "RESOLVE Ph2b full dataset and End-of-Phase-2 FDA meeting / Ph3 design (2027)"
+  },
+  {
+   "t": "IMUX",
+   "from": "2026-12-31",
+   "to": "2027-03-31",
+   "cat": "Strategic review outcome, PROTECT-MS go/no-go and updated cash runway (timing not given; expect by the 10-K, ~Mar 2027)"
+  },
+  {
+   "t": "CABA",
+   "from": "2027-12-31",
+   "to": "2027-03-31",
+   "cat": "Root-cause investigation outcome, regulator interaction and updated RESET plans/guidance (restart of dosing)"
+  },
+  {
+   "t": "NKTR",
+   "from": "2026-12-31",
+   "to": "2027-03-31",
+   "cat": "Ph3 ZENITH alopecia areata trial start (early 2027); first Ph3 AD topline mid-2028"
+  },
+  {
+   "t": "ALMS",
+   "from": "2026-12-31",
+   "to": "2027-02-28",
+   "cat": "FDA acceptance of envudeucitinib NDA (~Feb 2027); PDUFA expected ~4Q27 (standard review, not yet assigned)"
+  },
+  {
+   "t": "CUE",
+   "from": "2027-01-15",
+   "to": "2027-06-30",
+   "cat": "CUE-221 food allergy Ph2 start (IND cleared) and higher-exposure CSU study / Ph2b-3 plan"
+  },
+  {
+   "t": "ZBIO",
+   "from": "2026-12-31",
+   "to": "2027-05-27",
+   "cat": "Obexelimab IgG4-RD PDUFA 5/27/27"
+  },
+  {
+   "t": "KYTX",
+   "from": "2027-12-31",
+   "to": "2027-01-15",
+   "cat": "FDA BLA filing acceptance / priority review decision for miv-cel in SPS (~Jan 2027); potential approval late 2027"
+  },
+  {
+   "t": "PYPD",
+   "from": "2026-11-28",
+   "to": "2027-03-31",
+   "cat": "Azurity US launch of BACFENSSI early 2027; EU MAA review"
+  },
+  {
+   "t": "RZLT",
+   "from": "2026-12-15",
+   "to": "2026-12-16",
+   "cat": "upLIFT full topline call Dec 16 2026; FDA meetings Q1 2027; BLA (tumor HI + congenital HI) 2027"
+  },
+  {
+   "t": "MBX",
+   "from": "2026-12-31",
+   "to": "2027-12-31",
+   "cat": "Canvuparatide Ph3 oPTimize enrollment/topline; MBX 4291 Ph2b obesity start 2H 2027"
+  },
+  {
+   "t": "IVA",
+   "from": "2026-12-31",
+   "to": "2027-03-31",
+   "cat": "Q1 2027 update on FDA-agreed NATiV3 biopsy re-read plan and topline timing; topline possibly mid-2027; EUR55M debt tranc"
+  },
+  {
+   "t": "CAPR",
+   "from": "2026-11-22",
+   "to": "2027-03-31",
+   "cat": "Type A meeting with FDA on second CRL / possible formal dispute resolution"
+  },
+  {
+   "t": "XENE",
+   "from": "2026-12-31",
+   "to": "2027-03-31",
+   "cat": "X-NOVA2 MDD topline 1Q27; azetukalner FOS PDUFA Sep 17, 2027"
+  },
+  {
+   "t": "NMRA",
+   "from": "2026-12-31",
+   "to": "2027-03-31",
+   "cat": "NMRA-215 Ph1 SAD data (obesity) 1Q27"
+  },
+  {
+   "t": "CTY",
+   "from": "2026-12-12",
+   "to": "2027-06-30",
+   "cat": "CITY-FXI Ph2 (total knee arthroplasty) start and additional SAD data mid-2027"
+  }
+ ],
  "new": [],
- "dropped": []
+ "dropped": [
+  "RDY"
+ ]
 }

@@ -88,6 +88,7 @@ Upside above +1,000% is flagged ⚠ (usually a tiny cap against large modelled s
 | backup-113026-weekly.html | Nov 30 weekly run, the page before this week's refresh and rebalance (Nov 30 fifth-pass build) |
 | backup-120726-weekly.html | Dec 7 weekly run, the page before this week's refresh and rebalance |
 | backup-121426-weekly.html | Dec 14 weekly run, the page before this week's refresh and rebalance |
+| backup-121426-v1.html | Dec 14 monthly refresh, the page before the December event check, input re-judgements and catalyst review |
 
 ## Layout
 

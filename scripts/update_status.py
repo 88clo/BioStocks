@@ -2,7 +2,7 @@
 import json, pathlib, re, collections
 root = pathlib.Path(__file__).resolve().parents[1]
 D = json.load(open(root/"data/data.json")); n = len(D)
-ASOF = "2026-11-20"; RUN = "2026-11-22"
+ASOF = "2026-12-14"; RUN = "2026-12-14"
 cov = lambda k: sum(1 for r in D if r.get(k) is not None)
 bs = collections.Counter((r.get("inputs") or {}).get("bs_date") for r in D)
 q3 = sum(v for k, v in bs.items() if k and k >= "2026-08-31")
@@ -27,10 +27,11 @@ for sec, row in [("Track record", dict(asof=ASOF, cov=1.0, est=0, adj=0, how="tr
 json.dump(R, open(root/"data/refresh-data.json", "w"), indent=1)
 A = json.load(open(root/"data/asof-baked.json"))
 A["snapshot"]["asof"] = ASOF; A["clinical"]["asof"] = RUN; A["pr"]["asof"] = RUN
-A["priceq"]["asof"] = "4Q26 (partial, to Nov 20)"
+A["priceq"]["asof"] = f"4Q26 (partial, to {ASOF})"
 json.dump(A, open(root/"data/asof-baked.json", "w"), indent=1)
+MDY = ASOF[5:7] + "." + ASOF[8:10] + "." + ASOF[2:4]  # Dec 14 2026: tape label follows ASOF
 t = (root/"pipeline/template.html").read_text(encoding="utf-8")
-t = re.sub(r'(<span class="tape" title=")[^"]*(")', r'\g<1>Prices and market caps as of 11.20.26 (Yahoo daily closes); exact 1M/3M/12M returns; Q3 cash/shares for most names (20 rolled forward 11.22.26); event check of every >25% mover and last cycle flags 11.22.26; top-pick diligence 11.04.26; clinical data re-checked vs Q3 reports 11.17.26; 13F holders mostly Sep\2', t, 1)
-t = re.sub(r'(<span id="tapelabel">Data as of <span class="asof">)[^<]*', r'\g<1>11.20.26', t, 1)
+t = re.sub(r'(<span class="tape" title=")[^"]*(")', r'\g<1>Prices and market caps as of ' + MDY + ' (Yahoo daily closes); exact 1M/3M/12M returns; Q3 cash/shares for most names; monthly event check of the book, top-40 longs, top-30 shorts and stale flags ' + MDY + '; 13F holders from SEC filings\2', t, 1)
+t = re.sub(r'(<span id="tapelabel">Data as of <span class="asof">)[^<]*', r'\g<1>' + MDY, t, 1)
 (root/"pipeline/template.html").write_text(t, encoding="utf-8")
 print("status updated; Q3-or-later balance sheets:", q3, "of", n)

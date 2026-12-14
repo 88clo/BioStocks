@@ -1,11 +1,19 @@
 {
- "w": 0.494,
- "n": 1,
- "brier_ours": 0.1528,
- "brier_market": 0.0954,
- "w_raw": 0.384,
+ "w": 0.491,
+ "n": 2,
+ "brier_ours": 0.3214,
+ "brier_market": 0.211,
+ "w_raw": 0.396,
  "prior_events": 20,
  "by_type": [
+  {
+   "type": "Data update / presentation",
+   "n": 1,
+   "our_avg_p": 0.7,
+   "came_good": 0.0,
+   "brier_ours": 0.49,
+   "brier_market": 0.3265
+  },
   {
    "type": "Ph3 readout",
    "n": 1,
@@ -17,5 +25,5 @@
  ],
  "lessons": [],
  "built": "2026-12-14",
- "basis": "1 resolved events: our Brier 0.153 vs the market's 0.095."
+ "basis": "2 resolved events: our Brier 0.321 vs the market's 0.211."
 }

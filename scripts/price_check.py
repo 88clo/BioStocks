@@ -13,7 +13,8 @@ import sys as _sys
 if not (B / "INFOTABLE.tsv").exists():
     print("price_check: SEC bulk 13F data set not downloaded (cache/13f_bulk/q2); skipped"); _sys.exit(0)
 cmap = json.load(open(root / "cache/13f/cusip_map.json"))
-acc = {r["ACCESSION_NUMBER"] for r in csv.DictReader(open(B / "SUBMISSION.tsv"), delimiter="\t") if r["PERIODOFREPORT"] == "30-JUN-2026"}
+_subs = list(csv.DictReader(open(B / "SUBMISSION.tsv"), delimiter="\t")); _per = collections.Counter(r["PERIODOFREPORT"] for r in _subs).most_common(1)[0][0]
+acc = {r["ACCESSION_NUMBER"] for r in _subs if r["PERIODOFREPORT"] == _per}   # Dec 14 2026: the data set's main quarter, not a fixed Jun 30
 px = collections.defaultdict(list)
 with open(B / "INFOTABLE.tsv") as fh:
     rd = csv.reader(fh, delimiter="\t"); ix = {h: i for i, h in enumerate(next(rd))}
@@ -25,6 +26,18 @@ with open(B / "INFOTABLE.tsv") as fh:
             v, sh = float(row[ix["VALUE"]]), float(row[ix["SSHPRNAMT"]])
             if sh > 0 and v > 0: px[t].append(v / sh)
         except ValueError: pass
+def _bulk_qend():
+    # Dec 14 2026: the bulk data set's quarter (was hard-coded to Jun 30 2026). Most common PERIODOFREPORT in SUBMISSION.tsv.
+    import csv as _c, collections as _co, datetime as _d
+    f = root / "cache/13f_bulk/q2/SUBMISSION.tsv"
+    try:
+        with open(f) as fh:
+            rd = _c.reader(fh, delimiter="\t"); ix = {h: i for i, h in enumerate(next(rd))}
+            p = _co.Counter(row[ix["PERIODOFREPORT"]] for row in rd).most_common(1)[0][0]
+        d = _d.datetime.strptime(p.title(), "%d-%b-%Y").date()
+    except Exception: d = _d.date(2026, 6, 30)
+    return d, f"{(d.month - 1)//3 + 1}Q{str(d.year)[2:]}", int(_d.datetime(d.year, d.month, d.day, tzinfo=_d.timezone.utc).timestamp())
+BQD, BQ, BTS = _bulk_qend()
 def series(t):
     f = root / f"cache/prices/{t}.json"
     if not f.exists(): return None
@@ -41,11 +54,11 @@ for t, r in cov.items():
     if (newest - s[-1][0]).days > 4: o["flag"] = f"stale: last close {s[-1][0]}"
     if r.get("price") and abs(r["price"] / s[-1][1] - 1) > .15: o.setdefault("flag", f"data.json price {r['price']:.2f} vs last close {s[-1][1]:.2f}")
     if len(px.get(t, [])) >= 3:
-        m = statistics.median(px[t]); c = [c for d, c in s if d <= dt.date(2026, 6, 30)]
+        m = statistics.median(px[t]); c = [c for d, c in s if d <= BQD]
         if c:
             o["jun30_13f"], o["jun30_ours"] = round(m, 3), round(c[-1], 3)
             g = c[-1] / m - 1
-            if abs(g) > .10: o.setdefault("flag", f"Jun 30 close {c[-1]:.2f} vs 13F-implied {m:.2f} ({g:+.0%}): split since, wrong mapping or bad series")
+            if abs(g) > .10: o.setdefault("flag", f"{BQD:%b %d} close {c[-1]:.2f} vs 13F-implied {m:.2f} ({g:+.0%}): split since, wrong mapping or bad series")
     out.append(o)
 json.dump({"newest": newest.isoformat(), "rows": out}, open(root / "data/price-check.json", "w"), indent=0)
 fl = [o for o in out if o.get("flag")]

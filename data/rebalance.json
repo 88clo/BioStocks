@@ -1,14 +1,38 @@
 {
- "asof": "2026-12-11",
- "nav": 211841608,
+ "asof": "2026-12-14",
+ "nav": 205179394,
  "trades": [
   {
-   "t": "NTLA",
-   "act": "resize",
+   "t": "IMNM",
+   "act": "exit",
    "side": "l",
-   "from": 0.091,
-   "to": 0.0684,
-   "why": "live size 6.8% vs 9.1% held"
+   "from": 0.0649,
+   "to": 0,
+   "why": "no longer a Long call"
+  },
+  {
+   "t": "SNDX",
+   "act": "exit",
+   "side": "l",
+   "from": 0.0395,
+   "to": 0,
+   "why": "ranked #36"
+  },
+  {
+   "t": "ALMS",
+   "act": "add",
+   "side": "l",
+   "from": 0,
+   "to": 0.0242,
+   "why": "live rank #1, score 11.0"
+  },
+  {
+   "t": "APMD",
+   "act": "add",
+   "side": "l",
+   "from": 0,
+   "to": 0.0365,
+   "why": "live rank #14, score 2.6"
   }
  ],
  "rule": "- Exit a long that has fallen below #25 in the live long ranking (or lost its Long / Strong Buy call), and a short below #8\n    (or no longer a Short call). The buffer (25 vs 15, 8 vs 5) stops names flipping in and out on small score changes.\n  - Fill empty slots with the highest-ranked live names not held, at their live size.\n  - Resize a kept name when its live weight differs from its current weight by more than 2% of NAV.\n  - Otherwise leave it alone. Run weekly (Monday, before the open, on Friday's close) and after a book name's catalyst resolves."

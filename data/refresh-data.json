@@ -3,7 +3,7 @@
  "rows": [
   {
    "sec": "Prices and market caps",
-   "asof": "2026-11-20",
+   "asof": "2026-12-14",
    "cov": 1.0,
    "est": 0,
    "adj": 0,
@@ -12,7 +12,7 @@
    "tok": "~0",
    "wall": "~1 min",
    "cap": "477 fetches",
-   "note": "402 of 402 names; closes as of Fri 2026-11-20."
+   "note": "401 of 401 names; closes as of Fri 2026-12-14."
   },
   {
    "sec": "Raise radar + White space",
@@ -42,8 +42,8 @@
   },
   {
    "sec": "1M return",
-   "asof": "2026-11-20",
-   "cov": 0.988,
+   "asof": "2026-12-14",
+   "cov": 1.0,
    "est": 0,
    "adj": 0,
    "how": "Exact: close 30 days earlier from the same daily history",
@@ -55,8 +55,8 @@
   },
   {
    "sec": "3M return",
-   "asof": "2026-11-20",
-   "cov": 0.973,
+   "asof": "2026-12-14",
+   "cov": 0.975,
    "est": 0,
    "adj": 0,
    "how": "Exact: close 91 days earlier from 5y daily history (replaces month-end interpolation)",
@@ -64,12 +64,12 @@
    "tok": "0",
    "wall": "included",
    "cap": "477 fetches",
-   "note": "391/402; blanks are recent listings."
+   "note": "391/401; blanks are recent listings."
   },
   {
    "sec": "12M return",
-   "asof": "2026-11-20",
-   "cov": 0.905,
+   "asof": "2026-12-14",
+   "cov": 0.908,
    "est": 0,
    "adj": 0,
    "how": "Exact: close 365 days earlier (split-adjusted)",
@@ -77,12 +77,12 @@
    "tok": "instant",
    "wall": "instant",
    "cap": "-",
-   "note": "38 names blank (listed <12 months)."
+   "note": "37 names blank (listed <12 months)."
   },
   {
    "sec": "Cash, debt, shares (inputs)",
-   "asof": "2026-11-22",
-   "cov": 0.92,
+   "asof": "2026-12-14",
+   "cov": 0.925,
    "est": 0,
    "adj": 0,
    "how": "fetch_fundamentals.py pulls quarterly balance sheet/cash flow lines; refresh_apply.py updates only names whose curated quarter is older (curated FD share overlay kept and scaled)",
@@ -90,7 +90,7 @@
    "tok": "0",
    "wall": "~1 min",
    "cap": "~700 fetches (most of an hour)",
-   "note": "370 of 402 names on Aug-Sep 2026 quarters; 20 rolled forward on Nov 22; SLS pro forma for its Nov 18 $150M deal."
+   "note": "371 of 401 names on Aug-Sep 2026 quarters; 20 rolled forward on Nov 22; SLS pro forma for its Nov 18 $150M deal."
   },
   {
    "sec": "Clinical data, sizing, catalysts",
@@ -120,7 +120,7 @@
   },
   {
    "sec": "Event check, rest of universe (headline level)",
-   "asof": "2026-11-22",
+   "asof": "2026-12-14",
    "cov": 1.0,
    "est": 1,
    "adj": 0,
@@ -133,7 +133,7 @@
   },
   {
    "sec": "Calls and top picks",
-   "asof": "2026-11-22",
+   "asof": "2026-12-14",
    "cov": 1.0,
    "est": 0,
    "adj": 1,
@@ -237,7 +237,7 @@
   },
   {
    "sec": "Returns, Board, Map, Catalysts views",
-   "asof": "2026-11-20",
+   "asof": "2026-12-14",
    "cov": 0.98,
    "est": 0,
    "adj": 0,

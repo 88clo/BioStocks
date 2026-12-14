@@ -48,11 +48,15 @@ Open `index.html` headless (`snapshot_calls.py` prints page errors) and click th
 - Oct 2026 frozen ledger (`ledger/2026-10.json`) was not recovered; the Oct memo's printed names stand in for it.
 - Insight suggestions and lens scores cover ~65 names.
 
-## December 2026 refresh checklist (from the Nov 23 review)
-- Done Nov 25: CAPR (second CRL Nov 20), SVRA (FDA missed Nov 22, no new date), KYMR (BROADEN2 positive Nov 23), HELP (APPROACH positive Nov 16) in pipeline/patches/2026-11-25_*.py. Each refresh: search for readouts and FDA actions between the last snapshot and today before anything else; resolve the other ~60 "past due, verify" catalysts (list: run normalize_catalysts.py and grep st=late).
-- Fix source text where efficacy describes a non-lead program or has no numbers (concise_text.py prints the count; hand-written overrides live in data/eff-curated.json, remove an override once the source text is right).
-- CGEM: benchmark text describes EGFR NSCLC but the lead is a CD19 engager in autoimmunity; rewrite.
-- Run log_catalysts.py so the Dec ledger has a point-in-time calendar.
+## January 2027 refresh checklist (from the Dec 14 2026 monthly run)
+- Each refresh: search for readouts and FDA actions between the last snapshot and today before anything else; resolve the "past due, verify" catalysts (57 on Dec 14: run normalize_catalysts.py and grep st=late).
+- Fix source text where efficacy describes a non-lead program or has no numbers (concise_text.py prints the count; overrides in data/eff-curated.json).
+- 50 hand views disagree with the live call (build audit `call_mismatch`, e.g. ADCT, ATRA, IPHA, SLS, SLBT, GERN, XNCR, ACRV, STRO): rewrite th_view or fix the inputs.
+- Movers with no filing behind them on Dec 14 (search when the allowance allows): COGT (-32%, 29% day Dec 8; Filed, PoS 0.95), PLYX +67%, OKYO +46%, BRVE +44%, DRUG +42%, AVXL -43%, VYGR -42% (8-K Dec 10: officer change), ARMP -40%, IRD, CRDF, CGTX, GOSS, VRXA, STRO, VKTX, and CUE / VXRT / TRXB / LYCA (no news found).
+- Catalyst views not re-verified on Dec 14 (search allowance used up): ORKA, PRAX, RLAY, DNTH, EXEL, DYN, BLTE, PVLA, NAMS, TGTX, BEAM, AXSM, INSM, UTHR, HCM, IRON, KOD, IONS, ASND, BBIO, COGT. Delete any whose event has happened.
+- Remaining inp_review flags (71 on Dec 14, all ranked below the top 30 of each side): re-judge best-ranked first.
+- IAM: the Oct IPO proceeds may be missing from cash ($207.9M on a Jun 30 balance); check the Sep 30 10-Q and patch cash/shares.
+- William Blair Quarterly Rx 3Q26 recap and the Sep 30 2026 SEC 13F data set: not added on Dec 14 (no search, and cache/13f_bulk was empty in the fresh clone); add both.
 
 ## Valuation v2 (Nov 23 2026)
 - Model rules live in `valParts()` in pipeline/template.html (cost to approval, existing business, evidence-matched PoS, differentiation haircut, timing for strong data). The Record page lists them as principles.
@@ -281,3 +285,13 @@ The calls live in `data/backdrop.json`: `backdrop` (4–6 plain sentences on the
 - Company card: The call → Scenarios (value strip and odds picture, deciding endpoint, size) → Next catalyst; Evidence and Capital fold; Full DCF build (dcfFull, lead drug only) folds at the bottom. The old Summary and takeout-multiple Valuation blocks are removed.
 - Quoted peaks in hand theses ("$X B peak") now render from the judged input, and {imp} never shows below 0%.
 - Step 2 (next): ECM and Research pages in the same style, the "?" guide rewritten for four tabs, and the archive tidy.
+
+## Monthly run, Dec 14 2026
+- **Fresh clone, empty caches.** The scheduled run starts from a clean checkout: cache/ (prices, 13F, 13D/G, overhang, XBRL) is git-ignored and empty, so the SEC steps take their full first-run time. fetch_prices.py lost ~126 names to Yahoo throttling on the first pass: rerun it on the failed tickers until clean. XBI, IBB and SPY are not in its ticker list; fetch them explicitly (`python3 scripts/fetch_prices.py XBI IBB SPY`) or moves_since/mark_book have no benchmark.
+- **ACHV now trades as QUIT** (Achieve renamed AchieveRx, Nov 2026). fetch_prices.py maps it (`ALIAS`); rows, ledgers and the book keep ACHV.
+- **Prices are intraday.** The run fires at 2:40 PM ET, so "Dec 14" prices are mid-session, not a close.
+- **Web-search allowance.** One run gets ~200 searches shared by every agent. The event check (80 names in four parallel groups) used them all; movers outside the list were read from SEC 8-K/6-K text instead. Budget ~120 searches for the event check and keep the rest for movers and catalyst views.
+- **Fixes:** normalize_catalysts.py crashed on schedule entries with `d` but no `s`/`lab` (added by hand patches); those got `s`/`lab`. update_status.py now writes the tape label from ASOF. The Dec 1 review had written its date into `inp_review` instead of `inp_review_done` (69 names showed "To review. 2026-12-01"); moved.
+- **13F, Sep 30 2026 data set.** SEC's 01sep2026-30nov2026 Form 13F data set is in cache/13f_bulk/q2 (bulk period 30-SEP-2026). build_13f.py and price_check.py were hard-coded to Jun 30 2026 (the mapping price check then removed good CUSIPs and flagged 238 names); both now read the data set's main quarter from SUBMISSION.tsv. In a fresh cache, fetch_13f.py needs CIKs: specialist CIKs are re-seeded from data/13f.json `funds[].cik`, and the big-holder CIKs (BlackRock 2012383, FMR 315066, JPMorgan 19617, T. Rowe Price Associates 80255, D. E. Shaw 1009207, Goldman Sachs Group 886982, Morgan Stanley 895421, State Street 93751, Wells Fargo 72971, Susquehanna 1446194) were checked against EDGAR; EDGAR name search picks wrong entities for several of them. fetch_13dg.py was not rerun (the weekly run refreshed data/13dg.json the same morning).
+- **Text fields.** eff_short is rebuilt from `efficacy` by concise_text.py and drops read-through sentences, so outcome and "Read-through:" sentences go into `efficacy` (shown on the card); patch 2026-12-14_efficacy_text.py does that for this month and fixes ten one-liners the events made wrong.
+- Patches: 2026-12-14_monthly_events.py (80 names; log in pipeline/logs/events_2026-12-14.md), 2026-12-14_movers.py (NMRA), 2026-12-14_readthrough.py (KYTX, ALT, endpoints for ALMS/TARA), 2026-12-14_catalyst_fixes.py, 2026-12-14_runway.py (RARE), 2026-12-14_efficacy_text.py, 2026-12-14_cgem_benchmark.py.

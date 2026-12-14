@@ -11,7 +11,8 @@ def tickers():
     ipo = json.load(open(root/"data/ipo-data.json"))
     t |= {r["ticker"] for r in ipo.get("recent", []) + ipo.get("upcoming", []) if r.get("ticker")}
     return sorted(x for x in t if x)
-def yq(tk): return tk.replace(".", "-")
+ALIAS = {"ACHV": "QUIT"}  # Achieve Life Sciences renamed AchieveRx, trades as QUIT since Nov 2026 (rows keep the old ticker)
+def yq(tk): return ALIAS.get(tk, tk).replace(".", "-")
 def get(tk, rng="5y"):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{yq(tk)}?range={rng}&interval=1d&events=splits"
     for a in range(3):
