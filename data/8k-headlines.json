@@ -56,7 +56,7 @@
   "w": 3
  },
  "https://www.sec.gov/Archives/edgar/data/1832038/000119312526471002/ivvd-ex99_1.htm": {
-  "h": "Positive: COVID antibody VYD2311 met all interim endpoints, predicting 70\u201390% protection; BLA planned Q1 2027",
+  "h": "Positive: COVID antibody VYD2311 met all interim endpoints, predicting 70–90% protection; BLA planned Q1 2027",
   "w": 3
  },
  "https://www.sec.gov/Archives/edgar/data/1326110/000119312526470955/d286740d8k.htm": {
@@ -120,7 +120,7 @@
   "w": 3
  },
  "https://www.sec.gov/Archives/edgar/data/1613780/000119312526480744/d149498dex991.htm": {
-  "h": "Positive, on schedule: FDA accepted the Viaskin peanut patch BLA for ages 4\u20137; standard review, decision Sep 29 2027",
+  "h": "Positive, on schedule: FDA accepted the Viaskin peanut patch BLA for ages 4–7; standard review, decision Sep 29 2027",
   "w": 3
  },
  "https://www.sec.gov/Archives/edgar/data/1721484/000121390026124573/ea0313755-8k_longeveron.htm": {
@@ -190,5 +190,17 @@
  "https://www.sec.gov/Archives/edgar/data/1738021/000117184326007621/f8k_111926.htm": {
   "h": "Warning: stock below $1 for 30 days; Nasdaq gives until May 18 2027 to regain compliance",
   "w": 2
+ },
+ "https://www.sec.gov/Archives/edgar/data/1534120/000153412026000061/avtx-20261210.htm": {
+  "h": "Routine: added 2.0M shares to the inducement award plan (3.3M total) for new-hire grants; small dilution",
+  "w": 1
+ },
+ "https://www.sec.gov/Archives/edgar/data/1783183/000119312526488369/d175603d8k.htm": {
+  "h": "Routine: CFO Sanjeev Narula also becomes principal accounting officer after the previously announced departure of Robert Breedlove",
+  "w": 1
+ },
+ "https://www.sec.gov/Archives/edgar/data/1755237/000119312526488341/krsa-20261203.htm": {
+  "h": "Routine: completed the shareholder-approved move of domicile from Massachusetts to the Cayman Islands; new charter and indemnification agreements",
+  "w": 1
  }
 }

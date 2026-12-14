@@ -583,6 +583,134 @@
    ],
    "gross": 1.3031,
    "net": 0.8031
+  },
+  {
+   "date": "2026-12-14",
+   "label": "Weekly review",
+   "positions": [
+    {
+     "t": "RGNX",
+     "side": "l",
+     "w": 0.0255,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "UPB",
+     "side": "l",
+     "w": 0.0192,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ACHV",
+     "side": "l",
+     "w": 0.0325,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "GPCR",
+     "side": "l",
+     "w": 0.0755,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "PHAT",
+     "side": "l",
+     "w": 0.0236,
+     "call": "LONG"
+    },
+    {
+     "t": "OCUL",
+     "side": "l",
+     "w": 0.063,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "NTLA",
+     "side": "l",
+     "w": 0.0684,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ABSI",
+     "side": "s",
+     "w": 0.0299,
+     "call": "SHORT"
+    },
+    {
+     "t": "TRAX",
+     "side": "s",
+     "w": 0.0298,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "KRSA",
+     "side": "s",
+     "w": 0.0296,
+     "call": "SHORT"
+    },
+    {
+     "t": "MLYS",
+     "side": "l",
+     "w": 0.061,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "IMNM",
+     "side": "l",
+     "w": 0.0702,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "XENE",
+     "side": "l",
+     "w": 0.084,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "AGIO",
+     "side": "l",
+     "w": 0.0865,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "ABVX",
+     "side": "l",
+     "w": 0.0767,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "AVTX",
+     "side": "l",
+     "w": 0.0198,
+     "call": "STRONG BUY"
+    },
+    {
+     "t": "SNDX",
+     "side": "l",
+     "w": 0.0423,
+     "call": "LONG"
+    },
+    {
+     "t": "ALLO",
+     "side": "l",
+     "w": 0.011,
+     "call": "LONG"
+    },
+    {
+     "t": "SEPN",
+     "side": "s",
+     "w": 0.0311,
+     "call": "STRONG SHORT"
+    },
+    {
+     "t": "LYCA",
+     "side": "s",
+     "w": 0.0321,
+     "call": "STRONG SHORT"
+    }
+   ],
+   "gross": 0.9117,
+   "net": 0.6067
   }
  ]
 }
