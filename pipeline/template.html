@@ -2615,6 +2615,7 @@ function callUpPct(r){ // Dec 1 2026: the number beside a call is the same one t
 function callWhy(r){ // why a call is what it is, in a few words (shown on hover and on the card)
   const o=scen(r)||{},er=o.ER!=null&&isFinite(o.ER)?Math.round(o.ER*100):null,c=r.call||'';
   if(r._deal||r.deal)return 'pending deal: '+(r.deal||'')+'; the price tracks the terms';
+  if(r.call_override)return 'our judgement, not the model: '+String(r.call_reason||'').slice(0,160); // Dec 14 2026 (IMUX)
   if(r._ns)return (c==='AVOID'?'':'no short: ')+r._ns;
   if(r._cov)return 'not shorted: other programs are not valued yet ('+r._cov+')';
   if(/LONG|BUY|SHORT/.test(c))return 'expected return '+(er>=0?'+':'')+er+'% at our odds blended with the price\u2019s';

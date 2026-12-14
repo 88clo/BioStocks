@@ -36,12 +36,18 @@ def filings(t):
     try: rc = json.load(open(f))["filings"]["recent"]
     except Exception: return []
     return [{"cik": cik, "acc": rc["accessionNumber"][i], "date": rc["filingDate"][i], "items": (rc.get("items") or [""] * len(rc["form"]))[i] or ""} for i in range(len(rc["form"])) if rc["form"][i] in ("8-K", "6-K")]
-def headline(f):
+def headline(f, lead=False):
+    # lead=True (Dec 14 2026) also returns the first ~1,500 characters of the press release: the IMUX failure was in the
+    # subhead ("Primary Endpoint Not Met in Either Trial"), after the dash where the headline is cut.
     a = f["acc"].replace("-", ""); cf = root / f"cache/8k/{a}.json"
+    old = None
     if cf.exists():
-        try: return json.load(open(cf)).get("title", "")
+        try:
+            j = json.load(open(cf))
+            if not lead or j.get("v2") == 2: return (j.get("title", ""), j.get("lead", "")) if lead else j.get("title", "")
+            old = j.get("title")  # keep the headline already cached; only the lead is new
         except Exception: pass
-    base = f"https://www.sec.gov/Archives/edgar/data/{int(f['cik'])}/{a}/"; title = ""
+    base = f"https://www.sec.gov/Archives/edgar/data/{int(f['cik'])}/{a}/"; title = ""; body = ""
     idx = get(base + "index.json")
     if idx:
         files = [x["name"] for x in json.loads(idx)["directory"]["item"]]
@@ -49,8 +55,10 @@ def headline(f):
         if ex:
             doc = get(base + ex[0]) or ""
             txt = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style).*?</\1>", " ", doc)))).strip()
-            title = re.split(r" [—–] | -- ", txt[:400])[0][:200]
-    json.dump({"title": title, "date": f["date"], "url": base, "v2": 1}, open(cf, "w")); return title
+            title = re.split(r" [—–] | -- ", txt[:400])[0][:200]; body = txt[:1500]
+    if old is not None: title = old
+    title = re.sub(r"^(?:(?:EX-?99\.?\d*|EXHIBIT\s?99\.?\d*|\d{1,2}|[\w.-]+\.(?:htm|html|txt)|Document|PRESS RELEASE)\s+)+", "", title, flags=re.I)
+    json.dump({"title": title, "lead": body, "date": f["date"], "url": base, "v2": 2}, open(cf, "w")); return (title, body) if lead else title
 snaps = sorted(glob.glob(str(root / "data/expect/*.json")))
 seen, out = {}, []
 for fn in snaps:

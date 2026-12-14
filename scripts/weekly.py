@@ -65,7 +65,9 @@ OV = json.load(open(root / "data/overhang.json"))["rows"]
 raises = [(t, o["last_raise"]) for t, o in OV.items() if o.get("last_raise") and o["last_raise"]["date"] >= (dt.date.today() - dt.timedelta(days=8)).isoformat()]
 if raises: L += ["**New raises this week:** " + "; ".join(f"{t} {('$%.0fM' % (lr['amt']/1e6)) if lr.get('amt') else ''} {lr['date']}" + (f" at {lr['disc']*100:+.0f}%" if lr.get('disc') is not None else "") for t, lr in raises[:15]), ""]
 ST = json.load(open(root / "data/stale-flags.json")).get("flags", {}) if (root / "data/stale-flags.json").exists() else {}
-L += ["**Possibly stale inputs (held out of the book until updated):** " + ("; ".join(f"{t} {v[0]['date']} {v[0]['what']}: {v[0]['headline'][:80]}" for t, v in ST.items()) if ST else "none"), ""]
+# Dec 14 2026 (the IMUX miss): stale inputs go to the top of the digest, every event listed. A flagged name is out of the
+# Top-20 book, but its call, score and card still show the old thesis until someone updates the inputs and sets inputs_reviewed.
+L[2:2] = ["**Inputs to review first (held out of the book until updated):** " + ("; ".join(f"{t} " + ", ".join(f"{x['date']} {x['what']}" for x in v) + f" ({v[0]['headline'][:70]})" for t, v in ST.items()) if ST else "none"), ""]
 PCK = json.load(open(root / "data/price-check.json")).get("rows", []) if (root / "data/price-check.json").exists() else []
 pf = [o for o in PCK if o.get("flag")]
 if pf: L += ["**Price-data flags:** " + "; ".join(f"{o['t']}: {o['flag'][:70]}" for o in pf[:10]), ""]
