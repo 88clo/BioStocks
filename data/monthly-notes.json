@@ -1,0 +1,6 @@
+{"about": "Why a paper-book position or a monthly winner moved, for Ideas and book > Monthly review (hand-researched; source per line). Read before data/lessons-notes.json names.",
+ "names": {
+  "IMNM": {"why": "Fell 29% Dec 4-14 with no company filing; the worst day (-15%) was Dec 14, when the IM-1021 (ROR1 ADC) ASH poster came out. The varegacestat PDUFA (Apr 2027) stands. Exited at the Dec 14 rebalance.", "src": "pipeline/logs/events_2026-12-14.md; https://biospace.com/press-releases/immunome-to-present-initial-first-in-human-clinical-data-for-im-1021-in-advanced-b-cell-lymphomas-at-ash-2026"},
+  "MPLT": {"why": "Drifted down 11% (Nov 27-Dec 4) with no company filing or news found, while XBI rose; exited at the Dec 4 rebalance (ranked #42).", "src": "SEC EDGAR filings index (no 8-K Nov 20-Dec 15); price cache"},
+  "ABSI": {"why": "Short. Ran up 17% into its December ABS-201 hair-loss readout with no company news; on Dec 15 it reported positive interim data (+30.6 hairs/cm2 placebo-adjusted at 26 weeks, 300 mg), so the short faces more pressure.", "src": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000156/exhibit991-26x12x15pr.htm"}
+ }}
