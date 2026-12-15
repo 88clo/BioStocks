@@ -1,6 +1,273 @@
-{"about": "Why a paper-book position or a monthly winner moved, for Ideas and book > Monthly review (hand-researched; source per line). Read before data/lessons-notes.json names.",
+{
+ "about": "Why a paper-book position or a monthly winner moved, for Ideas and book > Monthly review (hand-researched; source per line). Read before data/lessons-notes.json names. \"winners\" is keyed \"YYYY-MM|TICKER\" (Monthly review section 2); unsourced lines paraphrase the company filing named in data/monthly-review.json or the price cache.",
  "names": {
-  "IMNM": {"why": "Fell 29% Dec 4-14 with no company filing; the worst day (-15%) was Dec 14, when the IM-1021 (ROR1 ADC) ASH poster came out. The varegacestat PDUFA (Apr 2027) stands. Exited at the Dec 14 rebalance.", "src": "pipeline/logs/events_2026-12-14.md; https://biospace.com/press-releases/immunome-to-present-initial-first-in-human-clinical-data-for-im-1021-in-advanced-b-cell-lymphomas-at-ash-2026"},
-  "MPLT": {"why": "Drifted down 11% (Nov 27-Dec 4) with no company filing or news found, while XBI rose; exited at the Dec 4 rebalance (ranked #42).", "src": "SEC EDGAR filings index (no 8-K Nov 20-Dec 15); price cache"},
-  "ABSI": {"why": "Short. Ran up 17% into its December ABS-201 hair-loss readout with no company news; on Dec 15 it reported positive interim data (+30.6 hairs/cm2 placebo-adjusted at 26 weeks, 300 mg), so the short faces more pressure.", "src": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000156/exhibit991-26x12x15pr.htm"}
- }}
+  "IMNM": {
+   "why": "Fell 29% Dec 4-14 with no company filing; the worst day (-15%) was Dec 14, when the IM-1021 (ROR1 ADC) ASH poster came out. The varegacestat PDUFA (Apr 2027) stands. Exited at the Dec 14 rebalance.",
+   "src": "pipeline/logs/events_2026-12-14.md; https://biospace.com/press-releases/immunome-to-present-initial-first-in-human-clinical-data-for-im-1021-in-advanced-b-cell-lymphomas-at-ash-2026"
+  },
+  "MPLT": {
+   "why": "Drifted down 11% (Nov 27-Dec 4) with no company filing or news found, while XBI rose; exited at the Dec 4 rebalance (ranked #42).",
+   "src": "SEC EDGAR filings index (no 8-K Nov 20-Dec 15); price cache"
+  },
+  "ABSI": {
+   "why": "Short. Ran up 17% into its December ABS-201 hair-loss readout with no company news; on Dec 15 it reported positive interim data (+30.6 hairs/cm2 placebo-adjusted at 26 weeks, 300 mg), so the short faces more pressure.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000156/exhibit991-26x12x15pr.htm"
+  },
+  "IRWD": {
+   "why": "+14% on Dec 2 with no company filing or news found; otherwise flat.",
+   "src": "SEC EDGAR (no 8-K Nov 20-Dec 14); price cache"
+  },
+  "MLTX": {
+   "why": "FDA accepted the sonelokimab BLA filing (early Dec); +9% on Dec 3.",
+   "src": "https://stocktwits.com/news-articles/markets/equity/mltx-stock-rises-on-fda-acceptance-of-lead-drug-filing-retail-investors-await-priority-review-decision/cNR4HnmR98h"
+  },
+  "GPCR": {
+   "why": "+10% Dec 9 with no company filing; 4Q26 aleniglipron toplines still pending.",
+   "src": "pipeline/logs/events_2026-12-14.md; price cache"
+  },
+  "VNDA": {
+   "why": "Bausch Health offered $7.00/share in cash (Dec 10, +32%); Vanda rejected it and adopted a poison pill.",
+   "src": "https://www.sec.gov/Archives/edgar/data/0001347178/000119312526493922/d194220dex991.htm"
+  },
+  "RGNX": {
+   "why": "Fell 15% with no news; the sura-vec pivotal topline and RGX-202 pre-BLA outcome, both guided 4Q26, have not come.",
+   "src": "pipeline/logs/events_2026-12-14.md"
+  },
+  "ACHV": {
+   "why": "Fell 14% with no news; the NDA resubmission guided for 4Q26 had not been announced by Dec 14.",
+   "src": "pipeline/logs/events_2026-12-14.md"
+  },
+  "UPB": {
+   "why": "Fell 16% with no news (Ph3 starts Q1 2027), in the micro-cap selloff.",
+   "src": "pipeline/logs/events_2026-12-14.md"
+  },
+  "KRSA": {
+   "why": "Short. Rose 9% with no company news; Roche trontinemab shuttle data at CTAD supported the brain-shuttle concept.",
+   "src": "pipeline/logs/events_2026-12-14.md"
+  },
+  "AGIO": {
+   "why": "Flat to down on no regulatory news; SCD PDUFA Feb 1 2027 stands; RISE UP extension data at ASH.",
+   "src": "pipeline/logs/events_2026-12-14.md"
+  },
+  "MLYS": {
+   "why": "Fell 15% into its Dec 22 PDUFA with no news (only inducement grants).",
+   "src": "https://ir.mineralystx.com/news-events/press-releases"
+  },
+  "ABVX": {
+   "why": "Fell 15% with its group; the obefazimod UC NDA (due by year-end) had not been announced.",
+   "src": "pipeline/logs/events_2026-12-14.md"
+  },
+  "NTLA": {
+   "why": "Fell 11% with no news; the lonvo-z PDUFA (Mar 10 2027) stands.",
+   "src": "pipeline/logs/events_2026-12-14.md"
+  },
+  "OCUL": {
+   "why": "Fast Track for AXPAXLI, but the NDA became a rolling filing into 2027 (slips from 4Q26); −9% Dec 4.",
+   "src": "pipeline/logs/events_2026-12-14.md"
+  },
+  "SNDX": {
+   "why": "ASH frontline AML data (Dec 13-14) and a comparison claim vs Komzifti met a negative reaction.",
+   "src": "pipeline/logs/events_2026-12-14.md"
+  }
+ },
+ "winners": {
+  "2025-12|CAPR": {
+   "why": "HOPE-3 Phase 3 of deramiocel in Duchenne met its primary endpoint (Dec 3, +371%)."
+  },
+  "2025-12|GLSI": {
+   "why": "No company filing; a steady run into year-end."
+  },
+  "2025-12|SLS": {
+   "why": "No company filing."
+  },
+  "2025-12|WVE": {
+   "why": "WVE-007 (INHBE) single dose cut fat while sparing muscle in obesity (Dec 8, +147%)."
+  },
+  "2025-12|CLYM": {
+   "why": "No company filing; +30% Dec 12."
+  },
+  "2026-01|ANL": {
+   "why": "No company filing; +88% on Jan 29."
+  },
+  "2026-01|IBRX": {
+   "why": "Anktiva sales up ~700% year on year ($113M preliminary revenue)."
+  },
+  "2026-01|ERAS": {
+   "why": "ERAS-0015 pan-RAS data in RAS-mutant solid tumors re-rated it."
+  },
+  "2026-01|CRVS": {
+   "why": "Soquelitinib (ITK) placebo-controlled atopic dermatitis data (Jan 20, +166%)."
+  },
+  "2026-01|ALMS": {
+   "why": "Envudeucitinib Phase 3 psoriasis: top skin clearance among new orals (Jan 6, +95%)."
+  },
+  "2026-02|FTH": {
+   "why": "Acquired by Sensei with a $200M private placement (Feb 18, +188%)."
+  },
+  "2026-02|HURA": {
+   "why": "No company filing; +60% Feb 10."
+  },
+  "2026-02|NKTR": {
+   "why": "REZOLVE-AD maintenance data: durable atopic dermatitis responses (Feb 10, +51%)."
+  },
+  "2026-02|IRD": {
+   "why": "No company filing."
+  },
+  "2026-02|PVLA": {
+   "why": "Phase 3 SELVA topline for QTORIN rapamycin (Feb 24, +37%)."
+  },
+  "2026-03|ANTX": {
+   "why": "$40M private placement (Mar 9, +84%)."
+  },
+  "2026-03|PLYX": {
+   "why": "No company filing; +70% Mar 10."
+  },
+  "2026-03|LGVN": {
+   "why": "Up to $15M private placement (Mar 10, +68%)."
+  },
+  "2026-03|TNGX": {
+   "why": "First vopimetostat (PRMT5) Phase 1/2 data with Q4 results (Mar 5)."
+  },
+  "2026-03|STTK": {
+   "why": "No company filing."
+  },
+  "2026-04|IFRX": {
+   "why": "No company filing."
+  },
+  "2026-04|CUE": {
+   "why": "No company filing; +71% Apr 10."
+  },
+  "2026-04|KRSA": {
+   "why": "Reverse merger with Cyclerion to form Korsana (Apr 1, +312%)."
+  },
+  "2026-04|ANL": {
+   "why": "$150M private placement (Apr 14)."
+  },
+  "2026-04|INBX": {
+   "why": "Ozekibart clinical update in late-line colorectal cancer (Apr 22, +37%)."
+  },
+  "2026-05|REPL": {
+   "why": "Plans to resubmit the RP1 BLA after a productive FDA meeting (May 29, +86%)."
+  },
+  "2026-05|OTLK": {
+   "why": "Won its formal dispute appeal with FDA on ONS-5010 (May 27)."
+  },
+  "2026-05|FATE": {
+   "why": "No company filing."
+  },
+  "2026-05|ATRA": {
+   "why": "Regulatory update on tab-cel (May 7, +93%)."
+  },
+  "2026-05|QTTB": {
+   "why": "$55M private placement (May 27, +81%)."
+  },
+  "2026-06|OTLK": {
+   "why": "FDA accepted the resubmitted ONS-5010 BLA (Jun 16)."
+  },
+  "2026-06|DFTX": {
+   "why": "DT120 ODT Phase 3 Emerge met in major depression (Jun 22, +50%)."
+  },
+  "2026-06|NVCT": {
+   "why": "In-licensed ex-China rights to two Haisco programs (Jun 24)."
+  },
+  "2026-06|GALT": {
+   "why": "Positive Type C FDA meeting on belapectin in MASH cirrhosis (Jun 24)."
+  },
+  "2026-06|MBX": {
+   "why": "One-year canvuparatide data in hypoparathyroidism (Jun 11)."
+  },
+  "2026-07|AGEN": {
+   "why": "Oversubscribed private placement of up to $340M for the registrational trial (Jul 13, +83%)."
+  },
+  "2026-07|TRAX": {
+   "why": "No company filing; +56% Jul 9."
+  },
+  "2026-07|ENTX": {
+   "why": "No company filing; +91% Jul 27."
+  },
+  "2026-07|VSTM": {
+   "why": "No single event; a steady climb."
+  },
+  "2026-07|BHC": {
+   "why": "Q2 results (Jul 30, +29%)."
+  },
+  "2026-08|CAPR": {
+   "why": "Q2 update on the deramiocel BLA (Aug 14, +58%)."
+  },
+  "2026-08|ARCT": {
+   "why": "No company filing."
+  },
+  "2026-08|ABCL": {
+   "why": "No company filing."
+  },
+  "2026-08|IOVA": {
+   "why": "Amtagvi launch and guidance (Aug 6, +43%)."
+  },
+  "2026-08|INO": {
+   "why": "No company filing."
+  },
+  "2026-09|PDSB": {
+   "why": "Up to $22.6M PIPE led by Patrick Soon-Shiong (Sep 16, +69%).",
+   "src": "https://finviz.com/news/389602/pds-biotech-announces-up-to-2255-million-financing-led-by-dr-patrick-soon-shiong-founder-of-nantworks"
+  },
+  "2026-09|KOD": {
+   "why": "Zenkuda met its pivotal endpoints in wet AMD with 6-month dosing (Sep 28, +178%)."
+  },
+  "2026-09|IOVA": {
+   "why": "Raised 2026 revenue guidance to $410-420M (Sep 29)."
+  },
+  "2026-09|NTRB": {
+   "why": "No company filing."
+  },
+  "2026-09|TTRX": {
+   "why": "No material filing (conference presentation only)."
+  },
+  "2026-10|PDSB": {
+   "why": "KOL event on PDS0301 in colorectal cancer (Oct 5, +60%)."
+  },
+  "2026-10|PRME": {
+   "why": "FDA signalled a faster route for patient-specific gene editing; gene editors rallied.",
+   "src": "https://stocktwits.com/news-articles/markets/equity/prme-beam-edit-ntla-crsp-stocks-gain-as-fda-signals-faster-route-for-patient-specific-gene-edits/cZU9Y9vR9GV"
+  },
+  "2026-10|LQDA": {
+   "why": "Global settlement with United Therapeutics secures Yutrepia sales (Oct 14)."
+  },
+  "2026-10|KRRO": {
+   "why": "KRRO-111 preclinical data in alpha-1 antitrypsin deficiency (Oct 22, +30%)."
+  },
+  "2026-10|BHC": {
+   "why": "Q3 results (Oct 29, +29%)."
+  },
+  "2026-11|SLGL": {
+   "why": "Patidegib Phase 3 in Gorlin syndrome met its primary endpoint (Nov 30, +254%)."
+  },
+  "2026-11|INO": {
+   "why": "FDA accelerated approval of VOCERYQ in RRP (Nov 2, +215%)."
+  },
+  "2026-11|PEPG": {
+   "why": "DM1 splicing data, then a $125M offering (Nov 10, +93%)."
+  },
+  "2026-11|CPIX": {
+   "why": "No company filing; ran after Q3 results."
+  },
+  "2026-11|XERS": {
+   "why": "Recorlev sales nearly doubled; revenue +44% (Nov 5)."
+  },
+  "2026-12|PLYX": {
+   "why": "No company filing; +29% Dec 11."
+  },
+  "2026-12|TRXB": {
+   "why": "No news; two-month-old IPO with a small float."
+  },
+  "2026-12|DRUG": {
+   "why": "BMB-101 sustained seizure reductions in the Phase 2 BREAKTHROUGH study (Dec 1, +32%).",
+   "src": "https://finviz.com/news/430507/bright-minds-biosciences-reports-sustained-seizure-reductions-with-bmb-101-in-phase-2-breakthrough-study"
+  },
+  "2026-12|BRVE": {
+   "why": "No company filing; Phase 3 start and AHA data came in Nov."
+  },
+  "2026-12|OKYO": {
+   "why": "No company filing."
+  }
+ }
+}

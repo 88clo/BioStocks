@@ -139,7 +139,7 @@ if nav and MKS:
     for z in P: area[z["clu"]] += z["pnl"]
     other = round((last["long"] + last["short"] + last.get("hedge", 0)) - sum(z["pnl"] for z in P))
     book = {"inception": inc, "to": last["d"], "nav0": NAV0, "nav": last["nav"], "ret": round(last["ret"], 4), "xbi": round(last["xbi"] or 0, 4),
-            "long": last["long"], "short": last["short"], "months": mret, "top": P[::-1][:5], "bottom": P[:5],
+            "long": last["long"], "short": last["short"], "months": mret, "top": P[::-1][:5], "bottom": P[:5], "pos": P[::-1],
             "by_area": sorted(({"k": k, "pnl": round(v)} for k, v in area.items()), key=lambda z: z["pnl"]), "n_names": len(P),
             "other": other, "rebalances": len(SEG) - 1}
 json.dump({"built": dt.date.today().isoformat(), "asof": LAST, "months": out_m, "book": book}, open(root / "data/monthly-review.json", "w"), ensure_ascii=False, separators=(",", ":"))
