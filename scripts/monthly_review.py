@@ -104,8 +104,12 @@ for i, mo in enumerate(months):
                   "bottom": [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in x.items() if k not in ("d0", "d1", "ta")} for x in bot],
                   "by_size": grp("size"), "by_stage": grp("stage"), "by_area": grp("clu"), "top_area": {"k": over[0], "share": round(tc[over[0]] / len(top10), 3), "base": round(base[over[0]] / len(R), 3), "n": len(top10)}})
 # ---- the paper book, replicating mark_book.py, with P&L per position
+# Dec 15 2026: the book's totals (NAV, return, XBI, longs / shorts, monthly returns) come from data/book-marks.json, the same
+# marks the Book page shows; per-position P&L is replayed from prices on the marks' days and reconciled to the marks total.
 SEG = BK["segments"]; NAV0 = BK["nav"]; inc = BK["inception"]
-bdays = [d for d in days if d >= inc]
+MK = json.load(open(root / "data/book-marks.json")) if (root / "data/book-marks.json").exists() else {}
+MKS = MK.get("marks") or []
+bdays = [m["d"] for m in MKS] or [d for d in days if d >= inc]
 pnl = collections.defaultdict(float); side = {}; nav = {}; cum = 0.0; meta = {}
 LS = {"long": 0.0, "short": 0.0}
 for k, sg in enumerate(SEG):
@@ -123,18 +127,20 @@ for k, sg in enumerate(SEG):
         for s in LS: LS[s] = bls[s] + ls[s]
         nav[d] = NAV0 + LS["long"] + LS["short"]
 book = None
-if nav:
-    ds = sorted(nav); mret = []
+if nav and MKS:
+    mk = {m["d"]: m for m in MKS}; ds = [m["d"] for m in MKS]; last = MKS[-1]
+    mret = []
     for mo in sorted({d[:7] for d in ds}):
-        prevd = [d for d in ds if d[:7] < mo]; n0 = nav[prevd[-1]] if prevd else NAV0; x0 = XB[prevd[-1]] if prevd else XB[inc]
-        dm = [d for d in ds if d[:7] == mo][-1]
-        mret.append({"m": mo, "ret": round(nav[dm] / n0 - 1, 4), "xbi": round(XB[dm] / x0 - 1, 4), "to": dm, "from": prevd[-1] if prevd else inc})
+        prevd = [d for d in ds if d[:7] < mo]; dm = [d for d in ds if d[:7] == mo][-1]
+        n0 = mk[prevd[-1]]["nav"] if prevd else NAV0; x0 = 1 + (mk[prevd[-1]]["xbi"] or 0) if prevd else 1.0
+        mret.append({"m": mo, "ret": round(mk[dm]["nav"] / n0 - 1, 4), "xbi": round((1 + (mk[dm]["xbi"] or 0)) / x0 - 1, 4), "to": dm, "from": prevd[-1] if prevd else inc})
     P = sorted(({"t": t, "side": side[t], "pnl": round(v), "ta": meta.get(t), "clu": clu(meta.get(t))} for t, v in pnl.items()), key=lambda z: z["pnl"])
     area = collections.defaultdict(float)
     for z in P: area[z["clu"]] += z["pnl"]
-    book = {"inception": inc, "to": ds[-1], "nav0": NAV0, "nav": round(nav[ds[-1]]), "ret": round(nav[ds[-1]] / NAV0 - 1, 4), "xbi": round(XB[ds[-1]] / XB[inc] - 1, 4),
-            "long": round(LS["long"]), "short": round(LS["short"]), "months": mret, "top": P[::-1][:5], "bottom": P[:5],
+    other = round((last["long"] + last["short"] + last.get("hedge", 0)) - sum(z["pnl"] for z in P))
+    book = {"inception": inc, "to": last["d"], "nav0": NAV0, "nav": last["nav"], "ret": round(last["ret"], 4), "xbi": round(last["xbi"] or 0, 4),
+            "long": last["long"], "short": last["short"], "months": mret, "top": P[::-1][:5], "bottom": P[:5],
             "by_area": sorted(({"k": k, "pnl": round(v)} for k, v in area.items()), key=lambda z: z["pnl"]), "n_names": len(P),
-            "rebalances": len(SEG) - 1}
+            "other": other, "rebalances": len(SEG) - 1}
 json.dump({"built": dt.date.today().isoformat(), "asof": LAST, "months": out_m, "book": book}, open(root / "data/monthly-review.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"monthly review: {len(out_m)} months to {LAST}; book {book['ret']*100:+.1f}% vs XBI {book['xbi']*100:+.1f}% since {inc}" if book else f"monthly review: {len(out_m)} months")
