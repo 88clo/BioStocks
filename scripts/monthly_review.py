@@ -134,13 +134,21 @@ if nav and MKS:
         prevd = [d for d in ds if d[:7] < mo]; dm = [d for d in ds if d[:7] == mo][-1]
         n0 = mk[prevd[-1]]["nav"] if prevd else NAV0; x0 = 1 + (mk[prevd[-1]]["xbi"] or 0) if prevd else 1.0
         mret.append({"m": mo, "ret": round(mk[dm]["nav"] / n0 - 1, 4), "xbi": round((1 + (mk[dm]["xbi"] or 0)) / x0 - 1, 4), "to": dm, "from": prevd[-1] if prevd else inc})
-    P = sorted(({"t": t, "side": side[t], "pnl": round(v), "ta": meta.get(t), "clu": clu(meta.get(t))} for t, v in pnl.items()), key=lambda z: z["pnl"])
+    # Dec 15 2026: the book holds 20 at a time; names leave at a rebalance. exit = the start of the first segment without the name
+    cur_t = {p["t"] for p in SEG[-1]["positions"]}; held_in = collections.defaultdict(list)
+    for k, sg in enumerate(SEG):
+        for p in sg["positions"]: held_in[p["t"]].append(k)
+    def exit_d(t):
+        if t in cur_t or not held_in.get(t): return None
+        k = max(held_in[t]); return SEG[k + 1]["start"] if k + 1 < len(SEG) else None
+    P = sorted(({"t": t, "side": side[t], "pnl": round(v), "ta": meta.get(t), "clu": clu(meta.get(t)), "exit": exit_d(t)} for t, v in pnl.items()), key=lambda z: z["pnl"])
     area = collections.defaultdict(float)
     for z in P: area[z["clu"]] += z["pnl"]
     other = round((last["long"] + last["short"] + last.get("hedge", 0)) - sum(z["pnl"] for z in P))
     book = {"inception": inc, "to": last["d"], "nav0": NAV0, "nav": last["nav"], "ret": round(last["ret"], 4), "xbi": round(last["xbi"] or 0, 4),
             "long": last["long"], "short": last["short"], "months": mret, "top": P[::-1][:5], "bottom": P[:5], "pos": P[::-1],
             "by_area": sorted(({"k": k, "pnl": round(v)} for k, v in area.items()), key=lambda z: z["pnl"]), "n_names": len(P),
-            "other": other, "rebalances": len(SEG) - 1}
+            "other": other, "rebalances": len(SEG) - 1, "reb_dates": [sg["start"] for sg in SEG[1:]],
+            "per_seg": max(len(sg["positions"]) for sg in SEG), "n_now": len(cur_t)}
 json.dump({"built": dt.date.today().isoformat(), "asof": LAST, "months": out_m, "book": book}, open(root / "data/monthly-review.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"monthly review: {len(out_m)} months to {LAST}; book {book['ret']*100:+.1f}% vs XBI {book['xbi']*100:+.1f}% since {inc}" if book else f"monthly review: {len(out_m)} months")
