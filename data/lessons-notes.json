@@ -99,6 +99,26 @@
   "CBIO": {
    "why": "Read-through from Summit's HARMONi-3 win for PD-1×VEGF bispecifics (Crescent's CR-001 is one), not Crescent's own data.",
    "src": "https://kalkine.com.au/news/healthcare/crescent-biopharma-nasdaqcbio-gained-6282-this-month-is-a-rival-trial-behind-it"
+  },
+  "UTHR": {
+   "why": "Won the Yutrepia patent case against Liquidia (Sep 30, +13%), settled it (Oct 14), then a new $2B buyback (Oct 22).",
+   "src": "https://www.tikr.com/blog/united-therapeutics-soars-13-as-court-rules-yutrepia-infringes-its-patent"
+  },
+  "AVLN": {
+   "why": "No dated test for the short: new AP01 data at ERS and $387M cash (runway into 2029) kept holders in.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1540171/"
+  },
+  "VIR": {
+   "why": "ECLIPSE-1 Phase 3 in hepatitis delta met its primary endpoint (44% vs 0%, Nov 9); then a $150M raise.",
+   "src": "https://finviz.com/news/419136/vir-biotechnology-shares-rise-22-as-phase-3-hepatitis-delta-trial-meets-primary-and-secondary-endpoints"
+  },
+  "VXRT": {
+   "why": "Short worked, just less than the area: cash $66M (into Q2 2027) and no data until mid-2027; a one-day +65% spike with no company news (Nov 30) reversed.",
+   "src": "https://biospace.com/press-releases/vaxart-provides-business-update-and-reports-third-quarter-2026-financial-results"
+  },
+  "ROIV": {
+   "why": "Brepocitinib won two Phase 3s in uveitis (steroid-free quiescence 62% vs 20%, Oct 23): the platform got a second late-stage asset.",
+   "src": "https://www.tikr.com/blog/roivant-soars-8-as-brepocitinib-delivers-phenomenal-results-in-two-phase-3-uveitis-trials"
   }
  }
 }
