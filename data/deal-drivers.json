@@ -389,6 +389,34 @@
   "GNLX|2026-01-06": {
    "d": "Small raise after Olvi-Vec lung data; −35% Dec 8 with no clear filing, partly regained the next day.",
    "src": null
+  },
+  "RANI|2026-12-10": {
+   "d": "Raised alongside an Innovent deal: a RaniPill license for picankibart plus an option on up to eight programs (up to $1.44B in milestones).",
+   "src": "https://finviz.com/news/432375/rani-therapeutics-announces-exclusive-license-agreement-with-innovent-biologics-for-ranipill-delivery-of-picankibart-and-concurrent-innovent-option-to-license-the-ranipill-technology-for-up-to-eight-programs"
+  },
+  "PROK|2026-12-09": {
+   "d": "No new data: funding to finish the Phase 3 PROACT 1 trial of rilparencel and build commercial manufacturing, priced at $1.18.",
+   "src": "https://finviz.com/news/432048/prokidney-announces-pricing-of-105-million-underwritten-public-offering-of-class-a-common-stock-and-concurrent-registered-direct-offering"
+  },
+  "ANTX|2026-12-01": {
+   "d": "No new data: its second raise of 2026, a cushion ahead of epetraborole readouts with runway already into 2029.",
+   "src": "https://dealroom.co/news/177968-an2-therapeutics-raises-40m-in-second-equity-sale-of-2026/"
+  },
+  "CBIO|2026-12-02": {
+   "d": "Sold into a +23% day: Summit's HARMONi-3 data (Nov 30) lifted the PD-1×VEGF class that Crescent's CR-001 belongs to.",
+   "src": "https://www.rttnews.com/3719994/crescent-biopharma-prices-250-million-public-share-offering-stock-down.aspx"
+  },
+  "GOSS|2026-12-08": {
+   "d": "Second close of an earlier PIPE, triggered by FDA acceptance of the seralutinib PAH NDA (Nov 30; PDUFA Sep 17 2027).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1728117/000172811726000129/"
+  },
+  "TLWR|2026-12-14": {
+   "d": "Went public by merging with the JATT II SPAC, with a $225M PIPE to fund its dual-pathway atopic dermatitis bispecific.",
+   "src": "https://www.davispolk.com/experience/talawar-therapeutics-225-million-pipe-financing-and-de-spac-transaction-december-2026"
+  },
+  "DMAC|2026-11-23": {
+   "d": "Funding for DM199 in preeclampsia, with a top-five pharma in the book; the next day it reported interim preeclampsia cohort data.",
+   "src": "https://www.morningstar.com/news/business-wire/20261123104006/diamedica-announces-pricing-of-86-million-dollar-underwritten-offering-of-common-shares"
   }
  }
 }
