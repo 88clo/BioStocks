@@ -65,7 +65,8 @@ for t, m in MV.items():
     else:
         kind = "no news"; why = f"No news found, and its peers did not move with it ({', '.join(ctx)})"
     o = {"why": why, "kind": kind, "peers": pm, "size": sm, "auto": 1}
-    if t in HAND: o.update(HAND[t]); o["auto"] = 0
+    # a hand note covers the window it was written for: it carries "asof"; older notes than the window start are ignored
+    if t in HAND and str(HAND[t].get("asof", "")) >= A0: o.update({k: v for k, v in HAND[t].items() if k != "asof"}); o["auto"] = 0
     out[t] = o
 json.dump({"built": dt.date.today().isoformat(), "since": A0, "to": next(iter(MV.values()))["last_d"] if MV else None, "size_med": {BKN[k]: v for k, v in size_med.items()}, "notes": out}, open(root / "data/move-notes.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print("move notes:", len(out), {k: sum(1 for o in out.values() if o["kind"] == k) for k in ("signal", "signal?", "noise", "no news")}, "hand:", sum(1 for o in out.values() if not o["auto"]))
