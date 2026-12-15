@@ -1,0 +1,82 @@
+{
+ "IVA": {
+  "why": "Dec 9: NATiV3 Ph3 topline delayed (liver-biopsy reads unreliable); cash only to mid-2027 and the €55M debt tranche needs a positive readout",
+  "kind": "signal",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "CABA": {
+  "why": "Dec 14: all RESET trials paused after a fatal neurotoxicity (ICANS) case; guidance withdrawn",
+  "kind": "signal",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "TRXB": {
+  "why": "No news since Q3 (Ph1b eczema data mid-2027); a two-month-old IPO with a small float",
+  "kind": "noise",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "BLSM": {
+  "why": "Dec 7: CMO leaving for Lilly (−20% that day); no new data, the Ph2 plan is unchanged",
+  "kind": "noise",
+  "src": "https://finviz.com/news/430552/blossomhill-therapeutics-announces-senior-leadership-changes"
+ },
+ "LYCA": {
+  "why": "No new data (Dec 2 Q3 restated October's 96% IgE cut); squeeze into the 2027 readouts",
+  "kind": "noise",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "BBOT": {
+  "why": "Nov 30: first clinical data for BBO-11818 and BBO-10203; −30% the next day, the market read them as weak",
+  "kind": "signal",
+  "src": "SEC 8-K Nov 30 2026"
+ },
+ "GLSI": {
+  "why": "Dec 9 SABCS: uncontrolled open-label arm (1-yr IBCFS 98.3%) says nothing new on efficacy; ~$6M cash",
+  "kind": "noise",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "APMD": {
+  "why": "No news since Q3 (Feb 28 PDUFA reconfirmed, funded into 2028): a drift up into the decision",
+  "kind": "noise",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "STTK": {
+  "why": "No company news; immunology GI peers fell too",
+  "kind": "noise",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "CGEM": {
+  "why": "No news; the December CLN-978 autoimmune data are still due",
+  "kind": "noise",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "RZLT": {
+  "why": "No new data since the Nov 13 Ph3 win and ~$100M raise; drift into the Dec 16 full topline",
+  "kind": "noise",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "AKTS": {
+  "why": "No news since Q3 (AKY-1189 data Q1 2027)",
+  "kind": "noise",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "SNDX": {
+  "why": "ASH Dec 13-14: frontline AML data and a Dec 1 comparison claim against Komzifti; the reaction was negative",
+  "kind": "signal",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "TARA": {
+  "why": "Nov 30 ADVANCED-2 update: 12-month complete response 43% (KM 49%), weaker durability than hoped",
+  "kind": "signal",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "UPB": {
+  "why": "No news (Ph3 starts Q1 2027): the micro-cap selloff",
+  "kind": "noise",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ },
+ "DMRA": {
+  "why": "Read-through: Incyte's mutant-CALR antibody data at ASH Dec 12-14, a competitor ahead in the clinic",
+  "kind": "signal",
+  "src": "pipeline/logs/events_2026-12-14.md"
+ }
+}
