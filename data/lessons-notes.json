@@ -1,50 +1,103 @@
 {
- "about": "Hand-written learning notes (Dec 15 2026). events: keyed TICKER|window-end date of a graded post-mortem (data/postmortems.json): why our odds differed from the price's when the expectation was frozen, and what we learned. names: why a stock moved, for the best longs / worst shorts in Has it worked and the paper book's biggest contributors. From the frozen theses and call reasons, company releases (SEC 8-K) and press coverage.",
+ "about": "Hand-written learning notes (Dec 15 2026). events: keyed TICKER|window-end date of a graded post-mortem (data/postmortems.json): why our odds differed from the price's when the expectation was frozen, and what we learned. names: why a stock moved, for the best longs / worst shorts in Has it worked and the paper book's biggest contributors. From the frozen theses and call reasons, company releases (SEC 8-K) and press coverage. events[*].ws / ds: one-line versions for the record table (full text on hover).",
  "events": {
   "IMUX|2026-12-31": {
    "why": "We leaned on two fully enrolled 1,100-patient Phase 3s that had passed an interim futility look; the price discounted a modest-effect DHODH drug against cheap generic teriflunomide.",
    "learned": "Passing futility is weak evidence. Both trials missed (HR 0.88 / 0.87). Without a strong Phase 2 relapse signal, trust the price on a me-too mechanism.",
-   "src": "https://www.sec.gov/Archives/edgar/data/1280776/000119380526001583/e665951_ex99-1.htm"
+   "src": "https://www.sec.gov/Archives/edgar/data/1280776/000119380526001583/e665951_ex99-1.htm",
+   "ws": "Two fully enrolled Ph3s past a futility look",
+   "ds": "Both Ph3s missed (HR 0.88 / 0.87); relapsing MS dropped"
   },
   "PCVX|2026-12-31": {
    "why": "The adult OPUS-1 Phase 3 had met every endpoint, so we treated VAX-31 as de-risked; the price still doubted the infant market, which drives most of the value.",
    "learned": "The adult win did not carry over: infant Phase 2 missed the immune bar on 4 of 20 serotypes shared with Prevnar 20 (stock −23%). Value the indication that carries the value.",
-   "src": "https://parameter.io/vaxcyte-pcvx-stock-drops-21-after-infant-vaccine-data-misses-mark/"
+   "src": "https://parameter.io/vaxcyte-pcvx-stock-drops-21-after-infant-vaccine-data-misses-mark/",
+   "ws": "Adult Ph3 met every endpoint; we saw VAX-31 de-risked",
+   "ds": "Infant Ph2 missed the immune bar on 4 shared serotypes"
   },
   "IVA|2026-12-31": {
    "why": "Phase 2b NATIVE had a clean double endpoint (53% / 48% vs 22% / 23% placebo); the price discounted the timeline gap (CT.gov Sep 2027 vs Q4 2026 guidance) and the debt covenant.",
    "learned": "The red flag we noted was the signal: biopsy reads proved uninterpretable after unblinding (stock −83%). Operational and financing flags beat Phase 2 efficacy.",
-   "src": "data/data.json IVA val_note (Dec 9 2026 company update)"
+   "src": "data/data.json IVA val_note (Dec 9 2026 company update)",
+   "ws": "Clean Ph2b; price feared timeline and debt",
+   "ds": "Ph3 topline delayed: biopsy reads unreliable"
   },
   "MBX|2026-12-31": {
    "why": "We credited validated PTH replacement plus an obesity option the market was not paying for.",
    "learned": "Right: MBX 4291 showed up to 10.6% weight loss at 12 weeks (stock +64%, then a $400M raise). We stayed at Watch, so the edge earned nothing; an underfollowed option with a dated readout deserved a position.",
-   "src": "MBX 8-K Dec 9 2026"
+   "src": "MBX 8-K Dec 9 2026",
+   "ws": "Credited the obesity option the price ignored",
+   "ds": "Up to 10.6% weight loss at 12 weeks; then a $400M raise"
   },
   "RLAY|2026-12-14": {
    "why": "Short at 60% vs 50%: the ASH data were in vascular anomalies, not breast cancer, so we expected no re-rating.",
    "learned": "Unclear (+6% vs XBI): a non-core readout did not move the stock either way.",
-   "src": ""
+   "src": "",
+   "ws": "ASH data outside breast cancer; no re-rating expected",
+   "ds": "No re-rating either way"
   },
   "LKFT|2026-12-13": {
    "why": "Cash above the market cap made the BCMA bispecific in ITP a free option; we gave the early data better odds than the price.",
    "learned": "Unclear (−10%): with no efficacy disclosed before the poster, early autoimmune data did not lift a cash-backed name.",
-   "src": ""
+   "src": "",
+   "ws": "Cash above market cap made the ITP data a free option",
+   "ds": "Poster without efficacy did not lift it"
   },
   "CGON|2026-12-02": {
    "why": "PIVOT-006 had already cut recurrence 68%; we put the late-breaker at 80% vs the price's 57%.",
    "learned": "Unclear (−3%): the full presentation was priced in; a confirmatory presentation of known data is not a catalyst.",
-   "src": ""
+   "src": "",
+   "ws": "Known 68% recurrence cut; we said 80% vs 57%",
+   "ds": "Full data already priced in"
   },
   "COGT|2026-11-30": {
    "why": "Short on valuation, yet we gave the GIST approval 92% vs the price's 79%: the short was about price, not the FDA.",
    "learned": "Unclear (+6%): approvals expected by both sides move little; the short needs a different test than the PDUFA.",
-   "src": ""
+   "src": "",
+   "ws": "Short on price; approval itself likely (92%)",
+   "ds": "Approved as both sides expected"
   },
   "DNTH|2026-12-31": {
    "why": "We put the MoMeNtum Phase 2 at 60% vs 50% on the complement class's record in MMN.",
    "learned": "Right: positive, statistically significant data (+21% that day). Watch-sized again, so no P&L.",
-   "src": "DNTH 8-K Dec 2026"
+   "src": "DNTH 8-K Dec 2026",
+   "ws": "Complement class record in MMN: 60% vs 50%",
+   "ds": "Positive Ph2 (+21% that day), then gave it back"
+  },
+  "BBOT|2026-12-31": {
+   "why": "Trading below cash with three RAS programs; we gave the KRAS G12C data 70% and the price gave the pipeline no credit.",
+   "learned": "Wrong: the Nov 30 update on its other programs (BBO-11818 24% response in G12D pancreatic cancer; BBO-10203 56% disease control in colorectal) was read as mediocre, and the stock fell 30% on Dec 1. The BBO-8520 data we graded have not come yet.",
+   "src": "https://www.biospace.com/press-releases/bridgebio-oncology-therapeutics-reports-early-clinical-activity-for-bbo-11818-and-bbo-10203-advancing-ras-pathway-combination-development-strategy",
+   "ws": "Below cash; 70% on G12C data, no credit in the price",
+   "ds": "Other RAS data read as mediocre (24% response in G12D PDAC)"
+  },
+  "EPRX|2026-12-31": {
+   "why": "Short: the open-label EoE data had no placebo arm; we gave the Phase 2b 43% vs the price's 51%.",
+   "learned": "Right: the interim met its primary at 120 mg, but placebo remission rose to 33–46% by week 24 and a key biomarker narrowly missed; stock −59% on Dec 7.",
+   "src": "https://www.rttnews.com/3720921/eupraxia-reports-positive-interim-phase-2b-results-for-ep-104gi-in-eoe-stock-down.aspx",
+   "ws": "No placebo arm yet: 43% vs the price's 51%",
+   "ds": "Primary met, but placebo remission rose to 33–46%"
+  },
+  "PRQR|2026-12-31": {
+   "why": "Healthy-volunteer biomarker data; we expected the stock to fall either way (−12% if good, −39% if not).",
+   "learned": "Right: the full Phase 1 was positive on biomarkers, but the best effect was at the middle dose and faded by week 12, with no patient data until 2027; −35% on the Dec 10 webcast.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1612940/000110465926135984/",
+   "ws": "Volunteer biomarkers; we saw downside either way",
+   "ds": "Best effect at the middle dose, faded by week 12"
+  },
+  "SLGL|2026-11-30": {
+   "why": "We gave the Gorlin Phase 3 61% vs the price's 69%, and capped the upside at +32%.",
+   "learned": "Wrong: the Phase 3 met its primary (53% fewer new facial BCCs, p=0.0135) and the stock rose 254% that day; our works case was far too small for a ~$190M company with a first drug in a rare disease.",
+   "src": "https://www.biospace.com/press-releases/sol-gel-technologies-announces-positive-top-line-results-from-pivotal-phase-3-clinical-trial-of-sgt-610-patidegib-gel-2-in-gorlin-syndrome",
+   "ws": "61% vs 69%; we capped the upside at +32%",
+   "ds": "Ph3 met: 53% fewer new facial BCCs; our upside far too small"
+  },
+  "PEPG|2026-11-30": {
+   "why": "We gave the 10 mg/kg DM1 cohort 46% vs the price's 38%.",
+   "learned": "Unclear: the 10 mg/kg data had come out on Nov 10, before our snapshot, so nothing new landed in the window (+7%, no company news).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526454469/",
+   "ws": "46% vs 38% on the 10 mg/kg DM1 cohort",
+   "ds": "No news: the data came Nov 10, before our snapshot"
   }
  },
  "names": {
