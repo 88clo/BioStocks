@@ -31,7 +31,7 @@ if "--digest" not in sys.argv:
     run("scripts/deal_history.py", t=3600); run("scripts/deal_runup.py"); run("scripts/deal_news.py"); run("scripts/ecm_ledger.py"); run("scripts/betas.py"); run("scripts/alpha.py")  # post-deal base rates and betas to XBI (Nov 27 2026)
     run("scripts/build.py", "--no-audit")
     run("scripts/stale_scan.py", t=3600); run("scripts/build.py", "--no-audit")
-    run("scripts/mark_book.py"); ok, rb = run("scripts/rebalance_book.py"); run("scripts/mark_book.py"); run("scripts/book_history.py")
+    run("scripts/mark_book.py"); ok, rb = run("scripts/rebalance_book.py"); run("scripts/mark_book.py"); run("scripts/book_history.py"); run("scripts/monthly_review.py")  # Monthly review page (Dec 15 2026)
     run("scripts/thesis_watch.py"); run("scripts/snapshot_expect.py"); run("scripts/postmortem.py"); run("scripts/calibrate.py")
     run("scripts/backtest_calls.py"); run("scripts/backtest_model.py"); run("scripts/explain_moves.py", t=3600)
     run("scripts/build.py")
