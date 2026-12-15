@@ -1127,11 +1127,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var anyHeld=MR.months.some(function(m){return (m.top||[]).some(function(x){return x.held;});});
     var tb='<table class="v3-t"><tr><th style="width:70px">Month</th><th class="r">XBI</th><th class="r" title="median covered stock">Median</th><th>Best five covered stocks (hover for the news)</th><th title="the size and stage groups with the best median return, and the area most over-represented among the top 10% of returns">Best group: size · stage · area</th><th class="r" title="winners we were long or held / winners we had a call on">Ours</th></tr>'+
       Ms.map(function(m){return '<tr><td><b>'+ml(m.m)+'</b>'+(m.mtd?' <span class="v3-dim">to '+fmtD(m.to)+'</span>':'')+'</td><td class="r '+cl(m.xbi)+'">'+pct(m.xbi,1)+'</td><td class="r '+cl(m.median)+'">'+pct(m.median,1)+'</td><td style="font-size:12px">'+(m.top||[]).map(chip).join(' ')+'</td><td style="font-size:12px">'+rw(m)+'</td><td class="r">'+miss(m)+'</td></tr>';}).join('')+'</table>'+
-<<<<<<< HEAD
-      '<div class="v3-mr-key">● held in the paper book · ▲ our long call · ▼ our short call · · watch / avoid · median = median covered stock. Universe: today’s '+b.DA.filter(function(r){return r&&r.ta&&!/Acquired/.test(r.ta);}).length+' covered names (those with prices in each month); stage and area are today’s.</div>';
-=======
-      '<div class="v3-mr-key">'+(anyHeld?'● held in the paper book · ':'')+'▲ our long call · ▼ our short call · · watch / avoid · median = median covered stock. Universe: today’s '+(Ms[0]&&Ms[0].n||'')+' covered names; stage and area are today’s.</div>';
->>>>>>> fix-b
+      '<div class="v3-mr-key">'+(anyHeld?'● held in the paper book · ':'')+'▲ our long call · ▼ our short call · · watch / avoid · median = median covered stock. Universe: today’s '+b.DA.filter(function(r){return r&&r.ta&&!/Acquired/.test(r.ta);}).length+' covered names; stage and area are today’s.</div>';
     h+=sec('<span class="v3-q">2</span>What did the market reward, and what did we miss?','each month’s best covered stocks and the pattern behind them',sum+tb);
     return h+'</div>';}
 
