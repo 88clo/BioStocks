@@ -2975,10 +2975,10 @@ function buildTAfilter(){
 
 /* ---- stats ---- */
 function buildStats(){
-  const n=DATA.length;
-  const L=DATA.filter(r=>callDir(r.call)==='long').length, S=DATA.filter(r=>callDir(r.call)==='short').length;
-  const H=DATA.filter(r=>r.call==='HOLD').length;
-  const soon=DATA.filter(r=>r.cat_mos!=null&&r.cat_mos>=0&&r.cat_mos<=3).length;
+  const AD=DATA.filter(r=>!/Acquired/.test(r.ta||'')),n=AD.length; // Dec 15 2026: active covered names, the same count everywhere
+  const L=AD.filter(r=>callDir(r.call)==='long').length, S=AD.filter(r=>callDir(r.call)==='short').length;
+  const H=AD.filter(r=>r.call==='HOLD').length;
+  const soon=AD.filter(r=>r.cat_mos!=null&&r.cat_mos>=0&&r.cat_mos<=3).length;
   document.getElementById('stats').innerHTML=`
     <div class="stat"><span class="v">${n}</span><span class="l">Names</span></div>
     <div class="stat"><span class="v">${new Set(DATA.map(r=>r.ta).filter(Boolean)).size}</span><span class="l">Ther. areas</span></div>
