@@ -34,8 +34,8 @@ CEOs are running the company; investors see the whole field, the tape and how ho
 | # | Question | Where the dashboard answers it today | What's still missing |
 |---|---|---|---|
 | 1 | What's your edge? | Fixed rubric across ~400 names: efficacy vs a numeric bar, one valuation formula, honest catalyst dates, frozen ledgers (Companies) | — |
-| 2 | Show me your track record. | Record page: frozen calls scored vs universe and XBI, what worked each quarter of 2025–26 | **A portfolio, not just calls:** sizing, daily P&L, Sharpe, hit rate, drawdown |
-| 3 | How do you size and manage risk? | Inputs only: catalysts, PoS, runway, ours vs Street, catalyst impact | **Paper portfolio** with sizing rules, XBI beta hedge, kill criteria |
+| 2 | Show me your track record. | Record page: frozen calls scored vs universe and XBI, what worked each quarter of 2025–26; paper book marked daily since Nov 27 2026 (Dec 14: −17.9% vs XBI −1.4%, one large loss a long in CADL (FDA said its BLA is not fileable, Nov 30)); calibration on 2 resolved events (our Brier 0.32 vs the market's 0.21, weight on our view 49%) | Sharpe, hit rate and drawdown need more history; too few resolved events to calibrate |
+| 3 | How do you size and manage risk? | Quarter-Kelly sizing with position, liquidity and ownership caps; weekly rebalance rule; thesis watch; stale-input scan; beta-adjusted net and stresses (Record › Book) | Kill criteria per position written in advance |
 | 4 | Your top longs and shorts, and what's priced in? | Brief panel; variant view (market-implied odds vs ours) in every thesis | **Options-implied moves** to check our event sizes |
 | 5 | How do you underwrite a binary event? | What's next: impact (value riding on the event), skew (our odds vs typical, valuation, expectations, prior data), ★ written views | **Score each call after the event** (did the skew call work?) |
 | 6 | Who raises in the next 90 days, and do we take part? | Raise model (What's next, Brief), Capital › Liquidity (supply vs takeover cash), specialist flows | **Past follow-on database** (discount, warrants, size vs volume, 1/30/90-day returns, lead banks); shelf and ATM capacity |

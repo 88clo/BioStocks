@@ -5,7 +5,7 @@
 (function(){
   var G=function(){return document.body.classList.contains('v3-clean');};
   var OL={};try{(typeof DATA!=='undefined'?DATA:[]).forEach(function(r){if(r.ol_sum)OL[r.ticker]=r.ol_sum;});}catch(e){}
-  var ASOF='';try{var P=JSON.parse(document.getElementById('pitch-data').textContent||'{}');if(P.prices_asof)ASOF=new Date(P.prices_asof+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}catch(e){}
+  var ASOF='';try{var P=JSON.parse(document.getElementById('pitch-data').textContent||'{}'),AB={};try{AB=JSON.parse(document.getElementById('asof-baked').textContent||'{}');}catch(_){}var pd=(AB.snapshot&&AB.snapshot.asof)||P.prices_asof;/* Dec 15 2026: the price snapshot, not the pitch's frozen date */if(pd)ASOF=new Date(pd+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}catch(e){}
   var SRC='Source: company releases and SEC filings (8-K, 10-Q, prospectuses, 13F, 13D/G), FDA, market data'+(ASOF?' · prices as of '+ASOF:'');
   var ROOTS='#brf,#n5ol,#n5pitch,.drawer,#drawer,.drw,#n5pop';
   // ---- text rewrites (display only) ----

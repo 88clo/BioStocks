@@ -1,0 +1,177 @@
+{
+ "about": "Hand-written learning notes (Dec 15 2026). events: keyed TICKER|window-end date of a graded post-mortem (data/postmortems.json): why our odds differed from the price's when the expectation was frozen, and what we learned. names: why a stock moved, for the best longs / worst shorts in Has it worked and the paper book's biggest contributors. From the frozen theses and call reasons, company releases (SEC 8-K) and press coverage. events[*].ws / ds: one-line versions for the record table (full text on hover).",
+ "events": {
+  "IMUX|2026-12-31": {
+   "why": "We leaned on two fully enrolled 1,100-patient Phase 3s that had passed an interim futility look; the price discounted a modest-effect DHODH drug against cheap generic teriflunomide.",
+   "learned": "Passing futility is weak evidence. Both trials missed (HR 0.88 / 0.87). Without a strong Phase 2 relapse signal, trust the price on a me-too mechanism.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1280776/000119380526001583/e665951_ex99-1.htm",
+   "ws": "Two fully enrolled Ph3s past a futility look",
+   "ds": "Both Ph3s missed (HR 0.88 / 0.87); relapsing MS dropped"
+  },
+  "PCVX|2026-12-31": {
+   "why": "The adult OPUS-1 Phase 3 had met every endpoint, so we treated VAX-31 as de-risked; the price still doubted the infant market, which drives most of the value.",
+   "learned": "The adult win did not carry over: infant Phase 2 missed the immune bar on 4 of 20 serotypes shared with Prevnar 20 (stock −23%). Value the indication that carries the value.",
+   "src": "https://parameter.io/vaxcyte-pcvx-stock-drops-21-after-infant-vaccine-data-misses-mark/",
+   "ws": "Adult Ph3 met every endpoint; we saw VAX-31 de-risked",
+   "ds": "Infant Ph2 missed the immune bar on 4 shared serotypes"
+  },
+  "IVA|2026-12-31": {
+   "why": "Phase 2b NATIVE had a clean double endpoint (53% / 48% vs 22% / 23% placebo); the price discounted the timeline gap (CT.gov Sep 2027 vs Q4 2026 guidance) and the debt covenant.",
+   "learned": "The red flag we noted was the signal: biopsy reads proved uninterpretable after unblinding (stock −83%). Operational and financing flags beat Phase 2 efficacy.",
+   "src": "data/data.json IVA val_note (Dec 9 2026 company update)",
+   "ws": "Clean Ph2b; price feared timeline and debt",
+   "ds": "Ph3 topline delayed: biopsy reads unreliable"
+  },
+  "MBX|2026-12-31": {
+   "why": "We credited validated PTH replacement plus an obesity option the market was not paying for.",
+   "learned": "Right: MBX 4291 showed up to 10.6% weight loss at 12 weeks (stock +64%, then a $400M raise). We stayed at Watch, so the edge earned nothing; an underfollowed option with a dated readout deserved a position.",
+   "src": "MBX 8-K Dec 9 2026",
+   "ws": "Credited the obesity option the price ignored",
+   "ds": "Up to 10.6% weight loss at 12 weeks; then a $400M raise"
+  },
+  "RLAY|2026-12-14": {
+   "why": "Short at 60% vs 50%: the ASH data were in vascular anomalies, not breast cancer, so we expected no re-rating.",
+   "learned": "Unclear (+6% vs XBI): a non-core readout did not move the stock either way.",
+   "src": "",
+   "ws": "ASH data outside breast cancer; no re-rating expected",
+   "ds": "No re-rating either way"
+  },
+  "LKFT|2026-12-13": {
+   "why": "Cash above the market cap made the BCMA bispecific in ITP a free option; we gave the early data better odds than the price.",
+   "learned": "Unclear (−10%): with no efficacy disclosed before the poster, early autoimmune data did not lift a cash-backed name.",
+   "src": "",
+   "ws": "Cash above market cap made the ITP data a free option",
+   "ds": "Poster without efficacy did not lift it"
+  },
+  "CGON|2026-12-02": {
+   "why": "PIVOT-006 had already cut recurrence 68%; we put the late-breaker at 80% vs the price's 57%.",
+   "learned": "Unclear (−3%): the full presentation was priced in; a confirmatory presentation of known data is not a catalyst.",
+   "src": "",
+   "ws": "Known 68% recurrence cut; we said 80% vs 57%",
+   "ds": "Full data already priced in"
+  },
+  "COGT|2026-11-30": {
+   "why": "Short on valuation, yet we gave the GIST approval 92% vs the price's 79%: the short was about price, not the FDA.",
+   "learned": "Unclear (+6%): approvals expected by both sides move little; the short needs a different test than the PDUFA.",
+   "src": "",
+   "ws": "Short on price; approval itself likely (92%)",
+   "ds": "Approved as both sides expected"
+  },
+  "DNTH|2026-12-31": {
+   "why": "We put the MoMeNtum Phase 2 at 60% vs 50% on the complement class's record in MMN.",
+   "learned": "Right: positive, statistically significant data (+21% that day). Watch-sized again, so no P&L.",
+   "src": "DNTH 8-K Dec 2026",
+   "ws": "Complement class record in MMN: 60% vs 50%",
+   "ds": "Positive Ph2 (+21% that day), then gave it back"
+  },
+  "BBOT|2026-12-31": {
+   "why": "Trading below cash with three RAS programs; we gave the KRAS G12C data 70% and the price gave the pipeline no credit.",
+   "learned": "Wrong: the Nov 30 update on its other programs (BBO-11818 24% response in G12D pancreatic cancer; BBO-10203 56% disease control in colorectal) was read as mediocre, and the stock fell 30% on Dec 1. The BBO-8520 data we graded have not come yet.",
+   "src": "https://www.biospace.com/press-releases/bridgebio-oncology-therapeutics-reports-early-clinical-activity-for-bbo-11818-and-bbo-10203-advancing-ras-pathway-combination-development-strategy",
+   "ws": "Below cash; 70% on G12C data, no credit in the price",
+   "ds": "Other RAS data read as mediocre (24% response in G12D PDAC)"
+  },
+  "EPRX|2026-12-31": {
+   "why": "Short: the open-label EoE data had no placebo arm; we gave the Phase 2b 43% vs the price's 51%.",
+   "learned": "Right: the interim met its primary at 120 mg, but placebo remission rose to 33–46% by week 24 and a key biomarker narrowly missed; stock −59% on Dec 7.",
+   "src": "https://www.rttnews.com/3720921/eupraxia-reports-positive-interim-phase-2b-results-for-ep-104gi-in-eoe-stock-down.aspx",
+   "ws": "No placebo arm yet: 43% vs the price's 51%",
+   "ds": "Primary met, but placebo remission rose to 33–46%"
+  },
+  "PRQR|2026-12-31": {
+   "why": "Healthy-volunteer biomarker data; we expected the stock to fall either way (−12% if good, −39% if not).",
+   "learned": "Right: the full Phase 1 was positive on biomarkers, but the best effect was at the middle dose and faded by week 12, with no patient data until 2027; −35% on the Dec 10 webcast.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1612940/000110465926135984/",
+   "ws": "Volunteer biomarkers; we saw downside either way",
+   "ds": "Best effect at the middle dose, faded by week 12"
+  },
+  "SLGL|2026-11-30": {
+   "why": "We gave the Gorlin Phase 3 61% vs the price's 69%, and capped the upside at +32%.",
+   "learned": "Wrong: the Phase 3 met its primary (53% fewer new facial BCCs, p=0.0135) and the stock rose 254% that day; our works case was far too small for a ~$190M company with a first drug in a rare disease.",
+   "src": "https://www.biospace.com/press-releases/sol-gel-technologies-announces-positive-top-line-results-from-pivotal-phase-3-clinical-trial-of-sgt-610-patidegib-gel-2-in-gorlin-syndrome",
+   "ws": "61% vs 69%; we capped the upside at +32%",
+   "ds": "Ph3 met: 53% fewer new facial BCCs; our upside far too small"
+  },
+  "PEPG|2026-11-30": {
+   "why": "We gave the 10 mg/kg DM1 cohort 46% vs the price's 38%.",
+   "learned": "Unclear: the 10 mg/kg data had come out on Nov 10, before our snapshot, so nothing new landed in the window (+7%, no company news).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526454469/",
+   "ws": "46% vs 38% on the 10 mg/kg DM1 cohort",
+   "ds": "No news: the data came Nov 10, before our snapshot"
+  }
+ },
+ "names": {
+  "KOD": {
+   "why": "Zenkuda met its Phase 3 endpoints in wet AMD with 6-month dosing (Sep); stock tripled.",
+   "src": "KOD 8-K Sep 2026"
+  },
+  "XERS": {
+   "why": "Recorlev nearly doubled; revenue +44%. Steady beats, no binary event.",
+   "src": "XERS Q3 2026 results"
+  },
+  "LYEL": {
+   "why": "Ronde-cel: 75% 12-month complete responses in 3L lymphoma with less toxicity.",
+   "src": "LYEL data update 2026"
+  },
+  "KYMR": {
+   "why": "Oral STAT6 degrader matched Dupixent-class efficacy (EASI −72% vs −27%); raised $1.75B.",
+   "src": "KYMR 8-K 2026"
+  },
+  "PEPG": {
+   "why": "DM1 splicing correction 46% vs 7% with grip gains; then a $125M raise.",
+   "src": "PEPG 8-K Nov 2026"
+  },
+  "SEPN": {
+   "why": "No new data (preclinical lead); drifted up after its Q3 update. Early, not wrong on the science.",
+   "src": "https://finviz.com/news/419411/septerna-highlights-business-progress-and-reports-third-quarter-2026-financial-results"
+  },
+  "XNCR": {
+   "why": "XmAb819: 45.5% response in kidney cancer (n=11), +31% on Oct 26. We weighed toxicity; the market weighed response.",
+   "src": "https://www.tikr.com/blog/xencor-soars-31-on-kidney-cancer-trial-data-showing-impressive-antitumor-activity"
+  },
+  "SRZN": {
+   "why": "IND filing on a low float with heavy short interest: doubled in a day (Sep 23). A squeeze, not data.",
+   "src": "https://tickeron.com/blogs/why-is-surrozen-srzn-stock-up-103-today-17031/"
+  },
+  "TRAX": {
+   "why": "Placebo-controlled gluten-challenge win on histology in celiac.",
+   "src": "TRAX 2026 data release"
+  },
+  "ALEC": {
+   "why": "No data or deal: a platform-story rally after an analyst upgrade. Early on a preclinical pivot.",
+   "src": "https://seekingalpha.com/news/4562864-alector-stock-upgraded-btig"
+  },
+  "SMMT": {
+   "why": "Summit and Akeso's HARMONi-3 showed ivonescimab plus chemo cut progression or death ~30% vs Keytruda plus chemo (Nov 30); the stock rose 173% against our short.",
+   "src": "https://kalkine.com.au/news/healthcare/crescent-biopharma-nasdaqcbio-gained-6282-this-month-is-a-rival-trial-behind-it"
+  },
+  "CADL": {
+   "why": "The FDA said the prostate-cancer data package was insufficient; Candel pushed its BLA to mid-2027 and the stock lost over 40%.",
+   "src": "https://finviz.com/news/427917/candel-therapeutics-shares-fall-44-after-fda-raises-concerns-over-prostate-cancer-treatment-application"
+  },
+  "CBIO": {
+   "why": "Read-through from Summit's HARMONi-3 win for PD-1×VEGF bispecifics (Crescent's CR-001 is one), not Crescent's own data.",
+   "src": "https://kalkine.com.au/news/healthcare/crescent-biopharma-nasdaqcbio-gained-6282-this-month-is-a-rival-trial-behind-it"
+  },
+  "UTHR": {
+   "why": "Won the Yutrepia patent case against Liquidia (Sep 30, +13%), settled it (Oct 14), then a new $2B buyback (Oct 22).",
+   "src": "https://www.tikr.com/blog/united-therapeutics-soars-13-as-court-rules-yutrepia-infringes-its-patent"
+  },
+  "AVLN": {
+   "why": "No dated test for the short: new AP01 data at ERS and $387M cash (runway into 2029) kept holders in.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1540171/"
+  },
+  "VIR": {
+   "why": "ECLIPSE-1 Phase 3 in hepatitis delta met its primary endpoint (44% vs 0%, Nov 9); then a $150M raise.",
+   "src": "https://finviz.com/news/419136/vir-biotechnology-shares-rise-22-as-phase-3-hepatitis-delta-trial-meets-primary-and-secondary-endpoints"
+  },
+  "VXRT": {
+   "why": "Short worked, just less than the area: cash $66M (into Q2 2027) and no data until mid-2027; a one-day +65% spike with no company news (Nov 30) reversed.",
+   "src": "https://biospace.com/press-releases/vaxart-provides-business-update-and-reports-third-quarter-2026-financial-results"
+  },
+  "ROIV": {
+   "why": "Brepocitinib won two Phase 3s in uveitis (steroid-free quiescence 62% vs 20%, Oct 23): the platform got a second late-stage asset.",
+   "src": "https://www.tikr.com/blog/roivant-soars-8-as-brepocitinib-delivers-phenomenal-results-in-two-phase-3-uveitis-trials"
+  }
+ }
+}

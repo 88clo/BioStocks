@@ -95,6 +95,19 @@ except Exception: pass
 
 # Map CUSIPs seen in SEC's full 13F data set before building fund books, so a holding whose CUSIP only appears there
 # (e.g. TCGX's Abivax ADRs, Samsara's Scholar Rock) is not dropped. Short issuer names need a biotech word to match
+
+def _bulk_qend():
+    # Dec 14 2026: the bulk data set's quarter (was hard-coded to Jun 30 2026). Most common PERIODOFREPORT in SUBMISSION.tsv.
+    import csv as _c, collections as _co, datetime as _d
+    f = root / "cache/13f_bulk/q2/SUBMISSION.tsv"
+    try:
+        with open(f) as fh:
+            rd = _c.reader(fh, delimiter="\t"); ix = {h: i for i, h in enumerate(next(rd))}
+            p = _co.Counter(row[ix["PERIODOFREPORT"]] for row in rd).most_common(1)[0][0]
+        d = _d.datetime.strptime(p.title(), "%d-%b-%Y").date()
+    except Exception: d = _d.date(2026, 6, 30)
+    return d, f"{(d.month - 1)//3 + 1}Q{str(d.year)[2:]}", int(_d.datetime(d.year, d.month, d.day, tzinfo=_d.timezone.utc).timestamp())
+BQD, BQ, BTS = _bulk_qend()
 # (stops "TREX INC" matching a company whose name strips to "trex").
 BIOW = re.compile(r"thera|pharm|bio|gene|medic|scien|oncol|immun|health|rx|cell|cure|vax", re.I)
 if (root / "cache/13f_bulk/q2/INFOTABLE.tsv").exists():
@@ -126,12 +139,12 @@ if (root / "cache/13f_bulk/q2/INFOTABLE.tsv").exists():
         try:
             ev = (json.load(open(f))["chart"]["result"][0].get("events") or {}).get("splits", {})
             for x in ev.values():
-                if x["date"] > 1782777600: fac *= x["numerator"] / x["denominator"]      # after Jun 30 2026
+                if x["date"] > BTS: fac *= x["numerator"] / x["denominator"]      # after the bulk quarter end
         except Exception: pass
         return fac
     _bad = []
     for cu, obs in _pc.items():
-        t = cmap[cu]; ours = px(t, "2Q26")
+        t = cmap[cu]; ours = px(t, BQ)
         if len(obs) < 2 or not ours: continue
         r_ = ours / _st.median(obs) * _split_factor(t)
         if not (0.5 <= r_ <= 2.0): _bad.append((cu, t, round(_st.median(obs), 2), ours))
@@ -308,7 +321,7 @@ if (BULK / "INFOTABLE.tsv").exists():
             cat = "spec" if cik in SPECCIK else "pass" if PASSRE.search(fn) else "bank" if BANKRE.search(fn) else "inst"
             acc[t][cat] += sh; holders[(t, cik)] += 1
     nh = collections.Counter(t for t, c in holders)
-    qi = MQ["quarters"].index("2Q26") if "2Q26" in MQ["quarters"] else None
+    qi = MQ["quarters"].index(BQ) if BQ in MQ["quarters"] else None
     for r in D:
         t = r["ticker"]
         if r.get("ta") == "Acquired / Inactive" or not r.get("mc") or t not in acc: continue

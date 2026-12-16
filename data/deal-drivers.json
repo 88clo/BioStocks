@@ -1,0 +1,422 @@
+{
+ "built": "2026-12-15",
+ "note": "Hand-researched drivers for deals since Jan 1 2026 whose auto line said no news. Sources: SEC 8-K press releases (Ex.99) after pricing, daily moves vs XBI, web search; keyed ticker|pricing date (ecm-universe).",
+ "rows": {
+  "SRZN|2026-11-17": {
+   "d": "Small runway raise; no company news since. SZN-8141 has dosed its first DME patient, no efficacy data yet.",
+   "src": null
+  },
+  "RAPP|2026-10-30": {
+   "d": "Raised on positive Ph2 RAP-219 epilepsy topline; Dec 1 open-label data showed sustained seizure cuts. Gain is modest: the data were priced at the raise.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2012593/000119312526482919/"
+  },
+  "RAPP|2026-10-28": {
+   "d": "Raised on positive Ph2 RAP-219 epilepsy topline; Dec 1 open-label data showed sustained seizure cuts. Gain is modest: the data were priced at the raise.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2012593/000119312526482919/"
+  },
+  "ACRS|2026-10-27": {
+   "d": "Raised on positive ATI-052 (TSLP/IL-4Rα) Ph1b AD data; Nov 16 bosakitug Ph2 AD topline was mixed (−6% that week).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1557746/000110465926119231/"
+  },
+  "LYCA|2026-10-22": {
+   "d": "IPO, then Dec 2 first human data: LCA-0061 cut IgE 96% at peak (+13% next day). The rise is the cataLYTAC platform working in people.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1806540/000162828026076810/"
+  },
+  "RCUS|2026-10-21": {
+   "d": "Flat: casdatifan's kidney-cancer story held, but PRISM-1 (quemliclustat, pancreatic) was stopped for futility on Nov 23.",
+   "src": null
+  },
+  "IRON|2026-10-20": {
+   "d": "Raised the day after bitopertin's pivotal APOLLO hit every endpoint (EPP); steady since as the NDA path is priced in.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1816736/000119312526424649/"
+  },
+  "CTY|2026-10-15": {
+   "d": "IPO, then CITY-FXI Phase 1 data picked for ASH (late Nov) and presented Dec 14: potent, durable factor XI knockdown (+18% Nov 30, +23% Dec 4).",
+   "src": "https://www.sec.gov/Archives/edgar/data/2143850/000110465926136757/"
+  },
+  "IAM|2026-10-14": {
+   "d": "IPO with no data since; swings of −34% and +30% in its first week, then +28% on Nov 9 with no company filing. A thinly traded new issue, not news.",
+   "src": null
+  },
+  "VSTM|2026-10-14": {
+   "d": "Flat: priced alongside a CEO succession; the KRAS G12D (VS-7375) story is unchanged since.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1526119/000110465926115880/"
+  },
+  "TRXB|2026-10-08": {
+   "d": "IPO, then positive Ph1a TRB-061 (TNFR2 agonist) results in its Q3 report (Nov 13); volatile on low float.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2139097/000119312526460588/"
+  },
+  "RNA|2026-10-08": {
+   "d": "PIPE to fund the first PRKAG2 trial (dosed Oct 27); no efficacy data since, so holders sold into the new supply.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2093101/000119312526432949/"
+  },
+  "RTSN|2026-10-08": {
+   "d": "Small IPO with no data since and $13M cash; down on funding risk, with no company news found behind its ±20% days.",
+   "src": null
+  },
+  "PCVX|2026-10-06": {
+   "d": "Raised the day after positive VAX-31 adult Ph3 OPUS-1 (+30%); fell 23% on Dec 1 when infant Ph2 data looked weaker against the incumbent.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1649094/000119312526482980/"
+  },
+  "SYRE|2026-10-02": {
+   "d": "Up on SPY001 open-label UC data being re-rated through the autumn; no new company data since the raise (next: SKYLINE Part B, Q3 2027).",
+   "src": null
+  },
+  "IMMX|2026-09-29": {
+   "d": "Raised on an 89% complete-response update in AL amyloidosis; the data were known, the new supply was not absorbed.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1873835/000149315226044761/"
+  },
+  "ADRX|2026-09-25": {
+   "d": "IPO with no data since (HAE Ph3 topline YE2027); trades with the sector and HAE peers, no company news behind the moves.",
+   "src": null
+  },
+  "ETRA|2026-09-17": {
+   "d": "IPO with no data since; drifted lower as the HLH registrational trial runs to 2H 2027. No company news found.",
+   "src": null
+  },
+  "YARW|2026-09-10": {
+   "d": "Runway raise; fell 22% Nov 4 and 20% Nov 16 with no company filing, as anti-TSHR peers' Graves' data reset expectations.",
+   "src": null
+  },
+  "AMLX|2026-08-19": {
+   "d": "Raised on positive Ph3 LUCIDITY (avexitide, post-bariatric hypoglycemia); the win was priced in at the raise and the stock drifted.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1658551/000119312526354793/"
+  },
+  "VOGX|2026-08-11": {
+   "d": "Small IPO at the top of the range; +25% and +23% days in its first fortnight on IPO demand, no new data since.",
+   "src": null
+  },
+  "LTGO|2026-08-06": {
+   "d": "IPO, then a slide as Vertex's Journavx set the Nav1.8 bar; Ph3 bunionectomy start (Q3 report) did not change that.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2056611/000119312526448537/"
+  },
+  "BLSM|2026-08-06": {
+   "d": "IPO; +18% on Sep 16 SOLARA EGFR data, then −18% Dec 7 on senior leadership changes.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1839970/000119312526488908/"
+  },
+  "TARS|2026-08-06": {
+   "d": "Xdemvy sales beat and raised guidance (Q2 report), then record Q3 sales; a commercial re-rating, not trial data.",
+   "src": "https://biospace.com/press-releases/tarsus-reports-third-quarter-2026-financial-results"
+  },
+  "BRVE|2026-08-05": {
+   "d": "IPO, then the HCM myosin inhibitor's Ph3 LIONHEART start and 52-week Ph2 extension data at AHA (Nov 6) kept buyers.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2131524/000162828026071586/"
+  },
+  "ATTO|2026-08-04": {
+   "d": "IPO; positive Ph1b itch data (82% vs 22%, Q3 report) offset by a crowded IL-31 field; flat.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2058707/000119312526453592/"
+  },
+  "APMD|2026-07-30": {
+   "d": "IPO, then FDA accepted the AD109 sleep-apnea NDA (PDUFA Feb 28 2027); modest gain into the decision.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1745648/000119312526385355/"
+  },
+  "INO|2026-07-29": {
+   "d": "FDA accelerated approval of VOCERYQ (INO-3107, RRP) on Nov 2: +217% that day.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1055726/000119312526442648/"
+  },
+  "MNKD|2026-07-24": {
+   "d": "PIPE for runway; +16% Sep 30 with no company filing. Afrezza and FUROSCIX sales drove the drift.",
+   "src": null
+  },
+  "SCTX|2026-07-24": {
+   "d": "IPO; started the first-in-human PCSK9 epigenetic-silencing trial (Q2 report), no data yet; drifted with gene-editing peers.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1853921/000119312526380184/"
+  },
+  "ANRO|2026-07-13": {
+   "d": "Runway raise; +12% days in Aug and Nov with no company filing, as Ph3 planning for ALTO-207 (TRD) firmed up.",
+   "src": null
+  },
+  "ERAS|2026-07-13": {
+   "d": "Raised $550M on updated ERAS-0015 data (pan-RAS glue) and held it; Fast Track in pancreatic cancer (Nov 12). The Nov 20 69% response-rate data came after.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526344584/"
+  },
+  "PYXS|2026-07-02": {
+   "d": "PIPE ahead of MICVO head-and-neck updates; positive Sep 9 data did not hold (−26% Aug 11, −20% Sep 30).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1782223/000119312526385901/"
+  },
+  "NGNE|2026-06-30": {
+   "d": "Raised on positive long-term NGN-401 Rett data; drifted down as Taysha's competing Rett program reached pivotal.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1404644/000140464426000046/"
+  },
+  "NVCT|2026-06-29": {
+   "d": "Raised after in-licensing two complement assets from Haisco; −36% on the pricing day as buyers balked at the deal.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926076624/"
+  },
+  "TSHA|2026-06-24": {
+   "d": "Raised on completed pivotal REVEAL dosing and Part A Rett data; sold off as investors waited for pivotal results.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1806310/000119312526276738/"
+  },
+  "KARD|2026-06-17": {
+   "d": "IPO, then a slow slide to the KINSHIP Ph2b readout (2Q27); Nov 6 enrollment news (+9%) helped little.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2123613/000119312526451836/"
+  },
+  "STTK|2026-06-10": {
+   "d": "Raised on SL-325 Ph1 results (low immunogenicity); +17% two days later, then flat with no data since.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1680367/000119312526263831/"
+  },
+  "TNGX|2026-06-09": {
+   "d": "Raised on a 92% response rate with daraxonrasib in pancreatic cancer; −15% Oct 23 when fuller data cooled the story.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819133/000119312526429423/"
+  },
+  "PBLS|2026-06-09": {
+   "d": "IPO, then updated zolucatetide (β-catenin) desmoid data at ESMO (Q3 report): first-in-class activity held the gain.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1657677/000119312526456892/"
+  },
+  "IDYA|2026-06-08": {
+   "d": "Flat: ESMO uveal-melanoma data confirmed the story, already in the price.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1676725/000119312526444225/"
+  },
+  "ELOX|2026-06-08": {
+   "d": "+34% on Jul 31 around Q2 results, as the Ph2b EXACT Alport trial was set to start; first patients dosed later. No efficacy data yet.",
+   "src": null
+  },
+  "JBIO|2026-06-03": {
+   "d": "Raised on JADE101 (anti-APRIL) Ph1 interim data; Ph3 registrational start in IgAN (Q3 report) carried it.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1798749/000119312526249763/"
+  },
+  "QTTB|2026-05-27": {
+   "d": "Positive 36-week bempikibart alopecia data on Jul 13: +93% that day.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526301520/"
+  },
+  "IMMX|2026-05-21": {
+   "d": "Raised on a 95% complete-response interim in AL amyloidosis; the data were priced at the raise.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1873835/000149315226024872/"
+  },
+  "ASMB|2026-05-21": {
+   "d": "Raised on herpes-program progress and a liver-disease expansion; no pivotal data since, drifted.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1426800/000119312526235469/"
+  },
+  "ARTV|2026-05-08": {
+   "d": "Discontinued AlloNK (Oct 27, −34%); then a merger with Pinnacle Medicines (Dec 11, +18%).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1817241/000119312526432806/"
+  },
+  "ODTX|2026-05-07": {
+   "d": "IPO; Ph2a OD-001 UC data at UEG (Oct 20) did not impress, −12% on the Q3 report.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1882782/000119312526425684/"
+  },
+  "VRDN|2026-05-06": {
+   "d": "Raised the day after positive elegrobart Ph3 REVEAL-2; FDA approved Lumvoa (veligrotug) in TED on Jun 29.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1590750/000119312526286273/"
+  },
+  "AVTX|2026-05-05": {
+   "d": "Raised on positive Ph2 LOTUS in HS (+31% next day); −38% on Oct 22 with no company filing, as IL-1β competitors' HS data set a higher bar.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1534120/000153412026000028/"
+  },
+  "AURA|2026-05-04": {
+   "d": "Ph3 CoMpass fully enrolled; +14% on the Q3 report (topline on track). Steady de-risking, no data yet.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1501796/000119312526452620/"
+  },
+  "MANE|2026-05-01": {
+   "d": "Raised on positive Ph2/3 '302' hair-loss data for oral minoxidil VDPHL01 (Apr 27, +48%); held the gain since.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1827635/000162828026027629/"
+  },
+  "MANE|2026-04-29": {
+   "d": "Raised on positive Ph2/3 '302' hair-loss data for oral minoxidil VDPHL01 (Apr 27, +48%); held the gain since.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1827635/000162828026027629/"
+  },
+  "MANE|2026-02-03": {
+   "d": "IPO, then positive Ph2/3 '302' hair-loss data for oral minoxidil VDPHL01 (Apr 27, +48%): a 7.5x return from the IPO price.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1827635/000162828026027629/"
+  },
+  "CABA|2026-05-01": {
+   "d": "Rese-cel data kept coming (ASGCT, ACR), then a voluntary pause across the RESET trials (Dec 14): −91% from the offer.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1759138/000119312526495254/"
+  },
+  "COAG|2026-04-30": {
+   "d": "IPO; up on HMB-002 VWD data and the start of a new Ph1 (Q3 report), despite −28% and −16% days.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2114044/000119312526454414/"
+  },
+  "SPTX|2026-04-30": {
+   "d": "IPO; new Ph1 GlyphAllo data (Jun) and Ph2b depression enrollment (Aug); modest gain, no efficacy readout yet.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2042347/000119312526260671/"
+  },
+  "AVLN|2026-04-29": {
+   "d": "IPO, then completed enrollment in the Ph2b MIST trial of inhaled pirfenidone (Jun 17); +15% Dec 14 ahead of data.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1540171/000119312526273405/"
+  },
+  "ORKA|2026-04-28": {
+   "d": "Raised on positive EVERLAST-A week-16 psoriasis data; EVERLAST-B (Oct 26) and week-52 yearly-dosing data (Dec 14) added more.",
+   "src": "https://www.sec.gov/Archives/edgar/data/907654/000121390026129117/"
+  },
+  "CLYM|2026-04-28": {
+   "d": "PIPE ahead of budoprutug data; CLYM116 (APRIL) Ph1 data (Sep, Oct) carried it, −14% on initial pMN Ph2 data (Oct 26).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526430997/"
+  },
+  "NKTR|2026-04-21": {
+   "d": "Raised on 52-week REZPEG alopecia data; −20% Oct 1 on new durability data that disappointed against JAK and OX40 rivals.",
+   "src": "https://www.sec.gov/Archives/edgar/data/906709/000121390026105453/"
+  },
+  "MAZE|2026-04-21": {
+   "d": "Positive Ph2 HORIZON topline for MZE829 in APOL1 kidney disease (Q1 report); +24% on Sep 22.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1842295/000119312526219398/"
+  },
+  "PRLD|2026-04-20": {
+   "d": "Raised on preclinical KAT6A degrader data; early-stage news since (IND, mCALR degrader), no clinical efficacy yet.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1678660/000119312526387232/"
+  },
+  "KLRA|2026-04-16": {
+   "d": "IPO; GLP-1/GIP updates (Q1–Q3 reports) failed to stand out in a crowded obesity field.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2096997/000119312526447232/"
+  },
+  "ALLO|2026-04-14": {
+   "d": "Runway raise ahead of cema-cel 1L LBCL futility data; no data since, −63% on the funding overhang and CAR-T sentiment.",
+   "src": null
+  },
+  "SYRE|2026-04-14": {
+   "d": "Raised on SPY001 SKYLINE Part A UC induction results (best-in-class claim); the gain is that data.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1636282/000162828026024906/"
+  },
+  "SANA|2026-04-10": {
+   "d": "Small raise; SC451 type 1 diabetes trial still not started (Q2, Q3 reports), so holders sold.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1770121/000119312526449791/"
+  },
+  "ZBIO|2026-03-27": {
+   "d": "Up on obexelimab IgG4-RD data (Oct 13); Nov 30 SLE topline and ZB021 oral IL-17 Ph1 data the same day.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1953926/000110465926132850/"
+  },
+  "SLGL|2026-03-23": {
+   "d": "Patidegib Ph3 in Gorlin syndrome positive (Nov 30): +253% that day.",
+   "src": null
+  },
+  "OVID|2026-03-18": {
+   "d": "PIPE alongside new OV329 epilepsy data and an indication expansion; +16% two days later.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1636651/000162828026019045/"
+  },
+  "SABS|2026-03-17": {
+   "d": "Runway raise; more SAB-142 T1D Ph1 data (Apr), a grant (Jul) and Fast Track (Oct) did not offset the dilution.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1833214/000119312526419769/"
+  },
+  "DNTH|2026-03-10": {
+   "d": "Raised after a go decision for the Ph3 CIDP trial; positive Ph2 MMN data (Dec 9, +19%).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1690585/000169058526000051/"
+  },
+  "KRRO|2026-03-09": {
+   "d": "PIPE led by Venrock; flat. KRRO-121 dosed its first cohort (Oct) and KRRO-111 AATD preclinical data (+30% Oct 22).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526428306/"
+  },
+  "RLMD|2026-03-09": {
+   "d": "PIPE on 12-month Ph2 NDV-01 bladder-cancer data; −16% and −13% days in Nov with no company filing.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1553643/000121390026024918/"
+  },
+  "SLDB|2026-03-06": {
+   "d": "PIPE for SGT-003 (DMD gene therapy); +16% three days later, then flat into the FDA accelerated-approval meeting.",
+   "src": null
+  },
+  "GENB|2026-02-26": {
+   "d": "IPO; Ph3 asthma trials enrolling, −20% Aug 26 when its long-acting anti-TSLP data looked less differentiated.",
+   "src": "https://www.sec.gov/Archives/edgar/data/2100782/000119312526365556/"
+  },
+  "VIR|2026-02-25": {
+   "d": "Raised after the Astellas collaboration; Ph3 hepatitis delta topline in the Q3 report, then −17% on a new offering (Nov 13).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1706431/000119312526461412/"
+  },
+  "PVLA|2026-02-25": {
+   "d": "Raised the day after positive Ph3 SELVA; FDA priority review of the QTORIN rapamycin NDA (Oct 28).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526435113/"
+  },
+  "CADL|2026-02-19": {
+   "d": "Royalty funding and a raise for launch prep; −61% on Nov 30 when FDA minutes called the planned CAN-2409 BLA insufficient (missing biopsies).",
+   "src": "https://www.fiercebiotech.com/biotech/fda-dims-candels-hopes-prostate-cancer-drug-approval-sinking-stock"
+  },
+  "OKYO|2026-02-12": {
+   "d": "Small raise; −19% the next day, then up in Nov–Dec with no company filing found.",
+   "src": null
+  },
+  "NKTR|2026-02-11": {
+   "d": "Raised on REZPEG maintenance data in eczema; −20% Oct 1 on durability data that disappointed.",
+   "src": "https://www.sec.gov/Archives/edgar/data/906709/000121390026105453/"
+  },
+  "DMRA|2026-02-10": {
+   "d": "Raised as Galecto became Damora (mutant-CALR antibody DMR-001); +39% and +26% days on Incyte's validation of the target, no human data yet.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1800315/000119312526099404/"
+  },
+  "EIKN|2026-02-04": {
+   "d": "IPO, then −24% Oct 26 on updated EIK1001 lung-cancer data at ESMO.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1861123/000119312526430860/"
+  },
+  "LXRX|2026-02-02": {
+   "d": "Raised with a $100M Hercules loan to follow; SONATA-HCM Ph3 news in the Q3 report (+16%) and +18% May 8.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1062822/000106282226000124/"
+  },
+  "LXRX|2026-01-30": {
+   "d": "Raised with a $100M Hercules loan to follow; SONATA-HCM Ph3 news in the Q3 report (+16%) and +18% May 8.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1062822/000106282226000124/"
+  },
+  "PCVX|2026-01-29": {
+   "d": "Runway raise before OPUS-1; +30% on positive adult Ph3 (Oct 5), then −23% on infant data (Dec 1), net flat.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1649094/000119312526413168/"
+  },
+  "ERAS|2026-01-21": {
+   "d": "ERAS-0015 pan-RAS data in RAS-mutant solid tumors re-rated it, despite a −47% day on Apr 28; Fast Track in pancreatic cancer (Nov).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526344584/"
+  },
+  "BIOA|2026-01-21": {
+   "d": "Raised on an NLRP3 indication expansion; −61% on Jul 31 with no company filing (competitor and safety worries).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1709941/000119312526016046/"
+  },
+  "CRVS|2026-01-21": {
+   "d": "Raised on positive soquelitinib AD cohort-4 data (+13% next day); drifted, −13% May 14.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1626971/000110465926005035/"
+  },
+  "OCGN|2026-01-20": {
+   "d": "Small raise after OCU410 GA data; convertible notes (May) and licensing deals since, −46% overall.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1372299/000110465926061241/"
+  },
+  "AKTS|2026-01-08": {
+   "d": "IPO; INDs and new Ph1b starts (Mar–Nov), no efficacy data yet (due 1Q27).",
+   "src": "https://www.sec.gov/Archives/edgar/data/2035832/000119312526457045/"
+  },
+  "IPSC|2026-01-08": {
+   "d": "PIPE for CNTY-813 (T1D cell therapy); preclinical data and a CD19 program in the clinic (Dec 1, +16%).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1850119/000110465926133096/"
+  },
+  "GLUE|2026-01-08": {
+   "d": "Raised on MRT-8102 CRP data; −24% Jul 31 with no company filing despite positive GFORCE-1 results (Oct 1).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1826457/000119312526409833/"
+  },
+  "ALMS|2026-01-07": {
+   "d": "Raised on Ph3 psoriasis data; −57% on Sep 1 when the lupus Ph2b failed. NDA filed Dec 9.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926104145/"
+  },
+  "PHAT|2026-01-07": {
+   "d": "Raised for the Voquezna launch; −25% Jul 30 when Q2 sales missed. Positive EoE Ph2 (Nov 30) helped only partly.",
+   "src": "https://www.marketbeat.com/instant-alerts/phathom-pharmaceuticals-nasdaqphat-shares-gap-down-on-disappointing-earnings-2026-07-30/"
+  },
+  "PRAX|2026-01-06": {
+   "d": "Raised after strong ulixacaltamide essential-tremor Ph3 data; two NDAs with PDUFAs Dec 27 2026 and Jan 29 2027.",
+   "src": "https://www.fiercebiotech.com/biotech/praxis-bounces-back-shaky-ground-phase-3-win-essential-tremors-sending-stocks-soaring"
+  },
+  "GNLX|2026-01-06": {
+   "d": "Small raise after Olvi-Vec lung data; −35% Dec 8 with no clear filing, partly regained the next day.",
+   "src": null
+  },
+  "RANI|2026-12-10": {
+   "d": "Raised alongside an Innovent deal: a RaniPill license for picankibart plus an option on up to eight programs (up to $1.44B in milestones).",
+   "src": "https://finviz.com/news/432375/rani-therapeutics-announces-exclusive-license-agreement-with-innovent-biologics-for-ranipill-delivery-of-picankibart-and-concurrent-innovent-option-to-license-the-ranipill-technology-for-up-to-eight-programs"
+  },
+  "PROK|2026-12-09": {
+   "d": "No new data: funding to finish the Phase 3 PROACT 1 trial of rilparencel and build commercial manufacturing, priced at $1.18.",
+   "src": "https://finviz.com/news/432048/prokidney-announces-pricing-of-105-million-underwritten-public-offering-of-class-a-common-stock-and-concurrent-registered-direct-offering"
+  },
+  "ANTX|2026-12-01": {
+   "d": "No new data: its second raise of 2026, a cushion ahead of epetraborole readouts with runway already into 2029.",
+   "src": "https://dealroom.co/news/177968-an2-therapeutics-raises-40m-in-second-equity-sale-of-2026/"
+  },
+  "CBIO|2026-12-02": {
+   "d": "Sold into a +23% day: Summit's HARMONi-3 data (Nov 30) lifted the PD-1×VEGF class that Crescent's CR-001 belongs to.",
+   "src": "https://www.rttnews.com/3719994/crescent-biopharma-prices-250-million-public-share-offering-stock-down.aspx"
+  },
+  "GOSS|2026-12-08": {
+   "d": "Second close of an earlier PIPE, triggered by FDA acceptance of the seralutinib PAH NDA (Nov 30; PDUFA Sep 17 2027).",
+   "src": "https://www.sec.gov/Archives/edgar/data/1728117/000172811726000129/"
+  },
+  "TLWR|2026-12-14": {
+   "d": "Went public by merging with the JATT II SPAC, with a $225M PIPE to fund its dual-pathway atopic dermatitis bispecific.",
+   "src": "https://www.davispolk.com/experience/talawar-therapeutics-225-million-pipe-financing-and-de-spac-transaction-december-2026"
+  },
+  "DMAC|2026-11-23": {
+   "d": "Funding for DM199 in preeclampsia, with a top-five pharma in the book; the next day it reported interim preeclampsia cohort data.",
+   "src": "https://www.morningstar.com/news/business-wire/20261123104006/diamedica-announces-pricing-of-86-million-dollar-underwritten-offering-of-common-shares"
+  }
+ }
+}

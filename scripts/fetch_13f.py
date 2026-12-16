@@ -62,7 +62,7 @@ def parse_info(xml):
 
 done = 0
 for name in SPEC:
-    if name not in CIK:
+    if not CIK.get(name):   # Dec 14 2026: also retry names saved without a CIK (fresh cache seeded from data/13f.json big_funds)
         CIK[name] = find_cik(name); json.dump(CIK, open(cikf, "w"), indent=0)
     cik = CIK[name]
     if not cik: print("no CIK:", name); continue

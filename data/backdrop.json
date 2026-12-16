@@ -3,9 +3,9 @@
  "written": "2026-11-25",
  "how": "Written by hand each quarter (see RUNBOOK, 'Next-quarter backdrop'). Start from the evidence: XBI and sub-sector moves this quarter, rates, financing and M&A data, our net-supply read, the catalyst calendar, and policy news. Then make one call per What-worked dimension: the group to favour, the group to avoid, and why in one or two sentences. The dashboard shows each group's 2025-26 record next to the call; a call may go against the record if the backdrop has changed, but it must say why.",
  "backdrop": [
-  "Biotech gave back ground this quarter: XBI hit a five-year high (~$170) in August, closed Q3 near $158 and is about $140 now. In Q3 clinical-stage names fell 11% while commercial-stage names rose 4.5%, so the market has been paying for revenue over risk.",
+  "Biotech has gone sideways this quarter: XBI hit a five-year high (~$170) in August, closed Q3 near $158, dipped to about $140 in November and is about $156 on Dec 14 (-1% quarter to date, -5% in the past week). In Q3 clinical-stage names fell 11% while commercial-stage names rose 4.5%, so the market has been paying for revenue over risk.",
   "The Fed raised rates 25bp in September and the market expects more; higher rates hurt long-duration, cash-burning small caps most.",
-  "M&A is still the main source of liquidity: $39B of deals in Q3 and 40 deals over $1B this year, a record; public takeovers handed shareholders an estimated $17B of cash in Q3. Since 1Q25 cash back from takeovers has exceeded new equity raised every quarter.",
+  "M&A is still the main source of liquidity: $39B of deals in Q3 and 40 deals over $1B this year, a record; Sanofi agreed on Nov 24 to buy Insmed for $41.0B in cash, the largest biotech takeout of 2026. Public takeovers handed shareholders an estimated $17B of cash in Q3, and since 1Q25 cash back from takeovers has exceeded new equity raised every quarter.",
   "Supply is rising: 49 companies have gone public this year (IPOs, reverse mergers, SPACs) and follow-ons stay heavy around data, so investors are asked to fund more names.",
   "January brings the J.P. Morgan conference, year-start guidance and a dense first-quarter readout calendar; historically deals and catalysts cluster early in the year."
  ],
@@ -60,5 +60,6 @@
    "u": ""
   }
  ],
- "test_note": "Nov 25 2026: What worked now tests each group (average gap, t-stat, pooled regression). Only three hold up: Preclinical/Ph1, cell therapy and late entrants all lag. Favour calls rest on the backdrop, not on statistically proven records."
+ "test_note": "Nov 25 2026: What worked now tests each group (average gap, t-stat, pooled regression). Only three hold up: Preclinical/Ph1, cell therapy and late entrants all lag. Favour calls rest on the backdrop, not on statistically proven records.",
+ "checked": "2026-12-14: monthly check. XBI recovered from ~$140 to ~$156 and Sanofi/Insmed ($41.0B) adds takeover cash, which supports the existing calls ($1-5B over micro caps, late stage over early); a fatal ICANS case paused Cabaletta's autologous CD19 CAR-T trials (Dec 14), which supports the cell-therapy avoid call. No call changed."
 }

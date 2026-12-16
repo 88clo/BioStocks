@@ -28,12 +28,13 @@ if "--digest" not in sys.argv:
     run("scripts/fetch_shortint.py", t=1200)  # short interest (stockanalysis.com), Nov 27 2026
     run("scripts/trade_info.py", t=3600); run("scripts/fetch_13dg.py", t=3600); run("scripts/price_check.py", t=1800)
     run("scripts/overhang.py", t=3600)
-    run("scripts/deal_history.py", t=3600); run("scripts/deal_runup.py"); run("scripts/deal_news.py"); run("scripts/ecm_ledger.py"); run("scripts/betas.py"); run("scripts/alpha.py")  # post-deal base rates and betas to XBI (Nov 27 2026)
+    run("scripts/deal_history.py", t=3600); run("scripts/deal_runup.py"); run("scripts/deal_news.py"); run("scripts/ecm_universe.py", t=3600); run("scripts/deal_drivers_auto.py", t=3600)  # every biotech deal + what drove it (Dec 15 2026)
+    run("scripts/ecm_ledger.py"); run("scripts/betas.py"); run("scripts/alpha.py")  # post-deal base rates and betas to XBI (Nov 27 2026)
     run("scripts/build.py", "--no-audit")
     run("scripts/stale_scan.py", t=3600); run("scripts/build.py", "--no-audit")
-    run("scripts/mark_book.py"); ok, rb = run("scripts/rebalance_book.py"); run("scripts/mark_book.py"); run("scripts/book_history.py")
+    run("scripts/mark_book.py"); ok, rb = run("scripts/rebalance_book.py"); run("scripts/mark_book.py"); run("scripts/book_history.py"); run("scripts/monthly_review.py")  # Monthly review page (Dec 15 2026)
     run("scripts/thesis_watch.py"); run("scripts/snapshot_expect.py"); run("scripts/postmortem.py"); run("scripts/calibrate.py")
-    run("scripts/backtest_calls.py"); run("scripts/backtest_model.py"); run("scripts/explain_moves.py", t=3600)
+    run("scripts/backtest_calls.py"); run("scripts/backtest_model.py"); run("scripts/explain_moves.py", t=3600); run("scripts/explain_recent.py", t=1800)  # Today › what moved: why, signal vs noise (Dec 15 2026)
     run("scripts/build.py")
 # ---- digest
 D = {r["ticker"]: r for r in json.load(open(root / "data/data.json"))}
@@ -60,12 +61,14 @@ L += ["**Post-mortems graded this week:** " + ("; ".join(f"{e['t']} ({e['lab']})
 ch = [(t, D_before.get(t), r.get("call")) for t, r in D.items() if D_before.get(t) and r.get("call") and D_before.get(t) != r.get("call")]
 L += ["**Call changes:** " + (", ".join(f"{t} {a}→{b}" for t, a, b in ch[:25]) + (f" (+{len(ch)-25} more)" if len(ch) > 25 else "") if ch else "none"), ""]
 news = [x for x in (K8.get("rows") or K8.get("filings") or []) if isinstance(x, dict) and x.get("t") in book]
-if news: L += ["**8-Ks for book names:** " + "; ".join(f"{x.get('t')} {x.get('date','')}: {str(x.get('title') or x.get('headline') or '')[:90]}" for x in news[:10]), ""]
+if news: L += ["**8-Ks for book names:** " + "; ".join(f"{x.get('t')} {x.get('date','')}: {str(x.get('plain') or x.get('title') or x.get('headline') or '')[:90]}" for x in news[:10]), ""]
 OV = json.load(open(root / "data/overhang.json"))["rows"]
 raises = [(t, o["last_raise"]) for t, o in OV.items() if o.get("last_raise") and o["last_raise"]["date"] >= (dt.date.today() - dt.timedelta(days=8)).isoformat()]
 if raises: L += ["**New raises this week:** " + "; ".join(f"{t} {('$%.0fM' % (lr['amt']/1e6)) if lr.get('amt') else ''} {lr['date']}" + (f" at {lr['disc']*100:+.0f}%" if lr.get('disc') is not None else "") for t, lr in raises[:15]), ""]
 ST = json.load(open(root / "data/stale-flags.json")).get("flags", {}) if (root / "data/stale-flags.json").exists() else {}
-L += ["**Possibly stale inputs (held out of the book until updated):** " + ("; ".join(f"{t} {v[0]['date']} {v[0]['what']}: {v[0]['headline'][:80]}" for t, v in ST.items()) if ST else "none"), ""]
+# Dec 14 2026 (the IMUX miss): stale inputs go to the top of the digest, every event listed. A flagged name is out of the
+# Top-20 book, but its call, score and card still show the old thesis until someone updates the inputs and sets inputs_reviewed.
+L[2:2] = ["**Inputs to review first (held out of the book until updated):** " + ("; ".join(f"{t} " + ", ".join(f"{x['date']} {x['what']}" for x in v) + f" ({v[0]['headline'][:70]})" for t, v in ST.items()) if ST else "none"), ""]
 PCK = json.load(open(root / "data/price-check.json")).get("rows", []) if (root / "data/price-check.json").exists() else []
 pf = [o for o in PCK if o.get("flag")]
 if pf: L += ["**Price-data flags:** " + "; ".join(f"{o['t']}: {o['flag'][:70]}" for o in pf[:10]), ""]

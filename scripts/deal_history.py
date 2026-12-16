@@ -116,6 +116,9 @@ def main():
             price = amt = None
             if pub:
                 tb = re.search(r"(?:Initial )?public offering price(?: per share)?\s*\$\s?([\d.,]+)\s*\$\s?([\d,]{7,}(?:\.\d+)?)", tx, re.I)
+                # Dec 15 2026: with pre-funded warrants the table has three columns (per share, per pre-funded warrant, total);
+                # the two-column pattern missed 80 deals' sizes (RANI, ANTX ...)
+                if not tb: tb = re.search(r"(?:public )?offering price(?: per share)?\s*\$\s?([\d.,]+)\s*\$\s?[\d.,]+\s*\$\s?([\d,]{7,}(?:\.\d+)?)", tx, re.I)
                 if tb: price, amt = float(tb.group(1).replace(",", "")), float(tb.group(2).replace(",", ""))
                 else:
                     m = re.search(r"(?:public offering price|offering price)\s+(?:is|of|per share is|per share of)?\s*\$\s?([\d.]+)\s*per share", tx, re.I)
