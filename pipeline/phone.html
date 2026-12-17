@@ -178,6 +178,13 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
 #phS .o-r{padding:5px 0;font-size:14.5px;line-height:1.4}
 #phS .o-r i{margin-bottom:1px}
 #phS.one .full{margin-top:14px}
+
+#phS .o-gl{margin-top:14px;border-top:2px solid var(--text,#1c2530);padding-top:6px}
+#phS .o-glh{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:2px 0 2px}
+#phS .o-g{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line,#eef1f4)}
+#phS .o-g i{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dim,#6b7682)}
+#phS .o-g span{font-size:14.5px;line-height:1.38}
+#phS .o-sec summary{font-weight:600;color:var(--dim,#4b5563)}
 </style>
 <script>
 (function(){
@@ -227,6 +234,8 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
   function chips(){var F=[['all','All'],['l','Longs'],['s','Shorts'],['h','Held'],['c','Catalyst ≤30d']],S=[['r3','3M return'],['er','Our upside'],['mc','Cap']];
     return F.map(function(f){return '<button class="ph-c'+(ST.f===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'<span class="ph-sep"></span>'+S.map(function(s){return '<button class="ph-c so'+(ST.s===s[0]?' on':'')+'" data-s="'+s[0]+'">↓ '+s[1]+'</button>';}).join('');}
   function draw(){var el=document.getElementById('ph');if(!el)return;el.querySelector('.ph-ch').innerHTML=chips();el.querySelector('.ph-list').innerHTML=list();}
+  // no ellipsis survives into the phone card: a "…" left in the source data (a truncated note) is dropped, never shown
+  function noEll(root){if(!root)return;var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,L=[];while((n=tw.nextNode()))if(/…|\.\.\./.test(n.nodeValue))L.push(n);L.forEach(function(n){n.nodeValue=n.nodeValue.replace(/\s*(…|\.\.\.)\s*(?=[)\]])/g,'').replace(/\s*(…|\.\.\.)\s*$/,'').replace(/^\s*(…|\.\.\.)\s*/,'').replace(/\s*(…|\.\.\.)\s*/g,' ');});}
   // Dec 17 2026 (PM review): the whole story on one screen with no taps; the seven-section detail sits behind "Full card"
   function sheet(t){var b=window.BRF,i=b.IDX[t];if(i==null)return;var r=b.DA[i],O=null;try{O=window.c3one?c3one(r):null;}catch(e){console.log('phone one',e);}if(!O){detail(t);return;}
     var sd=side(r.call),S=document.getElementById('phS');
@@ -234,9 +243,10 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
       '<div class="o-v '+(sd||'n')+'">'+O.call+(O.er!=null?'<span class="o-er '+O.erc+'">'+pct(O.er)+'</span><span class="o-s">expected<br>return</span>':'')+'</div>'+
       '<div class="o-tl">'+O.tiles.map(function(x){return '<div><i>'+esc(x[0])+'</i><b>'+x[1]+'</b>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</div>';}).join('')+'</div>'+
       '<div class="o-st">'+O.story.filter(function(x){return x[1];}).map(function(x){return '<div><i>'+esc(x[0])+'</i><span>'+esc(x[1])+'</span></div>';}).join('')+'<div class="o-trd"><i>Trade</i><span>'+O.trade+'</span></div></div>'+
-      '<div class="o-sec">'+O.secs.filter(function(x){return x[1];}).map(function(x,j){return '<details'+(j===0?' open':'')+'><summary>'+esc(x[0])+'</summary><div class="o-bd">'+x[1]+'</div></details>';}).join('')+'</div>'+
+      (O.glance&&O.glance.length?'<div class="o-gl"><div class="o-glh">At a glance</div>'+O.glance.map(function(x){return '<div class="o-g"><i>'+esc(x[0])+'</i><span>'+x[1]+'</span></div>';}).join('')+'</div>':'')+
+      '<div class="o-sec">'+O.secs.filter(function(x){return x[1];}).map(function(x,j){return '<details><summary>'+esc(x[0])+'</summary><div class="o-bd">'+x[1]+'</div></details>';}).join('')+'</div>'+
       '<button class="full">Full card</button>';
-    S.querySelector('.sh').innerHTML=h;S.classList.add('open','one');S.querySelector('.sh').scrollTop=0;S.dataset.t=t;S.querySelector('.x').onclick=close;S.querySelector('.bg').onclick=close;
+    S.querySelector('.sh').innerHTML=h;noEll(S.querySelector('.sh'));S.classList.add('open','one');S.querySelector('.sh').scrollTop=0;S.dataset.t=t;S.querySelector('.x').onclick=close;S.querySelector('.bg').onclick=close;
     S.querySelector('.full').onclick=function(){detail(t);};}
   function detail(t){var b=window.BRF,i=b.IDX[t];if(i==null)return;var r=b.DA[i],c=null;try{c=window.cardV2?cardV2(r):null;}catch(e){console.log(e);}
     var sd=side(r.call),S=document.getElementById('phS');
@@ -247,7 +257,7 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
     var meta=[r.ta,r.mc?b.M(r.mc):'',r.stage,typeof r.r3m==='number'?'3M '+pct(r.r3m):''].filter(Boolean).map(esc).join(' · ');
     S.querySelector('.sh').innerHTML='<div class="grab"></div><div class="hd"><div><b>'+esc(r.ticker)+'</b><small>'+esc(r.nick||r.name||'')+'</small></div><button class="x" aria-label="Close">×</button></div><div class="meta">'+meta+'</div>'+
       sections(r,Q&&Q.k)+'<button class="full">Back to summary</button>';
-    var PC=S.querySelector('.pc');if(PC){stack(PC);PC.querySelectorAll(':scope > details > .bd').forEach(function(bd){trim(bd,6);});}S.querySelectorAll('.pc .tk').forEach(function(a){a.addEventListener('click',function(e){var tt=(a.dataset.tk||a.textContent||'').trim();if(b.IDX[tt]!=null&&tt!==t){e.preventDefault();e.stopPropagation();sheet(tt);S.querySelector('.sh').scrollTop=0;}},true);});
+    noEll(S.querySelector('.sh'));var PC=S.querySelector('.pc');if(PC){stack(PC);PC.querySelectorAll(':scope > details > .bd').forEach(function(bd){trim(bd,6);});}S.querySelectorAll('.pc .tk').forEach(function(a){a.addEventListener('click',function(e){var tt=(a.dataset.tk||a.textContent||'').trim();if(b.IDX[tt]!=null&&tt!==t){e.preventDefault();e.stopPropagation();sheet(tt);S.querySelector('.sh').scrollTop=0;}},true);});
     S.classList.add('open');S.querySelector('.sh').scrollTop=0;S.dataset.t=t;S.querySelector('.x').onclick=close;S.querySelector('.bg').onclick=close;
     S.classList.remove('one');S.querySelector('.full').onclick=function(){sheet(t);};}
   // tables reflow into stacked label/value rows: the first column is the row title, long text cells take the full width
