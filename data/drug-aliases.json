@@ -1,0 +1,5 @@
+{"about":"Pipeline programs that are the lead drug under another name (code name, INN or brand). Each entry: ticker -> names to fold into the lead row on the company card. Curated Dec 16 2026 from a scan of pipeline_assets_view.json; add here when a lead shows up twice.",
+ "MLYS":["MLS-101"],"STOK":["zorevunersen"],"KZIA":["Paxalisib"],"RLAY":["Zovegalisib"],"ALMS":["ESK-001"],"GPCR":["GSBR-1290"],"VCRE":["Buloxibutid"],
+ "KRYS":["VYJUVEK (beremagene geperpavec)","Open Label Topical Beremagene Geperpavec…"],"AUPH":["LUPKYNIS"],"MDGL":["Rezdiffra"],"QURE":["AMT-130"],"RCKT":["RP-A501"],
+ "FDMT":["4D-150"],"HURA":["IFx-2.0"],"TYRA":["TYRA-300"],"LEGN":["Carvykti (cilta-cel)"],"TLSA":["Intranasal Foralumab Solution"],"AQST":["Anaphylm (dibutepinephrine) sublingual film"],
+ "PEPG":["PGN-EDODM1 for infusion"],"NAMS":["Obicetrapib monotherapy"]}
