@@ -548,7 +548,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     if(need)add(75,'<b>Must raise before the event</b> — '+(rq<1?'under a quarter':Math.round(rq)+' qtrs')+' of cash','Cash');
     else if(cash&&mc&&cash/mc>=.4&&!(s&&s.shell))add(30+cash/mc*40,'<b>'+M(cash)+' = '+pc0(Math.min(9.99,cash/mc))+' of cap</b>'+(rq!=null?' — funded '+(rq>=12?'3y+':Math.round(rq)+' qtrs'):''),'Cash');
     if(s&&s.shell&&s.EV!=null)add(70,'<b>Our value '+M(s.EVo!=null?s.EVo:s.EV)+' vs '+M(mc)+' cap</b> — a cash shell','Value');
-    var wr='';(function(){var tc=String(r.th_cat||'').replace(/<[^>]+>/g,''),m=tc.match(/(?:we are wrong if|wrong if)\s*(.+)$/i)||tc.match(/would (cover|exit|sell|add|buy)( [^.;]{0,20})? if\s*(.+)$/i);if(m)wr=m.length>3?m[1]+' if '+m[3]:m[1];else if(r.hf_wrong)wr=String(r.hf_wrong);})();
+    var wr=wrongIf(r);
     if(wr&&pos)add(50,'<b>'+E((function(x){x=cut1(x.replace(/^(cover|exit|sell|add|buy) if /i,''),60);return x.charAt(0).toUpperCase()+x.slice(1);})(wr))+'</b>','Wrong if',wr);
     var risk=String(r.threat||r.sci_risk||'').replace(/<[^>]+>/g,'');if(risk){var rk=cut1(risk,60),m2=rk.match(/^(.{4,48}?)( — |: )(.*)$/);add(35,m2?'<b>'+E(m2[1])+'</b> — '+E(m2[3]):'<b>'+E(rk)+'</b>','Risk',risk);}
     I.sort(function(a,z){return z[0]-a[0];});
@@ -600,7 +600,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
   var PH=false; // true while the phone card builds its sections: adds the deeper blocks (cash and dilution, comparable deals, the trade)
   function XR(id,t){var d=J(id);return d&&d.rows&&d.rows[t]?d.rows[t]:null;}
   function consOf(r){var c=XR('consensus-data',r.ticker);if(c&&c.peak_usd>0)return c;return r.consensus_peak?{peak_usd:r.consensus_peak}:null;}
-  function consTxt(c){var E=B().E,M=B().M;return 'consensus <b>'+M(c.peak_usd)+'</b>'+(c.source||c.year?' <span class="v3-dim">('+[c.source,c.year?'peak '+c.year:''].filter(Boolean).map(E).join(', ')+')</span>':'')+(c.url?' <a href="'+E(c.url)+'" target="_blank" rel="noopener">↗</a>':'');}
+  function consTxt(c){var E=B().E,M=B().M,L=consLab(c);return '<span title="'+E(c.source||'')+'">'+E(L.lab)+' <b>'+M(c.peak_usd)+'</b></span>'+(L.note||c.year?' <span class="v3-dim">('+[L.note,c.year?'peak '+c.year:''].filter(Boolean).map(E).join(', ')+')</span>':'')+(c.url?' <a href="'+E(c.url)+'" target="_blank" rel="noopener">↗</a>':'');}
   function insHtml(r){var I=XR('insiders-data',r.ticker);if(!I)return '';var b=B(),E=b.E,M=b.M,h='',A=(J('insiders-data')||{}).asof;
     h+=c3row('6 months',[I.n_buy_6m?'<b class="v3-pos">bought '+M(I.buy_usd_6m||0)+'</b> ('+I.n_buy_6m+')':'no buys',I.n_sell_6m?'<b class="v3-neg">sold '+M(I.sell_usd_6m||0)+'</b> ('+I.n_sell_6m+')':'no sells'].join(' · ')+(I.plan_share!=null&&I.n_sell_6m?' · '+Math.round(I.plan_share*100)+'% of sales under 10b5-1 plans':''))+
       ((I.buy_usd_12m||I.sell_usd_12m)?c3row('12 months','bought '+M(I.buy_usd_12m||0)+' · sold '+M(I.sell_usd_12m||0)):'');
@@ -613,6 +613,21 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     return '<table class="v3-t c3-t c3-wrap"><tr><th>Trial</th><th>Ph</th><th class="r">n</th><th>Endpoint</th><th>Result vs control</th><th>p</th><th>Safety</th></tr>'+T.slice(0,8).map(function(x){
       return '<tr><td class="nw"><b>'+E(x.trial||'—')+'</b>'+(x.date?sm(fmtD(x.date)):'')+'</td><td class="nw">'+E(x.phase||'—')+'</td><td class="r">'+E(x.n!=null?x.n:'—')+'</td><td>'+E(x.endpoint||'—')+(x.timepoint?' <span class="v3-dim">· '+E(x.timepoint)+'</span>':'')+(x.pop?sm(x.pop):'')+'</td><td><b>'+E(x.result||'—')+'</b>'+(x.control?' vs '+E(x.control):'')+(x.delta?' <span class="v3-dim">(Δ '+E(x.delta)+')</span>':'')+(x.arm?sm(x.arm):'')+'</td><td class="nw">'+E(x.p||'—')+(x.ci?sm(x.ci):'')+'</td><td>'+E(x.safety||'—')+(x.discontinuation?' <span class="v3-dim">· stopped '+E(x.discontinuation)+'</span>':'')+(x.src?' <a href="'+E(x.src)+'" target="_blank" rel="noopener">↗</a>':'')+'</td></tr>';}).join('')+'</table>';}
   function bearOf(r){var X=XR('bearcases-data',r.ticker);return X&&X.bear&&X.bear.length?X:null;}
+  // what would make us wrong: "we are wrong if …", "would cover/exit/sell if …", or the wrong-clause of the hedge-fund check.
+  // "would add/buy if …" is an upside trigger, not a wrong-if (Dec 17 2026 fix)
+  function wrongIf(r){var tc=txt(r.th_cat),m=tc.match(/(?:we are wrong if|wrong if)\s*(.+)$/i)||tc.match(/would (cover|exit|sell)( [^.;]{0,20})? if\s*(.+)$/i);if(m)return m.length>3?m[3]:m[1];
+    if(!r.hf_wrong)return '';var w=txt(r.hf_wrong),pw=w.split(/;\s*|\.\s+/).filter(function(x){return /(make|prove)s? (me|us) wrong|we are wrong|we're wrong/i.test(x);})[0];
+    if(pw)return pw.replace(/\s*(would|will) (make|prove) (me|us) wrong.*$/i,'').replace(/^.*?(we are|we're) wrong if\s*/i,'');return /\b(would make (this|it) (elite|a buy)|upgrade|add)\b/i.test(w)?'':w;}
+  // bear text written before the latest event is stale: the lead failed or was discontinued, or the inputs were reviewed after it
+  function leadFailed(r){return /\b(failed|discontinued)\b/i.test(String(r.stage||'')+' '+txt(r.call_reason))||/\bFAILED\b/.test(String(r.efficacy||''));}
+  function bearNow(r){var rev=String(r.inputs_reviewed||r.last_verified||''),inp=r.inputs||{},rtd=String((typeof inp==='object'&&inp.date)||r.ol_asof||''),bA=String((J('bearcases-data')||{}).asof||''),F=leadFailed(r);
+    var BC=bearOf(r);if(BC&&(F||(rev&&bA&&rev>bA)))BC=null;var old=F||(rev&&rtd&&rev>rtd);
+    var rt=old?'':txt(r.rt&&r.rt.bear),hb=old?'':txt(r.hf_bear),alt=(function(){var v=txt(r.val_risk),m=v.match(/,? but (.+)$/i);if(m)v=m[1];return v?v.charAt(0).toUpperCase()+v.slice(1):txt(r.call_reason);})();
+    return {bc:BC,rt:rt,hb:hb,stale:!!old,now:old?alt:'',first:(BC&&BC.bear[0])||rt||hb||(old?alt:'')};}
+  // the outside peak figure, named for what it is: an analyst's number, the company's own target, a comparable, or a true consensus
+  function consLab(c){var k=String(c.kind||'consensus'),src=String(c.source||''),firm=src.split(/:|\s\(/)[0].trim();
+    var lab=k==='company'?'company target':k==='comparable'?'comparable run-rate':k==='analyst'?(firm&&firm.length<=22&&!/^analysts?\b/i.test(firm)?firm:'analysts'):'consensus';
+    var nt=String(c.note||'').split(/[;.]\s*/)[0].trim();if(nt.length>30)nt='';return {lab:lab,note:nt?nt.charAt(0).toLowerCase()+nt.slice(1):''};}
   function tabEvidence(r){var b=B(),E=b.E,M=b.M,s=null;try{s=scen(r);}catch(e){}var h='';
     // pipeline: every program, the lead starred first, dormant ones last and muted
     var AS=((J('assets-data')||{}).assets||[]).filter(function(a){return a.t===r.ticker;}).sort(function(a,z){return ((z.ld||0)-(a.ld||0))||((a.dm||0)-(z.dm||0));});
@@ -704,8 +719,8 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     // each answer leads with a straight verdict in bold, then the numbers behind it
     var V=function(t){return '<div class="c3-v">'+t+'</div>';},row=function(lab,h){return h?'<div><span class="c3-qk">'+lab+'</span>'+h+'</div>':'';};
     var pk=r.peak_sales,br=baseRate(r.stage),stg=String(r.stage||'').toLowerCase(),sh=r.price?mc/r.price:null,T=peakTri(r,s);
-    var eff=tx(r.eff_short||r.efficacy).replace(/^[^:]{0,40}:\s*/,'').replace(/\s*\(W\d+\)/g,''),bar=tx(r.bench_short||r.benchmark).replace(/^[^:]{0,40} bar:\s*/i,''),bear=tx(r.hf_bear||(r.rt&&r.rt.bear));
-    var wr='';(function(){var tc=tx(r.th_cat),m=tc.match(/(?:we are wrong if|wrong if)\s*(.+)$/i)||tc.match(/would (cover|exit|sell|add|buy)( [^.;]{0,20})? if\s*(.+)$/i);if(m)wr=m.length>3?m[3]:m[1];else if(r.hf_wrong)wr=tx(r.hf_wrong);})();
+    var eff=tx(r.eff_short||r.efficacy).replace(/^[^:]{0,40}:\s*/,'').replace(/\s*\(W\d+\)/g,''),bar=tx(r.bench_short||r.benchmark).replace(/^[^:]{0,40} bar:\s*/i,''),bear=(function(){var BN=bearNow(r);return BN.stale?BN.now:tx(r.hf_bear||(r.rt&&r.rt.bear));})();
+    var wr=wrongIf(r);
     var PT=(J('price-targets-baked')||{})[r.ticker];
     // a. variant view
     var pr=pi!=null?Math.max(0,Math.min(.99,pi)):null,gap=pr!=null&&p!=null?p-pr:null,what=br!=null?'a '+stg+' drug':'the launch';
@@ -715,9 +730,9 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     // b. why we are right
     var vb=p==null?'Not an odds call.':br==null?'Launch odds are judged, not a stage base rate'+(wr?'; we are wrong if '+cut1(wr,50):'')+'.':Math.abs(p-br)<=.15?'Yes'+(wr?', unless '+cut1(wr,60):'')+': our '+pc0(p)+' sits at the '+pc0(br)+' base rate for '+stg+' drugs.':p>br?'Only if the data justify '+Math.round((p-br)*100)+' points above the '+pc0(br)+' base rate for '+stg+' drugs.':'We are '+Math.round((br-p)*100)+' points below the '+pc0(br)+' base rate on purpose'+(bear?': '+cut1(bear,50):'')+'.';
     var oth=[];if(SI&&SI.pct_float!=null)oth.push('shorts <b>'+SI.pct_float.toFixed(0)+'%</b> of float'+(SI.dtc!=null?', '+SI.dtc.toFixed(1)+' days to cover':''));if(FL&&FL.net!=null&&Math.abs(FL.net)>=.5)oth.push('specialists '+(FL.net>0?'bought':'sold')+' <b>'+Math.abs(FL.net).toFixed(1)+'%</b> of shares last qtr');
-    q('Why are we right?',V(E(vb))+row('Evidence',E(cut1(eff,80))+(bar?' <span class="v3-dim">· bar: '+E(cut1(bar,60))+'</span>':''))+(function(){var BC=bearOf(r);return BC?row('They worry',E(BC.bear[0]))+(BC.rebut&&BC.rebut[0]?row('Our answer',E(BC.rebut[0])):'')+(BC.flip?row('Flip if',E(BC.flip)):''):row('They worry',bear?E(cut1(bear,90)):'');})()+row('Other side',oth.join(' · ')));
+    q('Why are we right?',V(E(vb))+row('Evidence',E(cut1(eff,80))+(bar?' <span class="v3-dim">· bar: '+E(cut1(bar,60))+'</span>':''))+(function(){var BN=bearNow(r),BC=BN.bc;return BC?row('They worry',E(BC.bear[0]))+(BC.rebut&&BC.rebut[0]?row('Our answer',E(BC.rebut[0])):'')+(BC.flip?row('Flip if',E(BC.flip)):''):row('They worry',BN.stale?(BN.now?E(cut1(BN.now,90)):''):bear?E(cut1(bear,90)):'');})()+row('Other side',oth.join(' · ')));
     // c. peak sales vs every other estimate
-    var C=[];if(T.street)C.push(['the Street',rel(pk,T.street)]);if(T.peerN)C.push(['peers',rel(pk,T.peerMed)]);var CN=consOf(r);if(CN)C.push(['consensus',rel(pk,CN.peak_usd)]);
+    var C=[];if(T.street)C.push(['the Street',rel(pk,T.street)]);if(T.peerN)C.push(['peers',rel(pk,T.peerMed)]);var CN=consOf(r);if(CN)C.push([consLab(CN).lab,rel(pk,CN.peak_usd)]);
     var nIn=C.filter(function(x){return x[1]==='in line';}).length,nUp=C.filter(function(x){return x[1]==='above';}).length,nDn=C.filter(function(x){return x[1]==='below';}).length,nm=function(f){return C.filter(f).map(function(x){return x[0];}).join(' and ');};
     var pv=T.price?rel(pk,T.price):'',vc=!pk?'We have no peak estimate.':!C.length?'Untested: no Street, peer or consensus figure to check against.':nIn===C.length?'Yes — in line with '+nm(function(){return true;})+(pv&&pv!=='in line'?'; only the price disagrees.':'.'):nUp===C.length?'Aggressive — above '+nm(function(){return true;})+'.':nDn===C.length?'Conservative — below '+nm(function(){return true;})+'.':'Mostly — '+[nIn?'in line with '+nm(function(x){return x[1]==='in line';}):'',nUp?'above '+nm(function(x){return x[1]==='above';}):'',nDn?'below '+nm(function(x){return x[1]==='below';}):''].filter(Boolean).join(', ')+'.';
     var np=r.net_price,ip=np&&pk?pk/np:null,K=function(v){return v>=1e6?(v/1e6).toFixed(1)+'M':Math.round(v/1e3)+'K';};
@@ -796,7 +811,8 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var bears=[clean(rt.bear),clean(r.hf_bear),clean(r.hf_risk)].filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,3);
     var bulls=[clean(r.hf_bull),clean(rt.rebut),clean(t3&&t3.miss)].filter(function(x,i,a){return x&&a.indexOf(x)===i&&!/^Market implies ~?\d+%/.test(x);}).slice(0,3);
     var flips=[clean(rt.flip),clean(r.hf_wrong),clean(r.th_cat).replace(/^.*?(wrong if|would cover if|would exit if)\s*/i,'')].filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,3);
-    var BC=bearOf(r);if(BC){bears=BC.bear.map(clean).filter(Boolean).slice(0,4);if(BC.rebut&&BC.rebut.length)bulls=BC.rebut.map(clean).filter(Boolean).slice(0,4);if(BC.flip)flips=[clean(BC.flip)].concat(flips).filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,3);}
+    var BN=bearNow(r),BC=BN.bc;if(BN.stale){bears=[BN.now].filter(Boolean).map(clean);bulls=bulls.filter(function(x){return x!==clean(rt.rebut);});flips=flips.filter(function(x){return x!==clean(rt.flip);});}
+    if(BC){bears=BC.bear.map(clean).filter(Boolean).slice(0,4);if(BC.rebut&&BC.rebut.length)bulls=BC.rebut.map(clean).filter(Boolean).slice(0,4);if(BC.flip)flips=[clean(BC.flip)].concat(flips).filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,3);}
     if(rt.v)h+=c3row('Red team',(rt.v?'<b>'+E({DEMOTE:'demote: lower conviction',KEEP:'keep',PROMOTE:'promote: raise conviction',DROP:'drop the idea'}[rt.v]||String(rt.v).toLowerCase())+'</b>':'')+(rt.conf?' <span class="v3-dim">· confidence '+E(rt.conf)+'</span>':''));
     if(r.hf_verdict)h+=c3row('Hedge-fund check','<b>'+E(String(r.hf_verdict).replace(/_/g,' ').toLowerCase())+'</b>');
     var L=function(t,a,cls){return a.length?c3h(t)+'<ol class="c3-ol '+cls+'">'+a.map(function(x){return '<li>'+E(x.charAt(0).toUpperCase()+x.slice(1))+'</li>';}).join('')+'</ol>':'';};
@@ -850,12 +866,11 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     else{var ef=txt(r.eff_short||r.efficacy).replace(/^[^:]{0,40}:\s*/,'').replace(/\s*\(W\d+\)/g,'');if(ef)why=bnum(E(fit(ef,56)));}
     add(isS?'Why the market is wrong':pos?'Why we\'re right':'Best data',why);
     // what kills it
-    var wr='';(function(){var tc=txt(r.th_cat),m=tc.match(/(?:we are wrong if|wrong if)\s*(.+)$/i)||tc.match(/would (cover|exit|sell)( [^.;]{0,20})? if\s*(.+)$/i);if(m)wr=m.length>3?m[3]:m[1];else if(r.hf_wrong){wr=txt(r.hf_wrong);var pw=wr.split(/;\s*|\.\s+/).filter(function(x){return /(make|prove)s? (me|us) wrong|we are wrong|we're wrong/i.test(x);})[0];if(pw)wr=pw.replace(/\s*(would|will) (make|prove) (me|us) wrong.*$/i,'').replace(/^.*?(we are|we're) wrong if\s*/i,'');}})();
-    var BC=bearOf(r),kill=wr||(BC&&BC.bear[0])||txt(r.rt&&r.rt.bear)||txt(r.hf_bear)||txt(r.threat);if(kill){kill=fit(kill.replace(/^(cover|exit|sell|add|buy) if /i,''),58);kill=kill.charAt(0).toUpperCase()+kill.slice(1);}
+    var wr=wrongIf(r),BN=bearNow(r),BC=BN.bc,kill=(BN.stale?'':wr)||BN.first||txt(r.threat);if(kill){kill=fit(kill.replace(/^(cover|exit|sell|add|buy) if /i,''),58);kill=kill.charAt(0).toUpperCase()+kill.slice(1);}
     add(pos?'What kills it':'Key risk',kill?E(kill):'');
     // peak: ours vs the best outside figure
-    var pk=r.peak_sales,T=peakTri(r,s),CN=consOf(r),cmp=CN?[CN.peak_usd,'consensus']:T.street?[T.street,'Street']:T.peerN?[T.peerMed,'peers']:null,rel=function(a,b2){var x=a/b2;return x>1.2?'above':x<.8?'below':'in line';};
-    if(pk)add('Peak sales',cmp?'<b>'+M(pk)+'</b> ours vs <b>'+M(cmp[0])+'</b> '+cmp[1]+': <b>'+rel(pk,cmp[0])+'</b>':'<b>'+M(pk)+'</b> ours'+(T.price?' · price implies <b>'+M(T.price)+'</b>':''));
+    var pk=r.peak_sales,T=peakTri(r,s),CN=consOf(r),cmp=CN?[CN.peak_usd,(function(){var L=consLab(CN);return L.lab+(L.note?' ('+L.note+')':'');})()]:T.street?[T.street,'Street']:T.peerN?[T.peerMed,'peers']:null,rel=function(a,b2){var x=a/b2;return x>1.2?'above':x<.8?'below':'in line';};
+    if(pk)add('Peak sales',cmp?'<b>'+M(pk)+'</b> ours vs '+E(cmp[1].replace(/ \(.*$/,''))+' <b>'+M(cmp[0])+'</b>'+E(/ \(/.test(cmp[1])?cmp[1].replace(/^[^(]*/,' '):'')+': <b>'+rel(pk,cmp[0])+'</b>':'<b>'+M(pk)+'</b> ours'+(T.price?' · price implies <b>'+M(T.price)+'</b>':''));
     // the trade
     var tgt=ER!=null&&px?'$'+((1+ER)*px).toFixed(2):null,stop=isS?(Vs!=null?ps(Vs):null):(Vf!=null?ps(Vf):null);
     add(pos?'The trade':'Position',pos&&w>0?'<b>'+(isS?'Short ':'Long ')+(w*100).toFixed(1)+'%</b> NAV'+(stop?' · stop '+stop:'')+(tgt?' · target '+tgt:''):'No position ('+E(String(r.call||'watch').toLowerCase())+')'+(ER!=null?' · expected <b>'+pct(ER)+'</b>':''));
@@ -864,13 +879,13 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var DL=((J('deals-data')||{}).deals||[]).filter(function(x){return x[4]===cluOf(r.ta)&&x[6]==='M&A';}).slice(0,6);
     var PT=(J('price-targets-baked')||{})[r.ticker];
     if(pos&&w>0)K.qa=(PT&&PT.target&&px?'Street <b>$'+(PT.target>=10?Math.round(PT.target):PT.target.toFixed(1))+'</b> ('+pct(PT.target/px-1)+')':'Trade <b>'+(w*100).toFixed(1)+'%</b>')+(DL.length&&Vs!=null?' · deals median <b>'+M(DL.map(function(x){return x[5]*1e9;}).sort(function(a,z){return a-z;})[Math.floor((DL.length-1)/2)])+'</b>':'');
-    else K.qa=(pk&&cmp?'Peak <b>'+rel(pk,cmp[0])+'</b> '+cmp[1]:'')+(DL.length?(pk&&cmp?' · ':'')+'deals median <b>'+M(DL.map(function(x){return x[5]*1e9;}).sort(function(a,z){return a-z;})[Math.floor((DL.length-1)/2)])+'</b>':'');
+    else K.qa=(pk&&cmp?'Peak <b>'+rel(pk,cmp[0])+'</b> '+E(cmp[1].replace(/ \(.*$/,'')):'')+(DL.length?(pk&&cmp?' · ':'')+'deals median <b>'+M(DL.map(function(x){return x[5]*1e9;}).sort(function(a,z){return a-z;})[Math.floor((DL.length-1)/2)])+'</b>':'');
     K.ev=t1?'<b>'+E(fit((t1.trial?String(t1.trial).replace(/\s*\([^)]*\)/g,'')+' ':'')+String(t1.delta||t1.result).split(/;/)[0].replace(/\s*\([^)]*\)/g,''),40))+'</b>'+(t1.p?' · '+E(pfmt(t1.p)):''):why;
     var th=txt(r.threat),pos2=/#2|second|follower/i.test(th)?'#2':/first[- ]in[- ]class|#1|only/i.test(th)&&!/approved/i.test(th)?'First in class':'';
     K.comp=th?(pos2?'<b>'+pos2+'</b> · ':'')+E(fit(th.replace(/^(#2|second)[^:—-]*[:—-]\s*/i,''),pos2?56:64)):'';
     var d0=asof()||'',UP=(r.cat_sched||[]).filter(function(x){return x.st!=='done'&&x.st!=='late'&&x.d&&x.d>=d0;}).sort(function(a,z){return a.d<z.d?-1:1;}),nx=UP.filter(function(x){return !o.d||x.d>o.d;})[0];
     K.cat=kl?'<b>'+E(kl)+' '+(o.d?E(V.evd):E(o.lab||''))+'</b>'+(nx?' · then '+E(fit(evClean(nx.e),26))+' '+fmtD(nx.d):''):'';
-    var bear0=(BC&&BC.bear[0])||txt(r.rt&&r.rt.bear)||txt(r.hf_bear);K.bb=bear0?'Bear: '+bnum(E(fit(bear0,62))):'';
+    var bear0=BN.first;K.bb=bear0?(BN.stale?'Now: ':'Bear: ')+bnum(E(fit(bear0,62))):'';
     var f=null;try{f=dcfFull(r,true);}catch(e){}
     K.val=(Vs!=null?'Works <b>'+M(Vs)+'</b> · fails <b>'+M(Vf)+'</b>':ER!=null?'Value <b>'+M(mc*(1+ER))+'</b> vs '+M(mc):'')+(f&&f.upside!=null&&isFinite(f.upside)&&f.upside>-.95?' · DCF <b class="'+(f.upside>=0?'v3-pos':'v3-neg')+'">'+pct(f.upside)+'</b>':'');
     var sh=px?mc/px:null,rq=r.runway_q,FL=((J('f13-data')||{}).flow||{})[r.ticker],I=XR('insiders-data',r.ticker),M2=[];
