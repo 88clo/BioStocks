@@ -1076,7 +1076,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
       if(o.e&&txt(x.e)===txt(o.e)&&p!=null&&up!=null)return '<b>'+pc0(p)+'</b> · <span class="v3-pos">'+p0(up)+'</span>/<span class="v3-neg">'+p0(dn)+'%</span>';return '';};
     var dl=function(x){return E(x.lab&&!/^\d{4}-/.test(x.lab)?x.lab:x.d?fmtD(x.d)+(x.d.slice(0,4)!==String(new Date().getFullYear())?" '"+x.d.slice(2,4):''):'');};
     var CH='';upc.forEach(function(x){CH+=cr('<b>'+dl(x)+'</b> '+E(evName(x.e)),vw(x),E(evClean(x.e)));});
-    dne.forEach(function(x){var oc=txt(x.out||''),mk=/\b(fail|miss|not met|CRL|discontinu|negative|delay)/i.test(oc)?'<span class="v3-neg">✗</span> ':/\b(met|positive|approv|accept|success|clean|achiev)/i.test(oc)?'<span class="v3-pos">✓</span> ':'';CH+=cr(mk+'<b>'+dl(x)+'</b> '+E(evName(x.e)),'',E(oc||evClean(x.e)),'o-dn');});
+    dne.forEach(function(x){var oc=txt((x.out||'')+' '+(x.out?'':(x.e||''))),mk=/\b(fail|miss|not met|CRL|discontinu|negative|delay)/i.test(oc)?'<span class="v3-neg">✗</span> ':/\b(met|positive|approv|accept|success|clean|achiev)/i.test(oc)?'<span class="v3-pos">✓</span> ':'';CH+=cr(mk+'<b>'+dl(x)+'</b> '+E(evName(x.e)),'',E(oc||evClean(x.e)),'o-dn');});
     var ic=S5.map(function(x){return x[0];}).indexOf('All catalysts');if(CH){var cc='<div class="o-cl">'+CH+'</div>';if(ic>=0)S5[ic]=['All catalysts',cc];else S5.splice(2,0,['All catalysts',cc]);}else if(ic>=0)S5.splice(ic,1);
     // management: only what the desktop management one-pager says (same builder); a suggestion written before a failed readout is skipped
     var OP=null;try{OP=window.opMgmt?opMgmt(r):null;}catch(e){}var mg2='';
