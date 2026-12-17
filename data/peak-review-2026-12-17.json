@@ -1,0 +1,1353 @@
+{
+ "date": "2026-12-17",
+ "rule": "peak_sales is the judged input the model uses (peak review Nov 26 2026 and later patches); the supporting build\n(treated / peak_pts x net_price, peak_basis text) had gone stale on 145 names: treated x net_price was more than 25% off\npeak_sales. Rule:\n  - default: keep peak_sales, set treated = peak_pts = peak_sales / net_price (2 significant figures) and rewrite\n    peak_basis to one line \"~N patients x $P net = $X peak\", plus the judged reason where we wrote one (val_note 'Peak ...').\n  - price fixes where net_price was implausible (sourced): PHAR (Joenja US list $548K a year; blended net ~$450K).\n  - flagged, not changed (peak needs a human look; listed in the log): implied patients above the stored prevalence or\n    near-total penetration (INBX, SMMT, VSTM, ELVN, ALEC).\nNo peak_sales value is changed, so no call changes. Idempotent: a name already consistent (within 25%) is left alone.\nRun: python3 pipeline/patches/2026-12-17_peaks.py [data/data.json]",
+ "default": [
+  {
+   "t": "CRSP",
+   "old_treated": 30000,
+   "new_treated": 10000,
+   "net_price": 300000,
+   "peak_sales": 3000000000.0,
+   "old_ratio": 3.0,
+   "old_peak_basis": "CTX310 (ANGPTL3 in vivo edit) for severe/extreme hypertriglyceridemia (TG≥500mg/dL, ~2M US adults, per MarketScan/Optum claims data): realistic near-term addressable is the highest-risk (recurrent-pancreatitis/high-ASCVD) subset in a market already crowded with evinacumab (approved HoFH), vupanorsen, and other ANGPTL3-targeting RNA therapies: ~30,000 × $300K one-time = $9.0B (re-based from Casgevy's unrelated 100K SCD prevalence figure, which described a different asset/indication entirely)"
+  },
+  {
+   "t": "KROS",
+   "old_treated": 2000,
+   "new_treated": 1400,
+   "net_price": 300000,
+   "peak_sales": 420000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": "KER-065 (rinvatercept) (Duchenne muscular dystrophy): ~4,000 pts/yr × $300000 = $1.20B"
+  },
+  {
+   "t": "AUTL",
+   "old_treated": 8000,
+   "new_treated": 2200,
+   "net_price": 450000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 3.6,
+   "old_peak_basis": "Obe-cel in refractory SLE (~200K US prevalence, ~8K refractory-to-biologics/CAR-T-eligible subset) — an early, increasingly crowded autoimmune-CAR-T field (Cabaletta, Cartesian, Kyverna, BMS all have competing CD19 programs): ~8,000 × $450K = $3.6B (re-based from the approved-ALL-only $405M figure, which described a different, much smaller indication)"
+  },
+  {
+   "t": "LYEL",
+   "old_treated": 3750,
+   "new_treated": 1600,
+   "net_price": 450000,
+   "peak_sales": 700000000.0,
+   "old_ratio": 2.41,
+   "old_peak_basis": null
+  },
+  {
+   "t": "IPHA",
+   "old_treated": 110,
+   "new_treated": 830,
+   "net_price": 180000,
+   "peak_sales": 150000000.0,
+   "old_ratio": 0.13,
+   "old_peak_basis": null
+  },
+  {
+   "t": "SNDX",
+   "old_treated": 1400,
+   "new_treated": 5200,
+   "net_price": 250000,
+   "peak_sales": 1300000000.0,
+   "old_ratio": 0.27,
+   "old_peak_basis": null
+  },
+  {
+   "t": "SLS",
+   "old_treated": 350,
+   "new_treated": 4200,
+   "net_price": 120000,
+   "peak_sales": 500000000.0,
+   "old_ratio": 0.08,
+   "old_peak_basis": "Our estimate (prior $42M looked too low for AML CR2 maintenance with an OS benefit): ~3k treated US+EU patients x ~$170k per course."
+  },
+  {
+   "t": "KURA",
+   "old_treated": 525,
+   "new_treated": 4700,
+   "net_price": 190000,
+   "peak_sales": 900000000.0,
+   "old_ratio": 0.11,
+   "old_peak_basis": null
+  },
+  {
+   "t": "SLBT",
+   "old_treated": 1500,
+   "new_treated": 1000,
+   "net_price": 200000,
+   "peak_sales": 210000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "GERN",
+   "old_treated": 8000,
+   "new_treated": 1800,
+   "net_price": 250000,
+   "peak_sales": 450000000.0,
+   "old_ratio": 4.44,
+   "old_peak_basis": "Our estimate: RYTELO in LR-MDS only after IMpactMF (MF) was stopped Oct 28 2026; FY26 guide $220-240M, growing ~25%; ~3x current run-rate."
+  },
+  {
+   "t": "ELVN",
+   "old_treated": 3000,
+   "new_treated": 23000,
+   "net_price": 150000,
+   "peak_sales": 3500000000.0,
+   "old_ratio": 0.13,
+   "old_peak_basis": null
+  },
+  {
+   "t": "AAPG",
+   "old_treated": 2500,
+   "new_treated": 4700,
+   "net_price": 150000,
+   "peak_sales": 700000000.0,
+   "old_ratio": 0.54,
+   "old_peak_basis": null
+  },
+  {
+   "t": "CMPX",
+   "old_treated": 4000,
+   "new_treated": 1700,
+   "net_price": 175000,
+   "peak_sales": 300000000.0,
+   "old_ratio": 2.33,
+   "old_peak_basis": null
+  },
+  {
+   "t": "ENGN",
+   "old_treated": 2125,
+   "new_treated": 860,
+   "net_price": 140000,
+   "peak_sales": 120000000.0,
+   "old_ratio": 2.48,
+   "old_peak_basis": null
+  },
+  {
+   "t": "XNCR",
+   "old_treated": 7500,
+   "new_treated": 5200,
+   "net_price": 200000,
+   "peak_sales": 1049999999.9999999,
+   "old_ratio": 1.43,
+   "old_peak_basis": "Xencor is a Fc-engineering PLATFORM/royalty co (royalties on marketed antibodies + bispecific pipeline: vudalimab, plamotamab, XmAb819/808) — value is the platform, not one asset: ~$1.5B-equivalent"
+  },
+  {
+   "t": "CADL",
+   "old_treated": 10000,
+   "new_treated": 6700,
+   "net_price": 150000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 1.5,
+   "old_peak_basis": "aglatimagene (off-the-shelf gene therapy add-on to radiotherapy in localized IR/HR prostate — large radiotherapy population; ~30% recur): ~10,000 pts × $150K = $1.5B (+ NSCLC/PDAC optionality)"
+  },
+  {
+   "t": "OLMA",
+   "old_treated": 15000,
+   "new_treated": 6700,
+   "net_price": 150000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 2.25,
+   "old_peak_basis": "palazestrant (oral SERD/CERAN) HR+/HER2- 2/3L, competing with elacestrant (approved) + camizestrant/imlunestrant (Ph3): ~15,000 pts × $150K = $2.25B; OPERA-01 topline Fall 2026 is the swing"
+  },
+  {
+   "t": "ACRV",
+   "old_treated": 2500,
+   "new_treated": 1700,
+   "net_price": 180000,
+   "peak_sales": 300000000.0,
+   "old_ratio": 1.5,
+   "old_peak_basis": "ACR-368 (CHK1/2 + OncoSignature biomarker) in OncoSignature+ serous endometrial 2L+ (a biomarker-selected niche): ~2,500 pts × $180K = $450M; frontline+anti-PD-1 (Ph3) is upside"
+  },
+  {
+   "t": "VSTM",
+   "old_treated": 1400,
+   "new_treated": 11000,
+   "net_price": 220000,
+   "peak_sales": 2500000000.0,
+   "old_ratio": 0.12,
+   "old_peak_basis": "Estimate: KRAS G12D PDAC (2L+1L) plus NSCLC and CRC share vs RevMed zoldonrasib; no consensus found. Source: Verastem Q3 2026 release, OncLive Oct 2026."
+  },
+  {
+   "t": "MGNX",
+   "old_treated": 1000,
+   "new_treated": 700,
+   "net_price": 190000,
+   "peak_sales": 132999999.99999999,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "GNLX",
+   "old_treated": 3000,
+   "new_treated": 2100,
+   "net_price": 80000,
+   "peak_sales": 168000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "PMVP",
+   "old_treated": 1000,
+   "new_treated": 600,
+   "net_price": 200000,
+   "peak_sales": 120000000.0,
+   "old_ratio": 1.67,
+   "old_peak_basis": null
+  },
+  {
+   "t": "NBTX",
+   "old_treated": 3000,
+   "new_treated": 12000,
+   "net_price": 50000,
+   "peak_sales": 600000000.0,
+   "old_ratio": 0.25,
+   "old_peak_basis": null
+  },
+  {
+   "t": "BCAX",
+   "old_treated": 8000,
+   "new_treated": 4400,
+   "net_price": 180000,
+   "peak_sales": 800000000.0,
+   "old_ratio": 1.8,
+   "old_peak_basis": null
+  },
+  {
+   "t": "CHRS",
+   "old_treated": 1500,
+   "new_treated": 800,
+   "net_price": 150000,
+   "peak_sales": 120000000.0,
+   "old_ratio": 1.88,
+   "old_peak_basis": null
+  },
+  {
+   "t": "PYXS",
+   "old_treated": 5000,
+   "new_treated": 3700,
+   "net_price": 150000,
+   "peak_sales": 550000000,
+   "old_ratio": 1.36,
+   "old_peak_basis": "MICVO in 2L+ HNSCC (pivotal) + 1L combo + other EDB-fibronectin+ tumors: ~5,000 pts × $150K = $750M"
+  },
+  {
+   "t": "SMMT",
+   "old_treated": 7500,
+   "new_treated": 26000,
+   "net_price": 160000,
+   "peak_sales": 4200000000.0,
+   "old_ratio": 0.29,
+   "old_peak_basis": "Blended bull case the market is pricing (mc ~$14B): PROVEN near-term piece is ivonescimab + chemo in EGFR-mutant NSCLC, post-TKI (2L+) -- positive HARMONi-A Phase 3 OS/PFS (HR 0.74), BLA accepted, PDUFA ~Q4 2026: ~21,000 US pts/yr x 35% share x $160K = ~$1.2B at high (~0.80) POS. The REMAINING ~$3B of this $4.2B blended figure is the still-unproven broader opportunity (1L all-comer NSCLC backbone via HARMONi-3, + HNSCC/CRC) as a potential PD-1 replacement -- that slice carries much lower POS (~0.35-0.40; HARMONi-3 squamous cohort already missed its early-look statistical bar). Blended POS ~0.55 reflects the mix of a de-risked near-term claim and a still-speculative broader bull case; do not treat 0.55 as the POS for either piece individually."
+  },
+  {
+   "t": "NUVB",
+   "old_treated": 2200,
+   "new_treated": 4600,
+   "net_price": 175000,
+   "peak_sales": 800000000.0,
+   "old_ratio": 0.48,
+   "old_peak_basis": null
+  },
+  {
+   "t": "CGEM",
+   "old_treated": 2500,
+   "new_treated": 7500,
+   "net_price": 200000,
+   "peak_sales": 1500000000,
+   "old_ratio": 0.33,
+   "old_peak_basis": "Estimate: refractory SLE/RA/SjD T cell engager, no consensus found; Cullinan Q3 2026 PR and EULAR 2026"
+  },
+  {
+   "t": "BBOT",
+   "old_treated": 10000,
+   "new_treated": 5000,
+   "net_price": 200000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 2.0,
+   "old_peak_basis": null
+  },
+  {
+   "t": "CBIO",
+   "old_treated": 6000,
+   "new_treated": 4200,
+   "net_price": 170000,
+   "peak_sales": 714000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": "CR-001 (early 1L NSCLC asset, very early stage): ~6,000 pts × $170K = $1.0B (was an unsupportable $9.0B)"
+  },
+  {
+   "t": "FHTX",
+   "old_treated": 10000,
+   "new_treated": 3600,
+   "net_price": 140000,
+   "peak_sales": 500000000.0,
+   "old_ratio": 2.8,
+   "old_peak_basis": "Analyst-style estimate, not company-sourced: ~15k relapsed MM/DLBCL pts addressable x ~$100k net x ~30% share, risk-unadjusted."
+  },
+  {
+   "t": "WHWK",
+   "old_treated": 30000,
+   "new_treated": 21000,
+   "net_price": 13000,
+   "peak_sales": 273000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "SLGL",
+   "old_treated": 5000,
+   "new_treated": 9000,
+   "net_price": 20000,
+   "peak_sales": 180000000,
+   "old_ratio": 0.56,
+   "old_peak_basis": null
+  },
+  {
+   "t": "HURA",
+   "old_treated": 2000,
+   "new_treated": 1400,
+   "net_price": 100000,
+   "peak_sales": 140000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "KZIA",
+   "old_treated": 3000,
+   "new_treated": 2100,
+   "net_price": 80000,
+   "peak_sales": 168000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "IMNM",
+   "old_treated": 3000,
+   "new_treated": 1000,
+   "net_price": 650000,
+   "peak_sales": 650000000,
+   "old_ratio": 3.0,
+   "old_peak_basis": null
+  },
+  {
+   "t": "INBX",
+   "old_treated": 10000,
+   "new_treated": 2700,
+   "net_price": 150000,
+   "peak_sales": 400000000.0,
+   "old_ratio": 3.75,
+   "old_peak_basis": "ozekibart (DR5 agonist) FRANCHISE: chondrosarcoma (registrational win, BLA filed) + LATE-LINE CRC (20-23% ORR vs 5-6% SOC — large market) + Ewing sarcoma: ~10,000 pts × $150K = $1.5B (was an erroneous $55M chondrosarcoma-only)"
+  },
+  {
+   "t": "FENC",
+   "old_treated": 1200,
+   "new_treated": 7500,
+   "net_price": 20000,
+   "peak_sales": 150000000.0,
+   "old_ratio": 0.16,
+   "old_peak_basis": "Rebuilt — prior $24M peak figure was already stale/wrong: Q2 2026 quarterly net sales of $17.1M alone annualize to ~$68M, already ~3x the stated 'peak'. PEDMARK is the only approved otoprotectant for cisplatin-induced hearing loss; core pediatric label + expanding AYA/adult off-label use (3 institution-led real-world studies) support a larger addressable peak. New estimate: ~$150M peak (pediatric core ~$60-70M + AYA/adult expansion ~$80-90M at full penetration), consistent with +73-78% YoY growth trajectory not yet plateaued."
+  },
+  {
+   "t": "MIST",
+   "old_treated": 350000,
+   "new_treated": 170000,
+   "net_price": 1200,
+   "peak_sales": 200000000.0,
+   "old_ratio": 2.1,
+   "old_peak_basis": null
+  },
+  {
+   "t": "RNA",
+   "old_treated": 700,
+   "new_treated": 490,
+   "net_price": 300000,
+   "peak_sales": 147000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "TNYA",
+   "old_treated": 2333,
+   "new_treated": 670,
+   "net_price": 1500000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 3.5,
+   "old_peak_basis": "TN-201 one-time gene therapy in symptomatic MYBPC3-associated HCM (genetic subset; ~2,300 treated/yr × ~$1.5M GT price): ~$3.5B (trimmed from an aggressive $5.4B)"
+  },
+  {
+   "t": "LGVN",
+   "old_treated": 600,
+   "new_treated": 420,
+   "net_price": 250000,
+   "peak_sales": 105000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "MLYS",
+   "old_treated": 350000,
+   "new_treated": 150000,
+   "net_price": 8000,
+   "peak_sales": 1200000000.0,
+   "old_ratio": 2.33,
+   "old_peak_basis": "Lorundrostat in uncontrolled/resistant HTN (massive market) — but #2 to approved baxdrostat: ~20,000-equivalent × $150K = $3.0B (trimmed from $3.8B for the first-mover/commercialization gap)"
+  },
+  {
+   "t": "TECX",
+   "old_treated": 25000,
+   "new_treated": 18000,
+   "net_price": 85000,
+   "peak_sales": 1487500000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "TENX",
+   "old_treated": 8000,
+   "new_treated": 3200,
+   "net_price": 60000,
+   "peak_sales": 192000000,
+   "old_ratio": 2.5,
+   "old_peak_basis": null
+  },
+  {
+   "t": "IKT",
+   "old_treated": 4500,
+   "new_treated": 3200,
+   "net_price": 120000,
+   "peak_sales": 378000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "GOSS",
+   "old_treated": 7000,
+   "new_treated": 4900,
+   "net_price": 90000,
+   "peak_sales": 441000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "PVLA",
+   "old_treated": 10500,
+   "new_treated": 6700,
+   "net_price": 150000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 1.57,
+   "old_peak_basis": null
+  },
+  {
+   "t": "MANE",
+   "old_treated": 700000,
+   "new_treated": 490000,
+   "net_price": 5000,
+   "peak_sales": 2450000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": "VDPHL01 in pattern hair loss — a HUGE market (~50M US men, 80M total) BUT cash-pay/elective, competing with cheap generic oral minoxidil + telehealth: ~700,000 pts × $5K = $3.5B (trimmed from $7.4B for cash-pay pricing pressure)"
+  },
+  {
+   "t": "ABEO",
+   "old_treated": 1500,
+   "new_treated": 280,
+   "net_price": 900000,
+   "peak_sales": 250000000.0,
+   "old_ratio": 5.4,
+   "old_peak_basis": "ZEVASKYN (autologous gene-corrected cell therapy) for RDEB wounds — RARE (~1,500 US), one-time high-priced cell therapy, competing with Krystal's VYJUVEK: ~1,500 pts × $0.9M = $1.35B (trimmed from an aggressive $3.1B)"
+  },
+  {
+   "t": "VRCA",
+   "old_treated": 8000,
+   "new_treated": 2700,
+   "net_price": 110000,
+   "peak_sales": 300000000.0,
+   "old_ratio": 2.93,
+   "old_peak_basis": "Value is more VP-315 (BCC — a LARGE market, ~3.6M BCC/yr, advanced/unresectable underserved) than the slow YCANTH molluscum launch: VP-315 BCC + YCANTH + warts ~ 12,000 × $120K = $1.44B (was $2.2B on YCANTH-heavy assumptions)"
+  },
+  {
+   "t": "MDWD",
+   "old_treated": 20000,
+   "new_treated": 10000,
+   "net_price": 50000,
+   "peak_sales": 500000000.0,
+   "old_ratio": 2.0,
+   "old_peak_basis": "EscharEx US peak est. $1.05B (chronic wounds: VLU+DFU+PU) + NexoBrid commercial (BARDA-backed): ~$1.0B"
+  },
+  {
+   "t": "OCUL",
+   "old_treated": 200000,
+   "new_treated": 140000,
+   "net_price": 18000,
+   "peak_sales": 2500000000.0,
+   "old_ratio": 1.44,
+   "old_peak_basis": null
+  },
+  {
+   "t": "FDMT",
+   "old_treated": 25000,
+   "new_treated": 13000,
+   "net_price": 150000,
+   "peak_sales": 2000000000.0,
+   "old_ratio": 1.88,
+   "old_peak_basis": null
+  },
+  {
+   "t": "OTLK",
+   "old_treated": 8000,
+   "new_treated": 6000,
+   "net_price": 25000,
+   "peak_sales": 150000000.0,
+   "old_ratio": 1.33,
+   "old_peak_basis": "Updated to reflect FDA approval (Jul 24 2026, resolved binary event) and company's own guidance: >$500M US annual sales potential by 2030 in the $8.5B US anti-VEGF retina market (first and only FDA-approved ophthalmic bevacizumab for wet AMD, ~12-yr BPCIA exclusivity)."
+  },
+  {
+   "t": "KOD",
+   "old_treated": 60000,
+   "new_treated": 35000,
+   "net_price": 100000,
+   "peak_sales": 3500000000.0,
+   "old_ratio": 1.71,
+   "old_peak_basis": "Zenkuda in diabetic retinopathy (2 positive Ph3s) + wet AMD (DAYBREAK Q3'26) — large markets, but competing with entrenched Eylea HD/Vabysmo: ~60,000 × $100K = $6.0B (trimmed from $8.4B for competition)"
+  },
+  {
+   "t": "OCS",
+   "old_treated": 24000,
+   "new_treated": 12000,
+   "net_price": 50000,
+   "peak_sales": 600000000.0,
+   "old_ratio": 2.0,
+   "old_peak_basis": "Privosegtor (first-in-class neuroprotection: optic neuritis + NAION + MS) — the new lead; + OCS-01 post-surgical (small) + licaminlimab dry eye: ~24,000 × $50K = $1.2B (was $4.0B on the now-FAILED OCS-01 DME)"
+  },
+  {
+   "t": "SRZN",
+   "old_treated": 15000,
+   "new_treated": 10000,
+   "net_price": 100000,
+   "peak_sales": 1000000000,
+   "old_ratio": 1.5,
+   "old_peak_basis": "SZN-8141 (preclinical, DME/wet AMD): ~$1.5B (was an absurd $15.1B placeholder for a preclinical asset)"
+  },
+  {
+   "t": "OCGN",
+   "old_treated": 10000,
+   "new_treated": 3300,
+   "net_price": 300000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 3.0,
+   "old_peak_basis": "OCU400 one-time gene therapy for BROAD RP (gene-agnostic — much larger than gene-specific rivals; ~300K US+EU) at GT pricing, BUT one-time revenue + Luxturna-like commercial/uptake/reimbursement challenges: ~10,000 × $300K = $3.0B (trimmed from $6.2B)"
+  },
+  {
+   "t": "LENZ",
+   "old_treated": 900000,
+   "new_treated": 150000,
+   "net_price": 1000,
+   "peak_sales": 150000000.0,
+   "old_ratio": 6.0,
+   "old_peak_basis": "VIZZ (aceclidine) for presbyopia — a CASH-PAY/elective market where AbbVie's Vuity flopped commercially: ~$0.9B (trimmed from an absurd $10.2B). Huge population but price/adoption-constrained."
+  },
+  {
+   "t": "NTLA",
+   "old_treated": 4000,
+   "new_treated": 1500,
+   "net_price": 1000000,
+   "peak_sales": 1500000000.0,
+   "old_ratio": 2.67,
+   "old_peak_basis": null
+  },
+  {
+   "t": "EVMN",
+   "old_treated": 80000,
+   "new_treated": 14000,
+   "net_price": 40000,
+   "peak_sales": 560000000,
+   "old_ratio": 5.71,
+   "old_peak_basis": "AD is a large market (~$20B+, dupilumab-dominant) but EVO756 (MRGPRX2) just failed CSU (skepticism) + EVO301 (IL-18) is early: ~80,000 × $20K = $1.6B, risk carried by low PoS (0.20)"
+  },
+  {
+   "t": "AGMB",
+   "old_treated": 25000,
+   "new_treated": 14000,
+   "net_price": 140000,
+   "peak_sales": 2000000000.0,
+   "old_ratio": 1.75,
+   "old_peak_basis": "Ontunisertib in fibrostenosing Crohn's (large Crohn's subset, NO anti-fibrotic drugs) — first-in-class if it works: ~25,000 × $140K = $3.5B (trimmed from an inflated $10.1B; Ph2a efficacy still unproven)"
+  },
+  {
+   "t": "STTK",
+   "old_treated": 18000,
+   "new_treated": 13000,
+   "net_price": 95000,
+   "peak_sales": 1200000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "EPRX",
+   "old_treated": 10000,
+   "new_treated": 4200,
+   "net_price": 120000,
+   "peak_sales": 500000000,
+   "old_ratio": 2.4,
+   "old_peak_basis": "EP-104GI in EoE — strong LOCAL efficacy but delivered by ENDOSCOPIC injection (multiple sites) = invasive vs Dupixent (home SC) / oral budesonide (Eohilia); niche-to-moderate: ~10,000 × $120K = $1.2B (trimmed from $2.6B)"
+  },
+  {
+   "t": "EQ",
+   "old_treated": 10000,
+   "new_treated": 7000,
+   "net_price": 100000,
+   "peak_sales": 700000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": "EQ504 (preclinical UC): ~$1.0B (was an absurd $21.0B placeholder for a preclinical asset)"
+  },
+  {
+   "t": "IPSC",
+   "old_treated": 4000,
+   "new_treated": 1600,
+   "net_price": 500000,
+   "peak_sales": 800000000,
+   "old_ratio": 2.5,
+   "old_peak_basis": "CNTY-813 (iPSC-derived hypoimmune islets) for T1D — target validated (zimislecel) but Century aims for WITHOUT immunosuppression (the hard part Vertex's VX-264 encapsulation FAILED at): ~4,000 × $500K = $2.0B market-if-it-works, PoS very low (0.05, preclinical/early + unproven immune-evasion)"
+  },
+  {
+   "t": "VTVT",
+   "old_treated": 400000,
+   "new_treated": 83000,
+   "net_price": 6000,
+   "peak_sales": 500000000.0,
+   "old_ratio": 4.8,
+   "old_peak_basis": null
+  },
+  {
+   "t": "NKTX",
+   "old_treated": 3000,
+   "new_treated": 2100,
+   "net_price": 250000,
+   "peak_sales": 524999999.99999994,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "UPB",
+   "old_treated": 50000,
+   "new_treated": 30000,
+   "net_price": 40000,
+   "peak_sales": 1200000000,
+   "old_ratio": 1.67,
+   "old_peak_basis": null
+  },
+  {
+   "t": "ATYR",
+   "old_treated": 3000,
+   "new_treated": 2100,
+   "net_price": 100000,
+   "peak_sales": 210000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": "Sarcoidosis Ph3 FAILED — residual value = SSc-ILD (early Ph2 signals) + cash: ~$0.3B (was $1.2B on the now-failed sarcoidosis)"
+  },
+  {
+   "t": "RNAC",
+   "old_treated": 6000,
+   "new_treated": 2000,
+   "net_price": 500000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 3.0,
+   "old_peak_basis": null
+  },
+  {
+   "t": "IMUX",
+   "old_treated": 20000,
+   "new_treated": 5000,
+   "net_price": 100000,
+   "peak_sales": 500000000.0,
+   "old_ratio": 4.0,
+   "old_peak_basis": "Progressive-MS option only, if the company runs PROTECT-MS at all: ~5,000 x $100K = $0.5B"
+  },
+  {
+   "t": "KNSA",
+   "old_treated": 4500,
+   "new_treated": 9000,
+   "net_price": 200000,
+   "peak_sales": 1800000000.0,
+   "old_ratio": 0.5,
+   "old_peak_basis": "ARCALYST already ~$1B (2026 guide $980-995M, growing 55%) + KPL-387 next-gen franchise extension: ~$1.3B (was $630M — badly understated vs actual sales)"
+  },
+  {
+   "t": "CRDL",
+   "old_treated": 8000,
+   "new_treated": 2500,
+   "net_price": 100000,
+   "peak_sales": 250000000.0,
+   "old_ratio": 3.2,
+   "old_peak_basis": "CardiolRx in recurrent pericarditis — competes with entrenched ARCALYST (~$1B, IL-1); oral CBD is cheaper/convenient but must prove efficacy: ~8,000 × $100K = $0.8B (trimmed from $1.6B; myocarditis failed + ARCALYST competition)"
+  },
+  {
+   "t": "CABA",
+   "old_treated": 6000,
+   "new_treated": 1600,
+   "net_price": 450000,
+   "peak_sales": 700000000,
+   "old_ratio": 3.86,
+   "old_peak_basis": null
+  },
+  {
+   "t": "PHAR",
+   "old_treated": 1050,
+   "new_treated": 1400,
+   "net_price": 450000,
+   "peak_sales": 650000000.0,
+   "old_ratio": 0.73,
+   "old_peak_basis": null
+  },
+  {
+   "t": "ELDN",
+   "old_treated": 4050,
+   "new_treated": 6700,
+   "net_price": 90000,
+   "peak_sales": 600000000.0,
+   "old_ratio": 0.61,
+   "old_peak_basis": null
+  },
+  {
+   "t": "QTTB",
+   "old_treated": 40000,
+   "new_treated": 18000,
+   "net_price": 40000,
+   "peak_sales": 700000000.0,
+   "old_ratio": 2.29,
+   "old_peak_basis": null
+  },
+  {
+   "t": "KYMR",
+   "old_treated": 120000,
+   "new_treated": 220000,
+   "net_price": 45000,
+   "peak_sales": 10000000000.0,
+   "old_ratio": 0.54,
+   "old_peak_basis": "KT-621 oral STAT6 across the Type 2 franchise (AD + asthma + many indications) — dupilumab did ~$14B in 2025; an ORAL version could capture a large share: ~$6.0B (raised from $3.2B; understated the oral-dupilumab opportunity)"
+  },
+  {
+   "t": "NKTR",
+   "old_treated": 120000,
+   "new_treated": 33000,
+   "net_price": 45000,
+   "peak_sales": 1500000000.0,
+   "old_ratio": 3.6,
+   "old_peak_basis": "Rezpegaldesleukin (Treg-stimulating IL-2 conjugate) for AD + alopecia areata: ~$3.5B (was an absurd $19.0B)"
+  },
+  {
+   "t": "ACRS",
+   "old_treated": 120000,
+   "new_treated": 40000,
+   "net_price": 50000,
+   "peak_sales": 2000000000.0,
+   "old_ratio": 3.0,
+   "old_peak_basis": "Analyst-style estimate, not sourced: ~100k treated pts across EoE/AD/asthma x ~$20k net price = ~$2B; unproven in Ph2."
+  },
+  {
+   "t": "MLTX",
+   "old_treated": 40000,
+   "new_treated": 18000,
+   "net_price": 55000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 2.2,
+   "old_peak_basis": null
+  },
+  {
+   "t": "ZURA",
+   "old_treated": 40000,
+   "new_treated": 8400,
+   "net_price": 50000,
+   "peak_sales": 420000000,
+   "old_ratio": 4.76,
+   "old_peak_basis": null
+  },
+  {
+   "t": "AVTX",
+   "old_treated": 40000,
+   "new_treated": 16000,
+   "net_price": 50000,
+   "peak_sales": 800000000.0,
+   "old_ratio": 2.5,
+   "old_peak_basis": null
+  },
+  {
+   "t": "ALMS",
+   "old_treated": 60000,
+   "new_treated": 20000,
+   "net_price": 40000,
+   "peak_sales": 800000000.0,
+   "old_ratio": 3.0,
+   "old_peak_basis": null
+  },
+  {
+   "t": "XBIT",
+   "old_treated": 60000,
+   "new_treated": 12000,
+   "net_price": 50000,
+   "peak_sales": 600000000.0,
+   "old_ratio": 5.0,
+   "old_peak_basis": "Vilamakitug (True Human antibody) for axial spondyloarthritis — Ph2, below-cash: ~$1.0B (was $3.1B)"
+  },
+  {
+   "t": "SPRO",
+   "old_treated": 10000,
+   "new_treated": 3300,
+   "net_price": 150000,
+   "peak_sales": 500000000.0,
+   "old_ratio": 3.0,
+   "old_peak_basis": "SP001 (IBI355, anti-CD40L licensed from Innovent) for IgG4-related disease: ~50,000 US prevalence x ~20% peak share (10,000 treated) x $150K net price (in line with Uplizna/inebilizumab) = $1.5B peak sales. Spero holds full (non-royalty) ex-China commercial rights to SP001 -- unlike the legacy UTEBZI deal. Prior UTEBZI/cUTI royalty stream (~$50M modeled) is a separate, smaller legacy asset and should be verified/reduced given the ~$105M royalty financing raised alongside the SP001 deal (may have been partly monetized)."
+  },
+  {
+   "t": "PYPD",
+   "old_treated": 200000,
+   "new_treated": 60000,
+   "net_price": 2000,
+   "peak_sales": 120000000.0,
+   "old_ratio": 3.33,
+   "old_peak_basis": "D-PLEX100 SSI prevention — Breakthrough, Ph3-positive (58-60% SSI reduction), 12M+ US surgery TAM (colorectal lead + expansion): ~200,000 × $2K = $0.4B (was $37M — badly understated for a Breakthrough Ph3-positive SSI drug)"
+  },
+  {
+   "t": "VIR",
+   "old_treated": 20000,
+   "new_treated": 12000,
+   "net_price": 100000,
+   "peak_sales": 1200000000,
+   "old_ratio": 1.67,
+   "old_peak_basis": "tobevibart + elebsiran for chronic hepatitis delta (HDV) — the most severe viral hepatitis but a LIMITED population (bulevirtide sales modest): ~$2.0B (trimmed from $4.7B) + oncology dual-masked T-cell-engager pipeline optionality + cash"
+  },
+  {
+   "t": "ABUS",
+   "old_treated": 36000,
+   "new_treated": 25000,
+   "net_price": 75000,
+   "peak_sales": 1889999999.9999998,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "PGEN",
+   "old_treated": 4500,
+   "new_treated": 3000,
+   "net_price": 400000,
+   "peak_sales": 1200000000.0,
+   "old_ratio": 1.5,
+   "old_peak_basis": "Papzimeos is a ONE-COURSE gene-immunotherapy (4 SC injections/12 weeks) with DURABLE ~3-year surgery-free complete responses — a high-value, ~one-time orphan therapy at ~$400K/course (NOT $55K). ~27,000 US adult RRP prevalent; annual throughput at peak (backlog drawdown + incident) ~4,500 × $400K ≈ $1.8B. Corrected from $55K price -> $440M."
+  },
+  {
+   "t": "ASMB",
+   "old_treated": 40000,
+   "new_treated": 4800,
+   "net_price": 100000,
+   "peak_sales": 480000000.0,
+   "old_ratio": 8.33,
+   "old_peak_basis": "GILEAD OWNS the HSV programs (exercised its option Dec 2025) — Assembly gets MILESTONES (up to $330M) + TIERED ROYALTIES on Gilead's HSV net sales, NOT 100% of sales. On ~$3-4B HSV sales (Gilead), Assembly's ~12% royalty ≈ $400-480M + milestones. Peak = Assembly's royalty/milestone share (~$0.5B), not the $4.3B HSV market."
+  },
+  {
+   "t": "VXRT",
+   "old_treated": 3150000,
+   "new_treated": 2100000,
+   "net_price": 120,
+   "peak_sales": 250000000,
+   "old_ratio": 1.51,
+   "old_peak_basis": null
+  },
+  {
+   "t": "PROK",
+   "old_treated": 54000,
+   "new_treated": 27000,
+   "net_price": 45000,
+   "peak_sales": 1200000000.0,
+   "old_ratio": 2.02,
+   "old_peak_basis": null
+  },
+  {
+   "t": "AKBA",
+   "old_treated": 32000,
+   "new_treated": 6500,
+   "net_price": 15500,
+   "peak_sales": 100000000,
+   "old_ratio": 4.96,
+   "old_peak_basis": "Vafseo (dialysis anemia, ~$15.5K/yr WAC) — Akebia BOOKS US net sales directly (regained rights from CSL Vifor 2024), but PAYS CSL Vifor a tiered royalty (high-single to mid-single-digit) + a temporary Working-Capital-Fund royalty (8-14% until $40M, through 2028). So Akebia keeps ~85% net near-term (~high-single-digit drag long-term). ~32,000 × $15.5K × 85% ≈ $0.4B net. + ex-US Vafseo royalties (Otsuka/Medice) + Auryxia (generic-eroding)."
+  },
+  {
+   "t": "UNCY",
+   "old_treated": 50000,
+   "new_treated": 15000,
+   "net_price": 10000,
+   "peak_sales": 150000000.0,
+   "old_ratio": 3.33,
+   "old_peak_basis": "OLC in dialysis hyperphosphatemia — a large but GENERICIZED market (sevelamer/lanthanum generic); OLC edge = lower pill burden: ~$0.5B (trimmed from $990M for generic competition)"
+  },
+  {
+   "t": "GYRE",
+   "old_treated": 60000,
+   "new_treated": 12000,
+   "net_price": 40000,
+   "peak_sales": 500000000.0,
+   "old_ratio": 4.8,
+   "old_peak_basis": "Hydronidone: near-term = China CHB liver fibrosis (Ph3/near-approval, defined) + ETUARY (China IPF, commercial). US MASH FIBROSIS is a HUGE market (Rezdiffra + GLP-1s; $10-20B+) but hydronidone is EARLY (Ph2) there + anti-fibrotics have a POOR MASH track record: ~$0.48B (China CHB-anchored + MASH as speculative upside)"
+  },
+  {
+   "t": "BEAM",
+   "old_treated": 8000,
+   "new_treated": 1700,
+   "net_price": 1500000,
+   "peak_sales": 2500000000.0,
+   "old_ratio": 4.8,
+   "old_peak_basis": "BEAM-302 = a ONE-TIME base-editing CURE for AATD (restores functional AAT + cuts toxic Z-AAT — fixes BOTH lung AND liver). Prior model ($750K × 7,000 = $5.25B) UNDERSIZED it on two axes: (1) PRICE — a one-time gene-editing cure is priced like gene therapies (~$1.5-3M, e.g., Casgevy $2.2M/Zolgensma $2.1M), not $750K; and (2) a breakthrough cure DRIVES diagnosis (AATD is severely under-diagnosed — only ~10-15% of ~100K PiZZ are found; a curative option expands screening, like HCV cures did). Re-sized: ~8,000 treated/yr (annual throughput during backlog drawdown) × ~$1.5M ≈ $12B peak. NOTE: one-time-cure peaks are TRANSIENT (backlog draws down, then revenue falls toward incident-only)."
+  },
+  {
+   "t": "SION",
+   "old_treated": 8000,
+   "new_treated": 5600,
+   "net_price": 40000,
+   "peak_sales": 224000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "CTNM",
+   "old_treated": 25000,
+   "new_treated": 18000,
+   "net_price": 100000,
+   "peak_sales": 1750000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": "PIPE-791 (oral LPA1 antagonist) for IPF (+ chronic pain) — Ph2; IPF market large but competitive (LPA1 class: BMS admilparant; + nerandomilast, deupirfenidone): ~$2.5B (trimmed from an absurd $8.8B)"
+  },
+  {
+   "t": "ENTX",
+   "old_treated": 489600,
+   "new_treated": 67000,
+   "net_price": 12000,
+   "peak_sales": 800000000.0,
+   "old_ratio": 7.34,
+   "old_peak_basis": null
+  },
+  {
+   "t": "EDIT",
+   "old_treated": 20000,
+   "new_treated": 8000,
+   "net_price": 100000,
+   "peak_sales": 800000000,
+   "old_ratio": 2.5,
+   "old_peak_basis": "EDIT-401 (in vivo CRISPR) for heterozygous FH — EARLY (preclinical/Ph1, pos 0.04): ~$2.0B market-if-it-works (trimmed from $7.3B; very early after Editas' ex-vivo reni-cel setbacks)"
+  },
+  {
+   "t": "SPRB",
+   "old_treated": 600,
+   "new_treated": 270,
+   "net_price": 750000,
+   "peak_sales": 200000000.0,
+   "old_ratio": 2.25,
+   "old_peak_basis": null
+  },
+  {
+   "t": "RZLT",
+   "old_treated": 70,
+   "new_treated": 600,
+   "net_price": 250000,
+   "peak_sales": 150000000,
+   "old_ratio": 0.12,
+   "old_peak_basis": null
+  },
+  {
+   "t": "MBX",
+   "old_treated": 28000,
+   "new_treated": 13000,
+   "net_price": 120000,
+   "peak_sales": 1600000000,
+   "old_ratio": 2.1,
+   "old_peak_basis": null
+  },
+  {
+   "t": "IVA",
+   "old_treated": 100000,
+   "new_treated": 44000,
+   "net_price": 45000,
+   "peak_sales": 2000000000,
+   "old_ratio": 2.25,
+   "old_peak_basis": "MASH fibrosis (F2-F3) is HUGE (millions). Lanifibranor is one of the few orals to hit BOTH MASH resolution AND fibrosis improvement (NATIVE Ph2b) — a strong dual histological effect. If NATiV3 confirms, it could be a leading oral MASH drug (Rezdiffra is ramping toward $1-3B+): ~25,000 × $90K = $2.25B (raised again for the strong dual efficacy). Still share-capped by tolerability (weight gain/edema) + Rezdiffra/GLP-1 competition."
+  },
+  {
+   "t": "ALT",
+   "old_treated": 100000,
+   "new_treated": 18000,
+   "net_price": 45000,
+   "peak_sales": 800000000.0,
+   "old_ratio": 5.62,
+   "old_peak_basis": null
+  },
+  {
+   "t": "VKTX",
+   "old_treated": 400000,
+   "new_treated": 120000,
+   "net_price": 10000,
+   "peak_sales": 1200000000.0,
+   "old_ratio": 3.33,
+   "old_peak_basis": "VK2735 (dual GLP-1/GIP, SC Ph3 + oral) — a LEADING next-gen obesity drug behind Lilly/Novo (Ph2 up to 14.7% weight loss); ~$8B as a strong #3 franchise (was an absurd $50.1B)"
+  },
+  {
+   "t": "WVE",
+   "old_treated": 30000,
+   "new_treated": 10000,
+   "net_price": 100000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 3.0,
+   "old_peak_basis": "Wave platform (DMD WVE-N531 + HD WVE-003 + obesity INHBE + AATD) — ~$3B platform (was $15.8B; mostly a DMD/HD/RNA-editing platform, tagged here for INHBE obesity)"
+  },
+  {
+   "t": "GUTS",
+   "old_treated": 150000,
+   "new_treated": 20000,
+   "net_price": 15000,
+   "peak_sales": 300000000.0,
+   "old_ratio": 7.5,
+   "old_peak_basis": "Revita (duodenal mucosal resurfacing PROCEDURE) for post-GLP-1 weight maintenance + RJVA-001 gene therapy — real emerging need but PROCEDURE-based (adoption/reimbursement harder than a pill): ~$2.0B (trimmed from an aggressive $5.9B)"
+  },
+  {
+   "t": "SRPT",
+   "old_treated": 4000,
+   "new_treated": 1700,
+   "net_price": 600000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 2.4,
+   "old_peak_basis": null
+  },
+  {
+   "t": "RGNX",
+   "old_treated": 1200,
+   "new_treated": 330,
+   "net_price": 2100000,
+   "peak_sales": 700000000.0,
+   "old_ratio": 3.6,
+   "old_peak_basis": null
+  },
+  {
+   "t": "MENS",
+   "old_treated": 100000,
+   "new_treated": 40000,
+   "net_price": 1500,
+   "peak_sales": 60000000,
+   "old_ratio": 2.5,
+   "old_peak_basis": null
+  },
+  {
+   "t": "CAMP",
+   "old_treated": 3500,
+   "new_treated": 2400,
+   "net_price": 250000,
+   "peak_sales": 612500000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "ABCL",
+   "old_treated": 900000,
+   "new_treated": 190000,
+   "net_price": 8000,
+   "peak_sales": 1500000000.0,
+   "old_ratio": 4.8,
+   "old_peak_basis": null
+  },
+  {
+   "t": "PRTA",
+   "old_treated": 40000,
+   "new_treated": 8000,
+   "net_price": 55000,
+   "peak_sales": 440000000.0,
+   "old_ratio": 5.0,
+   "old_peak_basis": "Prasinezumab is ROCHE-PARTNERED — Prothena earns ROYALTIES (~mid-teens to 20% modeled) + milestones, NOT full product sales. On ~$2.2B prasinezumab sales, Prothena's ~20% royalty ~$0.44B. Prothena is largely a ROYALTY/milestone company (Roche/prasinezumab-Parkinson's + BMS/Alzheimer's PRX012/PRX005) + cash after its own birtamimab (AL amyloid) failed."
+  },
+  {
+   "t": "AVXL",
+   "old_treated": 200000,
+   "new_treated": 67000,
+   "net_price": 30000,
+   "peak_sales": 2000000000.0,
+   "old_ratio": 3.0,
+   "old_peak_basis": null
+  },
+  {
+   "t": "VYGR",
+   "old_treated": 200000,
+   "new_treated": 67000,
+   "net_price": 30000,
+   "peak_sales": 2000000000.0,
+   "old_ratio": 3.0,
+   "old_peak_basis": null
+  },
+  {
+   "t": "ACOG",
+   "old_treated": 120000,
+   "new_treated": 19000,
+   "net_price": 8000,
+   "peak_sales": 150000000.0,
+   "old_ratio": 6.4,
+   "old_peak_basis": null
+  },
+  {
+   "t": "COYA",
+   "old_treated": 7500,
+   "new_treated": 5200,
+   "net_price": 150000,
+   "peak_sales": 787500000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "MNOV",
+   "old_treated": 1200,
+   "new_treated": 480,
+   "net_price": 150000,
+   "peak_sales": 72000000,
+   "old_ratio": 2.5,
+   "old_peak_basis": null
+  },
+  {
+   "t": "CGTX",
+   "old_treated": 7500,
+   "new_treated": 5200,
+   "net_price": 18000,
+   "peak_sales": 94500000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  },
+  {
+   "t": "ALEC",
+   "old_treated": 30000,
+   "new_treated": 20000,
+   "net_price": 100000,
+   "peak_sales": 2000000000,
+   "old_ratio": 1.5,
+   "old_peak_basis": null
+  },
+  {
+   "t": "ACIU",
+   "old_treated": 70000,
+   "new_treated": 43000,
+   "net_price": 35000,
+   "peak_sales": 1500000000.0,
+   "old_ratio": 1.63,
+   "old_peak_basis": null
+  },
+  {
+   "t": "TSHA",
+   "old_treated": 4000,
+   "new_treated": 750,
+   "net_price": 2000000,
+   "peak_sales": 1500000000.0,
+   "old_ratio": 5.33,
+   "old_peak_basis": null
+  },
+  {
+   "t": "NGNE",
+   "old_treated": 4000,
+   "new_treated": 750,
+   "net_price": 2000000,
+   "peak_sales": 1500000000.0,
+   "old_ratio": 5.33,
+   "old_peak_basis": null
+  },
+  {
+   "t": "COLL",
+   "old_treated": 400000,
+   "new_treated": 130000,
+   "net_price": 8000,
+   "peak_sales": 1050000000.0,
+   "old_ratio": 3.05,
+   "old_peak_basis": "Collegium commercial franchise: JORNAY PM (ADHD) + Belbuca + Xtampza (~$600-700M revenue): ~$1.5B (was an absurd $10.2B)"
+  },
+  {
+   "t": "CING",
+   "old_treated": 150000,
+   "new_treated": 10000,
+   "net_price": 8000,
+   "peak_sales": 80000000.0,
+   "old_ratio": 15.0,
+   "old_peak_basis": "CTx-1301 (dexmethylphenidate, ADHD, once-daily) — $27M micro-cap: ~$0.8B (was an absurd $4.2B)"
+  },
+  {
+   "t": "SPTX",
+   "old_treated": 300000,
+   "new_treated": 210000,
+   "net_price": 15000,
+   "peak_sales": 3150000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": "GlyphAllo (SPT-300, allopregnanolone prodrug) MDD/anxiety: ~$2B (was an absurd $22.7B)"
+  },
+  {
+   "t": "HELP",
+   "old_treated": 45000,
+   "new_treated": 14000,
+   "net_price": 70000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 3.15,
+   "old_peak_basis": null
+  },
+  {
+   "t": "NRXP",
+   "old_treated": 45000,
+   "new_treated": 15000,
+   "net_price": 4000,
+   "peak_sales": 60000000.0,
+   "old_ratio": 3.0,
+   "old_peak_basis": null
+  },
+  {
+   "t": "LBRX",
+   "old_treated": 150000,
+   "new_treated": 48000,
+   "net_price": 25000,
+   "peak_sales": 1200000000.0,
+   "old_ratio": 3.12,
+   "old_peak_basis": "LB-102 (N-methyl amisulpride) schizophrenia — Ph2 positive; a reformulated benzamide antipsychotic in a genericized market: ~$3B (was an absurd $11.2B)"
+  },
+  {
+   "t": "VNDA",
+   "old_treated": 150000,
+   "new_treated": 12000,
+   "net_price": 25000,
+   "peak_sales": 300000000.0,
+   "old_ratio": 12.5,
+   "old_peak_basis": "Vanda commercial (Hetlioz/Fanapt/Ponvory, declining) + BYSANTI (new antipsychotic): ~$1B (was an absurd $7.3B; cash-rich small pharma)"
+  },
+  {
+   "t": "NERV",
+   "old_treated": 100000,
+   "new_treated": 40000,
+   "net_price": 25000,
+   "peak_sales": 1000000000.0,
+   "old_ratio": 2.5,
+   "old_peak_basis": null
+  },
+  {
+   "t": "MPLT",
+   "old_treated": 150000,
+   "new_treated": 80000,
+   "net_price": 25000,
+   "peak_sales": 2000000000.0,
+   "old_ratio": 1.88,
+   "old_peak_basis": null
+  },
+  {
+   "t": "BRVE",
+   "old_treated": 40000,
+   "new_treated": 9300,
+   "net_price": 75000,
+   "peak_sales": 700000000,
+   "old_ratio": 4.29,
+   "old_peak_basis": "oHCM+nHCM symptomatic US ~160K; ~40K treated x $75K (mavacamten-anchored) = $3B; PoS 0.28 (Ph2, crowded class)."
+  },
+  {
+   "t": "APMD",
+   "old_treated": 1000000,
+   "new_treated": 120000,
+   "net_price": 4000,
+   "peak_sales": 500000000.0,
+   "old_ratio": 8.0,
+   "old_peak_basis": "US OSA ~30M diagnosed; ~1M treated at peak x $4K/yr = $4B; PoS 0.85 (NDA accepted, PDUFA Feb 2027)."
+  },
+  {
+   "t": "LTGO",
+   "old_treated": 800000,
+   "new_treated": 560000,
+   "net_price": 1500,
+   "peak_sales": 840000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": "Acute post-surgical pain (large); ~800K courses x ~$1.5K = $1.2B; PoS 0.35 (Ph2→3, follows Journavx)."
+  },
+  {
+   "t": "CUVL",
+   "old_treated": 2000,
+   "new_treated": 1500,
+   "net_price": 130000,
+   "peak_sales": 200000000.0,
+   "old_ratio": 1.3,
+   "old_peak_basis": "EPP treated ~2K globally x $130K/yr = ~$260M; PoS 0.95 (approved, commercial)."
+  },
+  {
+   "t": "VRXA",
+   "old_treated": 2100,
+   "new_treated": 840,
+   "net_price": 214000,
+   "peak_sales": 180000000,
+   "old_ratio": 2.5,
+   "old_peak_basis": "Assumption kept: EpCAM+ solid-tumor TCE share and price, discounted for preclinical stage; owner to review. Source: company releases Jul 2026."
+  },
+  {
+   "t": "TRXB",
+   "old_treated": 150000,
+   "new_treated": 75000,
+   "net_price": 20000,
+   "peak_sales": 1500000000,
+   "old_ratio": 2.0,
+   "old_peak_basis": "US moderate-to-severe AD ~6M addressable x 2.5% treated at peak = 150k patients x $20k net annual price = $3.0B; first-in-class Treg mechanism, competing with IL-13/OX40/oral JAK options."
+  },
+  {
+   "t": "CTY",
+   "old_treated": 300000,
+   "new_treated": 600000,
+   "net_price": 5000,
+   "peak_sales": 3000000000.0,
+   "old_ratio": 0.5,
+   "old_peak_basis": null
+  },
+  {
+   "t": "RTSN",
+   "old_treated": 400000,
+   "new_treated": 280000,
+   "net_price": 1500,
+   "peak_sales": 420000000,
+   "old_ratio": 1.43,
+   "old_peak_basis": null
+  }
+ ],
+ "price": [
+  {
+   "t": "PHAR",
+   "old": 350000,
+   "new": 450000,
+   "why": "Joenja US list price $548K a year (BioWorld, Mar 2023: \"Pharming sets $548K annual price for newly approved Joenja\"); blended US/ex-US net ~$450K",
+   "src": "https://www.bioworld.com/articles/695463-pharming-sets-548k-annual-price-for-newly-approved-joenja"
+  }
+ ],
+ "flag": [
+  {
+   "t": "ELVN",
+   "note": "Implied ~23K patients vs 25K 2L+ CML prevalence: near-total penetration unless 1L is included. Peak looks aggressive; review.",
+   "implied_patients": 23000,
+   "prevalence": 25000
+  },
+  {
+   "t": "VSTM",
+   "note": "Implied ~11K patients vs 3,000 stored prevalence: peak covers KRAS G12D pancreatic + NSCLC + CRC, prevalence field covers one. Review prevalence field.",
+   "implied_patients": 11000,
+   "prevalence": 3000
+  },
+  {
+   "t": "SMMT",
+   "note": "Implied ~26K patients vs 21K EGFR post-TKI prevalence: the $4.2B peak includes indications beyond the stored prevalence. Review prevalence field.",
+   "implied_patients": 26000,
+   "prevalence": 21000
+  },
+  {
+   "t": "INBX",
+   "note": "Implied ~1,300-2,700 patients vs ~900 prevalent conventional chondrosarcoma in our data; $400M peak needs ex-US and long duration on therapy. Peak left as judged; review.",
+   "implied_patients": 2700,
+   "prevalence": 900
+  },
+  {
+   "t": "ALEC",
+   "note": "Stored prevalence 10,000 is not Alzheimer's/Parkinson's scale (millions); implied 20K patients. Review prevalence field.",
+   "implied_patients": 20000,
+   "prevalence": 10000
+  }
+ ],
+ "peak_changes": []
+}
