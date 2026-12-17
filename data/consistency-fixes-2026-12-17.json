@@ -1,0 +1,555 @@
+[
+ {
+  "t": "REPL",
+  "field": "pos_comm",
+  "old": null,
+  "new": 0.6,
+  "why": "Tudriqev launch: strong early demand, peak inside the Street range ($600M-$1B), confirmatory risk"
+ },
+ {
+  "t": "LEGN",
+  "field": "pos_comm",
+  "old": null,
+  "new": 0.75,
+  "why": "Carvykti run-rate ~$2.8B vs $4.65B peak, growing and supply-limited"
+ },
+ {
+  "t": "CRSP",
+  "field": "value_driver",
+  "old": "Casgevy (approved) is real but CRISPR keeps only 40% economics and the ramp is slow; the in vivo LNP pipeline (led by CTX310, data H2 2026) is the actual value driver the market is pricing at a $5.4B cap.",
+  "new": "Casgevy (approved) is real but CRISPR keeps only 40% economics and the ramp is slow; the in vivo LNP pipeline (led by CTX310, data H2 2026) is the actual value driver the market is pricing at a $3.9B cap.",
+  "why": "stale cap quote -> live $3.9B"
+ },
+ {
+  "t": "AUTL",
+  "field": "pitch",
+  "old": "AUCATZYL FY26 guide is $140-150M and lupus has RMAT, so a $304M cap leaves the optionality lightly priced; the catch is $248M cash vs $360M debt and ~6.9 quarters of runway.",
+  "new": "AUCATZYL FY26 guide is $140-150M and lupus has RMAT, so a $210M cap leaves the optionality lightly priced; the catch is $248M cash vs $360M debt and ~11.4 quarters of runway.",
+  "why": "stale cap quote -> live $210M"
+ },
+ {
+  "t": "SLBT",
+  "field": "val_risk",
+  "old": "Micro-cap ($25M, ~$1M cash) — not a real blood-cancer play.",
+  "new": "Micro-cap ($25M, ~$8M cash) — not a real blood-cancer play.",
+  "why": "stale cash quote -> live $8M"
+ },
+ {
+  "t": "SLBT",
+  "field": "pitch",
+  "old": "SL Science has no clinical data: FDA found its CD19 Armed-T packages insufficient and the glioblastoma IND is not targeted until Q3 2027. A $404M cap is 50x $8M cash against $1.39M of H1 revenue.",
+  "new": "SL Science has no clinical data: FDA found its CD19 Armed-T packages insufficient and the glioblastoma IND is not targeted until Q3 2027. A $213M cap is 25.7x $8M cash against $1.39M of H1 revenue.",
+  "why": "stale cap quote -> live $213M"
+ },
+ {
+  "t": "IBRX",
+  "field": "val_risk",
+  "old": "$8.6B cap is stretched vs the early ANKTIVA launch.",
+  "new": "$4.7B cap is stretched vs the early ANKTIVA launch.",
+  "why": "stale cap quote -> live $4.7B"
+ },
+ {
+  "t": "AKTS",
+  "field": "val_risk",
+  "old": "$1.3B cap with zero efficacy data until 2027 — richly valued.",
+  "new": "$849M cap with zero efficacy data until 2027 — richly valued.",
+  "why": "stale cap quote -> live $849M"
+ },
+ {
+  "t": "PYXS",
+  "field": "pitch",
+  "old": "MICVO monotherapy: 36% cORR, 94% DCR, mPFS 6.2mo (n=33); 30% x $750M is ~$225M vs $169M cap, with Dec 2026 1L pembro data and Q1 2027 FDA EOP2 feedback ahead, and $57M cash (9/30) predates an ~$110M Oct raise.",
+  "new": "MICVO monotherapy: 36% cORR, 94% DCR, mPFS 6.2mo (n=33); 30% x $750M is ~$225M vs $261M cap, with Dec 2026 1L pembro data and Q1 2027 FDA EOP2 feedback ahead, and $57M cash (9/30) predates an ~$110M Oct raise.",
+  "why": "stale cap quote -> live $261M"
+ },
+ {
+  "t": "CBIO",
+  "field": "pitch",
+  "old": "CR-001 has no human efficacy data, and the $617M cap is 2.1x $289M cash for a PD-1xVEGF fast follower trailing ivonescimab by 14-16 months; ASCEND proof-of-concept data in Q1 2027 must clear that bar.",
+  "new": "CR-001 has no human efficacy data, and the $1B cap is 3.6x $289M cash for a PD-1xVEGF fast follower trailing ivonescimab by 14-16 months; ASCEND proof-of-concept data in Q1 2027 must clear that bar.",
+  "why": "stale cap quote -> live $1B"
+ },
+ {
+  "t": "GLSI",
+  "field": "val_risk",
+  "old": "Cash ~$8.9M (~4 quarters); Ph3 funding and Nasdaq listing risk.",
+  "new": "Cash ~$6M (~1.8 quarters); Ph3 funding and Nasdaq listing risk.",
+  "why": "stale cash quote -> live $6M"
+ },
+ {
+  "t": "STRO",
+  "field": "value_driver",
+  "old": "A broad-platform ADC company (site-specific, novel-format conjugates), not head/neck-specific: STRO-004 (TF, lead, Ph1) + STRO-006 (ITGB6) + STRO-227 (dual-payload PTK7, IND planned late 2026) + Ipsen-partnered STRO-003 (ROR1) + Astellas-partnered dual-payload iADCs (dosing underway). $202.6M cash, runway into Q2 2028.",
+  "new": "A broad-platform ADC company (site-specific, novel-format conjugates), not head/neck-specific: STRO-004 (TF, lead, Ph1) + STRO-006 (ITGB6) + STRO-227 (dual-payload PTK7, IND planned late 2026) + Ipsen-partnered STRO-003 (ROR1) + Astellas-partnered dual-payload iADCs (dosing underway). $142M cash, runway into Q2 2028.",
+  "why": "stale cash quote -> live $142M"
+ },
+ {
+  "t": "HURA",
+  "field": "val_risk",
+  "old": "$6M cash — survival/dilution risk.",
+  "new": "$2M cash — survival/dilution risk.",
+  "why": "stale cash quote -> live $2M"
+ },
+ {
+  "t": "NTHI",
+  "field": "pitch",
+  "old": "NEO100's 48.9% 6-month PFS vs a 20% benchmark (n=24, single-arm) is encouraging, but $2M cash and ~0.4 quarters of runway put dilution ahead of the FDA meeting; $113M is 2.8x the $40M peak estimate.",
+  "new": "NEO100's 48.9% 6-month PFS vs a 20% benchmark (n=24, single-arm) is encouraging, but $6M cash and ~1.3 quarters of runway put dilution ahead of the FDA meeting; $113M is 2.8x the $40M peak estimate.",
+  "why": "stale cash quote -> live $6M"
+ },
+ {
+  "t": "LGVN",
+  "field": "val_risk",
+  "old": "$12M cap — distressed/dilution.",
+  "new": "$45M cap — distressed/dilution.",
+  "why": "stale cap quote -> live $45M"
+ },
+ {
+  "t": "LGVN",
+  "field": "pitch",
+  "old": "ELPIS II (n=40) missed primary RVEF at Month 12 (p=0.8336); a MACE signal (1 vs 8) is secondary, the FDA meeting is unscheduled, and $7.2M cash lasts into Q1 2027 against a $68M cap, so dilution looks likely.",
+  "new": "ELPIS II (n=40) missed primary RVEF at Month 12 (p=0.8336); a MACE signal (1 vs 8) is secondary, the FDA meeting is unscheduled, and $7.2M cash lasts into Q1 2027 against a $45M cap, so dilution looks likely.",
+  "why": "stale cap quote -> live $45M"
+ },
+ {
+  "t": "CNXU",
+  "field": "pitch",
+  "old": "CXU has only unreviewed preclinical data, $7M of cash (3.8 quarters) on a $59M cap, and a 510(k) not expected until early 2027, against commercial filler makers; funding precedes any revenue.",
+  "new": "CXU has only unreviewed preclinical data, $2M of cash (0.5 quarters) on a $59M cap, and a 510(k) not expected until early 2027, against commercial filler makers; funding precedes any revenue.",
+  "why": "stale cash quote -> live $2M"
+ },
+ {
+  "t": "VRCA",
+  "field": "val_note",
+  "old": "VP-315: peak $300M, 20% odds (was 45%, set by a removed rule). Most BCC is cured by surgery (Mohs); the market is the advanced / hard-to-operate slice. Cash ~$3M: financing first.",
+  "new": "VP-315: peak $300M, 20% odds (was 45%, set by a removed rule). Most BCC is cured by surgery (Mohs); the market is the advanced / hard-to-operate slice. Cash ~$14M: financing first.",
+  "why": "stale cash quote -> live $14M"
+ },
+ {
+  "t": "VRCA",
+  "field": "val_risk",
+  "old": "Small cap ($85M, $21M cash); commercial execution.",
+  "new": "Small cap ($85M, $14M cash); commercial execution.",
+  "why": "stale cash quote -> live $14M"
+ },
+ {
+  "t": "LENZ",
+  "field": "pitch",
+  "old": "VIZZ sales hit $2.6M in Q3 (+~50% q/q) with >38,000 paid Rx, and $197M cash is 1.6x the $120M cap; the debate is cash-pay adoption plus an interim CEO and a marketing reorganization.",
+  "new": "VIZZ sales hit $2.6M in Q3 (+~50% q/q) with >38,000 paid Rx, and $197M cash is 2.3x the $87M cap; the debate is cash-pay adoption plus an interim CEO and a marketing reorganization.",
+  "why": "stale cap quote -> live $87M"
+ },
+ {
+  "t": "EPRX",
+  "field": "pitch",
+  "old": "RESOLVE Ph2b is fully enrolled (120 pts vs placebo) with interim data in Dec; Ph1b/2a showed 66% remission at 36 weeks, but open-label and a $565M cap near ~1.7x weighted peak leave little cushion.",
+  "new": "RESOLVE Ph2b is fully enrolled (120 pts vs placebo) with interim data in Dec; Ph1b/2a showed 66% remission at 36 weeks, but open-label and a $213M cap near ~1.7x weighted peak leave little cushion.",
+  "why": "stale cap quote -> live $213M"
+ },
+ {
+  "t": "ELOX",
+  "field": "val_risk",
+  "old": "$6M cash — distressed/dilution.",
+  "new": "$56M cash — distressed/dilution.",
+  "why": "stale cash quote -> live $56M"
+ },
+ {
+  "t": "UPB",
+  "field": "pitch",
+  "old": "Ph2 VALIANT (n=478) cut exacerbations 56% at 100 mg q12w (p<0.001), yet the cap is $119M vs $207M cash. Cash only funds through 2027, so the ~1,500-patient Ph3 starting Q1 2027 needs a raise or partner.",
+  "new": "Ph2 VALIANT (n=478) cut exacerbations 56% at 100 mg q12w (p<0.001), yet the cap is $86M vs $207M cash. Cash only funds through 2027, so the ~1,500-patient Ph3 starting Q1 2027 needs a raise or partner.",
+  "why": "stale cap quote -> live $86M"
+ },
+ {
+  "t": "ATYR",
+  "field": "pitch",
+  "old": "Ph3 EFZO-FIT missed (p=0.33); the new FVC-primary Ph3 rests on a 44-patient post-hoc subgroup and depends on a licensee. $514M cap vs $50M cash after a ~530% 12-month run.",
+  "new": "Ph3 EFZO-FIT missed (p=0.33); the new FVC-primary Ph3 rests on a 44-patient post-hoc subgroup and depends on a licensee. $353M cap vs $50M cash after a ~530% 12-month run.",
+  "why": "stale cap quote -> live $353M"
+ },
+ {
+  "t": "TLSA",
+  "field": "val_risk",
+  "old": "$1M cash — survival/dilution risk.",
+  "new": "$3M cash — survival/dilution risk.",
+  "why": "stale cash quote -> live $3M"
+ },
+ {
+  "t": "CABA",
+  "field": "pitch",
+  "old": "The market ascribes less than cash to a CAR-T with durable drug-free myositis responses (5/6 at 16 wks, all maintained); $299M vs $188M cap, topline 2H27, BLA 1Q28, but runway is only 7.1 quarters.",
+  "new": "The market ascribes less than cash to a CAR-T with durable drug-free myositis responses (5/6 at 16 wks, all maintained); $299M vs $46M cap, topline 2H27, BLA 1Q28, but runway is only 7.1 quarters.",
+  "why": "stale cap quote -> live $46M"
+ },
+ {
+  "t": "ALMS",
+  "field": "pitch",
+  "old": "Two positive Ph3s (PASI90 68.0%/62.1% at wk24 vs apremilast) and a Q4 2026 NDA sit behind a $665M cap, ~0.5x our $1.4B weighted peak, after the Sep 1 SLE miss cut the stock 57%. Sotyktu is the bar and there is no head-to-head; cash is $431M.",
+  "new": "Two positive Ph3s (PASI90 68.0%/62.1% at wk24 vs apremilast) and a Q4 2026 NDA sit behind a $494M cap, ~0.5x our $1.4B weighted peak, after the Sep 1 SLE miss cut the stock 57%. Sotyktu is the bar and there is no head-to-head; cash is $431M.",
+  "why": "stale cap quote -> live $494M"
+ },
+ {
+  "t": "MBX",
+  "field": "pitch",
+  "old": "Canvuparatide showed 63% vs 31% responders at wk12; trails YORVIPATH by 1-2 years; $482M cash and MBX 4291 obesity data in Q4.",
+  "new": "Canvuparatide showed 63% vs 31% responders at wk12; trails YORVIPATH by 1-2 years; $858M cash and MBX 4291 obesity data in Q4.",
+  "why": "stale cash quote -> live $858M"
+ },
+ {
+  "t": "GUTS",
+  "field": "pitch",
+  "old": "Pivotal 6-month win (n=308, p=0.0023, no device SAEs); De Novo filing late Q4. Runway reaches only Q2 2027, so a raise likely accompanies 12-month data; $151M cap vs $47M cash.",
+  "new": "Pivotal 6-month win (n=308, p=0.0023, no device SAEs); De Novo filing late Q4. Runway reaches only Q2 2027, so a raise likely accompanies 12-month data; $107M cap vs $47M cash.",
+  "why": "stale cap quote -> live $107M"
+ },
+ {
+  "t": "GUTS",
+  "field": "pitch",
+  "old": "Pivotal 6-month win (n=308, p=0.0023, no device SAEs); De Novo filing late Q4. Runway reaches only Q2 2027, so a raise likely accompanies 12-month data; $107M cap vs $47M cash.",
+  "new": "Pivotal 6-month win (n=308, p=0.0023, no device SAEs); De Novo filing late Q4. Runway reaches only Q2 2027, so a raise likely accompanies 12-month data; $107M cap vs $32M cash.",
+  "why": "stale cash quote -> live $32M"
+ },
+ {
+  "t": "VRXA",
+  "field": "pitch",
+  "old": "Veraxa now leads with VXA-102, a preclinical EpCAM x TAA x CD3 T-cell engager (IND ~2028); the FLT3 antibody is offered for partnering. A $148M cap is 3.7x its $40M cash with funding from notes and a purchase agreement, so dilution is the base case.",
+  "new": "Veraxa now leads with VXA-102, a preclinical EpCAM x TAA x CD3 T-cell engager (IND ~2028); the FLT3 antibody is offered for partnering. A $318M cap is 197.1x its $40M cash with funding from notes and a purchase agreement, so dilution is the base case.",
+  "why": "stale cap quote -> live $318M"
+ },
+ {
+  "t": "IAM",
+  "field": "pitch",
+  "old": "IAM1363 shows 36% systemic PR (19/53) and 41% intracranial PR (9/22) with 5.9% grade 3 TRAEs, but the field is crowded (zongertinib, T-DXd, tucatinib). $208M cash is 74% of the $280M cap; shares were below the $16 IPO price.",
+  "new": "IAM1363 shows 36% systemic PR (19/53) and 41% intracranial PR (9/22) with 5.9% grade 3 TRAEs, but the field is crowded (zongertinib, T-DXd, tucatinib). $208M cash is 44% of the $470M cap; shares were below the $16 IPO price.",
+  "why": "stale cap quote -> live $470M"
+ },
+ {
+  "t": "LYCA",
+  "field": "pitch",
+  "old": "A $1.6B cap after an October IPO rests on 96% free-IgE cut in ~8 healthy atopics (per press), 15x our $108M PoS-weighted peak; Xolair already depletes IgE and lock-up expiry looms.",
+  "new": "A $2.5B cap after an October IPO rests on 96% free-IgE cut in ~8 healthy atopics (per press), 15x our $108M PoS-weighted peak; Xolair already depletes IgE and lock-up expiry looms.",
+  "why": "stale cap quote -> live $2.5B"
+ },
+ {
+  "t": "CTY",
+  "field": "val_risk",
+  "old": "~$1.0B cap vs lead Phase 1 asset; FXI class is crowded with Bayer, BMS/J&J, Anthos/Novartis ahead. IPO-window pricing; lock-up expiry (~Apr 2027 if 180 days) adds supply. Dilution likely before 2029.",
+  "new": "~$1.5B cap vs lead Phase 1 asset; FXI class is crowded with Bayer, BMS/J&J, Anthos/Novartis ahead. IPO-window pricing; lock-up expiry (~Apr 2027 if 180 days) adds supply. Dilution likely before 2029.",
+  "why": "stale cap quote -> live $1.5B"
+ },
+ {
+  "t": "CTY",
+  "field": "pitch",
+  "old": "Biomarker-only Ph1 (85% FXI knockdown, no bleeding or VTE endpoints) in a field led by Bayer, BMS/J&J and Anthos/Novartis; the $968M cap is 6.8x cash of $142M with 4.7 quarters of runway. ASH data Dec 12.",
+  "new": "Biomarker-only Ph1 (85% FXI knockdown, no bleeding or VTE endpoints) in a field led by Bayer, BMS/J&J and Anthos/Novartis; the $1.5B cap is 4.6x cash of $142M with 4.7 quarters of runway. ASH data Dec 12.",
+  "why": "stale cap quote -> live $1.5B"
+ },
+ {
+  "t": "CTY",
+  "field": "pitch",
+  "old": "Biomarker-only Ph1 (85% FXI knockdown, no bleeding or VTE endpoints) in a field led by Bayer, BMS/J&J and Anthos/Novartis; the $1.5B cap is 4.6x cash of $142M with 4.7 quarters of runway. ASH data Dec 12.",
+  "new": "Biomarker-only Ph1 (85% FXI knockdown, no bleeding or VTE endpoints) in a field led by Bayer, BMS/J&J and Anthos/Novartis; the $1.5B cap is 4.6x cash of $323M with 4.7 quarters of runway. ASH data Dec 12.",
+  "why": "stale cash quote -> live $323M"
+ },
+ {
+  "t": "RTSN",
+  "field": "ol_sum",
+  "old": "No blood pressure data published and $13M of cash.",
+  "new": "No blood pressure data published and $9M of cash.",
+  "why": "stale cash quote -> live $9M"
+ },
+ {
+  "t": "GERN",
+  "field": "pitch",
+  "old": "IMpactMF was stopped Oct 28, but RYTELO grew to $60.1M (+27% YoY) with $1.4M net income; $339M cash is 49% of the $686M cap, near our $700M peak, and Germany launches by YE26.",
+  "new": "IMpactMF was stopped Oct 28, but RYTELO grew to $60.1M (+27% YoY) with $1.4M net income; $339M cash is 55% of the $686M cap, near our $450M peak, and Germany launches by YE26.",
+  "why": "stale peak quote -> live $450M"
+ },
+ {
+  "t": "MLYS",
+  "field": "pitch",
+  "old": "Two positive pivotals and a Dec-22 PDUFA at 90% PoS; the $1.3B cap (2.1x $625M cash) is 0.5x the $2.8B peak, though as #2 behind AstraZeneca's approved baxdrostat, payer terms set the ramp.",
+  "new": "Two positive pivotals and a Dec-22 PDUFA at 90% PoS; the $1.3B cap (1.9x $625M cash) is 0.5x the $1.2B peak, though as #2 behind AstraZeneca's approved baxdrostat, payer terms set the ramp.",
+  "why": "stale peak quote -> live $1.2B"
+ },
+ {
+  "t": "ENTX",
+  "field": "val_note",
+  "old": "Peak $1.5B, 40% odds: an oral PTH would expand the anabolic osteoporosis market (injectables ~$1-2B), ~150K patients at ~$9K; a Ph3 on BMD is still ahead.",
+  "new": "Peak $800M, 40% odds: an oral PTH would expand the anabolic osteoporosis market (injectables ~$1-2B), ~150K patients at ~$9K; a Ph3 on BMD is still ahead.",
+  "why": "stale peak quote -> live $800M"
+ },
+ {
+  "t": "CING",
+  "field": "val_note",
+  "old": "Peak $250M: another once-daily dexmethylphenidate in a generic-crowded stimulant market; recent branded ADHD launches (Azstarys, Qelbree) took years to reach $200-400M with big sales forces.",
+  "new": "Peak $80M: another once-daily dexmethylphenidate in a generic-crowded stimulant market; recent branded ADHD launches (Azstarys, Qelbree) took years to reach $200-400M with big sales forces.",
+  "why": "stale peak quote -> live $80M"
+ },
+ {
+  "t": "MLYS",
+  "field": "th_miss",
+  "old": "At {cap} with {cash} of cash, the price implies ~{imp} odds of reaching a $2.8B peak; we use {ours}. The debate is not approval but uptake as the #2 aldosterone synthase inhibitor behind AstraZeneca's baxdrostat, and we think a large resistant-hypertension market fits two drugs.",
+  "new": "At {cap} with {cash} of cash, the price implies ~{imp} odds of reaching a {oursales} peak; we use {ours}. The debate is not approval but uptake as the #2 aldosterone synthase inhibitor behind AstraZeneca's baxdrostat, and we think a large resistant-hypertension market fits two drugs.",
+  "why": "our peak quote -> {oursales} (filled live)"
+ },
+ {
+  "t": "OCUL",
+  "field": "th_miss",
+  "old": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a $3.6B peak; we use {ours} because a superiority result with FDA alignment on the filing is rarer than the price suggests.",
+  "new": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a {oursales} peak; we use {ours} because a superiority result with FDA alignment on the filing is rarer than the price suggests.",
+  "why": "our peak quote -> {oursales} (filled live)"
+ },
+ {
+  "t": "FDMT",
+  "field": "th_miss",
+  "old": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a $3.8B peak; we use {ours} because two-year durability is already shown and the Ph3 bar is non-inferior vision with fewer injections.",
+  "new": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a {oursales} peak; we use {ours} because two-year durability is already shown and the Ph3 bar is non-inferior vision with fewer injections.",
+  "why": "our peak quote -> {oursales} (filled live)"
+ },
+ {
+  "t": "NTLA",
+  "field": "th_miss",
+  "old": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a $4.0B peak; we use {ours}. The stock trades on launch-funding fears, but a one-time cure in a disease treated with lifelong injectables (Takhzyro, ~87% attack reduction) should take share fast.",
+  "new": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a {oursales} peak; we use {ours}. The stock trades on launch-funding fears, but a one-time cure in a disease treated with lifelong injectables (Takhzyro, ~87% attack reduction) should take share fast.",
+  "why": "our peak quote -> {oursales} (filled live)"
+ },
+ {
+  "t": "MLTX",
+  "field": "th_miss",
+  "old": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a $2.2B peak; we use {ours}. The market is weighing the single VELA-2 miss and the lack of a head-to-head trial; the pooled week-52 durability is the better guide to how doctors will use it.",
+  "new": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a {oursales} peak; we use {ours}. The market is weighing the single VELA-2 miss and the lack of a head-to-head trial; the pooled week-52 durability is the better guide to how doctors will use it.",
+  "why": "our peak quote -> {oursales} (filled live)"
+ },
+ {
+  "t": "MLYS",
+  "field": "pitch",
+  "old": "Two positive pivotals and a Dec-22 PDUFA at 90% PoS; the $1.3B cap (1.9x $625M cash) is 0.5x the $1.2B peak, though as #2 behind AstraZeneca's approved baxdrostat, payer terms set the ramp.",
+  "new": "Two positive pivotals and a Dec-22 PDUFA at 90% PoS; the $1.3B cap (1.9x $625M cash) is about 1x our $1.2B peak, though as #2 behind AstraZeneca's approved baxdrostat, payer terms set the ramp.",
+  "why": "cap-to-peak multiple matched to the live peak"
+ },
+ {
+  "t": "SLBT",
+  "field": "val_risk",
+  "old": "Micro-cap ($25M, ~$8M cash) — not a real blood-cancer play.",
+  "new": "Micro-cap ($213M, ~$8M cash): not a real blood-cancer play.",
+  "why": "cap and cash to live"
+ },
+ {
+  "t": "ENTX",
+  "field": "val_note",
+  "old": "Peak $800M, 40% odds: an oral PTH would expand the anabolic osteoporosis market (injectables ~$1-2B), ~150K patients at ~$9K; a Ph3 on BMD is still ahead.",
+  "new": "Peak $800M, 40% odds: an oral PTH would expand the anabolic osteoporosis market (injectables ~$1-2B), ~89K patients at ~$9K; a Ph3 on BMD is still ahead.",
+  "why": "patient count matched to the live peak"
+ },
+ {
+  "t": "COGT",
+  "field": "stage_full",
+  "old": "3 NDAs for bezuclastinib: GIST with sunitinib (Priority Review, PDUFA Nov 30 2026), NonAdvSM (PDUFA Dec 30 2026), AdvSM (accepted Sep 15 2026, PDUFA Jun 29 2027, no AdCom planned, no review issues identified). Cash and marketable securities $792.3M at Jun 30 2026, pro forma $865.9M after $73.6M ATM; funds operations into late 2028.",
+  "new": "Bezuclastinib: GIST (with sunitinib) approved Nov 24 2026 as Ekitna; NonAdvSM PDUFA Dec 30 2026 and AdvSM PDUFA Jun 29 2027 (accepted Sep 15 2026, no AdCom planned) pending and carry most of the value. Cash and marketable securities $792.3M at Jun 30 2026, pro forma $865.9M after $73.6M ATM; funds operations into late 2028.",
+  "why": "GIST approval Nov 24 2026 (Fierce Pharma); stage stays Filed for the pending indications"
+ },
+ {
+  "t": "AUTL",
+  "field": "eff_short",
+  "old": "Ph1 CARLYSLE (severe refractory SLE, all w refractory lupus nephritis, n=6): 83% achieved DORIS remission, 50% complete renal response — ALL responses/remissions ongoing w NO evidence of disease activity at median 8.9-mo follow-up; no ICANS, no high-grade CRS…",
+  "new": "Ph1 CARLYSLE (severe refractory SLE, all w refractory lupus nephritis, n=6): 83% achieved DORIS remission, 50% complete renal response — ALL responses/remissions ongoing w NO evidence of disease activity at median 8.9-mo follow-up; no ICANS.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "CLLS",
+  "field": "eff_short",
+  "old": "No efficacy data yet; 4Q26 BALLI-01 pivotal Ph2 first interim. Precise preclinical data:.HEAL-101 (hypertriglyceridemic transgenic mouse model) ~70% mean APOC3 reduction, ~76% mean TG decrease vs…",
+  "new": "No efficacy data yet; 4Q26 BALLI-01 pivotal Ph2 first interim. Precise preclinical data:.HEAL-101 (hypertriglyceridemic transgenic mouse model) ~70% mean APOC3 reduction.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "CCCC",
+  "field": "eff_short",
+  "old": "Ph1 (median 7 priors): 53% ORR at RP2D (incl.",
+  "new": "Ph1 (median 7 priors): 53% ORR at RP2D.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "OLMA",
+  "field": "peak_basis",
+  "old": "~6.7K patients x $150K net = $1B peak (judged peak; patients implied); oral SERDs are a crowded class (elacestrant approved",
+  "new": "~6.7K patients x $150K net = $1B peak (judged peak; patients implied); oral SERDs are a crowded class.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "FHTX",
+  "field": "eff_short",
+  "old": "No efficacy data yet; 2027 EP300 degrader IND filing, targeted 2027. Preclinical MM models: EP300 degrader showed anti-tumor activity superior to inobrodib (CBP/EP300 inhibitor) incl. complete responses, better…",
+  "new": "No efficacy data yet; 2027 EP300 degrader IND filing, targeted 2027. Preclinical MM models: EP300 degrader showed anti-tumor activity superior to inobrodib (CBP/EP300 inhibitor) incl. complete responses.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "NTHI",
+  "field": "eff_short",
+  "old": "Ph2a (n=24, recurrent IDH1-mutant high-grade glioma, self-administered at home): 6-mo PFS 48.9% vs 20% prespecified historical benchmark (p=0.0047); mOS 26.09mo; 86.7% alive at 6mo; 5/24 remained on treatment, one w an ongoing PR beyond 114 days. $15M raise…",
+  "new": "Ph2a (n=24, recurrent IDH1-mutant high-grade glioma, self-administered at home): 6-mo PFS 48.9% vs 20% prespecified historical benchmark (p=0.0047); mOS 26.09mo; 86.7% alive at 6mo; 5/24 remained on treatment.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "CNXU",
+  "field": "eff_short",
+  "old": "No efficacy data yet; 1Q27 CXU 510 submission. Direct-listed on Nasdaq May 2026; regulatory strategy targets 510 (k) predicate pathway (bovine collagen predicates) to compress timelines vs PMA/de…",
+  "new": "No efficacy data yet; 1Q27 CXU 510 submission. Direct-listed on Nasdaq May 2026; regulatory strategy targets 510 (k) predicate pathway (bovine collagen predicates).",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "SABS",
+  "field": "eff_short",
+  "old": "Ph1 HUMAN trial (T1D cohort, n=6, 4 treated/2 pbo): treated pts showed NO decrease in C-peptide at D120; 3 of 4 T1D pts were 'super responders' for C-peptide preservation, correlated w CD4+ T-cell exhaustion (the intended mechanism); improved glycemic control…",
+  "new": "Ph1 HUMAN trial (T1D cohort, n=6, 4 treated/2 pbo): treated pts showed NO decrease in C-peptide at D120; 3 of 4 T1D pts were 'super responders' for C-peptide preservation, correlated w CD4+ T-cell exhaustion (the intended mechanism)",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "JBIO",
+  "field": "eff_short",
+  "old": "Ph1 (n=32 healthy volunteers, single ascending SC dose): ~70% mean IgA reduction sustained at 12 wks; simulations project >70% IgA reduction at steady-state w 350mg every-12-wk maintenance after a 700mg induction — faster, deeper…",
+  "new": "Ph1 (n=32 healthy volunteers, single ascending SC dose): ~70% mean IgA reduction sustained at 12 wks; simulations project >70% IgA reduction at steady-state w 350mg every-12-wk maintenance after a 700mg induction.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "AUPH",
+  "field": "eff_short",
+  "old": "IMPORTANT: Kezar itself had already NARROWED zetomipzomib's development focus to autoimmune hepatitis (AIH) before the acquisition, after positive Ph2a PORTOLA AIH data (36% steroid-sparing remission vs 0% pbo) and preliminary but deprioritized signals in lupus nephritis…",
+  "new": "IMPORTANT: Kezar itself had already NARROWED zetomipzomib's development focus to autoimmune hepatitis (AIH) before the acquisition, after positive Ph2a PORTOLA AIH data (36% steroid-sparing remission vs 0% pbo).",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "ELOX",
+  "field": "eff_short",
+  "old": "Ph2 proof-of-concept (n=3, nonsense-mutation Alport): 100% biopsy response rate — all 3 pts showed improved podocyte foot process effacement (independently confirmed by 2 separate expert/quantitative analyses); one patient achieved clinical remission w -49% UPCR reduction (p=0.009)…",
+  "new": "Ph2 proof-of-concept (n=3, nonsense-mutation Alport): 100% biopsy response rate — all 3 pts showed improved podocyte foot process effacement (independently confirmed by 2 separate expert/quantitative analyses)",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "CABA",
+  "field": "eff_short",
+  "old": "Ph1/2 RESET-Myositis: 80% (8/10) DM/ASyS pts would have met registrational primary endpoint; 83% (5/6) achieved immunomodulator-free moderate-to-major TIS response at 16 wks, ALL maintained response through latest follow-up…",
+  "new": "Ph1/2 RESET-Myositis: 80% (8/10) DM/ASyS pts would have met registrational primary endpoint; 83% (5/6) achieved immunomodulator-free moderate-to-major TIS response at 16 wks.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "ELDN",
+  "field": "eff_short",
+  "old": "Ph2 BESTOW (kidney transplant, n=51): eGFR 69 mL/min/1.73m2 at 12 mo — highest mean eGFR reported to date in larger kidney transplant rejection-prevention trials; efficacy-failure composite 22.2% (tegoprubart) vs higher on tacrolimus; long-term extension…",
+  "new": "Ph2 BESTOW (kidney transplant, n=51): eGFR 69 mL/min/1.73m2 at 12 mo — highest mean eGFR reported to date in larger kidney transplant rejection-prevention trials; efficacy-failure composite 22.2% (tegoprubart) vs higher on tacrolimus.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "AVTX",
+  "field": "eff_short",
+  "old": "Ph2 LOTUS (HS, n=253): MET primary endpoint at both doses — HiSCR75 42.2% (p=0.018) and 42.9% (p=0.015) vs 25.6% pbo at W16, described as the highest absolute improvements observed in trials of similar/larger size for this endpoint; consistent effect across both dosing regimens…",
+  "new": "Ph2 LOTUS (HS, n=253): MET primary endpoint at both doses — HiSCR75 42.2% (p=0.018) and 42.9% (p=0.015) vs 25.6% pbo at W16, described as the highest absolute improvements observed in trials of similar/larger size for this endpoint.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "ARTV",
+  "field": "eff_short",
+  "old": "Ph2a basket trial (refractory RA, 13 w 6mo): 71% ACR50 response at 6 mo, no relapses, no new immunomodulatory agents required; deep B-cell depletion comparable to CD19 CAR-T therapies; tolerability supportive of OUTPATIENT administration in community settings…",
+  "new": "Ph2a basket trial (refractory RA, 13 w 6mo): 71% ACR50 response at 6 mo, no relapses, no new immunomodulatory agents required; deep B-cell depletion comparable to CD19 CAR-T therapies.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "AVIR",
+  "field": "eff_short",
+  "old": "Ph3 C-BEYOND (North America, 905 pts): positive (Jul 28) — met primary endpoint of statistical non-inferiority vs Epclusa (sofosbuvir/velpatasvir); non-cirrhotic pts…",
+  "new": "Ph3 C-BEYOND (North America, 905 pts): positive (Jul 28) — met primary endpoint of statistical non-inferiority vs Epclusa (sofosbuvir/velpatasvir)",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "DTIL",
+  "field": "eff_short",
+  "old": "Ph1/2a ELIMINATE-B: Cohort 1 showed 47-69% HBsAg reduction; no dose-limiting toxicities through 0.8mg/kg (Cohort 3); paired biopsy data provided the first MOLECULAR EVIDENCE of successful cccDNA elimination/inactivation in HBV pts — direct proof-of-mechanism…",
+  "new": "Ph1/2a ELIMINATE-B: Cohort 1 showed 47-69% HBsAg reduction; no dose-limiting toxicities through 0.8mg/kg (Cohort 3); paired biopsy data provided the first MOLECULAR EVIDENCE of successful cccDNA elimination/inactivation in HBV pts.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "PCVX",
+  "field": "eff_short",
+  "old": "Ph3 OPUS-1 (~4, 000 adults, head-to-head vs Prevnar 20 and Capvaxive/PCV21) met all primary endpoints: non-inferiority for all 28 serotypes shared w PCV20/PCV21 and superiority for 3 unique serotypes plus 20B; serotypes 3 and 12F passed only the historical threshold vs PCV21…",
+  "new": "Ph3 OPUS-1 (~4, 000 adults, head-to-head vs Prevnar 20 and Capvaxive/PCV21) met all primary endpoints: non-inferiority for all 28 serotypes shared w PCV20/PCV21 and superiority for 3 unique serotypes plus 20B.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "BEAM",
+  "field": "peak_basis",
+  "old": "~1.7K patients x $2M net = $2.5B peak (judged peak; patients implied); one-time base editing for severe AATD (PiZZ",
+  "new": "~1.7K patients x $2M net = $2.5B peak (judged peak; patients implied); one-time base editing for severe AATD.",
+  "why": "truncated text trimmed to the last complete clause"
+ },
+ {
+  "t": "INCY",
+  "field": "eff_short",
+  "old": "Ph3 STOP-HS1/2 (~1, 200 pts): 54-wk data — up to 71.4% HiSCR50, 57% HiSCR75, 29% HiSCR100 (complete clearance); durable, similar safety to W24 data.",
+  "new": "Ph3 STOP-HS1/2 (~1,200 pts): 54-wk data — up to 71.4% HiSCR50, 57% HiSCR75, 29% HiSCR100 (complete clearance); durable, similar safety to W24 data.",
+  "why": "split number joined"
+ },
+ {
+  "t": "BLTE",
+  "field": "eff_short",
+  "old": "Ph3 DRAGON (STGD1): met primary endpoint, 36% reduction in lesion growth (p=0.0033) — first therapeutic ever to show efficacy in Stargardt disease. If approved, would be the first-ever treatment for STGD1 (~53, 000 US pts).",
+  "new": "Ph3 DRAGON (STGD1): met primary endpoint, 36% reduction in lesion growth (p=0.0033) — first therapeutic ever to show efficacy in Stargardt disease. If approved, would be the first-ever treatment for STGD1 (~53,000 US pts).",
+  "why": "split number joined"
+ },
+ {
+  "t": "CLDX",
+  "field": "eff_short",
+  "old": "Ph3 EMBARQ-CSU1/CSU2 (n=1, 939, largest antihistamine-refractory CSU program): both met primary (UAS7 ~-20 vs -10.7/-11.4 pbo, p<0.00001) and all key secondaries; W24 complete response 45-54% vs 15-18% pbo; omalizumab-refractory CR 42-55%. Cold urticaria/symptomatic dermographism Ph3s ongoing; prurigo nodularis Ph2 failed (Jul 21).",
+  "new": "Ph3 EMBARQ-CSU1/CSU2 (n=1,939, largest antihistamine-refractory CSU program): both met primary (UAS7 ~-20 vs -10.7/-11.4 pbo, p<0.00001) and all key secondaries; W24 complete response 45-54% vs 15-18% pbo; omalizumab-refractory CR 42-55%. Cold urticaria/symptomatic dermographism Ph3s ongoing; prurigo nodularis Ph2 failed (Jul 21).",
+  "why": "split number joined"
+ },
+ {
+  "t": "GENB",
+  "field": "eff_short",
+  "old": "Ph1 (n=96, mild-moderate asthma):; sustained reductions in eosinophils, FeNO, IL-5, IL-13 for at least 6 mo Ph3 SOLAIRIA-1/2 (severe asthma, ~1, 600 pts, 52-wk exacerbation endpoint) recruiting across 33 of a planned 42 countries.",
+  "new": "Ph1 (n=96, mild-moderate asthma):; sustained reductions in eosinophils, FeNO, IL-5, IL-13 for at least 6 mo Ph3 SOLAIRIA-1/2 (severe asthma, ~1,600 pts, 52-wk exacerbation endpoint) recruiting across 33 of a planned 42 countries.",
+  "why": "split number joined"
+ },
+ {
+  "t": "IMUX",
+  "field": "eff_short",
+  "old": "Ph3 ENSURE-1/2 (relapsing MS, n=2, 221) failed Dec 8 2026: time to first relapse HR 0.88 (p=0.269) and 0.87 (p=0.245); secondaries consistent w no meaningful effect. Ph2 CALLIPER (progressive MS): ~20-24% reduction in 24-wk confirmed disability worsening (Ph2, not confirmed).",
+  "new": "Ph3 ENSURE-1/2 (relapsing MS, n=2,221) failed Dec 8 2026: time to first relapse HR 0.88 (p=0.269) and 0.87 (p=0.245); secondaries consistent w no meaningful effect. Ph2 CALLIPER (progressive MS): ~20-24% reduction in 24-wk confirmed disability worsening (Ph2, not confirmed).",
+  "why": "split number joined"
+ },
+ {
+  "t": "PCVX",
+  "field": "eff_short",
+  "old": "Ph3 OPUS-1 (~4, 000 adults, head-to-head vs Prevnar 20 and Capvaxive/PCV21) met all primary endpoints: non-inferiority for all 28 serotypes shared w PCV20/PCV21 and superiority for 3 unique serotypes plus 20B.",
+  "new": "Ph3 OPUS-1 (~4,000 adults, head-to-head vs Prevnar 20 and Capvaxive/PCV21) met all primary endpoints: non-inferiority for all 28 serotypes shared w PCV20/PCV21 and superiority for 3 unique serotypes plus 20B.",
+  "why": "split number joined"
+ },
+ {
+  "t": "SPRB",
+  "field": "eff_short",
+  "old": "6-yr, 22-patient (~6, 000-dose) data: durable CSF heparan-sulfate (HS-NRE) normalization + STABILIZED Bayley-III cognition (vs relentless natural-history decline) — a first for MPS IIIB.",
+  "new": "6-yr, 22-patient (~6,000-dose) data: durable CSF heparan-sulfate (HS-NRE) normalization + STABILIZED Bayley-III cognition (vs relentless natural-history decline) — a first for MPS IIIB.",
+  "why": "split number joined"
+ },
+ {
+  "t": "VSTM",
+  "field": "drug-aliases",
+  "old": null,
+  "new": "VS-7375",
+  "why": "lead listed twice under another name"
+ },
+ {
+  "t": "ACRS",
+  "field": "drug-aliases",
+  "old": null,
+  "new": "ATI-052",
+  "why": "lead listed twice under another name"
+ },
+ {
+  "t": "FHTX",
+  "field": "drug-aliases",
+  "old": null,
+  "new": "Selective EP300 degrader",
+  "why": "lead listed twice under another name"
+ }
+]

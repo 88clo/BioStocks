@@ -1,0 +1,457 @@
+{
+"built": "2026-12-17",
+"summary": {
+"issues": 49,
+"waived": 26,
+"high": 0,
+"names": 49,
+"by_check": {
+"launch_odds": 46,
+"text_cash": 1,
+"text_peak": 2
+}
+},
+"rows": [
+{
+"t": "ADCT",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $84M vs peak $381M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "CTOR",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $6M vs peak $245M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "OMER",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $144M vs peak $375M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "RIGL",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Commercial (VEPPANU approved May 2026, launched Aug 13); R289 Phase 1b: launch odds not judged (model uses 50%); run-rate $289M vs peak $960M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "GERN",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $240M vs peak $450M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "AAPG",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $0M vs peak $700M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "IBRX",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $195M vs peak $1296M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "URGN",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $356M vs peak $800M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "TLX",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Commercial (imaging); TLX591 Phase 3: launch odds not judged (model uses 50%); run-rate $980M vs peak $2520M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "VSTM",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Commercial (LGSOC); VS-7375 Phase 1/2: launch odds not judged (model uses 50%); run-rate $100M vs peak $2500M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "NUVB",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $110M vs peak $800M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "NVCT",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved (China only); US pre-IND: launch odds not judged (model uses 50%); run-rate $0M vs peak $1000M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "PBYI",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $214M vs peak $450M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "IOVA",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $486M vs peak $2250M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "FENC",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $78M vs peak $150M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "MIST",
+"check": "launch_odds",
+"severity": "med",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $4M vs peak $200M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "LQDA",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $682M vs peak $2100M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "ABEO",
+"check": "launch_odds",
+"severity": "med",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $54M vs peak $250M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "DERM",
+"check": "launch_odds",
+"severity": "med",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $76M vs peak $300M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "OTLK",
+"check": "launch_odds",
+"severity": "med",
+"detail": "Approved / Launching: launch odds not judged (model uses 50%); run-rate $0M vs peak $150M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "TARS",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $778M vs peak $4950M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "PHAT",
+"check": "launch_odds",
+"severity": "med",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $339M vs peak $1500M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "ARDX",
+"check": "launch_odds",
+"severity": "med",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $502M vs peak $1300M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "SPRY",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $134M vs peak $469M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "VRDN",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $99M vs peak $2100M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "MNKD",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $408M vs peak $600M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "TVTX",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $881M vs peak $1300M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "VERA",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $0M vs peak $1250M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "AUPH",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $318M vs peak $650M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "ADMA",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $564M vs peak $1200M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "MESO",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $112M vs peak $900M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "ARQT",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $576M vs peak $1125M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "INVA",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $198M vs peak $500M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "PYPD",
+"check": "text_peak",
+"severity": "med",
+"detail": "pitch says '$400M peak'; live peak $120M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "SIGA",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $5M vs peak $200M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "NVAX",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $103M vs peak $450M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "PGEN",
+"check": "text_peak",
+"severity": "med",
+"detail": "pitch says '$1.8B peak'; live peak $1,200M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "INO",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $1M vs peak $202M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "KMDA",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $208M vs peak $350M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "IONS",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $192M vs peak $1800M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "ARWR",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $26M vs peak $3500M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "RARE",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $692M vs peak $1500M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "AMRN",
+"check": "launch_odds",
+"severity": "med",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $158M vs peak $250M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "SRRK",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $2M vs peak $1200M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "HRMY",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $1076M vs peak $1680M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "ACOG",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $31M vs peak $150M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "LXRX",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Commercial + pipeline: launch odds not judged (model uses 50%); run-rate $5M vs peak $1800M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "VRXA",
+"check": "text_cash",
+"severity": "low",
+"detail": "pitch says '$40M cash'; live cash $2M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "ALNY",
+"check": "launch_odds",
+"severity": "med",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $5160M vs peak $12000M",
+"fields": [
+"pos_comm"
+]
+}
+]
+}

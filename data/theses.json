@@ -33,7 +33,7 @@
   },
   "MLYS": {
    "th_view": "Long into the Dec 22 PDUFA: lorundrostat has two positive pivotals (placebo-adjusted SBP −9.1 mmHg in Launch-HTN, −7.9 mmHg in Advance-HTN) on top of background therapy.",
-   "th_miss": "At {cap} with {cash} of cash, the price implies ~{imp} odds of reaching a $2.8B peak; we use {ours}. The debate is not approval but uptake as the #2 aldosterone synthase inhibitor behind AstraZeneca's baxdrostat, and we think a large resistant-hypertension market fits two drugs.",
+   "th_miss": "At {cap} with {cash} of cash, the price implies ~{imp} odds of reaching a {oursales} peak; we use {ours}. The debate is not approval but uptake as the #2 aldosterone synthase inhibitor behind AstraZeneca's baxdrostat, and we think a large resistant-hypertension market fits two drugs.",
    "th_cat": "FDA decision Dec 22 2026, then launch metrics and AstraZeneca's Baxfendy sales as the class read-across. We are wrong if the label restricts use for potassium, or if Baxfendy sales stay flat through mid-2027.",
    "ceo_notes": [
     {
@@ -107,7 +107,7 @@
   },
   "MLTX": {
    "th_view": "Agree. HiSCR75 35-36% ≈ Bimzelx cross-trial; VELA-2 missed on the primary strategy; $1.2B already prices a me-too.",
-   "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a $2.2B peak; we use {ours}. The market is weighing the single VELA-2 miss and the lack of a head-to-head trial; the pooled week-52 durability is the better guide to how doctors will use it.",
+   "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a {oursales} peak; we use {ours}. The market is weighing the single VELA-2 miss and the lack of a head-to-head trial; the pooled week-52 durability is the better guide to how doctors will use it.",
    "th_cat": "FDA acceptance and PDUFA date for the HS BLA (around Nov-Dec 2026). We would change our mind on a refuse-to-file or a standard review with an advisory committee focused on VELA-2.",
    "ceo_notes": [
     {
@@ -118,7 +118,7 @@
   },
   "OCUL": {
    "th_view": "Long: AXPAXLI beat aflibercept on maintained vision in SOL-1 (74.1% vs 65.9%, p=0.0006), the first superiority win over an approved anti-VEGF in wet AMD.",
-   "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a $3.6B peak; we use {ours} because a superiority result with FDA alignment on the filing is rarer than the price suggests.",
+   "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a {oursales} peak; we use {ours} because a superiority result with FDA alignment on the filing is rarer than the price suggests.",
    "th_cat": "NDA submission (Q4 2026). Our view changes if the filing slips or FDA requires SOL-R (2028) before approval.",
    "ceo_notes": [
     {
@@ -299,7 +299,7 @@
   },
   "NTLA": {
    "th_view": "Long: lonvo-z met all HAELO endpoints (NEJM), with most patients attack-free and off treatment after one 50 mg dose; priority review sets a Mar 10 2027 PDUFA with no advisory committee.",
-   "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a $4.0B peak; we use {ours}. The stock trades on launch-funding fears, but a one-time cure in a disease treated with lifelong injectables (Takhzyro, ~87% attack reduction) should take share fast.",
+   "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a {oursales} peak; we use {ours}. The stock trades on launch-funding fears, but a one-time cure in a disease treated with lifelong injectables (Takhzyro, ~87% attack reduction) should take share fast.",
    "th_cat": "FDA decision Mar 10 2027. We would cut on a CRL or a label requiring long-term follow-up that slows uptake.",
    "ceo_notes": [
     {
@@ -343,7 +343,7 @@
   },
   "FDMT": {
    "th_view": "Long: 4D-150, a one-time intravitreal gene therapy, cut aflibercept injections 78% over two years in PRISM (n=45), and both Ph3s are fully enrolled.",
-   "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a $3.8B peak; we use {ours} because two-year durability is already shown and the Ph3 bar is non-inferior vision with fewer injections.",
+   "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds of a {oursales} peak; we use {ours} because two-year durability is already shown and the Ph3 bar is non-inferior vision with fewer injections.",
    "th_cat": "4FRONT-1 Ph3 topline vs aflibercept (Q2 2027). We would cut if vision is not non-inferior or inflammation needs chronic steroids.",
    "ceo_notes": [
     {

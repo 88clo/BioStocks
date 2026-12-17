@@ -1,0 +1,115 @@
+"""Data consistency check (Dec 17 2026) -> data/consistency.json.
+Why: Replimune showed 'Approved' with 50% odds and a works value under its cap, and free-text notes kept quoting old caps,
+odds and outcomes after the live numbers moved. This script lists every place where the stored inputs disagree with each
+other, so the weekly run (and the digest) surfaces them instead of the PM finding them on a card.
+Checks (severity high / med / low):
+  launch_odds        approved/commercial lead with no judged launch odds (pos_comm): the model uses the 50% default
+  failed_not_applied efficacy/stage text says the lead failed or was discontinued, but the odds were not cut
+  pdufa_vs_stage     a PDUFA marked done/approved while the stage is still Filed; approved but a PDUFA still ahead
+  text_cap / text_cash / text_peak  a free-text field quotes a cap / cash / peak more than 30% off the live number
+  text_odds          a free-text field quotes 'our' odds more than 10 points off the live PoS
+  call_words         a text field argues the opposite side of the current call
+  truncated          stored text that ends mid-word, with an ellipsis or an open parenthesis
+  peak_build         patients x net price more than 25% off the peak sales we use
+  next_cat_past      the next catalyst's window has already closed
+  stale_inputs       the stale scan holds the name out (news after our inputs)
+  alias_dup          a pipeline program that is the lead under another name, not folded on the card
+  garbled_number     numbers split by a stray space ('n=2, 221')
+Run: python3 scripts/consistency_check.py   (after stale_scan.py in scripts/weekly.py)"""
+import json, re, pathlib, datetime as dt
+root = pathlib.Path(__file__).resolve().parents[1]
+D = [r for r in json.load(open(root / "data/data.json")) if r.get("ta") not in ("Acquired / Inactive", "Acquired")]
+TH = json.load(open(root / "data/theses.json")).get("theses", {})
+ST = (json.load(open(root / "data/stale-flags.json")) if (root / "data/stale-flags.json").exists() else {}).get("flags", {})
+AL = json.load(open(root / "data/drug-aliases.json")) if (root / "data/drug-aliases.json").exists() else {}
+PA = json.load(open(root / "data/pipeline_assets.json")).get("assets", []) if (root / "data/pipeline_assets.json").exists() else []
+TODAY = dt.date.today().isoformat()
+out = []
+def add(t, check, sev, detail, fields): out.append({"t": t, "check": check, "severity": sev, "detail": detail, "fields": fields})
+NUM = r"\$\s?(\d+(?:\.\d+)?)\s?([BbMm])\b"
+def val(m): return float(m.group(1)) * (1e9 if m.group(2).lower() == "b" else 1e6)
+# a number counts only when the word sits right next to it: "$1.2B cap", "cap of $1.2B", "at $1.2B (", "$625M cash",
+# "cash of $625M", "$1.2B peak", "peak sales of $1.2B" (historic raises, targets and deal sizes are not matched)
+PAT = {
+    "cap": [NUM + r"\s+(?:market\s+)?cap\b", r"\b(?:market\s+)?cap(?:italization)?\s+(?:of\s+|is\s+|at\s+)?(?:~|about\s)?" + NUM, r"\bAt\s+(?:~|about\s)?" + NUM + r"(?=\s*(?:\(|,|with|vs|against|the|on))"],
+    "cash": [NUM + r"\s+(?:of\s+)?(?:net\s+)?cash\b(?!\s+(?:burn|raise|upfront|payment))", r"\b(?:net\s+)?cash\s+(?:of\s+|is\s+)?(?:~|about\s)?" + NUM + r"(?!\s*(?:raise|upfront|/q|a quarter|per quarter))"],
+    "peak": [NUM + r"\s+(?:US\s+|WW\s+|global\s+)?peak\b", r"\bpeak(?:\s+sales)?\s+(?:of\s+|is\s+|at\s+)?(?:~|about\s)?" + NUM],
+}
+def found(kind, s): return [(val(m), m.group(0)) for p in PAT[kind] for m in re.finditer(p, s, re.I)]
+TXT = ["val_note", "val_risk", "call_reason", "pitch", "ol_sum", "peak_basis", "value_driver", "sci_risk"]
+LONGC, SHORTC = ("LONG", "STRONG BUY"), ("SHORT", "STRONG SHORT")
+assets_by_t = {}
+for a in PA: assets_by_t.setdefault(a.get("ticker"), []).append(a)
+for r in D:
+    t = r["ticker"]; st = str(r.get("stage") or ""); call = str(r.get("call") or "").upper()
+    th = TH.get(t, {}); texts = {k: str(r.get(k) or "") for k in TXT}
+    for k in ("th_view", "th_miss", "th_cat"): texts[k] = re.sub(r"<[^>]+>", " ", str(th.get(k) or ""))
+    eff = str(r.get("efficacy") or "") + " " + str(r.get("stage_full") or "")
+    # launch odds
+    if re.match(r"Approved|Commercial|Marketed", st) and not isinstance(r.get("pos_comm"), (int, float)):
+        rq = r.get("rev_q"); run = 4 * rq if isinstance(rq, (int, float)) and rq > 0 else 0; pk = r.get("peak_sales") or 0
+        if not (pk and run >= .7 * pk):
+            add(t, "launch_odds", "med" if call in LONGC + SHORTC else "low",
+                f"{st}: launch odds not judged (model uses 50%); run-rate ${run/1e6:.0f}M vs peak ${pk/1e6:.0f}M", ["pos_comm"])
+    # failed lead not applied
+    lead = re.split(r"[\s(—,/-]", str(r.get("drug") or ""))[0].lower()
+    for sent in re.split(r"(?<=[.;|])\s+", eff):
+        if lead and len(lead) > 3 and lead in sent.lower() and re.search(r"\b(FAILED|did not meet|missed (?:its|the) primary|discontinued(?! (?:after|in)))\b", sent, re.I) \
+                and not re.search(r"discontinuations?\b|met (?:its|the) primary|positive", sent, re.I) and (r.get("pos") or 0) > .2 and not str(r.get("inputs_reviewed") or ""):
+            add(t, "failed_not_applied", "high", f"lead text says '{sent.strip()[:90]}' but odds are {r.get('pos')}", ["efficacy", "pos"]); break
+    # PDUFA vs stage
+    cs = r.get("cat_sched") or []
+    if st.startswith("Filed") and any(re.search(r"PDUFA|approv", str(e.get("e")), re.I) and e.get("st") == "done" and re.search(r"approv", str(e.get("e")) + str(e.get("out") or e.get("note") or ""), re.I) for e in cs):
+        add(t, "pdufa_vs_stage", "high", "a PDUFA/approval is marked done but the stage is still Filed", ["stage", "cat_sched"])
+    if re.match(r"Approved", st):
+        drug = str(r.get("drug") or "").split(" ")[0].lower()
+        ahead = [e for e in cs if e.get("st") == "up" and re.search(r"PDUFA", str(e.get("e"))) and drug and drug in str(e.get("e")).lower()]
+        if ahead: add(t, "pdufa_vs_stage", "low", f"approved but a PDUFA for {drug} is still ahead ({ahead[0].get('lab')}): new indication?", ["cat_sched"])
+    # free-text numbers vs live
+    mc, cash, pk, pos = r.get("mc"), r.get("cash"), r.get("peak_sales"), r.get("pos")
+    for k, s in texts.items():
+        if not s: continue
+        for kind, live, tol, sev in (("cap", mc, .3, "med"), ("cash", cash, .4, "low"), ("peak", pk, .3, "med")):
+            if not live or (kind == "peak" and k not in ("val_note", "peak_basis", "value_driver", "call_reason", "pitch", "ol_sum", "th_view", "th_miss")): continue
+            for v, raw in found(kind, s):
+                if abs(v / live - 1) > tol: add(t, "text_" + kind, sev, f"{k} says '{raw}'; live {kind} ${live/1e6:,.0f}M", [k]); break
+        for m in re.finditer(r"(?:we (?:use|have|see|put|give)|our)\s+(?:~|about\s)?(\d{1,3})%", s, re.I):
+            if isinstance(pos, (int, float)) and abs(int(m.group(1)) / 100 - pos) > .10 and not re.search(r"weight|share|stake|of (?:the )?(?:book|nav|fund)", s[m.end():m.end() + 25], re.I):
+                add(t, "text_odds", "med", f"{k} says {m.group(0)}; live odds {round(pos*100)}%", [k])
+    # call words
+    for k in ("call_reason", "pitch", "ol_sum", "th_view"):
+        s = texts.get(k, "").strip()
+        if not s: continue
+        if call in SHORTC and re.match(r"(?:We are long|Long\b|Buy\b|Strong buy)", s, re.I): add(t, "call_words", "high", f"{k} opens long but the call is {call}", [k])
+        if call in LONGC and re.match(r"(?:We are short|Short\b|Sell\b|Avoid\b)", s, re.I): add(t, "call_words", "high", f"{k} opens short but the call is {call}", [k])
+    # truncated text
+    for k in TXT + ["efficacy", "eff_short", "moa", "drug", "indication", "benchmark", "threat"]:
+        s = str(r.get(k) or "").strip()
+        if len(s) < 25: continue
+        if s.endswith(("…", "...")) or s.count("(") > s.count(")") or re.search(r"\s[a-z]{1,2}$", s) and not re.search(r"\b(?:mg|kg|ml|vs|q|iv|sc|po|in|of|or|on|to)$", s):
+            add(t, "truncated", "low", f"{k} looks cut off: '…{s[-40:]}'", [k])
+    # peak build
+    tr, npz = r.get("treated"), r.get("net_price")
+    if isinstance(tr, (int, float)) and isinstance(npz, (int, float)) and pk and tr * npz and abs(tr * npz / pk - 1) > .25:
+        add(t, "peak_build", "low", f"{tr:,.0f} x ${npz:,.0f} = ${tr*npz/1e6:,.0f}M vs peak ${pk/1e6:,.0f}M", ["treated", "net_price", "peak_sales"])
+    nc = r.get("next_cat") or {}
+    if nc.get("d") and nc["d"] < TODAY: add(t, "next_cat_past", "med", f"next catalyst '{str(nc.get('e'))[:60]}' window ended {nc['d']}", ["cat_sched", "next_cat"])
+    if t in ST: add(t, "stale_inputs", "high", "; ".join(f"{x['date']} {x['what']}" for x in ST[t][:2]), ["inputs_reviewed"])
+    drug = re.split(r"\s\+|\(\+|\bplus\b|;", str(r.get("drug") or ""))[0]   # the lead's own names, not the '+ other program' tail
+    for a in assets_by_t.get(t, []):
+        nm = str(a.get("asset") or "")
+        if a.get("lead") or len(nm) < 4 or nm in AL.get(t, []): continue
+        if not re.search(r"\d|(?:mab|nib|cept|tide|tinib|stat|sen|ran|gene|cel)\b", nm, re.I): continue   # a code name or an INN, not a description
+        if re.search(r"\b" + re.escape(nm) + r"\b", drug, re.I): add(t, "alias_dup", "low", f"program '{nm}' is the lead under another name but listed separately", ["drug"])
+    for k in ("efficacy", "eff_short", "pitch", "call_reason"):
+        if re.search(r"\b\d{1,3}, \d{3}\b(?!\s*(?:and|patients?\b))", str(r.get(k) or "")) and re.search(r"n\s?=\s?\d{1,3}, \d{3}", str(r.get(k) or "")):
+            add(t, "garbled_number", "low", f"{k}: split number", [k])
+# reviewed exceptions (data/consistency-ok.json): "TICKER|check" or "TICKER|check|field" -> reason; kept out of the counts
+OK = json.load(open(root / "data/consistency-ok.json")).get("ok", {}) if (root / "data/consistency-ok.json").exists() else {}
+waived = [o for o in out if f"{o['t']}|{o['check']}" in OK or f"{o['t']}|{o['check']}|{o['fields'][0]}" in OK]
+out = [o for o in out if o not in waived]
+CK = {}
+for o in out: CK.setdefault(o["check"], [0, 0]); CK[o["check"]][0] += 1; CK[o["check"]][1] += o["severity"] == "high"
+summary = {"issues": len(out), "waived": len(waived), "high": sum(o["severity"] == "high" for o in out), "names": len({o["t"] for o in out}), "by_check": {k: v[0] for k, v in sorted(CK.items())}}
+json.dump({"built": TODAY, "summary": summary, "rows": out}, open(root / "data/consistency.json", "w"), ensure_ascii=False, indent=0)
+print(f"consistency: {summary['issues']} issues ({summary['high']} high) across {summary['names']} names; " + ", ".join(f"{k} {v}" for k, v in summary["by_check"].items()))

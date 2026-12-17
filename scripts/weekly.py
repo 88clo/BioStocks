@@ -31,7 +31,7 @@ if "--digest" not in sys.argv:
     run("scripts/deal_history.py", t=3600); run("scripts/deal_runup.py"); run("scripts/deal_news.py"); run("scripts/ecm_universe.py", t=3600); run("scripts/deal_drivers_auto.py", t=3600)  # every biotech deal + what drove it (Dec 15 2026)
     run("scripts/ecm_ledger.py"); run("scripts/betas.py"); run("scripts/alpha.py")  # post-deal base rates and betas to XBI (Nov 27 2026)
     run("scripts/build.py", "--no-audit")
-    run("scripts/stale_scan.py", t=3600); run("scripts/build.py", "--no-audit")
+    run("scripts/stale_scan.py", t=3600); run("scripts/consistency_check.py"); run("scripts/build.py", "--no-audit")  # consistency check (Dec 17 2026)
     run("scripts/mark_book.py"); ok, rb = run("scripts/rebalance_book.py"); run("scripts/mark_book.py"); run("scripts/book_history.py"); run("scripts/monthly_review.py")  # Monthly review page (Dec 15 2026)
     run("scripts/thesis_watch.py"); run("scripts/snapshot_expect.py"); run("scripts/postmortem.py"); run("scripts/calibrate.py")
     run("scripts/backtest_calls.py"); run("scripts/backtest_model.py"); run("scripts/explain_moves.py", t=3600); run("scripts/explain_recent.py", t=1800)  # Today › what moved: why, signal vs noise (Dec 15 2026)
@@ -69,6 +69,11 @@ ST = json.load(open(root / "data/stale-flags.json")).get("flags", {}) if (root /
 # Dec 14 2026 (the IMUX miss): stale inputs go to the top of the digest, every event listed. A flagged name is out of the
 # Top-20 book, but its call, score and card still show the old thesis until someone updates the inputs and sets inputs_reviewed.
 L[2:2] = ["**Inputs to review first (held out of the book until updated):** " + ("; ".join(f"{t} " + ", ".join(f"{x['date']} {x['what']}" for x in v) + f" ({v[0]['headline'][:70]})" for t, v in ST.items()) if ST else "none"), ""]
+# Dec 17 2026: data consistency (scripts/consistency_check.py): issues where stored inputs disagree with each other
+CS = json.load(open(root / "data/consistency.json")) if (root / "data/consistency.json").exists() else {}
+if CS.get("summary"):
+    sm = CS["summary"]; hi = [o for o in CS.get("rows", []) if o["severity"] == "high"]
+    L[4:4] = [f"**Consistency:** {sm['issues']} issues, {sm['high']} high" + (" (" + "; ".join(f"{o['t']} {o['check']}" for o in hi[:8]) + ")" if hi else "") + " · " + ", ".join(f"{k} {v}" for k, v in sm.get("by_check", {}).items()), ""]
 PCK = json.load(open(root / "data/price-check.json")).get("rows", []) if (root / "data/price-check.json").exists() else []
 pf = [o for o in PCK if o.get("flag")]
 if pf: L += ["**Price-data flags:** " + "; ".join(f"{o['t']}: {o['flag'][:70]}" for o in pf[:10]), ""]
