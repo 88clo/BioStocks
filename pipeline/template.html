@@ -3096,7 +3096,7 @@ function valParts(r){
   const prev=r.prevalence, sf=(typeof prev==='number'&&prev>0&&prev<50000)?.6:(typeof prev==='number'&&prev>2e6)?1.5:1;
   const cost=(typeof r.dev_cost==='number')?r.dev_cost:0.6*devCost(y)*sf; if(cost)N.push('− '+fmtB(cost)+' expected spend to approval');
   if(r.val_note)N.unshift(r.val_note);
-  return {lead:lead,book:book,cost:cost,npv:lead+book-cost,notes:N,pk:pk,pos:pos,df:df,y:y,y0:y0,run:run,Lu:Lu,Lf:Lf,pc:pc};
+  return {lead:lead,book:book,cost:cost,npv:lead+book-cost,notes:N,pk:pk,pos:pos,df:df,y:y,y0:y0,run:run,Lu:Lu,Lf:Lf,pc:pc,pcj:typeof r.pos_comm==='number'};
 }
 
 // ---- Scenarios (Nov 27 2026, PM review: first principles, no point scores). Each company is two outcomes for its lead:
@@ -3110,6 +3110,11 @@ var KELLY_FRAC=0.25; // we bet a quarter of full Kelly: our PoS and peak estimat
                      // estimate costs far more than under-betting (half of full Kelly gives ~75% of the growth at half the risk;
                      // a quarter is the usual allowance when the odds themselves are estimates)
 function calW(){if(window._calW!=null)return window._calW;let w=.5;try{const c=JSON.parse(document.getElementById('calibration-data').textContent||'{}');if(typeof c.w==='number')w=Math.max(.1,Math.min(.9,c.w));}catch(e){}window._calW=w;return w;}
+// Dec 17 2026 (consistency): for an approved product the odds are LAUNCH odds (reaching our peak), not approval odds. Every
+// view labels them so, says whether they were judged (r.pos_comm) or are the default (commMed), and shows value vs price rather
+// than a price-implied odds comparison. Returns '' for a pre-approval name.
+function launchNote(o){const v=o&&o.v;if(!v||v.y0!==0)return '';if(v.pcj)return 'judged';return (o.p!=null&&Math.abs(o.p-commMed())<1e-9)?'default, not judged':'not judged';}
+window.launchNote=launchNote;
 function scen(r){
   if(r._sc!==undefined)return r._sc;r._sc=null;
   const v=valParts(r),mc=r.mc;if(!v||!(mc>0))return null;
