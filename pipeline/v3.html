@@ -701,6 +701,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     return Q;}
   window.cardQA=cardQA;
   function tabQA(r){var Q=cardQA(r);return '<div class="c3-qa">'+Q.map(function(x){return '<div class="c3-q"><b>'+B().E(x[0])+'</b>'+x[1]+'</div>';}).join('')+'</div><div class="c3-sep2"></div>'+tabHistory(r);}
+  window.cardV2=cardV2; // phone view (pipeline/phone.html) reuses the card's strip and key insights
   window.cardTop=function(r){try{var c=cardV2(r);return c.top?(c.topLab?'<span class="op-lab">'+c.topLab+'</span> ':'')+c.top:'';}catch(e){return '';}};
   function tidyCard(){setTimeout(function(){try{cleanCard(document.querySelector('#drawer'));}catch(e){console.log(e);}},0);var d=document.querySelector('#drawer .dbody');if(!d||d.dataset.v3)return;d.dataset.v3='1';
     var dr=document.getElementById('drawer'),head=dr.querySelector('.dhead');
