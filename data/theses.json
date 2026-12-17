@@ -172,9 +172,9 @@
    ]
   },
   "ABSI": {
-   "th_view": "Short: ABS-201 has safety and a ~65-day half-life from 32 healthy adults, and no efficacy data, yet the company trades at {cap}.",
-   "th_miss": "At {cap} the market implies ~{imp} odds that ABS-201 reaches a $1.8B peak; we use {ours}. Hair loss is crowded (generic finasteride and minoxidil, oral minoxidil, newer topicals), and the AI-design premium has not yet produced a validated drug.",
-   "th_cat": "13-week AGA interim (Dec 2026). We would cover if hair-count gain beats placebo by 20% or more, the level that justifies Ph3.",
+   "th_view": "ABS-201 interim PoC was positive: +30.6 hairs/cm2 placebo-adjusted at 26 weeks on the lowest dose, in range of MANE's VDPHL01, but higher doses only trend.",
+   "th_miss": "At {cap} the market implies ~{imp} odds that ABS-201 reaches a $2.5B peak; we use {ours}. One interim cohort is not a dose-response, and hair loss is crowded (finasteride, minoxidil, MANE).",
+   "th_cat": "Full 26-week PoC data (2Q 2027). We are wrong if the 600/1,200 mg cohorts fail to beat 300 mg or the placebo-adjusted gain falls below ~20 hairs/cm2.",
    "ceo_notes": [
     {
      "cat": "message",
