@@ -894,6 +894,75 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     if(FL&&FL.net!=null&&Math.abs(FL.net)>=.5)M2.push('funds '+(FL.net>0?'bought':'sold')+' <b>'+Math.abs(FL.net).toFixed(1)+'%</b>');
     K.mon=M2.join(' · ');
     return {v:V,a:A,k:K};};
+  // ---------- phone one-screen card (Dec 17 2026, PM review): the whole story on one iPhone screen with no taps.
+  // Every phrase is chosen whole to fit its budget (numbers-first fragments of the source text); nothing is cut or ellipsized.
+  function pick(C,n){for(var i=0;i<C.length;i++){var c=txt(C[i]).replace(/\s+/g,' ').replace(/[\s,;:·—–-]+$/,'').replace(/^[\s,;:·—–-]+/,'').trim();if(c&&c.length<=n&&!/…/.test(c)&&(c.match(/\(/g)||[]).length===(c.match(/\)/g)||[]).length)return c.charAt(0).toUpperCase()+c.slice(1);}return '';}
+  function frags(s){s=txt(s).replace(/…/g,'');if(!s)return [];var a=[s,s.replace(/\s*\([^)]*\)/g,'')],cl=[],d=0,st=0;
+    for(var i=0;i<s.length;i++){var ch=s[i],nx=s[i+1]||' ';if(ch==='(')d++;else if(ch===')')d=Math.max(0,d-1);else if(!d&&((ch===';'||ch===':')&&nx===' '||ch==='.'&&nx===' '&&!/\d/.test(s[i-1]||'')||ch===','&&nx===' '||ch==='—'||ch==='–'&&s[i-1]===' ')){cl.push(s.slice(st,i));st=i+1;}}cl.push(s.slice(st));
+    cl.map(function(x){return x.trim();}).filter(function(x){return x.length>=10;}).forEach(function(x){a.push(x);a.push(x.replace(/\s*\([^)]*\)/g,''));});return a;}
+  // a fragment worth reading on its own: a full phrase, not chatter, a meta remark or a dangling clause
+  function good(x){x=txt(x).replace(/[\s.;:,]+$/,'');return x.length>=18&&x.split(' ').length>=3&&trimTail(x)===x&&!/^(it|its|it's|this|that|these|you|you're|we|we're|i|agree|upgraded|downgraded|not a|strong|pair|binary|yes|no\b|so\b|but\b|or\b|and\b|also|then|which|where|while|because|if\b|as\b|with\b|strongest|thesis|our |the call|call)/i.test(x)&&!/\b(argument|thesis|our call|upgrade|downgrade)\b/i.test(x);}
+  window.c3one=function(r){var Q=window.c3quick(r),b=B(),E=b.E,M=b.M,s=null;try{r._sc=undefined;s=scen(r);}catch(e){}
+    var mc=r.mc||0,px=+r.price||0,c=String(r.call||'WATCH').toUpperCase(),isL=/LONG|BUY/.test(c),isS=/SHORT/.test(c),pos=isL||isS,side=isS?-1:1;
+    var nb=s&&!s.binary?cardNB(r,s):null,Vs=s&&s.binary?s.Vs:nb?nb.Vs:null,Vf=s&&s.binary?s.Vf:nb?nb.Vf:null,p=s&&s.binary?s.p:nb?nb.p:null,pi=s&&s.binary&&s.pImp!=null?Math.max(0,Math.min(.99,s.pImp)):null,ER=s&&s.ER!=null&&isFinite(s.ER)?s.ER:null;
+    var F=window.FUND?FUND():{nav:1e9,maxL:.08,maxS:.05,advDays:10,advPct:.2},k=s?(isL?(s.kL||0):isS?(s.kS||0):0):0,w=Math.min(k,isS?F.maxS:F.maxL),liq=r.adv?r.adv*F.advPct*F.advDays/F.nav:null;if(liq!=null&&w>liq)w=liq;
+    var ps=function(v){if(!(mc&&px&&v!=null))return '';var x=v/mc*px;return '$'+(x>=100?Math.round(x):x.toFixed(2));},up=Vs!=null&&mc?Vs/mc-1:null,dn=Vf!=null&&mc?Vf/mc-1:null,EV=ER!=null?mc*(1+ER):null,p0=function(v){return (v>=0?'+':'−')+Math.abs(Math.round(v*100));};
+    var V=Q.v||{},o=nextEv(r.ticker)||{};
+    // tiles
+    var T=[['Odds',p!=null?(pi!=null?Math.round(p*100)+' / '+pc0(pi):pc0(p)):'—',p!=null?(pi!=null?'ours vs price':'price above best case'):'no binary event']];
+    if(pos&&up!=null)T.push(['Works / fails','<span class="'+(up>=0?'v3-pos':'v3-neg')+'">'+p0(up)+'</span> / <span class="v3-neg">'+p0(dn)+'%</span>','company value']);
+    else T.push(['Value / price',EV!=null?M(EV)+' / '+M(mc):M(mc),EV!=null?(ER>=0?'+':'−')+Math.abs(Math.round(ER*100))+'% expected':'market cap']);
+    var evt=o.e?evClean(o.e):'',kd=evt?evKind(evt):'',nl=kd==='FDA decision'?(/PDUFA/i.test(evt)?'PDUFA':'FDA decision'):kd==='Data'?(/top-?line/i.test(evt)?'Topline':'Data'):kd==='Event'?(pick(frags(evt),22)||((evt.match(/\b(FDA meeting|pre-(?:BLA|NDA) meeting|Type [ABC] meeting|(?:NDA|BLA|MAA) (?:filing|submission)|launch|readout|interim data|topline)\b/i)||[])[1])||'Event'):kd;if(/strategic review/i.test(evt))nl='Strategic review';
+    T.push(['Next',E(nl||'—'),E(V.evd||'')]);
+    // the story: stories.json first, else built from the card's own sources
+    var ST=XR('stories-data',r.ticker),story;
+    if(ST&&(ST.hook||ST.proof||ST.risk))story=[['Hook',txt(ST.hook)],['Proof',txt(ST.proof)],['Risk',txt(ST.risk)]];
+    else{var TR=trialsOf(r),t1=TR?TR.filter(function(x){return x.delta||x.result;})[0]:null,BN=bearNow(r),wr=BN.stale?'':wrongIf(r);
+      var H=[];
+      if(p!=null&&pi!=null&&Math.abs(p-pi)>=.1)H.push((pi<p?'Market prices only ':'Market prices ')+pc0(pi)+' odds; we see '+pc0(p),'Market '+pc0(pi)+' odds vs our '+pc0(p));
+      else if(p!=null&&pi==null&&Vs!=null)H.push('Priced above our best case of '+M(Vs));
+      if(leadFailed(r))H=frags(r.call_reason).filter(good).concat(H);
+      if(EV!=null&&Math.abs(ER)>=.15)H.push('Worth '+M(EV)+' vs a '+M(mc)+' cap');H=H.concat(frags(r.call_reason).filter(good));if(EV!=null)H.push('Worth '+M(EV)+' vs a '+M(mc)+' cap');
+      var P=[];if(t1){var d=String(t1.delta||t1.result).split(/;/)[0].replace(/\s*\([^)]*\)/g,'').trim(),pp=pfmt(t1.p),ph=t1.phase?t1.phase+' ':'',ctl=/placebo/i.test(t1.control||'')?'placebo':t1.control?'control':'',ep=String(t1.endpoint||'').replace(/\s*\([^)]*\)/g,'').replace(/^(median |mean |least[- ]squares mean )?(%|percent(age)?)?\s*(change|reduction)( from baseline)? in /i,'').toLowerCase().split(/,| vs /)[0].trim();
+        var unitless=!/[a-z]{2}/i.test(d.replace(/^[+−-]?[\d.,]+\s?%?/,''));
+        if(unitless&&!ep){}else if(unitless&&ep)P.push(ph+d+' '+ep+(pp?' · '+pp:''),ph+d+' '+ep);if(!unitless)P.push(ph+d+(ctl?' vs '+ctl:'')+(pp?' · '+pp:''),ph+d+(pp?' · '+pp:''),(t1.trial?String(t1.trial).replace(/\s*\([^)]*\)/g,'')+' ':'')+d,ph+d);}
+      var EF=frags(r.eff_short||r.efficacy),num=function(x){return /[+−-]?\d[\d.,]*\s?(%|mmHg|points?|pts|months?|x\b|-fold)|\bHR \d|\bp\s?[<=]/i.test(x);};P=P.concat(EF.filter(function(x){return num(x)&&x.length>=12;}),EF.filter(function(x){return /no (efficacy|clinical) data/i.test(x);}));
+      if(leadFailed(r)&&r.cash&&px&&mc){var cps=r.cash/(mc/px);if(cps>px)P.unshift('Cash $'+cps.toFixed(2)+'/sh vs a $'+px.toFixed(2)+' price');}
+      P.push.apply(P,frags(r.eff_short||r.efficacy).filter(good));var dn0=String(r.drug||'').split(/ — | - |,/)[0].trim();if(dn0)P.push((String(r.stage||'').replace(/\s*[+(].*$/,'')||'Lead')+': '+dn0,dn0);
+      var K=[],bq=r.runway_q>0&&r.cash>0?r.cash/r.runway_q:null;if(BN.stale)K=K.concat(frags(BN.now));if((BN.stale||p==null)&&bq&&r.runway_q<12)K.push('Runway '+Math.round(r.runway_q)+' qtrs at '+M(bq)+' a quarter burn');var gk=function(x){return good(x.replace(/^(competition|risk|bear|threat):\s*/i,''));};if(wr)K=K.concat(frags(wr).filter(gk).map(function(x){return (isS?'Covers if ':'Wrong if ')+x.charAt(0).toLowerCase()+x.slice(1);}),frags(wr).filter(gk));
+      K=K.concat(frags(BN.first).filter(gk),frags(r.threat).filter(gk),frags(r.sci_risk).filter(gk));if(dn!=null)K.push((isS?'Works → ':'Fails → ')+(isS?pct(up):pct(dn))+(ps(isS?Vs:Vf)?' ('+ps(isS?Vs:Vf)+'/sh)':''));
+      story=[['Hook',pick(H,48)],['Proof',pick(P,48)],['Risk',pick(K,48)]];}
+    // the trade
+    var stop=isS?(Vs!=null&&Vs>mc?ps(Vs):''):(Vf!=null&&Vf<mc?ps(Vf):''),tgt=ER!=null&&px?'$'+((1+ER)*px).toFixed(2):'',er=ER!=null?Math.round(ER*100):null,trade;
+    if(pos&&w>0)trade='<b>'+(isS?'Short ':'Long ')+(w*100).toFixed(1)+'%</b> of NAV'+(stop?' · stop <b>'+stop+'</b>':'')+(tgt?' · target <b>'+tgt+'</b>':'');
+    else{var RC=[],hk=story[0]&&story[0][1]||'';if(r.call_override&&nl&&o.d)RC.push('waiting on the '+nl.toLowerCase()+' ('+fmtD(o.d)+')');if(r.call_override)RC=RC.concat(frags(r.call_reason).filter(good).filter(function(x){return pick([x],40)!==hk;}));if(er!=null&&Math.abs(er)<15)RC.push((er>=0?'+':'−')+Math.abs(er)+'% expected, under the 15% bar');RC.push(er!=null?(er>=0?'+':'−')+Math.abs(er)+'% expected but too uncertain to size':'no edge at this price');
+      trade='<b>No position</b>: '+E(pick(RC,40).replace(/^./,function(x){return x.toLowerCase();}));}
+    // three compact sections, four or five rows each
+    var row=function(l,h){return h?'<div class="o-r"><i>'+l+'</i><span>'+h+'</span></div>':'';},S=[];
+    var TR2=trialsOf(r),t=TR2?TR2.filter(function(x){return x.delta||x.result;})[0]:null,sec1='';
+    if(t&&!/[a-z]{2}/i.test(String(t.delta||t.result).split(/;/)[0].replace(/\s*\([^)]*\)/g,'').replace(/^[+−-]?[\d.,]+\s?%?/,''))&&!t.endpoint)t=null;
+    sec1+=row('Lead trial',t?'<b>'+E(String(t.trial||'').replace(/\s*\([^)]*\)/g,''))+'</b> '+E(t.phase||'')+(t.n?' · n='+E(t.n):'')+': <b>'+E(String(t.delta||t.result).split(/;/)[0])+'</b>'+(t.delta&&t.control?' vs '+E(t.control):'')+(t.p?' · '+E(pfmt(t.p)):''):E(txt(r.eff_short||r.efficacy)));
+    var bar=txt(r.bench_short||r.benchmark).replace(/^[^:]{0,40} bar:\s*/i,'');sec1+=row('The bar',E(bar));
+    var th=txt(r.threat);sec1+=row('Top rival',E(th.split(/\.\s+(?=[A-Z])/)[0]));
+    var saf=t&&(t.safety||t.discontinuation)?[t.safety,t.discontinuation?'discontinuation '+t.discontinuation:''].filter(Boolean).join('; '):txt(r.safety);sec1+=row('Safety',E(saf));
+    S.push(['Data & competition',sec1]);
+    var sec2='';
+    if(Vs!=null)sec2+=row('Works / fails','<b>'+M(Vs)+'</b>'+(ps(Vs)?' ('+ps(Vs)+')':'')+' · <b>'+M(Vf)+'</b>'+(ps(Vf)?' ('+ps(Vf)+')':''));
+    if(EV!=null)sec2+=row('Expected','<b>'+M(EV)+'</b>'+(ps(EV)?' ('+ps(EV)+'/sh)':'')+' · <b class="'+(ER>=0?'v3-pos':'v3-neg')+'">'+pct(ER)+'</b> vs $'+px.toFixed(2));
+    var pk=(Q.a||[]).filter(function(x){return x[0]==='Peak sales';})[0];if(pk)sec2+=row('Peak sales',pk[1]);
+    var d0=asof()||'',UP=(r.cat_sched||[]).filter(function(x){return x.st!=='done'&&x.st!=='late'&&x.d&&x.d>=d0;}).sort(function(a,z){return (a.d<z.d?-1:a.d>z.d?1:(z.k||0)-(a.k||0));}).slice(0,2);
+    if(!UP.length&&o.e)UP=[{lab:o.lab,d:o.d,e:o.e}];
+    sec2+=row('Next',UP.map(function(x){return '<b>'+E(x.lab&&/^[A-Z][a-z]{2} \d/.test(x.lab)?x.lab:x.d?fmtD(x.d)+(x.d.slice(0,4)!==String(new Date().getFullYear())?" '"+x.d.slice(2,4):''):x.lab||'')+'</b> '+E(evClean(x.e));}).join('<br>'));
+    S.push(['Value & catalysts',sec2]);
+    var sec3='',sh=px?mc/px:null,rq=r.runway_q,FL=((J('f13-data')||{}).flow||{})[r.ticker],SI=(J('shortint-data')||{})[r.ticker],I=XR('insiders-data',r.ticker),PT=(J('price-targets-baked')||{})[r.ticker],own=((J('f13-data')||{}).own_all||{})[r.ticker]||((J('f13-data')||{}).own||{})[r.ticker];
+    var mos=o.d?(Date.parse(o.d+'T00:00:00Z')-Date.parse((d0||'2026-12-14')+'T00:00:00Z'))/2629.8e6:null,need=rq!=null&&mos!=null&&rq*3<mos+6;
+    sec3+=row('Cash',(r.cash&&sh?'<b>$'+(r.cash/sh).toFixed(2)+'</b>/sh vs $'+px.toFixed(2):r.cash?'<b>'+M(r.cash)+'</b>':'')+(rq!=null?' · runway <b>'+(rq>=12?'3y+':Math.round(rq)+' qtrs')+'</b>':'')+(need?' · <b class="v3-neg">raise likely before the event</b>':''));
+    sec3+=row('Specialists',(FL&&FL.net!=null?(FL.net>0?'bought':'sold')+' <b>'+Math.abs(FL.net).toFixed(1)+'%</b> of shares last qtr':'')+(own&&own.spec!=null?(FL&&FL.net!=null?' · ':'')+'own <b>'+Math.round(own.spec*100)+'%</b>':''));
+    sec3+=row('Short interest',SI&&SI.pct_float!=null?'<b>'+SI.pct_float.toFixed(0)+'%</b> of float'+(SI.dtc!=null?' · '+SI.dtc.toFixed(1)+' days to cover':''):'');
+    if(I&&(I.n_buy_6m||I.n_sell_6m)){var nt=(I.buy_usd_6m||0)-(I.sell_usd_6m||0);sec3+=row('Insiders 6m','net <b class="'+(nt>=0?'v3-pos':'v3-neg')+'">'+(nt>=0?'+':'−')+M(Math.abs(nt))+'</b> ('+(I.n_buy_6m||0)+' buys, '+(I.n_sell_6m||0)+' sells'+(I.plan_share!=null&&I.n_sell_6m?', '+Math.round(I.plan_share*100)+'% of sales planned':'')+')');}
+    if(PT&&PT.target&&px)sec3+=row('Street','<b>$'+(PT.target>=10?Math.round(PT.target):PT.target.toFixed(1))+'</b> target ('+pct(PT.target/px-1)+', '+(PT.analysts||'?')+' analysts)');
+    S.push(['Holders & money',sec3]);
+    return {name:r.nick||r.name||'',meta:[r.mc?M(r.mc):'',String(r.stage||'').replace(/\s*[+(].*$/,'')].filter(Boolean).join(' · '),call:b.cb(r.call),er:ER,erc:ER==null||!pos?'':ER>=0?'v3-pos':'v3-neg',tiles:T,story:story,trade:trade,secs:S,k:Q.k};};
   window.__c3tabs=function(){return {ev:tabEvidenceV3,comp:tabCompetition,cat:tabCatalysts,bb:tabBullBear,val:tabValuationV3,mon:tabMoney,qa:tabQA};};
   function tidyCard(){setTimeout(function(){try{cleanCard(document.querySelector('#drawer'));}catch(e){console.log(e);}},0);var d=document.querySelector('#drawer .dbody');if(!d||d.dataset.v3)return;d.dataset.v3='1';
     var dr=document.getElementById('drawer'),head=dr.querySelector('.dhead');

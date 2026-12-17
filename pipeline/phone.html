@@ -147,6 +147,37 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
 #phS .pc .c2-chips .c2-chip{background:none}
 #phS .pc table.st tr.c3-tot{background:none;padding-left:0;padding-right:0}
 #phS .pos{color:var(--long,#0f8a5f)}#phS .neg{color:var(--short,#c8392f)}
+
+/* Dec 17 2026 (one screen): full-height sheet; header, three number tiles, the story in three lines, the trade, three short sections */
+#phS.one .sh{top:0;max-height:none;border-radius:0;padding:calc(10px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));font-size:16px;line-height:1.4}
+#phS .sh *{text-overflow:clip!important;-webkit-line-clamp:none!important;overflow-wrap:break-word!important}
+#phS .o-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#phS .o-id{font-size:13.5px;color:var(--dim,#6b7682);line-height:1.3;padding-top:4px}
+#phS .o-id b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:20px;color:var(--text,#1c2530);margin-right:2px}
+#phS .o-hd .x{min-width:40px;min-height:40px;font-size:20px}
+#phS .o-v{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+#phS .o-v .cb,#phS .o-v .cbadge{font-size:12px!important}
+#phS .o-er{font-size:36px;font-weight:750;line-height:1;letter-spacing:-.01em}
+#phS .o-s{font-size:11.5px;line-height:1.15;color:var(--dim,#6b7682)}
+#phS .o-tl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1fr);gap:6px;margin:0 0 12px}
+#phS .o-tl>div{border:1px solid var(--line,#e1e6ea);border-radius:10px;padding:7px 7px 6px;min-width:0}
+#phS .o-tl i,#phS .o-st i,#phS .o-r i{display:block;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dim,#6b7682)}
+#phS .o-tl b{display:block;font-size:16.5px;letter-spacing:-.01em;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
+#phS .o-tl small{display:block;font-size:11.5px;color:var(--dim,#6b7682);line-height:1.25;margin-top:1px}
+#phS .o-st{border-top:1px solid var(--line,#e1e6ea)}
+#phS .o-st>div{display:block;padding:6px 0 7px;border-bottom:1px solid var(--line,#eef1f4)}
+#phS .o-st>div>span{display:block;font-size:15px;line-height:1.35}
+#phS .o-trd span{font-size:15px}
+#phS .o-sec{margin-top:10px}
+#phS .o-sec details{border-bottom:1px solid var(--line,#e1e6ea)}
+#phS .o-sec summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:15.5px;font-weight:700;cursor:pointer}
+#phS .o-sec summary::-webkit-details-marker{display:none}
+#phS .o-sec summary:after{content:'+';font-size:22px;font-weight:300;color:var(--dim,#6b7682)}
+#phS .o-sec details[open]>summary:after{content:'−'}
+#phS .o-bd{padding:0 0 10px}
+#phS .o-r{padding:5px 0;font-size:14.5px;line-height:1.4}
+#phS .o-r i{margin-bottom:1px}
+#phS.one .full{margin-top:14px}
 </style>
 <script>
 (function(){
@@ -196,7 +227,18 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
   function chips(){var F=[['all','All'],['l','Longs'],['s','Shorts'],['h','Held'],['c','Catalyst ≤30d']],S=[['r3','3M return'],['er','Our upside'],['mc','Cap']];
     return F.map(function(f){return '<button class="ph-c'+(ST.f===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'<span class="ph-sep"></span>'+S.map(function(s){return '<button class="ph-c so'+(ST.s===s[0]?' on':'')+'" data-s="'+s[0]+'">↓ '+s[1]+'</button>';}).join('');}
   function draw(){var el=document.getElementById('ph');if(!el)return;el.querySelector('.ph-ch').innerHTML=chips();el.querySelector('.ph-list').innerHTML=list();}
-  function sheet(t){var b=window.BRF,i=b.IDX[t];if(i==null)return;var r=b.DA[i],c=null;try{c=window.cardV2?cardV2(r):null;}catch(e){console.log(e);}
+  // Dec 17 2026 (PM review): the whole story on one screen with no taps; the seven-section detail sits behind "Full card"
+  function sheet(t){var b=window.BRF,i=b.IDX[t];if(i==null)return;var r=b.DA[i],O=null;try{O=window.c3one?c3one(r):null;}catch(e){console.log('phone one',e);}if(!O){detail(t);return;}
+    var sd=side(r.call),S=document.getElementById('phS');
+    var h='<div class="o-hd"><div class="o-id"><b>'+esc(r.ticker)+'</b> <span>'+esc(O.name)+(O.meta?' · '+esc(O.meta):'')+'</span></div><button class="x" aria-label="Close">×</button></div>'+
+      '<div class="o-v '+(sd||'n')+'">'+O.call+(O.er!=null?'<span class="o-er '+O.erc+'">'+pct(O.er)+'</span><span class="o-s">expected<br>return</span>':'')+'</div>'+
+      '<div class="o-tl">'+O.tiles.map(function(x){return '<div><i>'+esc(x[0])+'</i><b>'+x[1]+'</b>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</div>';}).join('')+'</div>'+
+      '<div class="o-st">'+O.story.filter(function(x){return x[1];}).map(function(x){return '<div><i>'+esc(x[0])+'</i><span>'+esc(x[1])+'</span></div>';}).join('')+'<div class="o-trd"><i>Trade</i><span>'+O.trade+'</span></div></div>'+
+      '<div class="o-sec">'+O.secs.filter(function(x){return x[1];}).map(function(x,j){return '<details'+(j===0?' open':'')+'><summary>'+esc(x[0])+'</summary><div class="o-bd">'+x[1]+'</div></details>';}).join('')+'</div>'+
+      '<button class="full">Full card</button>';
+    S.querySelector('.sh').innerHTML=h;S.classList.add('open','one');S.querySelector('.sh').scrollTop=0;S.dataset.t=t;S.querySelector('.x').onclick=close;S.querySelector('.bg').onclick=close;
+    S.querySelector('.full').onclick=function(){detail(t);};}
+  function detail(t){var b=window.BRF,i=b.IDX[t];if(i==null)return;var r=b.DA[i],c=null;try{c=window.cardV2?cardV2(r):null;}catch(e){console.log(e);}
     var sd=side(r.call),S=document.getElementById('phS');
     var Q=null;try{Q=window.c3quick?c3quick(r):null;}catch(e){console.log('phone quick',e);}var v=Q&&Q.v||{};
     var vh='<div class="qv '+(sd||'n')+'"><div class="q1">'+(v.call||'')+(v.er!=null?'<span class="qer '+v.erc+'">'+pct(v.er)+'</span><span class="qs">expected</span>':'')+'</div>'+
@@ -204,11 +246,10 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
     var ah=Q&&Q.a.length?'<ul class="qa5">'+Q.a.map(function(x){return '<li><i>'+esc(x[0])+'</i><span>'+x[1]+'</span></li>';}).join('')+'</ul>':'';
     var meta=[r.ta,r.mc?b.M(r.mc):'',r.stage,typeof r.r3m==='number'?'3M '+pct(r.r3m):''].filter(Boolean).map(esc).join(' · ');
     S.querySelector('.sh').innerHTML='<div class="grab"></div><div class="hd"><div><b>'+esc(r.ticker)+'</b><small>'+esc(r.nick||r.name||'')+'</small></div><button class="x" aria-label="Close">×</button></div><div class="meta">'+meta+'</div>'+
-      vh+ah+sections(r,Q&&Q.k)+'<button class="full">Full card</button>';
+      sections(r,Q&&Q.k)+'<button class="full">Back to summary</button>';
     var PC=S.querySelector('.pc');if(PC){stack(PC);PC.querySelectorAll(':scope > details > .bd').forEach(function(bd){trim(bd,6);});}S.querySelectorAll('.pc .tk').forEach(function(a){a.addEventListener('click',function(e){var tt=(a.dataset.tk||a.textContent||'').trim();if(b.IDX[tt]!=null&&tt!==t){e.preventDefault();e.stopPropagation();sheet(tt);S.querySelector('.sh').scrollTop=0;}},true);});
     S.classList.add('open');S.querySelector('.sh').scrollTop=0;S.dataset.t=t;S.querySelector('.x').onclick=close;S.querySelector('.bg').onclick=close;
-    S.querySelector('.full').onclick=function(){close();var ph=document.getElementById('ph');ph.style.display='none';try{openDrawer(DATA.findIndex(function(x){return x.ticker===t;}));}catch(e){}
-      var dr=document.getElementById('drawer'),mo=new MutationObserver(function(){if(!dr.classList.contains('open')){ph.style.display='';mo.disconnect();}});if(dr)mo.observe(dr,{attributes:true,attributeFilter:['class']});};}
+    S.classList.remove('one');S.querySelector('.full').onclick=function(){sheet(t);};}
   // tables reflow into stacked label/value rows: the first column is the row title, long text cells take the full width
   function stack(root){root.querySelectorAll('table').forEach(function(tb){var rs=[].slice.call(tb.rows);if(!rs.length)return;var hr=rs[0],H=[].slice.call(hr.cells).map(function(c){return c.textContent.trim();}),isH=hr.querySelector('th')!=null;
       if(!isH){var pm=tb.closest('.c3-more'),pt=pm&&pm.previousElementSibling;if(pt&&pt.tagName==='TABLE'&&pt.rows[0]&&pt.rows[0].querySelector('th'))H=[].slice.call(pt.rows[0].cells).map(function(c){return c.textContent.trim();});}
