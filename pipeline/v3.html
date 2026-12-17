@@ -595,6 +595,24 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
   window.c3words=words;window.c3cut=function(x,n){return cut1(x,n);};
   function c3row(lab,html){return html?'<div class="c3-r"><span class="c3-rk">'+lab+'</span><span class="c3-rv">'+html+'</span></div>':'';}
   function c3h(t){return '<div class="c3-th">'+t+'</div>';}
+  // ---------- evidence files (Dec 17 2026): Form 4 insiders, structured trial results, consensus peak sales, written bear cases.
+  // Each is optional: a missing or empty file renders nothing on the desktop card (the phone card shows the gap instead).
+  var PH=false; // true while the phone card builds its sections: adds the deeper blocks (cash and dilution, comparable deals, the trade)
+  function XR(id,t){var d=J(id);return d&&d.rows&&d.rows[t]?d.rows[t]:null;}
+  function consOf(r){var c=XR('consensus-data',r.ticker);if(c&&c.peak_usd>0)return c;return r.consensus_peak?{peak_usd:r.consensus_peak}:null;}
+  function consTxt(c){var E=B().E,M=B().M;return 'consensus <b>'+M(c.peak_usd)+'</b>'+(c.source||c.year?' <span class="v3-dim">('+[c.source,c.year?'peak '+c.year:''].filter(Boolean).map(E).join(', ')+')</span>':'')+(c.url?' <a href="'+E(c.url)+'" target="_blank" rel="noopener">↗</a>':'');}
+  function insHtml(r){var I=XR('insiders-data',r.ticker);if(!I)return '';var b=B(),E=b.E,M=b.M,h='',A=(J('insiders-data')||{}).asof;
+    h+=c3row('6 months',[I.n_buy_6m?'<b class="v3-pos">bought '+M(I.buy_usd_6m||0)+'</b> ('+I.n_buy_6m+')':'no buys',I.n_sell_6m?'<b class="v3-neg">sold '+M(I.sell_usd_6m||0)+'</b> ('+I.n_sell_6m+')':'no sells'].join(' · ')+(I.plan_share!=null&&I.n_sell_6m?' · '+Math.round(I.plan_share*100)+'% of sales under 10b5-1 plans':''))+
+      ((I.buy_usd_12m||I.sell_usd_12m)?c3row('12 months','bought '+M(I.buy_usd_12m||0)+' · sold '+M(I.sell_usd_12m||0)):'');
+    var T=(I.buys||[]).map(function(x){return Object.assign({k:'Buy'},x);}).concat((I.sells||[]).map(function(x){return Object.assign({k:'Sell'},x);})).sort(function(a,z){return a.d<z.d?1:-1;}).slice(0,5);
+    if(T.length)h+='<table class="v3-t c3-t c3-wrap"><tr><th>Date</th><th>Who</th><th>Trade</th><th class="r">Shares</th><th class="r">Price</th><th class="r">Value</th></tr>'+T.map(function(x){return '<tr><td class="nw">'+fmtD(x.d)+'</td><td>'+E(x.who||'')+(x.role?' <span class="v3-dim">· '+E(x.role)+'</span>':'')+'</td><td class="nw '+(x.k==='Buy'?'v3-pos':'v3-neg')+'">'+x.k+'</td><td class="r">'+(x.sh!=null?(+x.sh).toLocaleString('en-US'):'—')+'</td><td class="r">'+(x.px!=null?'$'+(+x.px).toFixed(2):'—')+'</td><td class="r">'+(x.usd!=null?M(x.usd):'—')+'</td></tr>';}).join('')+'</table>';
+    if(I.url||A)h+='<div class="c3-note">Form 4 filings'+(A?' to '+fmtD(A):'')+(I.url?' <a href="'+E(I.url)+'" target="_blank" rel="noopener">↗</a>':'')+'</div>';
+    return h;}
+  function trialsOf(r){var T=XR('trials-data',r.ticker);return T&&T.length?T:null;}
+  function trialsTable(T){var E=B().E,sm=function(x){return '<div class="v3-dim" style="font-size:11.5px">'+E(x)+'</div>';};
+    return '<table class="v3-t c3-t c3-wrap"><tr><th>Trial</th><th>Ph</th><th class="r">n</th><th>Endpoint</th><th>Result vs control</th><th>p</th><th>Safety</th></tr>'+T.slice(0,8).map(function(x){
+      return '<tr><td class="nw"><b>'+E(x.trial||'—')+'</b>'+(x.date?sm(fmtD(x.date)):'')+'</td><td class="nw">'+E(x.phase||'—')+'</td><td class="r">'+E(x.n!=null?x.n:'—')+'</td><td>'+E(x.endpoint||'—')+(x.timepoint?' <span class="v3-dim">· '+E(x.timepoint)+'</span>':'')+(x.pop?sm(x.pop):'')+'</td><td><b>'+E(x.result||'—')+'</b>'+(x.control?' vs '+E(x.control):'')+(x.delta?' <span class="v3-dim">(Δ '+E(x.delta)+')</span>':'')+(x.arm?sm(x.arm):'')+'</td><td class="nw">'+E(x.p||'—')+(x.ci?sm(x.ci):'')+'</td><td>'+E(x.safety||'—')+(x.discontinuation?' <span class="v3-dim">· stopped '+E(x.discontinuation)+'</span>':'')+(x.src?' <a href="'+E(x.src)+'" target="_blank" rel="noopener">↗</a>':'')+'</td></tr>';}).join('')+'</table>';}
+  function bearOf(r){var X=XR('bearcases-data',r.ticker);return X&&X.bear&&X.bear.length?X:null;}
   function tabEvidence(r){var b=B(),E=b.E,M=b.M,s=null;try{s=scen(r);}catch(e){}var h='';
     // pipeline: every program, the lead starred first, dormant ones last and muted
     var AS=((J('assets-data')||{}).assets||[]).filter(function(a){return a.t===r.ticker;}).sort(function(a,z){return ((z.ld||0)-(a.ld||0))||((a.dm||0)-(z.dm||0));});
@@ -613,6 +631,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     h+=c3h('Data vs the bar')+c3row('Data','<span title="'+E(eff)+'">'+E(cut1(eff.replace(/^[^:]{0,40}:\s*/,''),140))+'</span>')+c3row('The bar','<span title="'+E(bm)+'">'+E(cut1(bm.replace(/^[^:]{0,40} bar:\s*/i,''),140))+'</span>')+c3row('Decides it',E(cut1(dec,140)));
     var pk=r.peak_sales,ps=r.pos!=null?r.pos:(s&&s.p);
     if(pk){var np=r.net_price,ip=np?pk/np:null;h+=c3row('Peak sales',(ip?'≈'+(ip>=1e6?(ip/1e6).toFixed(1)+'M':Math.round(ip/1e3)+'K')+' patients × $'+(np>=1e3?Math.round(np/1e3)+'K':np)+' net = ':'')+'<b>'+M(pk)+'</b> peak'+(ps!=null&&!appr?' at <b>'+pc0(ps)+'</b> odds':''));}
+    var TR0=trialsOf(r);if(TR0)h+=c3h('Trial results')+trialsTable(TR0);
     var R1=String(r.sci_risk||'').replace(/<[^>]+>/g,''),R2=String(r.hf_bear||'').replace(/<[^>]+>/g,'');
     if(R1||R2)h+=c3h('Key risks')+'<ul class="c3-ul">'+(R1?'<li title="'+E(R1)+'">'+E(cut1(R1,120))+'</li>':'')+(R2&&R2!==R1?'<li title="'+E(R2)+'">'+E(cut1(R2,120))+'</li>':'')+'</ul>';
     // peers: the same indication group, largest first
@@ -633,11 +652,11 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     // Dec 17 2026: the financing math a PM probes: cash per share, burn, runway against the event, and the dilution if they raise
     var sh=px?(r.mc||0)/px:null,burn=rq>0&&r.cash>0?r.cash/rq:null,dt=function(q){var d=new Date((asof()||'2026-12-14')+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+Math.round(q*3));return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+" '"+String(d.getUTCFullYear()).slice(2);};
     var dil=null;if(rq!=null&&rq<8&&burn&&r.mc){var Rz=(8-rq)*burn;dil={amt:Rz,pct:Rz/(.85*r.mc+Rz)};}
-    h+=c3h('Cash and dilution')+c3row('Per share',r.cash&&sh?'<b>$'+(r.cash/sh).toFixed(2)+'</b> cash vs $'+px.toFixed(2)+' price ('+pc0(r.cash/r.mc)+' of cap)'+(r.debt?' · debt '+M(r.debt):''):gap('cash and share count'))+
+    if(PH)h+=c3h('Cash and dilution')+c3row('Per share',r.cash&&sh?'<b>$'+(r.cash/sh).toFixed(2)+'</b> cash vs $'+px.toFixed(2)+' price ('+pc0(r.cash/r.mc)+' of cap)'+(r.debt?' · debt '+M(r.debt):''):gap('cash and share count'))+
       c3row('Burn',burn?'<b>'+M(burn)+'</b> a quarter'+(r.net_income!=null?' · last quarter net income '+M(r.net_income):''):'')+
       c3row('Runway',rq!=null?'<b>'+(rq>=12?'3y+':Math.round(rq)+' qtrs')+'</b>'+(rq<12?' (to ~'+dt(rq)+')':'')+(o.d?' vs next event '+fmtD(o.d)+(need?' · <b class="v3-neg">raise likely before it</b>':' · funded past it'):''):'')+
-      c3row('If they raise',dil?'two years of runway needs ~<b>'+M(dil.amt)+'</b> = <b>'+pc0(dil.pct)+'</b> dilution at a 15% discount':(rq!=null?'funded two years or more; no raise needed':''))+
-      c3row('Insiders',r.insider_tx?E(txt(r.insider_tx)):gap('Form 4 insider buys and sells'));
+      c3row('If they raise',dil?'two years of runway needs ~<b>'+M(dil.amt)+'</b> = <b>'+pc0(dil.pct)+'</b> dilution at a 15% discount':(rq!=null?'funded two years or more; no raise needed':''));
+    var IH=insHtml(r);if(IH)h+=c3h('Insiders (Form 4)')+IH;else if(PH)h+=c3h('Insiders')+'<div>'+gap('Form 4 insider buys and sells')+'</div>';
     // specialist funds, last four 13F quarters: the ten largest holders now, the rest folded
     var F=(T.funds||[]).filter(function(f){return f.spec&&f.hist&&f.hist[r.ticker]&&f.hist[r.ticker].some(function(v){return v>0;});});
     if(F.length){var Q=F[0].q,n=Q.length,idx=[];for(var i=Math.max(1,n-4);i<n;i++)idx.push(i);
@@ -696,14 +715,14 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     // b. why we are right
     var vb=p==null?'Not an odds call.':br==null?'Launch odds are judged, not a stage base rate'+(wr?'; we are wrong if '+cut1(wr,50):'')+'.':Math.abs(p-br)<=.15?'Yes'+(wr?', unless '+cut1(wr,60):'')+': our '+pc0(p)+' sits at the '+pc0(br)+' base rate for '+stg+' drugs.':p>br?'Only if the data justify '+Math.round((p-br)*100)+' points above the '+pc0(br)+' base rate for '+stg+' drugs.':'We are '+Math.round((br-p)*100)+' points below the '+pc0(br)+' base rate on purpose'+(bear?': '+cut1(bear,50):'')+'.';
     var oth=[];if(SI&&SI.pct_float!=null)oth.push('shorts <b>'+SI.pct_float.toFixed(0)+'%</b> of float'+(SI.dtc!=null?', '+SI.dtc.toFixed(1)+' days to cover':''));if(FL&&FL.net!=null&&Math.abs(FL.net)>=.5)oth.push('specialists '+(FL.net>0?'bought':'sold')+' <b>'+Math.abs(FL.net).toFixed(1)+'%</b> of shares last qtr');
-    q('Why are we right?',V(E(vb))+row('Evidence',E(cut1(eff,80))+(bar?' <span class="v3-dim">· bar: '+E(cut1(bar,60))+'</span>':''))+row('They worry',bear?E(cut1(bear,90)):'')+row('Other side',oth.join(' · ')));
+    q('Why are we right?',V(E(vb))+row('Evidence',E(cut1(eff,80))+(bar?' <span class="v3-dim">· bar: '+E(cut1(bar,60))+'</span>':''))+(function(){var BC=bearOf(r);return BC?row('They worry',E(BC.bear[0]))+(BC.rebut&&BC.rebut[0]?row('Our answer',E(BC.rebut[0])):'')+(BC.flip?row('Flip if',E(BC.flip)):''):row('They worry',bear?E(cut1(bear,90)):'');})()+row('Other side',oth.join(' · ')));
     // c. peak sales vs every other estimate
-    var C=[];if(T.street)C.push(['the Street',rel(pk,T.street)]);if(T.peerN)C.push(['peers',rel(pk,T.peerMed)]);if(r.consensus_peak)C.push(['consensus',rel(pk,r.consensus_peak)]);
+    var C=[];if(T.street)C.push(['the Street',rel(pk,T.street)]);if(T.peerN)C.push(['peers',rel(pk,T.peerMed)]);var CN=consOf(r);if(CN)C.push(['consensus',rel(pk,CN.peak_usd)]);
     var nIn=C.filter(function(x){return x[1]==='in line';}).length,nUp=C.filter(function(x){return x[1]==='above';}).length,nDn=C.filter(function(x){return x[1]==='below';}).length,nm=function(f){return C.filter(f).map(function(x){return x[0];}).join(' and ');};
     var pv=T.price?rel(pk,T.price):'',vc=!pk?'We have no peak estimate.':!C.length?'Untested: no Street, peer or consensus figure to check against.':nIn===C.length?'Yes — in line with '+nm(function(){return true;})+(pv&&pv!=='in line'?'; only the price disagrees.':'.'):nUp===C.length?'Aggressive — above '+nm(function(){return true;})+'.':nDn===C.length?'Conservative — below '+nm(function(){return true;})+'.':'Mostly — '+[nIn?'in line with '+nm(function(x){return x[1]==='in line';}):'',nUp?'above '+nm(function(x){return x[1]==='above';}):'',nDn?'below '+nm(function(x){return x[1]==='below';}):''].filter(Boolean).join(', ')+'.';
     var np=r.net_price,ip=np&&pk?pk/np:null,K=function(v){return v>=1e6?(v/1e6).toFixed(1)+'M':Math.round(v/1e3)+'K';};
     q('Do our peak sales make sense?',V(E(vc))+row('Ours',pk?'<b>'+M(pk)+'</b>'+(ip?' ≈ '+K(ip)+' patients × $'+(np>=1e3?Math.round(np/1e3)+'K':np)+' net':''):'')+
-      row('Others',[T.street?'Street target implies <b>'+M(T.street)+'</b>'+(T.nAn?' ('+T.nAn+' analysts)':''):'',T.peerN?'peers median <b>'+M(T.peerMed)+'</b>'+(T.peerN>1?' ('+T.peerN+', '+M(T.peerLo)+'–'+M(T.peerHi)+')':''):'',T.price?'price implies <b>'+M(T.price)+'</b> at our odds':'',r.consensus_peak?'consensus <b>'+M(r.consensus_peak)+'</b>':G('consensus peak')].filter(Boolean).join(' · ')));
+      row('Others',[T.street?'Street target implies <b>'+M(T.street)+'</b>'+(T.nAn?' ('+T.nAn+' analysts)':''):'',T.peerN?'peers median <b>'+M(T.peerMed)+'</b>'+(T.peerN>1?' ('+T.peerN+', '+M(T.peerLo)+'–'+M(T.peerHi)+')':''):'',T.price?'price implies <b>'+M(T.price)+'</b> at our odds':'',CN?consTxt(CN):G('consensus peak')].filter(Boolean).join(' · ')));
     // d. what we lose, and the exit
     var nav=pos&&w>0?(isS?-w*up:w*dn):null,cps=sh&&r.cash?r.cash/sh:null;
     var vd=!pos?'No position, nothing at risk'+(Vf!=null?' (fail value '+M(Vf)+', '+pct(dn)+')':'')+'.':Vf==null?'Not a binary: we exit if our value case breaks.':(nav!=null?pct(nav,1)+' of NAV if it '+(isS?'works':'fails'):'')+'; we '+(isS?'cover on a clean positive read.':'exit on a miss.');
@@ -711,12 +730,12 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     // comparable deals / takeout: the deal set in the same area and stage band, against our works value
     var DL=((J('deals-data')||{}).deals||[]),cl=cluOf(r.ta),stg=/Approved|Commercial|Marketed/i.test(r.stage||'')?'app':/Phase 3|Filed|NDA|BLA|Phase 2\/3/i.test(r.stage||'')?'p3':/Phase 2/i.test(r.stage||'')?'p2':'pre';
     var CD=DL.filter(function(x){return x[4]===cl&&x[6]==='M&A';}).sort(function(a,z){return (a[3]===stg?0:1)-(z[3]===stg?0:1)||z[2]-a[2];}).slice(0,4),VsD=Vs!=null?Vs:null;
-    if(CD.length){var vals=CD.map(function(x){return x[5]*1e9;}).sort(function(a,z){return a-z;}),med=vals[Math.floor((vals.length-1)/2)];
+    if(PH&&CD.length){var vals=CD.map(function(x){return x[5]*1e9;}).sort(function(a,z){return a-z;}),med=vals[Math.floor((vals.length-1)/2)];
       q('Comparable deals: what would a buyer pay?',V(E(VsD!=null?(VsD>=med?'Our works value ('+M(VsD)+') is at or above the median comparable deal ('+M(med)+').':'A median comparable deal ('+M(med)+') would be '+pct(med/mc-1)+' vs today, above our works value ('+M(VsD)+').'):'Median comparable deal '+M(med)+' ('+pct(med/mc-1)+' vs today).'))+
         CD.map(function(x){return '<div><span class="c3-qk">'+x[2]+'</span><b>'+E(x[0])+' / '+E(x[1])+'</b> $'+x[5]+'B · '+E(x[3]==='app'?'approved':x[3]==='p3'?'Ph3/filed':x[3]==='p2'?'Ph2':'early')+' <span class="v3-dim">· '+E(x[7]||'')+'</span></div>';}).join(''));}
     // the trade: size, entry, stop, exit and hedge in one block
     var BT=((J('betas-data')||{}).rows||{})[r.ticker],pair=b.DA.filter(function(x){return x&&x.ticker!==r.ticker&&x.ta===r.ta&&(isL?/SHORT/.test(x.call||''):isS?/LONG|BUY/.test(x.call||''):false);}).sort(function(a,z){return (z.mc||0)-(a.mc||0);})[0],o2=nextEv(r.ticker)||{},px2=+r.price||0;
-    if(pos)q("What's the trade?",V(E((isS?'Short ':'Long ')+(w*100).toFixed(1)+'% of NAV ('+M(w*F.nav)+') into '+(o2.d?fmtD(o2.d):'the next event')+'; '+(isS?'cover':'exit')+' on the read.'))+
+    if(PH&&pos)q("What's the trade?",V(E((isS?'Short ':'Long ')+(w*100).toFixed(1)+'% of NAV ('+M(w*F.nav)+') into '+(o2.d?fmtD(o2.d):'the next event')+'; '+(isS?'cover':'exit')+' on the read.'))+
       row('Entry','$'+px2.toFixed(2)+(r.adv?' · '+M(r.adv)+'/day, '+Math.max(1,Math.round(w*F.nav/(r.adv*F.advPct)))+' days to build at 20% of volume':''))+
       row('Stop',Vf!=null&&Vs!=null?(isS?'cover above $'+(Vs/mc*px2).toFixed(2)+' (works value) or on a clean positive read':'exit below $'+(Vf/mc*px2).toFixed(2)+' (fail value) or on a miss'):'on a break in the thesis')+
       row('Target',mc&&ER!=null?'$'+((1+ER)*px2).toFixed(2)+' expected · $'+((Vs||mc)/mc*px2).toFixed(2)+' if it works':'')+
@@ -740,12 +759,12 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     return out.slice(0,6);}
   function tabEvidenceV3(r){var b=B(),E=b.E,M=b.M,h='',s=null;try{s=scen(r);}catch(e){}
     h+=tabEvidence(r).split('<div class="c3-th">Data vs the bar</div>')[0]; // the pipeline table
-    var T=trialRows(r);
-    h+=c3h('Trial results')+(T.length?'<table class="v3-t c3-t c3-wrap"><tr><th>Trial</th><th>Phase</th><th class="r">n</th><th>Result</th><th>p</th><th>When</th></tr>'+T.map(function(x){return '<tr><td class="nw"><b>'+E(x.trial)+'</b></td><td class="nw">'+E(x.ph||'—')+'</td><td class="r">'+E(x.n||'—')+'</td><td><b>'+E(x.res)+'</b> <span class="v3-dim">'+E(x.ctx.replace(x.res,'').replace(/^[^:]{0,30}:\s*/,'').slice(0,140))+'</span></td><td class="nw">'+E(x.p||'—')+'</td><td class="nw">'+E(x.t||'—')+'</td></tr>';}).join('')+'</table>':'<div>'+E(txt(r.efficacy)||'—')+'</div>')+(T.length&&!T.some(function(x){return x.p;})?'<div class="c3-note">'+gap('p-values and n for the pivotal readouts')+'</div>':'');
+    var TR=trialsOf(r),T=TR?[]:trialRows(r);
+    if(TR)h+=c3h('Trial results')+trialsTable(TR);else h+=c3h('Trial results')+(T.length?'<table class="v3-t c3-t c3-wrap"><tr><th>Trial</th><th>Phase</th><th class="r">n</th><th>Result</th><th>p</th><th>When</th></tr>'+T.map(function(x){return '<tr><td class="nw"><b>'+E(x.trial)+'</b></td><td class="nw">'+E(x.ph||'—')+'</td><td class="r">'+E(x.n||'—')+'</td><td><b>'+E(x.res)+'</b> <span class="v3-dim">'+E(x.ctx.replace(x.res,'').replace(/^[^:]{0,30}:\s*/,'').slice(0,140))+'</span></td><td class="nw">'+E(x.p||'—')+'</td><td class="nw">'+E(x.t||'—')+'</td></tr>';}).join('')+'</table>':'<div>'+E(txt(r.efficacy)||'—')+'</div>')+(T.length&&!T.some(function(x){return x.p;})?'<div class="c3-note">'+gap('p-values and n for the pivotal readouts')+'</div>':'');
     var bm=txt(r.benchmark||r.bench_short);
     var st=String(r.stage||'')+' '+String(r.catalyst||''),appr=s&&s.v&&s.v.y0===0,onc=/cancer|tumou?r|lymphoma|leuk|myeloma|carcinoma|NSCLC|oncolog/i.test(String(r.indication||'')+' '+String(r.ta||''));
     var dec=r.endpoint||(appr?'launch uptake vs our peak':/PDUFA|Filed|NDA|BLA/i.test(st)?'approval and label breadth':onc&&/Phase 3|Ph3/i.test(st)?'overall survival in a randomized trial':/Phase 3|Ph3/i.test(st)?'primary endpoint vs control, with durability':'effect size vs standard of care, randomized');
-    var saf=txt(r.safety)||((txt(r.efficacy).match(/[^.;]*(?:safety|SAE|tolerab|adverse|hyperkal|liver|discontinu)[^.;]*/i)||[])[0]||'');
+    var saf=txt(r.safety)||(TR?TR.filter(function(x){return x.safety||x.discontinuation;}).slice(0,2).map(function(x){return (x.trial?x.trial+': ':'')+[x.safety,x.discontinuation?'discontinuation '+x.discontinuation:''].filter(Boolean).join(', ');}).join('; '):'')||((txt(r.efficacy).match(/[^.;]*(?:safety|SAE|tolerab|adverse|hyperkal|liver|discontinu)[^.;]*/i)||[])[0]||'');
     h+=c3h('Against the bar')+c3row('The bar',E(bm)||gap('a benchmark'))+c3row('Decides it',E(dec))+c3row('Safety',saf?E(saf.trim()):gap('safety and discontinuation rates'))+c3row('Edge',E(txt(r.diff_detail||r.diff))||'—');
     var R1=txt(r.sci_risk),R2=txt(r.hf_risk);if(R1||R2)h+=c3h('Key risks')+'<ul class="c3-ul">'+(R1?'<li>'+E(R1)+'</li>':'')+(R2&&R2!==R1?'<li>'+E(R2)+'</li>':'')+'</ul>';
     return h;}
@@ -777,10 +796,12 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var bears=[clean(rt.bear),clean(r.hf_bear),clean(r.hf_risk)].filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,3);
     var bulls=[clean(r.hf_bull),clean(rt.rebut),clean(t3&&t3.miss)].filter(function(x,i,a){return x&&a.indexOf(x)===i&&!/^Market implies ~?\d+%/.test(x);}).slice(0,3);
     var flips=[clean(rt.flip),clean(r.hf_wrong),clean(r.th_cat).replace(/^.*?(wrong if|would cover if|would exit if)\s*/i,'')].filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,3);
+    var BC=bearOf(r);if(BC){bears=BC.bear.map(clean).filter(Boolean).slice(0,4);if(BC.rebut&&BC.rebut.length)bulls=BC.rebut.map(clean).filter(Boolean).slice(0,4);if(BC.flip)flips=[clean(BC.flip)].concat(flips).filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,3);}
     if(rt.v)h+=c3row('Red team',(rt.v?'<b>'+E({DEMOTE:'demote: lower conviction',KEEP:'keep',PROMOTE:'promote: raise conviction',DROP:'drop the idea'}[rt.v]||String(rt.v).toLowerCase())+'</b>':'')+(rt.conf?' <span class="v3-dim">· confidence '+E(rt.conf)+'</span>':''));
     if(r.hf_verdict)h+=c3row('Hedge-fund check','<b>'+E(String(r.hf_verdict).replace(/_/g,' ').toLowerCase())+'</b>');
     var L=function(t,a,cls){return a.length?c3h(t)+'<ol class="c3-ol '+cls+'">'+a.map(function(x){return '<li>'+E(x.charAt(0).toUpperCase()+x.slice(1))+'</li>';}).join('')+'</ol>':'';};
     h+=L('The bear case',bears,'r')+L('Our answer',bulls,'g')+L('What would flip us',flips,'');
+    if(BC&&BC.src&&BC.src.length)h+='<div class="c3-note">Sources: '+BC.src.slice(0,5).map(function(x,i){var u=typeof x==='string'?x:(x.url||x.u||''),t=typeof x==='string'?String(i+1):(x.title||x.t||String(i+1));return u?'<a href="'+E(u)+'" target="_blank" rel="noopener">'+E(t)+' ↗</a>':E(t);}).join(' · ')+'</div>';
     if(!bears.length)h+='<div>'+gap('a written bear case (red-team review)')+'</div>';
     if(rt.errs&&rt.errs.length)h+=c3h('Data checks from the review')+'<ul class="c3-ul">'+rt.errs.slice(0,3).map(function(x){return '<li>'+E(clean(x))+'</li>';}).join('')+'</ul>';
     return h;}
@@ -789,7 +810,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var mc=r.mc||0,px=+r.price||0,sh=px?mc/px:null,v=s.v||{},PMx=(r.ps_mult||state.psMult),pk=r.peak_sales,np=r.net_price,T=peakTri(r,s);
     var ps=function(x){return sh&&x!=null?'$'+(x/sh>=100?Math.round(x/sh):(x/sh).toFixed(2)):'—';};
     if(pk){var ip=np?pk/np:null,pp=r.prevalence;h+=c3h('Peak sales build')+c3row('Ours','<b>'+M(pk)+'</b>'+(ip?' ≈ '+(ip>=1e6?(ip/1e6).toFixed(1)+'M':Math.round(ip/1e3)+'K')+' patients × $'+(np>=1e3?Math.round(np/1e3)+'K':np)+' net a year':'')+(ip&&pp?' = <b>'+(ip/pp*100).toFixed(ip/pp<.01?2:1)+'%</b> of '+(pp>=1e6?(pp/1e6).toFixed(0)+'M':Math.round(pp/1e3)+'K')+' patients':''))+
-      c3row('Others',[T.street?'Street target implies <b>'+M(T.street)+'</b>'+(T.nAn?' ('+T.nAn+' analysts)':''):'',T.peerN?'peers median <b>'+M(T.peerMed)+'</b>'+(T.peerN>1?' ('+M(T.peerLo)+'–'+M(T.peerHi)+')':''):'',T.price?'price implies <b>'+M(T.price)+'</b> at our odds':'',r.consensus_peak?'consensus <b>'+M(r.consensus_peak)+'</b>':gap('consensus peak')].filter(Boolean).join(' · '))+
+      c3row('Others',[T.street?'Street target implies <b>'+M(T.street)+'</b>'+(T.nAn?' ('+T.nAn+' analysts)':''):'',T.peerN?'peers median <b>'+M(T.peerMed)+'</b>'+(T.peerN>1?' ('+M(T.peerLo)+'–'+M(T.peerHi)+')':''):'',T.price?'price implies <b>'+M(T.price)+'</b> at our odds':'',consOf(r)?consTxt(consOf(r)):gap('consensus peak')].filter(Boolean).join(' · '))+
       c3row('Multiple','<b>'+(+PMx).toFixed(PMx%1?1:0)+'x</b> peak sales at approval'+(r.ps_mult?' (judged for this company)':' (our standard takeout multiple)')+(v.y0!=null?', discounted '+(v.y0>0?v.y0.toFixed(1)+' years to approval':'(approved)'):'')+(v.cost?', less '+M(v.cost)+' spend to approval':'')+(v.book>0?', plus '+M(v.book)+' for other programs':''));}
     var EVv=s.binary?(s.p*s.Vs+(1-s.p)*s.Vf):(s.EVo!=null?s.EVo:s.EV),ER=s.ER;
     h+=c3h('Scenarios')+'<table class="v3-t c3-t"><tr><th></th><th class="r">Company value</th><th class="r">Per share</th><th class="r">vs today</th></tr>'+
@@ -800,6 +821,9 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
       var P=[-.15,0,.15],K=[.7,1,1.3];h+=c3h('Sensitivity: expected return')+'<table class="v3-t c3-t c3-sens"><tr><th>Peak \\ odds</th>'+P.map(function(d){return '<th class="r">'+pc0(Math.max(.01,Math.min(.99,r.pos+d)))+'</th>';}).join('')+'</tr>'+K.map(function(k){return '<tr><td>'+M(pk*k)+'</td>'+P.map(function(d){var x=cell(k,d);return '<td class="r'+(k===1&&d===0?' c3-me':'')+'">'+(x==null?'—':'<span class="'+(x>=0?'v3-pos':'v3-neg')+'">'+pct(x)+'</span>')+'</td>';}).join('')+'</tr>';}).join('')+'</table>';}
     h+=c3h('DCF cross-check (lead drug only)')+tabValuation(r);
     return h;}
+  // the phone card (pipeline/phone.html) builds its sections with the deeper builders, in pitch-defence order
+  window.c3phone=function(r){var F=[['qa','Pitch Q&A',tabQA],['ev','Evidence',tabEvidenceV3],['comp','Competition',tabCompetition],['cat','Catalysts',tabCatalysts],['bb','Bull vs bear',tabBullBear],['val','Valuation',tabValuationV3],['mon','Money & holders',tabMoney]],out=[];PH=true;
+    try{F.forEach(function(f){var h='';try{r._sc=undefined;h=f[2](r);}catch(e){console.log('phone section',f[0],e);}out.push({k:f[0],t:f[1],h:h});});}finally{PH=false;}return out;};
   window.__c3tabs=function(){return {ev:tabEvidenceV3,comp:tabCompetition,cat:tabCatalysts,bb:tabBullBear,val:tabValuationV3,mon:tabMoney,qa:tabQA};};
   function tidyCard(){setTimeout(function(){try{cleanCard(document.querySelector('#drawer'));}catch(e){console.log(e);}},0);var d=document.querySelector('#drawer .dbody');if(!d||d.dataset.v3)return;d.dataset.v3='1';
     var dr=document.getElementById('drawer'),head=dr.querySelector('.dhead');
@@ -827,7 +851,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var C=r?cardV2(r):{head2:'',body:'',detail:''};
     d.innerHTML='<div class="c2-wrap">'+C.body+'</div>';
     // Dec 16 2026 (PM review): five clean tabs under the big picture, each built from the data (the older card sections are dropped)
-    var TB=[['ev','Evidence',tabEvidenceV3],['comp','Competition',tabCompetition],['cat','Catalysts',tabCatalysts],['bb','Bull vs bear',tabBullBear],['val','Valuation',tabValuationV3],['mon','Money & holders',tabMoney],['qa','Pitch Q&amp;A',tabQA]];
+    var TB=[['ev','Evidence',tabEvidence],['val','Valuation',tabValuation],['mon','Money & holders',tabMoney],['qa','Pitch Q&amp;A',tabQA]];
     var bar=document.createElement('div');bar.className='v3-dtabs c3-tabs';bar.innerHTML=TB.map(function(t,i){return '<button data-ct="'+t[0]+'" class="'+(i?'':'on')+'">'+t[1]+'</button>';}).join('');d.appendChild(bar);
     TB.forEach(function(t,i){var pn=document.createElement('div');pn.className='c3-pane';pn.dataset.cp=t[0];if(i)pn.style.display='none';var html='';try{html=r?t[2](r):'';}catch(e){console.log('tab',t[0],e);}pn.innerHTML=html;d.appendChild(pn);});
     if(op){op.className='v3-btn c3-op';op.textContent='Management one-pager';var wr=d.querySelector('.c3');if(wr)wr.appendChild(op);}

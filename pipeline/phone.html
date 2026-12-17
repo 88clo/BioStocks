@@ -65,6 +65,53 @@
 #phS .c2-chips{display:flex;flex-wrap:wrap;gap:6px}
 #phS .sh *{white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere}#phS .sh .c3-odds,#phS .sh .c3-odds *{overflow-wrap:normal}
 #phS .full{display:block;width:100%;min-height:46px;margin-top:12px;border-radius:12px;border:1px solid var(--line,#dde3e8);background:var(--raised,#f1f4f6);font-size:15px;font-weight:600;color:inherit}
+/* Dec 17 2026: the phone card is a full pitch-defence view: sections as accordions, tables reflowed to stacked rows (no sideways scroll) */
+#phS .pc{margin-top:14px;border-top:1px solid var(--line,#dde3e8)}
+#phS .pc details{border-bottom:1px solid var(--line,#dde3e8)}
+#phS .pc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:0 2px;font-size:16px;font-weight:650;cursor:pointer;position:sticky;top:-6px;background:var(--panel,#fff);z-index:2}
+#phS .pc summary::-webkit-details-marker{display:none}
+#phS .pc summary small{font-size:12px;font-weight:400;color:var(--dim,#6b7682);margin-left:auto}
+#phS .pc summary:after{content:'+';font-size:22px;font-weight:300;color:var(--dim,#6b7682);width:22px;text-align:center}
+#phS .pc details[open]>summary:after{content:'−'}
+#phS .pc .bd{padding:0 0 16px;font-size:14.5px;line-height:1.5}
+#phS .pc .c3-th{font-size:11px;margin:16px 0 6px}
+#phS .pc .c3-r{flex-direction:column;gap:0;font-size:14.5px;padding:5px 0;border-bottom:1px solid var(--line,#eef1f4)}
+#phS .pc .c3-rk{flex:none;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:0}
+#phS .pc .c3-q{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line,#eef1f4)}
+#phS .pc .c3-q>b{font-size:13px;color:var(--dim,#6b7682);font-weight:600;margin-bottom:4px}
+#phS .pc .c3-v{font-size:15.5px;line-height:1.4;margin-bottom:6px}
+#phS .pc .c3-q>div>div,#phS .pc .c3-q>div{font-size:14px}
+#phS .pc .c3-qk{display:block;min-width:0;font-size:11px;letter-spacing:.05em;text-transform:uppercase;margin-top:6px}
+#phS .pc .c3-ol,#phS .pc .c3-ul{padding-left:20px;font-size:14.5px}
+#phS .pc .c3-ol li,#phS .pc .c3-ul li{margin:4px 0}
+#phS .pc .c3-note{font-size:12.5px}
+#phS .pc .c2-chips{margin:8px 0}
+#phS .pc table{width:100%;max-width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0}
+#phS .pc table th,#phS .pc table td{padding:5px 4px}
+#phS .pc table.st,#phS .pc table.st tbody,#phS .pc table.st tr,#phS .pc table.st td{display:block;width:auto}
+#phS .pc table.st tr.hd0{display:none}
+#phS .pc table.st tr{background:none;padding:8px 0;border-bottom:1px solid var(--line,#e6eaee)}
+#phS .pc table.st td{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:2px 0;border:0;text-align:right}
+#phS .pc table.st td:before{content:attr(data-l);flex:0 0 auto;max-width:42%;text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim,#6b7682)}
+#phS .pc table.st td.t1{display:block;text-align:left;font-size:15px;padding-bottom:3px}
+#phS .pc table.st td.t1:before{content:none}
+#phS .pc table.st td.lg{display:block;text-align:left}
+#phS .pc table.st td.lg:before{display:block;max-width:none;margin-bottom:1px}
+#phS .pc table.st td.e{display:none}
+#phS .pc table.st td>.v{min-width:0}
+#phS .pc table.st.gr tr{display:grid;grid-template-columns:repeat(var(--gc),minmax(0,1fr));column-gap:6px}
+#phS .pc table.st.gr td.t1{grid-column:1/-1;text-align:left}
+#phS .pc table.st.gr tr.hd0{display:none}
+#phS .pc table.st.gr td{display:block;text-align:right;font-variant-numeric:tabular-nums}
+#phS .pc table.st.gr td:before{display:block;max-width:none;text-align:right;font-size:10.5px}
+#phS .pc table.st.gr td .c3-tg{display:block;margin:0 0 1px;font-size:11px}
+#phS .pc table.st tr.c3-tot{background:var(--raised,#f1f4f6);padding-left:6px;padding-right:6px;border-radius:8px}
+#phS .pc table.c3-sens td,#phS .pc table.c3-sens th{min-width:0}
+#phS .pc details.c3-more summary{position:static;min-height:40px;font-size:13.5px;font-weight:500;color:var(--dim,#6b7682)}
+#phS .pc a{padding:2px}
+#phS .sh .pc *{overflow-wrap:break-word!important}
+#phS .sh .pc td.r,#phS .sh .pc th.r,#phS .sh .pc td.nw{white-space:nowrap!important}
+#phS .pc .v3-empty{color:var(--dim,#6b7682);font-size:14px;padding:8px 0}
 body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-shadow:none}
 @media (min-width:601px){#ph .ph-cols,#ph .ph-r{grid-template-columns:minmax(0,1fr) 70px 60px 64px 64px 60px}}
 #ph .ph-r .h{text-align:right;font-variant-numeric:tabular-nums;border-radius:6px;padding:4px 4px;font-size:13px;white-space:nowrap}
@@ -126,10 +173,21 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
     var top=c&&c.top?c.top:'',body=c?c.body:'';var d=document.createElement('div');d.innerHTML=body;var li=d.querySelectorAll('.c3-ins li');if(top&&li.length)li[0].remove();
     var meta=[r.ta,r.mc?b.M(r.mc):'',r.stage,typeof r.r3m==='number'?'3M '+pct(r.r3m):''].filter(Boolean).map(esc).join(' · ');
     S.querySelector('.sh').innerHTML='<div class="grab"></div><div class="hd"><div><b>'+esc(r.ticker)+'</b><small>'+esc(r.nick||r.name||'')+'</small></div><button class="x" aria-label="Close">×</button></div><div class="meta">'+meta+'</div>'+
-      (c?String(c.head2).replace(/<br>/g,' '):'')+(top?'<div class="one '+(sd||'n')+'"><i>The one thing to know</i>'+top+'</div>':'')+d.innerHTML+'<button class="full">Full card</button>';
+      (c?String(c.head2).replace(/<br>/g,' '):'')+(top?'<div class="one '+(sd||'n')+'"><i>The one thing to know</i>'+top+'</div>':'')+d.innerHTML+sections(r)+'<button class="full">Full card</button>';
+    stack(S.querySelector('.pc')||S);S.querySelectorAll('.pc .tk').forEach(function(a){a.addEventListener('click',function(e){var tt=(a.dataset.tk||a.textContent||'').trim();if(b.IDX[tt]!=null&&tt!==t){e.preventDefault();e.stopPropagation();sheet(tt);S.querySelector('.sh').scrollTop=0;}},true);});
     S.classList.add('open');S.dataset.t=t;S.querySelector('.x').onclick=close;S.querySelector('.bg').onclick=close;
     S.querySelector('.full').onclick=function(){close();var ph=document.getElementById('ph');ph.style.display='none';try{openDrawer(DATA.findIndex(function(x){return x.ticker===t;}));}catch(e){}
       var dr=document.getElementById('drawer'),mo=new MutationObserver(function(){if(!dr.classList.contains('open')){ph.style.display='';mo.disconnect();}});if(dr)mo.observe(dr,{attributes:true,attributeFilter:['class']});};}
+  // tables reflow into stacked label/value rows: the first column is the row title, long text cells take the full width
+  function stack(root){root.querySelectorAll('table').forEach(function(tb){var rs=[].slice.call(tb.rows);if(!rs.length)return;var hr=rs[0],H=[].slice.call(hr.cells).map(function(c){return c.textContent.trim();}),isH=hr.querySelector('th')!=null;
+      if(!isH){var pm=tb.closest('.c3-more'),pt=pm&&pm.previousElementSibling;if(pt&&pt.tagName==='TABLE'&&pt.rows[0]&&pt.rows[0].querySelector('th'))H=[].slice.call(pt.rows[0].cells).map(function(c){return c.textContent.trim();});}
+      var nc=H.length,keep=tb.classList.contains('c3-sens')||(nc<=4&&!tb.classList.contains('c3-wrap')&&!rs.some(function(r){return r.textContent.length>70;}));if(keep)return;
+      // number grids (fund holdings by quarter): the row title, then one line of label-over-value cells
+      var gr=nc>=4&&nc<=6&&rs.slice(isH?1:0).every(function(r){return [].slice.call(r.cells).slice(1).every(function(c){return c.textContent.trim().length<=14;});});
+      tb.classList.add('st');if(gr){tb.classList.add('gr');tb.style.setProperty('--gc',nc-1);}if(isH)hr.classList.add('hd0');
+      rs.forEach(function(r,ri){if(isH&&ri===0)return;[].slice.call(r.cells).forEach(function(c,i){var t=c.textContent.trim();if(i===0){c.classList.add('t1');return;}c.setAttribute('data-l',H[i]||'');if(gr)return;if(!t||t==='—'||t==='·'){c.classList.add('e');return;}c.innerHTML='<span class="v">'+c.innerHTML+'</span>';if(t.length>28)c.classList.add('lg');});});});}
+  function sections(r){var S=[];try{S=window.c3phone?c3phone(r):[];}catch(e){console.log('phone card',e);}
+    return '<div class="pc">'+S.filter(function(x){return x.h&&x.h.replace(/<[^>]+>/g,'').trim();}).map(function(x,i){return '<details data-k="'+x.k+'"'+(i===0?' open':'')+'><summary>'+esc(x.t)+'</summary><div class="bd">'+x.h+'</div></details>';}).join('')+'</div>';}
   function close(){var S=document.getElementById('phS');if(S)S.classList.remove('open');}
   function build(){if(document.getElementById('ph'))return;var el=document.createElement('div');el.id='ph';
     el.innerHTML='<div class="ph-top"><div class="ph-h"><b>BIOTECH</b><button class="ph-full">Full dashboard</button></div><div class="ph-strip">'+strip()+'</div><input class="ph-q" type="search" placeholder="Search ticker, company or drug" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="ph-ch"></div></div><div class="ph-list"></div>';
