@@ -185,6 +185,34 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
 #phS .o-g i{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dim,#6b7682)}
 #phS .o-g span{font-size:14.5px;line-height:1.38}
 #phS .o-sec summary{font-weight:600;color:var(--dim,#4b5563)}
+
+#phS .o-hd{align-items:center}
+#phS .o-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:-4px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line,#eef1f4);font-size:13px;color:var(--dim,#6b7682)}
+#phS .o-nav button{min-width:64px;min-height:36px;border:1px solid var(--line,#dde3e8);background:var(--panel,#fff);border-radius:20px;font-size:22px;line-height:1;color:inherit}
+#phS .o-nav button:disabled{opacity:.3}
+#phS .o-nav span{padding:0 4px}
+#phS .o-fl{margin:2px 0}
+#phS .o-fr{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--line,#eef1f4);font-size:14px}
+#phS .o-fr i{font-style:normal;text-align:right;letter-spacing:2px;font-size:12px}
+#phS .o-fr b{font-variant-numeric:tabular-nums}
+#phS .o-ft{font-weight:700}
+#phS .o-sec .c3-th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim,#6b7682);margin:12px 0 4px;font-weight:600}
+#phS .o-sec table{width:100%;border-collapse:collapse;font-size:14px}
+#phS .o-sec table.st,#phS .o-sec table.st tbody,#phS .o-sec table.st tr,#phS .o-sec table.st td{display:block;width:auto}
+#phS .o-sec table.st tr.hd0{display:none}
+#phS .o-sec table.st tr{padding:7px 0;border-bottom:1px solid var(--line,#e6eaee);background:none}
+#phS .o-sec table.st td{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:1px 0;border:0;text-align:right}
+#phS .o-sec table.st td:before{content:attr(data-l);flex:0 0 auto;max-width:40%;text-align:left;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim,#6b7682)}
+#phS .o-sec table.st td.t1{display:block;text-align:left;font-size:15px}
+#phS .o-sec table.st td.t1:before{content:none}
+#phS .o-sec table.st td.lg{display:block;text-align:left}
+#phS .o-sec table.st td.lg:before{display:block;max-width:none}
+#phS .o-sec table.st td.e{display:none}
+#phS .o-sec .c3-ol{padding-left:20px;margin:2px 0 6px;font-size:14.5px}
+#phS .o-sec .c3-ol li{margin:4px 0}
+#phS .o-sec .c3-note{font-size:12px;color:var(--dim,#6b7682)}
+#phS .o-sec .c3-r{display:block;padding:4px 0}
+#phS .o-sec .c3-rk{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim,#6b7682)}
 </style>
 <script>
 (function(){
@@ -211,7 +239,9 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
       return {r:r,t:r.ticker,nm:r.nick||r.name||'',area:area,r3:typeof r.r3m==='number'?r.r3m:null,er:er,mc:r.mc||0,ev:o&&(o.d||o.lab)?o:null,dd:o&&o.d?days(o.d):null,sd:side(r.call),held:!!HELD[r.ticker],key:(r.ticker+' '+(r.nick||'')+' '+(r.name||'')+' '+(r.drug||'')).toLowerCase()};});
     return ROWS;}
   function med(a){a=a.filter(function(x){return x!=null;}).sort(function(x,y){return x-y;});return a.length?a[Math.floor(a.length/2)]:null;}
-  function pass(x){var f=ST.f;if(f==='l'&&x.sd!=='l')return false;if(f==='s'&&x.sd!=='s')return false;if(f==='h'&&!x.held)return false;if(f==='c'&&!(x.dd!=null&&x.dd>=0&&x.dd<=30))return false;
+  // Dec 17 2026 (IC flow): "Top ideas" = the Top-20 book ranking, in rank order
+  var TOPI=null;function topIdx(){if(TOPI)return TOPI;TOPI={};try{var R=window.TOP20&&TOP20();((R&&R.P)||[]).forEach(function(p,i){TOPI[p.x.t]=i+1;});}catch(e){}return TOPI;}
+  function pass(x){var f=ST.f;if(f==='top'&&!topIdx()[x.t])return false;if(f==='l'&&x.sd!=='l')return false;if(f==='s'&&x.sd!=='s')return false;if(f==='h'&&!x.held)return false;if(f==='c'&&!(x.dd!=null&&x.dd>=0&&x.dd<=30))return false;
     if(ST.q){var q=ST.q.toLowerCase().trim();if(q&&x.key.indexOf(q)<0)return false;}return true;}
   function sk(x){return ST.s==='r3'?x.r3:ST.s==='er'?x.er:x.mc;}
   function srt(a){return a.sort(function(p,q){var A=sk(p),Z=sk(q);if(A==null&&Z==null)return 0;if(A==null)return 1;if(Z==null)return -1;return Z-A;});}
@@ -223,7 +253,11 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
     if(C.length)out.push('<button class="ph-s" data-go="c"><i>Next 2 wks</i><span>'+C.join(' · ')+'</span></button>');
     var n=Object.keys(STALE).length;if(n)out.push('<button class="ph-s" data-go="st"><i>Review</i><span><b class="neg">'+n+'</b> names with news our inputs may not reflect</span></button>');
     return out.join('');}
+  // the order the reader sees: Top ideas by rank; otherwise area groups in order, each sorted by the active sort
+  function seq(){var R=rows().filter(pass);if(ST.f==='top'){var T=topIdx();return R.sort(function(a,z){return T[a.t]-T[z.t];});}
+    var G={};R.forEach(function(x){(G[x.area]=G[x.area]||[]).push(x);});return Object.keys(G).sort(function(a,z){var i=ORD.indexOf(a),j=ORD.indexOf(z);return (i<0?99:i)-(j<0?99:j);}).reduce(function(o,k){return o.concat(srt(G[k]));},[]);}
   function list(){var R=rows().filter(pass),open=ST.q||ST.f!=='all';if(!R.length)return '<div class="ph-empty">No names match.</div>';
+    if(ST.f==='top'){var Q=seq();return '<div class="ph-cols"><span>Top ideas · '+Q.length+'</span><span>Call</span><span style="text-align:right">Cap</span><span style="text-align:right">3M</span><span style="text-align:right">Ours</span><span style="text-align:right">Next</span></div>'+Q.map(row).join('');}
     var G={};R.forEach(function(x){(G[x.area]=G[x.area]||[]).push(x);});var keys=Object.keys(G).sort(function(a,z){var i=ORD.indexOf(a),j=ORD.indexOf(z);return (i<0?99:i)-(j<0?99:j);});
     var lab={r3:'3M',er:'Ours',mc:'Cap'};
     var h='<div class="ph-cols"><span>Name · '+R.length+'</span><span>Call</span><span style="text-align:right">Cap</span><span style="text-align:right">3M</span><span style="text-align:right">Ours</span><span style="text-align:right">Next</span></div>';
@@ -231,15 +265,18 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
       h+='<button class="ph-g'+(op?' op':'')+'" data-g="'+esc(k)+'"><span class="ar">▸</span><b>'+esc(k)+'</b><span>'+A.length+' · '+nL+'L '+nS+'S · 3M <span class="'+cls(m)+'">'+pct(m)+'</span></span></button>';
       if(op)h+=A.map(row).join('');});
     return h;}
-  function chips(){var F=[['all','All'],['l','Longs'],['s','Shorts'],['h','Held'],['c','Catalyst ≤30d']],S=[['r3','3M return'],['er','Our upside'],['mc','Cap']];
+  function chips(){var F=[['top','Top ideas'],['all','All'],['l','Longs'],['s','Shorts'],['h','Held'],['c','Catalyst ≤30d']],S=[['r3','3M return'],['er','Our upside'],['mc','Cap']];
     return F.map(function(f){return '<button class="ph-c'+(ST.f===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'<span class="ph-sep"></span>'+S.map(function(s){return '<button class="ph-c so'+(ST.s===s[0]?' on':'')+'" data-s="'+s[0]+'">↓ '+s[1]+'</button>';}).join('');}
   function draw(){var el=document.getElementById('ph');if(!el)return;el.querySelector('.ph-ch').innerHTML=chips();el.querySelector('.ph-list').innerHTML=list();}
   // no ellipsis survives into the phone card: a "…" left in the source data (a truncated note) is dropped, never shown
   function noEll(root){if(!root)return;var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,L=[];while((n=tw.nextNode()))if(/…|\.\.\./.test(n.nodeValue))L.push(n);L.forEach(function(n){n.nodeValue=n.nodeValue.replace(/\s*(…|\.\.\.)\s*(?=[)\]])/g,'').replace(/\s*(…|\.\.\.)\s*$/,'').replace(/^\s*(…|\.\.\.)\s*/,'').replace(/\s*(…|\.\.\.)\s*/g,' ');});}
   // Dec 17 2026 (PM review): the whole story on one screen with no taps; the seven-section detail sits behind "Full card"
-  function sheet(t){var b=window.BRF,i=b.IDX[t];if(i==null)return;var r=b.DA[i],O=null;try{O=window.c3one?c3one(r):null;}catch(e){console.log('phone one',e);}if(!O){detail(t);return;}
+  var NAV={L:[],i:-1};
+  function go(d){var L=NAV.L;if(!L.length)return;var j=NAV.i+d;if(j<0||j>=L.length)return;NAV.i=j;sheet(L[j],true);}
+  function sheet(t,keep){var b=window.BRF,i=b.IDX[t];if(i==null)return;if(!keep){NAV.L=seq().map(function(x){return x.t;});NAV.i=NAV.L.indexOf(t);if(NAV.i<0){NAV.L=[t];NAV.i=0;}}var r=b.DA[i],O=null;try{O=window.c3one?c3one(r):null;}catch(e){console.log('phone one',e);}if(!O){detail(t);return;}
     var sd=side(r.call),S=document.getElementById('phS');
-    var h='<div class="o-hd"><div class="o-id"><b>'+esc(r.ticker)+'</b> <span>'+esc(O.name)+(O.meta?' · '+esc(O.meta):'')+'</span></div><button class="x" aria-label="Close">×</button></div>'+
+    var nv=NAV.L.length>1?'<div class="o-nav"><button class="o-pv" aria-label="Previous"'+(NAV.i<=0?' disabled':'')+'>‹</button><span>'+(NAV.i+1)+' / '+NAV.L.length+(ST.f==='top'?' top ideas':'')+'</span><button class="o-nx" aria-label="Next"'+(NAV.i>=NAV.L.length-1?' disabled':'')+'>›</button></div>':'';
+    var h=nv+'<div class="o-hd"><div class="o-id"><b>'+esc(r.ticker)+'</b> <span>'+esc(O.name)+(O.meta?' · '+esc(O.meta):'')+'</span></div><button class="x" aria-label="Close">×</button></div>'+
       '<div class="o-v '+(sd||'n')+'">'+O.call+(O.er!=null?'<span class="o-er '+O.erc+'">'+pct(O.er)+'</span><span class="o-s">expected<br>return</span>':'')+'</div>'+
       '<div class="o-tl">'+O.tiles.map(function(x){return '<div><i>'+esc(x[0])+'</i><b>'+x[1]+'</b>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</div>';}).join('')+'</div>'+
       '<div class="o-st">'+O.story.filter(function(x){return x[1];}).map(function(x){return '<div><i>'+esc(x[0])+'</i><span>'+esc(x[1])+'</span></div>';}).join('')+'<div class="o-trd"><i>Trade</i><span>'+O.trade+'</span></div></div>'+
@@ -247,7 +284,12 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
       '<div class="o-sec">'+O.secs.filter(function(x){return x[1];}).map(function(x,j){return '<details><summary>'+esc(x[0])+'</summary><div class="o-bd">'+x[1]+'</div></details>';}).join('')+'</div>'+
       '<button class="full">Full card</button>';
     S.querySelector('.sh').innerHTML=h;noEll(S.querySelector('.sh'));S.classList.add('open','one');S.querySelector('.sh').scrollTop=0;S.dataset.t=t;S.querySelector('.x').onclick=close;S.querySelector('.bg').onclick=close;
-    S.querySelector('.full').onclick=function(){detail(t);};}
+    S.querySelector('.full').onclick=function(){detail(t);};
+    var pv=S.querySelector('.o-pv'),nx=S.querySelector('.o-nx');if(pv)pv.onclick=function(){go(-1);};if(nx)nx.onclick=function(){go(1);};
+    var PC=S.querySelector('.o-sec');if(PC)stack(PC);
+    // swipe left / right moves through the list the card was opened from
+    var sh=S.querySelector('.sh');if(!sh._sw){sh._sw=1;var x0=null,y0=null;sh.addEventListener('touchstart',function(e){if(!S.classList.contains('one'))return;var tt=e.touches[0];x0=tt.clientX;y0=tt.clientY;},{passive:true});
+      sh.addEventListener('touchend',function(e){if(x0==null)return;var tt=e.changedTouches[0],dx=tt.clientX-x0,dy=tt.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))go(dx<0?1:-1);},{passive:true});}}
   function detail(t){var b=window.BRF,i=b.IDX[t];if(i==null)return;var r=b.DA[i],c=null;try{c=window.cardV2?cardV2(r):null;}catch(e){console.log(e);}
     var sd=side(r.call),S=document.getElementById('phS');
     var Q=null;try{Q=window.c3quick?c3quick(r):null;}catch(e){console.log('phone quick',e);}var v=Q&&Q.v||{};

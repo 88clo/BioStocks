@@ -1006,11 +1006,57 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     if(pk)g('Peak',pk[1]);
     var f=null;try{f=dcfFull(r,true);}catch(e){}var dcf=f&&f.upside!=null&&isFinite(f.upside)&&f.upside>-.95?' · DCF <b class="'+(f.upside>=0?'v3-pos':'v3-neg')+'">'+pct(f.upside)+'</b>':'';
     if(Vs!=null)g('Value','works <b>'+M(Vs)+'</b>'+(ps(Vs)?' ('+ps(Vs)+')':'')+' · fails <b>'+M(Vf)+'</b>'+(ps(Vf)?' ('+ps(Vf)+')':'')+dcf);else if(EV!=null)g('Value','ours <b>'+M(EV)+'</b> vs <b>'+M(mc)+'</b> cap'+dcf);
-    if(r.cash&&sh)g('Cash','<b>$'+(r.cash/sh).toFixed(2)+'</b>/sh vs $'+px.toFixed(2)+(rq!=null?' · runway <b>'+(rq>=12?'3y+':Math.round(rq)+' qtrs')+'</b>':'')+(o.d&&rq!=null?(need?' · <b class="v3-neg">raise likely before '+fmtD(o.d)+'</b>':' · funded past '+fmtD(o.d)):''));
+    // cash in dollars: the balance, the quarterly burn and the date it runs out, against the next event (per-share cash is secondary)
+    var burnQ=rq>0&&r.cash>0?r.cash/rq:null,rdate=function(q){var d=new Date((asof()||'2026-12-14')+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+Math.round(q*3));return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+" '"+String(d.getUTCFullYear()).slice(2);};
+    var cashLine=r.cash?'<b>'+M(r.cash)+'</b>'+(burnQ?' · burn <b>'+M(burnQ)+'</b>/qtr':'')+(rq!=null?' · runway '+(rq>=20?'<b>5y+</b>':'to <b>'+rdate(rq)+'</b> ('+(rq>=12?'3y+':Math.round(rq)+' qtrs')+')'):'')+(o.d&&rq!=null?(need?' · <b class="v3-neg">raise likely before '+fmtD(o.d)+'</b>':' · funded past '+fmtD(o.d)):''):'';
+    if(cashLine)g('Cash',cashLine);
     var HL=[];if(FL&&FL.net!=null&&Math.abs(FL.net)>=.1)HL.push('specialists '+(FL.net>0?'bought':'sold')+' <b>'+Math.abs(FL.net).toFixed(1)+'%</b>');if(SI&&SI.pct_float!=null)HL.push('short <b>'+SI.pct_float.toFixed(0)+'%</b> of float');
     if(I&&(I.n_buy_6m||I.n_sell_6m)){var nt2=(I.buy_usd_6m||0)-(I.sell_usd_6m||0);HL.push('insiders <b class="'+(nt2>=0?'v3-pos':'v3-neg')+'">'+(nt2>=0?'+':'−')+M(Math.abs(nt2))+'</b> 6m');}g('Holders',HL.join(' · '));
     var NX=UP.map(function(x){var dl=x.lab&&/^[A-Z][a-z]{2} \d/.test(x.lab)?x.lab:x.d?fmtD(x.d)+(x.d.slice(0,4)!==String(new Date().getFullYear())?" '"+x.d.slice(2,4):''):x.lab||'';var nm=pick0(frags(evClean(x.e)),40)||evName(x.e);return '<b>'+E(dl)+'</b> '+E(nm);});
     if(!NX.length&&appr)NX.push('<b>Next quarter</b> earnings: launch and sales');g('Next',NX.join(' · '));
+    // ---- Dec 17 2026 (IC flow): ask management / suggest up front, and the phone sections rebuilt: comps with caps, the whole
+    // pipeline, every catalyst, 13F holders over time, and the management questions and suggestions
+    var BN5=bearNow(r),wr5=BN5.stale?'':wrongIf(r),SG=window.sugFor?sugFor(r.ticker):null,lf=leadFailed(r);if(lf)SG=null;
+    var CN5=[];try{CN5=(window.ceoNotes?ceoNotes(r):[]).map(function(n){return {l:n.l,t:txt(n.t)};});}catch(e){}
+    var Qs=[];if(wr5)Qs.push('What is the plan if '+wr5.replace(/[.\s]+$/,'').replace(/^[A-Z](?=[a-z])/,function(c){return c.toLowerCase();})+'?');
+    if(BN5.first)Qs.push('How do you answer the bear case: '+BN5.first.replace(/[.\s]+$/,'').replace(/^[A-Z](?=[a-z])/,function(c){return c.toLowerCase();})+'?');
+    if(SG&&SG.key&&SG.key.direction==='bad'&&SG.key.metric)Qs.push('When will you address '+String(SG.key.metric).replace(/^./,function(c){return c.toLowerCase();})+'?');
+    if(lf)Qs.unshift('What happens to the cash: buyback, reverse merger or a new asset?');
+    var Ss=[];if(SG&&SG.suggestion)Ss.push(txt(SG.suggestion));CN5.forEach(function(n){Ss.push(n.t);});
+    // one line each: the longest run of whole clauses that fits about two phone lines
+    var pre=function(x,n){x=txt(x);if(x.length<=n)return x;var P=[],d=0,st=0;for(var k=0;k<x.length;k++){var ch=x[k];if(ch==='(')d++;else if(ch===')')d=Math.max(0,d-1);else if(!d&&(ch===','||ch===';')&&x[k+1]===' '){P.push(x.slice(0,k));}}
+      for(var j=P.length-1;j>=0;j--){var c=P[j].replace(/,?\s+(and|or|but)$/,'').trim();if(c.length<=n&&c.length>=20)return c;}return pick0(frags(x),n)||x;};
+    var q1=Qs[0]?pre(Qs[0].replace(/\?$/,''),85).replace(/[.,;:\s]+$/,'')+'?':'',s1=Ss[0]?pre(Ss[0],85).replace(/[,;:\s]+$/,''):'';
+    if(q1)g('Ask mgmt',E(q1));if(s1)g('Suggest',E(s1));
+    var S5=[],tbl5=function(head,rowsH){return '<table class="v3-t c3-t c3-wrap"><tr>'+head.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr>'+rowsH.join('')+'</table>';};
+    // data & competition: the lead's data, the bar, the rival and safety, then covered comps with their caps (as on desktop)
+    var grpK=r.indgroup||r.ta,PE=b.DA.filter(function(x){return x&&x.ticker!==r.ticker&&(x.indgroup||x.ta)===grpK&&x.ta&&!/Acquired/.test(x.ta);}).sort(function(a,z){return (z.mc||0)-(a.mc||0);}).slice(0,5);
+    var compH=PE.length?'<div class="c3-th">Comps</div>'+tbl5(['Peer','Stage','Key data','Cap','Call'],PE.map(function(x){var kd=pick0(frags(x.eff_short||x.efficacy).filter(function(z){return /\d/.test(z);}),60)||pick0(frags(x.eff_short||x.efficacy),60);return '<tr><td><b>'+b.tk(x.ticker)+'</b></td><td>'+E(String(x.stage||'').replace(/\s*[+(].*$/,''))+'</td><td>'+E(kd||'—')+'</td><td class="r">'+(x.mc?M(x.mc):'—')+'</td><td>'+b.cb(x.call)+'</td></tr>';})):'';
+    S5.push(['Data & competition',sec1+compH]);
+    // pipeline: every program, the lead starred, dormant ones muted (the desktop builder)
+    var pipe='';try{pipe=tabEvidence(r).split('<div class="c3-th">Data vs the bar</div>')[0].replace('<div class="c3-th">Pipeline</div>','');}catch(e){}
+    if(pipe)S5.push(['Pipeline',pipe]);
+    // all catalysts: every upcoming event with our view and swing where we have one, then what is done
+    var cats='';try{cats=tabCatalysts(r);}catch(e){}if(cats)S5.push(['All catalysts',cats]);
+    // holders & money: cash, burn and runway; the 13F specialists over four quarters; 5%+ holders; short interest; insiders
+    var T13=J('f13-data')||{},FU=(T13.funds||[]).filter(function(f){return f.spec&&f.hist&&f.hist[r.ticker]&&f.hist[r.ticker].some(function(v){return v>0;});}),hm='';
+    hm+=row('Cash',cashLine);
+    if(FU.length){var Qn=FU[0].q,nq=Qn.length,qi=[];for(var z=Math.max(1,nq-4);z<nq;z++)qi.push(z);
+      var FR=FU.map(function(f){return {f:f,h:f.hist[r.ticker]};}).sort(function(a,c){return (c.h[nq-1]-a.h[nq-1])||(c.h[nq-2]-a.h[nq-2]);}).slice(0,10);
+      var arr=function(h){return qi.map(function(i){var a=h[i-1]||0,c=h[i]||0;return !a&&c?'<span class="v3-pos" title="new">●</span>':a&&!c?'<span class="v3-neg" title="exit">○</span>':c>a*1.1?'<span class="v3-pos">▲</span>':c<a*.9?'<span class="v3-neg">▼</span>':'<span class="v3-dim">·</span>';}).join('');};
+      var tot=function(i){return FU.reduce(function(a,f){return a+(f.hist[r.ticker][i]||0)*1e3;},0);};
+      hm+='<div class="c3-th">Specialist funds (13F), '+Qn[qi[0]]+' → '+Qn[nq-1]+'</div><div class="o-fl"><div class="o-fr o-ft"><span>All specialists</span><b>'+M(tot(nq-1))+'</b><i>'+qi.map(function(i){var a=tot(i-1),c=tot(i);return c>a*1.05?'<span class="v3-pos">▲</span>':c<a*.95?'<span class="v3-neg">▼</span>':'<span class="v3-dim">·</span>';}).join('')+'</i></div>'+
+        FR.map(function(x){var v=(x.h[nq-1]||0)*1e3;return '<div class="o-fr"><span>'+E(x.f.nick||x.f.name)+'</span><b>'+(v?M(v):'exited')+'</b><i>'+arr(x.h)+'</i></div>';}).join('')+'</div><div class="c3-note">Arrows: quarter-on-quarter change in $ held (● new, ○ exited).</div>';}
+    var own5=(T13.own_all||{})[r.ticker]||(T13.own||{})[r.ticker];
+    if(own5&&own5.dg&&own5.dg.length)hm+=row('5%+ holders',own5.dg.slice(0,5).map(function(x){return E(String(x[0]).replace(/,? (Inc|LLC|L\.?P|Ltd|LP|Fund)\.?$/i,''))+' <b>'+(+x[1]).toFixed(1)+'%</b>';}).join(' · '));
+    hm+=row('Short interest',SI&&SI.pct_float!=null?'<b>'+SI.pct_float.toFixed(0)+'%</b> of float'+(SI.dtc!=null?' · '+SI.dtc.toFixed(1)+' days to cover':''):'');
+    if(I&&(I.n_buy_6m||I.n_sell_6m)){var nt5=(I.buy_usd_6m||0)-(I.sell_usd_6m||0);hm+=row('Insiders 6m','net <b class="'+(nt5>=0?'v3-pos':'v3-neg')+'">'+(nt5>=0?'+':'−')+M(Math.abs(nt5))+'</b> ('+(I.n_buy_6m||0)+' buys, '+(I.n_sell_6m||0)+' sells'+(I.plan_share!=null&&I.n_sell_6m?', '+Math.round(I.plan_share*100)+'% of sales planned':'')+')');}
+    if(PT&&PT.target&&px)hm+=row('Street','<b>$'+(PT.target>=10?Math.round(PT.target):PT.target.toFixed(1))+'</b> target ('+pct(PT.target/px-1)+', '+(PT.analysts||'?')+' analysts)');
+    S5.push(['Holders & money',hm]);
+    // management: the three sharpest questions and three most useful suggestions
+    var mg=(Qs.length?'<div class="c3-th">Ask</div><ol class="c3-ol r">'+Qs.slice(0,3).map(function(x){return '<li>'+E(x.length>130?pre(x.replace(/\?$/,''),130).replace(/[.,;:\s]+$/,'')+'?':x)+'</li>';}).join('')+'</ol>':'')+(Ss.length?'<div class="c3-th">Suggest</div><ol class="c3-ol g">'+Ss.slice(0,3).map(function(x){return '<li>'+E(pre(x,130).replace(/[,;:\s]+$/,''))+'</li>';}).join('')+'</ol>':'')+(SG&&SG.key&&SG.key.metric?row('Data to highlight',(SG.key.direction==='bad'?'<b class="v3-neg">':'<b class="v3-pos">')+E(SG.key.metric)+'</b> · '+E(txt(SG.key.why||''))):'');
+    if(mg)S5.push(['Management',mg]);
+    S=S5;
     return {name:r.nick||r.name||'',meta:[r.mc?M(r.mc):'',String(r.stage||'').replace(/\s*[+(].*$/,'')].filter(Boolean).join(' · '),call:b.cb(r.call),er:ER,erc:ER==null||!pos?'':ER>=0?'v3-pos':'v3-neg',tiles:T,story:story,trade:trade,glance:G,secs:S,k:Q.k};}
   window.__c3tabs=function(){return {ev:tabEvidenceV3,comp:tabCompetition,cat:tabCatalysts,bb:tabBullBear,val:tabValuationV3,mon:tabMoney,qa:tabQA};};
   function tidyCard(){setTimeout(function(){try{cleanCard(document.querySelector('#drawer'));}catch(e){console.log(e);}},0);var d=document.querySelector('#drawer .dbody');if(!d||d.dataset.v3)return;d.dataset.v3='1';
