@@ -26,7 +26,7 @@ if "--digest" not in sys.argv:
     run("scripts/fetch_prices.py", t=3600); run("scripts/refresh_apply.py"); set_asof(); run("scripts/rebuild_priceq.py")
     run("scripts/fetch_targets.py", t=1200)  # analyst consensus targets (stockanalysis.com), Nov 27 2026
     run("scripts/fetch_shortint.py", t=1200)  # short interest (stockanalysis.com), Nov 27 2026
-    run("scripts/trade_info.py", t=3600); run("scripts/fetch_13dg.py", t=3600); run("scripts/price_check.py", t=1800)
+    run("scripts/trade_info.py", t=3600); run("scripts/fetch_13dg.py", t=3600); run("scripts/fetch_form4.py", t=3600); run("scripts/price_check.py", t=1800)
     run("scripts/overhang.py", t=3600)
     run("scripts/deal_history.py", t=3600); run("scripts/deal_runup.py"); run("scripts/deal_news.py"); run("scripts/ecm_universe.py", t=3600); run("scripts/deal_drivers_auto.py", t=3600)  # every biotech deal + what drove it (Dec 15 2026)
     run("scripts/ecm_ledger.py"); run("scripts/betas.py"); run("scripts/alpha.py")  # post-deal base rates and betas to XBI (Nov 27 2026)
