@@ -130,7 +130,7 @@
   "LYEL": {
    "th_view": "Long: ronde-cel (CD19/CD20 CAR-T) delivered 91% ORR and 77% CR in 3L+ large B-cell lymphoma, with 75% of complete responses still in CR at 12 months and lower severe toxicity than approved CAR-Ts.",
    "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds for ronde-cel; we use {ours} because response and durability already meet the approved-product bar and the safety profile supports outpatient use, which the crowded-field discount ignores.",
-   "th_cat": "ASH oral with 80+ patients (Dec 12-15 2026). We would cut if the 12-month CR rate falls below ~60% in the larger cohort or severe ICANS rises above 10%.",
+   "th_cat": "PiNACLE pivotal topline (mid-2027). We would cut if the pivotal 12-month CR rate falls below ~60% or severe ICANS rises above 10%.",
    "ceo_notes": [
     {
      "cat": "money",
@@ -450,8 +450,8 @@
   },
   "RZLT": {
    "th_view": "Agree: at a $490M stub, avoid rather than short.",
-   "th_miss": "At {cap} the price exceeds what certain success in a market we size at ~$18M peak would be worth; we use {ours} odds. Interim responders (7 of 8) look good, but the indication is tiny.",
-   "th_cat": "upLIFT topline (mid-Dec 2026). We would cover if the company shows a path back to congenital HI or a larger indication; a clean upLIFT alone does not justify the cap.",
+   "th_miss": "At {cap} the price exceeds what success in a market we size at ~$150M peak would be worth; we use {ours} odds. upLIFT is fully positive (14 of 16, p<0.0001), but the indication is tiny.",
+   "th_cat": "Tumor HI pre-BLA (Q2 2027) and BLA (2H 2027); congenital-HI FDA meeting Q1 2027. We would cover if congenital HI gets a clear path to approval or the label and price point to a larger market.",
    "ceo_notes": [
     {
      "cat": "money",
@@ -464,7 +464,7 @@
    "th_cat": "IMVT-1402 Graves' and MG registrational readouts (2027). We would cover if IMVT-1402 shows euthyroid rates near batoclimab's ~76% with a clean lipid and albumin profile."
   },
   "SMMT": {
-   "th_view": "Agree: fairly valued.",
+   "th_view": "Agree: fairly valued after the Nov 14 CRL; HARMONi-3 decides it.",
    "th_cat": "HARMONi-3 squamous primary progression analysis with an early survival look (~YE2026), non-squamous in 1H 2027. We would cover if squamous shows a survival hazard ratio of 0.75 or better in a Western-weighted population."
   },
   "TGTX": {
@@ -488,7 +488,7 @@
    "th_cat": "CLARITY-101 first-in-human data (mid-2027). We would cover if early patients show platelet control plus falling mutant-CALR allele burden."
   },
   "COAG": {
-   "th_view": "Short: HMB-002 has one interim signal (>50% fewer treated bleeds) in von Willebrand disease, and the company is worth {cap}.",
+   "th_view": "Short: HMB-002 has single-dose data in 9 VWD patients (8 with zero treated bleeds over 28 days), and the company is worth {cap}.",
    "th_cat": "HMB-002 Ph1/2 bleed data and SOLARA Ph3 run-in (Q4 2026). We would cover if annualized bleed rates fall to IV-concentrate levels (~2-4) with monthly SC dosing."
   },
   "TRAX": {
@@ -564,7 +564,7 @@
    "th_cat": "EoE Ph2 topline and FDA exclusivity decision (Q4 2026). We would cut if exclusivity is lost early or quarterly sales growth stalls."
   },
   "CADL": {
-   "th_view": "DFS HR 0.70, PC-specific HR 0.61 at 58 months; BLA slipped to mid-2027 on assay work: EV ~$260M.",
+   "th_view": "DFS HR 0.70 and PC-specific HR 0.61 at 58 months, but the FDA called the planned BLA insufficient (Nov 23 minutes, missing biopsies balanced 60.5% vs 60.6%); BLA still mid-2027.",
    "th_cat": "BLA submission (mid-2027, after FDA dialogue on the assay). We would cut if FDA requires a new trial or the BLA slips past 2027."
   },
   "ATYR": {
@@ -859,9 +859,9 @@
    "th_cat": "Launch metrics and cost cuts (Q1 2027). We would cut if scripts stay flat after formulary wins."
   },
   "ACRV": {
-   "th_view": "Long: ACR-368 shows 39% responses in biomarker-positive endometrial cancer and the company trades below its {cash} of cash.",
-   "th_cat": "Arms 3+4 interim and Arm 1 update (Q4 2026). We would cut if responses in the serous arms fall below ~30%.",
-   "th_miss": "At {cap}, below cash, the market gives ACR-368 no value; we use {ours} odds because biomarker-selected responses (39%) are about twice the ~15-20% standard of care."
+   "th_view": "Hold: ACR-368 missed its interim bar and the trial stopped (Dec 9 2026); the company trades below its {cash} of cash.",
+   "th_miss": "At {cap} vs {cash} of cash the market prices a cash burn-down; our odds on ACR-368 are {ours} after the miss.",
+   "th_cat": "ACR-2316 dose expansion and registrational-path decision (mid-2027). We would act on a wind-down or capital-return plan that shows what reaches holders."
   },
   "HRTX": {
    "th_view": "Heron agreed to sell its assets to CorMedix (Nov 9), with value to holders depending on debt payoff and costs.",
