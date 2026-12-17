@@ -66,7 +66,9 @@ def parse_note(t, r):
                      "delta": None, "p": (p.group(1).replace("≤", "<") + p.group(2)) if p else None, "ci": None,
                      "safety": None, "discontinuation": None, "date": None, "src": None, "note": seg.strip()[:400], "auto": 1})
         if len(rows) >= 4: break
-    return rows
+    named = [x for x in rows if x["trial"]]
+    rows = named or rows[:1]
+    return [x for x in rows if x["result"] or x["p"] or x["n"]][:4]
 def doc(f):
     a = f["acc"].replace("-", ""); p = C / (a + ".json")
     if p.exists(): return json.loads(p.read_text())
@@ -92,28 +94,40 @@ def releases(t, names, drug):
         x = ((h or "") + " " + (lead or "")).lower()
         if re.search(r"quarter|financial results|conference|offering|inducement|pricing of", (h or "").lower()): continue
         s = sum(3 for k in keys[:-1] if k in x) + (1 if keys and keys[-1] in x else 0) + (2 if re.search(r"topline|top-line|primary endpoint|results", x) else 0)
-        if s >= 3: hits.append((s, f["date"], f))
+        if s >= 2: hits.append((s, f["date"], f))
     hits.sort(key=lambda z: (-z[0], z[1]))
-    return [(f["date"], doc(f)) for s, d, f in hits[:3]]
-SAF = re.compile(r"[^.;]*\b(serious adverse|adverse event|TEAE|well[- ]tolerated|safety profile|discontinu)[^.;]*[.;]", re.I)
+    out = []
+    for s, d, f in hits[:10]:   # read the full release: trial names are often only in the body
+        o = doc(f)
+        if any(k in (o.get("txt") or "").lower() for k in keys[:-1] or keys): out.append((f["date"], o))
+        if len(out) >= 3: break
+    return out
+SAF = re.compile(r"[^.;“”\"]*\b(serious adverse|adverse events?|TEAEs?|treatment-related|well[- ]tolerated|discontinu)[^.;“”\"]*[.;]", re.I)
+def sents(tx): return re.split(r"(?<=[.;])\s+", tx)
 def enrich(row, rels):
-    if not rels: return
-    k = (row["trial"] or "").lower()
+    """Fill gaps from the release that names this trial; n and p only from sentences that name it too."""
+    if not rels or not row["trial"]: return
+    k = row["trial"].lower()
     for d, o in rels:
         tx = o.get("txt") or ""
-        if k and k not in tx.lower(): continue
+        if k not in tx.lower(): continue
         row["src"] = row["src"] or o.get("url"); row["date"] = row["date"] or d
+        S = sents(tx); near = [z for i, z in enumerate(S) if k in z.lower() or (i and k in S[i - 1].lower())]
         if row["n"] is None:
-            m = re.search(r"(?:enrolled|randomized|randomised|included a total of)\s(?:a total of\s)?([\d,]{2,6})\s(?:patients|participants|subjects|adults)", tx, re.I)
-            if m: row["n"] = int(m.group(1).replace(",", ""))
+            for z in near:
+                m = re.search(r"(?:enrolled|randomi[sz]ed|included a total of|in)\s(?:a total of\s)?([\d,]{2,6})\s(?:patients|participants|subjects|adults)", z, re.I)
+                if m: row["n"] = int(m.group(1).replace(",", "")); break
         if row["p"] is None:
-            m = re.search(r"\bp\s?([<=≤])\s?(0?\.\d+)", tx, re.I)
-            if m: row["p"] = m.group(1).replace("≤", "<") + m.group(2)
+            for z in near:
+                m = re.search(r"\bp\s?([<=≤])\s?(0?\.\d+)", z, re.I)
+                if m: row["p"] = m.group(1).replace("≤", "<") + m.group(2); break
         if row["safety"] is None:
-            s = [m.group(0).strip() for m in SAF.finditer(tx) if 30 < len(m.group(0)) < 300 and not re.search(r"forward-looking|risk factors|may cause", m.group(0), re.I)]
+            s = [m.group(0).strip() for m in SAF.finditer(tx) if 30 < len(m.group(0)) < 300
+                 and re.search(r"\d|no (?:treatment-related |drug-related )?(?:serious|SAE)|well[- ]tolerated", m.group(0), re.I)
+                 and not re.search(r"forward-looking|risk factors|may cause|could|committed|believe", m.group(0), re.I)]
             if s: row["safety"] = s[0][:240]
         if row["discontinuation"] is None:
-            m = re.search(r"([\d.]+%)[^.;]{0,80}discontinu|discontinu[^.;]{0,80}?([\d.]+%)", tx, re.I)
+            m = re.search(r"([\d.]+%)[^.;]{0,60}discontinu|discontinu[^.;]{0,60}?([\d.]+%)", tx, re.I)
             if m: row["discontinuation"] = (m.group(1) or m.group(2))
         break
 def build(t):

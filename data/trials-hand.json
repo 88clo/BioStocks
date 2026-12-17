@@ -4,20 +4,20 @@
   {
    "trial": "Launch-HTN",
    "phase": "Ph3",
-   "n": null,
+   "n": 1083,
    "pop": "Uncontrolled/resistant HTN on 2-5 drugs",
-   "endpoint": "Placebo-adj. change in office SBP (AOBP)",
+   "endpoint": "Change in office SBP (AOBP), pooled 50 mg vs placebo",
    "timepoint": "Wk 6 (primary); Wk 12",
    "arm": "lorundrostat 50 mg QD",
-   "result": "−16.9 mmHg (W6); −19.0 (W12)",
-   "control": "placebo",
+   "result": "−16.9 mmHg (W6)",
+   "control": "placebo −7.9 mmHg",
    "delta": "−9.1 mmHg (W6); −11.7 mmHg (W12)",
-   "p": "<0.0001",
-   "ci": null,
-   "safety": "TE SAEs 2.2% (50 mg) vs 3.0% placebo; 1 treatment-related SAE; K+ ≥6.0 mmol/L in 1.1% (50 mg), 1.5% (50→100 mg)",
-   "discontinuation": null,
+   "p": "<0.001",
+   "ci": "−13.3 to −4.9",
+   "safety": "Hyperkalemia 2.0-2.6% vs 0.4% placebo; K+ >6.0 mmol/L 1.1-1.5% vs 0.7%; TE SAEs 2.2% vs 3.0% placebo",
+   "discontinuation": "≤0.6% each for hyperkalemia, hyponatremia or kidney function",
    "date": "2025-03-10",
-   "src": "https://www.ajmc.com/view/lorundrostat-significantly-lowers-blood-pressure-in-key-hypertension-trials"
+   "src": "https://jamanetwork.com/journals/jama/fullarticle/2835763"
   },
   {
    "trial": "Advance-HTN",
@@ -194,20 +194,20 @@
   {
    "trial": "ACCESS II",
    "phase": "Ph2",
-   "n": null,
+   "n": 85,
    "pop": "Obesity",
    "endpoint": "Placebo-adj. mean weight loss",
    "timepoint": "Wk 44",
-   "arm": "aleniglipron 180 mg / 240 mg",
+   "arm": "aleniglipron 120 / 180 / 240 mg",
    "result": null,
    "control": "placebo",
-   "delta": "−16.3% / −16.0%",
+   "delta": "−14.7% / −16.3% / −16.0%",
    "p": "<0.0001",
    "ci": null,
    "safety": "1 AE-related discontinuation (3.7%) among those reaching ≥120 mg from wk 28-44",
    "discontinuation": "2% (OLE, 2.5 mg start); 3.4% (body-comp study)",
    "date": "2026-03-16",
-   "src": "https://www.sec.gov/Archives/edgar/data/1888886/000110465926028023/tm268880d1_ex99-1.htm"
+   "src": "https://www.globenewswire.com/news-release/2026/03/16/3256111/0/en/Structure-Therapeutics-Reports-Positive-Topline-Data-from-Phase-2-ACCESS-II-Trial-with-Once-Daily-Oral-Small-Molecule-GLP-1-Receptor-Agonist-Aleniglipron.html"
   },
   {
    "trial": "ACCESS OLE",
@@ -460,7 +460,7 @@
   {
    "trial": "RISE UP",
    "phase": "Ph3",
-   "n": null,
+   "n": 207,
    "pop": "Sickle cell disease, age ≥16",
    "endpoint": "Hb response (co-primary)",
    "timepoint": "Wk 24-52",
@@ -468,17 +468,35 @@
    "result": "40.6%",
    "control": "placebo 2.9%",
    "delta": "+37.7 pts",
-   "p": "<0.0001",
+   "p": null,
    "ci": null,
-   "safety": "Hepatocellular-injury risk under REMS review (PDUFA extended to Feb 1 2027)",
+   "safety": "AE rates similar to placebo; no new signals; hepatocellular-injury risk (REMS) under FDA review, PDUFA Feb 1 2027",
    "discontinuation": null,
    "date": "2025-11-19",
-   "src": "https://www.fiercepharma.com/pharma/agios-fda-its-pyrukynd-sickle-cell-disease-despite-mixed-phase-3-win-sending-shares-plunging"
+   "src": "https://sicklecellanemianews.com/news/mitapivat-raises-hemoglobin-phase-3-sickle-cell-disease-trial/"
   },
   {
    "trial": "RISE UP",
    "phase": "Ph3",
-   "n": null,
+   "n": 207,
+   "pop": "Sickle cell disease",
+   "endpoint": "Patients needing transfusion",
+   "timepoint": "52 wk",
+   "arm": "mitapivat",
+   "result": "23.9%",
+   "control": "placebo 40.6%",
+   "delta": "−55.9% units/patient",
+   "p": null,
+   "ci": null,
+   "safety": null,
+   "discontinuation": null,
+   "date": "2025-11-19",
+   "src": "https://sicklecellanemianews.com/news/mitapivat-raises-hemoglobin-phase-3-sickle-cell-disease-trial/"
+  },
+  {
+   "trial": "RISE UP",
+   "phase": "Ph3",
+   "n": 207,
    "pop": "Sickle cell disease",
    "endpoint": "Annualized sickle-cell pain crises (co-primary)",
    "timepoint": "Wk 52",
@@ -491,27 +509,45 @@
    "safety": null,
    "discontinuation": null,
    "date": "2025-11-19",
-   "src": "https://www.fiercepharma.com/pharma/agios-fda-its-pyrukynd-sickle-cell-disease-despite-mixed-phase-3-win-sending-shares-plunging"
+   "src": "https://sicklecellanemianews.com/news/mitapivat-raises-hemoglobin-phase-3-sickle-cell-disease-trial/"
   }
  ],
  "PHAT": [
   {
    "trial": "PHALCON-EE",
    "phase": "Ph3",
-   "n": null,
+   "n": 1027,
    "pop": "Erosive esophagitis",
-   "endpoint": "Healing by Wk 8 (non-inferiority)",
+   "endpoint": "Healing by Wk 8 (non-inferiority, superiority tested)",
    "timepoint": "Wk 8",
    "arm": "vonoprazan 20 mg",
    "result": "92.9%",
    "control": "lansoprazole 30 mg 84.6%",
    "delta": "+8.3 pts",
-   "p": null,
+   "p": "<0.0001",
    "ci": null,
-   "safety": "Approved 2023; label safety comparable to PPIs",
+   "safety": "Higher gastrin than lansoprazole; ECL-cell hyperplasia 4.9% vs 1.2% at end of maintenance",
    "discontinuation": null,
    "date": "2022-03-01",
-   "src": "data/eff-curated.json (published pivotal)"
+   "src": "https://www.hcplive.com/view/vonoprazan-treatment-erosive-esophagitis-randomized-controlled-trial"
+  },
+  {
+   "trial": "PHALCON-EE maintenance",
+   "phase": "Ph3",
+   "n": 893,
+   "pop": "Healed erosive esophagitis",
+   "endpoint": "Healing maintained",
+   "timepoint": "Wk 24",
+   "arm": "vonoprazan 20 mg / 10 mg",
+   "result": "80.7% / 79.2%",
+   "control": "lansoprazole 15 mg 72.0%",
+   "delta": "+8.7 / +7.2 pts",
+   "p": "<0.0001",
+   "ci": null,
+   "safety": null,
+   "discontinuation": null,
+   "date": "2022-08-01",
+   "src": "https://www.hcplive.com/view/vonoprazan-treatment-erosive-esophagitis-randomized-controlled-trial"
   },
   {
    "trial": "EoE Ph2",
@@ -613,5 +649,63 @@
   }
  ],
  "SEPN": [],
- "KRSA": []
+ "KRSA": [],
+ "NBTX": [
+  {
+   "trial": "Study 1100 (anti-PD-1 naive)",
+   "phase": "Ph1",
+   "n": 41,
+   "pop": "R/M head & neck SCC, anti-PD-1 naive",
+   "endpoint": "ORR (RECIST 1.1); median OS",
+   "timepoint": null,
+   "arm": "JNJ-1900 (NBTXR3) + RT + anti-PD-1",
+   "result": "ORR 37%; mOS 15.5 mo (95% CI 11.0-NR)",
+   "control": "single arm",
+   "delta": null,
+   "p": null,
+   "ci": null,
+   "safety": "103 treated: 27 had drug-related TEAEs (5 grade ≥3); 32 injection-related (4 grade ≥3)",
+   "discontinuation": null,
+   "date": "2025-09-29",
+   "src": "https://www.biospace.com/press-releases/nanobiotix-announces-updated-phase-1-results-continuing-to-support-jnj-1900-nbtxr3-plus-anti-pd-1-as-a-potential-new-1l-or-2l-option-in-anti-pd-1-naive-or-resistant-r-m-hnscc"
+  },
+  {
+   "trial": "Study 1100 (anti-PD-1 resistant)",
+   "phase": "Ph1",
+   "n": 50,
+   "pop": "R/M head & neck SCC, anti-PD-1 resistant",
+   "endpoint": "ORR (RECIST 1.1); median OS",
+   "timepoint": null,
+   "arm": "JNJ-1900 + RT + anti-PD-1",
+   "result": "ORR 32%; mOS 11.4 mo (95% CI 7.8-16.7)",
+   "control": "single arm",
+   "delta": null,
+   "p": null,
+   "ci": null,
+   "safety": null,
+   "discontinuation": null,
+   "date": "2025-09-29",
+   "src": "https://www.biospace.com/press-releases/nanobiotix-announces-updated-phase-1-results-continuing-to-support-jnj-1900-nbtxr3-plus-anti-pd-1-as-a-potential-new-1l-or-2l-option-in-anti-pd-1-naive-or-resistant-r-m-hnscc"
+  }
+ ],
+ "AKBA": [
+  {
+   "trial": "INNO2VATE",
+   "phase": "Ph3",
+   "n": 3923,
+   "pop": "Dialysis-dependent CKD anemia",
+   "endpoint": "MACE (non-inferiority vs darbepoetin, margin 1.25)",
+   "timepoint": null,
+   "arm": "vadadustat (Vafseo)",
+   "result": "HR 0.96",
+   "control": "darbepoetin alfa",
+   "delta": null,
+   "p": null,
+   "ci": "0.83-1.11",
+   "safety": "Met MACE non-inferiority; approved 2024 for dialysis patients",
+   "discontinuation": null,
+   "date": "2021-04-01",
+   "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9909618"
+  }
+ ]
 }
