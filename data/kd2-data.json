@@ -254,9 +254,9 @@
   "direction": "bad",
   "why_underappreciated": "Improving Western HR trend gets headlines; its interval still includes no benefit and the primary missed.",
   "source": "https://www.businesswire.com/news/home/20260915307340/en/ ; https://www.biospace.com/fda/summits-potential-keytruda-rival-gets-november-fda-decision-date",
-  "suggestion": "Lay out the benefit-risk case without significant OS: PFS gain, safety and a confirmatory-trial commitment, ahead of the Nov 14 PDUFA.",
-  "type": "data",
-  "why": "Approval hinges on FDA flexibility, not trend direction",
+  "suggestion": "After the Nov 14 CRL, set out the resubmission path: what HARMONi-3 must show on overall survival, when it reads out, and the cash needed to get there.",
+  "type": "action",
+  "why": "FDA wants a significant OS benefit, so HARMONi-3 now decides the US case.",
   "conf": "high"
  },
  "STRO": {
@@ -397,9 +397,9 @@
   "direction": "bad",
   "why_underappreciated": "Narrative stresses a cleaner profile; hepatic signal in the combo is secondary to HR 0.50.",
   "source": "https://www.wboc.com/online_features/press_releases/cogent-biosciences-announces-detailed-clinical-data-from-peak-phase-3-trial-with-bezuclastinib-in-combination/article_36543d54-67b8-5a6d-8797-52e54137f90f.html",
-  "suggestion": "Present PEAK liver-enzyme time-to-resolution and the proposed monitoring and dose-modification plan ahead of the Nov 30 GIST PDUFA.",
+  "suggestion": "Now that GIST is approved (Nov 24), report Ekitna starts and the liver-monitoring terms in the label, and keep the Dec 30 NonAdvSM PDUFA on track.",
   "type": "data",
-  "why": "Label hepatic language could blunt the combination's commercial edge.",
+  "why": "Launch uptake and the label's hepatic language set the commercial case against Ayvakit.",
   "conf": "med"
  },
  "CRBU": {
@@ -1697,9 +1697,9 @@
   "direction": "good",
   "why_underappreciated": "Sun deal is widely read as patidegib validation; full economics remain with Sol-Gel.",
   "source": "https://www.biospace.com/press-releases/sol-gel-reports-first-quarter-2026-financial-results-and-provides-corporate-updates",
-  "suggestion": "Before the late-November topline, pre-state the month-12 new facial BCC count bar for success (102 of 113 completed), and open patidegib partnering after data.",
-  "type": "data",
-  "why": "A defined bar and unpartnered rights frame the topline.",
+  "suggestion": "With the Gorlin Ph3 positive (−53% new facial BCCs, p=0.0135), explain the missed key secondary and open patidegib partnering before the Q2 2027 NDA.",
+  "type": "action",
+  "why": "Patidegib is unpartnered, and the secondary miss frames the label debate.",
   "conf": "high"
  },
  "TCRX": {
@@ -2191,9 +2191,9 @@
   "direction": "good",
   "why_underappreciated": "Deal postdates the Jun 30 balance sheet; royalty terms undisclosed.",
   "source": "https://www.sec.gov/Archives/edgar/data/0001611842/000121390026082564/ea029964201ex99-1.htm",
-  "suggestion": "Report pro forma cash including the $30M Azurity payments and disclose royalty and sales-milestone terms before the Nov 28 PDUFA; avoid raising equity on approval.",
-  "type": "action",
-  "why": "$30M may not be in the $11M cash figure.",
+  "suggestion": "Report pro forma cash including the Azurity payments and the royalty and sales-milestone terms now that Bacfenssi is approved (Nov 24); avoid raising equity into the launch.",
+  "type": "data",
+  "why": "$30M of partner cash may not be in the $11M cash figure.",
   "conf": "high"
  },
  "SCYX": {
@@ -2373,9 +2373,9 @@
   "direction": "bad",
   "why_underappreciated": "Topline rests on 16 patients; no stated FDA agreement on tumor-HI endpoint, and sunRIZE review has no timeline.",
   "source": "https://www.biospace.com/press-releases/rezolute-announces-positive-interim-data-for-its-phase-3-uplift-study-of-ersodetug-in-tumor-hyperinsulinism",
-  "suggestion": "Before the mid-Dec topline, request a Type B meeting to confirm single-arm n=16 supports a tumor-HI BLA, and ask about priority review voucher eligibility.",
+  "suggestion": "With upLIFT positive (14 of 16 responders), confirm with FDA that a single-arm n=16 supports a tumor-HI BLA, and disclose the pre-BLA meeting and BLA timing.",
   "type": "action",
-  "why": "FDA acceptance of tiny single-arm data is unconfirmed.",
+  "why": "FDA acceptance of a 16-patient single-arm package is unconfirmed.",
   "conf": "high"
  },
  "VERU": {
@@ -5266,15 +5266,15 @@
  },
  "IMUX": {
   "ticker": "IMUX",
-  "kind": "clinical",
-  "datum": "ENSURE interim analysis (Oct 2024, ~half of planned first-relapse events): futility not met, no sample-size increase; 2,221 randomized; primary is time to first relapse up to 72 weeks; topline end-2026.",
-  "metric": "Interim analysis: no upsizing",
+  "kind": "financial",
+  "datum": "Sep 30 2026: ~$132M cash against ~$32M of liabilities. Both ENSURE Ph3s failed Dec 8; a strategic review is under way, PROTECT-MS (progressive MS) is under review, IMU-856 is offered for strategic alternatives, and Immunic holds 19.99% of Gliomic.",
+  "metric": "Net cash ~$100M at Sep 30",
   "direction": "good",
-  "why_underappreciated": "Event-driven design passed futility with no upsizing; market focuses on binary readout, not this.",
-  "source": "https://ir.imux.com/2024-10-22-Immunic-Announces-Positive-Outcome-of-Interim-Analysis-of-Phase-3-ENSURE-Program-of-Vidofludimus-Calcium-in-Relapsing-Multiple-Sclerosis?asPDF=1",
-  "suggestion": "Before ENSURE topline, secure a partner or funding for the progressive-MS Phase 3, anchored on CALLIPER and 144-week EMPhASIS data, so a win does not force dilution.",
-  "type": "action",
-  "why": "Runway of 6.2 quarters limits leverage after readout.",
+  "why_underappreciated": "The market cap is about a third of net cash; the debate is how much the wind-down and the review consume.",
+  "source": "https://www.sec.gov/Archives/edgar/data/1280776/000119380526001583/e665951_ex99-1.htm",
+  "suggestion": "Disclose year-end cash, the wind-down cost and the strategic-review timeline, and say whether returning capital is an option alongside a reverse merger or a new asset.",
+  "type": "data",
+  "why": "Below net cash, the value is what the review leaves for holders.",
   "conf": "high"
  },
  "KYTX": {
@@ -5532,9 +5532,9 @@
   "direction": "bad",
   "why_underappreciated": "Extended-dosing thesis rests on half-life; the controlled trial does not test longer intervals.",
   "source": "https://investor.aclaristx.com/system/files-encrypted/nasdaq_kms/assets/2026/07/14/9-43-28/July%20ACRS%20snapshot_071326%20Final.pdf",
-  "suggestion": "Before Q4 2026 topline, design a longer-interval dosing study using the 23-day half-life, and secure partner funding for Phase 3; asthma is only planned via partner.",
+  "suggestion": "After bosakitug failed in atopic dermatitis (Nov 16), focus spend on modzatinib in lichen planus and ATI-052, and say whether bosakitug continues at all.",
   "type": "action",
-  "why": "Longer dosing is the differentiator; partner funds Phase 3.",
+  "why": "Cash runs to 1H29; the value now rests on the remaining programs.",
   "conf": "high"
  },
  "NXTC": {
@@ -5623,9 +5623,9 @@
   "direction": "bad",
   "why_underappreciated": "Investors benchmark HiSCR against bimekizumab; HiSCR is secondary here, so a primary win may not translate.",
   "source": "https://investors.zurabio.com/news-releases/news-release-details/zura-bio-exceeds-enrollment-target-both-hidradenitis-suppurativa",
-  "suggestion": "Disclose pre-specified HiSCR50 and AN-count thresholds that would justify Phase 3, and the placebo rate assumed, before the Q4 2026 topline.",
-  "type": "data",
-  "why": "HiSCR is secondary; success definition for Phase 3 is unstated.",
+  "suggestion": "After TibuSHIELD missed in HS (Nov 9), state whether systemic sclerosis and PMR still justify the spend, or return cash.",
+  "type": "action",
+  "why": "With the lead indication failed, the remaining programs are options against the cash.",
   "conf": "high"
  },
  "ARTV": {
