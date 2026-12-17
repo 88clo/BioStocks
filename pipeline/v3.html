@@ -217,7 +217,21 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var s='<svg width="'+W+'" height="14" style="vertical-align:middle" role="img" aria-label="Our odds '+pc0(p)+', price implies '+(pi==null?'more than our best case':pc0(pi))+'"><line x1="4" x2="'+(W-4)+'" y1="7" y2="7" stroke="var(--line)" stroke-width="2"/>';
     if(px!=null)s+='<line x1="'+Math.min(px,ox)+'" x2="'+Math.max(px,ox)+'" y1="7" y2="7" stroke="'+col+'" stroke-width="3"/><circle cx="'+px+'" cy="7" r="4.5" fill="var(--bg)" stroke="var(--dim)" stroke-width="1.5"/>';
     return s+'<circle cx="'+ox+'" cy="7" r="4.5" fill="var(--text)"/></svg>';}
-  function oddsTxt(o){return o.pImp==null?pc0(o.p)+' vs above best case':pc0(o.p)+' vs '+(o.pImp<=0?'0%':pc0(Math.min(o.pImp,.99)));}
+  // Dec 17 2026: launch odds for approved products (see launchNote in the template): labelled, and no price-implied odds beside them
+  function lnOf(s,p){return window.launchNote&&s&&s.v&&s.v.y0===0?launchNote(Object.assign({},s,{p:p!=null?p:s.p})):'';}
+  function oddsPI(s){return lnOf(s)?null:s.pImp;}
+  window.c3lnOf=lnOf;
+  // the works / fails values and odds every view shows for a name (the card's rule, incl. the display-only rebuild when the
+  // price is above our best case), so the one-pager and other pages read the same numbers
+  window.c3vals=function(r){var s=null;try{r._sc=undefined;s=scen(r);}catch(e){}if(!s)return null;var nb=!s.binary?cardNB(r,s):null,p=s.binary?s.p:nb?nb.p:null,ln=lnOf(s,p);
+    return {s:s,Vs:s.binary?s.Vs:nb?nb.Vs:null,Vf:s.binary?s.Vf:nb?nb.Vf:null,p:p,pi:s.binary&&!ln?s.pImp:null,ln:ln,ER:s.ER!=null&&isFinite(s.ER)?s.ER:null};};
+  function oddsTxt(o){var ln=lnOf(o);if(ln)return 'launch odds '+pc0(o.p)+' ('+ln+')';return o.pImp==null?pc0(o.p)+' vs above best case':pc0(o.p)+' vs '+(o.pImp<=0?'0%':pc0(Math.min(o.pImp,.99)));}
+  // Dec 17 2026 (consistency): a held name shows the book's weight everywhere (what we hold); the model's size is in the tooltip
+  function bookW(t){var BK=J('book-data')||{},x=(BK.positions||[]).filter(function(p){return p.t===t;})[0];return x&&x.w!=null?(x.side==='s'?Math.abs(x.w):x.w):null;}
+  window.c3bookW=bookW;
+  // the model's size for a name is the one the Ideas ranking computes (TOP20: Kelly, position cap scaled by size for shorts,
+  // liquidity, ownership); every card reads it from there (cached for a few seconds)
+  var MSZ={t:0,m:null};function modelSize(t){var now=Date.now();if(!MSZ.m||now-MSZ.t>3000){MSZ.m={};MSZ.t=now;try{var R=window.TOP20&&TOP20();if(R)R.allL.concat(R.allS).forEach(function(p){MSZ.m[p.x.t]={w:p.w,bind:p.bind,side:p.side};});}catch(e){}}return MSZ.m[t]||null;}
   function heldMap(){var BK=J('book-data')||{},m={};(BK.positions||[]).forEach(function(p){m[p.t]=p.side;});return m;}
   function nextEv(t){var o=null;try{o=window.tocOf?window.tocOf(t):null;}catch(e){}if(o&&o.d)return o;
     var i=window.BRF&&BRF.IDX?BRF.IDX[t]:null,r=i!=null?BRF.DA[i]:null;if(!r)return o;var sc=(r.cat_sched||[]).filter(function(c){return c.st!=='done'&&c.st!=='late';})[0];
@@ -319,7 +333,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var watch=KEY.length?'<div class="v3-watch"><b>Watch most</b> <span class="v3-dim">(highlighted: we hold it, or a big swing where our odds differ most from the price’s)</span>: '+KEY.slice(0,4).map(function(z){return '<b>'+E(z.r.ticker)+'</b> '+E(z.o.lab&&!/^\d{4}-/.test(z.o.lab)?z.o.lab:fmtD(z.o.d))+' ('+(H[z.r.ticker]?'held, ':'')+swTxt(z)+')';}).join(' · ')+'</div>':'';
     var TH='<table class="v3-t"><tr><th style="width:62px">Date</th><th style="width:150px">Name</th><th style="width:118px">Call</th><th style="width:27%">What</th><th>Why we differ from the price</th><th style="width:215px">Our odds vs the price’s</th><th style="width:118px" title="Expected move of the stock at our odds blended with the price’s (where the price sits above our if-it-works value: our odds-weighted value blended with today’s price, by our calibration weight). In brackets: the stock if the lead-program event works / fails (our scenario values vs today’s market cap).">Expected (works / fails)</th></tr>';var rowH=function(z){var r=z.r,s=z.s;var sd=/SHORT/.test(r.call||'')?-1:1,w=whyDiffer(r,s),pre='';
       var swing=z.up!=null?'<td class="v3-sw" style="white-space:nowrap"><b class="'+(z.ex>=0?'v3-pos':'v3-neg')+'">'+pct(z.ex,0)+'</b> <span class="v3-dim">(</span>'+swTxt(z)+'<span class="v3-dim">)</span></td>':(z.lead&&s&&!s.binary&&s.ER!=null&&isFinite(s.ER)?'<td class="v3-dim">'+pct(s.ER,0)+' to our value</td>':'<td class="v3-dim">—</td>');
-      var odds=s&&s.binary?'<span style="white-space:nowrap">'+oddsBar(s.p,s.pImp,sd)+' <span class="v3-dim">'+oddsTxt(s)+'</span></span>':z.nb?'<span style="white-space:nowrap" title="The price is above our if-it-works value, so no market odds can be backed out of our two outcomes">'+oddsBar(z.nb.p,null,sd)+' <span class="v3-dim">'+pc0(z.nb.p)+' · '+(z.nb.up<0?'price &gt; our best case':'no market odds')+'</span></span>':'<span class="v3-dim">'+nbWhy(s)+'</span>';
+      var odds=s&&s.binary?'<span style="white-space:nowrap">'+oddsBar(s.p,oddsPI(s),sd)+' <span class="v3-dim">'+oddsTxt(s)+'</span></span>':z.nb?'<span style="white-space:nowrap" title="The price is above our if-it-works value, so no market odds can be backed out of our two outcomes">'+oddsBar(z.nb.p,null,sd)+' <span class="v3-dim">'+(lnOf(s,z.nb.p)?'launch odds '+pc0(z.nb.p)+' ('+lnOf(s,z.nb.p)+')':pc0(z.nb.p)+' · '+(z.nb.up<0?'price &gt; our best case':'no market odds'))+'</span></span>':'<span class="v3-dim">'+nbWhy(s)+'</span>';
       // Dec 15 2026: our odds, swing and 'why' are about the lead program; on another program's event say so rather than borrow them
       if(z.k==='ev'&&!z.lead){odds='<span class="v3-dim">not the program we value</span>';w={full:''};}
       var held='';
@@ -459,7 +473,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var tbl=function(A,side,n){if(!A.length)return '<div class="v3-empty">'+(side<0&&F.style==='lo'?'Long-only fund: no shorts.':'None match these filters.')+'</div>';
       return '<table class="v3-t v3-ideat"><tr><th class="r">#</th><th>Company</th><th class="r">Mkt cap</th><th>Phase</th><th>Call</th><th>Our odds vs the price’s</th><th class="r">Expected</th><th class="r" title="Weight at a holdable size for Your fund; hover a value for what limits it">Size</th><th class="v3-nec">Next event</th><th class="v3-whyh">Why we differ</th></tr>'+A.slice(0,n).map(function(p,i){var r=p.x.r,s=p.sc||{},o=nextEv(p.x.t),op=IST.open[r.ticker];var w=whyDiffer(r,s);
         var ne=o&&(o.d||o.e)?'<div class="v3-dim" style="font-size:11.5px">'+E(o.lab&&!/^\d{4}-/.test(o.lab)?o.lab:fmtD(o.d))+' · '+evKind(o.e)+'</div>'+E(evClean(o.e)):'<span class="v3-dim">—</span>';
-        var row='<tr class="v3-row'+(op?' v3-open':'')+'" data-open="'+E(r.ticker)+'"><td class="r v3-dim">'+(i+1)+'</td><td><span class="v3-name"><b>'+E(r.ticker)+'</b><span class="sm">'+E(shortName(r))+' · '+E(r.ta||'')+'</span></span>'+'</td><td class="r">'+M(r.mc)+'</td><td style="font-size:12px">'+E(String(r.stage||'').replace(/\s*\(.*$/,'').replace(/^Commercial.*$/,'Commercial'))+'</td><td>'+b.cb(r.call)+'</td><td style="white-space:nowrap">'+(s.binary?oddsBar(s.p,s.pImp,side||1)+' <span class="v3-dim">'+oddsTxt(s)+'</span>':'<span class="v3-dim">no binary event</span>')+'</td><td class="r '+(side>0?'v3-pos':side<0?'v3-neg':'v3-dim')+'"><b>'+(s.ER==null?'—':pct(s.ER))+'</b></td><td class="r" title="'+E(p.bind?'Limited by '+p.bind:'')+'">'+(p.w==null?'<span class="v3-dim">—</span>':(p.w*100).toFixed(1)+'%')+'</td><td style="font-size:12.5px">'+ne+'</td><td class="v3-whyc">'+E(w.full||'')+'</td></tr>';
+        var row='<tr class="v3-row'+(op?' v3-open':'')+'" data-open="'+E(r.ticker)+'"><td class="r v3-dim">'+(i+1)+'</td><td><span class="v3-name"><b>'+E(r.ticker)+'</b><span class="sm">'+E(shortName(r))+' · '+E(r.ta||'')+'</span></span>'+'</td><td class="r">'+M(r.mc)+'</td><td style="font-size:12px">'+E(String(r.stage||'').replace(/\s*\(.*$/,'').replace(/^Commercial.*$/,'Commercial'))+'</td><td>'+b.cb(r.call)+'</td><td style="white-space:nowrap">'+(s.binary?oddsBar(s.p,oddsPI(s),side||1)+' <span class="v3-dim">'+oddsTxt(s)+'</span>':'<span class="v3-dim">no binary event</span>')+'</td><td class="r '+(side>0?'v3-pos':side<0?'v3-neg':'v3-dim')+'"><b>'+(s.ER==null?'—':pct(s.ER))+'</b></td><td class="r" title="'+E(p.bind?'Limited by '+p.bind:'')+'">'+(p.w==null?'<span class="v3-dim">—</span>':(p.w*100).toFixed(1)+'%')+'</td><td style="font-size:12.5px">'+ne+'</td><td class="v3-whyc">'+E(w.full||'')+'</td></tr>';
         if(op){var t3=null;try{t3=thesis3(r);}catch(e){}var dn=s.Vf!=null&&r.mc?s.Vf/r.mc-1:null,up=s.Vs!=null&&r.mc?s.Vs/r.mc-1:null;
           var dec=function(x){return String(x).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');};var view=t3?dec(String(t3.view).replace(/<[^>]+>/g,'')).replace(/^\s*(strong\s+)?(long|short)\s*:\s*/i,''):(r.pitch||'');
           var counter=r.counter||(side>0?(r.sci_risk||r.val_risk||''):(s.Vs!=null?'If the lead works it is worth about '+M(s.Vs)+' ('+pct(up)+'). '+(r.eff_short?String(r.eff_short).split(/(?<=\.)\s/)[0]:''):''));
@@ -522,26 +536,29 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var F=window.FUND?FUND():{nav:1e9,maxL:.08,maxS:.05,advDays:10,advPct:.2};
     var o=nextEv(r.ticker)||{},evt=o.e?(typeof evClean==='function'?evClean(o.e):o.e):'',evd=o.d?fmtD(o.d):(o.lab||'');
     var mos=o.d?Math.max(0,(new Date(o.d+'T00:00:00Z')-new Date((asof()||'2026-12-14')+'T00:00:00Z'))/2629.8e6):null;
-    var nb=s&&!s.binary?cardNB(r,s):null,Vs=s&&s.binary?s.Vs:nb?nb.Vs:null,Vf=s&&s.binary?s.Vf:nb?nb.Vf:null,p=s&&s.binary?s.p:nb?nb.p:null,pi=s&&s.binary?s.pImp:null;
+    var nb=s&&!s.binary?cardNB(r,s):null,Vs=s&&s.binary?s.Vs:nb?nb.Vs:null,Vf=s&&s.binary?s.Vf:nb?nb.Vf:null,p=s&&s.binary?s.p:nb?nb.p:null,pi=s&&s.binary?s.pImp:null,LN=lnOf(s,p);if(LN)pi=null;
     var ER=s&&s.ER!=null&&isFinite(s.ER)?s.ER:null,mc=r.mc||0,up=Vs!=null&&mc?Vs/mc-1:null,dn=Vf!=null&&mc?Vf/mc-1:null;
-    var k=s?(isL?(s.kL||0):isS?(s.kS||0):0):0,cap=isS?F.maxS:F.maxL,w=Math.min(k,cap),liq=r.adv?r.adv*F.advPct*F.advDays/F.nav:null;if(liq!=null&&w>liq)w=liq;
+    var k=s?(isL?(s.kL||0):isS?(s.kS||0):0):0,cap=isS?F.maxS:F.maxL,w=Math.min(k,cap),liq=r.adv?r.adv*F.advPct*F.advDays/F.nav:null;if(liq!=null&&w>liq)w=liq;var ms=modelSize(r.ticker);if(ms&&ms.w!=null&&ms.side===(isS?-1:1)){w=ms.w;if(typeof bind!=='undefined'&&ms.bind)bind=ms.bind;}var wM=w,hw=bookW(r.ticker);if(hw!=null)w=hw;
     var good=function(v){return v*side>=0?'v3-pos':'v3-neg';};
     // ---- 1. verdict strip
     var why=window.callWhy?callWhy(r):'',kind=evt?evKind(evt):'',kl=kind==='FDA decision'?(/PDUFA/i.test(evt)?'PDUFA':'FDA decision'):kind==='Event'?cut1(evt,24):kind==='Data'?(/top-?line/i.test(evt)?'Topline':'Data'):kind;
     if(/strategic review/i.test(evt))kl='Strategic review';
+    if(evt)kl=evName(o.e)||kl; // Dec 17 2026: the same event name as the phone card's NEXT tile
     var V=[b.cb(r.call)];
     if(pos&&ER!=null)V.push('<span class="c3-big '+good(ER)+'">'+pct(ER)+'</span><span class="c3-sm">'+(isS?'stock ':'')+'expected'+(up!=null?'<br><span title="works '+M(Vs)+' · today '+M(mc)+' · fails '+M(Vf)+' (company value)" style="cursor:help">works <b class="v3-pos">'+pct(up)+'</b> / fails <b class="v3-neg">'+pct(dn)+'</b></span>':'')+'</span>');
     else{var rs=r.call_override?String(r.call_reason||''):why.replace(/^expected return ([+−-]?\d+%)[,:]?\s*/,'edge $1, ');rs=rs.replace(/\s*\(stock[^)]*\)/,'').replace(/ Dec \d+ 20\d\d/,'');V.push('<span class="c3-why" title="'+E(r.call_reason||why)+'">'+E(cut1(rs,48))+'</span>');}
-    if(p!=null)V.push('<span class="c3-odds">'+oddsBar(p,pi,side)+'<span class="c3-sm">odds <b>'+pc0(p)+'</b> ours<br><b>'+(pi!=null?pc0(Math.max(0,Math.min(.99,pi))):'above best case')+'</b> price</span></span>');
+    if(p!=null&&LN)V.push('<span class="c3-odds"><span class="c3-sm">launch odds <b>'+pc0(p)+'</b><br>'+LN+'</span></span>');
+    else if(p!=null)V.push('<span class="c3-odds">'+oddsBar(p,pi,side)+'<span class="c3-sm">odds <b>'+pc0(p)+'</b> ours<br><b>'+(pi!=null?pc0(Math.max(0,Math.min(.99,pi))):'above best case')+'</b> price</span></span>');
     if(evt)V.push('<span class="c3-ev" title="'+E(o.e)+'"><b>'+E(kl)+'</b><br><span class="c3-sm">'+E(evd)+(o.d?(function(){var t0=new Date();t0=Date.UTC(t0.getFullYear(),t0.getMonth(),t0.getDate());var dd=Math.round((Date.parse(o.d+'T00:00:00Z')-t0)/864e5);return dd>=0&&dd<=45?' · '+dd+'d':'';})():'')+'</span></span>');
-    if(pos&&w>0)V.push('<span class="c3-sz"><b>'+(w*100).toFixed(1)+'%</b><br><span class="c3-sm">'+(held?'held':'size')+'</span></span>');
+    if(hw!=null||pos&&w>0)V.push('<span class="c3-sz"'+(hw!=null&&Math.abs(wM-hw)>.0005?' title="model size '+(wM*100).toFixed(1)+'%; the book rebalances in steps"':'')+'><b>'+(w*100).toFixed(1)+'%</b><br><span class="c3-sm">'+(hw!=null?'held':'size')+'</span></span>');
     var strip='<div class="c3-strip '+(isL?'l':isS?'s':'n')+'">'+V.join('')+'</div>';
     // ---- 2. key insights: candidates scored by importance, the top four shown, each a bold fact and a short clause
     var I=[],add=function(sc,h,lab,full){if(h)I.push([sc,h,lab||'',full||'']);};
     var t3=null;try{t3=thesis3(r);}catch(e){}
     var eff=String(r.eff_short||r.efficacy||'').replace(/<[^>]+>/g,'');
     var effK=(function(){var e2=eff.replace(/^[^:]{0,40}:\s*/,'').replace(/\s*\([^)]*\bn ?= ?[^)]*\)/g,'').replace(/\s*\(W\d+\)/g,''),m=e2.match(/[^.;:]*?(?:−|-)?\d[\d.,]*\s?(?:%|mmHg|mL|months?|mo|x|-fold|HR)[^.;:]{0,30}/i);return cut1(m&&m[0].length>18?m[0]:e2,56);})();
-    if(p!=null&&pi!=null){var gap=p-pi;add(40+Math.abs(gap)*100,'<b>'+pc0(p)+' ours vs '+pc0(Math.max(0,Math.min(.99,pi)))+' price</b>'+(effK?' — '+E(effK):''),'Odds',eff);}
+    if(p!=null&&LN)add(45,'<b>Launch odds '+pc0(p)+'</b> ('+LN+')'+(ER!=null?' · value '+M(mc*(1+ER))+' vs '+M(mc)+' cap':''),'Launch');
+    else if(p!=null&&pi!=null){var gap=p-pi;add(40+Math.abs(gap)*100,'<b>'+pc0(p)+' ours vs '+pc0(Math.max(0,Math.min(.99,pi)))+' price</b>'+(effK?' — '+E(effK):''),'Odds',eff);}
     else if(p!=null&&pi==null&&s&&!s.binary&&up!=null&&up<0)add(55,'<b>Priced above our best case</b> ('+M(Vs)+' if it works)','Price');
     else if(effK)add(30,'<b>'+E(effK)+'</b>','Data');
     var rq=r.runway_q,need=rq!=null&&mos!=null&&rq*3<mos+6,cash=r.cash||0;
@@ -712,23 +729,23 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     out.p=p;out.mult=PMx;return out;}
   window.peakTri=function(t){var i=B().IDX[t],r=i!=null?B().DA[i]:null,s=null;try{r._sc=undefined;s=scen(r);}catch(e){}return peakTri(r,s);};
   function cardQA(r){var b=B(),E=b.E,M=b.M,s=null;try{r._sc=undefined;s=scen(r);}catch(e){}var c=String(r.call||'WATCH').toUpperCase(),isL=/LONG|BUY/.test(c),isS=/SHORT/.test(c),pos=isL||isS,mc=r.mc||0;
-    var nb=s&&!s.binary?cardNB(r,s):null,Vs=s&&s.binary?s.Vs:nb?nb.Vs:null,Vf=s&&s.binary?s.Vf:nb?nb.Vf:null,p=s&&s.binary?s.p:nb?nb.p:null,pi=s&&s.binary?s.pImp:null,up=Vs!=null&&mc?Vs/mc-1:null,dn=Vf!=null&&mc?Vf/mc-1:null,ER=s&&s.ER!=null&&isFinite(s.ER)?s.ER:null;
-    var F=window.FUND?FUND():{nav:1e9,maxL:.08,maxS:.05,advDays:10,advPct:.2},k=s?(isL?(s.kL||0):isS?(s.kS||0):0):0,w=Math.min(k,isS?F.maxS:F.maxL),liq=r.adv?r.adv*F.advPct*F.advDays/F.nav:null;if(liq!=null&&w>liq)w=liq;
+    var nb=s&&!s.binary?cardNB(r,s):null,Vs=s&&s.binary?s.Vs:nb?nb.Vs:null,Vf=s&&s.binary?s.Vf:nb?nb.Vf:null,p=s&&s.binary?s.p:nb?nb.p:null,pi=s&&s.binary?s.pImp:null,up=Vs!=null&&mc?Vs/mc-1:null,dn=Vf!=null&&mc?Vf/mc-1:null,ER=s&&s.ER!=null&&isFinite(s.ER)?s.ER:null,LN=lnOf(s,p);if(LN)pi=null;
+    var F=window.FUND?FUND():{nav:1e9,maxL:.08,maxS:.05,advDays:10,advPct:.2},k=s?(isL?(s.kL||0):isS?(s.kS||0):0):0,w=Math.min(k,isS?F.maxS:F.maxL),liq=r.adv?r.adv*F.advPct*F.advDays/F.nav:null;if(liq!=null&&w>liq)w=liq;var ms=modelSize(r.ticker);if(ms&&ms.w!=null&&ms.side===(isS?-1:1)){w=ms.w;if(typeof bind!=='undefined'&&ms.bind)bind=ms.bind;}var wM=w,hw=bookW(r.ticker);if(hw!=null)w=hw;
     var SI=(J('shortint-data')||{})[r.ticker],FL=((J('f13-data')||{}).flow||{})[r.ticker],t3=null;try{t3=thesis3(r);}catch(e){}var tx=function(x){return String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();};
     var Q=[],q=function(a,h){if(h)Q.push([a,h]);},G=function(x){return '<span class="c3-gap">Gap: need '+x+'</span>';},rel=function(a,b2){if(!(a>0&&b2>0))return '';var x=a/b2;return x>1.2?'above':x<.8?'below':'in line';};
     // each answer leads with a straight verdict in bold, then the numbers behind it
-    var V=function(t){return '<div class="c3-v">'+t+'</div>';},row=function(lab,h){return h?'<div><span class="c3-qk">'+lab+'</span>'+h+'</div>':'';};
+    var V=function(t){return '<div class="c3-v">'+t+'</div>';},row=function(lab,h){h=h&&String(h).replace(/^ · /,'');return h?'<div><span class="c3-qk">'+lab+'</span>'+h+'</div>':'';};
     var pk=r.peak_sales,br=baseRate(r.stage),stg=String(r.stage||'').toLowerCase(),sh=r.price?mc/r.price:null,T=peakTri(r,s);
     var eff=tx(r.eff_short||r.efficacy).replace(/^[^:]{0,40}:\s*/,'').replace(/\s*\(W\d+\)/g,''),bar=tx(r.bench_short||r.benchmark).replace(/^[^:]{0,40} bar:\s*/i,''),bear=(function(){var BN=bearNow(r);return BN.stale?BN.now:tx(r.hf_bear||(r.rt&&r.rt.bear));})();
     var wr=wrongIf(r);
     var PT=(J('price-targets-baked')||{})[r.ticker];
     // a. variant view
     var pr=pi!=null?Math.max(0,Math.min(.99,pi)):null,gap=pr!=null&&p!=null?p-pr:null,what=br!=null?'a '+stg+' drug':'the launch';
-    var va=p==null?'We have no odds on a binary event here; the call rests on value vs price.':pr==null?'The price sits above even our best case ('+M(Vs)+' if it works).':Math.abs(gap)<.1?'We roughly agree with the price ('+pc0(p)+' vs '+pc0(pr)+'); there is no odds edge.':'The price implies '+pc0(pr)+' odds for '+what+(br!=null?' (base rate '+pc0(br)+')':'')+'; we see '+pc0(p)+'.';
-    q('What is our variant view?',V(E(va))+row('We see',(p!=null?'<b>'+pc0(p)+'</b> odds':'')+(pk?(p!=null?', ':'')+'<b>'+M(pk)+'</b> peak':'')+(ER!=null&&pos?' → <b class="'+(ER*(isS?-1:1)>=0?'v3-pos':'v3-neg')+'">'+pct(ER)+'</b> expected':''))+
+    var va=p==null?'We have no odds on a binary event here; the call rests on value vs price.':LN?'Launch odds '+pc0(p)+' ('+LN+')'+(ER!=null?': our value '+M(mc*(1+ER))+' vs the '+M(mc)+' cap ('+pct(ER)+').':'.'):pr==null?'The price sits above even our best case ('+M(Vs)+' if it works).':Math.abs(gap)<.1?'We roughly agree with the price ('+pc0(p)+' vs '+pc0(pr)+'); there is no odds edge.':'The price implies '+pc0(pr)+' odds for '+what+(br!=null?' (base rate '+pc0(br)+')':'')+'; we see '+pc0(p)+'.';
+    q('What is our variant view?',V(E(va))+row('We see',(p!=null?'<b>'+pc0(p)+'</b> '+(LN?'launch odds':'odds'):'')+(pk?(p!=null?', ':'')+'<b>'+M(pk)+'</b> peak':'')+(ER!=null&&pos?' → <b class="'+(ER*(isS?-1:1)>=0?'v3-pos':'v3-neg')+'">'+pct(ER)+'</b> expected':''))+
       row('Price says',(pr!=null?'<b>'+pc0(pr)+'</b> odds':'')+(T.price&&pk?' · <b>'+M(T.price)+'</b> peak at our odds':'')+(PT&&PT.target&&r.price?' · Street <b>$'+(PT.target>=10?Math.round(PT.target):PT.target.toFixed(1))+'</b> ('+pct(PT.target/r.price-1)+', '+(PT.analysts||'?')+' analysts)':'')));
     // b. why we are right
-    var vb=p==null?'Not an odds call.':br==null?'Launch odds are judged, not a stage base rate'+(wr?'; we are wrong if '+cut1(wr,50):'')+'.':Math.abs(p-br)<=.15?'Yes'+(wr?', unless '+cut1(wr,60):'')+': our '+pc0(p)+' sits at the '+pc0(br)+' base rate for '+stg+' drugs.':p>br?'Only if the data justify '+Math.round((p-br)*100)+' points above the '+pc0(br)+' base rate for '+stg+' drugs.':'We are '+Math.round((br-p)*100)+' points below the '+pc0(br)+' base rate on purpose'+(bear?': '+cut1(bear,50):'')+'.';
+    var vb=p==null?'Not an odds call.':LN&&!/^judged/.test(LN)?'Launch odds are a '+(/default/.test(LN)?'default ':'')+pc0(p)+', not judged yet; the call rests on value vs price':br==null?'Launch odds are judged, not a stage base rate'+(wr?'; we are wrong if '+cut1(wr,50):'')+'.':Math.abs(p-br)<=.15?'Yes'+(wr?', unless '+cut1(wr,60):'')+': our '+pc0(p)+' sits at the '+pc0(br)+' base rate for '+stg+' drugs.':p>br?'Only if the data justify '+Math.round((p-br)*100)+' points above the '+pc0(br)+' base rate for '+stg+' drugs.':'We are '+Math.round((br-p)*100)+' points below the '+pc0(br)+' base rate on purpose'+(bear?': '+cut1(bear,50):'')+'.';
     var oth=[];if(SI&&SI.pct_float!=null)oth.push('shorts <b>'+SI.pct_float.toFixed(0)+'%</b> of float'+(SI.dtc!=null?', '+SI.dtc.toFixed(1)+' days to cover':''));if(FL&&FL.net!=null&&Math.abs(FL.net)>=.5)oth.push('specialists '+(FL.net>0?'bought':'sold')+' <b>'+Math.abs(FL.net).toFixed(1)+'%</b> of shares last qtr');
     q('Why are we right?',V(E(vb))+row('Evidence',E(cut1(eff,80))+(bar?' <span class="v3-dim">· bar: '+E(cut1(bar,60))+'</span>':''))+(function(){var BN=bearNow(r),BC=BN.bc;return BC?row('They worry',E(BC.bear[0]))+(BC.rebut&&BC.rebut[0]?row('Our answer',E(BC.rebut[0])):'')+(BC.flip?row('Flip if',E(BC.flip)):''):row('They worry',BN.stale?(BN.now?E(cut1(BN.now,90)):''):bear?E(cut1(bear,90)):'');})()+row('Other side',oth.join(' · ')));
     // c. peak sales vs every other estimate
@@ -850,14 +867,15 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
   window.c3quick=function(r){var o=PH;PH=true;try{return c3quickI(r);}finally{PH=o;}};
   function c3quickI(r){var b=B(),E=b.E,M=b.M,s=null;try{r._sc=undefined;s=scen(r);}catch(e){}var mc=r.mc||0,px=+r.price||0,c=String(r.call||'WATCH').toUpperCase(),isL=/LONG|BUY/.test(c),isS=/SHORT/.test(c),pos=isL||isS,side=isS?-1:1;
     var nb=s&&!s.binary?cardNB(r,s):null,Vs=s&&s.binary?s.Vs:nb?nb.Vs:null,Vf=s&&s.binary?s.Vf:nb?nb.Vf:null,p=s&&s.binary?s.p:nb?nb.p:null,pi=s&&s.binary&&s.pImp!=null?Math.max(0,Math.min(.99,s.pImp)):null,ER=s&&s.ER!=null&&isFinite(s.ER)?s.ER:null;
-    var F=window.FUND?FUND():{nav:1e9,maxL:.08,maxS:.05,advDays:10,advPct:.2},k=s?(isL?(s.kL||0):isS?(s.kS||0):0):0,w=Math.min(k,isS?F.maxS:F.maxL),liq=r.adv?r.adv*F.advPct*F.advDays/F.nav:null;if(liq!=null&&w>liq)w=liq;
+    var F=window.FUND?FUND():{nav:1e9,maxL:.08,maxS:.05,advDays:10,advPct:.2},k=s?(isL?(s.kL||0):isS?(s.kS||0):0):0,w=Math.min(k,isS?F.maxS:F.maxL),liq=r.adv?r.adv*F.advPct*F.advDays/F.nav:null;if(liq!=null&&w>liq)w=liq;var ms=modelSize(r.ticker);if(ms&&ms.w!=null&&ms.side===(isS?-1:1)){w=ms.w;if(typeof bind!=='undefined'&&ms.bind)bind=ms.bind;}var wM=w,hw=bookW(r.ticker);if(hw!=null)w=hw;
     var ps=function(v){return mc&&px&&v!=null?'$'+(v/mc*px>=100?Math.round(v/mc*px):(v/mc*px).toFixed(2)):'—';},up=Vs!=null&&mc?Vs/mc-1:null,dn=Vf!=null&&mc?Vf/mc-1:null,cl=function(v){return v==null?'':v*side>=0?'v3-pos':'v3-neg';};
     var o=nextEv(r.ticker)||{},evt=o.e?evClean(o.e):'',kind=evt?evKind(evt):'',kl=kind==='FDA decision'?(/PDUFA/i.test(evt)?'PDUFA':'FDA decision'):kind==='Event'?fit(evt,22):kind==='Data'?(/top-?line/i.test(evt)?'Topline':'Data'):kind,dd=null;
     if(/strategic review/i.test(evt))kl='Strategic review';if(o.d){var t0=new Date();t0=Date.UTC(t0.getFullYear(),t0.getMonth(),t0.getDate());dd=Math.round((Date.parse(o.d+'T00:00:00Z')-t0)/864e5);}
     var V={call:b.cb(r.call),er:ER,erc:ER==null||!pos?'':ER>=0?'v3-pos':'v3-neg',works:up,fails:dn,ev:kl,evd:o.d?fmtD(o.d)+(dd!=null&&dd>=0&&dd<=120?' · '+dd+'d':" '"+o.d.slice(2,4)):(o.lab||''),evfull:evt};
     var A=[],add=function(l,h){if(h)A.push([l,h]);};
     // the bet: our odds vs the price's
-    var bet=p!=null&&pi!=null?(Math.abs(p-pi)<.1?'<b>'+pc0(p)+'</b> ours ≈ <b>'+pc0(pi)+'</b> priced: no odds edge':'<b>'+pc0(p)+'</b> odds ours vs <b>'+pc0(pi)+'</b> priced'):p!=null?'Price above our best case (<b>'+M(Vs)+'</b>)':ER!=null?'Value <b>'+M(mc*(1+ER))+'</b> vs <b>'+M(mc)+'</b> cap':'';
+    var LNq=lnOf(s,p);if(LNq)pi=null;
+    var bet=LNq?'Launch odds <b>'+pc0(p)+'</b> ('+LNq+')'+(ER!=null?' · value <b>'+M(mc*(1+ER))+'</b> vs <b>'+M(mc)+'</b>':''):p!=null&&pi!=null?(Math.abs(p-pi)<.1?'<b>'+pc0(p)+'</b> ours ≈ <b>'+pc0(pi)+'</b> priced: no odds edge':'<b>'+pc0(p)+'</b> odds ours vs <b>'+pc0(pi)+'</b> priced'):p!=null?'Price above our best case (<b>'+M(Vs)+'</b>)':ER!=null?'Value <b>'+M(mc*(1+ER))+'</b> vs <b>'+M(mc)+'</b> cap':'';
     add(isS?'The bet (short)':pos?'The bet':'Our view',bet);
     // why we are right: the strongest data point, from the structured trial results first
     var TR=trialsOf(r),t1=TR?TR.filter(function(x){return x.delta||x.result;})[0]:null,why='';
@@ -874,7 +892,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     if(pk)add('Peak sales',cmp?'<b>'+M(pk)+'</b> ours vs '+E(cmp[1].replace(/ \(.*$/,''))+' <b>'+M(cmp[0])+'</b>'+E(/ \(/.test(cmp[1])?cmp[1].replace(/^[^(]*/,' '):'')+': <b>'+rel(pk,cmp[0])+'</b>':'<b>'+M(pk)+'</b> ours'+(T.price?' · price implies <b>'+M(T.price)+'</b>':''));
     // the trade
     var tgt=ER!=null&&px?'$'+((1+ER)*px).toFixed(2):null,stop=isS?(Vs!=null?ps(Vs):null):(Vf!=null?ps(Vf):null);
-    add(pos?'The trade':'Position',pos&&w>0?'<b>'+(isS?'Short ':'Long ')+(w*100).toFixed(1)+'%</b> NAV'+(stop?' · stop '+stop:'')+(tgt?' · target '+tgt:''):'No position ('+E(String(r.call||'watch').toLowerCase())+')'+(ER!=null?' · expected <b>'+pct(ER)+'</b>':''));
+    add(pos||hw!=null?'The trade':'Position',hw!=null||pos&&w>0?'<b>'+(isS?'Short ':'Long ')+(w*100).toFixed(1)+'%</b> NAV'+(hw!=null?' held':'')+(stop?' · stop '+stop:'')+(tgt?' · target '+tgt:''):'No position ('+E(String(r.call||'watch').toLowerCase())+')'+(ER!=null?' · expected <b>'+pct(ER)+'</b>':''));
     // section takeaways
     var K={};
     var DL=((J('deals-data')||{}).deals||[]).filter(function(x){return x[4]===cluOf(r.ta)&&x[6]==='M&A';}).slice(0,6);
@@ -916,22 +934,27 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
   function c3oneI(r){var Q=window.c3quick(r),b=B(),E=b.E,M=b.M,s=null;try{r._sc=undefined;s=scen(r);}catch(e){}
     var mc=r.mc||0,px=+r.price||0,c=String(r.call||'WATCH').toUpperCase(),isL=/LONG|BUY/.test(c),isS=/SHORT/.test(c),pos=isL||isS,side=isS?-1:1;
     var nb=s&&!s.binary?cardNB(r,s):null,Vs=s&&s.binary?s.Vs:nb?nb.Vs:null,Vf=s&&s.binary?s.Vf:nb?nb.Vf:null,p=s&&s.binary?s.p:nb?nb.p:null,pi=s&&s.binary&&s.pImp!=null?Math.max(0,Math.min(.99,s.pImp)):null,ER=s&&s.ER!=null&&isFinite(s.ER)?s.ER:null;
-    var F=window.FUND?FUND():{nav:1e9,maxL:.08,maxS:.05,advDays:10,advPct:.2},k=s?(isL?(s.kL||0):isS?(s.kS||0):0):0,w=Math.min(k,isS?F.maxS:F.maxL),liq=r.adv?r.adv*F.advPct*F.advDays/F.nav:null;if(liq!=null&&w>liq)w=liq;
+    var F=window.FUND?FUND():{nav:1e9,maxL:.08,maxS:.05,advDays:10,advPct:.2},k=s?(isL?(s.kL||0):isS?(s.kS||0):0):0,w=Math.min(k,isS?F.maxS:F.maxL),liq=r.adv?r.adv*F.advPct*F.advDays/F.nav:null;if(liq!=null&&w>liq)w=liq;var ms=modelSize(r.ticker);if(ms&&ms.w!=null&&ms.side===(isS?-1:1)){w=ms.w;if(typeof bind!=='undefined'&&ms.bind)bind=ms.bind;}var wM=w,hw=bookW(r.ticker);if(hw!=null)w=hw;
     var ps=function(v){if(!(mc&&px&&v!=null))return '';var x=v/mc*px;return '$'+(x>=100?Math.round(x):x.toFixed(2));},up=Vs!=null&&mc?Vs/mc-1:null,dn=Vf!=null&&mc?Vf/mc-1:null,EV=ER!=null?mc*(1+ER):null,p0=function(v){return (v>=0?'+':'−')+Math.abs(Math.round(v*100));};
     var V=Q.v||{},o=nextEv(r.ticker)||{};
     // tiles
-    var T=[['Odds',p!=null?(pi!=null?Math.round(p*100)+' / '+pc0(pi):pc0(p)):'—',p!=null?(pi!=null?'ours vs price':'price above best case'):'no binary event']];
+    var LN1=lnOf(s,p);if(LN1)pi=null;
+    var T=LN1?[['Launch odds',pc0(p),LN1]]:[['Odds',p!=null?(pi!=null?Math.round(p*100)+' / '+pc0(pi):pc0(p)):'—',p!=null?(pi!=null?'ours vs price':'price above best case'):'no binary event']];
     if(pos&&up!=null)T.push(['Works / fails','<span class="'+(up>=0?'v3-pos':'v3-neg')+'">'+p0(up)+'</span> / <span class="v3-neg">'+p0(dn)+'%</span>','company value']);
     else T.push(['Value / price',EV!=null?M(EV)+' / '+M(mc):M(mc),EV!=null?(ER>=0?'+':'−')+Math.abs(Math.round(ER*100))+'% expected':'market cap']);
     var evt=o.e?evClean(o.e):'',appr=/Approved|Commercial|Marketed/i.test(r.stage||''),nl=evt?evName(o.e):appr?'Earnings':'';
     T.push(['Next',E(nl||'—'),E(V.evd||(nl==='Earnings'?'next quarter':''))]);
     // the story: stories.json first, else built from the card's own sources
     var ST=XR('stories-data',r.ticker),story;
-    if(ST&&(ST.hook||ST.proof||ST.risk))story=[['Hook',txt(ST.hook)],['Proof',txt(ST.proof)],['Risk',txt(ST.risk)]];
+    // stories carry live numbers as placeholders filled here from the model, so the hook never disagrees with the tiles
+    var SUB={ours:p!=null?pc0(p):null,price:pi!=null?pc0(Math.max(0,Math.min(.99,pi))):null,exp:ER!=null?pct(ER):null,cap:mc?M(mc):null,px:px?'$'+px.toFixed(2):null,cash_sh:r.cash&&px&&mc?'$'+(r.cash/(mc/px)).toFixed(2):null};
+    var fill=function(x){x=txt(x);var ok=true;x=x.replace(/\{(ours|price|exp|cap|px|cash_sh)\}/g,function(m,k){if(SUB[k]==null){ok=false;return m;}return SUB[k];});return ok?x:'';};
+    var STf=ST?[fill(ST.hook),fill(ST.proof),fill(ST.risk)]:null;
+    if(STf&&STf[0]&&STf[1]&&STf[2])story=[['Hook',STf[0]],['Proof',STf[1]],['Risk',STf[2]]];
     else{var TR=trialsOf(r),t1=TR?TR.filter(function(x){return x.delta||x.result;})[0]:null,BN=bearNow(r),wr=BN.stale?'':wrongIf(r);
       var H=[];
       if(p!=null&&pi!=null&&Math.abs(p-pi)>=.1)H.push((pi<p?'Market prices only ':'Market prices ')+pc0(pi)+' odds; we see '+pc0(p),'Market '+pc0(pi)+' odds vs our '+pc0(p));
-      else if(p!=null&&pi==null&&Vs!=null)H.push('Priced above our best case of '+M(Vs));
+      else if(p!=null&&pi==null&&Vs!=null&&!LN1)H.push('Priced above our best case of '+M(Vs));
       if(leadFailed(r))H=frags(r.call_reason).filter(good).concat(H);
       if(EV!=null&&Math.abs(ER)>=.15)H.push('Worth '+M(EV)+' vs a '+M(mc)+' cap');H=H.concat(frags(r.call_reason).filter(good));if(EV!=null)H.push('Worth '+M(EV)+' vs a '+M(mc)+' cap');
       var P=[];if(t1){var d=String(t1.delta||t1.result).split(/;/)[0].replace(/\s*\([^)]*\)/g,'').trim(),pp=pfmt(t1.p),ph=t1.phase?t1.phase+' ':'',ctl=/placebo/i.test(t1.control||'')?'placebo':t1.control?'control':'',ep=String(t1.endpoint||'').replace(/\s*\([^)]*\)/g,'').replace(/^(median |mean |least[- ]squares mean )?(%|percent(age)?)?\s*(change|reduction)( from baseline)? in /i,'').toLowerCase().split(/,| vs /)[0].trim();
@@ -942,10 +965,10 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
       P.push.apply(P,frags(r.eff_short||r.efficacy).filter(good));var dn0=String(r.drug||'').split(/ — | - |,/)[0].trim();if(dn0)P.push((String(r.stage||'').replace(/\s*[+(].*$/,'')||'Lead')+': '+dn0,dn0);
       var K=[],bq=r.runway_q>0&&r.cash>0?r.cash/r.runway_q:null;if(BN.stale)K=K.concat(frags(BN.now));if((BN.stale||p==null)&&bq&&r.runway_q<12)K.push('Runway '+Math.round(r.runway_q)+' qtrs at '+M(bq)+' a quarter burn');var gk=function(x){return good(x.replace(/^(competition|risk|bear|threat):\s*/i,''));};if(wr)K=K.concat(frags(wr).filter(gk).map(function(x){return (isS?'Covers if ':'Wrong if ')+x.charAt(0).toLowerCase()+x.slice(1);}),frags(wr).filter(gk));
       K=K.concat(frags(BN.first).filter(gk),frags(r.threat).filter(gk),frags(r.sci_risk).filter(gk));if(dn!=null)K.push((isS?'Works → ':'Fails → ')+(isS?pct(up):pct(dn))+(ps(isS?Vs:Vf)?' ('+ps(isS?Vs:Vf)+'/sh)':''));
-      story=[['Hook',pick(H,48)],['Proof',pick(P,48)],['Risk',pick(K,48)]];}
+      story=[['Hook',pick(H,48)],['Proof',pick(P,48)],['Risk',pick(K,48)]];if(STf)story=story.map(function(x,i){return STf[i]?[x[0],STf[i]]:x;});}
     // the trade
     var stop=isS?(Vs!=null&&Vs>mc?ps(Vs):''):(Vf!=null&&Vf<mc?ps(Vf):''),tgt=ER!=null&&px?'$'+((1+ER)*px).toFixed(2):'',er=ER!=null?Math.round(ER*100):null,trade;
-    if(pos&&w>0)trade='<b>'+(isS?'Short ':'Long ')+(w*100).toFixed(1)+'%</b> of NAV'+(stop?' · stop <b>'+stop+'</b>':'')+(tgt?' · target <b>'+tgt+'</b>':'');
+    if(hw!=null||pos&&w>0)trade='<b>'+(isS?'Short ':'Long ')+(w*100).toFixed(1)+'%</b> of NAV'+(hw!=null?' held':'')+(stop?' · stop <b>'+stop+'</b>':'')+(tgt?' · target <b>'+tgt+'</b>':'');
     else{var RC=[],hk=story[0]&&story[0][1]||'';if(r.call_override&&nl&&o.d)RC.push('waiting on the '+nl.toLowerCase()+' ('+fmtD(o.d)+')');if(r.call_override)RC=RC.concat(frags(r.call_reason).filter(good).filter(function(x){return pick([x],40)!==hk;}));if(er!=null&&Math.abs(er)<15)RC.push((er>=0?'+':'−')+Math.abs(er)+'% expected, under the 15% bar');RC.push(er!=null?(er>=0?'+':'−')+Math.abs(er)+'% expected but too uncertain to size':'no edge at this price');
       trade='<b>No position</b>: '+E(pick(RC,40).replace(/^./,function(x){return x.toLowerCase();}));}
     // three compact sections, four or five rows each
@@ -1034,7 +1057,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var F=window.FUND?FUND():{nav:1e9,maxL:.08,maxS:.05,advDays:10,advPct:.2},c=r.call||'WATCH',isL=/LONG|BUY/.test(c),isS=/SHORT/.test(c),sh=r.price?r.mc/r.price:null,px=+r.price||0;
     var ps=function(v){return sh&&v!=null?'$'+(v/sh>=10?Math.round(v/sh):(v/sh).toFixed(1)):'—';},dv=function(v){return r.mc&&v!=null?pct(v/r.mc-1,0):'';};
     var ER=s.ER!=null&&isFinite(s.ER)?s.ER:null,o=(function(){var d0=asof()||'',A=(r.cat_sched||[]).filter(function(c){return c.d&&c.d>=d0&&c.st!=='done'&&c.st!=='late';}).sort(function(a,z){return a.d<z.d?-1:a.d>z.d?1:(z.k||0)-(a.k||0);});var n=A.filter(function(c){return c.k;})[0]||A[0];return n||nextEv(r.ticker)||{};})(),mos=o.d?Math.max(0,(new Date(o.d)-new Date(asof()||Date.now()))/2629.8e6):(r.cat_mos!=null?r.cat_mos:null),rq=r.runway_q,br=baseRate(r.stage);
-    var k=isL?(s.kL||0):isS?(s.kS||0):Math.max(s.kL||0,s.kS||0),cap=isS?F.maxS:F.maxL,w=Math.min(k,cap),liq=r.adv?r.adv*F.advPct*F.advDays/F.nav:null,bind=k>cap?'the '+Math.round(cap*100)+'% position cap':'quarter Kelly';if(liq!=null&&w>liq){w=liq;bind='liquidity ('+F.advDays+' days of '+Math.round(F.advPct*100)+'% of volume)';}
+    var k=isL?(s.kL||0):isS?(s.kS||0):Math.max(s.kL||0,s.kS||0),cap=isS?F.maxS:F.maxL,w=Math.min(k,cap),liq=r.adv?r.adv*F.advPct*F.advDays/F.nav:null,bind=k>cap?'the '+Math.round(cap*100)+'% position cap':'quarter Kelly';if(liq!=null&&w>liq){w=liq;bind='liquidity ('+F.advDays+' days of '+Math.round(F.advPct*100)+'% of volume)';}var ms=modelSize(r.ticker);if(ms&&ms.w!=null&&ms.side===(isS?-1:1)){w=ms.w;if(typeof bind!=='undefined'&&ms.bind)bind=ms.bind;}var wM=w,hw=bookW(r.ticker);if(hw!=null){w=hw;bind='the book (held; model size '+(wM*100).toFixed(1)+'%)';}
     var usd=w*F.nav,days=r.adv?usd/(r.adv*F.advPct):null,why=window.callWhy?callWhy(r):'';
     var view=String(r.call_reason||'').replace(/^(Strong )?(Long|Short)[^:]{0,40}:\s*/i,'').replace(/\s+/g,' ').trim();
     var OWN=(J('f13-data')||{}).own||{},FL=(J('f13-data')||{}).flow||{},SI=J('shortint-data')||{},ow=OWN[r.ticker],fl=FL[r.ticker],si=SI[r.ticker];
@@ -1459,7 +1482,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var nt=function(r,el,hi){orig(r,el,hi);if(!hi||!hi.cat)return;var t=tbTipEl(),E=B().E,s=null;try{s=scen(DATA[r._i]||r);}catch(e){}var base=DATA[r._i]||r,w=whyDiffer(base,s),why=evMatters(base),sd=/SHORT/.test(base.call||'')?-1:1;
       t.innerHTML='<div class="v3tt"><div class="v3tt-h"><b>'+E(r.ticker)+'</b> <span class="v3-dim">'+E(r.name||'')+'</span> '+B().cb(base.call)+(why?' <span class="v3tt-m">★ '+E(why)+'</span>':'')+'</div>'+
         '<div class="v3tt-ev">'+E(r.catalyst||'—')+'</div><div class="v3tt-when">'+E(r.cat_timing||'')+'</div>'+
-        (s&&s.binary?'<div class="v3tt-odds">'+oddsBar(s.p,s.pImp,sd)+' <b>'+oddsTxt(s)+'</b> <span class="v3-dim">our odds vs the price’s</span></div><div class="v3tt-g"><span>If it works</span><b class="v3-pos">'+pct(r.mc&&s.Vs?s.Vs/base.mc-1:null)+'</b><span>If it fails</span><b class="v3-neg">'+pct(base.mc&&s.Vf?s.Vf/base.mc-1:null)+'</b><span>Expected</span><b>'+pct(s.ER)+'</b></div>':'')+
+        (s&&s.binary?'<div class="v3tt-odds">'+oddsBar(s.p,oddsPI(s),sd)+' <b>'+oddsTxt(s)+'</b> <span class="v3-dim">our odds vs the price’s</span></div><div class="v3tt-g"><span>If it works</span><b class="v3-pos">'+pct(r.mc&&s.Vs?s.Vs/base.mc-1:null)+'</b><span>If it fails</span><b class="v3-neg">'+pct(base.mc&&s.Vf?s.Vf/base.mc-1:null)+'</b><span>Expected</span><b>'+pct(s.ER)+'</b></div>':'')+
         (w&&w.short?'<div class="v3tt-why"><b>Why we differ:</b> '+E(w.short)+'</div>':'')+'<div class="v3-dim" style="font-size:11px;margin-top:6px">Click for the full card</div></div>';
       t.style.width=Math.min(460,window.innerWidth-24)+'px';};
     nt._v3=1;window.tbShow=nt;try{tbShow=nt;}catch(e){}})();
