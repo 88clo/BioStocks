@@ -1,0 +1,143 @@
+{
+ "asof": "2026-12-17",
+ "about": "Street or company peak-sales views for each lead drug, sourced. kind: consensus | analyst (one bank/model) | company (management target) | comparable. partial=true: covers only part of what our peak covers, so don't compare directly.",
+ "rows": {
+  "MLYS": {
+   "peak_usd": 2800000000.0,
+   "year": 2040,
+   "drug": "lorundrostat",
+   "source": "Goldman Sachs: ~$2.8B worldwide non-risk-adjusted peak (~$1.1B risk-adjusted) by 2040",
+   "url": "https://www.investing.com/news/company-news/goldman-ups-mineralys-therapeutics-shares-target-sees-hypertension-treatment-potential-93CH-3361026",
+   "kind": "analyst",
+   "note": "Unadjusted; set before Baxfendy's May 2026 approval"
+  },
+  "ABVX": {
+   "peak_usd": 3800000000.0,
+   "year": null,
+   "drug": "obefazimod",
+   "source": "LifeSci Capital (Sam Slutsky): risk-adjusted peak $3.8B in UC plus $2.7B in Crohn's",
+   "url": "https://www.streetwisereports.com/article/2026/07/06/abivax-sa-abvx-uc-opportunity-oral-therapy-catalyst.html",
+   "kind": "analyst",
+   "note": "UC only; $6.5B with Crohn's; risk-adjusted"
+  },
+  "XENE": {
+   "peak_usd": 2000000000.0,
+   "year": null,
+   "drug": "azetukalner",
+   "source": "Xenon calls $2bn+ peak sales 'conservative'; Jefferies, William Blair see a blockbuster",
+   "url": "https://finance.yahoo.com/news/analysts-tout-market-potential-xenon-175019198.html",
+   "kind": "company",
+   "note": "Focal epilepsy; MDD upside not included"
+  },
+  "OCUL": {
+   "peak_usd": 1500000000.0,
+   "year": null,
+   "drug": "Axpaxli",
+   "source": "Needham: ~$1.5B peak on 15-20% of second-line wet AMD",
+   "url": "https://benzinga.com/general/biotech/25/03/44259959/ocular-therapeutix-axpaxli-advances-in-phase-3-for-wet-amd-analyst-forecasts-huge-upside",
+   "kind": "analyst",
+   "note": "Mar 2025, before SOL-1 data"
+  },
+  "AGIO": {
+   "peak_usd": 600000000.0,
+   "year": 2033,
+   "drug": "mitapivat (Aqvesme, thalassemia)",
+   "source": "Goldman Sachs: ~$600M global peak for thalassemia by 2033; 70% odds in SCD, no SCD figure",
+   "url": "https://www.itiger.com/news/1187153878",
+   "kind": "analyst",
+   "note": "Thalassemia only — not comparable to our all-indication peak",
+   "partial": true
+  },
+  "PHAT": {
+   "peak_usd": 1000000000.0,
+   "year": 2031,
+   "drug": "vonoprazan (Voquezna)",
+   "source": "Oppenheimer: ~$1B annual sales by 2031",
+   "url": "https://finimize.com/content/oppenheimer-thinks-wall-street-is-underpricing-phathoms-sales-pivot",
+   "kind": "analyst",
+   "note": "2031 sales, not a stated peak"
+  },
+  "RGNX": {
+   "peak_usd": 163000000.0,
+   "year": 2039,
+   "drug": "RGX-202",
+   "source": "GlobalData Expiry Model: $163M US annual revenue by 2039",
+   "url": "https://www.pharmaceutical-technology.com/data-insights/rgx-202-regenxbio-net-present-value/",
+   "kind": "analyst",
+   "note": "US only, model-based; not a Street consensus",
+   "partial": true
+  },
+  "ALMS": {
+   "peak_usd": 1900000000.0,
+   "year": null,
+   "drug": "envudeucitinib (ESK-001)",
+   "source": "HC Wainwright: ~$1.9B peak in plaque psoriasis (~$2.0B more in SLE)",
+   "url": "https://benzinga.com/analyst-ratings/analyst-color/24/10/41389121/alumis-investigational-lead-candidate-supports-superior-profile-than-bristol-myers-",
+   "kind": "analyst",
+   "note": "Oct 2024, psoriasis only"
+  },
+  "ALLO": {
+   "peak_usd": 3000000000.0,
+   "year": null,
+   "drug": "cema-cel",
+   "source": "Allogene: illustrative $3-4.5B annual opportunity (50-70% of a ~$6B 1L LBCL consolidation market)",
+   "url": "https://finviz.com/news/432934/allogene-therapeutics-presents-new-research-highlighting-the-potential-for-allogeneic-car-t-to-reshape-lbcl-treatment-and-unlock-a-multibillion-dollar-market",
+   "kind": "company",
+   "note": "Company's illustrative low end; not a forecast"
+  },
+  "AVTX": {
+   "peak_usd": 2000000000.0,
+   "year": null,
+   "drug": "AVTX-009",
+   "source": "Stifel: a meaningful minority share of HS 'yielding over $2 billion drug in the US alone'",
+   "url": "https://benzinga.com/general/biotech/25/03/44480227/avalo-therapeutics-represents-an-attractive-pure-play-analyst-initiates-coverage-with-over-300-stock-upside",
+   "kind": "analyst",
+   "note": "Wording ambiguous; before the Oct 2026 LOTUS data"
+  },
+  "RCUS": {
+   "peak_usd": 5000000000.0,
+   "year": null,
+   "drug": "casdatifan",
+   "source": "Arcus: targeting a $5B peak sales opportunity in IO-experienced and first-line ccRCC",
+   "url": "https://briefglance.com/companies/arcus-biosciences-inc/pulses/49437",
+   "kind": "company",
+   "note": "Company target"
+  },
+  "CLDX": {
+   "peak_usd": 2800000000.0,
+   "year": null,
+   "drug": "barzolvolimab",
+   "source": "InvestingPro SWOT: 'some models' see peak US sales of $2.8B",
+   "url": "https://investing.com/news/company-news/celldex-therapeutics-swot-analysis-barzolvolimab-stock-potential-in-urticaria-93CH-3685569",
+   "kind": "analyst",
+   "note": "Unnamed models; US only"
+  },
+  "PHVS": {
+   "peak_usd": 800000000.0,
+   "year": null,
+   "drug": "deucrictibant",
+   "source": "Guggenheim: peak annual revenue up to $800M",
+   "url": "https://www.fiercebiotech.com/biotech/pharvaris-clocks-pivotal-win-race-rapid-hae-relief-teeing-filing-challenge-kalvista",
+   "kind": "analyst",
+   "note": "On-demand focus; before CHAPTER-3 prophylaxis data"
+  },
+  "LEGN": {
+   "peak_usd": 5000000000.0,
+   "year": 2028,
+   "drug": "Carvykti",
+   "source": "Legend CEO: more than $5B Carvykti sales within 3-4 years",
+   "url": "https://endpts.com/?p=383257",
+   "kind": "company",
+   "note": "Total sales; Legend books ~50%"
+  },
+  "DFTX": {
+   "peak_usd": 1600000000.0,
+   "year": null,
+   "drug": "lysergide (MM120/DT120)",
+   "source": "Analysts (InvestingPro SWOT): peak US sales $1.6B in GAD at ~1% penetration",
+   "url": "https://investing.com/news/swot-analysis/mind-medicines-swot-analysis-stock-poised-for-growth-in-anxiety-treatment-93CH-3773050",
+   "kind": "analyst",
+   "note": "US GAD only"
+  }
+ }
+}

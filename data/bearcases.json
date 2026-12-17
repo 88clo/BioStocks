@@ -1,0 +1,4700 @@
+{
+ "asof": "2026-12-17",
+ "about": "Bear cases for names without a hand-written red-team review (rt). For shorts, \"bear\" is the case against our short and \"rebut\" our answer. auto=true: assembled from our own fields (threat, runway/cash, sci_risk vs efficacy); the rest written by hand.",
+ "rows": {
+  "CRSP": {
+   "bear": [
+    "Competition: [view] Lp(a): Lilly lepodisiran (Ph3)/Novartis pelacarsen (siRNA/ASO) late-stage vs CTX321 still IND-enabling — years behind",
+    "Risk: First human dose-escalation for the in vivo LNP platform"
+   ],
+   "rebut": [
+    "if durable, a single in vivo dose could replace lifelong lipid-lowering therapy",
+    "Data: Ph1b sHTG (n=10, median baseline TG >1,000 mg/dL, 40-50 mg single infusion"
+   ],
+   "flip": "Test: CTX310 sHTG Ph1b presented AHA Nov 9",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "AGIO": {
+   "bear": [
+    "SCD missed the VOC primary; label likely Hb-only (40.6% vs 2.9%)",
+    "PDUFA extended to Feb 1 2027 over a liver-injury REMS that may restrict uptake",
+    "Novo's etavopivat met both VOC and Hb co-primaries — a better label"
+   ],
+   "rebut": [
+    "Hb response is the accelerated-approval bar; $907M cash ≈ 48% of cap",
+    "Thalassemia approval already sells ~$55M/qtr; REMS is manageable for hematologists",
+    "First-mover oral PKR activator with 2+ years of physician experience"
+   ],
+   "flip": "CRL or a restrictive REMS/label in SCD",
+   "src": [
+    "our data: efficacy, benchmark, threat, hf_bear"
+   ]
+  },
+  "COAG": {
+   "bear": [
+    "HMB-002: ~9x fewer treated bleeds after one dose; VWD prophylaxis path is clear (ABR)",
+    "Sutacimig has BTD and an FDA-endorsed Ph3 in Glanzmann",
+    "$430M cash, 18 quarters runway"
+   ],
+   "rebut": [
+    "Single-dose, uncontrolled, preliminary bleed data",
+    "VWD is heterogeneous; the prophylaxis-eligible pool is unproven",
+    "$2.1B cap already pays for two rare-bleeding franchises"
+   ],
+   "flip": "EAHAD Feb 2027 data showing ABR <1 across VWD types",
+   "src": [
+    "our data: efficacy, val_note, sci_risk"
+   ],
+   "side": "against our short"
+  },
+  "AUTL": {
+   "bear": [
+    "Competition: KYV-101 (Kyverna Therapeutics) — directly competitive autologous CD19 CAR-T in SLE",
+    "Risk: Autoimmune CAR-T is unproven at scale and the most crowded race in biotech"
+   ],
+   "rebut": [
+    "obe-cel's approved ALL safety profile (lowest CAR-T toxicity in class) is a real edge entering autoimmune CAR-T",
+    "Data: Ph1 CARLYSLE (severe refractory SLE, all w refractory lupus nephritis, n=6): 83% achieved DORIS remission, 50% complete renal"
+   ],
+   "flip": "Test: AUTO8 ALARIC initial data at ASH (Dec 2026)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CLLS": {
+   "bear": [
+    "Competition: Obe-cel (AUTL/AUCATZYL) — same indication (r/r B-ALL), already approved and commercially accelerating ($26.2M Q1 2026, annualizing $100M+)",
+    "Risk: Zero human data for the entire new pipeline"
+   ],
+   "rebut": [
+    "unproven in vivo base-editing platform entering a lipid-lowering field that already has RNA-based APOC3 approaches (olezarsen/plozasiran, approved/near-approved)",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: .HEAL-101 preliminary Phase 1 IIT data (APOC3, sHTG), company guidance 2H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "NRIX": {
+   "bear": [
+    "Ph1 22.1-mo PFS vs pirtobrutinib ~14 mo is cross-trial",
+    "BeiGene's BGB-16673 degrader competes for the same post-BTKi patients",
+    "Degrader resistance and durability unproven head-to-head"
+   ],
+   "rebut": [
+    "Roche paid $700M upfront: validation and $1.1B cash",
+    "Degradation covers kinase-dead mutations inhibitors miss",
+    "CLL-306 vs pirtobrutinib is enrolling; ORR/PFS dual primary"
+   ],
+   "flip": "BGB-16673 shows clearly better data, or CLL-306 interim disappoints",
+   "src": [
+    "our data: efficacy, threat, benchmark"
+   ]
+  },
+  "ALLO": {
+   "bear": [
+    "MRD clearance (58% vs 17%, n=24) may not translate into EFS benefit",
+    "Liso-cel (BMS) already owns LBCL CAR-T; could move to 1L consolidation",
+    "Allogeneic CAR-T durability has disappointed before"
+   ],
+   "rebut": [
+    "ctDNA −97.7% vs +26.6% is a strong surrogate; RMAT + Fast Track",
+    "Off-the-shelf outpatient dosing fits community consolidation where autologous can't",
+    "Cap $258M < $389M cash: failure is cushioned"
+   ],
+   "flip": "Interim EFS (mid-2027) shows no separation",
+   "src": [
+    "our data: efficacy, threat, sci_risk"
+   ]
+  },
+  "ADCT": {
+   "bear": [
+    "Competition: Roche glofitamab/mosunetuzumab + liso-cel (BMS) approved 2L with survival benefit",
+    "Risk: The LOTIS-5 mortality imbalance raises real safety concerns for the rituximab combination specifically"
+   ],
+   "rebut": [
+    "Moderate, downgraded from High — LOTIS-5 technically confirmed clinical benefit (PFS) but the mortality imbalance clouds the risk/benefit",
+    "Data: LOTIS-7 (+glofitamab, n=100 dosed): prior cut 89.8% ORR/77.6% CR (n=49)"
+   ],
+   "flip": "Test: LOTIS-5 full Ph3 and LOTIS-7 updated Ph1b oral presentations at ASH, Dec 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ATRA": {
+   "bear": [
+    "Competition: Rituximab-based regimens in PTLD",
+    "Cap $84M is 9x cash: success is largely priced in",
+    "Risk: Going-concern ($8M cash) is the gating risk"
+   ],
+   "rebut": [
+    "tabelecleucel is the ONLY allogeneic EBV-specific T cell therapy in development for an orphan indication with no approved",
+    "EU-approved ultra-rare PTLD drug with a revived US path + an off-the-shelf lupus CAR-T — if it can",
+    "Data: EBVALLO (EU-approved): EBV+ PTLD ORR ~50% w meaningful survival in responders (disease is otherwise fatal in wk-mo)"
+   ],
+   "flip": "Test: PDUFA Mar 31 2027 for tab-cel resubmission (accepted Oct 14)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CRVS": {
+   "bear": [
+    "Competition: Dupilumab (entrenched), oral JAKs (upadacitinib/abrocitinib), and a wave of oral/biologic AD entrants",
+    "Cap $1.0B is 5x cash: success is largely priced in",
+    "Risk: Small Ph1"
+   ],
+   "rebut": [
+    "oral, non-JAK ITK mechanism with dupilumab-refractory activity",
+    "ITK is upstream of Th2 and Th17 signalling, so one oral drug can reach several T-cell diseases",
+    "Data: Lead (r/r PTCL): registrational Ph3 ongoing"
+   ],
+   "flip": "Test: PTCL Ph3 independent futility analysis (Q1 2027, event-driven)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "IPHA": {
+   "bear": [
+    "Competition: mogamulizumab (Kyowa Kirin, Poteligeo) — the approved standard of care for SS and MF in the US",
+    "Cap $68M is 6x cash: success is largely priced in",
+    "Risk: Modest, incremental data vs mogamulizumab"
+   ],
+   "rebut": [
+    "lacutamab is the only KIR3DL2-targeting agent in development",
+    "Peak $150M (was $20M): lacutamab in Sezary syndrome / CTCL (ORR 43%, mDOR ~26 months) is a credible",
+    "Data: Ph2 TELLOMAK: Sézary ORR 43%, mDOR ~26mo, mPFS 8.3mo"
+   ],
+   "flip": "Test: TELLOMAK-3 first patient expected Q1 2027 (Sobi-partnered)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CTOR": {
+   "bear": [
+    "Competition: mogamulizumab (Kyowa Kirin, Poteligeo) — dominates the CTCL market for SS and MF with well-established commercial relationships",
+    "Runway 3.6 quarters on $17M cash: a raise likely comes first",
+    "Risk: Launch execution in a niche market"
+   ],
+   "rebut": [
+    "LYMPHIR is a reformulated version of the original ONTAK (denileukin diftitox) with improved tolerability profile vs original",
+    "Cap $67M; dilution is priced only partly",
+    "Data: Prelim fiscal Q4: 792 units shipped to wholesalers (+120% q/q), 950 vials ordered, 54 ordering institutions (44"
+   ],
+   "flip": "Test: FY2026 results and 10-K (Lymphir launch metrics) expected Dec 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SNDX": {
+   "bear": [
+    "Frontline ASH combo data met a negative reaction",
+    "Ziftomenib (Kura) once-daily with cleaner safety competes; bleximenib next",
+    "Axatilimab IPF Ph2 failed (Oct 12)"
+   ],
+   "rebut": [
+    "Revuforj ~$220M annualized, +91% YoY; dual KMT2Ar + NPM1m label",
+    "97% CRc in 1L combos; EVOLVE-2 Ph3 enrolling",
+    "Cap $740M vs $551M cash: little paid for pipeline"
+   ],
+   "flip": "Revuforj sales stall or frontline Ph3 safety issue",
+   "src": [
+    "our data: efficacy, threat, call_reason"
+   ]
+  },
+  "DMRA": {
+   "bear": [
+    "Incyte's INCA033989 validated mutCALR in both MF and ET",
+    "Up to 30x higher binding affinity, largest gains in non-Type-1 mutations",
+    "$529M cash, runway into 2H 2029"
+   ],
+   "rebut": [
+    "No human data until mid-2027; follower to Incyte",
+    "Affinity ≠ clinical advantage; Incyte sets the bar first",
+    "$2.4B cap for a first-in-human antibody"
+   ],
+   "flip": "Mid-2027 PoC beating Incyte on VAF reduction",
+   "src": [
+    "our data: efficacy, val_note"
+   ],
+   "side": "against our short"
+  },
+  "SLBT": {
+   "bear": [
+    "Competition: Established CAR-T/gamma-delta T players (Legend, Adaptimmune, others) years ahead in clinic",
+    "Cap $213M is 26x cash: success is largely priced in",
+    "Risk: Preclinical"
+   ],
+   "rebut": [
+    "Armed-T/GDT platforms preclinical only, no IND filed",
+    "Preclinical, ~$7M cash against a $277M value",
+    "Data: Preclinical only: All preclinical"
+   ],
+   "flip": "Test: CD-19 Armed-T pre-IND meeting/IND targeted Q1 2027 (FDA INTERACT feedback Jan 2026 found packages",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "IMMX": {
+   "bear": [
+    "Single-arm Ph2 (n=45); durability past 1 year unconfirmed",
+    "J&J cilta-cel exploring AL amyloidosis with far more resources",
+    "BLA slipped from 2H 2026 to mid-2027"
+   ],
+   "rebut": [
+    "89% CR vs <10% on current therapy; no approved drug",
+    "Breakthrough + RMAT + Orphan; single-arm BLA plausible in rare disease",
+    "$341M cash, 28 quarters runway"
+   ],
+   "flip": "Relapses in responders at 1-year follow-up",
+   "src": [
+    "our data: efficacy, threat, sci_risk"
+   ]
+  },
+  "LEGN": {
+   "bear": [
+    "CARTITUDE-4 had more early deaths on Carvykti",
+    "Bispecifics (GPRC5D, BCMA) and in vivo CAR-T move to earlier lines",
+    "Only 50% of Carvykti economics; manufacturing capacity limits ramp"
+   ],
+   "rebut": [
+    "~$2.6B annualized sales, PFS HR 0.26: best-in-class",
+    "Profitable at ~$3.1B cap with 1L CARTITUDE-5/6 optionality",
+    "Anito-cel competes late-line; Carvykti's 2L+ label is broader"
+   ],
+   "flip": "Carvykti quarterly sales decline as bispecifics take share",
+   "src": [
+    "our data: efficacy, sci_risk, hf_bear"
+   ]
+  },
+  "RIGL": {
+   "bear": [
+    "Competition: Imetelstat (GERN) already approved",
+    "Cap $727M is 7x cash: success is largely priced in",
+    "Risk: Small early dataset"
+   ],
+   "rebut": [
+    "dual IRAK1/4 novel in LR-MDS",
+    "R289 (oral IRAK1/4) in LR-MDS must beat luspatercept/imetelstat (~40% TI)",
+    "Data: R289 dose-escalation: RBC-transfusion-independence 33%, 40%"
+   ],
+   "flip": "Test: R289 RP2D selection by YE2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PRLD": {
+   "bear": [
+    "Competition: Ruxolitinib/fedratinib (approved JAKi)",
+    "Risk: No human data on the new lead"
+   ],
+   "rebut": [
+    "KAT6A degradation is a genuinely novel mechanism in breast cancer with preclinical complete regressions",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: Incyte option decision on PRT12396 (expires Feb 2027, possible 3-month extension)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ANTX": {
+   "bear": [
+    "Competition: Rusfertide (PTGX, near approval) and divesiran (SLN) -- both injectables ahead in PV",
+    "Risk: No PV clinical data"
+   ],
+   "rebut": [
+    "first oral small-molecule showing red-cell-selective hematocrit reduction in PV",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: Epetraborole PV Ph2 Part 1 data released periodically throughout 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ELVN": {
+   "bear": [
+    "Competition: Terns Pharmaceuticals TERN-701 allosteric TKI",
+    "Cap $3.8B is 4x cash: success is largely priced in",
+    "Risk: Must differentiate on tolerability/resistance vs asciminib + generics"
+   ],
+   "rebut": [
+    "61% MMR (80mg QD) in previously-treated CML incl post-asciminib/ponatinib",
+    "Peak $0.45B→$2.5B, 16% odds→35%: validated CML target, Ph3 starting",
+    "Data: Ph1b (n=161): MMR 54% overall / 61% at 80mg QD by W24"
+   ],
+   "flip": "Test: ENABLE-2 Ph3 initiation on track before year-end 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "AAPG": {
+   "bear": [
+    "Competition: Asciminib (Novartis) dominant 2L/3L",
+    "Runway 3.3 quarters on $280M cash: a raise likely comes first",
+    "Risk: US differentiation vs ponatinib/asciminib"
+   ],
+   "rebut": [
+    "91.3% CCyR and 60.9% MMR by cycle 24 in 2L non-T315I CML",
+    "Cap $1.5B; dilution is priced only partly",
+    "Data: China-approved"
+   ],
+   "flip": "Test: US Ph3 progress",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PTGX": {
+   "bear": [
+    "Competition: Injectable IL-23s (Skyrizi/Tremfya), oral TYK2 (Sotyktu), and other oral IL-23 entrants (Avere/AVRX)",
+    "Cap $10.1B is 12x cash: success is largely priced in",
+    "Risk: Royalty is derivative of J&J/Takeda execution"
+   ],
+   "rebut": [
+    "first & only oral IL-23R peptide",
+    "The lead already covers the icotrokinra and rusfertide royalties",
+    "Data: Royalty on partner J&J's ICOTYDE (icotrokinra), approved in PsO Mar 2026: Ph3 ICONIC-LEAD IGA 0/1 65% vs 8%"
+   ],
+   "flip": "Test: PN-881 Ph2b start early Q1 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ADAG": {
+   "bear": [
+    "Competition: Agenus stopped funding its Ph3 BATTMAN in late-line MSS-CRC (Jul 2026), a strategic reallocation to neoadjuvant colon",
+    "Risk: Small n"
+   ],
+   "rebut": [
+    "Fc-enhanced anti-CTLA-4 + anti-PD-1 combo targeting immunologically cold MSS-CRC, historically IO-refractory",
+    "Data: Ph1b/2 (MSS CRC, +anti-PD1): 31% ORR at 20mg/kg (n=26)"
+   ],
+   "flip": "Test: Randomized Ph2 dose-optimization ORR results in MSS CRC (1H 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "XLO": {
+   "bear": [
+    "Competition: NSCLC PD-1xVEGF bispecifics (ivonescimab and fast followers) and other masked IL-2/PD-1 approaches",
+    "Risk: IL-2 has a graveyard of failures (toxicity/efficacy)"
+   ],
+   "rebut": [
+    "40% ORR in pTMB-high MSS-mCRC subgroup (unvalidated biomarker)",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: XTX501 initial Ph1 data in metastatic NSCLC, Q4 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "JAZZ": {
+   "bear": [
+    "Competition: Trastuzumab deruxtecan (T-DXd/Enhertu) expanding in HER2+ GEA 2L+",
+    "Cap $15.7B is 6x cash: success is largely priced in",
+    "Risk: HER2 competition (T-DXd)"
+   ],
+   "rebut": [
+    "HERIZON-GEA-01 mOS 26.4 vs 19.2mo (HR 0.72, p=0.004), +7mo OS gain vs trastuzumab regimen",
+    "Our value already counts today's ~$5B/yr of sales (Xywav, Epidiolex, Rylaze, Zepzelca) at the standard multiple, with ~$5.6B",
+    "Data: HERIZON-GEA-01 final: mOS 27 mo w Ziihera + tislelizumab + chemo, OS HR 0.65, ~40% alive at 3"
+   ],
+   "flip": "Test: ABS-1230 KYRON (KCNT1 epilepsy, non-oncology) data 4Q26",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ZYME": {
+   "bear": [
+    "Competition: T-DXd (AstraZeneca/Daiichi) in HER2+ BTC/GEA",
+    "Cap $1.7B is 5x cash: success is largely priced in",
+    "Risk: Royalty is derivative of Jazz execution"
+   ],
+   "rebut": [
+    "retains 70% of royalties (10-20% Jazz territory, mid-single-19.5% BeOne) plus up to $1.5B milestones on Ph3 OS-positive",
+    "Earns royalties on zanidatamab as it expands in gastric/biliary — plus an early in-house bispecific/ADC pipeline",
+    "Data: Royalty on partner Jazz's Ziihera (approved 1L GEA Aug 2026, + 2L BTC): Ph3 HERIZON-GEA-01 final OS HR"
+   ],
+   "flip": "Test: Roche ZW209 HSR clearance Q4 2026 and $40M on Ph1b start",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "NBP": {
+   "bear": [
+    "Competition: CLDN18.2 is crowded: zolbetuximab (Astellas, approved 1L), CLDN18.2 CAR-T (CARsgen satri-cel), ADCs and other bispecifics",
+    "Risk: Early single-arm"
+   ],
+   "rebut": [
+    "77% ORR (8mg/kg)/73% ORR (12mg/kg) 1L CLDN18.2+/PD-L1+ GEA, broad CLDN18.2 expression range incl",
+    "Data: Ph1b (1L +chemo): ORR 75-77%, mPFS 16.9mo, 82% 6-mo landmark PFS — the strongest early gastric signal here"
+   ],
+   "flip": "Test: Registrational Ph3 start targeted as early as Q4 2026 (company target, not confirmed)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "EXEL": {
+   "bear": [
+    "Competition: Regorafenib, trifluridine/tipiracil + bevacizumab (Lonsurf combo), fruquintinib -- entrenched refractory-mCRC options",
+    "Cap $16.3B is 12x cash: success is largely priced in",
+    "Risk: Modest OS gain"
+   ],
+   "rebut": [
+    "zanzalintinib mOS 10.9 vs 9.4 mo (HR 0.80) beats regorafenib in later-line mCRC, a modest absolute gain",
+    "Profitable cabozantinib franchise",
+    "Data: Ph3 STELLAR-303 (refractory mCRC): ITT mOS 10.9 vs 9.4 mo regorafenib (HR 0.80, met)"
+   ],
+   "flip": "Test: Zanzalintinib mCRC PDUFA Mar 3, 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CRDF": {
+   "bear": [
+    "72% vs 42% ORR rests on n=18 vs 19",
+    "Runway 3 quarters: Ph3 needs financing, dilution at $51M cap",
+    "FOLFOX combo showed no benefit"
+   ],
+   "rebut": [
+    "Randomized; PFS not reached vs 11 mo",
+    "FDA-aligned Ph3; partner or raise is priced at cash-level cap",
+    "No PLK1 rival; RAS-mutant CRC is large"
+   ],
+   "flip": "Ph3 can't be funded, or PFS converges",
+   "src": [
+    "our data: efficacy, runway, diff_detail"
+   ]
+  },
+  "TNGX": {
+   "bear": [
+    "Competition: Crowded MTA-cooperative PRMT5 field: BMS (Mirati BMS-986504), Amgen, AstraZeneca",
+    "Cap $4.2B is 4x cash: success is largely priced in",
+    "Risk: Monotherapy ORR below daraxonrasib"
+   ],
+   "rebut": [
+    "92% ORR + 90% 6mo-PFS in MTAP-del RAS-mut 2/3L PDAC w/ daraxonrasib combo",
+    "The Jun 8, 2026 vopimetostat+daraxonrasib combo readout (92% ORR) is the actual thesis — not the more modest",
+    "Data: Vopimetostat + daraxonrasib, 2L/3L MTAP-del RAS-mut PDAC (n=22): ORR 82% (18/22), 9-mo PFS 88%, DCR 100%"
+   ],
+   "flip": "Test: Registrational Ph3 1L MTAP-del PDAC initiation 1H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "IBRX": {
+   "bear": [
+    "Competition: CG Oncology cretostimogene (75.5% CRR, pre-BLA, Ph3 PIVOT-006 in intermediate-risk) and UroGen ZUSDURI (approved, commercial) both compete",
+    "Runway 4.4 quarters on $334M cash: a raise likely comes first",
+    "Risk: Competitive NMIBC field (cretostimogene, UroGen)"
+   ],
+   "rebut": [
+    "only approved BCG-combo for BCG-unresponsive CIS",
+    "Cap $4.7B; dilution is priced only partly",
+    "Data: ANKTIVA + BCG approved in BCG-unresponsive NMIBC CIS: Ph2/3 QUILT-3.032 CR 62%"
+   ],
+   "flip": "Test: BCG-naive NMIBC sBLA submission (QUILT-2.005) planned Q4 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CGON": {
+   "bear": [
+    "Competition: ANKTIVA already approved same HR BCG-unresponsive CIS indication since Apr 2024, longer observed mDOR (45.4 vs 27.9mo)",
+    "Cap $6.9B is 7x cash: success is largely priced in",
+    "Risk: Manufacturing/administration"
+   ],
+   "rebut": [
+    "75.5% CRR exceeds ANKTIVA's 62%",
+    "Best-in-class durability (75.5% CR, ~28-mo DOR), filed and funded to 2029 — a potential bladder-cancer backbone",
+    "Data: Ph3 PIVOT-006 (IR and HG Ta NMIBC, n=367): RFS HR 0.32 (68% lower recurrence risk, p<0.0001) vs surveillance"
+   ],
+   "flip": "Test: PIVOT-006 SUO late-breaker Dec 2 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "TYRA": {
+   "bear": [
+    "Competition: Janssen erdafitinib (approved pan-FGFR, mUC) is the incumbent FGFR-class comparator",
+    "Risk: Small n"
+   ],
+   "rebut": [
+    "first FGFR3-selective inhibitor vs erdafitinib's class toxicity",
+    "Data: SURF302 (NMIBC, Ph2, initial data): 60 mg QD ORR 79% (11/14), best CR 64%"
+   ],
+   "flip": "Test: 2027: BEACH301 achondroplasia initial Ph2 data",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "URGN": {
+   "bear": [
+    "Competition: CGON cretostimogene and TYRA dabogratinib target adjacent NMIBC populations but unapproved",
+    "Runway 2.9 quarters on $90M cash: a raise likely comes first",
+    "Risk: Commercial execution"
+   ],
+   "rebut": [
+    "first and only approved agent for recurrent LG-IR-NMIBC",
+    "Cap $1.5B; dilution is priced only partly",
+    "Data: UGN-103 Ph3 UTOPIA: 77.8% 3-mo CRR, 94.5% 6-mo DOR"
+   ],
+   "flip": "Test: UGN-103 NDA PDUFA date June 14, 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "AKTS": {
+   "bear": [
+    "$493M cash = 58% of cap; downside cushioned",
+    "Ac-225 radioligands have strong precedent (Pluvicto class)",
+    "Q1 2027 preliminary data could re-rate"
+   ],
+   "rebut": [
+    "Zero efficacy data; EV owns Nectin-4 at ~52% ORR",
+    "1.5+ years behind with Ac-225 supply and safety risks",
+    "$849M cap for a Ph1 asset"
+   ],
+   "flip": "Preliminary ORR above 40% with tolerable marrow toxicity",
+   "src": [
+    "our data: efficacy, threat"
+   ],
+   "side": "against our short"
+  },
+  "RLMD": {
+   "bear": [
+    "CR data from n=14-51; durability on small numbers",
+    "CGON cretostimogene BLA by Mar 2027 and ANKTIVA approved — ~2 years ahead",
+    "US IND still pending; ex-US data only"
+   ],
+   "rebut": [
+    "96% anytime CR in BCG-unresponsive vs ANKTIVA 62% / cretostimogene 46%",
+    "Intravesical depot of generic chemo: simple and cheap to make",
+    "$202M cash ≈ 62% of cap"
+   ],
+   "flip": "US IND delay or durability falls below 60% at 12 months",
+   "src": [
+    "our data: efficacy, benchmark, threat"
+   ]
+  },
+  "RCUS": {
+   "bear": [
+    "Cross-trial vs belzutifan; Merck's LITESPARK-011 has randomized 2L data",
+    "Runway 6.8 quarters; Ph3 spend may need dilution",
+    "PRISM-1 (quemliclustat) discontinued for futility"
+   ],
+   "rebut": [
+    "mPFS 15-18 mo vs belzutifan ~5.6; ORR 45% vs 22%",
+    "$694M cash; PEAK-1 Ph3 vs cabozantinib running",
+    "HIF-2α class validated; best-in-class profile supports $3B peak"
+   ],
+   "flip": "PEAK-1 fails to beat cabozantinib",
+   "src": [
+    "our data: efficacy, benchmark, threat"
+   ]
+  },
+  "XNCR": {
+   "bear": [
+    "Competition: Merck belzutifan+lenvatinib already posted ORR 52.6% (randomized, larger n) in a comparable post-IO line, ~2yr ahead of XmAb819's",
+    "Cap $2.8B is 5x cash: success is largely priced in",
+    "Risk: Modest RCC efficacy"
+   ],
+   "rebut": [
+    "ENPP3 novel target with 25% ORR early signal",
+    "Added XmAb942 (TL1A, a crowded target) and the royalty stream (check whether part has been sold)",
+    "Data: ESMO 2026 XmAb819 ccRCC IV: confirmed ORR 45.5% (n=11) at 400 mcg/kg, 44% (n=25) at 200, 30%"
+   ],
+   "flip": "Test: XmAb819 SC data + FDA engagement 1H27",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "TLX": {
+   "bear": [
+    "Competition: Novartis Pluvicto (approved, ~$2B+ sales) is 4+ years ahead commercially",
+    "Cap $2.8B is 11x cash: success is largely priced in",
+    "Risk: No pivotal efficacy yet"
+   ],
+   "rebut": [
+    "hepatic (not renal) clearance confirmed by Part 1 dosimetry, differentiating from Pluvicto's renal/salivary toxicity",
+    "Two approved PSMA-PET imaging products (Illuccix + Gozellix) fund a broader late-stage therapeutics pipeline than previously reflected",
+    "Data: Illuccix/Gozellix approved for PSMA-PET imaging"
+   ],
+   "flip": "Test: Dec 1 2026 Telix shareholder vote on $1.65B ITM acquisition (close by YE2026)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ORIC": {
+   "bear": [
+    "Risk: Very early (small n, short follow-up)"
+   ],
+   "rebut": [
+    "Data: Ph1b 400 mg QD + darolutamide: post-abiraterone landmark rPFS 59% at 8, 9 and 10 mo"
+   ],
+   "flip": "Test: 2H 2026 company program update",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "JANX": {
+   "bear": [
+    "Competition: Prior PSMA×CD3 BiTEs (AMG-160/acapatamab) failed on cytokine-release toxicity",
+    "Risk: CRS management for outpatient use"
+   ],
+   "rebut": [
+    "TRACTr masking distinguishes from prior failed PSMA×CD3 BiTEs (AMG-160)",
+    "Data: Ph1a JANX007/1b (n=109): confirmed/unconfirmed PR in 30% (8/27) RECIST-evaluable, rPFS 7.9-8.9mo"
+   ],
+   "flip": "Test: Additional JANX007 Ph1b data at a medical congress, 1H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "RLAY": {
+   "bear": [
+    "Competition: AstraZeneca capivasertib (approved, direct Ph3 comparator)",
+    "Cap $4.3B is 5x cash: success is largely priced in",
+    "Risk: Cross-trial comparison"
+   ],
+   "rebut": [
+    "First allosteric mutant-selective PI3Kα inhibitor",
+    "Mutant-selective PI3Kα with BTD, a Pfizer partnership for a frontline triplet, AND a separate non-cancer shot on goal",
+    "Data: Triplet w Pfizer's atirmociclib selected as go-forward frontline regimen (44% ORR in 3L, approaching frontline SoC)"
+   ],
+   "flip": "Test: ASH Dec 14 2026: ReInspire data in PIK3CA vascular anomalies (non-breast)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ALXO": {
+   "bear": [
+    "Risk: CD47 class has disappointed broadly"
+   ],
+   "rebut": [
+    "Data: ASPEN-06 final Ph2 (HER2+ gastric, CD47-high + retained HER2+ subgroup, n=43): 65.0% ORR vs 26.1% control, DOR 3x"
+   ],
+   "flip": "Test: ASPEN-09-Breast Ph2 topline (~120 pts) 2H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "OKUR": {
+   "bear": [
+    "Competition: Competes w/ RLAY zovegalisib (Ph3, BTD), approved inavolisib/alpelisib/gedatolisib — IND still 1+yr out vs multiple approved/Ph3 rivals",
+    "Risk: Deprioritized its clinical lead"
+   ],
+   "rebut": [
+    "competes w/ RLAY zovegalisib (Ph3, BTD), approved inavolisib/alpelisib/gedatolisib",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: OKI-345 IND filing (H1 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ACRV": {
+   "bear": [
+    "Runway 4.9 quarters on $78M cash: a raise likely comes first",
+    "Risk: Biomarker selection must hold prospectively"
+   ],
+   "rebut": [
+    "Cap $16M; cash covers most of it",
+    "Data: Dec 9: ACR-368 all-comer arms missed interim bar"
+   ],
+   "flip": "Test: ACR-2316 dose-expansion data and Ph2 registrational path decision (mid-2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CORT": {
+   "bear": [
+    "Competition: ADCs (mirvetuximab soravtansine in FRa+ PROC) compete for same later-line slot",
+    "Cap $9.5B is 14x cash: success is largely priced in",
+    "Risk: Ovarian commercial launch"
+   ],
+   "rebut": [
+    "first GR antagonist to show OS benefit in PROC without biomarker selection",
+    "The lead is Lifyorli (relacorilant, approved in platinum-resistant ovarian cancer)",
+    "Data: Ph3 ROSELLA (PROC): mOS 16.0 vs 11.9mo (HR 0.65, p=0.0004)"
+   ],
+   "flip": "Test: Relacorilant Cushing's NDA PDUFA Dec 17 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "VSTM": {
+   "bear": [
+    "Competition: RevMed daraxonrasib/zoldonrasib and other G12D inhibitors set the PDAC bar",
+    "Runway 5.1 quarters on $173M cash: a raise likely comes first",
+    "Risk: LGSOC is a small market"
+   ],
+   "rebut": [
+    "only approved targeted therapy in KRAS-mutant LGSOC, mDOR 31.1mo at 2yr follow-up",
+    "Cap $1.3B; dilution is priced only partly",
+    "Data: VS-7375: 900 mg PDAC 2L+ confirmed ORR 41% (9/22, 2 CR), DCR 86%, 6-mo PFS 67%"
+   ],
+   "flip": "Test: TARGET-D 301 1L PDAC Ph3 start by YE2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MGNX": {
+   "bear": [
+    "Competition: Daiichi Sankyo/AstraZeneca ifinatamab deruxtecan (B7-H3 ADC), already in Ph2/3 with reported efficacy data, ~2yr ahead of MGC026 on",
+    "Risk: No human efficacy yet"
+   ],
+   "rebut": [
+    "differentiated linker-payload targets lower ILD risk vs comparator B7-H3 ADCs, but no human efficacy data yet disclosed",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: MGC026 SCCHN cohort updated data (mid-2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CGEN": {
+   "bear": [
+    "Competition: AstraZeneca rilvegostomig (PD-1xTIGIT bispecific with a Compugen-derived TIGIT arm",
+    "Risk: Novel checkpoint (PVRIG) unproven"
+   ],
+   "rebut": [
+    "first-in-class PVRIG target with no biomarker restriction (unlike PARP inhibitors requiring HRD+/BRCA-mut), but no new efficacy data since",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: MAIA-ovarian randomized maintenance results by end of Q1 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "GNLX": {
+   "bear": [
+    "Competition: Mirvetuximab (AbbVie) dominant in FRα+ PRROC",
+    "Runway 1.7 quarters on $10M cash: a raise likely comes first",
+    "Risk: Oncolytic-virus efficacy historically inconsistent"
+   ],
+   "rebut": [
+    "IP delivery limits systemic tox",
+    "Cap $95M; dilution is priced only partly",
+    "Data: Early signals across tumors (SCLC ORR 33%, small)"
+   ],
+   "flip": "Test: Ph3 OnPrime/GOG-3076 topline",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ANIX": {
+   "bear": [
+    "Cap $81M is 6x cash: success is largely priced in",
+    "Risk: No confirmed responses"
+   ],
+   "rebut": [
+    "A promotional micro-cap with an intriguing ovarian-CAR-T survival signal (no confirmed responses) + a TNBC vaccine",
+    "Data: Lira-cel (ovarian FSHR CAR-T, Ph1): positive survival observations reported Jun 2026 (no confirmed RECIST responses yet, 14 pts"
+   ],
+   "flip": "Test: Further lira-cel dose-cohort updates",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PMVP": {
+   "bear": [
+    "Y220C is ~1% of tumors: narrow market, $120M peak",
+    "Single-arm ovarian; accelerated approval needs confirmatory trial",
+    "Runway 6 quarters"
+   ],
+   "rebut": [
+    "ORR 46% vs chemo 10-15% in platinum-resistant ovarian",
+    "Cap $92M < $108M cash: market pays nothing for the asset",
+    "First-in-class with 3+ years' lead"
+   ],
+   "flip": "FDA rejects single-arm accelerated approval path",
+   "src": [
+    "our data: efficacy, sci_risk"
+   ]
+  },
+  "FTH": {
+   "bear": [
+    "Competition: Alkermes/other PI3K-mTOR combos in solid tumors preclinical/Ph1",
+    "Risk: Small Ph1b"
+   ],
+   "rebut": [
+    "multi-node PI3K/AKT/mTOR combo differentiated from single-node inhibitors, but class has history of tolerability-limited efficacy in endometrial cancer",
+    "Data: Ph2 PIK-201 (n=42 treated, 36 evaluable): confirmed ORR 33% (12/36), 44% in PIK3CA-mutant"
+   ],
+   "flip": "Test: Regulatory feedback on registrational Ph3 design for PIKTOR (timing not guided)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "BCAX": {
+   "bear": [
+    "Competition: Pembrolizumab monotherapy is SoC (ORR 19%)",
+    "Risk: Single-arm"
+   ],
+   "rebut": [
+    "Breakthrough Therapy Designation",
+    "Data: EGFR×TGF-β bispectific roughly doubling 1L HNSCC responses vs pembro (cORR 48-54%, CR 26%, mOS 21.3mo)"
+   ],
+   "flip": "Test: FORTIFI-HN01 interim analysis topline, mid-2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PYXS": {
+   "bear": [
+    "36% cORR at the capped dose; mPFS 6.2 mo is modest",
+    "Corbus CRB-701 is ahead on regulatory path with similar efficacy",
+    "Cash $57M, runway 2.9 quarters — raise is near certain"
+   ],
+   "rebut": [
+    "Earlier cuts 46% mono / 71% +pembro",
+    "We're short: the raise and competition are our case",
+    "Novel EDB-FN target safety at scale unproven"
+   ],
+   "flip": "Registrational path agreed plus non-dilutive partnership",
+   "src": [
+    "our data: efficacy, threat, runway"
+   ],
+   "side": "against our short"
+  },
+  "CRBP": {
+   "bear": [
+    "Small Ph1 cohorts; EV (Astellas/Pfizer) in HNSCC trials, 2+ years ahead",
+    "Runway 4.6 quarters: registrational trials need capital",
+    "Nectin-4 ADC class has known skin/neuropathy toxicity"
+   ],
+   "rebut": [
+    "42.9% cORR 2L OPSCC, 34% cervical, <3% discontinuation",
+    "FDA agreed registrational designs for both indications",
+    "Cap $59M < $115M cash"
+   ],
+   "flip": "Registrational data below 30% ORR or dilutive raise at lows",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "PDSB": {
+   "bear": [
+    "Competition: Pembrolizumab monotherapy is SoC",
+    "Runway 3.6 quarters on $15M cash: a raise likely comes first",
+    "Risk: Very small n"
+   ],
+   "rebut": [
+    "unique T-cell priming in HPV+ HNSCC",
+    "Cap $44M; dilution is priced only partly",
+    "Data: Pivoted Aug 2026 to MSS CRC: Ph2 71% ORR at 6mo, 80% 24-mo survival (small NCI study)"
+   ],
+   "flip": "Test: PDS0301 registrational Ph3 protocol submission to FDA (undated",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SMMT": {
+   "bear": [
+    "Competition: Pumitamig — early 1L NSCLC data seen by ASCO 2026 analysts as comparable to ivonescimab",
+    "Runway 4.5 quarters on $2.6B cash: a raise likely comes first",
+    "Risk: China data must replicate in a US/global Ph3 (HARMONi-2 US was less clear)"
+   ],
+   "rebut": [
+    "first-in-class PD-1×VEGF bispecific",
+    "Cap $20.9B; dilution is priced only partly",
+    "Data: HARMONi (2L+ EGFRm NSCLC, n=438): mPFS 6.8 vs 4.4mo (HR 0.52)"
+   ],
+   "flip": "Test: Post-CRL path for ivonescimab BLA",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CGEM": {
+   "bear": [
+    "SLE: 71% hSLEDAI ≥4 drop, 5/14 DORIS remission without CAR-T conditioning",
+    "Subcutaneous T-cell engager scales better than autologous CAR-T",
+    "$314M cash = 52% of cap"
+   ],
+   "rebut": [
+    "Open-label, n=29, short follow-up",
+    "CAR-T sets the bar: drug-free remission in all Erlangen SLE patients",
+    "Crowded CD19 engager race (Amgen, others)"
+   ],
+   "flip": "Durable DORIS remission rates above 50% at 6 months",
+   "src": [
+    "our data: efficacy, benchmark"
+   ],
+   "side": "against our short"
+  },
+  "BBOT": {
+   "bear": [
+    "Nov 30 data on other RAS programs read as mediocre (−30%)",
+    "Sotorasib, adagrasib approved; divarasib/olomorasib more mature",
+    "Ph1 n=41; ORR durability unproven"
+   ],
+   "rebut": [
+    "63% ORR, 100% DCR in G12C-naive, no Grade 3 liver signals",
+    "Cap $123M < $315M cash",
+    "75% ORR with pembro in G12C-experienced is differentiated"
+   ],
+   "flip": "BBO-8520 update shows ORR falling toward 40%",
+   "src": [
+    "our data: efficacy, threat; catalyst review Dec 17"
+   ]
+  },
+  "CBIO": {
+   "bear": [
+    "Competition: Ivonescimab (SMMT): 4+ Ph3 wins but an FDA CRL in Nov 2026 (no significant OS benefit), so not",
+    "Risk: Preclinical"
+   ],
+   "rebut": [
+    "same class as ivonescimab (SMMT, near-approval)",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: CR-001 ASCEND Ph1/2 proof-of-concept data (Q1 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "NVCT": {
+   "bear": [
+    "Competition: Fabhalta (iptacopan, Novartis) approved oral Factor B inhibitor already marketed in US/EU for PNH",
+    "Cap $681M is 5x cash: success is largely priced in",
+    "Risk: Ex-China rights/registration"
+   ],
+   "rebut": [
+    "first oral once-daily Factor B inhibitor approved anywhere",
+    "An oral PNH drug that crushed eculizumab head-to-head (60% vs 8%) — the question is securing/monetizing ex-China rights",
+    "Data: Ph3 head-to-head vs eculizumab (China, complement-inhibitor-naive PNH): ciprocopan achieved Hb≥12g/dL in 59.5% vs 8.3% (eculizumab)"
+   ],
+   "flip": "Test: FDA update on NXP100 US PNH path and US IND by YE2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "STRO": {
+   "bear": [
+    "Competition: Tisotumab vedotin (TF-ADC, Seagen/Pfizer) approved in cervical cancer and investigating HNSCC/other",
+    "Risk: No human data"
+   ],
+   "rebut": [
+    "DAR8 Topo1 payload vs tisotumab DAR4-MMAE",
+    "Data: Ph1 STRIVE-01 dose escalation (n=49 heavily pretreated): confirmed and ongoing unconfirmed partial responses across three tumor types"
+   ],
+   "flip": "Test: STRO-004 STRIVE-01 next data update (1H 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "FHTX": {
+   "bear": [
+    "Competition: FLJ-1910 (Blueprint) SMARCA2 inhibitor",
+    "Risk: No human data"
+   ],
+   "rebut": [
+    "SMARCA2-selective, spares SMARCA4",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: EP300 degrader IND filing, targeted 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "WHWK": {
+   "bear": [
+    "Competition: Cofetuzumab pelidotin (AbbVie/Seagen) PTK7-ADC discontinued",
+    "Risk: PTK7 ADCs have failed before"
+   ],
+   "rebut": [
+    "PTK7 broadly expressed but predecessor cofetuzumab pelidotin (AbbVie/Seagen) discontinued",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: HWK-007 Ph1 initial data, 1H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "BDTX": {
+   "bear": [
+    "Competition: ArriVent firmonertinib (ahead: 16mo mPFS, pivotal), BlossomHill BH-30643 (wild-type-sparing), amivantamab/Rybrevant, Tagrisso",
+    "Risk: Tolerability at efficacious dose"
+   ],
+   "rebut": [
+    "60% ORR / 86% CNS ORR covers >50 non-classical EGFR mutations current drugs miss, and the 150mg dose",
+    "Data: Ph2 1L EGFR non-classical NSCLC (n=43): ORR 60%, mPFS 15.0 mo"
+   ],
+   "flip": "Test: Potential Ph3 start Q2 2027 after Cohort 4 (150mg) safety data submitted to FDA",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MAIA": {
+   "bear": [
+    "Competition: Docetaxel, ramucirumab+docetaxel, plinabulin+docetaxel in 3L+ NSCLC",
+    "Runway 3.5 quarters on $21M cash: a raise likely comes first",
+    "Risk: Novel telomere-targeting mechanism unproven in Ph3"
+   ],
+   "rebut": [
+    "first-in-class telomere-targeting mechanism",
+    "Cap $65M; dilution is priced only partly",
+    "Data: THIO-101 Part C interim: disease control rate 88% (38/43 pts scanned) as of Oct 1 2026 in 3L"
+   ],
+   "flip": "Test: THIO-104 Ph3 interim survival analysis, 2027 (month not guided)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ZLAB": {
+   "bear": [
+    "Competition: Tarlatamab (Amgen, approved 2L+ SCLC, ORR~40%) — now a collaboration partner not pure competitor",
+    "Cap $2.7B is 5x cash: success is largely priced in",
+    "Risk: DLL3-ADC competition (tarlatamab entrenched)"
+   ],
+   "rebut": [
+    "CNS ORR 62.5% (10/16, 1.6mg/kg) in brain-met SCLC pts, incl",
+    "A diversified China biopharma",
+    "Data: 1L Ph1 ES-SCLC, zoci 1.6 mg/kg + atezolizumab: confirmed ORR 81.8%, est"
+   ],
+   "flip": "Test: Global 1L ES-SCLC Ph3 start by YE2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PBYI": {
+   "bear": [
+    "Competition: NERLYNX faces eventual generic erosion",
+    "Risk: Weak SCLC efficacy"
+   ],
+   "rebut": [
+    "Low for the growth story — NERLYNX is a mature, profitable, but slow-growth product in a competitive HER2+",
+    "Data: NERLYNX approved in early and metastatic HER2+ BC: Ph3 ExteNET 5-yr iDFS 90.2% vs 87.7% pbo (HR 0.73)"
+   ],
+   "flip": "Test: Updated ALISCA-Breast1 alisertib data at SABCS (Dec 8-11 2026)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MOLN": {
+   "bear": [
+    "Competition: Tarlatamab (Amgen, approved) and zoci (Zai Lab, Ph3) both ahead in DLL3 with efficacy data",
+    "Runway 4.8 quarters on $69M cash: a raise likely comes first",
+    "Risk: No efficacy data"
+   ],
+   "rebut": [
+    "no efficacy data yet",
+    "Cap $100M; cash covers most of it",
+    "Data: Ph1/2a dose level 1: no dose-limiting events, all AEs grade 1-2 and transient"
+   ],
+   "flip": "Test: MP0712 initial safety data at NACLC, Dec 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "IMCR": {
+   "bear": [
+    "Competition: Uveal melanoma: small ceiling, reached",
+    "Risk: Brenetafusp must show benefit beyond uveal"
+   ],
+   "rebut": [
+    "brenetafusp mOS 14.3mo, 87% 6-mo OS, DCR 52% in heavily pretreated post-ICI melanoma",
+    "Data: KIMMTRAK approved in HLA-A*02:01+ met"
+   ],
+   "flip": "Test: TEBE-AM Ph3 (2L+ cutaneous melanoma) topline OS expected Q2 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "IOVA": {
+   "bear": [
+    "Competition: Amtagvi is HLA-UNRESTRICTED (all-comers) AND has proven DURABILITY — 5-yr OS 20%, mDOR 36.5mo — its \"cure tail.\"",
+    "Cap $2.9B is 8x cash: success is largely priced in",
+    "Risk: Manufacturing/authorized-treatment-center capacity limits the ramp"
+   ],
+   "rebut": [
+    "first FDA-approved TIL therapy for solid tumor",
+    "First approved solid-tumor cell therapy (TIL) for melanoma — powerful but a complex, slow-to-scale launch",
+    "Data: Ph2 TILVANCE-301 frontline cohort (n=24): 62.5% confirmed ORR, 29.2% CR"
+   ],
+   "flip": "Test: UK MHRA and Swissmedic Amtagvi approval decisions potentially 1Q27",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "REPL": {
+   "bear": [
+    "Competition: Lifileucel (Iovance) approved since 2024 with real-world uptake",
+    "Runway 5.0 quarters on $308M cash: a raise likely comes first",
+    "Risk: The regulatory back-and-forth (2 rejections, a 10-3 rather than unanimous adcomm vote) suggests the FDA itself was not"
+   ],
+   "rebut": [
+    "IGNYTE ORR ~33% (RP1+nivo) in post-ICI melanoma vs SoC ORR 5-10% in this line",
+    "Cap $2.6B; dilution is priced only partly",
+    "Data: IGNYTE (n=140, 91 efficacy-evaluable): 24.2% ORR, mDOR 14.1mo (+nivolumab)"
+   ],
+   "flip": "Test: First Tudriqev product revenue (fiscal Q3, quarter ending Dec 2026)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "HURA": {
+   "bear": [
+    "Competition: Avelumab/pembrolizumab (both approved 1L MCC) — IFx-2.0 must show incremental benefit added to pembro backbone in ~3,000 US",
+    "Runway 0.3 quarters on $2M cash: a raise likely comes first",
+    "Risk: No efficacy data"
+   ],
+   "rebut": [
+    "intratumoral innate-immune activator added to pembro backbone in small MCC market",
+    "Cap $85M; dilution is priced only partly",
+    "Data: Ph3 accelerated-approval trial (+Keytruda, 1L MCC) enrolling under an FDA Special Protocol Assessment agreement"
+   ],
+   "flip": "Test: Preliminary front-line IFx-2.0 MCC data 1H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "NTHI": {
+   "bear": [
+    "Competition: TTFields (Optune) approved",
+    "Runway 1.3 quarters on $6M cash: a raise likely comes first",
+    "Risk: Small single-arm"
+   ],
+   "rebut": [
+    "24% radiographic response/44% PFS-6 in n=25 is modest vs available options",
+    "Cap $89M; dilution is priced only partly",
+    "Data: Ph2a (n=24, recurrent IDH1-mutant high-grade glioma, self-administered at home): 6-mo PFS 48.9% vs 20% prespecified historical benchmark (p=0.0047)"
+   ],
+   "flip": "Test: NEO100 Type B end-of-phase FDA meeting (accelerated approval path, Ph3)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "KZIA": {
+   "bear": [
+    "Competition: GBM: temozolomide+RT SoC, prior PI3K-GBM failures, none approved",
+    "Runway 4.5 quarters on $40M cash: a raise likely comes first",
+    "Risk: GBM primary missed"
+   ],
+   "rebut": [
+    "GBM-AGILE primary endpoint missed, weakening lead indication",
+    "Cap $72M; cash covers most of it",
+    "Data: Ph1b TNBC: 5 of 6 evaluable Stage IV pts had objective response (1 CR, 4 PR"
+   ],
+   "flip": "Test: SABCS Dec 2026 paxalisib posters",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "IDYA": {
+   "bear": [
+    "Competition: KIMMTRAK (HLA-A*02:01+, ~40% of mUM) non-overlapping",
+    "Risk: Uveal melanoma is a small market"
+   ],
+   "rebut": [
+    "HR 0.42 (p<0.0001), ORR 37.1% vs 5.8% (>6x), 5 CRs vs 0 in 1L HLA-A*02:01-negative mUM",
+    "Data: OptimUM-02 (1L HLA-A*02:01-negative mUM, n=313): mPFS 6.9 vs 3.1mo (HR 0.42, p<0.0001), ORR 37.1% vs 5.8% (5 CRs)"
+   ],
+   "flip": "Test: FDA acceptance and PDUFA date for darovasertib+crizotinib NDA (submitted Q3 2026, RTOR)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "AURA": {
+   "bear": [
+    "Competition: Radiation (brachytherapy, proton beam) SoC causes severe vision loss",
+    "Risk: Small Ph2"
+   ],
+   "rebut": [
+    "first potential 1L vision-sparing treatment for early choroidal melanoma",
+    "Data: Ph2: 80% tumor control + 90% visual acuity preservation at 12mo (therapeutic dose)"
+   ],
+   "flip": "Test: CoMpass Ph3 topline (15-month primary endpoint) 2H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ERAS": {
+   "bear": [
+    "Competition: RevMed daraxonrasib (randomized Ph3 RASolute data), zoldonrasib",
+    "Cap $6.3B is 7x cash: success is largely priced in",
+    "Risk: Very early clinical (small n)"
+   ],
+   "rebut": [
+    "pan-RAS molecular glue covering G12X (C/D/V/R) vs G12C-only sotorasib/adagrasib",
+    "A pan-RAS glue with real early efficacy data now in hand (up to 75% ORR in NSCLC",
+    "Data: Ph1 AURORAS-1, unconfirmed ORR: 2L+ NSCLC 62% (n=37)"
+   ],
+   "flip": "Test: ERAS-0015 AURORAS-1 oral at ENA Nov 20 (12:30 CET)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ANL": {
+   "bear": [
+    "Competition: RevMed daraxonrasib (randomized Ph3 data)",
+    "Risk: No clinical data"
+   ],
+   "rebut": [
+    "pan-RAS(ON) design covers broad mutation spectrum with preclinical potency in PDAC/NSCLC/CRC models, but this is preclinical-to-early-clinical translation",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: AN9025 initial Ph1a QD dose-escalation data (possible QW early look) 1H27",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "IMNM": {
+   "bear": [
+    "Competition: Nirogacestat (Ogsiveo, SpringWorks) — FDA-approved since Nov 2023, BID dosing, established adoption/payer coverage",
+    "Risk: 2nd to market vs nirogacestat"
+   ],
+   "rebut": [
+    "RINGSIDE HR=0.16 (84% risk reduction), ORR 56% vs 9% is largest desmoid trial to date, beats nirogacestat's ~41%",
+    "Data: Ph3 RINGSIDE (n=156): 84% reduction in risk of progression/death (HR 0.16, p<0.001), 56% ORR vs 9% pbo"
+   ],
+   "flip": "Test: Varegacestat desmoid PDUFA (Apr 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "INBX": {
+   "bear": [
+    "Competition: Off-label pazopanib/chemo — inferior efficacy but no regulatory competitor within ~3yrs",
+    "Runway 5.8 quarters on $200M cash: a raise likely comes first",
+    "Risk: DR5-agonist class has a spotty history"
+   ],
+   "rebut": [
+    "first/only systemic tx for conventional chondrosarcoma (~3,000 US cases/yr), no approved competitor",
+    "Cap $1.2B; dilution is priced only partly",
+    "Data: Ph2 ChonDRAgon registrational (n=206, chondrosarcoma): met primary PFS endpoint (significant benefit across all subgroups incl"
+   ],
+   "flip": "Test: Ozekibart BLA PDUFA decision (April 14, 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "FENC": {
+   "bear": [
+    "Cap $594M is 12x cash: success is largely priced in",
+    "Risk: Small niche"
+   ],
+   "rebut": [
+    "The first approved drug protecting children's hearing during chemo — real but small revenue vs the valuation",
+    "Data: PEDMARK approved to prevent cisplatin hearing loss in children: Ph3 SIOPEL-6 hearing loss 33% vs 63% cisplatin alone"
+   ],
+   "flip": "Test: Q4 2026 PEDMARK sales ramp (AYA growth)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PBLS": {
+   "bear": [
+    "Competition: Sarcoma-focused Wnt/beta-catenin programs in preclinical/Ph1 industry-wide",
+    "Risk: Early"
+   ],
+   "rebut": [
+    "first direct β-catenin:TCF inhibitor via Helicon stabilized-peptide platform",
+    "Data: Ph1/2 desmoid: ORR 72.2% (13/18) at the 32-wk landmark at >=450 mg"
+   ],
+   "flip": "Test: PEDESTAL randomized Ph3 registrational start 1H 2027 (topline 2029)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MIST": {
+   "bear": [
+    "CARDAMYST ~$1M/qtr net revenue after a year of launch",
+    "Pill-in-pocket propafenone is free and entrenched",
+    "Q3 net loss $25.8M vs $145M cash: ~6 quarters"
+   ],
+   "rebut": [
+    "+73% QoQ, ~1,600 prescribers, two-thirds of commercial lives covered",
+    "Only approved at-home PSVT therapy",
+    "Cap $51M vs $145M cash"
+   ],
+   "flip": "Q4 scripts flat or coverage stalls",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "KARD": {
+   "bear": [
+    "Competition: Cytokinetics' aficamten (myosin inhibitor) advancing in HCM, adjacent MOA class but not direct DCM competitor",
+    "Risk: Prior myosin activators (omecamtiv) had a mixed HF record"
+   ],
+   "rebut": [
+    "only myosin activator (vs",
+    "Data: Ph2a danicamtiv (open-label, baseline-controlled, n=41, ~2 wks/period, no pbo): LVEF +8.8 pts MYH7, +5.9 TTN, +4.4 other (n.s.)"
+   ],
+   "flip": "Test: KINSHIP-DCM Ph2b topline 2Q 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "BBIO": {
+   "bear": [
+    "Competition: Tafamidis (Pfizer) — dominant first-mover share, physician entrenchment",
+    "Cap $17.8B is 12x cash: success is largely priced in",
+    "Risk: ATTR-CM competition (tafamidis, vutrisiran, silencers)"
+   ],
+   "rebut": [
+    "near-complete (≥90%) TTR stabilization vs tafamidis ~80%, 44.7% all-cause mortality reduction vs tafamidis's 29.7% (cross-trial, not head-to-head)",
+    "Added infigratinib (PROPEL 3 met its primary endpoint, +1.74 cm/yr vs placebo, published in NEJM",
+    "Data: Attruby (acoramidis) approved for ATTR-CM: Ph3 ATTRibute-CM win ratio 1.8"
+   ],
+   "flip": "Test: BBP-418 LGMD2I/R9 FDA decision (PDUFA 11/27/26)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CYTK": {
+   "bear": [
+    "Competition: Mavacamten (BMS) — approved, entrenched REMS/formulary in oHCM",
+    "Cap $7.1B is 4x cash: success is largely priced in",
+    "Risk: Myosin-inhibitor LVEF-drop class effect"
+   ],
+   "rebut": [
+    "reversible myosin inhibition (faster washout vs mavacamten) is first drug with significant nHCM benefit, zero approved rivals there",
+    "Added omecamtiv (a second Ph3 after an earlier CRL) and ulacamten (early)",
+    "Data: MAPLE-HCM (oHCM, vs metoprolol): met pVO2 at W24, 5 of 6 secondaries significant"
+   ],
+   "flip": "Test: nHCM sNDA submission (ACACIA-HCM) Q4 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "RNA": {
+   "bear": [
+    "Risk: No efficacy data"
+   ],
+   "rebut": [
+    "Data: Preclinical (mouse models): marked PRKAG2 mRNA/protein reduction in heart"
+   ],
+   "flip": "Test: ATR-1072 Corventis Ph1/2 initial proof-of-concept data 2H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "TNYA": {
+   "bear": [
+    "Competition: Mavacamten/aficamten — entrenched pharmacological SoC",
+    "Risk: Small n"
+   ],
+   "rebut": [
+    "gene therapy targets MYBPC3-HCM root cause (~20-30% of HCM)",
+    "Data: Ph1b MyPEAK-1/2 (n=6 evaluable): improvements in echocardiographic hypertrophy measures + symptom burden across both dose cohorts"
+   ],
+   "flip": "Test: MyPEAK-1 Cohort 2 1-yr and Cohort 1 2-yr data plus pivotal plan update by",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "LGVN": {
+   "bear": [
+    "Competition: Endpoint rejection compound risk — even +RVEF in Aug'26 may be regulatory-irrelevant post FDA's May'26 rejection",
+    "Runway 1.7 quarters on $7M cash: a raise likely comes first",
+    "Risk: MSC efficacy broadly unproven"
+   ],
+   "rebut": [
+    "RMAT intact, MACE/mortality data collected, but FDA rejected RVEF primary May'26, removing agreed path",
+    "Cap $45M; dilution is priced only partly",
+    "Data: ELPIS Ph2b II (n=40 infants) missed primary RVEF endpoint at M12 (-0.7 pts, p=0.8336)"
+   ],
+   "flip": "Test: FDA meeting on HLHS path (requested, unscheduled) / strategic review outcome",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "DMAC": {
+   "bear": [
+    "~90% historical failure in stroke-recovery Ph3",
+    "Interim may expand to 728 pts: more time, more cash",
+    "Cash $35M, 4 quarters runway"
+   ],
+   "rebut": [
+    "We're short: unread pivotal at $475M cap",
+    "Recombinant KLK1 mechanism has no positive Western RCT",
+    "Raise likely before readout"
+   ],
+   "flip": "ReMEDy2 interim shows mRS shift with no resize",
+   "src": [
+    "our data: efficacy, threat, runway"
+   ],
+   "side": "against our short"
+  },
+  "LQDA": {
+   "bear": [
+    "Competition: Tyvaso DPI (United Therapeutics) — first-mover dry-powder incumbent w/ entrenched reimbursement",
+    "Cap $5.9B is 15x cash: success is largely priced in",
+    "Risk: '327 infringement finding could remove PH-ILD from the label or restrict supply"
+   ],
+   "rebut": [
+    "PRINT technology delivers differentiated particle-size consistency vs Tyvaso DPI, and YUTREPIA revenue is scaling fast (+44% QoQ)",
+    "Profitable, fast-growing inhaled-treprostinil (YUTREPIA) taking PAH/PH-ILD share from Tyvaso",
+    "Data: YUTREPIA approved in PAH and PH-ILD via 505(b)(2) on treprostinil's established efficacy"
+   ],
+   "flip": "Test: SPRINT (3x/4x daily dosing) initiation 4Q 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "TENX": {
+   "bear": [
+    "LEVEL Ph3 missed: 6MWD +3.5 m, p=0.63",
+    "Subgroup (<333 m, n=119) salvage rarely survives FDA",
+    "Sotatercept raised the PH bar"
+   ],
+   "rebut": [
+    "Cap $61M vs $114M cash, 26 quarters runway",
+    "Prespecified subgroup +26.3 m supports a focused Ph3",
+    "Oral levosimendan safety known"
+   ],
+   "flip": "FDA rejects subgroup-based registrational path",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "IKT": {
+   "bear": [
+    "Competition: Sotatercept (Winrevair) — approved add-on, superior data, first-mover",
+    "Risk: Imatinib PAH efficacy is real but tolerability killed Gleevec — prodrug must fix that"
+   ],
+   "rebut": [
+    "imatinib IV (IMPRES) showed PVR benefit but poor tolerability",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: IMPROVE-PAH Part A interim safety readout (n=50), 1H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "GOSS": {
+   "bear": [
+    "Competition: Sotatercept (Winrevair) — approved, superior efficacy data already entrenched as PAH add-on SoC",
+    "Runway 1.5 quarters on $51M cash: a raise likely comes first",
+    "Risk: Missed the pre-specified significance threshold — path unclear"
+   ],
+   "rebut": [
+    "inhaled PDGFR/CSF1R/c-KIT inhibition is a differentiated MoA, but pivotal Ph3 missed its prespecified primary endpoint",
+    "Cap $50M; cash covers most of it",
+    "Data: Ph3 PROSERA (n=390, PAH): +13.3m pbo-adj 6MWD W24 (p=0.0320), narrowly missing the pre-specified 0.025 alpha threshold"
+   ],
+   "flip": "Test: FDA decision on NDA filing acceptance (company: 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PVLA": {
+   "bear": [
+    "Competition: Off-label generic sirolimus (~$100/yr) — QTORIN must justify orphan pricing via topical safety edge",
+    "Cap $2.6B is 11x cash: success is largely priced in",
+    "Risk: Rare-disease launch"
+   ],
+   "rebut": [
+    "first topical mTOR inhibitor for microcystic LM, an orphan disease with no approved therapy",
+    "First approved-track therapy for microcystic lymphatic malformations (topical, safer than systemic sirolimus) + a rare-disease platform",
+    "Data: Ph3 SELVA (n=49): mean 2.13-pt IGA improvement (p<0.001)"
+   ],
+   "flip": "Test: QTORIN rapamycin PDUFA Feb 28 2027 (Priority Review)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MANE": {
+   "bear": [
+    "Competition: Off-label generic oral minoxidil (~$15/mo) — widely prescribed, acceptable tolerability",
+    "Cap $5.4B is 7x cash: success is largely priced in",
+    "Risk: Cash-pay market limits pricing"
+   ],
+   "rebut": [
+    "ER minoxidil cuts systemic AEs vs IR, but $15/mo generic oral minoxidil is already widespread",
+    "A once-daily oral (ER minoxidil) with strong Ph3 hair regrowth — first new oral AGA drug in 30",
+    "Data: Study 304 Ph3: at M6 non-vellus hair count +36.4/cm2 (BID) and +28.6/cm2 (QD)"
+   ],
+   "flip": "Test: Female Study 306 topline 1H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ABSI": {
+   "bear": [
+    "+30.6 hairs/cm² placebo-adjusted at 26 wks is near MANE's +36.4 — the short's 'no efficacy' premise is gone",
+    "Half-life ≥65 days: 2-3 doses a course could beat daily pills on convenience",
+    "Endometriosis option and AI platform carry value beyond the alopecia readout"
+   ],
+   "rebut": [
+    "Interim, lowest dose only; higher doses merely 'trend'; safety still blinded",
+    "Convenience must win payers in a cash-pay, genericized alopecia market",
+    "Platform premium already in a $1.8B cap; endometriosis has no human data"
+   ],
+   "flip": "Full 26-week data showing dose response and clean unblinded safety",
+   "src": [
+    "our data: efficacy, val_note, threat"
+   ],
+   "side": "against our short"
+  },
+  "CNXU": {
+   "bear": [
+    "Competition: Established dermal-filler/ECM device makers (Allergan/AbbVie Juvederm-class, Merz, RepliCel-type collagen platforms) already commercial",
+    "Runway 0.5 quarters on $2M cash: a raise likely comes first",
+    "Risk: No data"
+   ],
+   "rebut": [
+    "patented liquid-to-gel ECM platform is novel delivery format, but targets a crowded aesthetics/soft-tissue-filler category via 510(k) (lower bar",
+    "Cap $54M; dilution is priced only partly",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: CXU 510(k) submission",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "KRYS": {
+   "bear": [
+    "Competition: ZEVASKYN (Abeona) — one-time autologous cell sheet, potentially superior durability for large wounds",
+    "Cap $10.5B is 9x cash: success is largely priced in",
+    "Risk: DEB is rare (approaching penetration)"
+   ],
+   "rebut": [
+    "first topical redosable HSV-1 gene therapy approved",
+    "Added the ophthalmic label extension and KB707 (early oncology, low odds)",
+    "Data: VYJUVEK approved for DEB wounds: Ph3 GEM-3 complete wound healing at 6 M67% vs 22% pbo"
+   ],
+   "flip": "Test: KB111 HALITE-1 interim before YE2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "DERM": {
+   "bear": [
+    "Going-concern doubt; cash $22M vs ~$26M term loans",
+    "Oracea entrenched; generics in rosacea",
+    "Total revenue +8% YoY only"
+   ],
+   "rebut": [
+    "Emrosi +84% YoY, beat Oracea head-to-head",
+    "Largest PBM formulary add (Dec 9) expands access",
+    "Cap $94M on ~$76M revenue run-rate"
+   ],
+   "flip": "Covenant breach or dilutive raise below $1",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "FBIO": {
+   "bear": [
+    "Holding-company discount; FBIO's claim on subsidiary royalties diluted",
+    "ZYCUBO royalties immaterial vs cap",
+    "Runway 3.8 quarters"
+   ],
+   "rebut": [
+    "PRV sold for $205M; cap $61M < $152M cash",
+    "Journey Medical revenue + royalties",
+    "Sum-of-parts above price"
+   ],
+   "flip": "Cash burn forces subsidiary sales at discounts",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "INCY": {
+   "bear": [
+    "Competition: AbbVie Rinvoq in vitiligo — stronger placebo-adjusted effect (per analysts) than povo's 12-16pp",
+    "Cap $25.4B is 7x cash: success is largely priced in",
+    "Risk: JAK-class safety labeling"
+   ],
+   "rebut": [
+    "povorcitinib clears HS/vitiligo Ph3 primary endpoints across 3 indications",
+    "First oral for HS (povorcitinib, HiSCR up to 71%) added to Incyte's profitable Jakafi/Opzelura base — the short",
+    "Data: Ph3 STOP-HS1/2 (~1, 200 pts): 54-wk data — up to 71.4% HiSCR50, 57% HiSCR75, 29% HiSCR100 (complete clearance)"
+   ],
+   "flip": "Test: Povorcitinib EU HS decision and PN Ph3 (STOP-PN1/2) Q4 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "VRCA": {
+   "bear": [
+    "Competition: Erivedge/Odomzo (hedgehog inhibitors) — approved systemic BCC options w/ tolerability issues",
+    "Runway 1.6 quarters on $14M cash: a raise likely comes first",
+    "Risk: BCC clearance below surgery"
+   ],
+   "rebut": [
+    "VP-315's 97% ORR/51% complete histologic clearance plus 67% abscopal effect in untreated lesions is a first-in-class immune-mediated signal",
+    "Cap $67M; dilution is priced only partly",
+    "Data: Ph2 VP-315 (BCC): high response rates + abscopal-like effect in untreated lesions (3/14 achieved complete histologic clearance"
+   ],
+   "flip": "Test: VP-315 Gorlin Ph3 design/funding decision undated",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MDWD": {
+   "bear": [
+    "Chronic-wound trials are noisy; VALUE enrollment slipping",
+    "Cash $28M, 3.6 quarters runway",
+    "Surgical/mechanical debridement is cheap and entrenched"
+   ],
+   "rebut": [
+    "DSMB recommended continuing unmodified",
+    "NexoBrid approved precedent for the enzyme",
+    "$500M peak if VLU works"
+   ],
+   "flip": "Enrollment delay pushes data past the cash runway",
+   "src": [
+    "our data: efficacy, threat, runway"
+   ]
+  },
+  "EOLS": {
+   "bear": [
+    "Competition: Botox (AbbVie) — ~70% US aesthetic neurotoxin share, physician training programs, brand loyalty",
+    "Cap $486M is 12x cash: success is largely priced in",
+    "Risk: Cash-pay discretionary spend"
+   ],
+   "rebut": [
+    "14% US neurotoxin share and growing, first profitable year, but competes vs",
+    "A profitable Botox competitor (Jeuveau, 14% US share) + a 4-modality aesthetics portfolio (adding Profhilo and Estyme",
+    "Data: Q3 2026: net revenue $78.0M (+13% YoY, toxin $70.1M, HA gels $7.9M, gels +~40%)"
+   ],
+   "flip": "Test: Evolysse Sculpt FDA approval expected by year-end 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "LCTX": {
+   "bear": [
+    "Competition: Syfovre (Apellis) + Izervay (Astellas) — approved complement inhibitors dominate GA SoC",
+    "Cap $203M is 5x cash: success is largely priced in",
+    "Risk: Tiny uncontrolled n"
+   ],
+   "rebut": [
+    "RPE cell-replacement MoA is genuinely differentiated from anti-complement SoC and Roche/Genentech-backed, but n=5 long-term cohort data is statistically",
+    "A Roche-partnered RPE cell therapy that may RESTORE vision in dry AMD (+6.2 letters) — vs complement drugs",
+    "Data: Ph2a GAlette (Cohort 4, n=5, 36mo): +6.2 ETDRS letters + RPE-layer re-appearance on OCT — potential vision RESTORATION"
+   ],
+   "flip": "Test: GAlette Ph2a data (Genentech-sponsored): no company-guided timing",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "KOD": {
+   "bear": [
+    "Competition: Faricimab (Vabysmo, Roche) — approved wet AMD+DME w/ up to 4mo dosing",
+    "Runway 2.4 quarters on $158M cash: a raise likely comes first",
+    "Risk: DAYBREAK showed non-inferiority, not superiority, and durability relies on treat-to-dryness dosing"
+   ],
+   "rebut": [
+    "ABC platform enables 3-6mo extended dosing vs monthly anti-VEGF",
+    "Cap $7.4B; dilution is priced only partly",
+    "Data: Ph3 DAYBREAK (wet AMD, 9/28): Zenkuda met non-inferiority to aflibercept on 1-year BCVA (p=0.0007)"
+   ],
+   "flip": "Test: Zenkuda multi-indication BLA Q4 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SRZN": {
+   "bear": [
+    "Wnt-modulation novel; first patient dosed Nov 2026",
+    "$100M cash, 16 quarters runway",
+    "Retina M&A interest is high"
+   ],
+   "rebut": [
+    "No clinical data until 2H 2027",
+    "Four advanced DME/wAMD competitors will read out first",
+    "$621M cap for a Ph1b asset"
+   ],
+   "flip": "Ph1b shows best-in-class durability (≥6 months)",
+   "src": [
+    "our data: efficacy, threat"
+   ],
+   "side": "against our short"
+  },
+  "BLTE": {
+   "bear": [
+    "Competition: ALK-001 (deuterium-modified vitamin A, Alkeus) — competing oral Stargardt program",
+    "Cap $5.3B is 7x cash: success is largely priced in",
+    "Risk: Lesion growth is a surrogate"
+   ],
+   "rebut": [
+    "first disease-modifying therapy for Stargardt disease, BTD granted, NDA submission complete with positive secondary endpoint data reinforcing",
+    "Fully valued: a single asset (tinlarebant: Stargardt NDA, PDUFA Feb 12 2027, priority review",
+    "Data: Ph3 DRAGON (STGD1): met primary endpoint, 36% reduction in lesion growth (p=0.0033) — first therapeutic ever to show"
+   ],
+   "flip": "Test: FDA PDUFA action (Stargardt disease NDA, priority review)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SGP": {
+   "bear": [
+    "Competition: iDose TR (Glaukos, approved)",
+    "Cap $1.1B is 5x cash: success is largely priced in",
+    "Risk: Small FIH"
+   ],
+   "rebut": [
+    "durable 3yr IOP reduction bundled into cataract surgery",
+    "A drug-eluting intraocular lens delivering glaucoma medication for years — implanted during routine cataract surgery (FIH 37% IOP",
+    "Data: FIH 4-yr data: 37% mean IOP reduction across doses, 86% off all IOP drops, 90% maintained 20/25"
+   ],
+   "flip": "Test: BIM-IOL registrational Ph3 enrollment",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "TARS": {
+   "bear": [
+    "Cap $3.9B is 13x cash: success is largely priced in",
+    "Risk: Category creation/awareness"
+   ],
+   "rebut": [
+    "First approved drug for Demodex eyelid-mite blepharitis — a large underserved market with an ~$580M-annualizing launch",
+    "Data: XDEMVY approved for Demodex blepharitis: Ph3 Saturn-2 collarette cure 56% vs 13% vehicle"
+   ],
+   "flip": "Test: TP-04 KORE (ocular rosacea) + TP-05 Calliope (Lyme prevention) Ph2 toplines 1H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "LENZ": {
+   "bear": [
+    "VUITY flopped commercially: presbyopia is cash-pay",
+    "Generic Vuity (Amneal) and Qlosi/Yuvezzi compete",
+    "Runway 6.3 quarters"
+   ],
+   "rebut": [
+    "65-71% responders vs VUITY ~30%, 10 hours",
+    "~45,000 paid scripts through Q1 2026",
+    "Cap $87M < $197M cash"
+   ],
+   "flip": "Script growth stalls below breakeven trajectory",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "IRWD": {
+   "bear": [
+    "Competition: GATTEX/Revestive (teduglutide, Takeda) entrenched daily GLP-2 SoC",
+    "Cap $977M is 11x cash: success is largely priced in",
+    "Risk: Linzess generics erode the base"
+   ],
+   "rebut": [
+    "weekly convenience vs daily teduglutide",
+    "A GI company running a dual-track strategy: a growing (not declining) Linzess franchise funding a confirmatory Ph3 bet",
+    "Data: Ph3 STARS: met primary endpoint, positive reduction in PS dependency"
+   ],
+   "flip": "Test: STARS-2 confirmatory Ph3 (2028)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SPRY": {
+   "bear": [
+    "Competition: EpiPen (Pfizer/Mylan) generics entrenched",
+    "Runway 4.1 quarters on $138M cash: a raise likely comes first",
+    "Risk: Formulary access is the bottleneck"
+   ],
+   "rebut": [
+    "needle-free convenience vs EpiPen but July 2026 payer cycle added zero new formulary wins",
+    "Cap $357M; dilution is priced only partly",
+    "Data: neffy approved for anaphylaxis on PK/PD comparable to injected epinephrine (no efficacy trial needed)"
+   ],
+   "flip": "Test: ARS-2 CSU Ph2b interim data (Q1 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "DBVT": {
+   "bear": [
+    "Competition: Palforzia (peanut OIT, Stallergenes Greer/Aimmune-Nestlé) approved and marketed",
+    "Runway 3.2 quarters on $166M cash: a raise likely comes first",
+    "Risk: Prior Viaskin BLA history"
+   ],
+   "rebut": [
+    "patch vs oral OIT reduces systemic reaction risk vs Palforzia",
+    "Cap $546M; dilution is priced only partly",
+    "Data: Ph3 VITESSE (children 4-7, n=654): 46.6% responders vs 14.8% pbo"
+   ],
+   "flip": "Test: FDA BLA filing acceptance and Priority Review decision",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "AQST": {
+   "bear": [
+    "Competition: neffy (SPRY, approved, now struggling commercially)",
+    "Cap $522M is 6x cash: success is largely priced in",
+    "Risk: Human-factors/CRL resolution"
+   ],
+   "rebut": [
+    "first no-needle, no-device epinephrine option",
+    "A dissolve-under-the-tongue epinephrine film (needle-free) for anaphylaxis — PK met, resubmitting after a CRL",
+    "Data: CRL received Jan 30, 2026 (human factors/packaging issues + a requested PK study)"
+   ],
+   "flip": "Test: FDA PDUFA action on Anaphylm NDA resubmission, March 16 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PHVS": {
+   "bear": [
+    "Ekterly (sebetralstat) already first oral on-demand",
+    "Takhzyro/Orladeyo entrenched in prophylaxis",
+    "Runway 6 quarters into launch"
+   ],
+   "rebut": [
+    "83% attack reduction oral prophylaxis ≈ injectable lanadelumab",
+    "One drug for both on-demand and prophylaxis",
+    "NDA filed; PoS ~95%"
+   ],
+   "flip": "CRL or a safety signal in long-term extension",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "BCRX": {
+   "bear": [
+    "Competition: Takhzyro (lanadelumab, Takeda, monthly)",
+    "Cap $1.8B is 5x cash: success is largely priced in",
+    "Risk: Injectable prophylaxis (Takhzyro, navenibart, NTLA CRISPR) is more efficacious"
+   ],
+   "rebut": [
+    "ultra-long q3-6m dosing vs monthly lanadelumab/twice-weekly berotralstat",
+    "Leading oral HAE prophylaxis (ORLADEYO) approved and growing toward $1B+, now including younger pediatric patients — convenient but",
+    "Data: ORLADEYO approved for HAE prophylaxis: Ph3 APeX-2 cut attack rate 44% vs pbo (150 mg)"
+   ],
+   "flip": "Test: ORLADEYO revenue growth (FY26 guide $625-645M)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CLDX": {
+   "bear": [
+    "Remibrutinib and dupilumab entering CSU",
+    "Anti-KIT side effects: hair color, taste changes",
+    "Ph3 crowded with orals"
+   ],
+   "rebut": [
+    "Both Ph3s hit p<0.00001; CR 45-54% vs 15-18%",
+    "42-55% CR in omalizumab-refractory patients",
+    "$650M cash funds launch"
+   ],
+   "flip": "Label restrictions on KIT-related safety",
+   "src": [
+    "our data: efficacy, threat, sci_risk"
+   ]
+  },
+  "SEPN": {
+   "bear": [
+    "$565M cash and Novo revenue: EV only ~$1.8B, not a cash-burning story",
+    "Oral PTH1R in a validated market (Yorvipath ~$1B+)",
+    "Healthy-volunteer SAD/MAD usually clean — Q1 2027 'positive' could extend the rally"
+   ],
+   "rebut": [
+    "Oral PTH1R agonists have failed: SEP-786 (bilirubin), Chugai PCO371",
+    "Only preclinical efficacy; stock +70% in a year to $2.3B",
+    "PK/safety alone doesn't prove calcium control off vitamin D"
+   ],
+   "flip": "Ph1 shows dose-dependent calcium rise with clean liver signals",
+   "src": [
+    "our data: val_note, hf_bear, hf_risk"
+   ],
+   "side": "against our short"
+  },
+  "TRAX": {
+   "bear": [
+    "VH:CrD +0.49 vs placebo (p=0.009) is a randomized histology win in a disease with no drug",
+    "$200M PIPE removed the financing overhang; runway into 2Q28",
+    "Celiac M&A: CD122 validated by the $2.2B Forte/argenx deal"
+   ],
+   "rebut": [
+    "One cohort; Cohort 2 mucosal healing (Q1 2027) is the real test",
+    "Same-target FB102 (FBRX) is ~1 year ahead with histologic PoC",
+    "$2.0B cap for a Ph1b asset prices the deal already"
+   ],
+   "flip": "Cohort 2 mucosal healing clearly positive and durable",
+   "src": [
+    "our data: efficacy, threat, hf_bear"
+   ],
+   "side": "against our short"
+  },
+  "STTK": {
+   "bear": [
+    "Ph1 clean: 3.7% ADA, full TL1A/DR3 blockade >3 months",
+    "TL1A is the hottest IBD target; Merck/Roche bought in",
+    "$196M cash, 14 quarters"
+   ],
+   "rebut": [
+    "Efficacy data years out (2028)",
+    "Merck's tulisokibart leads by 2+ years",
+    "$763M cap for a Ph1 asset"
+   ],
+   "flip": "Partnering deal with large upfront",
+   "src": [
+    "our data: efficacy, threat"
+   ],
+   "side": "against our short"
+  },
+  "EPRX": {
+   "bear": [
+    "Competition: Dupixent (approved EoE)",
+    "Risk: Endoscopic-injection delivery/adoption"
+   ],
+   "rebut": [
+    "single-procedure depot vs chronic biologic/steroid",
+    "Data: Cohort 5 showed 66.7% maintained histologic remission at 12 mo"
+   ],
+   "flip": "Test: RESOLVE Ph2b full dataset and End-of-Phase-2 FDA meeting / Ph3 design (2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ABVX": {
+   "bear": [
+    "Cross-trial: 39.3% placebo-adjusted maintenance delta vs upadacitinib/etrasimod not head-to-head",
+    "Novel miR-124 mechanism: long-term safety (malignancy) only ~1 year of data",
+    "$5.7B cap prices launch success in a crowded $20B IBD market"
+   ],
+   "rebut": [
+    "Delta is ~2x oral peers across both doses, p<0.0001",
+    "Malignancy/NMSC rates within background; FDA pre-NDA aligned",
+    "Oral once-daily with biologic-like efficacy supports a $6.9B peak"
+   ],
+   "flip": "NDA delay or a safety signal in long-term extension",
+   "src": [
+    "our data: efficacy, benchmark, note_verify"
+   ]
+  },
+  "SYRE": {
+   "bear": [
+    "SPY001: 40% remission, 51% endoscopic improvement, quarterly-ish dosing",
+    "$1.07B cash; three validated-target programs",
+    "Long-acting versions of proven drugs de-risk biology"
+   ],
+   "rebut": [
+    "Open-label Part A; Part B placebo-controlled is the test",
+    "$9.9B cap prices multiple launches",
+    "Vedolizumab biosimilars and obefazimod compete"
+   ],
+   "flip": "Part B ≥35% remission vs placebo with clean safety",
+   "src": [
+    "our data: efficacy, threat"
+   ],
+   "side": "against our short"
+  },
+  "ODTX": {
+   "bear": [
+    "Competition: Upadacitinib (JAK, approved), obefazimod (filing 2026), mirikizumab, etrasimod — crowded UC 2L space",
+    "Risk: Uncontrolled Ph2a"
+   ],
+   "rebut": [
+    "first-in-class RIPK2 scaffolding oral",
+    "Data: Ph2a open-label induction (UEG Oct 20 2026, n=56): clinical remission 27% at 20 mg BID (n=41), 20% at"
+   ],
+   "flip": "Test: Randomized Ph2b monotherapy + Ph2a vedolizumab-combo topline induction data",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "EQ": {
+   "bear": [
+    "Competition: Entire UC treatment landscape (approved JAK/biologics/small molecules) is a competitive threat",
+    "Risk: Preclinical"
+   ],
+   "rebut": [
+    "novel AhR mechanism but zero human data",
+    "Data: IND-enabling studies complete"
+   ],
+   "flip": "Test: EQ504 Ph1 SAD/MAD proof-of-mechanism data",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MNKD": {
+   "bear": [
+    "Competition: Humalog/Novolog/Fiasp (established SC prandial insulins)",
+    "Cap $1.3B is 14x cash: success is largely priced in",
+    "Risk: Afrezza penetration limited"
+   ],
+   "rebut": [
+    "only inhaled prandial insulin, needle-free for adults and children 6+",
+    "A 3-legged commercial story, not just Afrezza + royalties: Afrezza (now with a pediatric label), FUROSCIX (a newly",
+    "Data: Q3 2026 revenue $101.9M (+24% YoY, 9-mo $301.4M)"
+   ],
+   "flip": "Test: Ralinepag DPI development by United Therapeutics",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SANA": {
+   "bear": [
+    "UP421: 14-month islet survival without immunosuppression",
+    "Hypoimmune is first-in-class; huge T1D market",
+    "Read-through to allogeneic cell therapy broadly"
+   ],
+   "rebut": [
+    "One investigator-sponsored patient with donor islets",
+    "SC451 stem-cell islets preclinical",
+    "Cash $122M, 3.4 quarters runway — raise coming"
+   ],
+   "flip": "Multi-patient insulin independence without immunosuppression",
+   "src": [
+    "our data: efficacy, runway"
+   ],
+   "side": "against our short"
+  },
+  "IPSC": {
+   "bear": [
+    "Competition: Vertex VX-880/VX-264 (far ahead, dosed patients)",
+    "Risk: Preclinical"
+   ],
+   "rebut": [
+    "Not — 5th-gen Allo-Evasion platform",
+    "Data: Preclinical: durable in-vivo glucose control maintained >8 mo in diabetic mouse models"
+   ],
+   "flip": "Test: CNTY-813 IND submission (Q4 2026, imminent)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MGTX": {
+   "bear": [
+    "Competition: Pilocarpine/saliva substitutes (off-label) — low unmet-need bar, caps willingness-to-pay",
+    "Cap $851M is 5x cash: success is largely priced in",
+    "Risk: Bota-vec Phase 3 benefit must hold up to regulators at filing"
+   ],
+   "rebut": [
+    "no approved therapy exists for XLRP",
+    "Bota-vec (XLRP gene therapy), re-acquired from J&J in May 2026 with global filings planned in 2026 and launch",
+    "Data: Bota-vec (XLRP) Ph3 LUMEOS (n=95, bilateral dosing): no efficacy numbers disclosed"
+   ],
+   "flip": "Test: EMA MAA submission for bota-vec Dec 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "TVTX": {
+   "bear": [
+    "Competition: Tarpeyo (budesonide, Calliditas)",
+    "Cap $5.6B is 12x cash: success is largely priced in",
+    "Risk: IgAN is now crowded (budesonide, iptacopan, atacicept, atrasentan, sibeprenlimab)"
+   ],
+   "rebut": [
+    "first/only approved FSGS therapy",
+    "The only approved oral for two protein-spilling kidney diseases (IgAN + FSGS, both fully approved), now growing fast",
+    "Data: FILSPARI approved in IgAN: Ph3 PROTECT proteinuria −49.8% vs −15.1% irbesartan at W36"
+   ],
+   "flip": "Test: Civorebrutinib US IND by YE26",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "VERA": {
+   "bear": [
+    "Competition: FABHALTA (iptacopan/Novartis, oral, projected #1), FILSPARI (sparsentan, oral QD), VANRAFIA (atrasentan, oral), sibeprenlimab (Otsuka, monthly SC), povetacicept",
+    "Runway 3.8 quarters on $384M cash: a raise likely comes first"
+   ],
+   "rebut": [
+    "first FDA-approved dual BAFF/APRIL inhibitor in IgAN",
+    "Cap $2.1B; dilution is priced only partly"
+   ],
+   "flip": "Test: FDA decision on sBLA for full approval expected mid-2027 (no PDUFA date yet)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "JBIO": {
+   "bear": [
+    "Competition: Atacicept (Trutakna, approved July 7 2026, dual BAFF/APRIL)",
+    "Risk: No patient efficacy yet"
+   ],
+   "rebut": [
+    "anti-APRIL-only vs atacicept's dual BAFF/APRIL (now approved)",
+    "Data: Ph1 (n=32 healthy volunteers, single ascending SC dose): ~70% mean IgA reduction sustained at 12 wks"
+   ],
+   "flip": "Test: EVERGREEN Ph3 start Q4 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "AUPH": {
+   "bear": [
+    "Competition: Belimumab (Benlysta, GSK) approved LN",
+    "Risk: Voclosporin competition"
+   ],
+   "rebut": [
+    "LUPKYNIS first approved CNI for LN but facing biologic competition",
+    "Data: IMPORTANT: Kezar itself had already NARROWED zetomipzomib's development focus to autoimmune hepatitis (AIH) before the acquisition, after positive"
+   ],
+   "flip": "Test: FY2026 results vs raised $325-330M revenue guide",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "NKTX": {
+   "bear": [
+    "n=6-7 per indication; short follow-up",
+    "Prula-cel, autologous CAR-T and obinutuzumab compete",
+    "CAR-NK persistence without conditioning unproven"
+   ],
+   "rebut": [
+    "83% myositis TIS response; SSc mRSS −15 at day 90",
+    "No CRS/ICANS/GvHD in 40 patients",
+    "Cap $73M < $216M cash"
+   ],
+   "flip": "Responses fade by 6 months",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "ELOX": {
+   "bear": [
+    "Risk: No data"
+   ],
+   "rebut": [
+    "Data: Ph2 proof-of-concept (n=3, nonsense-mutation Alport): 100% biopsy response rate — all 3 pts showed improved podocyte foot process"
+   ],
+   "flip": "Test: EXACT Ph2b 16-week placebo-controlled topline (filtration slit density), mid-2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "GENB": {
+   "bear": [
+    "Competition: Tezspire (tezepelumab, AZ, approved monthly)",
+    "Risk: No efficacy data"
+   ],
+   "rebut": [
+    "twice-yearly dosing advantage vs monthly tezepelumab/dupilumab/benralizumab",
+    "Data: Ph1 (n=96, mild-moderate asthma):"
+   ],
+   "flip": "Test: SOLAIRIA-1/2 Ph3 enrolling (33 of 42 planned countries approved)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ATYR": {
+   "bear": [
+    "Runway 5.2 quarters on $49M cash: a raise likely comes first",
+    "Risk: Already failed one Ph3"
+   ],
+   "rebut": [
+    "Cap $353M; dilution is priced only partly",
+    "Data: Ph3 EFZO-FIT (n=268, sarcoidosis): missed primary endpoint (steroid reduction, p=0.33) due to unexpectedly high pbo response"
+   ],
+   "flip": "Test: Partnering/licensing to fund Ph3 (no date guided)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "DNTH": {
+   "bear": [
+    "Competition: Eculizumab/ravulizumab (AstraZeneca/Alexion), zilucoplan (UCB), efgartigimod (argenx) in gMG",
+    "Cap $5.7B is 5x cash: success is largely priced in",
+    "Risk: No pivotal efficacy yet across a broad, competitive complement/FcRn field"
+   ],
+   "rebut": [
+    "C2 inhibition spares opsonization vs C5 inhibitors",
+    "A convenient subQ anti-C1s across gMG/CIDP/MMN — the differentiator is dosing",
+    "Data: Ph2 MaGic (AChR+ gMG): positive topline, significant improvements across multiple efficacy outcomes"
+   ],
+   "flip": "Test: MoMeNtum (MMN) Ph2 topline Dec 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ANNX": {
+   "bear": [
+    "Primary-endpoint debate; FDA filing delayed vs EMA",
+    "Single acute infusion: episodic revenue model",
+    "Runway 4.4 quarters"
+   ],
+   "rebut": [
+    "2.4x GBS-DS improvement; no approved drug",
+    "EMA MAA submitted Jan 2026",
+    "Ph3 n=241 with early, sustained benefit"
+   ],
+   "flip": "FDA requires a second Ph3",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "VOR": {
+   "bear": [
+    "Competition: Efgartigimod/rozanolixizumab (FcRn) and eculizumab/zilucoplan (complement) already approved in gMG in US/EU ahead of telitacicept's global filing",
+    "Cap $2.2B is 5x cash: success is largely priced in",
+    "Risk: China-origin data must replicate globally"
+   ],
+   "rebut": [
+    "dual BAFF/APRIL inhibitor already approved in China for gMG/SLE/RA in >10,000 patients",
+    "Pivoted to telitacicept (BAFF/APRIL) with strong China gMG data (−7.5-pt MG-ADL) — global Ph3 is the proof",
+    "Data: Ph3 China 48-wk OLE: sustained -7.5 MG-ADL W48 (continuous arm), 96.2% reaching ≥3-point improvement"
+   ],
+   "flip": "Test: UPSTREAM MG Ph3 topline data (24-wk primary endpoint)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "TGTX": {
+   "bear": [
+    "Competition: Ocrelizumab (Genentech/Roche, dominant) and ofatumumab (Novartis) remain larger",
+    "Cap $9.1B is 16x cash: success is largely priced in",
+    "Risk: Crowded anti-CD20 MS market"
+   ],
+   "rebut": [
+    "only CD20 mAb with 1-hour IV infusion",
+    "Fast-growing, profitable anti-CD20 MS drug (BRIUMVI, ~$925M) with a faster infusion + a subQ follow-on",
+    "Data: BRIUMVI approved in relapsing MS: Ph3 ULTIMATE I/II annualized relapse rate 0.08 vs 0.19 and 0.09 vs 0.18"
+   ],
+   "flip": "Test: SubQ BRIUMVI Ph3 topline (around YE2026 or early 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "TLSA": {
+   "bear": [
+    "Competition: Ocrelizumab (Roche), siponimod (Novartis) address SPMS/PPMS broadly",
+    "Cap $109M is 34x cash: success is largely priced in",
+    "Risk: Biomarker (not clinical) endpoint"
+   ],
+   "rebut": [
+    "novel intranasal anti-CD3 mucosal-tolerance mechanism",
+    "A nasal anti-CD3 for progressive MS on an early biomarker readout — near-empty cash",
+    "Data: Ph2a INFORM-MS (n=48, nSPMS, 12 wks): 50 ug arm reduced TSPO-PET microglial activation vs pbo (p=0.0168)"
+   ],
+   "flip": "Test: Full INFORM-MS analysis at a scientific congress and FDA meeting on na-SPMS development path",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "COGT": {
+   "bear": [
+    "Competition: Sanofi (ex-Blueprint) avapritinib (AYVAKIT) approved AdvSM, filing for NonAdvSM too — direct label race",
+    "Cap $5.0B is 6x cash: success is largely priced in",
+    "Risk: Must take share from entrenched Ayvakit (avapritinib)"
+   ],
+   "rebut": [
+    "first KIT D816V-selective TKI",
+    "Selective KIT inhibitor with 3 positive Ph3s + a cleaner CNS profile — chasing Sanofi's (ex-Blueprint) entrenched Ayvakit",
+    "Data: Ph3 SUMMIT (NonAdvSM) met primary: TSS −24.3 vs −15.4 pbo at W24 (p=0.0002), deepening to −32.0 (65% mean"
+   ],
+   "flip": "Test: Sequential PDUFAs: GIST (Nov 30, 2026), NonAdvSM (Dec 30, 2026), AdvSM (Jun 29, 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "HCM": {
+   "bear": [
+    "Competition: Fostamatinib (Rigel, FDA-approved ITP, US-only)",
+    "Risk: China-first"
+   ],
+   "rebut": [
+    "oral SYK inhibitor",
+    "Data: Ph3 ESLIM-02 (China, wAIHA): met primary endpoint, durable Hb response rate 66.0% (W5-24) — addresses a market w"
+   ],
+   "flip": "Test: Sovleplenib NMPA (wAIHA/ITP) decisions",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "KNSA": {
+   "bear": [
+    "Competition: Anakinra/colchicine as background therapy",
+    "Cap $8.8B is 15x cash: success is largely priced in",
+    "Risk: Weekly-injection burden (KPL-387 addresses)"
+   ],
+   "rebut": [
+    "only approved drug for recurrent pericarditis",
+    "Added the follow-on antibody",
+    "Data: ARCALYST approved in recurrent pericarditis: Ph3 RHAPSODY recurrence risk cut 96% vs pbo (HR 0.04)"
+   ],
+   "flip": "Test: KPL-1161 Ph1 start by end 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CRDL": {
+   "bear": [
+    "Competition: Kiniksa's ARCALYST is the entrenched approved IL-1-blocker SoC MAVERIC patients discontinue before randomization",
+    "Runway 5.6 quarters on $29M cash: a raise likely comes first",
+    "Risk: Oral CBD efficacy vs potent injectable IL-1 blockers"
+   ],
+   "rebut": [
+    "MAVERIC Ph3 pericarditis (registrational, FDA-input design) is the real near-term catalyst, not the ARCHER myocarditis Ph2 near-miss",
+    "Cap $99M; dilution is priced only partly",
+    "Data: Ph3 Pivotal MAVERIC (~110 pts, 25 centers): a withdrawal-design trial — pts already stable on an IL-1 blocker"
+   ],
+   "flip": "Test: MAVERIC topline guided 12-18 months from Aug 2026 (Aug 2027-Feb 2028)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PRQR": {
+   "bear": [
+    "Risk: No patient efficacy"
+   ],
+   "rebut": [
+    "Data: Second-gen asset AX-0811 (higher potency, longer durability, >60% in vivo editing efficiency preclinically, 67% reduction in histological cholestasis"
+   ],
+   "flip": "Test: Dec 2026 full AX-0810 Ph1 dataset",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ROIV": {
+   "bear": [
+    "Competition: Deucravacitinib (BMS, TYK2, not DM-approved)",
+    "Cap $31.7B is 8x cash: success is largely priced in",
+    "Risk: Value tracks the Immunovant stake + uncertain M&A/capital allocation"
+   ],
+   "rebut": [
+    "Priority Review NDA for DM on track",
+    "A holding company with three advancing 'vants': Immunovant (anti-FcRn, focused on IMVT-1402 for Graves' and MG, readouts 2027)",
+    "Data: Brepocitinib (Priovant, 25% Pfizer-owned): LISRAYA FDA-approved for dermatomyositis on 8/27 and launched, on positive Ph3 VALOR data"
+   ],
+   "flip": "Test: IMVT-1402 Graves' and MG potentially registrational readouts",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CABA": {
+   "bear": [
+    "All RESET trials paused after a fatal ICANS case (Dec 14)",
+    "Autologous CAR-T logistics + conditioning limit uptake",
+    "Crowded autoimmune CAR-T race"
+   ],
+   "rebut": [
+    "Cap $46M vs $299M cash",
+    "80% met registrational endpoint in myositis before the pause",
+    "Pause may resolve with protocol changes"
+   ],
+   "flip": "FDA keeps the hold through 2027",
+   "src": [
+    "our data: efficacy; catalyst review Dec 17"
+   ]
+  },
+  "ADMA": {
+   "bear": [
+    "Competition: Takeda (Gammagard), CSL Behring (Privigen/Hizentra), Grifols (Xembify) dominate IVIG with lower cost",
+    "Cap $2.8B is 23x cash: success is largely priced in",
+    "Risk: BIVIGAM revenue has collapsed (-54% YoY) on competitive/pricing pressure in the standard IG market, forcing a guidance cut"
+   ],
+   "rebut": [
+    "highest anti-RSV titer IVIG but FY26 guidance cut ~15-20% and long-term guidance withdrawn amid short-seller channel-stuffing allegations",
+    "A profitable, vertically-integrated IVIG maker (ASCENIV high-titer) with growing sales + margins in a supply-tight market",
+    "Data: Gross margin 71% vs 56%"
+   ],
+   "flip": "Test: FY2026 revenue vs guidance",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PHAR": {
+   "bear": [
+    "Ultra-rare APDS: growth gated by diagnosis",
+    "CVID expansion unproven",
+    "~$95M revenue run-rate vs $742M cap"
+   ],
+   "rebut": [
+    "Joenja +58% YoY; only APDS therapy",
+    "Pediatric approval Sep 2026; low-dose sNDA Jan 2027",
+    "Profitable trajectory"
+   ],
+   "flip": "CVID Ph2 fails and APDS growth slows",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "PRME": {
+   "bear": [
+    "Runway 1.5 quarters on $61M cash: a raise likely comes first",
+    "Risk: In vivo prime editing (delivery/durability) is earliest-stage"
+   ],
+   "rebut": [
+    "Cap $721M; dilution is priced only partly",
+    "Data: PM577a (single-IV LNP Prime Editor correcting the ATP7B H1069Q mutation in liver) — a potential ONE-TIME Wilson's cure"
+   ],
+   "flip": "Test: PM577a Wilson Ph1/2 initial data (2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MESO": {
+   "bear": [
+    "Cap $1.4B is 14x cash: success is largely priced in",
+    "Risk: MSC efficacy has been broadly contested"
+   ],
+   "rebut": [
+    "First approved stem-cell (MSC) therapy for pediatric GVHD (ramping) + a heart-failure cell-therapy filing",
+    "Data: Expanded access data: 73% survival at 100 days (vs historical 20-30%) in 25 refractory adults"
+   ],
+   "flip": "Test: Rexlemestrocel-L LVAD BLA filing (FDA-aligned, no date)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "QTTB": {
+   "bear": [
+    "Competition: Baricitinib, ritlecitinib (approved JAK inhibitors in AA) set higher absolute bar historically but bempikibart's non-JAK mechanism differentiates on",
+    "Risk: Open-label, small (n=33) with SALT responses similar to oral JAKs"
+   ],
+   "rebut": [
+    "SIGNAL-AA Part B (July 13 2026, n=33): 35.3% mean SALT reduction, 40.0% SALT-20 response (mITT) at wk36",
+    "Data: SIGNAL-AA Part B (open-label, n=33, severe/very severe AA, EADV Sep 30 2026): W36 mITT mean SALT reduction 35.3%"
+   ],
+   "flip": "Test: Q4 2026 regulatory discussions",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "KYMR": {
+   "bear": [
+    "Competition: Dupilumab (dominant), abrocitinib/upadacitinib (JAK1), tralokinumab, lebrikizumab",
+    "Cap $15.6B is 9x cash: success is largely priced in",
+    "Risk: First oral STAT6 degrader — must match dupilumab efficacy + clean safety"
+   ],
+   "rebut": [
+    "High: first oral STAT6 degrader with dupilumab-class Ph2b efficacy (EASI -72% vs -27%, vIGA 0/1 38% vs 11%)",
+    "Peak $10B (was $5.4B), 65% odds: KT-621 is an oral STAT6 degrader with dupilumab-class efficacy in BROADEN2",
+    "Data: Ph2b BROADEN2 (moderate-to-severe AD, 244 pts incl"
+   ],
+   "flip": "Test: KT-621 Phase 3 start in atopic dermatitis (by mid-2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "TTRX": {
+   "bear": [
+    "Competition: ZORYVE (Arcutis, approved topical PDE4), ruxolitinib cream (Incyte), topical steroids/calcineurin inhibitors",
+    "Cap $189M is 18x cash: success is largely priced in",
+    "Risk: Topical small-molecule IL-36/IL-31 efficacy unproven"
+   ],
+   "rebut": [
+    "novel topical polyhexanide",
+    "First topical IL-36/IL-31 small molecule (steroid-free) for AD/eczema/psoriasis — a novel topical mechanism, early",
+    "Data: Trial REDESIGNED as a result: Stage 2 now enrolls across the full EASI spectrum, evaluating 4 endpoints via"
+   ],
+   "flip": "Test: GX-03 Ph2 AD topline (Q1 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MLTX": {
+   "bear": [
+    "Competition: Bimekizumab (UCB, approved HS, same IL-17A/F MOA) — sonelokimab did not beat it head-to-head per GlobalData, risking share",
+    "Risk: IL-17 class in HS"
+   ],
+   "rebut": [
+    "dual IL-17A/F nanobody",
+    "Data: Ph3 VELA-1/VELA-2 (HS): 52-wk pooled data — 67.2% HiSCR75, 33.1% HiSCR100, 26.0% inflammatory remission (IHS4-100), mean HiSQOL improvement"
+   ],
+   "flip": "Test: FDA acceptance of HS BLA (~60 days post submission) and PDUFA date assignment",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "IFRX": {
+   "bear": [
+    "Avacopan (C5aR1) approved; IFRX starts AAV Ph2 only in 2027",
+    "No AAV efficacy data",
+    "HS Ph2a was 4 weeks"
+   ],
+   "rebut": [
+    "Oral C5aR1 with biologic-like HS signal",
+    "Avacopan's EU revocation recommendation opens room",
+    "Cap $169M ≈ cash; 33 quarters runway"
+   ],
+   "flip": "HS partner fails to materialize by 2027",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "ARQT": {
+   "bear": [
+    "Competition: Generic topical corticosteroids (dominant 1L), ruxolitinib cream (Incyte, Opzelura), crisaborole (off-patent), tacrolimus/pimecrolimus",
+    "Cap $4.0B is 15x cash: success is largely priced in",
+    "Risk: Topical competition/generics"
+   ],
+   "rebut": [
+    "first topical non-steroidal PDE4 inhibitor",
+    "A growing steroid-free topical franchise (ZORYVE, 7 approvals across psoriasis/AD/seb-derm) — commercial execution vs cheap generic steroids is",
+    "Data: ZORYVE cream approved in PsO: Ph3 DERMIS-1/2 IGA success 42%/38% vs 6%/7% vehicle at W8"
+   ],
+   "flip": "Test: Infant-AD PDUFA",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ORKA": {
+   "bear": [
+    "Competition: Risankizumab (AbbVie Skyrizi), guselkumab (J&J), bimekizumab (UCB) all approved with quarterly/less-frequent dosing already",
+    "Cap $9.2B is 8x cash: success is largely priced in",
+    "Risk: Durability (twice-yearly dosing) must hold"
+   ],
+   "rebut": [
+    "engineered once-yearly dosing",
+    "Added the second antibody",
+    "Data: Ph2a EVERLAST-A (600 mg at W0 + W4 only): PASI100 63.5% vs 4.8% pbo at W16, deepening"
+   ],
+   "flip": "Test: EVERLAST-A 52-wk data (Dec 2026)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "XBIT": {
+   "bear": [
+    "Competition: Secukinumab/ixekizumab (IL-17i, approved AxSpA SoC), adalimumab biosimilars, upadacitinib (JAK)",
+    "Risk: No efficacy data"
+   ],
+   "rebut": [
+    "vilamakitug/axial spondyloarthritis Ph2 (V-SPINE) just began enrolling Jun 2026, zero efficacy data",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: V-SPINE Ph2 (axSpA) enrollment/first data",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CUE": {
+   "bear": [
+    "Competition: Omalizumab (Xolair, approved CSU SoC)",
+    "Runway 3.4 quarters on $58M cash: a raise likely comes first",
+    "Risk: Early (Ph1 IgE-suppression only)"
+   ],
+   "rebut": [
+    "newly in-licensed CUE-221 anti-IgE now company's stated lead asset",
+    "Cap $82M; cash covers most of it",
+    "Data: CUE-221 Ph2 China CSU (subgroup: 4 mg/kg, high baseline IgE ≥300 IU/mL): 78% complete hives resolution at W12"
+   ],
+   "flip": "Test: CUE-221 food allergy Ph2 start (IND cleared) and higher-exposure CSU study / Ph2b-3 plan",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ZBIO": {
+   "bear": [
+    "IgG4-RD is a modest market; SLE unproven",
+    "Rituximab off-label is cheap",
+    "Uptake depends on diagnosis"
+   ],
+   "rebut": [
+    "HR 0.44 flare reduction, NEJM; first approved drug",
+    "BLA submitted; PoS ~95%",
+    "$647M cash"
+   ],
+   "flip": "SLE Ph2 fails and IgG4-RD launch slow",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "FATE": {
+   "bear": [
+    "Ph1 n=16; KYV-101 ahead in registrational trials",
+    "iPSC CAR-T persistence unproven",
+    "Runway 5 quarters"
+   ],
+   "rebut": [
+    "Off-the-shelf, fludarabine-free conditioning, no CRS ≥3",
+    "Cap $129M ≈ cash",
+    "Scales better than autologous"
+   ],
+   "flip": "Disease-activity gains fade at 12 months",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "IMVT": {
+   "bear": [
+    "Competition: Efgartigimod (argenx, approved MG/GD/CIDP, dominant)",
+    "Cap $7.2B is 10x cash: success is largely priced in",
+    "Risk: No Ph3 efficacy anywhere yet"
+   ],
+   "rebut": [
+    "imeroprubart (batoclimab discontinued Apr 2026 after TED Ph3 failures) now sole asset",
+    "A next-gen anti-FcRn (IMVT-1402) led by Graves' across 5 remaining autoimmune indications - success is priced on class",
+    "Data: Lead Graves' data pending"
+   ],
+   "flip": "Test: FDA discussions on D2T RA path by YE2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ANAB": {
+   "bear": [
+    "Competition: Jemperli competition (Keytruda in endometrial cancer) and the GSK/Tesaro royalty litigation",
+    "Cap $1.5B is 10x cash: success is largely priced in",
+    "Risk: Royalty is derivative of GSK's Jemperli execution"
+   ],
+   "rebut": [
+    "RENOIR Ph2b (n=318): all 3 doses met primary (DAS-28 CRP -2.06/-2.12/-2.06 vs -1.69 pbo, p<0.01)",
+    "A pure royalty company on GSK's Jemperli (dostarlimab), now guided to >$2.7B peak sales, + imsidolimab (Vanda",
+    "Data: Royalty on partner GSK's Jemperli in endometrial cancer: Ph3 RUBY Part 1 dMMR PFS HR 0.28"
+   ],
+   "flip": "Test: Imsidolimab GPP PDUFA Dec 12 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "INVA": {
+   "bear": [
+    "Competition: Entasis/other CRAB agents in Ph1-2",
+    "Risk: GSK royalty duration (LOE)"
+   ],
+   "rebut": [
+    "approved sole IV option for resistant Acinetobacter",
+    "Data: Royalties on partner GSK's BREO/ANORO inhalers"
+   ],
+   "flip": "Test: GSK royalty streams",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ARMP": {
+   "bear": [
+    "Runway 2.7 quarters on $18M cash: a raise likely comes first",
+    "Risk: Phage therapy unproven at scale"
+   ],
+   "rebut": [
+    "Cap $70M; dilution is priced only partly",
+    "Data: Ph3 Pivotal SUPERIORITY study (vs standard of care) protocol finalized and submitted to FDA"
+   ],
+   "flip": "Test: FDA Breakthrough Therapy Designation granted",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SPRO": {
+   "bear": [
+    "Runway 4.5 quarters on $108M cash: a raise likely comes first",
+    "Risk: Spero has fully pivoted its forward strategy to immunology (SP001, licensed from Innovent) — UTEBZI's royalty/milestone stream is"
+   ],
+   "rebut": [
+    "Cap $56M; cash covers most of it",
+    "Data: UTEBZI (tebipenem pivoxil) approved by FDA Jun 2026 (confirmed)"
+   ],
+   "flip": "Test: SP001 Phase 2 initiation in IgG4-RD (Q2 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PYPD": {
+   "bear": [
+    "Runway 2.7 quarters on $16M cash: a raise likely comes first",
+    "Risk: SSI-prevention adoption/reimbursement"
+   ],
+   "rebut": [
+    "Cap $79M; dilution is priced only partly",
+    "Data: Ph3 SHIELD II: met primary + all key secondary endpoints, 60% relative risk reduction in SSIs vs standard"
+   ],
+   "flip": "Test: Azurity US launch of BACFENSSI early 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CRMD": {
+   "bear": [
+    "Competition: Existing azole/echinocandin prophylaxis regimens retain HSCT market share",
+    "Risk: Adoption pace across dialysis organizations"
+   ],
+   "rebut": [
+    "REZZAYO differentiation modest (non-inferior only) but DefenCath is the actual approved, revenue-generating driver today",
+    "Data: DefenCath approved to prevent catheter infections in hemodialysis: Ph3 LOCK-IT-100 cut CRBSI 71% vs heparin"
+   ],
+   "flip": "Test: REZZAYO sNDA FDA action Q1 2027 (Priority Review)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "VALN": {
+   "bear": [
+    "Risk: Both major assets carry real complications: the Lyme vaccine technically missed its Ph3 primary endpoint (despite strong efficacy)"
+   ],
+   "rebut": [
+    "Data: LB6V (Lyme vaccine, formerly VLA15) Ph3 VALOR: showed >70% efficacy in preventing Lyme disease (ages 5+)"
+   ],
+   "flip": "Test: Regulatory decisions on Pfizer/Valneva Lyme vaccine guided within 12 months of Aug 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SIGA": {
+   "bear": [
+    "Risk: Revenue is lumpy government procurement"
+   ],
+   "rebut": [
+    "Data: TPOXX approved for smallpox under the animal rule"
+   ],
+   "flip": "Test: New US government TPOXX contract award (timing uncertain)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ABUS": {
+   "bear": [
+    "Competition: Gilead, Arrowhead, Assembly, Vir all in HBV functional-cure races",
+    "Cap $622M is 6x cash: success is largely priced in",
+    "Risk: Functional cure only in an enriched subset + IFN-dependent (tolerability)"
+   ],
+   "rebut": [
+    "imdusiran itself is undifferentiated in a crowded HBV field",
+    "An HBV functional-cure combo (imdusiran, subset HBsAg loss) + a $950M Moderna LNP-patent windfall — the cash is",
+    "Data: Ph2a (imdusiran + NA ± interferon or nivolumab combos): 8 pts achieved functional cure (sustained HBsAg seroclearance +"
+   ],
+   "flip": "Test: Federal Circuit ruling on 28 USC 1498 (gates up to $1.3B contingent Moderna payment)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "AVIR": {
+   "bear": [
+    "Competition: Gilead/AbbVie entrenched DAAs (Epclusa/Mavyret)",
+    "Runway 5.6 quarters on $191M cash: a raise likely comes first",
+    "Risk: HCV is genericized/shrinking"
+   ],
+   "rebut": [
+    "best-in-class positioning vs SoC DAAs but crowded HCV market",
+    "Cap $327M; cash covers most of it",
+    "Data: Ph3 C-BEYOND (North America, 905 pts): positive (Jul 28) — met primary endpoint of statistical non-inferiority vs Epclusa"
+   ],
+   "flip": "Test: C-FORWARD Ph3 HCV topline (early 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "DTIL": {
+   "bear": [
+    "Competition: Precision/Allogene and other in vivo HBV editors 2-3yrs behind on clinical cccDNA biopsy proof",
+    "Runway 5.4 quarters on $82M cash: a raise likely comes first",
+    "Risk: In vivo gene editing safety/delivery"
+   ],
+   "rebut": [
+    "first direct cccDNA-elimination biopsy evidence in HBV gene editing",
+    "Cap $214M; dilution is priced only partly",
+    "Data: Ph1/2a ELIMINATE-B: Cohort 1 showed 47-69% HBsAg reduction"
+   ],
+   "flip": "Test: PBGENE-DMD initial safety data targeted year-end 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PCVX": {
+   "bear": [
+    "Infant data fell −23% (Dec 1); serotype 3 and 12F only at historical threshold",
+    "Merck/Pfizer entrenched; carrier suppression risk across 31 serotypes",
+    "BLA filing not until 1H 2028"
+   ],
+   "rebut": [
+    "OPUS-1 met all primaries vs PCV20/PCV21",
+    "$3.4B cash = 44% of cap",
+    "Broadest adult coverage; $6B+ peak"
+   ],
+   "flip": "OPUS-2/3 miss non-inferiority on key serotypes",
+   "src": [
+    "our data: efficacy, sci_risk; catalyst review Dec 17"
+   ]
+  },
+  "NVAX": {
+   "bear": [
+    "Competition: Pfizer/Moderna mRNA COVID vaccines dominate volume"
+   ],
+   "rebut": [
+    "me-too protein-subunit platform now monetized mainly via adjuvant licensing (Sanofi, Pfizer) rather than differentiated vaccine performance"
+   ],
+   "flip": "Test: $75M Sanofi milestone on Nuvaxovid tech transfer completion (mid-2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "IVVD": {
+   "bear": [
+    "Runway 3.2 quarters on $126M cash: a raise likely comes first",
+    "Risk: COVID-antibody durability vs variant drift"
+   ],
+   "rebut": [
+    "Cap $130M; cash covers most of it",
+    "Data: Ph3 LIBERTY (n=210, VYD2311 vs mRNA vaccine) met its co-primary safety endpoints"
+   ],
+   "flip": "Test: DECLARATION Ph3 interim analysis (nAb titers, PK, safety) imminent per Nov 16 2026 PR",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PGEN": {
+   "bear": [
+    "Cap $1.8B is 35x cash: success is largely priced in",
+    "Risk: Rare disease"
+   ],
+   "rebut": [
+    "Peak $1.2B (was $1.8B): recurrent respiratory papillomatosis is rare (roughly 15-20K US adults), so the peak is patients",
+    "Data: Approved: pivotal 51% 12-mo complete response (surgery-free), 43% at 24mo"
+   ],
+   "flip": "Test: R&D Day with PRGN-2009 Ph2 data and AdenoVerse update (undated)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ASMB": {
+   "bear": [
+    "Competition: Gilead's own HSV pipeline post-license is now the execution risk",
+    "Risk: Gilead controls development and timing"
+   ],
+   "rebut": [
+    "best-in-class Ph1b HSV-2 shedding/lesion suppression",
+    "Data: GS-1179 (ABI-1179) Ph1b (HSV-2): viral shedding −94%, high-viral-load days −98%, lesions −94% w weekly (potentially monthly) oral dosing"
+   ],
+   "flip": "Test: Gilead GS-1179 Phase 2 start in recurrent genital herpes by end 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "VXRT": {
+   "bear": [
+    "Competition: Moderna norovirus mRNA candidate in Ph3 with interim analysis expected H2 2026, ~1-2yr ahead of Vaxart's unpartnered",
+    "Risk: Oral-vaccine efficacy (immunogenicity ≠ protection)"
+   ],
+   "rebut": [
+    "VXA-109 Ph1 head-to-head vs 1st-gen showed higher fecal IgA/blocking Ab but unpartnered, no funding secured",
+    "Data: Ph1 VXA-109 (2nd-gen): GI.1 blocking antibodies +141%, GII.4 +94%, strong mucosal (fecal IgA) responses — a pill vaccine"
+   ],
+   "flip": "Test: COVID oral vaccine Ph2b topline by mid-2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PROK": {
+   "bear": [
+    "Runway 3.7 quarters on $142M cash: a raise likely comes first",
+    "Risk: Ph2→Ph3 eGFR-slope replication"
+   ],
+   "rebut": [
+    "Cap $335M; dilution is priced only partly",
+    "Data: Ph2 REGEN-007: 4.6 mL/min/1.73m2 (78%) improvement in annual eGFR decline in Group 1 (n=24)"
+   ],
+   "flip": "Test: PROACT-1 Ph3 accelerated-approval cohort (n~320) topline eGFR-slope data",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "BHC": {
+   "bear": [
+    "Risk: Larsucosterol failed the global AH primary (US-subgroup salvage only)"
+   ],
+   "rebut": [
+    "Data: Larsucosterol (acquired via DURECT): Ph2b AHFIRM failed the global 90-day survival primary (US-subgroup signal only) → needs"
+   ],
+   "flip": "Test: Larsucosterol Ph3 program design/initiation (pending)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "GYRE": {
+   "bear": [
+    "Cap $596M is 6x cash: success is largely priced in",
+    "Risk: China-first regulatory/commercial"
+   ],
+   "rebut": [
+    "Peak $500M: hydronidone is a China launch (CHB liver fibrosis) at China / NRDL prices (~$3K a year)",
+    "Data: Hydronidone Ph3 China (CHB liver fibrosis): significant Ishak fibrosis regression vs pbo"
+   ],
+   "flip": "Test: Hydronidone China NDA decision",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "KMDA": {
+   "bear": [
+    "Cap $493M is 7x cash: success is largely priced in",
+    "Risk: Plasma supply/pricing"
+   ],
+   "rebut": [
+    "A profitable, diversified plasma/specialty franchise (KEDRAB/CYTOGAM/hyperimmune Igs) — NOT the failed inhaled-AATD drug",
+    "Data: Real value = a PROFITABLE, diversified plasma/specialty franchise (KEDRAB/rabies Ig, CYTOGAM/CMV Ig, hyperimmune globulins + plasma collection"
+   ],
+   "flip": "Test: Detailed FY2027 guidance Jan 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SION": {
+   "bear": [
+    "Competition: Vertex holds CF modulator market via Trikafta/Alyftrek",
+    "Risk: Lead failed"
+   ],
+   "rebut": [
+    "first-in-class NBD1 stabilizer add-on to Trikafta, enrollment complete but efficacy unproven",
+    "Data: No efficacy data yet for lead SION-451 + SION-2222"
+   ],
+   "flip": "Test: AscenSION CF Ph2 proof-of-concept trial start (SION-451+SION-2222), Q1 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "TRVI": {
+   "bear": [
+    "Cap $2.3B is 8x cash: success is largely priced in",
+    "Risk: Opioid-class tolerability/perception vs non-opioid P2X3 rivals"
+   ],
+   "rebut": [
+    "Strong cough reduction in IPF cough + RCC (−60% vs −17%)",
+    "Data: Ph2b CORAL (IPF cough, 165 pts, 3 doses vs pbo): significant 24-hour cough frequency reduction across all doses"
+   ],
+   "flip": "Test: LAKE RCC Ph2b sample-size re-estimation outcome early Q1 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "UTHR": {
+   "bear": [
+    "Competition: Merck's sotatercept (Winrevair) HYPERION label expansion to newly-diagnosed PAH, PDUFA Sept 21 2026 — nearest, most quantified threat",
+    "Cap $24.4B is 7x cash: success is largely priced in",
+    "Risk: IPF-mechanism durability"
+   ],
+   "rebut": [
+    "TETON-1 confirms FVC benefit for first inhaled prostacyclin in IPF, plus new ralinepag PAH asset and UKidney optionality",
+    "Profitable Tyvaso PAH franchise + a large IPF expansion (TETON +130 mL FVC) — a rare profitable",
+    "Data: TETON-1 AND Ph3 TETON-2 both met primary endpoint (absolute FVC change at W52 vs pbo)"
+   ],
+   "flip": "Test: FDA action on Tyvaso IPF sNDA (review ends late April 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CTNM": {
+   "bear": [
+    "Competition: PureTech deupirfenidone Ph3 head-to-head already dosing patients vs pirfenidone",
+    "Risk: LPA1 class competition (admilparant ahead)"
+   ],
+   "rebut": [
+    "novel LPA1 mechanism unproven for FVC benefit in IPF",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: PROPEL-IPF Ph2 FVC data",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SVRA": {
+   "bear": [
+    "Runway 3.7 quarters on $130M cash: a raise likely comes first",
+    "Risk: aPAP is a small/underdiagnosed market"
+   ],
+   "rebut": [
+    "Cap $1.1B; dilution is priced only partly",
+    "Data: Ph3 IMPALA-2 (n=~160, 48 wks): met primary endpoint (significant % predicted DLCO improvement at W24, sustained to W48)"
+   ],
+   "flip": "Test: FDA PDUFA decision on molgramostim BLA (aPAP) on Nov 22, 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "KRRO": {
+   "bear": [
+    "Risk: RNA-editing platform unproven clinically"
+   ],
+   "rebut": [
+    "Data: Preclinical: KRRO-121 (endogenous-ADAR RNA editing) cleared ammonia in OTC/CPS-1 mouse challenge models"
+   ],
+   "flip": "Test: ANCHOR UCD patient dosing 1H27",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PLX": {
+   "bear": [
+    "Competition: Krystexxa (pegloticase) entrenched 2L uricase SoC",
+    "Cap $274M is 6x cash: success is largely priced in",
+    "Risk: Uricase immunogenicity (the Krystexxa problem)"
+   ],
+   "rebut": [
+    "potential best-in-class dosing interval (E4W ± immunomodulator) vs pegloticase's biweekly regimen with high immunogenicity",
+    "A commercial enzyme franchise (Elelyso/Elfabrio) + an early PEGylated uricase for refractory gout (aiming to beat Krystexxa on",
+    "Data: PRX-115 (PEGylated uricase) Ph1 (n=64): single IV dose kept urate <6.0 mg/dL up to 12 wks at top"
+   ],
+   "flip": "Test: PRX-115 Ph2",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ENTX": {
+   "bear": [
+    "Competition: OPKO-partnered EB612 (oral LA-PTH for hypoparathyroidism) now prioritized ahead of EB613 within Entera's own capital allocation, signaling internal",
+    "Risk: Oral peptide bioavailability/consistency"
+   ],
+   "rebut": [
+    "oral PTH avoids daily injection burden of Forteo",
+    "Data: Ph1 (single-tablet EB613 vs multi-tablet vs SC Forteo, n=15): comparable PK/PD profile presented as a late-breaking oral at"
+   ],
+   "flip": "Test: EB613 Ph3 first site activation late 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "AMPH": {
+   "bear": [
+    "Competition: Lilly Nasal Glucagon and Xeris Gvoke HypoPen directly compete",
+    "Cap $1.2B is 5x cash: success is largely priced in",
+    "Risk: BAQSIMI net-price erosion (rebates/340B)"
+   ],
+   "rebut": [
+    "BAQSIMI is a convenience-differentiated nasal glucagon now facing direct 340B/rebate pricing erosion",
+    "Sales multiple 2x (was the standard 3x): an injectable-generics business with BAQSIMI facing rebate and 340B erosion",
+    "Data: Q3 2026 BAQSIMI net revenue $58.8M, +10% YoY (volume added $7.4M, lower price cost $2.2M), reported Nov 5"
+   ],
+   "flip": "Test: BAQSIMI trajectory + injectable-generic launches",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "IONS": {
+   "bear": [
+    "Competition: Arrowhead plozasiran sHTG (Ph3 positive Jul 22 2026) but sNDA not filed until end-2026, approval ~mid-2027",
+    "Risk: Pelacarsen's Lp(a)HORIZON miss removed a major partnered asset"
+   ],
+   "rebut": [
+    "TRYNGOLZA 1st-ever approved sHTG drug (Jun 24 2026, ahead of PDUFA), only label with acute-pancreatitis-risk claim",
+    "Data: TRYNGOLZA (olezarsen): approved FCS"
+   ],
+   "flip": "Test: EU approval decision for TRYNGOLZA in sHTG (CHMP positive), guided Q4 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ARWR": {
+   "bear": [
+    "Competition: Ionis TRYNGOLZA — already approved/launched Jul 2026 for same sHTG population, ~6-12mo edge, first payer contracts",
+    "Cap $6.5B is 5x cash: success is largely priced in",
+    "Risk: sHTG competition (olezarsen)"
+   ],
+   "rebut": [
+    "SHASTA-3/4 Ph3 sHTG topline (Jul 22 2026) hit primary + all secondary endpoints incl",
+    "Plozasiran (FCS approved",
+    "Data: Plozasiran (REDEMPLO, Q3M): approved for FCS"
+   ],
+   "flip": "Test: FDA action on plozasiran sHTG sNDA (STAR 6-mo review)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "EDIT": {
+   "bear": [
+    "Competition: Verve Therapeutics in vivo base editors (PCSK9, ANGPTL3) already Ph2 dosing, 2-3yrs ahead in humans",
+    "Risk: No human data"
+   ],
+   "rebut": [
+    "Not — lead EDIT-401 preclinical only",
+    "Data: Preclinical only (NHP): a single dose cut LDL-C, Lp (a), and ApoB ~90% (dose-dependent) — a potential ONE"
+   ],
+   "flip": "Test: First patient dosing by YE2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PTCT": {
+   "bear": [
+    "Competition: Reata/Biogen omaveloxolone (Friedreich's)",
+    "Risk: HD natural-history comparison"
+   ],
+   "rebut": [
+    "Sephience is first approved Friedreich's ataxia therapy, ramping strongly, but votoplam upside is capped by Novartis licensing economics",
+    "Data: Ph3 MOVE-FA (vatiquinone, FA) missed primary (mFARS pbo-corrected 1.6, p=0.14)"
+   ],
+   "flip": "Test: ST-920 Fabry rolling BLA completion",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ASND": {
+   "bear": [
+    "Competition: BioMarin VOXZOGO directly competes in achondroplasia, is the established incumbent CNP analog with head-start commercial infrastructure",
+    "Cap $17.4B is 15x cash: success is largely priced in",
+    "Risk: Diversified execution"
+   ],
+   "rebut": [
+    "YORVIPATH is first physiologic PTH replacement for hypoparathyroidism, scaling fast",
+    "The lead already combines YORVIPATH, navepegritide and SKYTROFA at a $3B peak",
+    "Data: YORVIPATH approved in hypoparathyroidism: Ph3 PaTHway responders 79% vs 5% pbo"
+   ],
+   "flip": "Test: European Commission decision on YUVIWEL (navepegritide) expected Q4 2026 after positive CHMP",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "BMRN": {
+   "bear": [
+    "Competition: Ascendis YUVIWEL: FDA approval Feb 2026, orphan exclusivity thru 2033, live competitor now",
+    "Cap $13.3B is 18x cash: success is largely priced in",
+    "Risk: Achondroplasia competition (Ascendis navepegritide, BridgeBio infigratinib)"
+   ],
+   "rebut": [
+    "VOXZOGO is sole CNP analog approved for achondroplasia and is now the unambiguous primary value driver, but faces",
+    "The lead already covers VOXZOGO, the Amicus products and the enzyme portfolio at a $5B peak",
+    "Data: VOXZOGO approved in achondroplasia: Ph3 annualized growth velocity +1.57 cm/yr vs pbo"
+   ],
+   "flip": "Test: VOXZOGO LTO FDA action (2027-02-28)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "DNLI": {
+   "bear": [
+    "Competition: Takeda idursulfase (Elaprase) — peripheral-only, no CNS penetration — AVLAYAH's key differentiation",
+    "Cap $4.4B is 4x cash: success is largely priced in",
+    "Risk: Brain-delivery platform breadth"
+   ],
+   "rebut": [
+    "AVLAYAH is first IDS enzyme crossing the blood-brain barrier via TV platform, now unambiguous sole primary driver after",
+    "Launch odds judged at 70%: the first brain-penetrant ERT for Hunter syndrome, with strong CSF heparan sulfate data",
+    "Data: Earlier: 91% CSF heparan-sulfate reduction, 93% to normal range"
+   ],
+   "flip": "Test: Q4 2026 AVLAYAH revenue guide $30-32M",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "RARE": {
+   "bear": [
+    "Competition: Competing MPS IIIA programs (Lysogene, Sarepta) for UX111",
+    "Runway 5.7 quarters on $401M cash: a raise likely comes first",
+    "Risk: Two failed late-stage programs (Aspire, setrusumab) shrink the pipeline"
+   ],
+   "rebut": [
+    "DTX401/UX111 are near-term dual gene-therapy launch catalysts",
+    "Cap $1.9B; dilution is priced only partly",
+    "Data: GTX-102 (Angelman) Ph3 Aspire missed primary (Bayley-4 cognitive) and key secondary (MDRI) endpoints on 9/2 (stock -44%)"
+   ],
+   "flip": "Test: DTX301 (OTC deficiency) Ph3 data on second primary endpoint",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ZVRA": {
+   "bear": [
+    "Competition: Cyclo Therapeutics ADAMANS-1 (cyclodextrin) remains sole potential future NPC competitor",
+    "Risk: Ultra-rare launch decelerating"
+   ],
+   "rebut": [
+    "MIPLYFFA remains sole approved NPC therapy though Q4→Q1 deceleration has not reversed",
+    "Data: MIPLYFFA approved in NPC: Ph2/3 5-domain NPCCSS −1.40 vs pbo at 12 mo (65% slower annual progression)"
+   ],
+   "flip": "Test: MIPLYFFA infant (<24 mo) sNDA filing Q1 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PLYX": {
+   "bear": [
+    "Competition: BioMarin Brineura, approved CLN2 only",
+    "Runway 2.7 quarters on $8M cash: a raise likely comes first",
+    "Risk: No data"
+   ],
+   "rebut": [
+    "FDA Fast Track now covers all 4 SOTERIA indications (CLN2 Mar 2026, others Apr 2026)",
+    "Cap $100M; dilution is priced only partly",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: SOTERIA first patient dosed (company-guided trial initiation Q4 2026)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SPRB": {
+   "bear": [
+    "n=22 vs natural history, not placebo",
+    "Ultra-rare MPS IIIB: small revenue",
+    "Runway 5.9 quarters"
+   ],
+   "rebut": [
+    "6-year durable HS normalization + cognitive stabilization",
+    "No approved therapy; PRV upside",
+    "Cap $117M"
+   ],
+   "flip": "FDA rejects natural-history comparison",
+   "src": [
+    "our data: efficacy, sci_risk"
+   ]
+  },
+  "MNPR": {
+   "bear": [
+    "Molybdenum tolerability; Alexion dropped the program",
+    "Chelation SoC cheap and established",
+    "Rolling NDA execution risk"
+   ],
+   "rebut": [
+    "UWDRS-III p=0.006 neuro benefit SoC lacks",
+    "$129M cash, 20 quarters runway",
+    "Rare-disease pricing"
+   ],
+   "flip": "NDA refusal-to-file or CMC issues",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "AMLX": {
+   "bear": [
+    "Cap $4.1B is 5x cash: success is largely priced in",
+    "Risk: PBH is a newer, still-being-sized market"
+   ],
+   "rebut": [
+    "First therapy for post-bariatric hypoglycemia (avexitide, 55% event reduction) — a growing market as bariatric/GLP-1 use rises",
+    "Data: Ph3 LUCIDITY (PBH) positive: 55% reduction in Level 2/3 hypoglycemia events vs pbo — the first therapy"
+   ],
+   "flip": "Test: Avexitide NDA submission (PBH)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "XERS": {
+   "bear": [
+    "Competition: Novartis Signifor for Cushing's",
+    "Cap $3.5B is 27x cash: success is largely priced in",
+    "Risk: Cushing's competition"
+   ],
+   "rebut": [
+    "Recorlev Q1 2026 net revenue $49.8M, +95% YoY",
+    "A growing commercial rare-endocrine franchise (Recorlev/Cushing's +95%) + a once-weekly levothyroxine (XP-8121) in Ph3",
+    "Data: Recorlev (Cushing's) $71.5M (+93%)"
+   ],
+   "flip": "Test: XP-8121 Ph3 Cornerstone start by YE2026 (topline late 2028, launch 2030)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MBX": {
+   "bear": [
+    "Competition: Ascendis YORVIPATH already approved and scaling (€197M Q1 2026 revenue)",
+    "Cap $4.5B is 5x cash: success is largely priced in",
+    "Risk: 2nd-to-market vs entrenched YORVIPATH"
+   ],
+   "rebut": [
+    "Avail full Ph2 data (Jun 12, 2026): 63% responder at wk12 vs 31% pbo, 57% at 1yr",
+    "Re-judged canvuparatide: PTH replacement is validated (Ascendis' Yorvipath approved) and Ph2 Avail was clean (63% vs 31% responders",
+    "Data: Ph2 Avail + 1yr OLE: 63% responder W12 vs 31% pbo"
+   ],
+   "flip": "Test: Canvuparatide Ph3 oPTimize enrollment/topline",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "GLUE": {
+   "bear": [
+    "Competition: Ziltivekimab (Novo, IL-6 inhibitor) Ph3 ASCVD CRP, ~2yr ahead",
+    "Risk: CRP→MACE translation unproven"
+   ],
+   "rebut": [
+    "MRT-8102 Ph1 85% CRP cut (n=24) strong signal",
+    "Data: Ph1 GFORCE-1 positive (Oct 1): n=108, NEK7 down 80-90%, hsCRP -85%, Lp (a) -24%, no SAEs, via an"
+   ],
+   "flip": "Test: MRT-8102 GEMINI-1 gout Ph2 start Q4 2026 (data 2H 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "AMRN": {
+   "bear": [
+    "US genericized; sales flat ~$36M/qtr",
+    "Ex-US ramp depends on partners",
+    "Olezarsen adjacent"
+   ],
+   "rebut": [
+    "3 quarters positive cash flow; cap $228M < $323M cash",
+    "Europe +113% QoQ",
+    "REDUCE-IT 25% MACE"
+   ],
+   "flip": "Ex-US growth stalls and cash flow turns negative",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "MDGL": {
+   "bear": [
+    "Competition: GLP-1 agonists (semaglutide, tirzepatide) pursuing MASH indications could cannibalize if approved with combined weight-loss+MASH benefit",
+    "Cap $10.6B is 11x cash: success is largely priced in",
+    "Risk: GLP-1 competition (semaglutide MASH)"
+   ],
+   "rebut": [
+    "first/only approved MASH therapy",
+    "Single product: added only the cirrhosis label expansion, which is not in the MASH peak",
+    "Data: Rezdiffra approved in MASH F2-F3: Ph3 MAESTRO-NASH resolution 26-30% vs 10% pbo"
+   ],
+   "flip": "Test: MAESTRO-NASH OUTCOMES (F4c) data late 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "GALT": {
+   "bear": [
+    "Competition: Rezdiffra addresses MASH generally but not decompensation/portal HTN specifically",
+    "Runway 3.7 quarters on $12M cash: a raise likely comes first",
+    "Risk: NAVIGATE missed FAS significance"
+   ],
+   "rebut": [
+    "positive FDA Type C alignment on endpoint/path for full approval de-risks registration strategy, but NAVIGATE Ph2b missed FAS",
+    "Cap $272M; dilution is priced only partly",
+    "Data: Ph2b NAVIGATE: new-varix development 17.8% pbo vs 10.1% belapectin (p=0.13 FAS, per-protocol stronger) — aimed at preventing varices"
+   ],
+   "flip": "Test: Annual stockholders meeting Dec 3 2026 with additional Ph3 information expected",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "RYTM": {
+   "bear": [
+    "Cap $9.1B is 28x cash: success is largely priced in",
+    "Risk: EMANATE failed the genetic expansion"
+   ],
+   "rebut": [
+    "The lead already includes the hypothalamic-obesity label and oral bivamelagon",
+    "Data: IMCIVREE approved in genetic obesity: Ph3 ≥10% weight loss in 80% (POMC) and 46% (LEPR) of pts at"
+   ],
+   "flip": "Test: Bivamelagon Ph3 initiation (acquired HO) by YE2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "VKTX": {
+   "bear": [
+    "Competition: Lilly tirzepatide (Zepbound, approved, $3B+/yr) and Novo semaglutide (Wegovy, $10B+/yr) both years ahead commercially",
+    "Cap $5.2B is 5x cash: success is largely priced in",
+    "Risk: 13-wk data must hold to 72wk"
+   ],
+   "rebut": [
+    "SC VANQUISH-1/2 fully enrolled but topline not until 2027-2028",
+    "A late, undifferentiated incretin: peak $1.2B",
+    "Data: Ph2 VENTURE (subQ): up to 14.7% weight loss at 13 wks"
+   ],
+   "flip": "Test: VANQUISH-1/2 78-wk Ph3 completion in 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "KLRA": {
+   "bear": [
+    "Competition: Lilly tirzepatide (approved, dominant)",
+    "Risk: Magnitude vs tirzepatide/retatrutide"
+   ],
+   "rebut": [
+    "ribupatide 23.6% Wk36 China Ph2 competitive but unproven in global Ph3",
+    "Data: No efficacy data yet for Kailera's own KAI-7535"
+   ],
+   "flip": "Test: Oral ribupatide Ph3 start 1H27",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "VANI": {
+   "bear": [
+    "Competition: Weekly injectable Wegovy/Zepbound (mature, dominant)",
+    "Runway 2.8 quarters on $15M cash: a raise likely comes first",
+    "Risk: No efficacy data yet"
+   ],
+   "rebut": [
+    "implant eliminates injection burden and now has Novo Nordisk clinical-evaluation agreement (Jul 2026) as validation, but NPM-139 SLIM",
+    "Cap $130M; dilution is priced only partly",
+    "Data: SLIM-1 (open-label, n=10/arm, 4 wks): weight loss 0.79% vs 0.82% Wegovy 0.25 mg"
+   ],
+   "flip": "Test: Start of NPM-139 Ph2 dose-ranging weight-maintenance trial in 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "GUTS": {
+   "bear": [
+    "Runway 2.0 quarters on $32M cash: a raise likely comes first",
+    "Risk: Endoscopic-procedure adoption"
+   ],
+   "rebut": [
+    "Cap $107M; dilution is priced only partly",
+    "Data: Ph3 REMAIN-1 pivotal 6-mo (n=308): Revita pts kept about 80% of GLP-1-induced weight loss vs 67% sham"
+   ],
+   "flip": "Test: REMAIN-1 12-month pivotal topline Q1 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "RANI": {
+   "bear": [
+    "Competition: Novo Rybelsus, Lilly oral orforglipron, Structure aleniglipron (16.3% Ph2b) — all ahead on clinical-stage weight-loss proof",
+    "Runway 5.6 quarters on $45M cash: a raise likely comes first",
+    "Risk: Ingestible-capsule delivery at scale"
+   ],
+   "rebut": [
+    "RT-114 Ph1a (Jul 2026) beat matched SC dose bioavailability (>150%), a surprise vs prior RaniPill assets",
+    "Cap $85M; cash covers most of it",
+    "Data: Efficacy (weight loss) unproven"
+   ],
+   "flip": "Test: RT-114 Ph1a expansion data by year-end 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "VCEL": {
+   "bear": [
+    "Cap $3.1B is 13x cash: success is largely priced in",
+    "Risk: Elective-procedure demand"
+   ],
+   "rebut": [
+    "A profitable, growing cell-therapy franchise — MACI (knee cartilage) + burn care (Epicel/NexoBrid)",
+    "Data: MACI approved for knee cartilage defects: Ph3 SUMMIT KOOS pain 37→83 vs 36→71 and function 15→61 vs 13→49"
+   ],
+   "flip": "Test: FY2026 results and FY27 guidance Q1 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "EWTX": {
+   "bear": [
+    "Competition: BMS Camzyos, Cytokinetics aficamten carry LVEF-monitoring burden EDG-7500 lacks",
+    "Risk: Ph3 confirmation vs entrenched mavacamten/aficamten"
+   ],
+   "rebut": [
+    "EDG-7500 now sole pipeline driver after sevasemten/Becker sold to Servier ($2.65B, $1.55B upfront, Jun 1 2026)",
+    "Data: Ph2 CIRRUS-HCM (open-label, n=53: 20 oHCM, 33 nHCM, 12 wks): no LVEF<50%, no meaningful LVEF change"
+   ],
+   "flip": "Test: EDG-7500 Phase 3 HCM initiation",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "SRPT": {
+   "bear": [
+    "3 gene-therapy deaths; label limited to ambulatory with boxed warning",
+    "DYNE-251 BLA accepted for exon-51",
+    "Elevidys $83.5M/qtr, down from peak"
+   ],
+   "rebut": [
+    "PMO franchise $240M/qtr; $999M cash",
+    "Cap $1.4B ≈ 1x sales",
+    "Sirolimus regimen could reopen non-ambulatory"
+   ],
+   "flip": "Another death or Elevidys sales below $50M/qtr",
+   "src": [
+    "our data: efficacy, sci_risk"
+   ]
+  },
+  "CPIX": {
+   "bear": [
+    "Ph2 n=41; LVEF-to-outcome link uncertain",
+    "Deramiocel (CAPR) in the same space",
+    "Ph3 plan dropped (catalyst review)"
+   ],
+   "rebut": [
+    "+5.4% LVEF vs natural history, durable to 36 months",
+    "Fast Track + Orphan + Rare Pediatric",
+    "Commercial Caldolor business"
+   ],
+   "flip": "No Ph3 funding path",
+   "src": [
+    "our data: efficacy, threat; catalyst review Dec 17"
+   ]
+  },
+  "SRRK": {
+   "bear": [
+    "Competition: Risdiplam/nusinersen/zolgensma near-normalize SMA",
+    "Runway 5.6 quarters on $414M cash: a raise likely comes first",
+    "Risk: SMA add-on market size"
+   ],
+   "rebut": [
+    "first muscle-targeted add-on in SMA",
+    "Cap $6.2B; dilution is priced only partly",
+    "Data: Ph3 SAPPHIRE (apitegromab, SMA): HFMSE +1.8 pts vs pbo (p=0.019)"
+   ],
+   "flip": "Test: EU CHMP opinion on apitegromab MAA 1H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MENS": {
+   "bear": [
+    "Competition: Tamsulosin (generic) dominates 1L",
+    "Risk: US Ph3 failed"
+   ],
+   "rebut": [
+    "Not — FDA confirmed US pivotal trial failed stat sig vs pbo",
+    "Data: Botreso (API-1) is a botanical drug targeting bladder outlet/detrusor smooth muscle function in BPH-related LUTS — fits"
+   ],
+   "flip": "Test: API comparability / strategy post-failure",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "RAPP": {
+   "bear": [
+    "Ph2a open-label n=27; Ph3 must confirm",
+    "Cenobamate and azetukalner (XENE) set high bars",
+    "AMPA class has CNS side effects"
+   ],
+   "rebut": [
+    "72% seizure reduction, 24% seizure free",
+    "TARP-γ8 selectivity aims to avoid whole-brain effects",
+    "$815M cash"
+   ],
+   "flip": "Ph3 shows <40% median reduction or dizziness issues",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "BHVN": {
+   "bear": [
+    "Competition: Graves': FcRn antibodies (Immunovant IMVT-1402, batoclimab) + antithyroid drugs/RAI",
+    "Runway 1.5 quarters on $164M cash: a raise likely comes first",
+    "Risk: Degrader durability/safety"
+   ],
+   "rebut": [
+    "MoDE extracellular degradation gives rapid, deep IgG/autoantibody lowering, differentiated from FcRn antibodies",
+    "Cap $2.0B; dilution is priced only partly",
+    "Data: BHV-1400 (IgAN): >60% median Gd-IgA1 reduction within hours, up to 81% max"
+   ],
+   "flip": "Test: BHV-1400 IgAN Ph3 start 4Q26",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "DRUG": {
+   "bear": [
+    "Competition: Fenfluramine (Fintepla) in Dravet/LGS",
+    "Risk: Open-label"
+   ],
+   "rebut": [
+    "selective biased 5-HT2C agonist avoids serotonin syndrome",
+    "Data: Ph2 breakthrough (open-label, n=11 absence): 73% median absence-seizure reduction (p<0.01) — a biased 5-HT2C agonist (avoiding the off"
+   ],
+   "flip": "Test: FDA full partial-hold letter due ~30 days from 11/2/26 notice",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "OVID": {
+   "bear": [
+    "53% GABA-AT inhibition at low dose: strong target engagement",
+    "Vigabatrin efficacy validates the mechanism",
+    "$161M cash, 10 quarters"
+   ],
+   "rebut": [
+    "No efficacy data yet",
+    "Retinal toxicity must be shown absent over long dosing",
+    "$572M cap for a Ph1 asset"
+   ],
+   "flip": "Ph2 seizure reduction ≥30% with clean visual fields",
+   "src": [
+    "our data: efficacy, threat"
+   ],
+   "side": "against our short"
+  },
+  "STOK": {
+   "bear": [
+    "Competition: Fenfluramine/cannabidiol are standard add-ons",
+    "Cap $2.4B is 7x cash: success is largely priced in",
+    "Risk: Intrathecal antisense"
+   ],
+   "rebut": [
+    "disease-modifying ASO targeting SCN1A",
+    "A disease-modifying Dravet antisense (~80% seizure cut + cognitive gains) — EMPEROR Ph3 is the pivotal",
+    "Data: MONARCH/ADMIRAL OLE: durable ~80% seizure reduction + Vineland-3 cognition/behavior GAINS through 4yr — disease-modifying (not just seizures)"
+   ],
+   "flip": "Test: EMPEROR Ph3 topline (guided Q3 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CAMP": {
+   "bear": [
+    "Risk: Preclinical"
+   ],
+   "rebut": [
+    "Data: Preclinical (TIDES): raised seizure threshold + reduced tonic-clonic severity in PTZ models"
+   ],
+   "flip": "Test: ASCEND Ph1/2 first patient dosed, guided by year-end 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ABCL": {
+   "bear": [
+    "Competition: Veoza (fezolinetant) and elinzanetant approved oral NK3R antagonists",
+    "Cap $3.5B is 5x cash: success is largely priced in",
+    "Risk: Single small Ph2 (~80 women)"
+   ],
+   "rebut": [
+    "once-monthly mAb dosing vs daily oral competitors, but efficacy unproven vs approved comparators",
+    "30% odds, peak $1.5B: positive Ph2, but a monthly injection arrives third behind two approved oral NK3 antagonists",
+    "Data: ABCL635 (monthly NK3R-targeting antibody, VMS) Ph2 topline (Aug 10) positive: single 600 mg dose, pbo-adj -5.3 daily moderate/severe"
+   ],
+   "flip": "Test: Late-stage ABCL635 menopausal VMS development start in 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "PRAX": {
+   "bear": [
+    "Competition: Off-label propranolol/primidone (cheap generics)",
+    "Cap $10.6B is 8x cash: success is largely priced in",
+    "Risk: ET endpoint (mADL11) durability"
+   ],
+   "rebut": [
+    "first-in-class Cav3 inhibitor",
+    "Added relutrigine and vormatrigine, Praxis's two epilepsy programs behind ulixacaltamide (essential tremor)",
+    "Data: Ph3 ESSENTIAL3: mADL11 −4.3 vs −1.7 pbo W8 (p<0.0001)"
+   ],
+   "flip": "Test: Relutrigine NDA PDUFA 12/27/26",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "DSGN": {
+   "bear": [
+    "Frataxin +65% blood, +42% muscle after 4 weeks",
+    "Larimar BLA on frataxin surrogate could set a precedent",
+    "$209M cash"
+   ],
+   "rebut": [
+    "Small n, 4-week IV; mFARS change noise",
+    "Skyclarys approved; Larimar ahead",
+    "$591M cap"
+   ],
+   "flip": "12-week data durable and FDA accepts the frataxin surrogate",
+   "src": [
+    "our data: efficacy, threat"
+   ],
+   "side": "against our short"
+  },
+  "NGEN": {
+   "bear": [
+    "Ph2a n≈24; regeneration unprecedented in chronic SCI",
+    "Cash $56M for a Ph3",
+    "Hand-function endpoint approval path unclear"
+   ],
+   "rebut": [
+    "GRASSP +3.7 vs +0.4 (p=0.0155)",
+    "No approved competitor",
+    "Cap $216M"
+   ],
+   "flip": "Ph3 fails to replicate GRASSP gain",
+   "src": [
+    "our data: efficacy, sci_risk"
+   ]
+  },
+  "ALKS": {
+   "bear": [
+    "Competition: Takeda oveporexton (TAK-861, not TAK-994): Ph3 FirstLight/RadiantLight data at SLEEP 2026, Priority Review, PDUFA Q3 2026",
+    "Cap $9.5B is 12x cash: success is largely priced in",
+    "Risk: Alixorexton is now racing an ALREADY-APPROVED first-in-class competitor (Takeda's ORZEYFUL), not a parallel development race — a materially"
+   ],
+   "rebut": [
+    "selective OX2R agonist targets hypocretin deficiency",
+    "A commercial pharma with an oral orexin agonist (alixorexton) targeting the root of narcolepsy — a transformational class",
+    "Data: Ph2 Vibrance-1 (NT1): MWT/ESS wakefulness improved (p<0.0001)"
+   ],
+   "flip": "Test: Brilliance Ph3 narcolepsy topline beginning mid-2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "AXSM": {
+   "bear": [
+    "Competition: Off-label antipsychotics (risperidone, quetiapine) still dominant",
+    "Cap $7.8B is 25x cash: success is largely priced in",
+    "Risk: Commercial execution across a broad CNS franchise"
+   ],
+   "rebut": [
+    "first FDA-approved non-antipsychotic for AD agitation",
+    "The lead covers Auvelity, Symbravo and Sunosi",
+    "Data: ADVANCE-1/ACCORD-2 (AD agitation): CMAI −3.9 vs pbo + 72% relapse-risk reduction — Auvelity approved for AD agitation"
+   ],
+   "flip": "Test: ENGAGE solriamfetol BED Ph3 topline 1Q 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "AVXL": {
+   "bear": [
+    "Competition: Leqembi/Donanemab approved amyloid clearance therapies",
+    "Risk: Needs a new US confirmatory Ph3 after regulators rejected the subgroup data"
+   ],
+   "rebut": [
+    "oral disease-modifying approach",
+    "Data: Ph2/3: ADAS-Cog13 −2.03 (36% slowing) ITT (p=0.0079), CDR-SB benefit — but FDA/EMA found the subgroup analyses insufficient"
+   ],
+   "flip": "Test: US AD Ph3 design / Rett RS-005 start",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ACOG": {
+   "bear": [
+    "Competition: Generic donepezil (<$5/month), generic galantamine, rivastigmine patch",
+    "Cap $200M is 5x cash: success is largely priced in",
+    "Risk: Competing with cheap generic donepezil"
+   ],
+   "rebut": [
+    "reformulation prodrug of galantamine with improved GI tolerability",
+    "Peak cut $0.96B→$0.15B: ZUNVEYL is a galantamine reformulation selling ~$31M/yr against generic donepezil",
+    "Data: ZUNVEYL Q3 2026 net revenue about $7.8M (+30% vs $6.0M in Q2, +230% YoY)"
+   ],
+   "flip": "Test: CONVERGE real-world evidence dataset update, December 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "COYA": {
+   "bear": [
+    "Competition: AMX0035 (approved), tofersen (SOD1-ALS)",
+    "Runway 5.2 quarters on $36M cash: a raise likely comes first",
+    "Risk: No efficacy yet"
+   ],
+   "rebut": [
+    "mechanistically novel dual-Treg/monocyte combo but no randomized ALS efficacy data yet",
+    "Cap $72M; dilution is priced only partly",
+    "Data: Ph2 ALSTARS (DBPC): Thesis = boosting regulatory T-cells to slow ALS neuroinflammation"
+   ],
+   "flip": "Test: ALSTARS Ph2/3 24-week double-blind topline, early Q2 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MNOV": {
+   "bear": [
+    "Competition: AMX0035, tofersen approved",
+    "Risk: Repurposed drug, long/mixed history"
+   ],
+   "rebut": [
+    "Not — ibudilast is decades-old repurposed anti-inflammatory approved in Japan for other uses",
+    "Data: Ph2b COMBAT-ALS/3 (n=234) fully enrolled"
+   ],
+   "flip": "Test: COMBAT-ALS double-blind topline results by end of 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CGTX": {
+   "bear": [
+    "Risk: SHIMMER signals were exploratory (key NPI-12 p=0.0545)"
+   ],
+   "rebut": [
+    "Data: After FDA Type C minutes the company is advancing zervimesine for DLB psychosis, which FDA indicated is an"
+   ],
+   "flip": "Test: DLB Phase 3 start (no date given",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ALEC": {
+   "bear": [
+    "ABC brain-carrier platform could re-rate on human data",
+    "$194M cash, 6 quarters",
+    "Partnering interest in BBB shuttles is high"
+   ],
+   "rebut": [
+    "Both progranulin programs failed",
+    "AL137 IND only Q1 2027",
+    "$467M cap for preclinical platform"
+   ],
+   "flip": "First-in-human shows strong brain exposure with low ARIA",
+   "src": [
+    "our data: efficacy, threat"
+   ],
+   "side": "against our short"
+  },
+  "ATHE": {
+   "bear": [
+    "Cap $326M is 12x cash: success is largely priced in",
+    "Risk: Ph2→Ph3 replication"
+   ],
+   "rebut": [
+    "30% odds: a 48% slowing in MSA is a rare positive signal in a fatal disease with no",
+    "Data: Ph2 ATH434-201 (MSA, n=77): UMSARS-I 48% slowing vs pbo at 52 wks (p=0.03) + biomarker support"
+   ],
+   "flip": "Test: ATH434 MSA Ph3 initiation, no start date guided",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ACIU": {
+   "bear": [
+    "Biomarker, not clinical, efficacy",
+    "Anti-α-synuclein class has failed (prasinezumab)",
+    "Runway 12.7 quarters but cap only $131M"
+   ],
+   "rebut": [
+    "CSF antibodies show target engagement",
+    "Cap ≈ cash + partnerships",
+    "Ph2 Part 2 clinical data next"
+   ],
+   "flip": "Part 2 shows no UPDRS signal",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "ACAD": {
+   "bear": [
+    "Competition: Pimavanserin established",
+    "Risk: AD psychosis is a graveyard (pimavanserin failed"
+   ],
+   "rebut": [
+    "Fast Track granted Jul 2026",
+    "Data: Ph2 RADIANT (remlifanserin) missed primary SAPS-H+D at 60 mg (p=0.0603) but showed consistent trends on all four psychosis"
+   ],
+   "flip": "Test: Remlifanserin Ph2 readout in Lewy body dementia psychosis, Q4 2027 (RADIANT detail at CTAD",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "LXRX": {
+   "bear": [
+    "Competition: SGLT2 inhibitors (dapagliflozin/Farxiga, empagliflozin/Jardiance — some genericizing) dominate HF",
+    "Cap $821M is 4x cash: success is largely priced in",
+    "Risk: INPEFA commercial uptake vs entrenched (genericizing) SGLT2s"
+   ],
+   "rebut": [
+    "Sotagliflozin = dual SGLT1/2 inhibitor (gut + kidney) — differentiated vs pure SGLT2s, with CV-outcomes data (SOLOIST-WHF +",
+    "FULLY RE-BASED on SOTAGLIFLOZIN (moved to CARDIO)",
+    "Data: INPEFA (sotagliflozin) approved for HF: Ph3 SOLOIST-WHF cut CV death + HF events 33% (HR 0.67)"
+   ],
+   "flip": "Test: SONATA-HCM Ph3 topline and Zynquista NDA resubmission, both Q1 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "OKYO": {
+   "bear": [
+    "Runway 4.7 quarters on $21M cash: a raise likely comes first",
+    "Risk: Very small n"
+   ],
+   "rebut": [
+    "Cap $107M; dilution is priced only partly",
+    "Data: Ph2a (n=6 vs 6): VAS −5.5 vs −2.75 pbo"
+   ],
+   "flip": "Test: NEPTUNE Ph3 enrollment ongoing",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ANIK": {
+   "bear": [
+    "Cingal NDA not filed; Hyalofast PMA deficiency",
+    "HA injection reimbursement under pressure",
+    "Cash $45M"
+   ],
+   "rebut": [
+    "Cingal beat triamcinolone at wk26 (p=0.04)",
+    "Joint-preservation portfolio",
+    "Cap $194M"
+   ],
+   "flip": "PMA or NDA delays past 2027",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "NTRB": {
+   "bear": [
+    "Competition: BuTrans/Butec buprenorphine patches",
+    "Runway 5.9 quarters on $3M cash: a raise likely comes first",
+    "Risk: No data"
+   ],
+   "rebut": [
+    "abuse-deterrent mechanism plausible but zero human data",
+    "Cap $67M; dilution is priced only partly",
+    "Data: Abuse-deterrent fentanyl patch"
+   ],
+   "flip": "Test: HAP study initiation/IND filing",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "HRTX": {
+   "bear": [
+    "Competition: EXPAREL (liposomal bupivacaine) dominant",
+    "Risk: Real financial stress: Q2 revenue missed internal expectations, guidance was withdrawn, and the company had to amend its"
+   ],
+   "rebut": [
+    "durable opioid-sparing effect but crowded wound-instillation niche vs EXPAREL",
+    "Data: ZYNRELEF (long-acting non-opioid post-surgical analgesia) +27% YoY"
+   ],
+   "flip": "Test: Close of CorMedix asset purchase (Heron stockholder vote and HSR clearance) expected Q1 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "HALO": {
+   "bear": [
+    "Competition: Competitor SC delivery platforms (Antares, Enable Injections)",
+    "Cap $11.4B is 11x cash: success is largely priced in",
+    "Risk: Ongoing patent litigation with Merck over ENHANZE technology infringement carries an uncertain timeline and outcome"
+   ],
+   "rebut": [
+    "dominant SC-conversion platform, 12+ partners",
+    "Added the autoinjector business and other delivery royalties",
+    "Data: Delivery platform: ENHANZE subcutaneous versions approved on PK non-inferiority vs IV partner drugs"
+   ],
+   "flip": "Test: Partner SC launches",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CING": {
+   "bear": [
+    "CRL on CMC; resubmission re-guided",
+    "Crowded ER-stimulant market",
+    "Cash $23M, 3.4 quarters"
+   ],
+   "rebut": [
+    "Efficacy endpoints met",
+    "CMC fixes are solvable",
+    "Cap $65M"
+   ],
+   "flip": "Second CRL or dilutive raise",
+   "src": [
+    "our data: efficacy, threat; catalyst review Dec 17"
+   ]
+  },
+  "NMRA": {
+   "bear": [
+    "Runway 2.8 quarters on $86M cash: a raise likely comes first",
+    "Risk: Lead MDD drug failed"
+   ],
+   "rebut": [
+    "Cap $42M; cash covers most of it",
+    "Data: PIVOTED: navacaprant (KOR, for MDD) Ph3 failed KOASTAL-1"
+   ],
+   "flip": "Test: NMRA-215 Ph1 SAD data (obesity) 1Q27",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "DFTX": {
+   "bear": [
+    "Psychedelic trial unblinding inflates effect sizes",
+    "LSD session logistics limit uptake",
+    "$4.2B cap prices approval and launch"
+   ],
+   "rebut": [
+    "Three positive Ph3s; HAM-A −5.4 (d=0.81)",
+    "$1.05B cash",
+    "No approved psychedelic anxiolytic"
+   ],
+   "flip": "FDA demands functional unblinding controls",
+   "src": [
+    "our data: efficacy, sci_risk"
+   ]
+  },
+  "NBIX": {
+   "bear": [
+    "Competition: Auvelity, Rexulti, Abilify generic augmentation options",
+    "Cap $17.1B is 22x cash: success is largely priced in",
+    "Risk: Ph2→Ph3 replication"
+   ],
+   "rebut": [
+    "potential first-in-class AMPA PAM, but Phase 3 topline pushed to 2027 and company is diversifying away via M&A",
+    "Our value already counts today's INGREZZA and CRENESSITY sales (about $4.5B/yr at the standard multiple",
+    "Data: Ph2 SAVITRI (adjunctive MDD): MADRS −7.5 at D56, remission 48.7% vs 22.8% pbo — a novel AMPA mechanism"
+   ],
+   "flip": "Test: Osavampator Ph3 (adjunctive MDD)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "GHRS": {
+   "bear": [
+    "US IND hold history; regulatory path uncertain",
+    "Spravato entrenched",
+    "Unblinding risk"
+   ],
+   "rebut": [
+    "MADRS −15.5 at day 8 (p<0.001)",
+    "Minutes-long inhaled session",
+    "$351M cash"
+   ],
+   "flip": "Ph3 effect below −6 MADRS",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "SPTX": {
+   "bear": [
+    "Competition: Zuranolone (Zurzuvae) oral GABA-A already approved",
+    "Risk: Target engagement ≠ clinical benefit yet"
+   ],
+   "rebut": [
+    "TSST PD-only signal to date",
+    "Data: GlyphAllo (oral neuroactive-steroid prodrug): Ph2a showed target engagement (cortisol response p=0.0001)"
+   ],
+   "flip": "Test: BUOY-1 Ph2 (MDD)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ANRO": {
+   "bear": [
+    "Competition: Spravato, Auvelity, Rexulti",
+    "Cap $1.5B is 5x cash: success is largely priced in",
+    "Risk: Biomarker-selection must hold prospectively"
+   ],
+   "rebut": [
+    "Ph2a met primary/secondary MADRS endpoints",
+    "Precision-psychiatry (EEG-biomarker-selected) TRD treatment (ALTO-207 Ph2a positive) — a differentiated selection angle",
+    "Data: Ph2a ALTO-207 (n=32): significant MADRS improvement vs pbo"
+   ],
+   "flip": "Test: PACE-2 Ph3 initiation early 2027 (pending FDA alignment)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "NRXP": {
+   "bear": [
+    "Competition: Spravato leads IV-TRD",
+    "Runway 2.5 quarters on $20M cash: a raise likely comes first",
+    "Risk: A real, multi-year pattern of NDA filing delays (2024→2025→2026→2027) despite favorable regulatory signals is a genuine execution risk"
+   ],
+   "rebut": [
+    "FDA Type C meeting agreed to consider existing trial + RWE (65k pts) for NDA",
+    "Cap $96M; dilution is priced only partly",
+    "Data: NRX-100 (preservative-free IV ketamine): PCORI RCT (n=400) showed IV ketamine non-inferior to ECT w 0% vs 30% memory"
+   ],
+   "flip": "Test: Rolling NRX-100 NDA submission by year-end 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "NERV": {
+   "bear": [
+    "Prior FDA rejection",
+    "Negative-symptom endpoints are hard",
+    "Cash $77M"
+   ],
+   "rebut": [
+    "Confirmatory Ph3 underway",
+    "No approved therapy",
+    "Cap $148M"
+   ],
+   "flip": "Confirmatory Ph3 misses NSFS",
+   "src": [
+    "our data: efficacy, sci_risk"
+   ]
+  },
+  "MPLT": {
+   "bear": [
+    "Cobenfy approved first; second-mover muscarinic",
+    "Only one dose met primary in ZEPHYR",
+    "Tolerability edge unproven head-to-head"
+   ],
+   "rebut": [
+    "ZEPHYR positive; cap $385M < $463M cash",
+    "Co-formulation aims at KarXT's GI issues",
+    "Large schizophrenia market"
+   ],
+   "flip": "Ph3 shows no tolerability edge over Cobenfy",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "EBS": {
+   "bear": [
+    "Competition: Kloxxado (Emergent own, acquired from Hikma), generic naloxone (Teva/Padagis/Amneal), Zimhi",
+    "Risk: The NARCAN franchise is under real, accelerating competitive and pricing pressure (new nasal naloxone entrants), reflected in"
+   ],
+   "rebut": [
+    "commoditizing branded naloxone facing generic price pressure",
+    "Data: Q3 2026 (reported Nov 2): total revenue $110.0M, down 52%"
+   ],
+   "flip": "Test: No dated catalyst: NARCAN share vs generics and US government MCM contract awards",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "BRVE": {
+   "bear": [
+    "Competition: Mavacamten (Camzyos), aficamten (Cytokinetics), EDG-7500 (Edgewise) are ahead in the same class",
+    "Cap $3.0B is 6x cash: success is largely priced in",
+    "Risk: Myosin-inhibitor LVEF-drop class effect"
+   ],
+   "rebut": [
+    "A 4th cardiac myosin inhibitor into oHCM/nHCM — differentiation (potency, LVEF-drop, dosing) unproven",
+    "Peak cut $3.0B→$1.0B: third cardiac myosin inhibitor behind mavacamten and aficamten",
+    "Data: 52-wk oHCM OLE (n=42): mean pVO2 +2.7 mL/kg/min and KCCQ-CSS +17.3 points from OLE baseline"
+   ],
+   "flip": "Test: Hengrui China Ph3 topline (oHCM) 1H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "LTGO": {
+   "bear": [
+    "Competition: Vertex's Journavx (approved Nav1.8) is the first-mover",
+    "Risk: Nav1.8 efficacy magnitude vs Journavx"
+   ],
+   "rebut": [
+    "2nd-wave Nav1.8 (after Journavx) — differentiation on potency/PK unproven",
+    "Data: real positive Ph2b data (not 'pending'): 343-patient abdominoplasty trial hit its primary endpoint (SPID48), both doses showed significant"
+   ],
+   "flip": "Test: Ph3 bunionectomy and safety trials start (undated, on track)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "OBX": {
+   "bear": [
+    "Competition: Amtagvi (Iovance, approved TIL)",
+    "Cap $1.0B is 5x cash: success is largely priced in",
+    "Risk: TIL manufacturing/logistics at scale"
+   ],
+   "rebut": [
+    "IL2-free, membrane-bound-IL15 TIL with a lighter regimen than lifileucel (Amtagvi) + higher early ORR",
+    "A next-gen TIL (IL2-free, membrane-IL15) with the highest reported melanoma ORR (67%) across TIL modalities and a lighter",
+    "Data: SITC 2026: amsoki-cel (OBX-115) 67% ORR (10/15 at RP2D, 2 CR, 8 PR), mPFS 8.3 mo, mDOR not"
+   ],
+   "flip": "Test: Registration-enabling cohort topline expected year-end 2027 (enrollment complete end Q1 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ATTO": {
+   "bear": [
+    "Competition: Nemolizumab (Nemluvio, approved anti-IL-31), dupilumab (Dupixent) dominate the itch/AD space",
+    "Risk: No efficacy data yet"
+   ],
+   "rebut": [
+    "Long-acting anti-IL-31 — differentiation is dosing convenience + itch depth vs Nemluvio/Dupixent",
+    "Data: Ph1b 12-wk: CP PP-NRS4 82% vs 22% pbo (p<0.01), PP-NRS<2 47% vs 0%"
+   ],
+   "flip": "Test: ATTUNE-CPUO and ATTUNE-AD Ph2 trial initiations (1H 2027)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "BLSM": {
+   "bear": [
+    "n=40, 6.9-month follow-up",
+    "Other 4th-gen EGFR TKIs coming",
+    "Bilirubin/rash tolerability"
+   ],
+   "rebut": [
+    "45% ORR in C797S after osimertinib",
+    "No approved targeted option",
+    "$225M cash"
+   ],
+   "flip": "Durability <6 months on update",
+   "src": [
+    "our data: efficacy, threat, sci_risk"
+   ]
+  },
+  "SCTX": {
+   "bear": [
+    "No human data; behind Verve/Lilly and EDIT",
+    "In vivo delivery safety risk",
+    "Peak $5B needs CV outcomes"
+   ],
+   "rebut": [
+    "Epigenetic silencing avoids permanent edits",
+    "Cap $232M vs $174M cash",
+    "Preclinical >50% LDL-C reduction"
+   ],
+   "flip": "First-in-human LDL-C reduction <40% or safety issue",
+   "src": [
+    "our data: efficacy, threat"
+   ]
+  },
+  "VOGX": {
+   "bear": [
+    "Competition: Amylyx avexitide (AMLX, PBH, Ph3-positive, ahead) is the lead PBH therapy",
+    "Risk: PBH market still being sized"
+   ],
+   "rebut": [
+    "A gut-restricted SGLT1 mechanism for PBH (vs avexitide's GLP-1R antagonism) — a second credible approach to a no",
+    "Data: Mizagliflozin (gut-restricted SGLT1i): 2 completed Ph2s in PBH"
+   ],
+   "flip": "Test: EMERGE Ph2b (PBH) topline data, guided 2H 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "CUVL": {
+   "bear": [
+    "Competition: Disc Medicine bitopertin (IRON, EPP, in development) is the emerging oral competitor",
+    "Risk: EPP is ultra-rare (limited TAM)"
+   ],
+   "rebut": [
+    "the only approved EPP drug (a melanocortin/photomedicine franchise with a durable niche moat)",
+    "Data: SCENESSE — the only approved EPP therapy: increases pain-free light exposure"
+   ],
+   "flip": "Test: CUV105 vitiligo Ph3 topline Dec 2026 (per Jul 2026 guidance)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "VRXA": {
+   "bear": [
+    "Competition: Conditionally-active TCE and masked-biologic platforms (Amgen, Janux, Vir) are clinical already",
+    "Risk: No clinical data"
+   ],
+   "rebut": [
+    "Conditionally-active TCE/ADC concept is crowded",
+    "Data: No efficacy data yet"
+   ],
+   "flip": "Test: Partnering of VXA-901 / HER2 ADC",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "MSLE": {
+   "bear": [
+    "Competition: Dystrophin-focused DMD drugs (exon-skip, gene therapy) — but SAT-3247 is complementary, not directly competing",
+    "Risk: Open-label Ph1b"
+   ],
+   "rebut": [
+    "a first-in-class mutation-agnostic muscle-REGENERATION mechanism (complementary to dystrophin drugs) across DMD (+ FSHD)",
+    "Data: SAT-3247 (oral, muscle-regeneration): adult Ph1b (28d) — max grip strength +118% (dominant)/+98% (non-dominant), FVC +5.8% (vs ~5%/yr decline)"
+   ],
+   "flip": "Test: BASECAMP Ph2 topline Q1 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ALNY": {
+   "bear": [
+    "Amvuttra $1.13B/qtr, +59% YoY",
+    "HELIOS-B mortality benefit on top of tafamidis",
+    "$3.6B cash; deep pipeline"
+   ],
+   "rebut": [
+    "$22.8B cap prices continued hypergrowth",
+    "Generic tafamidis and acoramidis pressure price",
+    "CM demand normalizing after launch"
+   ],
+   "flip": "Amvuttra keeps beating consensus by >10%",
+   "src": [
+    "our data: efficacy, threat"
+   ],
+   "side": "against our short"
+  },
+  "INSM": {
+   "bear": [
+    "Competition: Other DPP1 inhibitors or neutrophil elastase approaches in development could follow",
+    "Cap $37.4B is 33x cash: success is largely priced in",
+    "Risk: Exacerbation reduction is modest (15-19%)"
+   ],
+   "rebut": [
+    "Strong - first and only approved bronchiectasis drug, oral once-daily, with DPP1 mechanism in other neutrophil-driven diseases",
+    "Added ARIKAYCE (about $450M/yr now",
+    "Data: Ph3 ASPEN: 10 mg and 25 mg cut annualized pulmonary exacerbation rate 19.4% and 15.5% vs pbo"
+   ],
+   "flip": "Test: Arikayce sNDA (MAC lung disease) FDA decision, priority review, PDUFA Jan 28 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "BNTX": {
+   "bear": [
+    "Competition: Ivonescimab (Summit/Akeso), Pfizer (SSGJ-707) and Merck PD-1xVEGF bispecifics are racing for the same 1L NSCLC market",
+    "Risk: PD-(L)1xVEGF class efficacy over pembrolizumab not yet shown in randomized Phase 3"
+   ],
+   "rebut": [
+    "PD-L1xVEGF bispecific with BMS resources and a broad Phase 3 program, but several rival bispecifics are ahead",
+    "Data: ROSETTA Lung-107 (2L NSCLC, pumitamig + docetaxel): encouraging antitumor activity, manageable safety (no figures in release)"
+   ],
+   "flip": "Test: Pumitamig ROSETTA Phase 3 progress and first late-stage readouts",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ADRX": {
+   "bear": [
+    "Competition: Ionis' donidalorsen and Takeda's lanadelumab are established",
+    "Risk: Human efficacy rests on n=3 patients"
+   ],
+   "rebut": [
+    "6-monthly dosing would be the longest interval in HAE prophylaxis, but efficacy is unproven in a randomized trial",
+    "Data: Ph1 (n=43 healthy volunteers): single 300 mg dose cut plasma kallikrein 93% at nadir, w 80% reduction maintained"
+   ],
+   "flip": "Test: STOP-HAE Phase 3 topline, guided by year-end 2027",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "KRSA": {
+   "bear": [
+    "$456M cash = 18% of cap; runway 27 quarters, no forced raise",
+    "Roche trontinemab validated the TfR1 shuttle: rapid amyloid clearance, Ph3 started",
+    "Specialists bought ~$970M in 3Q26: smart money backs the fast follower"
+   ],
+   "rebut": [
+    "Preclinical: zero human data until mid-2027 Ph1 healthy volunteers",
+    "Trontinemab is years ahead; a follower needs clear ARIA/dosing edge",
+    "$2.5B cap ≈ 6% odds × $3.75B peak already generous"
+   ],
+   "flip": "Ph1 shows faster plaque clearance with low ARIA vs trontinemab",
+   "src": [
+    "our data: efficacy, threat, cash"
+   ],
+   "side": "against our short"
+  },
+  "HROW": {
+   "bear": [
+    "Competition: Generic cyclosporine, Miebo, Tyrvaya and Xiidra compete for the same dry eye patients",
+    "Cap $1.3B is 18x cash: success is largely priced in",
+    "Risk: Low clinical risk on marketed products"
+   ],
+   "rebut": [
+    "incremental formulation of a known molecule in a crowded dry eye market",
+    "VEVYE and IHEEZO commercial growth plus a pipeline of ophthalmic late-stage readouts, funding a leveraged balance sheet",
+    "Data: VEVYE Q3 2026 sales $39.7M (+75% y/y, +35% q/q)"
+   ],
+   "flip": "Test: NATACYN blepharitis initial data Q4 2026",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "TRXB": {
+   "bear": [
+    "Clean Ph1a with reproducible Treg expansion",
+    "$197M cash, 47 quarters runway",
+    "TNFR2 agonism differentiated"
+   ],
+   "rebut": [
+    "No AD efficacy until mid-2027",
+    "Dupixent, lebrikizumab, OX40 set a high bar",
+    "$630M cap"
+   ],
+   "flip": "Ph1b shows EASI-75 >40% placebo-adjusted",
+   "src": [
+    "our data: efficacy, threat"
+   ],
+   "side": "against our short"
+  },
+  "IAM": {
+   "bear": [
+    "Intracranial PR 41%; brain-penetrant HER2 TKI",
+    "Grade 3 TRAE 5.9%",
+    "$208M cash"
+   ],
+   "rebut": [
+    "36% systemic PR in mixed basket",
+    "Zongertinib approved ~70% ORR",
+    "$470M cap"
+   ],
+   "flip": "Registrational NSCLC data >50% ORR",
+   "src": [
+    "our data: efficacy, threat"
+   ],
+   "side": "against our short"
+  },
+  "LYCA": {
+   "bear": [
+    "96% free-IgE reduction from a single 70 mg dose beats Xolair's suppression",
+    "$429M cash, 43 quarters runway: no dilution pressure",
+    "Degrader platform could extend dosing to quarterly or longer"
+   ],
+   "rebut": [
+    "n≈6 active healthy atopics; no patient efficacy",
+    "Xolair already depletes free IgE; clinical gain unproven",
+    "$2.5B post-IPO cap on one biomarker cohort"
+   ],
+   "flip": "Food-allergy patient data showing allergen-threshold gains beyond Xolair",
+   "src": [
+    "our data: efficacy, sci_risk"
+   ],
+   "side": "against our short"
+  },
+  "CTY": {
+   "bear": [
+    "85% FXI knockdown after one SC dose",
+    "FXI validated by abelacimab/fesomersen",
+    "ASH Dec 12 positive"
+   ],
+   "rebut": [
+    "Biomarker only; no clinical efficacy",
+    "Crowded FXI class (Bayer, BMS/J&J, Novartis)",
+    "Cash $323M, 4.7 quarters"
+   ],
+   "flip": "Ph2 VTE efficacy with low bleeding",
+   "src": [
+    "our data: efficacy, threat"
+   ],
+   "side": "against our short"
+  },
+  "WWB": {
+   "bear": [
+    "Competition: Tezspire (Amgen/AstraZeneca) incumbent, plus Dupixent and other long-acting asthma biologics and short-acting TSLP programs in development",
+    "Cap $1.6B is 9x cash: success is largely priced in",
+    "Risk: Interim data only"
+   ],
+   "rebut": [
+    "Same validated target as Tezspire",
+    "Convenience (twice-yearly vs Tezspire's monthly dosing) plus a COPD option (SIRIUS Ph2, 2H27) in a validated target",
+    "Data: Ph2 POLARIS-1 portion, pre-planned interim (F-1/A 2026-11-09, n=147 vs 120 target): FEV1 mean increase up to 174 mL"
+   ],
+   "flip": "Test: POLARIS-1 Phase 2 primary results (week 24)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "ASPE": {
+   "bear": [
+    "Competition: BlueRock/Bayer bemdaneprocel (allogeneic, Ph3), Sumitomo Pharma/Kyoto iPSC-DA cells (approval filing in Japan), levodopa pump/DBS and future disease-modifiers",
+    "Runway 4.2 quarters on $72M cash: a raise likely comes first",
+    "Risk: Open-label, 15 pts, only ~4 high-dose pts at 18 mo"
+   ],
+   "rebut": [
+    "Autologous (no immunosuppression, no HLA mismatch) with RMAT",
+    "Cap $459M; dilution is priced only partly",
+    "Data: Company-reported mean Good On Time and MDS-UPDRS III OFF improved beyond clinically meaningful benchmarks at 18 mo"
+   ],
+   "flip": "Test: Phase 3 first patient dosing (biopsy collection starts by end-2026)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  },
+  "BBTX": {
+   "bear": [
+    "EASI-75 64% placebo-adjusted at week 6",
+    "Long-acting bispecific; quarterly potential",
+    "$224M cash"
+   ],
+   "rebut": [
+    "n=17, 4-week IV; different timepoint than Dupixent",
+    "OX40/OX40L agents also quarterly",
+    "$910M cap"
+   ],
+   "flip": "Ph2 SC data at week 16 beats Dupixent EASI-75",
+   "src": [
+    "our data: efficacy, benchmark, threat"
+   ],
+   "side": "against our short"
+  },
+  "RTSN": {
+   "bear": [
+    "Competition: Aldosterone synthase inhibitors (baxdrostat, lorundrostat), aprocitentan and generic spironolactone",
+    "Runway 2.0 quarters on $9M cash: a raise likely comes first",
+    "Risk: Prior evidence is two small, underpowered pilots"
+   ],
+   "rebut": [
+    "Oral, cheap-to-make add-on mechanism",
+    "Cap $82M; dilution is priced only partly",
+    "Data: Trial 07-08 (n=40, hypertensive, randomized double-blind pbo crossover, 14 days/arm): pbo-corrected supine SBP reduction p<0.01 and p<0.05"
+   ],
+   "flip": "Test: Phase 2b dose-ranging initial data (uncontrolled HTN)",
+   "src": [
+    "our data: threat, runway, sci_risk, efficacy"
+   ],
+   "auto": true
+  }
+ }
+}
