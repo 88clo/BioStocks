@@ -35,12 +35,17 @@ STOP = {"PDUFA", "NDA", "BLA", "FDA", "EMA", "MAA", "SPA", "ASH", "ASCO", "ESMO"
         "LATE", "EARLY", "FAST", "TRACK", "RMAT", "PRIORITY", "REVIEW", "ACCEPTED", "SUBMITTED", "FILED", "OLE", "MAD", "SAD", "HV",
         "Q1", "Q2", "Q3", "Q4", "H1", "H2", "YE", "LOE", "IRA", "CMC", "CRL", "REMS", "PFS2", "EFS", "DFS", "MFS", "BICR", "ITT", "MITT"}
 TRIAL = re.compile(r"\b([A-Z][A-Za-z0-9]*(?:[- ][A-Z0-9][A-Za-z0-9]*){0,2}-?\d*[A-Za-z]*)\b")
+NOTTRIAL = re.compile(r"(?i)^(AANEM|AMPA|APDS|ASH|ASCO|BOTH|DCR|DSMB|ESID|EULAR|FOLFIRI|FOLFOX|GABA|HAM-?A|HLA|HNSCC|ICANS|INCREASED|INHBE|JAMA|LANCET|LBCL|LDL|LICI|LRRK2|MADRS|MAJOR|MFIS|MYL3|NMIBC|OPSCC|ORR|PDAC|PFS|PGIC|RECIST|REVERSED|RP2D|SABCS|SRI|TL1A|UWDRS|CGI|NSCLC|CRC|AML|MDS|CLL|DLBCL|MASH|NASH|IPF|COPD|HFPEF|CKD|SCD|DMD|SMA|ALS|EULAR|ACR|EASI|PASI|IGA|HISCR|BICLA|SLEDAI|MRD|CRS|ADA|AHA|ACC|ESC|AAN|AES|AAIC|CTAD|DDW|UEG|EADV|AAD|ERS|ATS|ENDO|ISTH|EHA|ESMO|SITC|AACR|SNMMI|ASGCT|WORLD|BSA|HBA1C|EGFR|KRAS|HER2|PD-?L?1|TROP2|CD\d+|IL-?\d+\w*)\b")
 PH = re.compile(r"\b(?:Ph(?:ase)?\s?)(1b?|1/2a?|2a|2b|2/3|2|3b?|I{1,3}b?)\b", re.I)
 def trial_names(s):
     out = []
     for m in re.finditer(r"\b([A-Z][A-Z0-9]{2,}(?:-[A-Z0-9]+)*(?:[- ]\d+)?|[A-Z][a-z]+-[A-Z]{2,}\d?|[A-Z]{2,}[a-z]+[A-Z][A-Za-z]*)\b", s):
         w = m.group(1)
         if w.upper() in STOP or len(w) < 4 or re.fullmatch(r"[A-Z]{2,5}-?\d{2,6}[A-Z]?", w): continue  # drug codes are not trials
+        if NOTTRIAL.match(w): continue
+        # a trial name sits next to a phase / trial / study word
+        i = s.find(w); ctx = s[max(0, i - 40): i + len(w) + 40]
+        if not re.search(r"\bPh(?:ase)?\s?\d|\btrial\b|\bstudy\b|\bcohort\b|\bpivotal\b|\bregistrational\b", ctx, re.I): continue
         out.append(w)
     return out
 def parse_note(t, r):
