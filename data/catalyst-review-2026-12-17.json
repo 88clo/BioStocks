@@ -1,0 +1,1328 @@
+{
+ "date": "2026-12-17",
+ "rows": {
+  "CRSP": [
+   {
+    "e": "CTX611 (siRNA, VTE prophylaxis) Ph2 TKA data — flagged externally as a major near-term catalyst",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "CTX310 (ANGPTL3) in vivo Ph1b lipid data",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Casgevy 2026 sales / patient-starts update",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "CTX310 sHTG Ph1b presented AHA Nov 9",
+    "st": "done",
+    "lab": "Nov 9",
+    "out": "CTX310 sHTG Ph1b presented at AHA",
+    "dd": "2026-11-09",
+    "src": "Q3 release Nov 2"
+   }
+  ],
+  "AGIO": [
+   {
+    "e": "AG-236 (TMPRSS6 siRNA) Ph2 initiation in polycythemia vera",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   }
+  ],
+  "COAG": [
+   {
+    "e": "SOLARA Ph3 run-in Q4 2026",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "HMB-002 Ph1/2 bleed-reduction data (VWD)",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "HMB-002 VWD additional data at EAHAD Feb 2027",
+    "st": "up",
+    "lab": "Feb '27",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "sutacimig FVIID data ASH 12/14/26",
+    "st": "done",
+    "lab": "Dec 14",
+    "out": "Sutacimig FVII-deficiency data presented at ASH (no 8-K with results)",
+    "dd": "2026-12-14",
+    "src": "company ASH announcement (finviz 415513)"
+   },
+   {
+    "e": "HMB-003 (novel plasmin-inhibitor, heavy menstrual bleeding) first-in-human study initiation",
+    "st": "done",
+    "lab": "2H26",
+    "out": "First participant dosed in HMB-003 Ph1",
+    "dd": "2026-11-10",
+    "src": "Q3 release Nov 10"
+   }
+  ],
+  "NRIX": [
+   {
+    "e": "DAYBreak CLL-201 pivotal Ph2 data (accelerated-approval track)",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "DAYBreak CLL-306 Ph3 (bexo vs pirtobrutinib) start",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Bexobrutideg CLL updated data / Ph3 enrollment",
+    "st": "up",
+    "lab": "2027",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Global license & collaboration deal with Roche for bexobrutideg (major partnership, not previously listed)",
+    "st": "done",
+    "lab": "2Q26",
+    "out": "global co-development and co-commercialization deal with Roche announced Jun 8 2026"
+   },
+   {
+    "e": "Bexobrutideg CLL data at ASH poster Dec 13; CLL-306 Ph3 vs pirtobrutinib enrolling",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "Updated Ph1 at ASH: durable responses in R/R CLL, activity in treatment-naive",
+    "dd": "2026-12-15",
+    "src": "SEC 8-K Ex.99.1 Dec 15"
+   }
+  ],
+  "ALLO": [
+   {
+    "e": "ALLO-329 (CD19/CD70 autoimmune) proof-of-concept update",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "ALLO-329 (CD19/CD70 autoimmune) proof-of-concept update — first RESOLUTION data presented at ACR Nov 9 2026",
+    "st": "done",
+    "lab": "4Q26"
+   }
+  ],
+  "LYEL": [
+   {
+    "e": "LYL273 (GCC-targeted CAR-T, metastatic colorectal cancer) Ph1/2 — 67% ORR at highest dose, new program",
+    "st": "up",
+    "lab": "2026",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Updated PiNACLE ronde-cel data (80+ pts) at ASH Dec 12-15 2026",
+    "st": "done",
+    "lab": "Dec 12",
+    "out": "ASH: 2L ronde-cel ORR 93%, CR 73% (n=40); 3L PiNACLE update; stock −16% on the day",
+    "dd": "2026-12-14",
+    "src": "RTTNews Dec 14; company release"
+   },
+   {
+    "e": "Updated PiNACLE ronde-cel data (80+ pts) at ASH oral Dec 14 2026",
+    "st": "done",
+    "lab": "Dec 14",
+    "out": "ASH: 2L ronde-cel ORR 93%, CR 73% (n=40); 3L PiNACLE update; stock −16% on the day",
+    "dd": "2026-12-14",
+    "src": "RTTNews Dec 14; company release"
+   },
+   {
+    "e": "PiNACLE (LYL314) 3L+ LBCL data update",
+    "st": "done",
+    "lab": "2H26",
+    "out": "PiNACLE 3L update presented at ASH",
+    "dd": "2026-12-14",
+    "src": "company release"
+   }
+  ],
+  "SNDX": [
+   {
+    "e": "Niktimvo (axatilimab) Ph2 topline in frontline cGVHD AND idiopathic pulmonary fibrosis — management-flagged major near-term catalysts",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "SNDX-62122 (next-gen menin inhibitor, myelofibrosis) Ph1/2 initiation",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Revuforj + Niktimvo (axatilimab) commercial sales",
+    "st": "und"
+   },
+   {
+    "e": "Revumenib frontline-AML combo data (SAVE / EVOLVE-2) at ASH",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "Frontline combo data at ASH; comparison claim vs Komzifti met a negative reaction",
+    "dd": "2026-12-13",
+    "src": "company ASH release (finviz 433009)"
+   }
+  ],
+  "SLS": [
+   {
+    "e": "SLS009 (CDK9) Ph2 1L AML topline",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "REGAL Ph3 OS topline (CR2 AML maintenance)",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "REGAL Ph3 positive (galinpepimut-S, CR2 AML maintenance)",
+    "dd": "2026-11-17",
+    "src": "SEC 8-K Ex.99.1 Nov 17"
+   }
+  ],
+  "KURA": [
+   {
+    "e": "ASH Dec 2026 orals: KOMET-008 (Dec 12) and KOMET-007 zifto+quizartinib+7+3 (Dec 14)",
+    "st": "done",
+    "lab": "Dec 12",
+    "out": "KOMET-007 zifto + quizartinib + 7+3: CR 92% (24/26); ven/aza arm CR 75% (n=40)",
+    "dd": "2026-12-14",
+    "src": "OncoDaily Dec 15; company ASH release"
+   },
+   {
+    "e": "Ziftomenib 1L NPM1m AML combos (KOMET-007/017)",
+    "st": "done",
+    "lab": "2H26",
+    "out": "KOMET-007 frontline combos presented at ASH",
+    "dd": "2026-12-14",
+    "src": "company ASH release"
+   }
+  ],
+  "RIGL": [
+   {
+    "e": "R289 RP2D selection by YE2026; ASH oral with Ph1b dose-expansion data (Dec 2026)",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "Updated R289 Ph1b data in lower-risk MDS at ASH",
+    "dd": "2026-12-14",
+    "src": "SEC 8-K Ex.99.1 Dec 14"
+   }
+  ],
+  "CGON": [
+   {
+    "e": "BOND-003 Cohort P 12m data Dec 2026",
+    "st": "up",
+    "lab": "Dec '26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "BLA submission (BCG-unresponsive) — accelerated from prior 2027 guidance",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "PIVOT-006 Ph3 topline (intermediate-risk NMIBC)",
+    "st": "done",
+    "lab": "Nov '26",
+    "out": "PIVOT-006 Ph3: RFS improvement in intermediate-risk NMIBC",
+    "dd": "2026-11-16",
+    "src": "SEC 8-K Ex.99.1 Nov 16"
+   },
+   {
+    "e": "PIVOT-006 SUO late-breaker Dec 2 2026",
+    "st": "done",
+    "lab": "Dec 2",
+    "out": "PIVOT-006 presented at SUO",
+    "dd": "2026-12-02",
+    "src": "company release"
+   }
+  ],
+  "ENGN": [
+   {
+    "e": "Pre-BLA FDA meeting and BLA initiation by YE2026 (completion 1H 2027)",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Detalimogene (EG-70) pre-BLA FDA meeting outcome (NMIBC)",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "LEGEND update delivered Nov 2026",
+    "st": "done",
+    "lab": "Nov '26",
+    "out": "LEGEND update delivered",
+    "dd": "2026-11-30",
+    "src": "event text"
+   }
+  ],
+  "TLX": [
+   {
+    "e": "Pixclara (brain imaging) PDUFA date",
+    "st": "done",
+    "lab": "Sep 11",
+    "out": "FDA approved Sep 14 2026: first FET-PET agent for glioma"
+   },
+   {
+    "e": "Dec 1 2026 Telix shareholder vote on $1.65B ITM acquisition (close by YE2026); ProstACT Global Part 2 readout undated",
+    "st": "done",
+    "lab": "Dec 1",
+    "out": "General meeting held Dec 1; closing conditional on ITM-11 NDA resubmission",
+    "dd": "2026-12-01",
+    "src": "ASX Dec 1 addresses"
+   }
+  ],
+  "CADL": [
+   {
+    "e": "CAN-2409 BLA submission (localized prostate cancer)",
+    "st": "up",
+    "lab": "mid-27",
+    "note": "FDA minutes: data package insufficient (Nov 30); BLA pushed to mid-2027",
+    "src": "monthly-notes / Nov 30 8-K"
+   },
+   {
+    "e": "Aglatimagene BLA submission (localized prostate cancer)",
+    "st": "up",
+    "lab": "mid-27",
+    "note": "FDA minutes: data package insufficient (Nov 30); BLA pushed to mid-2027",
+    "src": "monthly-notes / Nov 30 8-K"
+   },
+   {
+    "e": "BLA submission mid-2027",
+    "st": "up",
+    "lab": "mid-27",
+    "note": "FDA minutes: data package insufficient (Nov 30); BLA pushed to mid-2027",
+    "src": "monthly-notes / Nov 30 8-K"
+   }
+  ],
+  "RLAY": [
+   {
+    "e": "YE2026 1L Ph3 design confirmation",
+    "st": "up",
+    "lab": "YE26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "ReDiscover updated Ph1/2 PIK3CA-mutant data",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "ASH Dec 14 2026: ReInspire data in PIK3CA vascular anomalies (non-breast); breast Ph3 ReDiscover-2 enrolling",
+    "st": "done",
+    "lab": "Dec 14",
+    "out": "Zovegalisib vascular anomalies: 75% response (up from 60%)",
+    "dd": "2026-12-14",
+    "src": "SEC 8-K Ex.99.1 Dec 14; STAT Dec 14"
+   },
+   {
+    "e": "12/14/26 ASH ReInspire data and regulatory update",
+    "st": "done",
+    "lab": "Dec 14",
+    "out": "ReInspire update at ASH; Ph3 triplet design FDA meeting done Dec 7",
+    "dd": "2026-12-14",
+    "src": "SEC 8-K Ex.99.1 Dec 7 / Dec 14"
+   }
+  ],
+  "OLMA": [
+   {
+    "e": "OPERA-01 Ph3 topline Q1 2027",
+    "st": "up",
+    "lab": "1Q27",
+    "note": "OPERA-01 topline re-guided to 1Q 2027",
+    "src": "Q3 release Nov 10"
+   },
+   {
+    "e": "Palazestrant OPERA-01 Ph3 topline (ESR1-mut breast)",
+    "st": "up",
+    "lab": "1Q27",
+    "note": "OPERA-01 topline re-guided to 1Q 2027",
+    "src": "Q3 release Nov 10"
+   }
+  ],
+  "ARVN": [
+   {
+    "e": "ARV-102 (LRRK2 degrader) Parkinson’s Ph1 progression + PSP",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "ARV-393 initial monotherapy data at ASH (Dec 12-15, 2026)",
+    "st": "done",
+    "lab": "Dec 12",
+    "out": "ARV-393 Ph1: ORR 53%, CR 33% in nTFHL-AI",
+    "dd": "2026-12-12",
+    "src": "company ASH release (finviz 433191)"
+   }
+  ],
+  "GLSI": [
+   {
+    "e": "FLAMINGO-01 first interim at 28 events (event-driven, undated)",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   }
+  ],
+  "ALXO": [
+   {
+    "e": "ASPEN-06 (gastric) data",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "ALX2004 (EGFR ADC) Ph1 dose-escalation initial safety data — separate pipeline candidate",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "ALX2004 Ph1 dose-escalation: initial safety/activity data",
+    "dd": "2026-12-08",
+    "src": "SEC 8-K Ex.99.1 Dec 8"
+   }
+  ],
+  "ACRV": [
+   {
+    "e": "ACR-368 Arms 3+4 interim (endometrial)",
+    "st": "done",
+    "lab": "2H26",
+    "out": "ACR-368 interim without patient selection did not meet the clinical bar",
+    "dd": "2026-12-09",
+    "src": "SEC 8-K Ex.99.1 Dec 9"
+   },
+   {
+    "e": "Prespecified Arms 3+4 interim analysis plus Arm 1 update; complete enrollment of Arm 3 or 4 (Q4 2026) — FAILED - did not meet clinical bar; trial discontinued",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "ACR-368 interim without patient selection did not meet the clinical bar",
+    "dd": "2026-12-09",
+    "src": "SEC 8-K Ex.99.1 Dec 9"
+   }
+  ],
+  "FTH": [
+   {
+    "e": "Regulatory feedback on registrational Ph3 design for PIKTOR (timing not guided)",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "PIKTOR Ph2 topline (2L endometrial cancer)",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "PIK-201 Ph2: positive preliminary topline (PIKTOR + paclitaxel)",
+    "dd": "2026-11-09",
+    "src": "SEC 8-K Ex.99.1 Nov 9"
+   }
+  ],
+  "PYXS": [
+   {
+    "e": "MICVO (PYX-201) HNSCC dose-expansion / registrational path",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Dec 2026 corporate update with 1L MICVO + pembrolizumab data (at least 20 pts)",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "1L MICVO + pembrolizumab: cORR 70% (n=10)",
+    "dd": "2026-12-15",
+    "src": "SEC 8-K Ex.99.1 Dec 15"
+   }
+  ],
+  "CRBP": [
+   {
+    "e": "CRB-701 (Nectin-4 ADC) dose-expansion data",
+    "st": "up",
+    "lab": "Dec '26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "CRB-701 plus Keytruda 1L OPSCC combination data (Q1 2027)",
+    "st": "up",
+    "lab": "1Q27",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "CRB-913 (CB1 inverse agonist, OBESITY) CANYON-1 Ph1b (n=240) topline 16-week data — entirely separate therapeutic pillar not in file",
+    "st": "done",
+    "lab": "2H26",
+    "out": "CANYON-1 Ph1b: 5% mean weight loss at 60 mg, 12 weeks",
+    "dd": "2026-11-16",
+    "src": "SEC 8-K Ex.99.1 Nov 16"
+   }
+  ],
+  "SMMT": [
+   {
+    "e": "Post-CRL path for ivonescimab BLA; HARMONi-3 and HARMONi-7 Phase 3 progress (no dates guided)",
+    "st": "done",
+    "out": "FDA rejected ivonescimab BLA (EGFRm post-TKI NSCLC)",
+    "dd": "2026-11-14",
+    "src": "Fierce / BioSpace Nov 16"
+   },
+   {
+    "e": "Nov 14, 2026 PDUFA: ivonescimab BLA (EGFRm post-TKI NSCLC)",
+    "st": "done",
+    "lab": "Nov 14",
+    "out": "FDA rejected ivonescimab BLA (EGFRm post-TKI NSCLC)",
+    "dd": "2026-11-14",
+    "src": "Fierce / BioSpace Nov 16"
+   },
+   {
+    "e": "Specific PDUFA date for ivonescimab BLA (EGFR-mut NSCLC) — dominant near-term catalyst",
+    "st": "done",
+    "lab": "Nov 14",
+    "out": "FDA rejected ivonescimab BLA (EGFRm post-TKI NSCLC)",
+    "dd": "2026-11-14",
+    "src": "Fierce / BioSpace Nov 16"
+   }
+  ],
+  "BBOT": [
+   {
+    "e": "Q4 2026 BBO-11818 and BBO-10203 monotherapy updates",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "BBO-11818 ORR 24% in G12D PDAC; BBO-10203 DCR 56% in CRC; stock −30%",
+    "dd": "2026-11-30",
+    "src": "SEC 8-K Ex.99.1 Nov 30"
+   },
+   {
+    "e": "BBO-8520 (KRAS G12C) dose-expansion data (NSCLC)",
+    "st": "done",
+    "lab": "2H26",
+    "out": "BBO-8520 + pembrolizumab ORR 75% at 500 mg (2L+ G12Ci-experienced NSCLC)",
+    "dd": "2026-11-10",
+    "src": "Q3 release Nov 10"
+   },
+   {
+    "e": "BBO-8520 2L+ NSCLC combo data through mid-2027 (no dated readout)",
+    "st": "done",
+    "lab": "mid-27",
+    "out": "BBO-8520 + pembrolizumab ORR 75% at 500 mg (2L+ G12Ci-experienced NSCLC)",
+    "dd": "2026-11-10",
+    "src": "Q3 release Nov 10"
+   }
+  ],
+  "PBYI": [
+   {
+    "e": "Updated ALISCA-Breast1 alisertib data at SABCS (Dec 8-11 2026)",
+    "st": "done",
+    "lab": "Dec 8",
+    "out": "SABCS: confirmed ORR 25.4% at 50 mg, mPFS 5.7 months (n=174 evaluable)",
+    "dd": "2026-12-10",
+    "src": "company SABCS release (finviz 432211)"
+   }
+  ],
+  "SLGL": [
+   {
+    "e": "Patidegib gel Ph3 topline (Gorlin BCC)",
+    "st": "done",
+    "lab": "Nov '26",
+    "out": "Gorlin Ph3 met primary: 53% fewer new facial BCCs (p=0.0135); stock +254%",
+    "dd": "2026-11-30",
+    "src": "company release Nov 30"
+   },
+   {
+    "e": "Patidegib gel Ph3 topline (Gorlin BCC formation)",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "Gorlin Ph3 met primary: 53% fewer new facial BCCs (p=0.0135); stock +254%",
+    "dd": "2026-11-30",
+    "src": "company release Nov 30"
+   }
+  ],
+  "ERAS": [
+   {
+    "e": "ERAS-4001 prelim mono data 2H26",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "ERAS-0015 AURORAS-1 oral at ENA Nov 20 (12:30 CET)",
+    "st": "done",
+    "lab": "Nov 20",
+    "out": "ERAS-0015 AURORAS-1 oral at ENA",
+    "dd": "2026-11-20",
+    "src": "Q3 release Nov 12"
+   },
+   {
+    "e": "Nov 20, 2026 ERAS-0015 AURORAS-1 oral at ENA",
+    "st": "done",
+    "lab": "Nov 20",
+    "out": "presented at ENA (Nov 20)"
+   }
+  ],
+  "BBIO": [
+   {
+    "e": "BBP-418 LGMD2I/R9 FDA decision (PDUFA 11/27/26); Attruby ramp (Q3 $253M)",
+    "st": "done",
+    "lab": "Nov 27",
+    "out": "Approved (Welgemda, traditional approval)",
+    "dd": "2026-11-23",
+    "src": "SEC 8-K Ex.99.1 Nov 23"
+   },
+   {
+    "e": "Nov 27, 2026 PDUFA: BBP-418 (LGMD2I/R9)",
+    "st": "done",
+    "lab": "Nov 27",
+    "out": "Approved (Welgemda)",
+    "dd": "2026-11-23",
+    "src": "SEC 8-K Ex.99.1 Nov 23"
+   }
+  ],
+  "CYTK": [
+   {
+    "e": "nHCM sNDA submission (ACACIA-HCM) Q4 2026",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Nov 14, 2026 PDUFA: aficamten MAPLE-HCM sNDA",
+    "st": "done",
+    "lab": "Nov 14",
+    "out": "Label expanded with MAPLE-HCM data",
+    "dd": "2026-11-14",
+    "src": "company release Nov 16"
+   }
+  ],
+  "LRMR": [
+   {
+    "e": "Nomlabofusp BLA completion (Friedreich ataxia)",
+    "st": "done",
+    "lab": "2H26",
+    "out": "Rolling BLA completed (accelerated approval, Friedreich ataxia)",
+    "dd": "2026-11-09",
+    "src": "SEC 8-K Ex.99.1 Nov 9"
+   },
+   {
+    "e": "Nomlabofusp BLA completion (Friedreich ataxia) — done Nov 9 2026",
+    "st": "done",
+    "lab": "2H26",
+    "out": "Rolling BLA completed (accelerated approval, Friedreich ataxia)",
+    "dd": "2026-11-09",
+    "src": "SEC 8-K Ex.99.1 Nov 9"
+   }
+  ],
+  "GOSS": [
+   {
+    "e": "Nov 22, 2026 FDA NDA filing acceptance decision (seralutinib, PAH)",
+    "st": "done",
+    "lab": "Nov 22",
+    "out": "NDA accepted; PDUFA Sep 17 2027",
+    "dd": "2026-11-22",
+    "src": "company release (finviz 428061)"
+   },
+   {
+    "e": "FDA decision on NDA filing acceptance (company: 2026; unlocks ~$125M financing tranche)",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "NDA accepted; PDUFA Sep 17 2027",
+    "dd": "2026-11-22",
+    "src": "company release (finviz 428061)"
+   }
+  ],
+  "SGMT": [
+   {
+    "e": "Denifanstat US Ph3 acne initiation",
+    "st": "done",
+    "lab": "2H26",
+    "out": "AURORA Ph3 underway; topline 2H 2027",
+    "dd": "2026-11-12",
+    "src": "Q3 release Nov 12"
+   }
+  ],
+  "DERM": [
+   {
+    "e": "Emrosi commercial ramp",
+    "st": "done",
+    "lab": "Aug '26",
+    "out": "Q3 Emrosi revenue $9.0M (+84% y/y)",
+    "dd": "2026-11-12",
+    "src": "Q3 release Nov 12"
+   }
+  ],
+  "OCS": [
+   {
+    "e": "privosegtor acute MS IND clearance Q4 2026",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "licaminlimab PREDICT-1 topline YE2026",
+    "st": "up",
+    "lab": "YE26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Privosegtor PIONEER Ph3 (optic neuropathies)",
+    "st": "up",
+    "lab": "2H26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "R&D Day 12/8/26",
+    "st": "done",
+    "lab": "Dec 8",
+    "out": "R&D Day held",
+    "dd": "2026-12-08",
+    "src": "event text"
+   }
+  ],
+  "SRZN": [
+   {
+    "e": "SZN-8141 (Wnt) first patient dosing (DME)",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "First patient dosed in DUET Ph1b (DME)",
+    "dd": "2026-11-09",
+    "src": "Q3 release Nov 9"
+   }
+  ],
+  "LENZ": [
+   {
+    "e": "Reorganization completion Q4 2026",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "interim CEO 12/1/26; ex-US approvals (Saudi, Malaysia, Vietnam) undated",
+    "st": "done",
+    "lab": "Dec 1",
+    "out": "Interim CEO from Dec 1 (reorganization)",
+    "dd": "2026-12-01",
+    "src": "Q3 release Oct 28"
+   },
+   {
+    "e": "interim CEO 12/1/26; ex-US approvals (Saudi, Malaysia, Vietnam) undated — CEO transition done (Chevallard interim CEO, as planned)",
+    "st": "done",
+    "lab": "Dec 1",
+    "out": "Interim CEO from Dec 1 (reorganization)",
+    "dd": "2026-12-01",
+    "src": "Q3 release Oct 28"
+   }
+  ],
+  "DBVT": [
+   {
+    "e": "Viaskin peanut patch BLA submission (Priority)",
+    "st": "done",
+    "lab": "3Q26",
+    "out": "BLA submitted Sep 30 2026"
+   },
+   {
+    "e": "FDA BLA filing acceptance and Priority Review decision",
+    "st": "done",
+    "lab": "Nov '26",
+    "out": "BLA accepted (Viaskin Peanut, ages 4–7)",
+    "dd": "2026-11-30",
+    "src": "SEC 8-K Ex.99.1 Nov 30"
+   },
+   {
+    "e": "Viaskin peanut BLA acceptance",
+    "st": "done",
+    "lab": "Nov '26",
+    "out": "BLA accepted",
+    "dd": "2026-11-30",
+    "src": "SEC 8-K Ex.99.1 Nov 30"
+   }
+  ],
+  "AQST": [
+   {
+    "e": "FDA classification of Anaphylm NDA resubmission + PDUFA date",
+    "st": "done",
+    "lab": "Nov '26",
+    "out": "Anaphylm resubmission accepted; PDUFA Mar 16 2027",
+    "dd": "2026-11-03",
+    "src": "Q3 release Nov 3"
+   }
+  ],
+  "ABVX": [
+   {
+    "e": "Obefazimod UC NDA submission",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Obefazimod UC NDA filing",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "dropped: duplicate of the NDA submission entry",
+    "dd": "2026-12-17"
+   }
+  ],
+  "VRDN": [
+   {
+    "e": "VRDN-008 Ph1 healthy-volunteer data Q4 2026",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "Positive VRDN-008 Ph1 (every-8-week dosing profile)",
+    "dd": "2026-11-09",
+    "src": "SEC 8-K Ex.99.1 Nov 9"
+   }
+  ],
+  "IPSC": [
+   {
+    "e": "iPSC-islet IND submission + first clinical data (T1D)",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "CNTY-813 IND submission (Q4 2026, imminent)",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "IND submitted for CNTY-813",
+    "dd": "2026-12-17",
+    "src": "SEC 8-K Ex.99.1 Dec 17"
+   }
+  ],
+  "SABS": [
+   {
+    "e": "SAFEGUARD full enrollment (pediatric cohort) Q4 2026",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "SAFEGUARD pivotal enrollment complete",
+    "dd": "2026-12-17",
+    "src": "SEC 8-K Ex.99.1 Dec 17"
+   },
+   {
+    "e": "PRISE-hATG first patient dosed Q4 2026",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "First patient dosed in PRISE-hATG",
+    "dd": "2026-12-01",
+    "src": "SEC 8-K Ex.99.1 Dec 1"
+   },
+   {
+    "e": "SAB-142 SAFEGUARD enrollment complete",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "SAFEGUARD pivotal enrollment complete",
+    "dd": "2026-12-17",
+    "src": "SEC 8-K Ex.99.1 Dec 17"
+   }
+  ],
+  "DNTH": [
+   {
+    "e": "Claseprubart CAPTIVATE (CIDP) Part B update",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "MMN Ph2 topline",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "MoMeNtum (MMN) Ph2 topline Dec 2026",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "Positive MoMeNtum Ph2 data (claseprubart, MMN)",
+    "dd": "2026-12-09",
+    "src": "SEC 8-K Ex.99.1 Dec 9"
+   }
+  ],
+  "COGT": [
+   {
+    "e": "Nov 30, 2026 PDUFA: bezuclastinib GIST",
+    "st": "done",
+    "lab": "Nov 30",
+    "out": "Approved (Ekitna + sunitinib, GIST after imatinib)",
+    "dd": "2026-11-24",
+    "src": "Fierce Pharma Nov 24"
+   }
+  ],
+  "LKFT": [
+   {
+    "e": "ASH poster Dec 13 2026: gamgertamig Ph1b ITP/AIHA data; investor webcast Dec 14",
+    "st": "done",
+    "lab": "Dec 13",
+    "out": "Gamgertamig Ph1b ITP/AIHA poster at ASH",
+    "dd": "2026-12-13",
+    "src": "event text"
+   }
+  ],
+  "ROIV": [
+   {
+    "e": "Immunovant readouts (Graves’ / RA / lupus) + capital deployment",
+    "st": "done",
+    "lab": "3Q26",
+    "out": "Investor Day updates incl. early positive PHactor data and completed Graves’ enrollment",
+    "dd": "2026-12-09",
+    "src": "SEC 8-K Ex.99.1 Dec 9"
+   }
+  ],
+  "PRME": [
+   {
+    "e": "funded through 2027 after $143.7M Nov 2026 raise",
+    "st": "done",
+    "lab": "Nov '26",
+    "out": "$143.7M raise closed (funded through 2027)",
+    "dd": "2026-11-30",
+    "src": "event text"
+   }
+  ],
+  "ACRS": [
+   {
+    "e": "Bosakitug (anti-TSLP) ADMIRATION Ph2 AD topline",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "Bosakitug Ph2 AD topline reported",
+    "dd": "2026-11-16",
+    "src": "SEC 8-K Ex.99.1 Nov 16"
+   }
+  ],
+  "MLTX": [
+   {
+    "e": "Sonelokimab HS BLA submission (end-Sept)",
+    "st": "done",
+    "lab": "3Q26",
+    "out": "BLA submitted (Q3 update)"
+   },
+   {
+    "e": "FDA acceptance of sonelokimab HS BLA + PDUFA date",
+    "st": "done",
+    "lab": "Nov '26",
+    "out": "BLA accepted; PDUFA goal date announced",
+    "dd": "2026-12-15",
+    "src": "SEC 8-K Ex.99.1 Dec 15"
+   }
+  ],
+  "ZURA": [
+   {
+    "e": "Tibulizumab (IL-17xBAFF) TibuSHIELD Ph2 topline (HS)",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "TibuSHIELD Ph2 in HS missed primary and key secondary endpoints",
+    "dd": "2026-11-09",
+    "src": "SEC 8-K Ex.99.1 Nov 9"
+   }
+  ],
+  "AVTX": [
+   {
+    "e": "FDA feedback on abdakibart HS Ph3 plan by YE 2026",
+    "st": "up",
+    "lab": "YE26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Abdakibart (anti-IL-1β) Ph3 program initiation (HS)",
+    "st": "up",
+    "lab": "1H27",
+    "note": "Ph3 start re-guided to 1H 2027",
+    "src": "Q3 release Nov 5"
+   }
+  ],
+  "ORKA": [
+   {
+    "e": "EVERLAST-A 52-wk data (Dec 2026)",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "Positive EVERLAST-A week-52 results",
+    "dd": "2026-12-14",
+    "src": "SEC 8-K Ex.99.1 Dec 14"
+   },
+   {
+    "e": "ORKA-001 (long-acting IL-23) EVERLAST-A wk28 + durability (psoriasis)",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "Week-52 durability reported",
+    "dd": "2026-12-14",
+    "src": "SEC 8-K Ex.99.1 Dec 14"
+   }
+  ],
+  "ZBIO": [
+   {
+    "e": "Obexelimab FDA BLA review/acceptance (IgG4-RD)",
+    "st": "up",
+    "lab": "May 27 '27",
+    "note": "BLA accepted; PDUFA May 27 2027",
+    "src": "Q3 release Nov 5"
+   }
+  ],
+  "ANAB": [
+   {
+    "e": "PDUFA: imsidolimab",
+    "st": "up",
+    "lab": "Dec '26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "GSK/Tesaro litigation judgment Q4 2026-Q1 2027; Jemperli royalty growth",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Imsidolimab GPP PDUFA Dec 12 2026",
+    "st": "late",
+    "lab": "Dec 12",
+    "note": "PDUFA Dec 12 (Vanda now owns imsidolimab); outcome not found as of Dec 17"
+   }
+  ],
+  "ARTV": [
+   {
+    "e": "Strategic alternatives review (merger, asset sale/license, or dissolution); no timing guided",
+    "st": "late",
+    "lab": "Nov 9",
+    "note": "Strategic review ongoing; Pinnacle merger announced (see deal drivers)"
+   },
+   {
+    "e": "AlloNK (CAR-NK) Ph3 RA registrational trial initiation",
+    "st": "done",
+    "lab": "2H26",
+    "out": "dropped: AlloNK development discontinued Oct 27 2026",
+    "dd": "2026-12-17"
+   }
+  ],
+  "PYPD": [
+   {
+    "e": "Nov 28, 2026 PDUFA: D-PLEX100 (surgical-site-infection prevention)",
+    "st": "done",
+    "lab": "Nov 28",
+    "out": "FDA decision Nov 28; US launch by Azurity planned early 2027",
+    "dd": "2026-11-28",
+    "src": "next event text (BACFENSSI launch)"
+   },
+   {
+    "e": "PDUFA decision (Nov 28, 2026, imminent)",
+    "st": "done",
+    "lab": "Nov 28",
+    "out": "approved Nov 24 as Bacfenssi"
+   }
+  ],
+  "VIR": [
+   {
+    "e": "Tobevibart",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "elebsiran ECLIPSE-1 Ph3 topline (HDV)",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "ECLIPSE-1 Ph3 met its primary endpoint; $150M offering followed",
+    "dd": "2026-11-12",
+    "src": "data/lessons-notes.json; offering 8-K Nov 12"
+   }
+  ],
+  "PCVX": [
+   {
+    "e": "VAX-31 OPUS-1 Ph3 topline (pneumococcal)",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "OPUS-1 adult Ph3 met all primary endpoints vs PCV20",
+    "dd": "2026-10-05",
+    "src": "SEC 8-K Ex.99.1 Oct 5"
+   }
+  ],
+  "IVVD": [
+   {
+    "e": "DECLARATION Ph3 interim analysis (nAb titers, PK, safety) imminent per Nov 16 2026 PR; BLA to follow",
+    "st": "done",
+    "lab": "Nov 16",
+    "out": "Positive DECLARATION data (VYD2311)",
+    "dd": "2026-11-23",
+    "src": "SEC 8-K Ex.99.1 Nov 23"
+   }
+  ],
+  "UNCY": [
+   {
+    "e": "OLC manufacturing fix + NDA re-resubmission (phosphate binder)",
+    "st": "done",
+    "lab": "YE26",
+    "out": "OLC NDA resubmission accepted by FDA",
+    "dd": "2026-11-16",
+    "src": "Q3 release Nov 16"
+   }
+  ],
+  "GYRE": [
+   {
+    "e": "Hydronidone China NDA decision; MASH",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "CONPRAY (hydropirfenidone) approved in China for liver fibrosis",
+    "dd": "2026-12-16",
+    "src": "SEC 8-K Ex.99.1 Dec 16"
+   }
+  ],
+  "VCRE": [
+   {
+    "e": "Buloxibutid ASPIRE Ph2b futility / FVC analysis (IPF)",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "ASPIRE Ph2b 52-week topline data in IPF, mid-2027",
+    "st": "up",
+    "lab": "mid-27",
+    "note": "ASPIRE 52-week topline guided mid-2027",
+    "src": "event text"
+   }
+  ],
+  "MNPR": [
+   {
+    "e": "Complete rolling NDA (guided within several weeks of Nov 12 2026), then FDA filing acceptance",
+    "st": "late",
+    "lab": "3Q26",
+    "note": "Rolling NDA completion guided within weeks of Nov 12; not confirmed as of Dec 17"
+   }
+  ],
+  "RZLT": [
+   {
+    "e": "BLA (tumor HI",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "upLIFT full topline call Dec 16 2026",
+    "st": "done",
+    "lab": "Dec 16",
+    "out": "Full primary: 14 of 16 responders (88%)",
+    "dd": "2026-12-16",
+    "src": "SEC 8-K Ex.99.1 Dec 16"
+   },
+   {
+    "e": "Ersodetug upLIFT Ph3 topline (tumor hyperinsulinism)",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "Positive (preliminary Nov 13, full Dec 16)",
+    "dd": "2026-12-16",
+    "src": "SEC 8-K Ex.99.1 Dec 16"
+   },
+   {
+    "e": "upLIFT Ph3 topline mid-Dec 2026",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "Positive (full analysis Dec 16)",
+    "dd": "2026-12-16",
+    "src": "SEC 8-K Ex.99.1 Dec 16"
+   }
+  ],
+  "GPCR": [
+   {
+    "e": "Q4 2026 topline: 44-wk body-composition, 30-wk T2D and SWITCH studies",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "Nov 15, 2026 ObesityWeek aleniglipron posters (obesity)",
+    "st": "done",
+    "lab": "Nov 15",
+    "out": "Aleniglipron posters presented at ObesityWeek",
+    "dd": "2026-11-15",
+    "src": "Q3 release Nov 9"
+   }
+  ],
+  "RGNX": [
+   {
+    "e": "Sura-vec wet AMD pivotal topline Q4 2026",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "RGX-202 pre-BLA meeting Q4 2026, BLA submission Q1 2027",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   }
+  ],
+  "CPIX": [
+   {
+    "e": "Ifetroban FDA Type B meeting",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "Plans NDA for ifetroban in DMD after FDA feedback",
+    "dd": "2026-11-10",
+    "src": "Q3 release Nov 10"
+   },
+   {
+    "e": "Ph3 plan (DMD cardiomyopathy)",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "dropped: company now plans an NDA instead of a Ph3",
+    "dd": "2026-12-17"
+   }
+  ],
+  "BNTC": [
+   {
+    "e": "ESGCT poster Oct 27-30",
+    "st": "done",
+    "lab": "Oct '26",
+    "out": "Positive interim Ph1b/2a high-dose BB-301 data",
+    "dd": "2026-10-28",
+    "src": "SEC 8-K Ex.99.1 Oct 28"
+   },
+   {
+    "e": "BB-301 FDA pivotal-study alignment (OPMD gene therapy)",
+    "st": "done",
+    "lab": "2H26",
+    "out": "Type C: pivotal start on track for mid-2027",
+    "dd": "2026-10-05",
+    "src": "SEC 8-K Ex.99.1 Oct 5"
+   }
+  ],
+  "XENE": [
+   {
+    "e": "Azetukalner NDA filing acceptance (focal-onset epilepsy)",
+    "st": "late",
+    "lab": "Nov '26",
+    "note": "NDA submitted Sep 2026; FDA acceptance not announced as of Dec 17"
+   },
+   {
+    "e": "X-NOVA2 MDD topline Dec 2026; AES Dec 4-8 — additional focal-seizure data presented",
+    "st": "done",
+    "lab": "Dec '26",
+    "out": "X-NOVA2 MDD Ph3 met primary: HAMD-17 −3.94 vs placebo at wk 6 (p=5e-7)",
+    "dd": "2026-12-16",
+    "src": "SEC 8-K Ex.99.1 Dec 16"
+   },
+   {
+    "e": "X-NOVA2 MDD topline 1Q27",
+    "st": "done",
+    "lab": "1Q27",
+    "out": "X-NOVA2 MDD Ph3 met primary: HAMD-17 −3.94 vs placebo at wk 6 (p=5e-7)",
+    "dd": "2026-12-16",
+    "src": "SEC 8-K Ex.99.1 Dec 16"
+   }
+  ],
+  "RAPP": [
+   {
+    "e": "Initial open-label long-term safety data for RAP-219 epilepsy, 4Q 2026",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "RAP-219 OLE: well tolerated, sustained seizure reductions (>6 months)",
+    "dd": "2026-12-01",
+    "src": "SEC 8-K Ex.99.1 Dec 1"
+   }
+  ],
+  "DSGN": [
+   {
+    "e": "Q4'26 registrational-path update (DT-216P2)",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "DT-216 RESTORE-FA 12-week frataxin / durability data (Friedreich)",
+    "st": "up",
+    "lab": "1Q27",
+    "note": "12-week RESTORE-FA data re-guided to 1Q 2027",
+    "src": "Q3 release Nov 4"
+   }
+  ],
+  "QURE": [
+   {
+    "e": "FDA BLA acceptance decision: AMT-130 (Huntington's)",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "BLA accepted with priority review; PDUFA May 1 2027",
+    "dd": "2026-11-02",
+    "src": "SEC 8-K Ex.99.1 Nov 2"
+   }
+  ],
+  "CING": [
+   {
+    "e": "CTx-1301 NDA resubmission (post-CRL), expected Dec 2026-Jan 2027",
+    "st": "up",
+    "lab": "Dec '26–Jan '27",
+    "note": "Resubmission guided Dec 2026–Jan 2027",
+    "src": "Q3 release Nov 13"
+   }
+  ],
+  "ACHV": [
+   {
+    "e": "Cytisinicline NDA resubmission (post-CRL)",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   }
+  ],
+  "LYCA": [
+   {
+    "e": "Phase 1 data in elevated-IgE participants and food-allergy patients; Q3 results/10-Q",
+    "st": "done",
+    "lab": "Nov '26",
+    "out": "Initial Ph1: 96% mean max IgE reduction after one 70 mg dose; elevated-IgE / food-allergy data still to come",
+    "dd": "2026-12-02",
+    "src": "SEC 8-K Ex.99.1 Dec 2"
+   },
+   {
+    "e": "Phase 1 data in elevated-IgE participants and food-allergy patients; Q3 results/10-Q — filed; no new clinical data",
+    "st": "done",
+    "lab": "1H27",
+    "out": "Initial Ph1: 96% mean max IgE reduction after one 70 mg dose; elevated-IgE / food-allergy data still to come",
+    "dd": "2026-12-02",
+    "src": "SEC 8-K Ex.99.1 Dec 2"
+   }
+  ],
+  "CTY": [
+   {
+    "e": "CITY-TFR2 China IIT start",
+    "st": "up",
+    "lab": "4Q26",
+    "note": "guided, no update as of Dec 17"
+   },
+   {
+    "e": "CITY-FXI Ph1 SAD data (healthy + FV Leiden/prothrombin cohort) ASH oral 12/12/26 — positive, dose-dependent 61-95% FXI knockdown, ~6-month durability, clean safety",
+    "st": "done",
+    "lab": "Dec 12",
+    "out": "CITY-FXI Ph1: up to 95% FXI knockdown after one dose (ASH)",
+    "dd": "2026-12-14",
+    "src": "SEC 8-K Ex.99.1 Dec 14"
+   },
+   {
+    "e": "CITY-FXI Ph1 SAD data",
+    "st": "done",
+    "lab": "4Q26",
+    "out": "CITY-FXI Ph1: up to 95% FXI knockdown after one dose (ASH)",
+    "dd": "2026-12-14",
+    "src": "SEC 8-K Ex.99.1 Dec 14"
+   }
+  ]
+ },
+ "thesis_impact": [
+  "XENE: X-NOVA2 MDD Ph3 positive Dec 16 (long; odds/peak for MDD may be too low)",
+  "LYEL: ASH 2L data strong (ORR 93%, CR 73%) but stock −16% (long)",
+  "SNDX: ASH frontline data met a negative reaction (long)",
+  "CADL: FDA called the BLA package insufficient; BLA pushed to mid-2027 (long)",
+  "BBOT: Nov 30 RAS-program data read as mediocre, stock −30% (long)",
+  "RZLT: upLIFT Ph3 positive, 88% responders (short)",
+  "COAG: sutacimig FVII data presented at ASH, results not in our files (short)",
+  "SMMT: ivonescimab BLA rejected Nov 14 (watch)",
+  "ACRV: ACR-368 interim missed (hold)",
+  "ZURA: TibuSHIELD HS failed (watch; lead already re-set to SSc)",
+  "SLGL: Gorlin Ph3 positive (watch)",
+  "PBYI: SABCS alisertib ORR 25% at 50 mg (watch)"
+ ]
+}
