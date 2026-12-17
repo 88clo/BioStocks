@@ -941,7 +941,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var row=function(l,h){return h?'<div class="o-r"><i>'+l+'</i><span>'+h+'</span></div>':'';},S=[];
     var TR2=trialsOf(r),t=TR2?TR2.filter(function(x){return x.delta||x.result;})[0]:null,sec1='';
     if(t&&!/[a-z]{2}/i.test(String(t.delta||t.result).split(/;/)[0].replace(/\s*\([^)]*\)/g,'').replace(/^[+−-]?[\d.,]+\s?%?/,''))&&!t.endpoint)t=null;
-    sec1+=row('Lead trial',t?'<b>'+E(String(t.trial||'').replace(/\s*\([^)]*\)/g,''))+'</b> '+E(t.phase||'')+(t.n?' · n='+E(t.n):'')+': <b>'+E(String(t.delta||t.result).split(/;/)[0])+'</b>'+(t.delta&&t.control?' vs '+E(t.control):'')+(t.p?' · '+E(pfmt(t.p)):''):E(txt(r.eff_short||r.efficacy)));
+    sec1+=row('Lead trial',t?'<b>'+E(String(t.trial||'').replace(/\s*\([^)]*\)/g,''))+'</b> '+E(t.phase||'')+(t.n?' · n='+E(t.n):'')+': <b>'+E(String(t.delta||t.result).split(/;/)[0])+'</b>'+(t.delta&&t.control?' vs '+E(/placebo/i.test(t.control)?'placebo':String(t.control).replace(/\s*[−+-]?\d[\d.,]*\s*\S*$/,'')):'')+(t.p?' · '+E(pfmt(t.p)):''):E(txt(r.eff_short||r.efficacy)));
     var bar=txt(r.bench_short||r.benchmark).replace(/^[^:]{0,40} bar:\s*/i,'');sec1+=row('The bar',E(bar));
     var th=txt(r.threat);sec1+=row('Top rival',E(th.split(/\.\s+(?=[A-Z])/)[0]));
     var saf=t&&(t.safety||t.discontinuation)?[t.safety,t.discontinuation?'discontinuation '+t.discontinuation:''].filter(Boolean).join('; '):txt(r.safety);sec1+=row('Safety',E(saf));
