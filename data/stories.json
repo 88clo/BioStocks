@@ -1,0 +1,1056 @@
+{
+ "asof": "2026-12-17",
+ "about": "Phone card story: hook (why mispriced, from our side), proof (strongest fact), risk (what kills our position or our stay-out view). Each <=48 chars. Written from data.json, theses, trials, consensus and bearcases as of Dec 17 2026.",
+ "rows": {
+  "ABEO": {
+   "hook": "Approved drug at $183M; $163M of cash",
+   "proof": "Wounds healed 81% vs 16% on control",
+   "risk": "Lumpy launch; only ~12 patients treated"
+  },
+  "ABSI": {
+   "hook": "Market prices 63% odds; we see 30%",
+   "proof": "Interim: +30.6 hairs/cm² vs placebo (300 mg)",
+   "risk": "Higher doses confirm a big hair-count gain"
+  },
+  "ABVX": {
+   "hook": "Market prices 39% odds; we see 85%",
+   "proof": "UC maintenance: +39 pts vs placebo",
+   "risk": "Launch share disappoints in crowded UC"
+  },
+  "ACHV": {
+   "hook": "Market prices 16% odds; we see 88%",
+   "proof": "Quit rate 32.6% vs 7.0%; CRL was manufacturing",
+   "risk": "New-site inspection fails; approval slips"
+  },
+  "ACIU": {
+   "hook": "Trades near its $92M of cash",
+   "proof": "Parkinson's vaccine: biomarker data only",
+   "risk": "No clinical efficacy for years"
+  },
+  "ACRV": {
+   "hook": "Below $78M cash after the lead failed",
+   "proof": "ACR-368 missed its interim; trial stopped",
+   "risk": "Cash spent on a new pipeline"
+  },
+  "ADAG": {
+   "hook": "Near cash; expected return only +5%",
+   "proof": "Colon cancer response 31% where PD-1 is ~0%",
+   "risk": "Single-arm data in a 26-patient cohort"
+  },
+  "ADCT": {
+   "hook": "Overvalued but too small to short",
+   "proof": "FDA flagged more deaths on drug in LOTIS-5",
+   "risk": "LOTIS-7 combo shows durable cures"
+  },
+  "AGIO": {
+   "hook": "Priced at 30% odds for an Hb-based SCD approval",
+   "proof": "SCD Ph3: Hb response 40.6% vs 2.9% placebo",
+   "risk": "Label limited by the missed pain-crisis endpoint"
+  },
+  "AGMB": {
+   "hook": "Priced at 3% odds; we see 20%",
+   "proof": "Trades near its $288M of cash",
+   "risk": "No efficacy data for 18+ months"
+  },
+  "AKBA": {
+   "hook": "Trades at $90M against $164M of cash",
+   "proof": "Vafseo sales +35% to $21M a quarter",
+   "risk": "Dec 31 pricing reset sends clinics to ESAs"
+  },
+  "AKTS": {
+   "hook": "$849M cap with no efficacy data until 1Q27",
+   "proof": "Market prices 64% odds; we see 12%",
+   "risk": "Ph1b responses near enfortumab's ~52%"
+  },
+  "ALEC": {
+   "hook": "$467M cap after two failed programs",
+   "proof": "Lead AL137 IND slipped to Q1 2027",
+   "risk": "A partner pays up for its brain carrier"
+  },
+  "ALKS": {
+   "hook": "Prices 96% odds vs our 62%",
+   "proof": "Narcolepsy wakefulness improved, p<0.0001",
+   "risk": "Takeda's orexin drug approved first"
+  },
+  "ALLO": {
+   "hook": "Trades at $258M, below its $389M cash",
+   "proof": "MRD-negative 58% vs 17% on observation",
+   "risk": "MRD gain doesn't show up in EFS (mid-2027)"
+  },
+  "ALMS": {
+   "hook": "Priced at 11% odds; we see 85%",
+   "proof": "Psoriasis Ph3s: PASI90 68% and 62%",
+   "risk": "Third oral entrant; no commercial partner"
+  },
+  "ALNY": {
+   "hook": "Priced for success we only see at 50%",
+   "proof": "Peak sized well above today's run-rate",
+   "risk": "Amvuttra keeps growing ~59% a year"
+  },
+  "ALT": {
+   "hook": "Trades at $267M against $480M of cash",
+   "proof": "Weight loss keeps going at 48 weeks",
+   "risk": "24-week fibrosis biopsy endpoint missed"
+  },
+  "AMRN": {
+   "hook": "Trades at $228M against $323M of cash",
+   "proof": "Ex-US demand +59% a year",
+   "risk": "US sales flat at ~$36M a quarter"
+  },
+  "ANIK": {
+   "hook": "Priced at 7% odds; we see 25%",
+   "proof": "Cingal beat a steroid shot in Ph3, p=0.04",
+   "risk": "FDA asks for another Cingal trial"
+  },
+  "ANIX": {
+   "hook": "Overvalued but too small to short",
+   "proof": "No confirmed responses after 14 patients",
+   "risk": "Only $14M of cash; dilution ahead"
+  },
+  "ANL": {
+   "hook": "Prices 56% odds vs our 5%; no human data",
+   "proof": "Preclinical pan-RAS; human data 1H 2027",
+   "risk": "Better potency than RevMed shows in people"
+  },
+  "ANNX": {
+   "hook": "Priced at 15% odds; we see 53%",
+   "proof": "First drug to beat placebo in Guillain-Barré",
+   "risk": "US filing slips or FDA wants a 2nd trial"
+  },
+  "APMD": {
+   "hook": "Priced at 40% odds; we see 80%",
+   "proof": "Sleep apnea events −55.6% vs −19.1%",
+   "risk": "21% stop for side effects; uptake is slow"
+  },
+  "ARDX": {
+   "hook": "$830M cap on a ~$500M sales run-rate",
+   "proof": "IBSRELA sales +23% to $96M a quarter",
+   "risk": "2027 guidance implies under 15% growth"
+  },
+  "ARMP": {
+   "hook": "Overvalued but too small to short",
+   "proof": "$222M of debt against $18M of cash",
+   "risk": "Phage Ph3 success still leaves little equity"
+  },
+  "ARTV": {
+   "hook": "Lead dropped; cash $319M vs $233M cap",
+   "proof": "Strategic review includes liquidation",
+   "risk": "Cash spent instead of returned"
+  },
+  "ARVN": {
+   "hook": "Trades at $455M, below its $559M cash",
+   "proof": "LRRK2 down >50% in spinal fluid for 28 days",
+   "risk": "Burns ~$60M a quarter on early programs"
+  },
+  "ATHE": {
+   "hook": "Fairly priced: 20% odds vs our 18%",
+   "proof": "MSA decline slowed 48%, p=0.03",
+   "risk": "Only $27M of cash before Ph3"
+  },
+  "ATRA": {
+   "hook": "Strong drug, but $10M cash and $41M debt",
+   "proof": "Tab-cel PDUFA Mar 31 2027; EU-approved",
+   "risk": "New money takes most of the value"
+  },
+  "ATYR": {
+   "hook": "Overvalued but too small to short",
+   "proof": "Ph3 missed its primary, p=0.33",
+   "risk": "New Ph3 needs money it doesn't have"
+  },
+  "AURA": {
+   "hook": "Prices 89% odds vs our 54%",
+   "proof": "80% tumor control, 90% vision kept (Ph2)",
+   "risk": "Ph3 readout only in 2H 2027"
+  },
+  "AUTL": {
+   "hook": "Below cash, but too uncertain to size",
+   "proof": "Lupus: 5 of 6 patients in DORIS remission",
+   "risk": "Kyverna's CD19 CAR-T is ahead in autoimmune"
+  },
+  "AVBP": {
+   "hook": "Ph3 missed; value rests on cash and PACC",
+   "proof": "PFS 11.0 vs 9.5 months, p=0.065: a miss",
+   "risk": "AstraZeneca's sunvozertinib already won"
+  },
+  "AVLN": {
+   "hook": "Market prices 92% odds; we see 24%",
+   "proof": "Must beat cheap generic oral pirfenidone",
+   "risk": "Takeover interest in IPF assets"
+  },
+  "AVTX": {
+   "hook": "Trades at $390M against $463M of cash",
+   "proof": "HS Ph2: 42% vs 26% on placebo, p=0.018",
+   "risk": "Ph3 effect shrinks; bimekizumab ~50% bar"
+  },
+  "AVXL": {
+   "hook": "Regulators found the subgroups insufficient",
+   "proof": "Cognition −2.03 ADAS-Cog (p=0.008)",
+   "risk": "Confirmatory trial needed; years away"
+  },
+  "BBOT": {
+   "hook": "Trades at $123M against $315M of cash",
+   "proof": "G12C drug: 63% response vs sotorasib ~37%",
+   "risk": "Cash spent chasing a crowded KRAS field"
+  },
+  "BBTX": {
+   "hook": "Priced at 27% odds; we see 8%",
+   "proof": "Eczema signal from 17 patients, IV dosing",
+   "risk": "Quarterly shots keep EASI-75 above 50%"
+  },
+  "BCAX": {
+   "hook": "Single-arm data; price fair at 25% odds",
+   "proof": "Response 48–54% vs Keytruda's 19% alone",
+   "risk": "Randomized interim (mid-2027) confirms it"
+  },
+  "BCYC": {
+   "hook": "Trades at $209M against $470M of cash",
+   "proof": "Randomized bladder survival data in 2H 2027",
+   "risk": "$140M a year of burn erodes the cash"
+  },
+  "BLSM": {
+   "hook": "Priced at 12% odds; we see 30%",
+   "proof": "45% response after osimertinib fails (n=40)",
+   "risk": "Short follow-up; responses don't last"
+  },
+  "BNTC": {
+   "hook": "Priced at 8% odds; we see 24%",
+   "proof": "All 9 swallowing patients met response bar",
+   "risk": "FDA asks for more data before a pivotal"
+  },
+  "BNTX": {
+   "hook": "Prices 53% odds vs our 30%",
+   "proof": "Cash $18.6B is 86% of the $21.7B cap",
+   "risk": "Crowded PD-1×VEGF field; legacy shrinks"
+  },
+  "CABA": {
+   "hook": "Trades at $46M against $299M of cash",
+   "proof": "83% drug-free responses in myositis",
+   "risk": "All trials paused after a patient death"
+  },
+  "CADL": {
+   "hook": "Trades below its $203M cash after a Ph3 win",
+   "proof": "Ph3 DFS hazard ratio 0.70, p=0.0155",
+   "risk": "FDA requires a new trial before the BLA"
+  },
+  "CAMP": {
+   "hook": "Overvalued but too small to short",
+   "proof": "Only mouse seizure data for SYNGAP1",
+   "risk": "Ultra-rare first-mover gets a partner"
+  },
+  "CAPR": {
+   "hook": "Below cash after a second FDA rejection",
+   "proof": "FDA cited data-integrity issues in HOPE-3",
+   "risk": "Cash spent on another appeal"
+  },
+  "CCCC": {
+   "hook": "Priced at 9% odds; we see 35%",
+   "proof": "53% response rate in late-line myeloma",
+   "risk": "Responses drop below ~35% in larger cohorts"
+  },
+  "CGEM": {
+   "hook": "Priced at 27% odds; we see 10%",
+   "proof": "Lupus signal rests on 14 patients",
+   "risk": "Durable drug-free lupus remissions"
+  },
+  "CGEN": {
+   "hook": "Prices 41% odds vs our 8%; partner unvalued",
+   "proof": "No new efficacy data since May 2026",
+   "risk": "AZ's rilvegostomig Ph3 pays royalties"
+  },
+  "CGTX": {
+   "hook": "Overvalued but too small to short",
+   "proof": "Exploratory DLB signal, p=0.055",
+   "risk": "Ph3 depends on funding"
+  },
+  "CHRS": {
+   "hook": "Fairly priced: our odds match the price",
+   "proof": "Approved: survival 64.8 vs 33.7 months",
+   "risk": "Small US market for nasopharyngeal cancer"
+  },
+  "CING": {
+   "hook": "Priced at 31% odds; we see 64%",
+   "proof": "Ph3 met; the rejection was manufacturing only",
+   "risk": "Cash ($23M) runs out before approval"
+  },
+  "CLDX": {
+   "hook": "Priced at 52% odds; we see 85%",
+   "proof": "Two Ph3s: hives score −20 vs −11 on placebo",
+   "risk": "Remibrutinib and Dupixent win share first"
+  },
+  "CLLS": {
+   "hook": "Pivoted to editing; no human data til 2H27",
+   "proof": "TG −76% in mice, nothing in people yet",
+   "risk": "$77M of debt against $147M of cash"
+  },
+  "CMPX": {
+   "hook": "Trades at $134M, below its $163M cash",
+   "proof": "Ph2/3 PFS hazard ratio 0.44 vs paclitaxel",
+   "risk": "FDA demands a costly overall-survival trial"
+  },
+  "CNXU": {
+   "hook": "Overvalued but too small to short",
+   "proof": "No 510(k) filed and $2M of cash",
+   "risk": "Device filing in 1Q27 clears quickly"
+  },
+  "COAG": {
+   "hook": "$2.1B cap on single-dose data in 9 patients",
+   "proof": "8 of 9 VWD patients bleed-free over 28 days",
+   "risk": "Bleed rates near IV-concentrate levels (~2–4)"
+  },
+  "CPIX": {
+   "hook": "Priced at 14% odds; we see 45%",
+   "proof": "Heart function +1.8% vs −3.6% untreated",
+   "risk": "Capricor's deramiocel reaches DMD hearts first"
+  },
+  "CRBP": {
+   "hook": "Trades at $59M against $115M of cash",
+   "proof": "42.9% response in 2L head and neck cancer",
+   "risk": "Enfortumab vedotin is 2+ years ahead"
+  },
+  "CRDF": {
+   "hook": "$51M cap; priced at 9% odds, we see 30%",
+   "proof": "Response rate 72% vs 42% on standard care",
+   "risk": "3 quarters of cash; Ph3 needs financing"
+  },
+  "CRDL": {
+   "hook": "Fairly priced: 20% odds vs 21%",
+   "proof": "Ph3 pericarditis trial uses a withdrawal design",
+   "risk": "Kiniksa's Arcalyst is the approved standard"
+  },
+  "CRSP": {
+   "hook": "Prices 63% odds vs our 15%; Casgevy unvalued",
+   "proof": "Triglycerides −63% after one infusion (n=10)",
+   "risk": "Casgevy and other programs justify the cap"
+  },
+  "CRVS": {
+   "hook": "Prices 67% odds vs our 30%; eczema unvalued",
+   "proof": "Eczema Ph1: EASI −72% vs −40% on placebo",
+   "risk": "Lymphoma Ph3 or eczema Ph2 surprises"
+  },
+  "CTMX": {
+   "hook": "Market pays only ~$86M net of cash",
+   "proof": "Late-line colon cancer: 32% ORR vs 1–6%",
+   "risk": "Small single-arm data; Grade 5 safety history"
+  },
+  "CTY": {
+   "hook": "Market prices 46% odds; we see 10%",
+   "proof": "Three big-pharma factor XI drugs in Ph3",
+   "risk": "Twice-a-year dosing with clean bleeding data"
+  },
+  "CUE": {
+   "hook": "Data too shaky to size",
+   "proof": "78% hives cleared, but a small subgroup",
+   "risk": "Xolair is the approved standard"
+  },
+  "DERM": {
+   "hook": "$94M cap on ~$76M a year of revenue",
+   "proof": "Emrosi beat Oracea head to head in rosacea",
+   "risk": "Going-concern doubt: $22M cash vs $26M debt"
+  },
+  "DFTX": {
+   "hook": "Priced at 44% odds; we see 70%",
+   "proof": "3 positive pivotals; anxiety d=0.81",
+   "risk": "Unblinding inflates psychedelic effects"
+  },
+  "DMAC": {
+   "hook": "$475M cap with $35M cash and no data",
+   "proof": "~90% of stroke-recovery Ph3s have failed",
+   "risk": "Interim continues without a size increase"
+  },
+  "DMRA": {
+   "hook": "$2.4B cap, no human data until mid-2027",
+   "proof": "Market prices 89% odds; we see 10%",
+   "risk": "Early patients show mutant-CALR burden falling"
+  },
+  "DSGN": {
+   "hook": "Priced at 46% odds; we see 17%",
+   "proof": "Frataxin rise rests on ~20 patients, 4 weeks",
+   "risk": "Frataxin gains hold and mFARS improves"
+  },
+  "DYN": {
+   "hook": "Edge just under our 15% bar",
+   "proof": "Dystrophin 5.46% vs Sarepta's ~1%",
+   "risk": "PDUFA Jan 21 2027 brings a CRL"
+  },
+  "ELDN": {
+   "hook": "Priced at 17% odds; we see 30%",
+   "proof": "Kidney function eGFR 69 at 12 months",
+   "risk": "Ph3 needs funding Eledon doesn't have"
+  },
+  "ELOX": {
+   "hook": "Overvalued but too small to short",
+   "proof": "Biopsy data from just 3 Alport patients",
+   "risk": "Only $56M of cash"
+  },
+  "EPRX": {
+   "hook": "Near cash; edge under our 15% bar",
+   "proof": "Ph2b hit, but placebo remission was 33–46%",
+   "risk": "Dupixent is approved in EoE"
+  },
+  "EQ": {
+   "hook": "Overvalued but too small to short",
+   "proof": "Preclinical; formulation still in progress",
+   "risk": "No dated catalyst"
+  },
+  "FATE": {
+   "hook": "Trades at $129M against $139M of cash",
+   "proof": "Lupus: no serious CRS or ICANS in 16 pts",
+   "risk": "Kyverna's CD19 CAR-T is ~1 year ahead"
+  },
+  "FBIO": {
+   "hook": "Trades at $61M against $152M of cash",
+   "proof": "Sold a priority review voucher for $205M",
+   "risk": "Cash spent on new subsidiaries"
+  },
+  "FDMT": {
+   "hook": "Priced at 15% odds; we see 55%",
+   "proof": "One shot cut aflibercept injections 78%",
+   "risk": "Ph3 vision not non-inferior to aflibercept"
+  },
+  "FHTX": {
+   "hook": "Trades at its $156M of cash",
+   "proof": "Preclinical degrader; IND in 2027",
+   "risk": "No clinical data for 2+ years"
+  },
+  "FTH": {
+   "hook": "Near cash; edge under our 15% bar",
+   "proof": "Response 33%, but 64% Grade 3+ side effects",
+   "risk": "Toxicity limits use in endometrial cancer"
+  },
+  "GHRS": {
+   "hook": "Priced at 20% odds; we see 57%",
+   "proof": "Depression score −15.5 vs placebo at day 8",
+   "risk": "US regulatory path for psychedelics stalls"
+  },
+  "GLSI": {
+   "hook": "$257M cap with $6M cash and no dated data",
+   "proof": "Under 2 quarters of cash left",
+   "risk": "A clean interim plus new funding"
+  },
+  "GPCR": {
+   "hook": "$1.2B of cash ≈ the $1.5B cap",
+   "proof": "16.3% weight loss vs placebo at 44 weeks",
+   "risk": "Oral GLP-1 rivals launch first"
+  },
+  "GUTS": {
+   "hook": "Edge under our 15% bar",
+   "proof": "Kept 80% of GLP-1 weight loss vs 67%",
+   "risk": "Only $32M of cash"
+  },
+  "HELP": {
+   "hook": "Priced at 31% odds; we see 55%",
+   "proof": "Ph3 remission 50.9% vs 18.2% on placebo",
+   "risk": "Second pivotal shows half the effect"
+  },
+  "HURA": {
+   "hook": "Overvalued but too small to short",
+   "proof": "No efficacy data and $2M of cash",
+   "risk": "Two approved drugs already in 1L MCC"
+  },
+  "IAM": {
+   "hook": "Priced at 30% odds; we see 7%",
+   "proof": "36% response vs ~70% for approved zongertinib",
+   "risk": "Brain-metastasis responses (41%) hold up"
+  },
+  "IFRX": {
+   "hook": "Trades at $169M against $179M of cash",
+   "proof": "Oral C5aR1 drug; safety clean in Ph1",
+   "risk": "No efficacy data; Ph2 starts only in 2027"
+  },
+  "IMMX": {
+   "hook": "Priced at 21% odds; we see 55%",
+   "proof": "89% complete responses (40/45), no neurotox",
+   "risk": "Responses fade beyond one year"
+  },
+  "IMRX": {
+   "hook": "Priced at 7% odds; we see 30%",
+   "proof": "Median OS 17.3 mo vs ~8.5–11 historical",
+   "risk": "Single-arm data; RevMed's pan-RAS rival"
+  },
+  "IMTX": {
+   "hook": "Priced at 17% odds; we see 45%",
+   "proof": "56% response vs ~31% for approved TIL",
+   "risk": "Ph3 PFS slips; Iovance is 1.5 years ahead"
+  },
+  "IMUX": {
+   "hook": "Both relapsing-MS Ph3s failed Dec 8",
+   "proof": "Cash $3.11 a share vs a $0.77 price",
+   "risk": "Wind-down costs eat the cash"
+  },
+  "IMVT": {
+   "hook": "Prices 78% odds vs our 48%",
+   "proof": "RA: ACR20 92.5% vs 75.6% at 600 mg only",
+   "risk": "Argenx's Vyvgart dominates FcRn"
+  },
+  "INO": {
+   "hook": "Prices 75% odds vs our 50%",
+   "proof": "81% had fewer surgeries at 52 weeks",
+   "risk": "Precigen's Papzimeos is approved first"
+  },
+  "IPHA": {
+   "hook": "Matches the incumbent in a small market",
+   "proof": "Sézary response 43% vs 37% for Poteligeo",
+   "risk": "Only $11M of cash; dilution ahead"
+  },
+  "IPSC": {
+   "hook": "Prices 49% odds vs our 5%; no human data",
+   "proof": "Mouse glucose control for 8+ months",
+   "risk": "Vertex is years ahead in patients"
+  },
+  "IVA": {
+   "hook": "Trades at $212M against $272M of cash",
+   "proof": "MASH resolution 53% vs 22% on placebo",
+   "risk": "Cash runs out mid-2027, before the Ph3"
+  },
+  "IVVD": {
+   "hook": "Prices 39% odds vs our 25%",
+   "proof": "Ph3 met safety; titers ~2.5x the vaccine",
+   "risk": "Efficacy readout shows only immune response"
+  },
+  "KOD": {
+   "hook": "Fairly priced after a 257% run",
+   "proof": "Non-inferior to aflibercept; 54% at 6 months",
+   "risk": "Faricimab already doses every 4 months"
+  },
+  "KRSA": {
+   "hook": "$2.5B cap on a preclinical Alzheimer's drug",
+   "proof": "Market prices 80% odds; we see 6%",
+   "risk": "Ph1 shows high brain exposure, no ARIA"
+  },
+  "KURA": {
+   "hook": "Cash $492M covers most of the $562M cap",
+   "proof": "Approved: CR/CRh 22% vs 12% historical",
+   "risk": "Launch lags revumenib: $9M vs $55M a quarter"
+  },
+  "KYTX": {
+   "hook": "Priced at 14% odds; we see 80%",
+   "proof": "Walking speed +49%; 92% off immunotherapy",
+   "risk": "FDA wants a randomized trial; BLA slips"
+  },
+  "KZIA": {
+   "hook": "Edge too small and too uncertain to size",
+   "proof": "Breast cancer: 5 of 6 responded (n=6)",
+   "risk": "Prior brain-cancer PI3K drugs all failed"
+  },
+  "LCTX": {
+   "hook": "Overvalued but too small to short",
+   "proof": "+6.2 letters from 5 uncontrolled patients",
+   "risk": "Roche partnership funds a bigger trial"
+  },
+  "LEGN": {
+   "hook": "$3.1B cap on a ~$2.6B/yr Carvykti run-rate",
+   "proof": "CARTITUDE-4 PFS hazard ratio 0.26",
+   "risk": "Carvykti sales stall below $700M a quarter"
+  },
+  "LENZ": {
+   "hook": "Trades at $87M against $197M of cash",
+   "proof": "Near-vision response 65–71% vs Vuity ~30%",
+   "risk": "Sales stay tiny ($2.6M a quarter); cash burns"
+  },
+  "LGVN": {
+   "hook": "Overvalued but too small to short",
+   "proof": "Ph2b missed its primary, p=0.83",
+   "risk": "Only $7M of cash; FDA rejected the endpoint"
+  },
+  "LKFT": {
+   "hook": "Prices 34% odds vs our 8%; cash backs it",
+   "proof": "ITP: 18 of 20 responded (ASH abstract)",
+   "risk": "Ph1/2 efficacy disclosure stays thin"
+  },
+  "LRMR": {
+   "hook": "Filed drug priced at 21% odds; we see 75%",
+   "proof": "All patients reached carrier-range frataxin",
+   "risk": "10 anaphylaxis cases; must raise before 2027"
+  },
+  "LXEO": {
+   "hook": "Priced at 10% odds; we see 30%",
+   "proof": "Frataxin up 115% at the top dose",
+   "risk": "Tiny 13-vs-13 pivotal; Larimar ~18 mo ahead"
+  },
+  "LYCA": {
+   "hook": "$2.5B cap on 8 healthy volunteers",
+   "proof": "Xolair already removes IgE in allergy",
+   "risk": "Patient data beat Xolair on IgE and symptoms"
+  },
+  "LYEL": {
+   "hook": "Priced at 26% odds; ASH data support 65%",
+   "proof": "2L lymphoma: response 93%, complete 73%",
+   "risk": "Cash runs out before the 2H27 BLA"
+  },
+  "MANE": {
+   "hook": "Prices 97% odds vs our 60%",
+   "proof": "Ph3: +36.4 hairs/cm² at 6 months",
+   "risk": "Generic oral minoxidil costs ~$15 a month"
+  },
+  "MAZE": {
+   "hook": "Prices 64% odds vs our 38%",
+   "proof": "Kidney protein −35.6% (FSGS −62%), n≈12",
+   "risk": "Vertex's APOL1 program is ahead"
+  },
+  "MDWD": {
+   "hook": "Priced at 17% odds; we see 30%",
+   "proof": "No approved enzyme debrider for leg ulcers",
+   "risk": "Slow Ph3 enrollment; only $28M of cash"
+  },
+  "MENS": {
+   "hook": "Overvalued but too small to short",
+   "proof": "US pivotal failed; $1M of cash",
+   "risk": "NDA not until 2029–2030"
+  },
+  "MESO": {
+   "hook": "Prices 90% odds vs our 50%",
+   "proof": "73% survival at 100 days vs 20–30% history",
+   "risk": "LVAD heart-failure BLA gets approved"
+  },
+  "MGNX": {
+   "hook": "Trades at $127M against $288M of cash",
+   "proof": "No efficacy data yet for MGC026",
+   "risk": "Daiichi's B7-H3 ADC is ~2 years ahead"
+  },
+  "MIST": {
+   "hook": "$51M cap for an approved drug; cash ≈ debt",
+   "proof": "PSVT converted 64% vs 31% on placebo",
+   "risk": "Launch stuck near $1M of quarterly sales"
+  },
+  "MLYS": {
+   "hook": "Market prices 24% odds; two pivotals say 90%",
+   "proof": "Ph3 −9.1 mmHg vs placebo; MRAs add −4–5",
+   "risk": "#2 to AZ's Baxfendy; a potassium label limit"
+  },
+  "MNOV": {
+   "hook": "Overvalued but too small to short",
+   "proof": "Non-specific ALS mechanism",
+   "risk": "Binary Ph2b topline at year-end"
+  },
+  "MNPR": {
+   "hook": "Priced at 28% odds; we see 55%",
+   "proof": "Neuro gain p=0.006 vs 0.435 on chelation",
+   "risk": "Alexion dropped it; tolerability issues"
+  },
+  "MOLN": {
+   "hook": "Prices 25% odds vs our 10%; too small",
+   "proof": "Early dose levels clean, no efficacy yet",
+   "risk": "Amgen's tarlatamab already approved"
+  },
+  "MPLT": {
+   "hook": "Trades at $385M against $463M of cash",
+   "proof": "Ph2 schizophrenia win: PANSS −4.5, p=0.015",
+   "risk": "Cobenfy is approved first in the class"
+  },
+  "NAMS": {
+   "hook": "Prices 71% odds vs our 50%",
+   "proof": "LDL −33% vs placebo; 21% fewer events",
+   "risk": "US approval waits on PREVAIL outcomes"
+  },
+  "NBTX": {
+   "hook": "$1.6B cap for a ~$150M royalty stream",
+   "proof": "Only Ph1 survival vs historical controls",
+   "risk": "J&J buys the company or lung data succeed"
+  },
+  "NERV": {
+   "hook": "Priced at 8% odds; we see 20%",
+   "proof": "No approved drug for negative symptoms",
+   "risk": "Confirmatory Ph3 misses; FDA rejected once"
+  },
+  "NGEN": {
+   "hook": "Priced at 9% odds; we see 30%",
+   "proof": "Hand function +3.7 vs +0.4 placebo, p=0.016",
+   "risk": "Small n≈24 Ph2a doesn't repeat in Ph3"
+  },
+  "NGNE": {
+   "hook": "Priced at 12% odds; we see 35%",
+   "proof": "All 10 Rett patients improved; 47 milestones",
+   "risk": "Small single-arm data at a strict FDA"
+  },
+  "NKTR": {
+   "hook": "$969M cap ≈ $953M of cash",
+   "proof": "Eczema Ph2b win: 42% vs 17%, p<0.001",
+   "risk": "Responses fade off drug in Ph3"
+  },
+  "NKTX": {
+   "hook": "Trades at $73M against $216M of cash",
+   "proof": "Myositis: 5 of 6 patients responded",
+   "risk": "Data from only 6–7 patients per disease"
+  },
+  "NMRA": {
+   "hook": "Lead failed; edge too uncertain to size",
+   "proof": "Agitation effect from a small post-hoc Ph1b",
+   "risk": "Cash $86M funds one more shot"
+  },
+  "NRIX": {
+   "hook": "Cash $1.1B is two-thirds of the $1.7B cap",
+   "proof": "Ph1 PFS 22 months vs pirtobrutinib's ~14",
+   "risk": "Ph3 vs pirtobrutinib fails to confirm Ph1"
+  },
+  "NRXP": {
+   "hook": "Prices 76% odds vs our 30%",
+   "proof": "IV ketamine non-inferior to ECT (n=400)",
+   "risk": "Generic ketamine is already used off-label"
+  },
+  "NTHI": {
+   "hook": "Overvalued but too small to short",
+   "proof": "24-patient single-arm glioma study",
+   "risk": "Only $6M of cash"
+  },
+  "NTLA": {
+   "hook": "Market prices 24% odds; we see 90%",
+   "proof": "One dose: 0.26 vs 2.10 attacks a month",
+   "risk": "CRL, or a label that slows uptake"
+  },
+  "NTRB": {
+   "hook": "Overvalued but too small to short",
+   "proof": "No human abuse-potential data; $3M cash",
+   "risk": "Opioid patch market keeps shrinking"
+  },
+  "OCGN": {
+   "hook": "Priced at 15% odds; we see 30%",
+   "proof": "Gene-agnostic RP therapy; Ph3 fully enrolled",
+   "risk": "Ph3 visual-function endpoint misses (Q1 2027)"
+  },
+  "OCUL": {
+   "hook": "Priced at 20% odds; we see 75%",
+   "proof": "Beat aflibercept: 74.1% vs 55.8%, p=0.0006",
+   "risk": "FDA wants a second trial before approval"
+  },
+  "OLMA": {
+   "hook": "Priced at 27% odds; we see 48%",
+   "proof": "ESR1-mutant PFS 5.6 mo vs 2.1 on fulvestrant",
+   "risk": "Crowded oral-SERD class: 3 approved rivals"
+  },
+  "ORKA": {
+   "hook": "Prices 79% odds vs our 50%",
+   "proof": "Psoriasis: 71% fully clear, dosed twice a year",
+   "risk": "Skyrizi and Tremfya are entrenched"
+  },
+  "OTLK": {
+   "hook": "Approved drug at an $89M cap",
+   "proof": "First approved eye bevacizumab; 12y exclusivity",
+   "risk": "Cash for ~1 quarter; cheap off-label Avastin"
+  },
+  "OVID": {
+   "hook": "Priced at 33% odds; we see 18%",
+   "proof": "Only healthy-volunteer target data so far",
+   "risk": "Seizure study cuts responses without eye harm"
+  },
+  "PALI": {
+   "hook": "Edge too uncertain to size",
+   "proof": "Efficacy rests on 5 open-label patients",
+   "risk": "Readout 14+ months away"
+  },
+  "PCVX": {
+   "hook": "Priced at 45% odds; we see 75%",
+   "proof": "Ph3 met all endpoints vs Prevnar 20",
+   "risk": "Weak infant data hurt the full franchise"
+  },
+  "PDSB": {
+   "hook": "Lead Ph3 dropped; tiny NCI study left",
+   "proof": "Colon cancer: 71% response in small study",
+   "risk": "Only $15M of cash"
+  },
+  "PEPG": {
+   "hook": "Fairly priced after a 72% run",
+   "proof": "Splicing 46.5% vs 6.8% placebo (n=6)",
+   "risk": "US partial clinical hold persists"
+  },
+  "PGEN": {
+   "hook": "Profitable launch already in the price",
+   "proof": "Approved: 51% complete response at 12 mo",
+   "risk": "Sales slow at ~6.6x run-rate"
+  },
+  "PHAR": {
+   "hook": "Priced at 32% odds; we see 60%",
+   "proof": "Only approved APDS drug; sold in US, EU, Japan",
+   "risk": "Ultra-rare: growth needs more diagnoses"
+  },
+  "PHAT": {
+   "hook": "Priced at 10% odds; $339M/yr of sales",
+   "proof": "Healing 92.9% vs 84.6% on lansoprazole",
+   "risk": "$560M of debt-like claims ahead of equity"
+  },
+  "PHVS": {
+   "hook": "Priced at 63% odds; we see 95%",
+   "proof": "Ph3: 83% fewer HAE attacks, p<0.0001",
+   "risk": "Ekterly is already the first oral on-demand"
+  },
+  "PLYX": {
+   "hook": "Overvalued but too small to short",
+   "proof": "No clinical efficacy data; $8M of cash",
+   "risk": "Retail momentum squeezes a tiny float"
+  },
+  "PMVP": {
+   "hook": "Trades at $92M, below its $108M cash",
+   "proof": "Ovarian response 48% (31/65); NDA Q1 2027",
+   "risk": "Y220C is ~1% of tumors: $120M peak"
+  },
+  "PRQR": {
+   "hook": "Near cash; edge under our 15% bar",
+   "proof": "Full Ph1 was healthy-volunteer biomarkers",
+   "risk": "Effect faded by week 12"
+  },
+  "PYXS": {
+   "hook": "$261M cap with $57M cash; must raise",
+   "proof": "Response rate fell from 46% to 36% (n=33)",
+   "risk": "Combo with Keytruda holds ~70% responses"
+  },
+  "QURE": {
+   "hook": "Priced at 22% odds; we see 32%",
+   "proof": "75% slower Huntington's decline at 3 years",
+   "risk": "FDA reverses again on the external control"
+  },
+  "RAPP": {
+   "hook": "Priced at 15% odds; we see 45%",
+   "proof": "Ph2a: 72% fewer seizures; 24% seizure-free",
+   "risk": "Open-label n=27 doesn't hold up in Ph3"
+  },
+  "RCUS": {
+   "hook": "Priced at 33% odds; we see 55%",
+   "proof": "2L PFS 14.5 months vs belzutifan's 5.6",
+   "risk": "Merck's randomized belzutifan combo data"
+  },
+  "REPL": {
+   "hook": "Doubled in a year; launch is the test",
+   "proof": "Melanoma response 24.2%, lasting 14 months",
+   "risk": "Iovance's TIL is approved and adopted"
+  },
+  "RGNX": {
+   "hook": "Priced at 11% odds; we see 65%",
+   "proof": "93% of boys above 10% dystrophin, p<0.0001",
+   "risk": "FDA rejects external-control function data"
+  },
+  "RLMD": {
+   "hook": "Priced at 16% odds; we see 30%",
+   "proof": "94% complete response; 86% held at 18 months",
+   "risk": "CG Oncology is ~2 years ahead"
+  },
+  "RNAC": {
+   "hook": "Priced at 8% odds; we see 40%",
+   "proof": "Myasthenia score −6.6 points at 12 months",
+   "risk": "$357M CVR liability; deficit balance sheet"
+  },
+  "RTSN": {
+   "hook": "Overvalued but too small to short",
+   "proof": "40-patient study; BP size not disclosed",
+   "risk": "Only $9M of cash"
+  },
+  "RZLT": {
+   "hook": "Price above our best case for a ~$150M drug",
+   "proof": "Tiny market: our peak is only $150M",
+   "risk": "FDA opens a congenital-HI path too"
+  },
+  "SANA": {
+   "hook": "$683M cap; lead SC451 has no human data",
+   "proof": "The 14-month result was one donor-cell patient",
+   "risk": "SC451 makes insulin without immunosuppression"
+  },
+  "SCTX": {
+   "hook": "Trades at $232M against $174M of cash",
+   "proof": "Monkeys: LDL −50% for 18 months, one dose",
+   "risk": "Verve/Lilly and Editas are ahead in humans"
+  },
+  "SEPN": {
+   "hook": "$2.3B cap on a drug still in healthy volunteers",
+   "proof": "A same-mechanism drug missed its Ph2b",
+   "risk": "Ph1 shows dose-dependent calcium rises"
+  },
+  "SGMT": {
+   "hook": "Priced at 24% odds; we see 40%",
+   "proof": "China Ph3 acne: 33% IGA success vs 15%",
+   "risk": "US Ph3 fails or generic isotretinoin wins"
+  },
+  "SION": {
+   "hook": "Below cash; edge under our 15% bar",
+   "proof": "Earlier drug failed with Trikafta (p=0.7)",
+   "risk": "Vertex owns the CF market"
+  },
+  "SLBT": {
+   "hook": "Overvalued but too small to short",
+   "proof": "Preclinical pipeline, no IND, $8M of cash",
+   "risk": "Retail-driven squeezes in a tiny float"
+  },
+  "SLDB": {
+   "hook": "Priced at 19% odds; we see 35%",
+   "proof": "Zero liver or heart events in 46 patients",
+   "risk": "FDA rejects the accelerated approval path"
+  },
+  "SLGL": {
+   "hook": "Ph3 won, but $737M cap vs ~$180M peak",
+   "proof": "New facial skin cancers −53%, p=0.0135",
+   "risk": "Key secondary endpoint missed"
+  },
+  "SNDX": {
+   "hook": "Approved drug at a $740M cap; $551M cash",
+   "proof": "Frontline aza/ven combo: CR 67–75%",
+   "risk": "Kura's ziftomenib takes frontline share"
+  },
+  "SPRB": {
+   "hook": "Priced at 19% odds; we see 71%",
+   "proof": "6 years of stable cognition in 22 children",
+   "risk": "BLA slips again on manufacturing"
+  },
+  "SRPT": {
+   "hook": "Cap $1.4B is barely above $999M of cash",
+   "proof": "Cash covers ~70% of the market cap",
+   "risk": "Elevidys stays restricted; sales keep falling"
+  },
+  "SRZN": {
+   "hook": "$621M cap with no efficacy data",
+   "proof": "Market prices 49% odds; we see 8%",
+   "risk": "Early patients beat anti-VEGF on vision"
+  },
+  "STRO": {
+   "hook": "Overvalued but too small to short",
+   "proof": "Debt $249M vs $142M of cash",
+   "risk": "Undisclosed responses turn out strong"
+  },
+  "STTK": {
+   "hook": "Priced at 38% odds; we see 13%",
+   "proof": "Merck's tulisokibart is 2+ years ahead",
+   "risk": "A partner pays for SL-325 before data"
+  },
+  "SYRE": {
+   "hook": "$9.9B cap on open-label UC data",
+   "proof": "Rival TL1A drugs failed in RA, PsA and axSpA",
+   "risk": "Part B confirms best-in-class UC remission"
+  },
+  "TARA": {
+   "hook": "Cap $151M ≈ cash; priced at 3% odds",
+   "proof": "BCG-naive: 72% complete response any time",
+   "risk": "BCG-unresponsive 12-month CR only 43%"
+  },
+  "TENX": {
+   "hook": "Trades at $61M against $114M of cash",
+   "proof": "Ph3 missed, but a subgroup gained +26 m",
+   "risk": "FDA won't accept the enriched LEVEL-2 design"
+  },
+  "TNYA": {
+   "hook": "Near cash; edge under our 15% bar",
+   "proof": "Heart thickening improved in 6 patients",
+   "risk": "Mavacamten and aficamten already work"
+  },
+  "TRAX": {
+   "hook": "Market prices 72% odds; we see 25%",
+   "proof": "Rival FB102 is ~1 year ahead on same target",
+   "risk": "Cohort 2 confirms gut protection"
+  },
+  "TRXB": {
+   "hook": "Priced at 27% odds; we see 5%",
+   "proof": "Only healthy-volunteer data in eczema",
+   "risk": "Patients improve with lasting Treg gains"
+  },
+  "TTRX": {
+   "hook": "Fairly priced; only $10M of cash",
+   "proof": "Eczema trial redesigned with 4 endpoints",
+   "risk": "Dilution before any readout"
+  },
+  "TYRA": {
+   "hook": "Prices 67% odds vs our 35%",
+   "proof": "Bladder: 79% response (11/14), no Grade 3",
+   "risk": "Other FGFR3 programs not yet in our value"
+  },
+  "UNCY": {
+   "hook": "Priced at 21% odds; we see 57%",
+   "proof": "Both rejections were manufacturing only",
+   "risk": "Third rejection at the new vendor"
+  },
+  "UPB": {
+   "hook": "Trades at $86M against $207M of cash",
+   "proof": "Asthma attacks cut 56% vs placebo, p<0.001",
+   "risk": "Ph3 dose untested; heavy dilution to fund it"
+  },
+  "VCEL": {
+   "hook": "Growth already in the price",
+   "proof": "MACI beat microfracture on pain, p=0.001",
+   "risk": "Sales growth slows from 26%"
+  },
+  "VCRE": {
+   "hook": "Priced at 6% odds; we see 25%",
+   "proof": "IPF lung function +23 mL vs −115 mL",
+   "risk": "Single-arm data fails in randomized Ph2b"
+  },
+  "VERA": {
+   "hook": "Prices 86% odds vs our 50%; approved",
+   "proof": "Ph3: progression HR 0.24; 46% less protein",
+   "risk": "Novartis's Fabhalta expected to lead IgAN"
+  },
+  "VIR": {
+   "hook": "Priced at 43% odds; we see 80%",
+   "proof": "Ph3: virus undetectable 79% vs 0%, p<0.0001",
+   "risk": "Head-to-head ECLIPSE 3 vs Hepcludex"
+  },
+  "VOGX": {
+   "hook": "Fairly priced: 7% odds vs our 8%",
+   "proof": "Two single-arm Ph2s in post-bariatric lows",
+   "risk": "Amylyx's avexitide has positive Ph3"
+  },
+  "VRDN": {
+   "hook": "Approved; launch already in the price",
+   "proof": "Eye-bulging responders 70% vs 5% placebo",
+   "risk": "Tepezza is the entrenched standard"
+  },
+  "VRXA": {
+   "hook": "Overvalued but too small to short",
+   "proof": "Preclinical, IND ~2028, $2M of cash",
+   "risk": "Partnering news squeezes the stock"
+  },
+  "VTVT": {
+   "hook": "Priced at 24% odds; we see 40%",
+   "proof": "Ph2 halved low-sugar events (p=0.0017)",
+   "risk": "Ph3 shows no fewer hypoglycemia events"
+  },
+  "VXRT": {
+   "hook": "Prices 27% odds vs our 5%",
+   "proof": "Pill vaccine antibodies +141% (Ph1)",
+   "risk": "Moderna's Ph3 is 1–2 years ahead"
+  },
+  "VYGR": {
+   "hook": "Trades at $67M against $132M of cash",
+   "proof": "Tau antibody only in healthy volunteers",
+   "risk": "Lilly and UCB tau programs are ahead"
+  },
+  "WHWK": {
+   "hook": "Overvalued but too small to short",
+   "proof": "No human data; a prior PTK7 ADC failed",
+   "risk": "Ph1 data in 1H 2027 surprises"
+  },
+  "WVE": {
+   "hook": "Priced at 13% odds; we see 30%",
+   "proof": "DMD dystrophin 7.8% vs ~1% for Sarepta",
+   "risk": "Obesity drug missed; Beam competes in DMD"
+  },
+  "XENE": {
+   "hook": "Market prices 33% odds; we see 90%",
+   "proof": "Epilepsy Ph3: seizures −42.7% vs placebo",
+   "risk": "Psychosis-type events limit the label"
+  },
+  "XERS": {
+   "hook": "Fairly priced after a 152% run",
+   "proof": "Recorlev sales +93% to $72M a quarter",
+   "risk": "Guidance already raised to $380–390M"
+  },
+  "XFOR": {
+   "hook": "Priced at 12% odds; we see 45% in neutropenia",
+   "proof": "Approved in WHIM: ANC time 15.0 vs 2.8 hours",
+   "risk": "4WARD misses on infections; topline not til 1H28"
+  },
+  "XNCR": {
+   "hook": "Real efficacy; not a short, no edge long",
+   "proof": "Kidney cancer response 45% in 11 patients",
+   "risk": "72% Grade 3+ side effects limit dosing"
+  },
+  "ZBIO": {
+   "hook": "Priced at 54% odds; we see 95%",
+   "proof": "Ph3: 56% fewer flares, p=0.0005 (NEJM)",
+   "risk": "IgG4 disease is a modest market"
+  },
+  "ZNTL": {
+   "hook": "Trades at $139M, below its $229M cash",
+   "proof": "Cyclin E1+ ovarian OS 15.9 vs 7.5 months",
+   "risk": "Relacorilant approved; responses under 30%"
+  },
+  "ZURA": {
+   "hook": "HS failed; only an SSc option is left",
+   "proof": "Cash $188M vs a $109M cap",
+   "risk": "SSc Ph2 in 1H 2027 fails too"
+  }
+ }
+}
