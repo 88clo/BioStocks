@@ -160,8 +160,11 @@ for r in D:
     if appr and mk and not r.get("rev_other_q") and any(not p.get("royalty") for p in mk):
         add(t, "wholeco", "low", "approved lead plus separately valued marketed products, but no rev_other_q: check the lead's run-rate does not include them", ["rev_other_q"])
     pk = r.get("peak_sales") or 0
-    if appr and pk and 0.6 * pk < run < 0.7 * pk and r.get("pos_comm") is None and not isinstance(r.get("ps_mult"), (int, float)):
-        add(t, "wholeco", sev, f"established product (run-rate ${run/1e6:,.0f}M vs ${pk/1e6:,.0f}M peak) on default launch odds: judge pos_comm", ["pos_comm"])
+    # Dec 18 2026 (audit round 2, KRYS at $509M/yr on 55% launch odds): any approved lead already at >=40% of peak is an
+    # established product; flag it when its launch odds are the default or judged below 60%, judged multiple or not
+    pc = r.get("pos_comm")
+    if appr and pk and run >= 0.4 * pk and run < 0.7 * pk and (pc is None or (isinstance(pc, (int, float)) and pc < 0.6 and not r.get("pos_comm_why"))):
+        add(t, "wholeco", sev, f"established product (run-rate ${run/1e6:,.0f}M vs ${pk/1e6:,.0f}M peak) on {'default' if pc is None else f'{pc:.0%}'} launch odds: judge pos_comm against the launch so far", ["pos_comm"])
 # reviewed exceptions (data/consistency-ok.json): "TICKER|check" or "TICKER|check|field" -> reason; kept out of the counts
 OK = json.load(open(root / "data/consistency-ok.json")).get("ok", {}) if (root / "data/consistency-ok.json").exists() else {}
 waived = [o for o in out if f"{o['t']}|{o['check']}" in OK or f"{o['t']}|{o['check']}|{o['fields'][0]}" in OK]
