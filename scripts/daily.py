@@ -1,0 +1,97 @@
+"""Daily light refresh (Dec 17 2026): prices and market caps, new filings triaged, re-checks, a price-only book mark and a
+full build -> data/daily-digest.md. No rebalance, no 13F / deal-history / overhang / backtests (those stay in weekly.py).
+Order: fetch prices (retry failures once) -> apply them (price, cap, returns) -> snapshot date -> quarter prices -> moves
+-> 8-K scan + headlines + latest filings -> triage (tiers 1-3, data/daily-triage.json) -> stale scan, consistency and
+benchmark checks -> mark the book (price only) -> full build (audit + stored-call sync) -> digest.
+Run: python3 scripts/daily.py            (about 5-10 minutes)
+     python3 scripts/daily.py --digest   (only rewrite the digest from what is on disk)"""
+import json, re, subprocess, sys, pathlib, datetime as dt, time
+root = pathlib.Path(__file__).resolve().parents[1]
+T0 = time.time()
+def run(*a, t=1800):
+    print("$", " ".join(a), flush=True)
+    try: r = subprocess.run([sys.executable, *a], cwd=root, capture_output=True, text=True, timeout=t)
+    except subprocess.TimeoutExpired: print("   FAILED: timeout", flush=True); return False, ""
+    tail = (r.stdout.strip().splitlines() or [""])[-1]
+    print("  ", tail if r.returncode == 0 else "FAILED: " + (r.stderr.strip().splitlines() or [""])[-1], flush=True)
+    return r.returncode == 0, r.stdout
+def set_asof():
+    try:
+        j = json.load(open(root / "cache/prices/XBI.json"))["chart"]["result"][0]
+        d = max(dt.datetime.fromtimestamp(a, dt.timezone.utc).date() for a, c in zip(j["timestamp"], j["indicators"]["quote"][0]["close"]) if c).isoformat()
+        A = json.load(open(root / "data/asof-baked.json")); A["snapshot"]["asof"] = d; json.dump(A, open(root / "data/asof-baked.json", "w"), ensure_ascii=False); print("   snapshot date", d)
+    except Exception as e: print("   set_asof skipped:", e)
+J = lambda p, d=None: json.load(open(root / p)) if (root / p).exists() else d
+PREV = root / "data/daily-calls-prev.json"
+if "--digest" in sys.argv and PREV.exists(): D_before, MINS = (lambda z: (z["calls"], z.get("mins")))(json.load(open(PREV)))
+else:
+    D_before, MINS = {r["ticker"]: r.get("call") for r in J("data/data.json", [])}, None
+    json.dump({"calls": D_before, "mins": None}, open(PREV, "w"))   # calls before this run, so --digest can redo the comparison
+if "--digest" not in sys.argv:
+    ok, out = run("scripts/fetch_prices.py", t=2400)
+    m = re.search(r"problems: (\{.*\})", out or "")
+    if m:
+        try:
+            bad = [k for k, v in eval(m.group(1)).items() if v == "fail"]
+            if bad: time.sleep(20); run("scripts/fetch_prices.py", *bad, t=900)   # one retry for transient failures
+        except Exception: pass
+    run("scripts/refresh_apply.py"); set_asof(); run("scripts/rebuild_priceq.py"); run("scripts/moves_since.py")
+    run("scripts/scan_8k.py", "--since", (dt.date.today() - dt.timedelta(days=5)).isoformat(), t=1800); run("scripts/k8_headlines.py"); run("scripts/latest_filings.py")
+    run("scripts/triage.py", t=1800)
+    run("scripts/stale_scan.py", t=1800); run("scripts/consistency_check.py"); run("scripts/benchmark_check.py")
+    run("scripts/mark_book.py")
+    run("scripts/build.py", t=1800)
+# ---- digest
+def pc(v): return ("+" if v >= 0 else "−") + f"{abs(v) * 100:.1f}%"
+def p0(v): return ("+" if v >= 0 else "−") + f"{abs(v) * 100:.0f}%"
+D = {r["ticker"]: r for r in J("data/data.json", [])}
+TR = J("data/daily-triage.json", {"rows": [], "counts": {}}); rows = TR.get("rows", [])
+MK = J("data/book-marks.json", {}); marks = MK.get("marks", [])
+BK = J("data/book.json", {}); held = {p["t"]: p for p in BK.get("positions", [])}
+L = [f"# Daily refresh, prices as of {(J('data/asof-baked.json', {}) or {}).get('snapshot', {}).get('asof', '?')}", ""]
+if marks:
+    last = marks[-1]; prev = marks[-2] if len(marks) > 1 else None
+    day = ((1 + last["ret"]) / (1 + prev["ret"]) - 1) if prev else 0
+    dx = ((1 + (last["xbi"] or 0)) / (1 + (prev["xbi"] or 0)) - 1) if prev else 0
+    L += [f"**Book:** {pc(day)} on the day vs XBI {pc(dx)}; {pc(last['ret'])} since {MK.get('inception')} vs XBI {pc(last['xbi'] or 0)} (NAV ${last['nav']/1e6:.0f}M, marked {last['d']}).", ""]
+def side_ok(x): return x["held"] or re.search("BUY|LONG|SHORT", x.get("call") or "")
+def tag(x): return f"{x['t']}{' (held)' if x['held'] else ''} {(x.get('call') or '').lower()}"
+def line(x):
+    def cut(v, n):
+        v = str(v or ""); return v if len(v) <= n else v[:n].rsplit(" ", 1)[0].rstrip(" ,;:(") + "…"
+    s = f"- {tag(x)} · {x['d']} · {x['kind']}: {cut(x['h'], 130)}"
+    if x.get("lead"): s += f" — {cut(x['lead'], 140)}"
+    if x.get("move") is not None: s += f" ({p0(x['move'])} vs XBI)"
+    if x.get("url"): s += f" [filing]({x['url']})"
+    return s
+t1 = [x for x in rows if x["tier"] == 1]; t1.sort(key=lambda x: (not side_ok(x), x["prio"]))
+L += [f"**Needs attention ({len(t1)}):**" if t1 else "**Needs attention:** nothing new that changes inputs.", *[line(x) for x in t1[:15]]]
+if len(t1) > 15: L.append(f"- … and {len(t1) - 15} more on watch names (data/daily-triage.json)")
+L.append("")
+t2 = [x for x in rows if x["tier"] == 2]
+if t2: L += [f"**Worth a look ({len(t2)}, top 10):**", *[line(x) for x in t2[:10]], ""]
+# big moves: book names and the largest one-day moves on names with a view, from the price cache
+def lastmove(t):
+    try:
+        j = json.load(open(root / f"cache/prices/{t}.json"))["chart"]["result"][0]; c = [x for x in j["indicators"]["quote"][0]["close"] if x]
+        x = json.load(open(root / "cache/prices/XBI.json"))["chart"]["result"][0]; xc = [v for v in x["indicators"]["quote"][0]["close"] if v]
+        return c[-1] / c[-2] - 1 - (xc[-1] / xc[-2] - 1)
+    except Exception: return None
+why = {x["t"]: x["h"] for x in rows if x["tier"] <= 2 and x["kind"] != "price shock"}
+mv = [(t, lastmove(t)) for t, r in D.items() if t in held or re.search("BUY|LONG|SHORT", r.get("call") or "")]
+mv = [(t, m) for t, m in mv if m is not None]
+bk = sorted([(t, m) for t, m in mv if t in held], key=lambda z: -abs(z[1]))[:5]
+top = sorted([(t, m) for t, m in mv if t not in held and abs(m) >= 0.08], key=lambda z: -abs(z[1]))[:5]
+fm = lambda t, m: f"{t} {p0(m)}" + (f" ({why[t][:70]})" if t in why else "")
+if bk or top:
+    L += ["**Big moves (last day, vs XBI):** " + ("book: " + ", ".join(fm(t, m) for t, m in bk) if bk else "") + (" · others: " + ", ".join(fm(t, m) for t, m in top) if top else ""), ""]
+c3 = sum(1 for x in rows if x["tier"] == 3)
+ST = J("data/stale-flags.json", {}).get("flags", {}); CS = (J("data/consistency.json", {}) or {}).get("summary", {})
+L += [f"**Routine filings skipped:** {c3} · **Inputs to review:** {len(ST)} · **Consistency:** {CS.get('issues', '?')} issues ({CS.get('high', 0)} high)", ""]
+ch = [(t, D_before.get(t), r.get("call")) for t, r in D.items() if D_before.get(t) and r.get("call") and D_before.get(t) != r.get("call")]
+L += ["**Call changes today:** " + ("; ".join(f"{t} {a.lower()}→{b.lower()}" for t, a, b in ch) if ch else "none"), ""]
+mins = MINS if MINS is not None else int((time.time() - T0) // 60)
+if "--digest" not in sys.argv: json.dump({"calls": D_before, "mins": mins}, open(PREV, "w"))
+L += [f"_Filings since {TR.get('since', '?')}; run took {mins} min._"]
+(root / "data/daily-digest.md").write_text("\n".join(L))
+print("\n".join(L))

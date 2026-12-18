@@ -39,8 +39,19 @@ for i, r in enumerate(D):
         if rc["filingDate"][j] < since: break
         if form not in ("8-K", "8-K/A"): continue
         acc = rc["accessionNumber"][j]; a = acc.replace("-", ""); cf = CACHE / f"{a}.json"
+        cached = None
         if cf.exists():
-            rows.append(json.load(open(cf))); continue
+            try: cached = json.load(open(cf))
+            except Exception: cached = None
+            if cached and "t" in cached: rows.append(cached); continue
+        # Dec 17 2026: cache/8k/<acc>.json is shared with postmortem.headline() (title + lead, no ticker); reuse its title
+        # and merge our fields into the same file instead of crashing on the missing ticker
+        if cached and cached.get("title"):
+            items = rc.get("items", [""] * len(rc["form"]))[j] or ""; title = cached["title"]
+            rec = dict(cached, **{"t": t, "date": rc["filingDate"][j], "form": form, "items": items, "item_l": [ITEMS.get(x, x) for x in items.split(",") if x and x != "9.01"],
+                   "title": title[:260], "url": cached.get("url") or f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}/",
+                   "news": bool(NEWS.search(title) or re.search(r"\b(1\.01|2\.01|3\.01|5\.02|8\.01)\b", items))})
+            json.dump(rec, open(cf, "w")); rows.append(rec); continue
         items = rc.get("items", [""] * len(rc["form"]))[j] or ""
         base = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{a}/"
         title, exurl = "", None

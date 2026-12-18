@@ -10,7 +10,7 @@
 #ph .ph-h b{font-size:17px;letter-spacing:.02em}
 #ph .ph-full{font-size:13px;color:var(--dim,#6b7682);text-decoration:underline;background:none;border:0;padding:8px 0 8px 8px;min-height:40px}
 #ph .ph-strip{margin-top:6px;display:flex;flex-direction:column;gap:2px}
-#ph .ph-s{display:flex;align-items:center;gap:8px;font-size:13px;min-height:28px;color:var(--text,#1c2530);background:none;border:0;padding:0;text-align:left;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ph .ph-tril{display:flex;flex-direction:column;gap:6px;margin:2px 0 6px;max-height:50vh;overflow:auto}#ph .ph-tri{font-size:13px;line-height:1.4;white-space:normal;padding:6px 0;border-top:1px solid var(--line,#e5e7eb);cursor:pointer}#ph .ph-s{display:flex;align-items:center;gap:8px;font-size:13px;min-height:28px;color:var(--text,#1c2530);background:none;border:0;padding:0;text-align:left;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ph .ph-s i{font-style:normal;color:var(--dim,#6b7682);font-size:11px;letter-spacing:.06em;text-transform:uppercase;flex:0 0 64px}
 #ph .ph-s span{overflow:hidden;text-overflow:ellipsis}
 #ph .ph-q{margin-top:8px;width:100%;font-size:16px;padding:9px 12px;border:1px solid var(--line,#dde3e8);border-radius:10px;background:var(--raised,#f1f4f6);color:inherit;min-height:42px}
@@ -265,6 +265,9 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
     if(L)out.push('<button class="ph-s" data-go="h"><i>Book</i><span><b class="'+cls(L.ret)+'">'+pct(L.ret,1)+'</b> since '+fd(MK.inception)+' vs XBI '+pct(L.xbi,1)+'</span></button>');
     var C=rows().filter(function(x){return x.dd!=null&&x.dd>=0&&x.dd<=14&&(x.sd||x.held);}).sort(function(a,z){return a.dd-z.dd;}).slice(0,3).map(function(x){var s=null;try{s=scen(x.r);}catch(e){}var od=s&&s.binary?Math.round(s.p*100)+'% vs '+(s.pImp!=null?Math.round(Math.max(0,Math.min(.99,s.pImp))*100)+'%':'—'):'';return '<b data-t="'+esc(x.t)+'">'+esc(x.t)+'</b> '+fd(x.ev.d)+(od?' <span class="dim">'+od+'</span>':'');});
     if(C.length)out.push('<button class="ph-s" data-go="c"><i>Next 2 wks</i><span>'+C.join(' · ')+'</span></button>');
+    var TR=J('dailytriage-data');if(TR&&TR.rows){var ours=function(x){return x.held||/BUY|LONG|SHORT/.test(x.call||'');},T1=TR.rows.filter(function(x){return x.tier===1;}),T1o=T1.filter(ours);
+      if(T1.length){out.push('<button class="ph-s" data-go="tri"><i>Since '+fd(TR.since)+'</i><span><b class="'+(T1o.length?'neg':'')+'">'+T1o.length+'</b> need attention on our names · '+T1.length+' in all '+(ST.tri?'▴':'▾')+'</span></button>');
+        if(ST.tri)out.push('<div class="ph-tril">'+T1o.concat(T1.filter(function(x){return !ours(x);})).map(function(x){var b=window.BRF;return '<div class="ph-tri" data-t="'+esc(x.t)+'"><b>'+esc(x.t)+'</b> '+(b&&b.cb?b.cb(x.call):'')+(x.held?' <span class="dim">●</span>':'')+' <span class="dim">'+esc(x.kind)+' · '+fd(x.d)+'</span><br>'+esc(x.h)+(x.move!=null?' <b class="'+cls(x.move)+'">'+pct(x.move,0)+'</b>':'')+'</div>';}).join('')+'</div>');}}
     var n=Object.keys(STALE).length;if(n)out.push('<button class="ph-s" data-go="st"><i>Review</i><span><b class="neg">'+n+'</b> names with news our inputs may not reflect</span></button>');
     return out.join('');}
   // the order the reader sees: Top ideas by rank; otherwise area groups in order, each sorted by the active sort
@@ -352,7 +355,7 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
       if(x.dataset.s){ST.s=x.dataset.s;draw();return;}
       if(x.dataset.g){ST.open[x.dataset.g]=!ST.open[x.dataset.g];el.querySelector('.ph-list').innerHTML=list();return;}
       if(x.dataset.go){var bt=e.target.closest('[data-t]');if(bt){sheet(bt.dataset.t);return;}
-        if(x.dataset.go==='h'){ST.f='h';draw();}else if(x.dataset.go==='c'){ST.f='c';draw();}else if(x.dataset.go==='st'){var n=Object.keys(STALE);ST.q='';ST.f='all';draw();if(n.length)sheet(n[0]);}}});}
+        if(x.dataset.go==='h'){ST.f='h';draw();}else if(x.dataset.go==='c'){ST.f='c';draw();}else if(x.dataset.go==='tri'){ST.tri=!ST.tri;el.querySelector('.ph-strip').innerHTML=strip();}else if(x.dataset.go==='st'){var n=Object.keys(STALE);ST.q='';ST.f='all';draw();if(n.length)sheet(n[0]);}}});}
   function off(){var el=document.getElementById('ph'),S=document.getElementById('phS');if(el)el.remove();if(S)S.remove();document.body.classList.remove('ph-on');addSwitch();}
   function addSwitch(){if(!narrow()||document.getElementById('phSw'))return;var a=document.createElement('button');a.id='phSw';a.textContent='Phone view';
     a.style.cssText='position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:119;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line,#dde3e8);background:var(--panel,#fff);font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12)';

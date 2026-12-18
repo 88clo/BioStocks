@@ -12,10 +12,10 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         pg = await b.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto('file:///home/claude/biostocks/index.html'); await pg.wait_for_timeout(2500)
+        await pg.goto((__import__('pathlib').Path(__file__).resolve().parents[1]/'index.html').as_uri()); await pg.wait_for_timeout(2500)
         await pg.evaluate("navGo('companies','co')"); await pg.wait_for_timeout(1200)
         R = await pg.evaluate(JS); await b.close()
-    json.dump(R, open('/tmp/t/thaudit.json', 'w'), indent=0)
+    json.dump(R, (__import__('os').makedirs('/tmp/t',exist_ok=True) or open('/tmp/t/thaudit.json', 'w')), indent=0)
     P = {k: [] for k in ['stale_cap', 'no_miss', 'no_cat', 'no_risk', 'generic_ceo', 'odd_phrase', 'err', 'long_view', 'call_mismatch']}
     for x in R:
         txt = ' '.join([x['view'], x['miss'], x['cat']])

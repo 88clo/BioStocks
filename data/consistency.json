@@ -1,12 +1,13 @@
 {
 "built": "2026-12-17",
 "summary": {
-"issues": 53,
+"issues": 57,
 "waived": 26,
 "high": 0,
-"names": 51,
+"names": 55,
 "by_check": {
 "launch_odds": 47,
+"text_cap": 4,
 "text_cash": 4,
 "text_peak": 2
 }
@@ -28,6 +29,15 @@
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $6M vs peak $245M",
 "fields": [
 "pos_comm"
+]
+},
+{
+"t": "SLS",
+"check": "text_cap",
+"severity": "med",
+"detail": "pitch says '$3.9B cap'; live cap $2,465M",
+"fields": [
+"pitch"
 ]
 },
 {
@@ -166,6 +176,15 @@
 ]
 },
 {
+"t": "HUMA",
+"check": "text_cap",
+"severity": "med",
+"detail": "pitch says '$150M cap'; live cap $108M",
+"fields": [
+"pitch"
+]
+},
+{
 "t": "ABEO",
 "check": "launch_odds",
 "severity": "med",
@@ -271,6 +290,24 @@
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $318M vs peak $650M",
 "fields": [
 "pos_comm"
+]
+},
+{
+"t": "ANNX",
+"check": "text_cap",
+"severity": "med",
+"detail": "pitch says '$788M cap'; live cap $340M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "COGT",
+"check": "text_cap",
+"severity": "med",
+"detail": "val_risk says '$6.4B cap'; live cap $4,898M",
+"fields": [
+"val_risk"
 ]
 },
 {

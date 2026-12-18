@@ -1,0 +1,116 @@
+{
+ "prices": {},
+ "bs": {},
+ "splits": [],
+ "band": [
+  [
+   "CRDF",
+   "leaves band",
+   48
+  ],
+  [
+   "ACRV",
+   "leaves band",
+   16
+  ],
+  [
+   "PDSB",
+   "leaves band",
+   34
+  ],
+  [
+   "CNXU",
+   "leaves band",
+   48
+  ],
+  [
+   "IMUX",
+   "leaves band",
+   37
+  ],
+  [
+   "ROIV",
+   "leaves band",
+   30779
+  ],
+  [
+   "AVXL",
+   "leaves band",
+   49
+  ],
+  [
+   "HRTX",
+   "leaves band",
+   49
+  ],
+  [
+   "NMRA",
+   "leaves band",
+   38
+  ],
+  [
+   "INSM",
+   "leaves band",
+   37350
+  ],
+  [
+   "NXTC",
+   "back in band (parked)",
+   96
+  ],
+  [
+   "ALDX",
+   "back in band (parked)",
+   59
+  ],
+  [
+   "INKT",
+   "back in band (parked)",
+   56
+  ],
+  [
+   "ANVS",
+   "back in band (parked)",
+   56
+  ],
+  [
+   "IGC",
+   "back in band (parked)",
+   176
+  ]
+ ],
+ "big_moves": [
+  [
+   "ANNX",
+   2.785,
+   1.54,
+   -44.7
+  ],
+  [
+   "CABA",
+   0.2699,
+   0.35,
+   29.7
+  ],
+  [
+   "XENE",
+   41.73,
+   52.86,
+   26.7
+  ],
+  [
+   "ALKS",
+   53.55,
+   69.01,
+   28.9
+  ],
+  [
+   "CUVL",
+   5.49,
+   3.45,
+   -37.2
+  ]
+ ],
+ "asof": "2026-12-17",
+ "quarter_fills": 0
+}
