@@ -52,5 +52,15 @@ for r in D:
         before = [c for dd, c in S if dd < d]
         if before: pre.setdefault(t, {})[d] = round(before[-1], 4)
     if o: out[t] = o
+# Dec 18 2026 guard: a ticker with no prices in cache/prices keeps its previous closes (a missing cache once wiped 149 of 217)
+try: _old = json.load(open(root / "data/event-px.json"))
+except Exception: _old = {}
+_kept = 0
+for t in {r["ticker"] for r in D}:
+    if t not in out and not series(t):
+        for k, dst in (("px", out), ("pre", pre)):
+            keep = (_old.get(k) or {}).get(t) or {}
+            if keep: dst[t] = keep; _kept += k == "px"
+if _kept: print("event_px: kept previous closes for", _kept, "companies with no prices in the cache")
 json.dump({"built": dt.date.today().isoformat(), "px": out, "pre": pre, "fix": fix}, open(root / "data/event-px.json", "w"), separators=(",", ":"))
 print("event closes for", len(out), "companies")

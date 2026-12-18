@@ -28,18 +28,17 @@ else:
     D_before, MINS = {r["ticker"]: r.get("call") for r in J("data/data.json", [])}, None
     json.dump({"calls": D_before, "mins": None}, open(PREV, "w"))   # calls before this run, so --digest can redo the comparison
 if "--digest" not in sys.argv:
-    ok, out = run("scripts/fetch_prices.py", t=2400)
-    m = re.search(r"problems: (\{.*\})", out or "")
-    if m:
-        try:
-            bad = [k for k, v in eval(m.group(1)).items() if v == "fail"]
-            if bad: time.sleep(20); run("scripts/fetch_prices.py", *bad, t=900)   # one retry for transient failures
-        except Exception: pass
-    run("scripts/refresh_apply.py"); set_asof(); run("scripts/rebuild_priceq.py"); run("scripts/moves_since.py")
+    # Dec 18 2026: fetch_prices is incremental (data/px store) and goes through scripts/yahoo.py, which retries a transient
+    # error once and stops at the first refusal; no blanket retry here (retrying into a 429 prolongs the block)
+    run("scripts/fetch_prices.py", t=2400)
+    PS = J("data/prices-status.json", {}) or {}
+    PRICES = bool(PS.get("derived_ok") and PS.get("new_data"))
+    if PRICES: run("scripts/refresh_apply.py"); set_asof(); run("scripts/rebuild_priceq.py"); run("scripts/moves_since.py")
+    else: print("   price-derived steps skipped:", "Yahoo: " + PS["blocked"] if PS.get("blocked") else "no new session" if PS.get("derived_ok") else f"cache incomplete ({PS.get('fresh')}/{PS.get('of')} current)", flush=True)
     run("scripts/scan_8k.py", "--since", (dt.date.today() - dt.timedelta(days=5)).isoformat(), t=1800); run("scripts/k8_headlines.py"); run("scripts/latest_filings.py")
     run("scripts/triage.py", t=1800)
     run("scripts/stale_scan.py", t=1800); run("scripts/consistency_check.py"); run("scripts/benchmark_check.py")
-    run("scripts/mark_book.py")
+    if PRICES: run("scripts/mark_book.py")
     run("scripts/build.py", t=1800)
 # ---- digest
 def pc(v): return ("+" if v >= 0 else "−") + f"{abs(v) * 100:.1f}%"
@@ -54,6 +53,10 @@ if marks:
     day = ((1 + last["ret"]) / (1 + prev["ret"]) - 1) if prev else 0
     dx = ((1 + (last["xbi"] or 0)) / (1 + (prev["xbi"] or 0)) - 1) if prev else 0
     L += [f"**Book:** {pc(day)} on the day vs XBI {pc(dx)}; {pc(last['ret'])} since {MK.get('inception')} vs XBI {pc(last['xbi'] or 0)} (NAV ${last['nav']/1e6:.0f}M, marked {last['d']}).", ""]
+PSd = J("data/prices-status.json", {}) or {}   # Dec 18 2026: say so when prices could not be refreshed
+if PSd.get("blocked") or (PSd and not PSd.get("derived_ok")):
+    why_px = ("Yahoo is refusing requests; standing down 12h" if "cooling" in PSd["blocked"] else f"Yahoo {PSd['blocked'].replace('Yahoo ', '')}") if PSd.get("blocked") else f"only {PSd.get('fresh')}/{PSd.get('of')} tickers current"
+    L += [f"**Prices:** not refreshed ({why_px}); figures stay at the {(J('data/asof-baked.json', {}) or {}).get('snapshot', {}).get('asof', '?')} close.", ""]
 def side_ok(x): return x["held"] or re.search("BUY|LONG|SHORT", x.get("call") or "")
 def tag(x): return f"{x['t']}{' (held)' if x['held'] else ''} {(x.get('call') or '').lower()}"
 def line(x):

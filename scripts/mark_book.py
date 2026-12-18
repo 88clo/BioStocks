@@ -41,6 +41,10 @@ for k, sg in enumerate(SEG):
         else: marks.append(m)
 contrib = sorted([{"t": t, "side": p["side"], "w": p["w"], "px0": p["px0"], "px": px, "pnl": pl, "ret": round(px / p["px0"] - 1, 4), "since": SEG[-1]["start"]}
                   for t, px, pl, p in pos], key=lambda x: -x["pnl"]) if marks else []
+# Dec 18 2026 guard: never replace a longer mark history with a shorter one (a missing or partial price cache once wiped it)
+_prev = json.load(open(root / "data/book-marks.json")) if (root / "data/book-marks.json").exists() else {}
+if len(marks) < len(_prev.get("marks") or []) or (not XB and _prev.get("marks")):
+    raise SystemExit(f"mark_book: only {len(marks)} marks from the price cache vs {len(_prev.get('marks') or [])} stored (XBI {'present' if XB else 'missing'}); data/book-marks.json left as it was")
 json.dump({"inception": inc, "asof": days[-1] if days else inc, "segments": [{"start": s["start"], "nav0": s["nav0"], "n": len(s["positions"]), "trades": s.get("trades", [])} for s in SEG],
            "marks": marks, "positions": contrib}, open(root / "data/book-marks.json", "w"), separators=(",", ":"))
 print(f"marked {len(marks)} days from {inc} over {len(SEG)} segment(s); NAV {marks[-1]['nav']/1e6:.1f}M ({marks[-1]['ret']*100:+.2f}%) vs XBI {marks[-1]['xbi']*100:+.2f}%" if marks else "no marks yet")

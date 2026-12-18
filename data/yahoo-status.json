@@ -1,0 +1,6 @@
+{
+ "blocked_at": "2026-12-18T13:05:36+00:00",
+ "code": 429,
+ "by": "fetch_prices.py",
+ "url": "https://query1.finance.yahoo.com/v8/finance/chart/XBI"
+}

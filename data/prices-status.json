@@ -1,0 +1,15 @@
+{
+ "run_at": "2026-12-18T13:05:44+00:00",
+ "restored": 132,
+ "blocked": "Yahoo refused us at 2026-12-18T13:05:36+00:00 (HTTP 429); cooling down 12h (YAHOO_FORCE=1 overrides)",
+ "target": null,
+ "fetched": 0,
+ "updated": [],
+ "rebased": [],
+ "problems": {},
+ "fresh": 0,
+ "of": 501,
+ "xbi_ok": false,
+ "derived_ok": false,
+ "new_data": false
+}
