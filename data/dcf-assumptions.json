@@ -130,5 +130,32 @@
  "pre_success_financing_cost": {
   "value": 0.15,
   "why": "Cash the company needs before the outcome (risk-weighted remaining development + overhead, beyond net cash) is raised by selling stock below value: a ~10-15% discount plus 5-7% fees, on the amount raised. Charged in every outcome."
+ },
+ "net_price_range": {
+  "orphan": [
+   10000,
+   3000000
+  ],
+  "specialty": [
+   3000,
+   200000
+  ],
+  "primary": [
+   300,
+   120000
+  ],
+  "oncology": [
+   10000,
+   450000
+  ],
+  "cellgene": [
+   10000,
+   4500000
+  ],
+  "vaccine": [
+   20,
+   150000
+  ],
+  "why": "Plausible US net price per patient-year (one-time for gene therapy) by cost category, used only by scripts/peak_check.py to catch input errors, so the ranges are wide: orphan $10K-$3M, specialty $3K-$200K, primary-care-sized populations $300-$120K (a big population can still carry a specialty biologic price), oncology $10K-$450K a year, cell/gene $10K (repeat-dose cell products) to $4.5M one-time, vaccines/anti-infectives $20 a dose to ~$150K (antivirals, rare-infection biologics). A price outside these is usually a unit error (per dose vs per year)."
  }
 }

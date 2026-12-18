@@ -1,0 +1,19 @@
+{
+ "_about": "Eligible patient pools for scripts/peak_check.py (Dec 18 2026), US+EU5 unless noted. pool = patients who could be on the drug in a year (prevalent for chronic drugs; yearly cases for acute or one-time-per-event drugs, kind='incidence'); incidence = new patients a year, used to check one-time therapies. 'ok' accepts a reviewed flag and says why. Each entry cites a source or says it is a judged estimate.",
+ "ANNX": {"pool": 18000, "kind": "incidence", "src": "Annexon AAN 2026 claims poster: ~8,000 US GBS cases/yr (2.39/100K); EU similar rate ~8K; Japan ~2K"},
+ "NTLA": {"pool": 15000, "incidence": 600, "src": "HAE ~1/50K: ~6-7K US + ~8K EU diagnosed (judged); new diagnoses a few hundred a year"},
+ "NBTX": {"pool": 30000, "kind": "incidence", "src": "Locally advanced HNSCC ~100K/yr US+EU; ~30% elderly/platinum-ineligible (judged)"},
+ "VSTM": {"pool": 90000, "kind": "incidence", "src": "KRAS G12D: ~37% of PDAC (~50K US+EU/yr) + ~4% NSCLC adeno + ~12% CRC, later lines (judged)"},
+ "CGEM": {"pool": 60000, "src": "Refractory SLE/LN + difficult-to-treat RA + severe Sjogren's US+EU candidates for T-cell engagers (judged)"},
+ "IMTX": {"pool": 20000, "kind": "incidence", "src": "2L+ metastatic cutaneous + uveal melanoma US+EU ~20K/yr, ~90% PRAME+ (judged from SEER/ECIS mortality)"},
+ "HUMA": {"pool": 140000, "kind": "incidence", "src": "~140K new US hemodialysis access placements/yr (USRDS); >half high-risk (women/obese/diabetic)"},
+ "DSGN": {"pool": 15000, "src": "Friedreich ataxia ~5K US + ~10K EU (FARA)"},
+ "ALEC": {"pool": 6000000, "src": "Early symptomatic amyloid+ Alzheimer's US+EU diagnosed (judged; ~7M US AD overall)"},
+ "PHAR": {"pool": 2000, "src": "APDS ~1-2/1M: ~2K in US+EU+Japan incl. children, most still undiagnosed (Pharming; judged)"},
+ "VCRE": {"pool": 300000, "src": "IPF ~150K US + ~150K EU prevalent"},
+ "BNTC": {"pool": 8000, "incidence": 400, "src": "OPMD ~1/100K US/EU (~8K) with clusters in Quebec and Bukhara Jewish families (judged)"},
+ "IMCR": {"pool": 2500, "ok": "Approved and the only therapy for HLA-A*02:01+ metastatic uveal melanoma: run-rate ~$430M (9M26 $325M) already treats most eligible patients, so a high share is fact, not an input error", "src": "Immunocore Q3 2026 release"},
+ "FBIO": {"ok": "Holding company: valued as a sum of parts (cash, Journey stake, royalties), so no per-patient price applies", "src": "peak_basis"},
+ "EBS": {"ok": "Per-unit pricing (NARCAN cartons, biodefense doses), not patient-years; peak = company product revenue (FY26 guidance $645-675M)", "src": "EBS Q2 2026 release"},
+ "ANIK": {"ok": "HA scaffold / injection priced per procedure; the 'Cell therapy' modality tag is wrong (device), so the cell/gene price range does not apply", "src": "judged"}
+}
