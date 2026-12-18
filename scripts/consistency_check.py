@@ -126,6 +126,28 @@ for r in D:
     ind = " ".join(str(r.get(k) or "") for k in ("indication", "indgroup"))
     if _ONC.search(ind) and not str(r.get("ta") or "").startswith("Cancer") and not re.search("Platform|Acquired", str(r.get("ta") or "")):
         add(t, "tag_area", sev, f"lead indication reads as cancer ({ind[:50]}) but therapy area is '{r.get('ta')}'", ["ta"])
+# whole company (Dec 18 2026; universe-wide version of the book's rule 5): revenue the model does not value. Valued revenue =
+# today's run-rate when the lead is approved or the company is on a judged sales multiple, plus an existing business (book_add),
+# plus separately valued marketed products / royalties (r.programs kind 'marketed'), plus a lead with partner terms on file.
+# Flags (a) trailing revenue (SEC, data/opex.json) above valued revenue by >$50M and >50%; (b) an approved lead with marketed
+# programs but no r.rev_other_q (the same sales may be counted twice); (c) an approved, established product (run-rate >60% of peak)
+# still on the default 50% launch odds. Collaboration / licence revenue is waived per name in consistency-ok.json with the reason.
+_OPEX = json.load(open(root / "data/opex.json")) if (root / "data/opex.json").exists() else {}
+_PART = json.load(open(root / "data/partners.json")) if (root / "data/partners.json").exists() else {}
+for r in D:
+    t = r["ticker"]; sev = "med" if r.get("call") in LONGC + SHORTC else "low"
+    ttm = (_OPEX.get(t) or {}).get("rev") or 0; run = 4 * (r.get("rev_q") or 0)
+    appr = bool(re.search(r"^(approved|commercial)", str(r.get("stage") or ""), re.I))
+    mk = [p for p in (r.get("programs") or []) if p.get("kind") == "marketed"]
+    valued = (run if (appr or isinstance(r.get("ps_mult"), (int, float)) or r.get("book_add")) else 0) + sum((p.get("rev") or (p.get("peak") or 0) / (0.3 if p.get("royalty") else 1)) for p in mk)
+    if t in _PART: valued = max(valued, ttm)
+    if ttm > 5e7 and ttm - valued > max(5e7, 0.5 * valued):
+        add(t, "wholeco", sev, f"${ttm/1e6:,.0f}M trailing revenue vs ${valued/1e6:,.0f}M valued: a base business, royalty or product may be missing", ["programs"])
+    if appr and mk and not r.get("rev_other_q") and any(not p.get("royalty") for p in mk):
+        add(t, "wholeco", "low", "approved lead plus separately valued marketed products, but no rev_other_q: check the lead's run-rate does not include them", ["rev_other_q"])
+    pk = r.get("peak_sales") or 0
+    if appr and pk and 0.6 * pk < run < 0.7 * pk and r.get("pos_comm") is None and not isinstance(r.get("ps_mult"), (int, float)):
+        add(t, "wholeco", sev, f"established product (run-rate ${run/1e6:,.0f}M vs ${pk/1e6:,.0f}M peak) on default launch odds: judge pos_comm", ["pos_comm"])
 # reviewed exceptions (data/consistency-ok.json): "TICKER|check" or "TICKER|check|field" -> reason; kept out of the counts
 OK = json.load(open(root / "data/consistency-ok.json")).get("ok", {}) if (root / "data/consistency-ok.json").exists() else {}
 waived = [o for o in out if f"{o['t']}|{o['check']}" in OK or f"{o['t']}|{o['check']}|{o['fields'][0]}" in OK]

@@ -3269,14 +3269,18 @@ function valParts(r){
   const rq=r.rev_q, run=(typeof rq==='number'&&rq>0)?4*rq:0;
   // Dec 18 2026: in the launch DCF only, a quarter can include one-off milestones/licence fees (ZYME: $256M in a quarter on a $400M
   // peak), so the lead's starting run-rate is capped at 1.25x our judged peak. Existing-business and judged-multiple values keep the full run-rate.
-  const runL=(pk>0&&run>1.25*pk)?1.25*pk:run;
+  // Dec 18 2026 (whole-company review): r.rev_other_q = quarterly sales of products that are valued separately as r.programs
+  // kind 'marketed' (IONS: DAWNZERA sits in the same product line as TRYNGOLZA). They are taken out of the lead's run-rate so
+  // they are not counted twice; corporate costs still use the full run-rate.
+  const runO=(typeof r.rev_other_q==='number'&&r.rev_other_q>0)?Math.max(0,run-4*r.rev_other_q):run;
+  const runL=(pk>0&&runO>1.25*pk)?1.25*pk:runO;
   // Approved products: a launch is still a bet. Two DCFs from today's sales: one ramping to our peak over the years left to peak
   // (r.yrs_peak, else ~4), one stalling at today's sales. The launch odds (r.pos_comm when judged, else PoS when below 100%, else
   // the median judged launch odds) weight them in scen(). Exclusivity left = the category life less years since approval.
   let Ls=null,Lw=null;
   if(y0===0){const yp=(typeof r.yrs_peak==='number')?r.yrs_peak:4,dfp=1/Math.pow(1+state.discRate,yp);
-    pc=(typeof r.pos_comm==='number')?r.pos_comm:(run>=.7*pk?pos:Math.min(pos,commMed()));
-    const lossy=typeof r.net_income==='number'&&r.net_income<0;Lf=run*(lossy?Math.min(PM,1):PM);Lu=Math.max(Lf,PM*pk*dfp);
+    pc=(typeof r.pos_comm==='number')?r.pos_comm:(runO>=.7*pk?pos:Math.min(pos,commMed()));
+    const lossy=typeof r.net_income==='number'&&r.net_income<0;Lf=runO*(lossy?Math.min(PM,1):PM);Lu=Math.max(Lf,PM*pk*dfp);
     if(useDCF){const yrsOn=r.approved_on?Math.max(0,(Date.now()-Date.parse(r.approved_on))/3.156e10):0,c0=dcfCat(r),lifeLeft=c0?Math.max(5,Math.round(c0.life-yrsOn)):null;
       const ow={peak:Math.max(pk,runL),yrs:0,start:runL,rampYrs:Math.max(1,yp+(r._dy||0)),lifeLeft:lifeLeft,nol:nl?nl.v:0,nolCap:nl&&nl.cap||0},os=Object.assign({},ow,{peak:Math.max(runL,1e6)});
       const Dw=dcfBest(r,ow),Ds=dcfBest(r,os);
@@ -3298,7 +3302,7 @@ function valParts(r){
   const VALUED={marketed:1,contributor:1};
   const skipped=(r.programs||[]).filter(p=>!VALUED[p.kind]&&p.peak>0&&p.pos>0);
   if(skipped.length&&!useDCF)N.push('not valued (lead-only): '+skipped.map(p=>p.name).join('; '));
-  const progs=[];let other=0;(r.programs||[]).forEach(p=>{if(!(p.peak>0&&p.pos>0)||!VALUED[p.kind])return;const yy=p.kind==='marketed'?0:(p.y||6);let v2=PM*p.peak*p.pos/Math.pow(1+state.discRate,yy)-0.6*devCost(yy)*.5;if(useDCF){const Dp=dcfBest(r,{peak:p.peak,yrs:yy,late:false,start:yy===0?p.peak:0});if(Dp)v2=p.pos*Math.max(0,Dp.npv)-(yy>0?0.3*devCost(yy):0);} /* other programs: their own commercial DCF at their odds, less ~30% of typical spend to approval (their trial costs are not itemised) */ v2=Math.max(0,v2);other+=v2;progs.push({name:p.name,stage:p.kind==='marketed'?'Marketed':(p.stage||(yy+' yrs to approval')),peak:p.peak,pos:p.pos,v:v2});N.push('+ '+p.name+' '+fmtB(p.peak)+' peak × '+Math.round(p.pos*100)+'% PoS, '+yy+' yrs');});
+  const progs=[];let other=0;(r.programs||[]).forEach(p=>{if(!(p.peak>0&&p.pos>0)||!VALUED[p.kind])return;const yy=p.kind==='marketed'?0:(p.y||6);let v2=PM*p.peak*p.pos/Math.pow(1+state.discRate,yy)-0.6*devCost(yy)*.5;if(p.royalty&&yy===0){/* Dec 18 2026: a royalty / profit-share stream received (p.peak = $ a year to us, not product sales): after tax, over p.yrs_left years (default 8), at the discount rate; no selling cost or COGS */let a2=0;const nY=p.yrs_left||8,rr=rate||.1;for(let i=1;i<=nY;i++)a2+=1/Math.pow(1+rr,i);v2=p.peak*.79*a2*p.pos;}else if(useDCF){const Dp=dcfBest(r,{peak:p.peak,yrs:yy,late:false,start:yy===0?p.peak:0});if(Dp)v2=p.pos*Math.max(0,Dp.npv)-(yy>0?0.3*devCost(yy):0);} /* other programs: their own commercial DCF at their odds, less ~30% of typical spend to approval (their trial costs are not itemised) */ v2=Math.max(0,v2);other+=v2;progs.push({name:p.name,stage:p.kind==='marketed'?'Marketed':(p.stage||(yy+' yrs to approval')),peak:p.peak,pos:p.pos,v:v2});N.push(p.royalty?'+ '+p.name+': '+fmtB(p.peak)+'/yr to us for ~'+(p.yrs_left||8)+' yrs, after tax = '+fmtB(v2):'+ '+p.name+' '+fmtB(p.peak)+' peak × '+Math.round(p.pos*100)+'% PoS, '+yy+' yrs');});
   // engine v4: judged programs that are not contributors/marketed are valued too, by the same rNPV as the lead
   if(useDCF)(r.programs||[]).forEach(p=>{if(VALUED[p.kind]||!(p.peak>0&&p.pos>0))return;const yy=p.y||6,st=STAGE_SEQ.indexOf(p.stage)>=0?p.stage:yy<=1?'Filed':yy<=3?'Phase 3':yy<=6?'Phase 2':yy<=8?'Phase 1':'Preclinical';
     const q=dcfProg(r,{n:p.name,st:st,pk:p.peak,pos:p.pos,y:yy,judged:true},rate);if(!q)return;other+=q.v;progs.push({name:p.name,stage:st,peak:p.peak,pos:p.pos,v:q.v,via:q.via,judged:true});});
