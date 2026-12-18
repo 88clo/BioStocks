@@ -28,6 +28,26 @@
   "VALN|failed_not_applied": "VALOR technically missed its CI bound but showed >70% efficacy; 45% odds already reflect the regulatory risk",
   "BHC|failed_not_applied": "larsucosterol AHFIRM miss already reflected in 25% odds (US-subgroup path only)",
   "FBIO|tag_modality": "Holding company (ZYCUBO + Journey Medical + royalties); no single modality (Dec 18 2026)",
-  "RZLT|tag_area": "Tumor-induced hypoglycemia is a metabolic complication treated by an insulin-receptor antibody, not a cancer drug (Dec 18 2026)"
+  "RZLT|tag_area": "Tumor-induced hypoglycemia is a metabolic complication treated by an insulin-receptor antibody, not a cancer drug (Dec 18 2026)",
+  "AGIO|wholeco": "Mitapivat is both the sold product (PYRUKYND/AQVESME) and the filed lead; its DCF covers today's sales (Dec 18 2026)",
+  "AGEN|wholeco": "Collaboration and licence revenue (Zydus upfront, royalty-monetisation accounting), not a recurring business (Dec 18 2026)",
+  "ARVN|wholeco": "Collaboration revenue (Pfizer vepdegestrant, Novartis); not recurring (Dec 18 2026)",
+  "MGNX|wholeco": "Collaboration / royalty-monetisation revenue; not a product business (Dec 18 2026)",
+  "GOSS|wholeco": "Chiesi collaboration revenue; not recurring (Dec 18 2026)",
+  "SEPN|wholeco": "Collaboration / licence revenue; not recurring (Dec 18 2026)",
+  "MGTX|wholeco": "J&J collaboration and asset-return accounting; not recurring (Dec 18 2026)",
+  "NKTR|wholeco": "Non-cash royalty-sale revenue and licence income; already monetised (Dec 18 2026)",
+  "ABUS|wholeco": "Moderna LNP-patent settlement payments, partly contingent; not valued as a business (Dec 18 2026)",
+  "ARWR|wholeco": "Sarepta and Novartis upfronts/milestones recognised as revenue; not recurring (Dec 18 2026)",
+  "WVE|wholeco": "GSK / Takeda collaboration revenue; not recurring (Dec 18 2026)",
+  "RGNX|wholeco": "Nippon Shinyaku upfront and AbbVie collaboration revenue; not recurring (Dec 18 2026)",
+  "ABCL|wholeco": "Partner royalties and milestones are small and lumpy; platform valued via the lead (Dec 18 2026)",
+  "NUVB|wholeco": "Licence revenue (Innovent / Eisai) in the trailing total; IBTROZI product sales are the lead's run-rate (Dec 18 2026)",
+  "NVAX|wholeco": "Sanofi milestones in the trailing total; the Matrix-M royalty stream is the lead ($450M peak) (Dec 18 2026)",
+  "CRMD|wholeco": "Judged 1x whole-company multiple on today's run-rate; trailing revenue is higher only because DefenCath's add-on payment ended (Dec 18 2026)",
+  "SRPT|wholeco": "Judged 1.5x whole-company multiple on today's run-rate; trailing revenue is higher because ELEVIDYS sales are falling (Dec 18 2026)",
+  "EBS|wholeco": "Quarterly revenue is lumpy government timing; valued on FY26 guidance ($645-675M) as the peak (Dec 18 2026)",
+  "BHC|wholeco": "Bausch Health is a $11B-revenue, ~$20B-debt pharma group in the universe only for the DURECT asset; the whole company is not modelled and the call stays Watch (Dec 18 2026)",
+  "NBIX|wholeco": "The marketed CRENESSITY program is growth beyond today's sales by design (val_note); today's sales are the lead's run-rate (Dec 18 2026)"
  }
 }
