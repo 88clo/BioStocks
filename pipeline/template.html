@@ -3258,7 +3258,7 @@ function valParts(r){
     if(r._dy)y+=r._dy;const o={peak:pk,yrs:y,late:dcfLate(r),nol:nl?nl.v:0,nolCap:nl&&nl.cap||0};D=dcfBest(r,o);
     if(D){const D0=nl?dcfBest(r,Object.assign({},o,{nol:0})):D,Dnf=dcfRun(r,Object.assign({},o,{floor:false}));var LcNF=Dnf?Math.max(0,Dnf.npv):0;Lc=Math.max(0,D.npv);nolV=Math.max(0,Lc-Math.max(0,D0.npv));
       if(life){const add=life.k*Lc;Lc+=add;life=Object.assign({add:add},life);}
-      pipe=dcfPipe(r,rate,Lc);devR=dcfDevRisk(r,y,rate,pipe.v>0);const PP=partnerOf(r); /* engine v4 + partner terms */
+      pipe=dcfPipe(r,rate,pos*Lc);devR=dcfDevRisk(r,y,rate,pipe.v>0);const PP=partnerOf(r); /* engine v4 + partner terms */
       if(PP.dev_share<1){let dv=0;devR.rows.forEach(x=>{dv+=x.dev;x.dev*=PP.dev_share;});devR.need-=dv*(1-PP.dev_share);devR.dev*=PP.dev_share;N.push('partner pays '+Math.round((1-PP.dev_share)*100)+'% of remaining development');}
       if(PP.milestones>0){const ms=PP.milestones/Math.pow(1+rate,y);Lc+=ms;N.push('+ '+fmtB(ms)+' partner milestones on approval (PV of '+fmtB(PP.milestones)+')');}
       pipe.rows.forEach(x=>{if(x.via==='alone')devR.need+=x.dev;}); /* the valued programs' development needs funding too */
@@ -3267,6 +3267,9 @@ function valParts(r){
       Lu=Lc;lead=pos*Lc-devR.dev-devR.oh-fin;lpk=pk>0?Lc/pk:lpk;
       N.push('if approved: DCF at '+Math.round(D.rate*100)+'% ('+D.cat.label+(D.via==='partner'?', sold/partnered':D.via==='terms'?', partner terms':'')+') = '+fmtB(Lc)+'; remaining development '+fmtB(devR.dev)+' and overhead '+fmtB(devR.oh)+' (risk-weighted)'+(fin>0?'; financing '+fmtB(fin):''));}}
   const rq=r.rev_q, run=(typeof rq==='number'&&rq>0)?4*rq:0;
+  // Dec 18 2026: in the launch DCF only, a quarter can include one-off milestones/licence fees (ZYME: $256M in a quarter on a $400M
+  // peak), so the lead's starting run-rate is capped at 1.25x our judged peak. Existing-business and judged-multiple values keep the full run-rate.
+  const runL=(pk>0&&run>1.25*pk)?1.25*pk:run;
   // Approved products: a launch is still a bet. Two DCFs from today's sales: one ramping to our peak over the years left to peak
   // (r.yrs_peak, else ~4), one stalling at today's sales. The launch odds (r.pos_comm when judged, else PoS when below 100%, else
   // the median judged launch odds) weight them in scen(). Exclusivity left = the category life less years since approval.
@@ -3275,11 +3278,11 @@ function valParts(r){
     pc=(typeof r.pos_comm==='number')?r.pos_comm:(run>=.7*pk?pos:Math.min(pos,commMed()));
     const lossy=typeof r.net_income==='number'&&r.net_income<0;Lf=run*(lossy?Math.min(PM,1):PM);Lu=Math.max(Lf,PM*pk*dfp);
     if(useDCF){const yrsOn=r.approved_on?Math.max(0,(Date.now()-Date.parse(r.approved_on))/3.156e10):0,c0=dcfCat(r),lifeLeft=c0?Math.max(5,Math.round(c0.life-yrsOn)):null;
-      const ow={peak:Math.max(pk,run),yrs:0,start:run,rampYrs:Math.max(1,yp+(r._dy||0)),lifeLeft:lifeLeft,nol:nl?nl.v:0,nolCap:nl&&nl.cap||0},os=Object.assign({},ow,{peak:Math.max(run,1e6)});
+      const ow={peak:Math.max(pk,runL),yrs:0,start:runL,rampYrs:Math.max(1,yp+(r._dy||0)),lifeLeft:lifeLeft,nol:nl?nl.v:0,nolCap:nl&&nl.cap||0},os=Object.assign({},ow,{peak:Math.max(runL,1e6)});
       const Dw=dcfBest(r,ow),Ds=dcfBest(r,os);
       if(Dw&&Ds){Lf=Math.max(0,Ds.npv);Lu=Math.max(Lf,Dw.npv);if(nl){const Dw0=dcfBest(r,Object.assign({},ow,{nol:0}));nolV=Math.max(0,Lu-Math.max(0,Dw0.npv));}
         if(life){const add=life.k*Lu;Lu+=add;life=Object.assign({add:add},life);}
-        pipe=dcfPipe(r,rate,Lu);corp=dcfCorp(r,run,c0,rate,pipe.annual);
+        pipe=dcfPipe(r,rate,pc*Lu+(1-pc)*Lf);corp=dcfCorp(r,run,c0,rate,pipe.annual);
         D=Dw;lpk=pk>0?Lu/pk:lpk;N.push('launch DCF at '+Math.round(Dw.rate*100)+'% ('+Dw.cat.label+'): reaches our peak '+fmtB(Lu)+', stalls at today\u2019s sales '+fmtB(Lf));}}
     Ls=Lf;Lw=Lu;lead=Lf+pc*(Lu-Lf);
     if(lossy&&run&&!useDCF)N.push('stall case: today\u2019s sales at 1x (loss-making at this scale)');
@@ -3300,7 +3303,7 @@ function valParts(r){
   if(useDCF)(r.programs||[]).forEach(p=>{if(VALUED[p.kind]||!(p.peak>0&&p.pos>0))return;const yy=p.y||6,st=STAGE_SEQ.indexOf(p.stage)>=0?p.stage:yy<=1?'Filed':yy<=3?'Phase 3':yy<=6?'Phase 2':yy<=8?'Phase 1':'Preclinical';
     const q=dcfProg(r,{n:p.name,st:st,pk:p.peak,pos:p.pos,y:yy,judged:true},rate);if(!q)return;other+=q.v;progs.push({name:p.name,stage:st,peak:p.peak,pos:p.pos,v:q.v,via:q.via,judged:true});});
   if(pipe){other+=pipe.v;pipe.rows.forEach(x=>progs.push({name:x.name,stage:x.stage,peak:x.peak,pos:x.pos,v:x.v,via:x.via,dflt:true}));
-    if(pipe.v>0)N.push('+ '+pipe.rows.length+' other program'+(pipe.rows.length>1?'s':'')+' at stage base-rate odds and indication-default peaks: '+fmtB(pipe.v)+(pipe.cut>0?' (capped at '+Math.round(DCF_A.pipeline.cap_vs_lead*100)+'% of the lead\u2019s value if it works)':''));}
+    if(pipe.v>0)N.push('+ '+pipe.rows.length+' other program'+(pipe.rows.length>1?'s':'')+' at stage base-rate odds and indication-default peaks: '+fmtB(pipe.v)+(pipe.cut>0?' (capped at '+Math.round(DCF_A.pipeline.cap_vs_lead*100)+'% of the lead\u2019s risk-adjusted value)':''));}
   if(corp&&corp.pv>0)N.push('− '+fmtB(corp.pv)+' company costs beyond the product P&L (SG&A '+fmtB(corp.sga)+' and R&D '+fmtB(corp.rd)+' a year, trailing 12 months to '+corp.end+'; after tax)');
   book+=other;
   if(r._fin)N.push('Financing: '+(Math.round(r._fin.rw*10)/10)+' quarters of cash; raising '+fmtB(r._fin.R)+' to reach 8 quarters at ~15% below today\u2019s price would hand new holders '+Math.round(r._fin.dil*100)+'% of the company (≈ '+fmtB(r._fin.cost)+' of our value). Not in the call; see the financing check');

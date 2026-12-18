@@ -965,7 +965,8 @@
       //     majority was tried first and blocked nothing: every long/short already clears the 15% call bar.);
       //  2. a dated event that tests the thesis within 18 months;
       //  3. longs: evidence grade A or B (a single small open-label study caps the call at Long; evidenceGrade());
-      //  4. a holdable size of at least 0.5% of NAV at the fund settings.
+      //  4. a holdable size of at least 0.5% of NAV at the fund settings;
+      //  5. the whole company is captured (see below).
       // Shorts also need borrow; we have no borrow quotes, so crowded names (>15% of float short) are flagged, not excluded.
       // Within eligible names the order is Kelly growth per year at the size we can hold (p.gy), not at any fund size.
       var WHY={};window.TOP20_WHY=WHY;var FLAG={};window.TOP20_FLAG=FLAG;
@@ -974,6 +975,10 @@
         var eb=window.edgeBand?edgeBand(r):null;if(eb&&eb.n){var on=p.side>0?eb.up:eb.dn;if(on<eb.n)why.push('edge inside our error band: '+on+' of '+eb.n+' cases '+(p.side>0?'up':'down')+', worst '+(p.side>0?Math.round(eb.lo*100):'+'+Math.round(eb.hi*100))+'%');}
         if(mos==null||mos>18)why.push('no dated test within 18 months');
         if(p.side>0&&window.evidenceGrade){var eg=evidenceGrade(r);if(eg.g==='C')why.push('evidence too thin ('+eg.why+')');}
+        // 5. whole company captured (Dec 18 2026 review): an approved company whose trailing revenue (SEC, data/opex.json) is well above
+        //    the lead's run-rate has a base business we have not valued (IONS: $813M TTM vs $192M lead). Out of the book until it is
+        //    entered as r.programs kind 'marketed' or r.book_add, so a model gap cannot become a position.
+        if(typeof OPEX_D!=='undefined'&&OPEX_D&&/^Approved|^Commercial/.test(r.stage||'')&&!r.book_add&&typeof r.ps_mult!=='number'&&!(r.programs||[]).some(function(q){return q.kind==='marketed';})){var ox=OPEX_D[p.x.t],rl=4*(r.rev_q||0);if(ox&&ox.rev>Math.max(1.5*rl,rl+1e8))why.push('revenue not explained by the lead: $'+Math.round(ox.rev/1e6)+'M a year vs $'+Math.round(rl/1e6)+'M from the lead; base business not valued');}
         if(!(p.w>=0.005))why.push('too small to hold: max '+(Math.round((p.w||0)*1000)/10)+'% of NAV ('+p.bind+')');
         if(p.side<0){if(!window._SI){try{window._SI=JSON.parse(document.getElementById('shortint-data').textContent||'{}');}catch(e){window._SI={};}}var si=window._SI[p.x.t],pf=si&&si.pct_float;FLAG[p.x.t]=pf>15?'crowded: '+Math.round(pf)+'% of float short; check borrow':'borrow not checked';}
         if(why.length)WHY[p.x.t]=why.join('; ');return !why.length;};
