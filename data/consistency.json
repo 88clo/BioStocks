@@ -1,13 +1,13 @@
 {
 "built": "2026-12-18",
 "summary": {
-"issues": 114,
-"waived": 24,
+"issues": 111,
+"waived": 25,
 "high": 0,
-"names": 102,
+"names": 99,
 "by_check": {
 "launch_odds": 49,
-"peak": 52,
+"peak": 49,
 "peak_build": 1,
 "text_cap": 3,
 "text_cash": 5,
@@ -631,17 +631,6 @@
 ]
 },
 {
-"t": "ORIC",
-"check": "peak",
-"severity": "low",
-"detail": "8K one-time treatments a year from a 35K pool (~4 yrs to use it up)",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
 "t": "CORT",
 "check": "peak",
 "severity": "low",
@@ -939,17 +928,6 @@
 ]
 },
 {
-"t": "BHC",
-"check": "peak",
-"severity": "low",
-"detail": "20K one-time treatments a year from a 120K pool (~6 yrs to use it up)",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
 "t": "UTHR",
 "check": "peak",
 "severity": "low",
@@ -1108,17 +1086,6 @@
 "check": "peak",
 "severity": "low",
 "detail": "peak $4.0B with no recorded basis",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "COYA",
-"check": "peak",
-"severity": "low",
-"detail": "5K one-time treatments a year from a 30K pool (~6 yrs to use it up)",
 "fields": [
 "peak_sales",
 "treated",

@@ -111,6 +111,21 @@ import importlib.util as _ilu
 _sp = _ilu.spec_from_file_location("peak_check", root / "scripts/peak_check.py"); _pc = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_pc)
 for _t, _f in _pc.run()["flags"].items():
     add(_t, "peak", "med" if _f.get("call") in LONGC + SHORTC else "low", _f["detail"], ["peak_sales", "treated", "net_price"])
+# tags (Dec 18 2026, after AGEN was tagged 'Cell therapy'): modality and therapy area set the DCF cost category, so a tag that
+# contradicts the drug description is a valuation error. Medium on long/short names, low elsewhere; waive via consistency-ok.json.
+_ONC = re.compile(r"cancer|tumou?r|carcinoma|lymphoma|leuk|myeloma|melanoma|sarcoma|gliom|glioblastoma|NSCLC|\bAML\b|\bMDS\b|myelofibrosis|neoplas", re.I)
+for r in D:
+    t = r["ticker"]; m = str(r.get("modality") or ""); x = " ".join(str(r.get(k) or "") for k in ("drug", "moa"))
+    mab = re.search(r"\w+mab\b|antibod|bispecific|\bADC\b|conjugate|fusion|\bFc\b|Fc-|protein|agonist\b.*biologic", x, re.I)
+    cell = re.search(r"CAR[- ]?(?:T|NK)|cell therap|\bTIL\b|TCR[- ]?T|iPSC|autologous|allogeneic|stem cell|T[- ]cell (?:therapy|platform)", x, re.I)
+    gene = re.search(r"\bAAV|gene therap|gene edit|CRISPR|base edit|prime edit|lentivir|plasmid|in vivo edit", x, re.I)
+    sev = "med" if r.get("call") in LONGC + SHORTC else "low"
+    if re.search("Cell therapy", m) and not cell and not gene: add(t, "tag_modality", sev, f"tagged '{m}' but the drug reads: {x[:70]}", ["modality"])
+    elif re.search("Gene therapy", m) and not gene and not cell: add(t, "tag_modality", sev, f"tagged '{m}' but the drug reads: {x[:70]}", ["modality"])
+    elif re.search("Small molecule", m) and (mab or gene or cell) and not re.search(r"small molecule|oral|tablet|inhibitor|degrader", x, re.I): add(t, "tag_modality", sev, f"tagged '{m}' but the drug reads: {x[:70]}", ["modality"])
+    ind = " ".join(str(r.get(k) or "") for k in ("indication", "indgroup"))
+    if _ONC.search(ind) and not str(r.get("ta") or "").startswith("Cancer") and not re.search("Platform|Acquired", str(r.get("ta") or "")):
+        add(t, "tag_area", sev, f"lead indication reads as cancer ({ind[:50]}) but therapy area is '{r.get('ta')}'", ["ta"])
 # reviewed exceptions (data/consistency-ok.json): "TICKER|check" or "TICKER|check|field" -> reason; kept out of the counts
 OK = json.load(open(root / "data/consistency-ok.json")).get("ok", {}) if (root / "data/consistency-ok.json").exists() else {}
 waived = [o for o in out if f"{o['t']}|{o['check']}" in OK or f"{o['t']}|{o['check']}|{o['fields'][0]}" in OK]

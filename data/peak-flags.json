@@ -1,7 +1,7 @@
 {
  "asof": "2026-12-18",
  "n_checked": 399,
- "n_flags": 52,
+ "n_flags": 49,
  "n_accepted": 4,
  "flags": {
   "IPHA": {
@@ -9,7 +9,7 @@
    "peak": 150000000.0,
    "net_price": 180000,
    "pool": 1100,
-   "category": "cellgene",
+   "category": "oncology",
    "rules": [
     "pool_share"
    ],
@@ -58,17 +58,6 @@
     "pool_share"
    ],
    "detail": "12K treated = 156% of a 8K pool x $200,000"
-  },
-  "ORIC": {
-   "call": "WATCH",
-   "peak": 960000000.0,
-   "net_price": 120000,
-   "pool": 35000,
-   "category": "cellgene",
-   "rules": [
-    "one_time"
-   ],
-   "detail": "8K one-time treatments a year from a 35K pool (~4 yrs to use it up)"
   },
   "CORT": {
    "call": "WATCH",
@@ -367,17 +356,6 @@
    ],
    "detail": "25.0M treated = 71% of a 35.0M pool x $250"
   },
-  "BHC": {
-   "call": "WATCH",
-   "peak": 1500000000.0,
-   "net_price": 75000,
-   "pool": 120000,
-   "category": "cellgene",
-   "rules": [
-    "one_time"
-   ],
-   "detail": "20K one-time treatments a year from a 120K pool (~6 yrs to use it up)"
-  },
   "UTHR": {
    "call": "WATCH",
    "peak": 4200000000.0,
@@ -543,17 +521,6 @@
     "no_basis"
    ],
    "detail": "peak $4.0B with no recorded basis"
-  },
-  "COYA": {
-   "call": "WATCH",
-   "peak": 787500000,
-   "net_price": 150000,
-   "pool": 30000,
-   "category": "cellgene",
-   "rules": [
-    "one_time"
-   ],
-   "detail": "5K one-time treatments a year from a 30K pool (~6 yrs to use it up)"
   },
   "HALO": {
    "call": "WATCH",
