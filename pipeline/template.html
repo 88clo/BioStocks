@@ -3071,6 +3071,7 @@ function dcfCat(r){if(!DCF_A)return null;const C=DCF_A.categories,m=String(r.mod
   // cancer drug); word-bounded so "Bronchiectasis" does not read as oncology
   let k;if(/Cell therapy|Gene therapy/i.test(m))k='cellgene';else if(/\bCancer|Oncolog|\bHeme\b|Blood cancer|tumou?r|lymphoma|leukemi|myeloma|melanoma|carcinoma/i.test(ta))k='oncology';else if(/Vaccine|microbiome/i.test(m))k='vaccine';
   else if((pv>0&&pv<2e5)||np>=1e5)k='orphan';else if(pv>2e6||(np>0&&np<15e3))k='primary';else k='specialty';
+  if(r._catk&&C[r._catk]&&k!=='cellgene')k=r._catk; // a pipeline program's category from its therapy area (dcfProg)
   const bio=/Antibody|protein|Bispecific|ADC|Peptide|RNA|Cell|Gene|Vaccine/i.test(m);const c=C[k];
   return Object.assign({k:k,bio:bio,cogs:bio?c.cogs_bio:c.cogs_sm},c);}
 function dcfRun(r,o){ // COMMERCIAL cash flows of one product if approved (no odds, no development spend: that is charged,
@@ -3102,13 +3103,13 @@ function dcfFilingYrs(r){if(typeof r.yrs_appr==='number')return null;const c=Str
 // spend is weighted by the chance the program is still alive then (stage base rates, STAGE_COST.pNext). Overhead (G&A) is a
 // fifth of the company's burn (floor $8M, cap $60M a year), carried, risk-weighted the same way, until launch; after launch
 // the product's SG&A covers it. Returns PVs and the undiscounted weighted need (for the financing cost).
-function dcfDevRisk(r,L,rate){const out={dev:0,oh:0,need:0,needOh:0,rows:[],gna:0};if(!(L>0)||typeof STAGE_COST==='undefined')return out;
+function dcfDevRisk(r,L,rate,fullOh){const out={dev:0,oh:0,need:0,needOh:0,rows:[],gna:0};if(!(L>0)||typeof STAGE_COST==='undefined')return out;
   const fy=dcfFilingYrs(r),i0=STAGE_SEQ.indexOf(r.stage),cur=STAGE_COST[r.stage]||{annual:60e6,pNext:.5,dur:2};
   let segs;if(fy!=null)segs=[{s:cur,yrs:Math.max(.25,L-1)},{s:STAGE_COST.Filed,yrs:1}];
   else{const rem=(i0>=0?STAGE_SEQ.slice(i0+1):['Phase 3','Filed']).map(k=>STAGE_COST[k]);const cm=(typeof r.cat_mos==='number'&&r.cat_mos>=0&&r.cat_mos<=36)?r.cat_mos/12:null;
     let c0=Math.min(cur.dur,cm!=null?Math.max(.25,cm):cur.dur/2);if(c0>L)c0=L;const tot=rem.reduce((a,x)=>a+x.dur,0)||1,k=Math.max(0,L-c0)/tot;
     segs=[{s:cur,yrs:c0}].concat(rem.map(x=>({s:x,yrs:x.dur*k})));}
-  const burn=(r.runway_q>0&&r.cash>0)?4*r.cash/r.runway_q:cur.annual*1.3,share=Math.max(.3,Math.min(1,cur.annual/Math.max(cur.annual,.8*burn))),gna=Math.max(8e6,Math.min(60e6,.2*burn))*share;out.gna=gna;out.share=share; // overhead in proportion to the lead's share of R&D: programs we do not value carry their own share (they are counted at cost, i.e. zero NPV)
+  const burn=(r.runway_q>0&&r.cash>0)?4*r.cash/r.runway_q:cur.annual*1.3,share=Math.max(.3,Math.min(1,cur.annual/Math.max(cur.annual,.8*burn))),gna=Math.max(8e6,Math.min(60e6,.2*burn))*(fullOh?1:share);out.gna=gna;out.share=fullOh?1:share; // overhead in proportion to the lead's share of R&D: programs we do not value carry their own share (they are counted at cost, i.e. zero NPV)
   let t0=0,surv=1;segs.forEach((g,j)=>{const t1=t0+g.yrs;for(let y=Math.floor(t0);y<Math.ceil(t1);y++){const ov=Math.min(y+1,t1)-Math.max(y,t0);if(ov<=0)continue;
       const df=1/Math.pow(1+rate,y+.5),dv=g.s.annual*ov*surv,oh=gna*ov*surv;out.dev+=dv*df;out.oh+=oh*df;out.need+=dv+oh;out.needOh+=oh;out.rows.push({y:y+1,dev:dv,oh:oh,surv:surv});}
     t0=t1;surv*=(g.s.pNext||.5);});
@@ -3138,6 +3139,38 @@ function partnerFlag(r){const PT=DCF_A&&(DCF_A.partner_terms||{})[r.ticker];if(P
 window.partnerFlag=partnerFlag;
 function dcfLate(r){return /approved|launched|marketed/i.test(String(r.threat||''))&&!/first[- ]in[- ]class/i.test(String(r.diff_detail||''));}
 window.dcfCat=dcfCat;window.dcfRun=dcfRun;window.dcfBest=dcfBest;
+// ---- Engine v4 (Dec 18 2026): the whole company, not just the lead. Parameters in dcf-assumptions.json "pipeline" and
+// "commercial_costs"; one place for the logic so new names and new data need no code.
+// (1) Programs beyond the lead (data/pipeline-programs.json, from the registry + company pages; judged r.programs override):
+//     each is valued like the lead, as rNPV = odds x its commercial DCF if approved - its remaining development (risk-weighted
+//     by stage), with the same three choices: fund alone, partner for half (no launch sales-force floor), or stop (0).
+//     Odds = stage base rate (BIO/Informa, therapy-area adjusted); peak = the indication default x default_peak_factor.
+//     Default-valued programs: at most max_programs of them count, and together they cannot exceed cap_vs_lead x the lead's
+//     value if it works (a base-rate pipeline must not outweigh the asset we actually researched).
+// (2) Commercial companies (approved lead): the product DCF carries selling cost at the category % of sales (with its launch
+//     floor) and a post-launch R&D tail. The company's real cost base (data/opex.json, SEC 10-K/10-Q, trailing 12 months) is
+//     charged on top only where it exceeds that: SG&A above the product SG&A at today's sales (fading as sales grow into it),
+//     and R&D above the R&D tail and the valued programs' own development spend (unattributed research, charged for a few
+//     years). After tax, discounted. So nothing is charged twice and nothing real is left out.
+const PIPE_D=(function(){try{return {{DATA:pipeline-programs}};}catch(e){return {};}})();
+const OPEX_D=(function(){try{return {{DATA:opex}};}catch(e){return {};}})();
+function dcfProg(r,p,rate){const A=DCF_A,P=A&&A.pipeline;if(!P)return null;const st=p.st;const L=(typeof p.y==='number')?p.y:A.years_to_approval[st];if(!(L>0)||!(p.pk>0)||!(p.pos>0))return null;
+  const peak=p.pk*(p.judged?1:P.default_peak_factor),cell=/cell|gene|CAR|AAV|lentivir/i.test(p.mod||'');
+  const row={ticker:'',_catk:cell?null:(P.ta_category[p.ta]||'specialty'),modality:cell?'Cell therapy':(p.mod||''),ta:'',indgroup:'',prevalence:null,net_price:null,stage:st};
+  const o={peak:peak,yrs:L,late:false,rate:rate};const a=dcfRun(row,o),b=dcfRun(row,Object.assign({},o,{floor:false}));if(!a)return null;
+  const dv=STAGE_SEQ.indexOf(st)>=0?dcfDevRisk(row,L,rate).dev:0,alone=p.pos*Math.max(0,a.npv)-dv,part=.5*(p.pos*Math.max(0,b?b.npv:0)-dv),v=Math.max(alone,part,0);
+  return {name:p.n,stage:st,peak:peak,pos:p.pos,y:L,v:v,via:v<=0?'stop':alone>=part?'alone':'partner',dev:dv,Lc:a.npv,judged:!!p.judged,basis:p.basis||'',annual:v>0&&alone>=part?((STAGE_COST[st]||{}).annual||0):0};}
+function dcfPipe(r,rate,leadWorks){const k=rate+'|'+Math.round(leadWorks/1e6);r._pp=r._pp||{};if(r._pp[k])return r._pp[k];const P=DCF_A&&DCF_A.pipeline;const out={v:0,rows:[],cut:0,annual:0};
+  if(!P){r._pp[k]=out;return out;}
+  const rows=(PIPE_D[r.ticker]||[]).map(p=>dcfProg(r,p,rate)).filter(Boolean).sort((a,b)=>b.v-a.v);
+  const used=rows.filter(x=>x.v>0).slice(0,P.max_programs);let tot=used.reduce((a,x)=>a+x.v,0);const cap=P.cap_vs_lead*Math.max(0,leadWorks||0);
+  if(tot>cap){out.cut=tot-cap;used.forEach(x=>{x.v*=cap/tot;});tot=cap;}
+  out.v=tot;out.rows=used;out.n=rows.length;out.annual=used.reduce((a,x)=>a+x.annual,0);r._pp[k]=out;return out;}
+function dcfCorp(r,run,c,rate,progAnnual){const A=DCF_A,CC=A&&A.commercial_costs,x=OPEX_D[r.ticker];if(!CC||!x||!c)return null;const tax=A.tax.value;
+  const prodSGA=Math.max(run*c.sgna,c.sgna_floor),exS=Math.max(0,(x.sga||0)-prodSGA),exR=Math.max(0,(x.rd||0)-A.rd_tail.value*run-(progAnnual||0));
+  let pv=0;const F=CC.sga_fade_yrs,G=CC.rd_unattributed_yrs;for(let t=1;t<=Math.max(F,G);t++){const s=t<=F?exS*(1-(t-1)/F):0,d=t<=G?exR*(1-(t-1)/G):0;pv+=(s+d)*(1-tax)/Math.pow(1+rate,t-.5);}
+  return {pv:pv,exS:exS,exR:exR,sga:x.sga,rd:x.rd,prodSGA:prodSGA,end:x.end};}
+window.dcfProg=dcfProg;window.dcfPipe=dcfPipe;window.dcfCorp=dcfCorp;
 // Sensitivity grid (Dec 18 2026): is the edge bigger than our model error? The expected return across 54 cases: peak x0.7 / x1
 // / x1.3, approval (or peak, for an approved product) on time or a year later, our odds -10 / 0 / +10 pts (launch odds for
 // approved products), discount rate 9% / 10% / 12%. LONG / SHORT need 2/3 of the cases on the call's side; the book needs all.
@@ -3195,14 +3228,15 @@ function valParts(r){
   // development and overhead are charged risk-weighted (dcfDevRisk), plus the cost of financing the cash shortfall.
   // judged multiples (r.ps_mult: mature, declining or near-generic franchises such as HRMY) stay on the multiple: the category DCF
   // assumes a full exclusivity life they no longer have
-  const useDCF=!!DCF_A&&pk>0&&typeof r.ps_mult!=='number';let D=null,lpk=PM*df,Lc=null,devR=null,fin=0,fundS=0,nolV=0,life=null,nl=null;
+  const useDCF=!!DCF_A&&pk>0&&typeof r.ps_mult!=='number';let D=null,lpk=PM*df,Lc=null,devR=null,fin=0,fundS=0,nolV=0,life=null,nl=null,pipe=null,corp=null;
   const rate=r._rate||(DCF_A?DCF_A.discount_rate.value:.1);
   if(useDCF){nl=nolOf(r);life=lifecycleOf(r);}
   if(useDCF&&y0>0){const fy=dcfFilingYrs(r);if(fy!=null&&fy<y){N.push('approval in ~'+fy+' yr'+(fy>1?'s':'')+' (filing dated in the catalyst; the stage table says '+y+')');y=fy;}
     if(r._dy)y+=r._dy;const o={peak:pk,yrs:y,late:dcfLate(r),nol:nl?nl.v:0};D=dcfBest(r,o);
     if(D){const D0=nl?dcfBest(r,Object.assign({},o,{nol:0})):D,Dnf=dcfRun(r,Object.assign({},o,{floor:false}));var LcNF=Dnf?Math.max(0,Dnf.npv):0;Lc=Math.max(0,D.npv);nolV=Math.max(0,Lc-Math.max(0,D0.npv));
       if(life){const add=life.k*Lc;Lc+=add;life=Object.assign({add:add},life);}
-      devR=dcfDevRisk(r,y,rate);const nc=netCash(r);fin=Math.max(0,devR.need-Math.max(0,nc))*DCF_A.pre_success_financing_cost.value;devR.finOh=Math.max(0,devR.needOh-Math.max(0,nc))*DCF_A.pre_success_financing_cost.value;
+      pipe=dcfPipe(r,rate,Lc);devR=dcfDevRisk(r,y,rate,pipe.v>0);pipe.rows.forEach(x=>{if(x.via==='alone')devR.need+=x.dev;}); /* engine v4: the valued programs carry their own overhead share and their development needs funding too */
+      const nc=netCash(r);fin=Math.max(0,devR.need-Math.max(0,nc))*DCF_A.pre_success_financing_cost.value;devR.finOh=Math.max(0,devR.needOh-Math.max(0,nc))*DCF_A.pre_success_financing_cost.value;
       fundS=Math.max(0,-D.minCum-Math.max(0,nc-devR.need))*DCF_A.post_success_funding_cost.value;
       Lu=Lc;lead=pos*Lc-devR.dev-devR.oh-fin;lpk=pk>0?Lc/pk:lpk;
       N.push('if approved: DCF at '+Math.round(D.rate*100)+'% ('+D.cat.label+(D.via==='partner'?', sold/partnered':'')+') = '+fmtB(Lc)+'; remaining development '+fmtB(devR.dev)+' and overhead '+fmtB(devR.oh)+' (risk-weighted)'+(fin>0?'; financing '+fmtB(fin):''));}}
@@ -3219,6 +3253,7 @@ function valParts(r){
       const Dw=dcfBest(r,ow),Ds=dcfBest(r,os);
       if(Dw&&Ds){Lf=Math.max(0,Ds.npv);Lu=Math.max(Lf,Dw.npv);if(nl){const Dw0=dcfBest(r,Object.assign({},ow,{nol:0}));nolV=Math.max(0,Lu-Math.max(0,Dw0.npv));}
         if(life){const add=life.k*Lu;Lu+=add;life=Object.assign({add:add},life);}
+        pipe=dcfPipe(r,rate,Lu);corp=dcfCorp(r,run,c0,rate,pipe.annual);
         D=Dw;lpk=pk>0?Lu/pk:lpk;N.push('launch DCF at '+Math.round(Dw.rate*100)+'% ('+Dw.cat.label+'): reaches our peak '+fmtB(Lu)+', stalls at today\u2019s sales '+fmtB(Lf));}}
     Ls=Lf;Lw=Lu;lead=Lf+pc*(Lu-Lf);
     if(lossy&&run&&!useDCF)N.push('stall case: today\u2019s sales at 1x (loss-making at this scale)');
@@ -3233,8 +3268,14 @@ function valParts(r){
   // Pharming's CVID). Approved products and royalties (kind:'marketed') are existing cash flows and count. Everything else is listed, not valued.
   const VALUED={marketed:1,contributor:1};
   const skipped=(r.programs||[]).filter(p=>!VALUED[p.kind]&&p.peak>0&&p.pos>0);
-  if(skipped.length)N.push('not valued (lead-only): '+skipped.map(p=>p.name).join('; '));
+  if(skipped.length&&!useDCF)N.push('not valued (lead-only): '+skipped.map(p=>p.name).join('; '));
   const progs=[];let other=0;(r.programs||[]).forEach(p=>{if(!(p.peak>0&&p.pos>0)||!VALUED[p.kind])return;const yy=p.kind==='marketed'?0:(p.y||6);let v2=PM*p.peak*p.pos/Math.pow(1+state.discRate,yy)-0.6*devCost(yy)*.5;if(useDCF){const Dp=dcfBest(r,{peak:p.peak,yrs:yy,late:false,start:yy===0?p.peak:0});if(Dp)v2=p.pos*Math.max(0,Dp.npv)-(yy>0?0.3*devCost(yy):0);} /* other programs: their own commercial DCF at their odds, less ~30% of typical spend to approval (their trial costs are not itemised) */ v2=Math.max(0,v2);other+=v2;progs.push({name:p.name,stage:p.kind==='marketed'?'Marketed':(p.stage||(yy+' yrs to approval')),peak:p.peak,pos:p.pos,v:v2});N.push('+ '+p.name+' '+fmtB(p.peak)+' peak × '+Math.round(p.pos*100)+'% PoS, '+yy+' yrs');});
+  // engine v4: judged programs that are not contributors/marketed are valued too, by the same rNPV as the lead
+  if(useDCF)(r.programs||[]).forEach(p=>{if(VALUED[p.kind]||!(p.peak>0&&p.pos>0))return;const yy=p.y||6,st=STAGE_SEQ.indexOf(p.stage)>=0?p.stage:yy<=1?'Filed':yy<=3?'Phase 3':yy<=6?'Phase 2':yy<=8?'Phase 1':'Preclinical';
+    const q=dcfProg(r,{n:p.name,st:st,pk:p.peak,pos:p.pos,y:yy,judged:true},rate);if(!q)return;other+=q.v;progs.push({name:p.name,stage:st,peak:p.peak,pos:p.pos,v:q.v,via:q.via,judged:true});});
+  if(pipe){other+=pipe.v;pipe.rows.forEach(x=>progs.push({name:x.name,stage:x.stage,peak:x.peak,pos:x.pos,v:x.v,via:x.via,dflt:true}));
+    if(pipe.v>0)N.push('+ '+pipe.rows.length+' other program'+(pipe.rows.length>1?'s':'')+' at stage base-rate odds and indication-default peaks: '+fmtB(pipe.v)+(pipe.cut>0?' (capped at '+Math.round(DCF_A.pipeline.cap_vs_lead*100)+'% of the lead\u2019s value if it works)':''));}
+  if(corp&&corp.pv>0)N.push('− '+fmtB(corp.pv)+' company costs beyond the product P&L (SG&A '+fmtB(corp.sga)+' and R&D '+fmtB(corp.rd)+' a year, trailing 12 months to '+corp.end+'; after tax)');
   book+=other;
   if(r._fin)N.push('Financing: '+(Math.round(r._fin.rw*10)/10)+' quarters of cash; raising '+fmtB(r._fin.R)+' to reach 8 quarters at ~15% below today\u2019s price would hand new holders '+Math.round(r._fin.dil*100)+'% of the company (≈ '+fmtB(r._fin.cost)+' of our value). Not in the call; see the financing check');
   const prev=r.prevalence, sf=(typeof prev==='number'&&prev>0&&prev<50000)?.6:(typeof prev==='number'&&prev>2e6)?1.5:1;
@@ -3242,7 +3283,7 @@ function valParts(r){
   if(r.val_note)N.unshift(r.val_note);
   if(devR&&y0>0)lead+=cost; /* lead is pos x Lc here; costs are carried in cost */
   return {dcf:D,lpk:lpk,lead:lead,book:book,cost:cost,npv:lead+book-cost,notes:N,pk:pk,pos:pos,df:df,y:y,y0:y0,run:run,Lu:Lu,Lf:Lf,pc:pc,pcj:typeof r.pos_comm==='number',
-    Lc:Lc,LcNF:(typeof LcNF!=='undefined'?LcNF:null),devR:devR,fin:fin,fundS:fundS,nolV:nolV,nol:nl,life:life,progs:progs,Ls:Ls,Lw:Lw,useDCF:useDCF};
+    Lc:Lc,LcNF:(typeof LcNF!=='undefined'?LcNF:null),devR:devR,fin:fin,fundS:fundS,nolV:nolV,nol:nl,life:life,progs:progs,Ls:Ls,Lw:Lw,useDCF:useDCF,pipe:pipe,corp:corp,corpPV:corp?corp.pv:0};
 }
 
 // ---- Scenarios (Nov 27 2026, PM review: first principles, no point scores). Each company is two outcomes for its lead:
@@ -3289,7 +3330,7 @@ function scen(r){
   // Overhead and its financing are paid in every case. value(p) is then piecewise linear and rises with p.
   let A,B=0,p=null,mode='',VF=null;const W=calW();
   if(shell){A=Math.max(0,keep)+Math.max(0,v.book);}
-  else if(v.y0===0){p=v.pc;A=v.Lf+v.book+cash;B=Math.max(0,v.Lu-v.Lf);}
+  else if(v.y0===0){p=v.pc;A=v.Lf+v.book+cash-(v.corpPV||0);B=Math.max(0,v.Lu-v.Lf);}
   else if(v.useDCF&&v.Lc!=null&&v.devR){p=v.pos;const base=cash+v.book-v.devR.oh-v.devR.finOh,Lc=v.Lc,fs=v.fundS,dev=v.devR.dev,finAll=v.fin-v.devR.finOh;
     const LP=Math.max(Lc,v.LcNF||0);VF=function(q){const a=q*(Lc-fs)-dev-finAll,b=.5*(q*LP-dev);return base+Math.max(a,b,0);};A=VF(0);B=VF(1)-A;
     const q=p,a=q*(Lc-fs)-dev-finAll,b=.5*(q*LP-dev);mode=a>=b&&a>0?'alone':b>0?'partner':'stop';}
