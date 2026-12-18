@@ -31,6 +31,13 @@
 #snapOv ol.fl{margin:2px 0 0;padding-left:18px}#snapOv ol.fl li{border:0;padding:3px 0}#snapOv ol.fl .tk{font-size:11px;padding:0 5px}
 #snapOv .key{font-size:11.5px;color:var(--dim,#6b7280);margin-top:8px}
 @media (max-width:600px){#snapOv .tag{display:none}#snapOv{padding:0;align-items:flex-end}#snapOv .sc{border-radius:16px 16px 0 0;max-height:92vh;overflow:auto;font-size:15px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}#snapOv .tk{font-size:13px;padding:3px 7px}}
+/* Dec 17 2026: every ticker chip filled so it stands out from the white card: strong calls in the dark call colour,
+   long / short in a light shade of the same colour, watch / hold / avoid in light yellow */
+#snapOv .tk.sl,#snapOv .tk.l.st{background:var(--long,#15803d);border-color:var(--long,#15803d);color:#fff}
+#snapOv .tk.ss,#snapOv .tk.s.st{background:var(--short,#b91c1c);border-color:var(--short,#b91c1c);color:#fff}
+#snapOv .tk.l:not(.st){background:#dcfce7;border-color:#86efac;color:#14532d}
+#snapOv .tk.s:not(.st){background:#fee2e2;border-color:#fca5a5;color:#7f1d1d}
+#snapOv .tk.o{background:#fef3c7;border-color:#fcd34d;color:#713f12}
 </style>
 <script>
 (function(){
@@ -65,7 +72,7 @@
     return {top:top,all:out,coverage:Math.round(cov*1000)/1000,other:{n:rest.length,groups:byArea(rest,book),kinds:out.slice(3).map(function(f){return [f.label,f.n];})}};}
   // every ticker of a group, one line per area (largest first); within an area book names, then strong calls, then by size
   function byArea(R,book){var G={};R.forEach(function(r){var a=clu(r.ta);(G[a]=G[a]||[]).push(r);});
-    return Object.keys(G).sort(function(a,b){return G[b].length-G[a].length||(a<b?-1:1);}).map(function(a){return {a:a,n:G[a].length,tk:G[a].slice().sort(function(x,y){return ((!book[x.ticker])-(!book[y.ticker]))||((y.call==='STRONG BUY'||y.call==='STRONG SHORT')-(x.call==='STRONG BUY'||x.call==='STRONG SHORT'))||((y.mc||0)-(x.mc||0));}).map(function(r){return {t:r.ticker,call:r.call,book:!!book[r.ticker]};})};});}
+    return Object.keys(G).sort(function(a,b){return G[b].length-G[a].length||(a<b?-1:1);}).map(function(a){return {a:a,n:G[a].length,tk:G[a].slice().sort(function(x,y){return snapRank(x.ticker,x.call)-snapRank(y.ticker,y.call)||(x.ticker<y.ticker?-1:1);}).map(function(r){return {t:r.ticker,call:r.call,book:!!book[r.ticker]};})};});}
   // the same numbers scripts/snapshot.py stores (the script reads them from this function, so the two always match)
   function SNAP(){var A=rowsAll().filter(active),BK=J('book-data')||{},book={};(BK.positions||[]).forEach(function(p){book[p.t]={side:p.side||((p.w||0)<0?'s':'l'),w:p.w||0};});
     var by=function(sd,strong){return A.filter(function(r){return side(r.call)===sd;}).sort(function(a,b){return ((a.call!==strong)-(b.call!==strong))||(a.ticker<b.ticker?-1:a.ticker>b.ticker?1:0);});};
@@ -104,7 +111,7 @@
     var flips=Object.keys(s.calls).filter(function(t){return b.calls[t]&&b.calls[t]!==s.calls[t];}).sort().map(function(t){return [t,b.calls[t],s.calls[t]];});
     var D=rowsAll(),IX={};D.forEach(function(r){IX[r.ticker]=r;});var today=new Date().toISOString().slice(0,10),C={};
     flips.forEach(function(f){var k=cause(f[0],IX[f[0]],(b.per||{})[f[0]],b,s,today);(C[k]=C[k]||[]).push(f);});
-    var causes=Object.keys(C).map(function(k){return {k:k,label:CS[k],n:C[k].length,ex:C[k].slice(0,4).map(function(f){return f[0]+' '+short(f[1])+'→'+short(f[2]);}),items:C[k].map(function(f){return {t:f[0],o:f[1],c:f[2]};})};}).sort(function(a,c){return c.n-a.n||(a.k<c.k?-1:1);});
+    var causes=Object.keys(C).map(function(k){return {k:k,label:CS[k],n:C[k].length,ex:C[k].slice(0,4).map(function(f){return f[0]+' '+short(f[1])+'→'+short(f[2]);}),items:C[k].slice().sort(function(f,g){return snapRank(f[0],f[2])-snapRank(g[0],g[2])||(f[0]<g[0]?-1:1);}).map(function(f){return {t:f[0],o:f[1],c:f[2]};})};}).sort(function(a,c){return c.n-a.n||(a.k<c.k?-1:1);});
     var shift={};['l','s'].forEach(function(sd){var cur={},prv={};Object.keys(s.per).forEach(function(t){if(side(s.per[t].c)===sd&&s.per[t].f)cur[s.per[t].f]=(cur[s.per[t].f]||0)+1;});
       Object.keys(b.per||{}).forEach(function(t){var q=b.per[t];if(side(q.c)===sd&&q.f)prv[q.f]=(prv[q.f]||0)+1;});
       var ks={};Object.keys(cur).concat(Object.keys(prv)).forEach(function(k){ks[k]=1;});
@@ -116,7 +123,9 @@
   function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function sg(v){return (v>0?'+':v<0?'−':'±')+Math.abs(v);}
   var CC={'STRONG BUY':'sl','LONG':'l','STRONG SHORT':'ss','SHORT':'s'};
-  function erOf(t){var D=rowsAll();for(var i=0;i<D.length;i++)if(D[i].ticker===t){try{var v=(typeof callUpPct==='function')?callUpPct(D[i]):null;return v==null||!isFinite(v)?null:v;}catch(e){return null;}}return null;}
+  // Dec 17 2026: chips ranked by expected upside: longs and others highest first, shorts most negative first
+function snapRank(t,call){var v=erOf(t);if(v==null)return 1e9;return /SHORT/.test(call||'')?v:-v;}
+function erOf(t){var D=rowsAll();for(var i=0;i<D.length;i++)if(D[i].ticker===t){try{var v=(typeof callUpPct==='function')?callUpPct(D[i]):null;return v==null||!isFinite(v)?null:v;}catch(e){return null;}}return null;}
   function chip(x){var v=erOf(x.t);return '<span class="tw"><button class="tk '+(CC[x.call]||'o')+(x.book?' bk':'')+'" data-snapt="'+E(x.t)+'" title="'+E(x.call||'')+(x.book?' · in the Top-20 book':'')+'">'+E(x.t)+'</button>'+(v!=null?'<span class="er '+(v>=0?'pos':'neg')+'">'+(Math.round(v)===0?'':(v>=0?'+':'−'))+Math.abs(Math.round(v))+'%</span>':'')+'</span>';}
   function areaLines(G){return G.map(function(g){return '<div class="ar"><span class="an">'+E(g.a)+' <b>'+g.n+'</b></span>'+g.tk.map(chip).join('')+'</div>';}).join('');}
   function chips(X,sd){return '<div class="tks">'+X.map(function(x){var st=x.call==='STRONG BUY'||x.call==='STRONG SHORT';return '<button class="tk '+sd+(st?' st':'')+(x.book?' bk':'')+'" data-snapt="'+E(x.t)+'" title="'+E(x.call)+(x.book?' · in the Top-20 book':'')+'">'+E(x.t)+'</button>';}).join('')+'</div>';}
