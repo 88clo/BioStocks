@@ -308,3 +308,11 @@ explained by what we value). Upkeep runs automatically: `peak_check.py` (patient
 edit `dcf-assumptions.json` (each value has a `why`); to change a company, write a dated patch in `pipeline/patches/`.
 Side-by-side test: `data/shadow/{old,new}-2026-12-18.json` freeze both methods' calls; `scripts/shadow_score.py` scores them
 weekly into `data/shadow-score.json`. Review mid-January 2027.
+
+## Dashboard health score (Snapshot, Dec 18 2026)
+One live 0-10 number at the top of the Snapshot (S key, phone strip, and on the desktop Snapshot button), computed in
+`pipeline/snapshot.html` (`window.HEALTH()`) from five parts: data current 15%, inputs on our calls 30% (written peak basis, no
+open medium/high consistency flag), calls surviving the ±30% peak / +1 yr / ±10 pt odds band 20%, forecast skill vs the market
+25% (Brier from `data/calibration.json`, shrunk to 5 below 30 events), blind audit 10% (`data/audit.json` = {asof, n, errors};
+absent = provisional). Bands: 8+ reliable, 6-8 usable with checks, 4-6 screening only, <4 do not rely. Stored with each weekly
+snapshot so the Snapshot shows the change since last week.

@@ -21,7 +21,7 @@ def page_snap(html):
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"]); pg = b.new_page()
         pg.goto(pathlib.Path(html).resolve().as_uri(), wait_until="load", timeout=120000); pg.wait_for_timeout(3000)
-        r = pg.evaluate("({s: window.SNAP(), d: window.SNAP_DIFF ? window.SNAP_DIFF() : null})"); b.close()
+        r = pg.evaluate("({s: Object.assign(window.SNAP(), {health: window.HEALTH ? window.HEALTH() : null}), d: window.SNAP_DIFF ? window.SNAP_DIFF() : null})"); b.close()
     return r["s"], r["d"]
 def B(v): return f"${v/1e9:.1f}B" if v >= 1e9 else f"${v/1e6:.0f}M"
 def sh(c): return {"STRONG BUY": "s.buy", "STRONG SHORT": "s.short"}.get(c, str(c or "").lower())
@@ -61,7 +61,7 @@ def main():
     json.dump(s, open(SD / f"{asof}.json", "w"), ensure_ascii=False, separators=(",", ":"))
     prev = sorted(p for p in SD.glob("*.json") if p.stem < asof)
     P = json.load(open(prev[-1])) if prev else None
-    pv = {k: P.get(k) for k in ("asof", "calls", "n", "cap", "per", "W", "mv")} if P else None
+    pv = {k: P.get(k) for k in ("asof", "calls", "n", "cap", "per", "W", "mv", "health")} if P else None
     json.dump(dict(s, diff=d, prev=pv), open(root / "data/snapshot-latest.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print("\n".join(bullets(s, d, names=False)))
 if __name__ == "__main__": main()

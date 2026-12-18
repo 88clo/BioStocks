@@ -3,6 +3,8 @@
      scripts/snapshot.py computes the stored weekly snapshots (tests/snapshot_check.py asserts they match). Desktop: "Snapshot"
      button in the top bar or shortcut S. iPhone: "Snapshot" in the phone view's top strip. -->
 <script type="application/json" id="snapshot-latest">{{DATA:snapshot-latest}}</script>
+<script type="application/json" id="consistency-data">{{DATA:consistency}}</script>
+<script type="application/json" id="audit-data">{{DATA:audit}}</script>
 <style>
 #snapOv{position:fixed;inset:0;z-index:100050;display:flex;align-items:flex-start;justify-content:center;padding:56px 16px 16px;background:rgba(15,23,42,.35);overflow:auto}
 #snapOv .sc{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',system-ui,sans-serif;background:var(--panel,#fff);color:var(--text,#111827);border:1px solid var(--line,#e5e7eb);border-radius:14px;max-width:760px;width:100%;box-shadow:0 18px 48px rgba(0,0,0,.18);padding:18px 20px 16px;font-size:14px;line-height:1.5}
@@ -38,6 +40,13 @@
 #snapOv .tk.l:not(.st){background:#dcfce7;border-color:#86efac;color:#14532d}
 #snapOv .tk.s:not(.st){background:#fee2e2;border-color:#fca5a5;color:#7f1d1d}
 #snapOv .tk.o{background:#fef3c7;border-color:#fcd34d;color:#713f12}
+#snapOv .hrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}#snapOv .hrow>*{flex:none}#snapOv .hs{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+#snapOv .hof{font-size:14px;color:var(--dim,#6b7280)}#snapOv .hb{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(107,114,128,.12)}
+#snapOv .hs.pos,#snapOv b.pos{color:#15803d}#snapOv .hs.mid,#snapOv b.mid,#snapOv .hb.mid{color:#4d7c0f}#snapOv .hs.warn,#snapOv b.warn,#snapOv .hb.warn{color:#b45309}#snapOv .hs.neg,#snapOv b.neg{color:#b91c1c}
+#snapOv .hb.pos{background:rgba(22,163,74,.12);color:#15803d}#snapOv .hb.mid{background:rgba(132,204,22,.15)}#snapOv .hb.warn{background:rgba(245,158,11,.15)}#snapOv .hb.neg{background:rgba(220,38,38,.12);color:#b91c1c}
+#snapOv .ht{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}#snapOv .ht td{padding:4px 6px 4px 0;border-top:1px solid var(--line,#e5e7eb);vertical-align:top}#snapOv .ht td.r{text-align:right;white-space:nowrap}
+#snapOv .ht td:first-child{white-space:nowrap}#snapOv .ht td.why{color:var(--dim,#6b7280)}#snapOv .ht tr.wk td:first-child{font-weight:700}
+@media(max-width:520px){#snapOv .ht tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line,#e5e7eb)}#snapOv .ht td{border-top:0}#snapOv .ht td.why{grid-column:1/3;padding-top:0}}
 </style>
 <script>
 (function(){
@@ -88,10 +97,41 @@
       flav:{long:flavors(L,'l',book),short:flavors(S,'s',book)},W:(typeof calW==='function'?calW():null),mv:window.MODEL_VERSION||null,
       longs:L.map(item),shorts:S.map(item),calls:calls,per:per};}
   window.SNAP=SNAP;
+
+  // ---- Dashboard health (Dec 18 2026): one live 0-10 estimate of how far the dashboard can be trusted, from five measured parts.
+  // Each part is 0-10; the score is their weighted mean. A part with no measurement yet is left out and the score is marked
+  // provisional. The weakest part is named, since it is what to fix first. Stored with each weekly snapshot for the trend.
+  //  1. Data current (15%): prices no more than a trading day old, and no high-severity consistency issue (scripts/consistency_check.py).
+  //  2. Inputs on our calls (30%): share of long/short names with a written peak basis and no open medium/high consistency flag.
+  //  3. Calls survive our error band (20%): share of long/short calls on the same side in every edgeBand() case
+  //     (peak +/-30%, a year later, odds +/-10 pts).
+  //  4. Forecast skill vs the market (25%): Brier score of our odds vs the price's on resolved events (data/calibration.json):
+  //     5 = as good as the market, +/-1 per 0.04 of Brier, shrunk toward 5 until 30 events have resolved.
+  //  5. Blind audit (10%): share of a random sample of names an independent re-check found a call-changing error in
+  //     (data/audit.json): 0% = 10, 25% = 5, 50% = 0. Not measured until the first audit.
+  function HEALTH(){var A=rowsAll().filter(active),L=A.filter(function(r){return side(r.call)==='l'||side(r.call)==='s';});
+    var CK=J('consistency-data')||{},rows=CK.rows||[],flag={},hi=0;rows.forEach(function(o){if(o.severity==='high')hi++;if(o.severity==='high'||o.severity==='med')flag[o.t]=1;});
+    var P=[],cl=function(v){return Math.max(0,Math.min(10,v));};
+    var now=asofNow(),age=null;if(now){var d0=new Date(now+'T00:00:00Z'),d1=new Date(),bd=0;for(var d=new Date(d0);d<d1;d.setUTCDate(d.getUTCDate()+1)){var w=d.getUTCDay();if(w&&w<6)bd++;}age=Math.max(0,bd-1);}
+    var sD=cl((age==null?5:age<=1?10:age<=3?8:age<=7?5:2)-2*hi);
+    P.push({k:'data',label:'Data current',w:.15,s:sD,why:'prices as of '+(now||'?')+(age!=null?' ('+age+' trading day'+(age===1?'':'s')+' old)':'')+'; '+hi+' high-severity issue'+(hi===1?'':'s')});
+    var ok=L.filter(function(r){return r.peak_basis&&!flag[r.ticker];}).length;
+    P.push({k:'inputs',label:'Inputs on our calls',w:.30,s:cl(10*ok/Math.max(1,L.length)),why:ok+' of '+L.length+' longs/shorts have a written peak basis and no open flag'});
+    var rb=0,nb=0;L.forEach(function(r){var eb=null;try{eb=window.edgeBand?edgeBand(r):null;}catch(e){}if(!eb||!eb.n)return;nb++;if((side(r.call)==='l'?eb.up:eb.dn)===eb.n)rb++;});
+    P.push({k:'robust',label:'Calls survive our error band',w:.20,s:cl(10*rb/Math.max(1,nb)),why:rb+' of '+nb+' calls hold in every case (peak ±30%, a year later, odds ±10 pts)'});
+    var C=J('calibration-data')||{};if(typeof C.brier_ours==='number'&&typeof C.brier_market==='number'){var raw=cl(5+25*(C.brier_market-C.brier_ours)),n=C.n||0,sh=Math.min(1,n/30);
+      P.push({k:'skill',label:'Forecast skill vs the market',w:.25,s:5+(raw-5)*sh,why:'our Brier '+C.brier_ours.toFixed(2)+' vs the price’s '+C.brier_market.toFixed(2)+' (lower is better) on '+n+' resolved events'+(n<30?'; small sample, so held near 5':'')});}
+    var AU=J('audit-data');if(AU&&AU.n){var er=AU.errors/AU.n;P.push({k:'audit',label:'Blind audit',w:.10,s:cl(10-20*er),why:AU.errors+' of '+AU.n+' sampled names had a call-changing error ('+AU.asof+')'});}
+    else P.push({k:'audit',label:'Blind audit',w:.10,s:null,why:'not measured yet'});
+    var M=P.filter(function(x){return x.s!=null;}),W=M.reduce(function(a,x){return a+x.w;},0),score=M.reduce(function(a,x){return a+x.w*x.s;},0)/W;
+    var weak=M.slice().sort(function(a,c){return a.s-c.s;})[0];
+    return {score:Math.round(score*10)/10,provisional:M.length<P.length,parts:P.map(function(x){return {k:x.k,label:x.label,w:x.w,s:x.s==null?null:Math.round(x.s*10)/10,why:x.why};}),weak:weak?weak.k:null};}
+  window.HEALTH=HEALTH;
+  function hBand(v){return v>=8?['Reliable','pos']:v>=6?['Usable, check each name','mid']:v>=4?['Screening only','warn']:['Do not rely on it','neg'];}
   function asofNow(){var A=J('asof-baked')||{};return (A.snapshot&&A.snapshot.asof)||'';}
   // "since last": against the previous stored snapshot (or the latest one if the weekly run hasn't stored today's yet)
   function base(){var SL=J('snapshot-latest');if(!SL||!SL.asof)return null;var now=asofNow();
-    if(now&&SL.asof<now)return {asof:SL.asof,calls:SL.calls,cap:SL.cap,n:SL.n,per:SL.per,W:SL.W,mv:SL.mv||null};return SL.prev||null;}
+    if(now&&SL.asof<now)return {asof:SL.asof,calls:SL.calls,cap:SL.cap,n:SL.n,per:SL.per,W:SL.W,mv:SL.mv||null,health:SL.health||null};return SL.prev||null;}
   var CS={data:'New data or FDA action',inputs:'Our inputs re-judged',price:'Price moves re-priced the odds',cal:'Model recalibration',rank:'Small moves across a threshold'};
   window.SNAP_CAUSES=CS;
   function short(c){return {'STRONG BUY':'s.buy','STRONG SHORT':'s.short'}[c]||String(c||'').toLowerCase();}
@@ -138,6 +178,11 @@ function erOf(t){var D=rowsAll();for(var i=0;i<D.length;i++)if(D[i].ticker===t){
       +(F.other.n?'<li><b>Other '+W+'</b> <span class="n">'+F.other.n+'</span> <span class="lab">('+E(F.other.kinds.map(function(x){return x[0].toLowerCase()+' '+x[1];}).join('; '))+')</span>'+areaLines(F.other.groups)+'</li>':'')+'</ol>';}
   function html(){var s=SNAP(),d=DIFF(s,base()),n=s.n,c=s.cap,k=s.book,now=asofNow(),BKS={};s.longs.concat(s.shorts).forEach(function(x){if(x.book)BKS[x.t]=1;});
     var h='<div class="sc'+(upOn()?' up':'')+'" role="dialog" aria-label="Dashboard snapshot"><div class="hd"><div><b>Snapshot</b> <span>as of '+E(now)+'<span class="tag"> · same lines every time</span></span></div><label class="tg"><input type="checkbox" data-snapup'+(upOn()?' checked':'')+'> Show upside</label><button class="x" data-snapx aria-label="Close">✕</button></div><ul>';
+    var HH=null;try{HH=HEALTH();}catch(e){}
+    if(HH){var bd=hBand(HH.score),pb=base(),ph=pb&&pb.health&&typeof pb.health.score==='number'?pb.health.score:null,dl=ph!=null?Math.round((HH.score-ph)*10)/10:null;
+      h+='<li class="hl" style="border-top:0"><i>Dashboard health</i><div class="hrow"><span class="hs '+bd[1]+'">'+HH.score.toFixed(1)+'</span><span class="hof">/10</span><span class="hb '+bd[1]+'">'+bd[0]+'</span>'
+        +(dl!=null?'<span class="lab">'+(dl>0?'▲ ':dl<0?'▼ ':'')+(dl===0?'unchanged':Math.abs(dl).toFixed(1))+' since '+E(pb.asof)+'</span>':'')+(HH.provisional?'<span class="lab">provisional</span>':'')+'</div>'
+        +'<details><summary>What it is made of · weakest: '+E((HH.parts.filter(function(x){return x.k===HH.weak;})[0]||{}).label||'')+'</summary><table class="ht">'+HH.parts.map(function(x){var b2=x.s==null?['','dim']:hBand(x.s);return '<tr'+(x.k===HH.weak?' class="wk"':'')+'><td>'+E(x.label)+' <span class="lab">'+Math.round(x.w*100)+'%</span></td><td class="r"><b class="'+b2[1]+'">'+(x.s==null?'–':x.s.toFixed(1))+'</b></td><td class="why">'+E(x.why)+'</td></tr>';}).join('')+'</table></details></li>';}
     h+='<li><i>Calls</i><span class="n pos">'+n.long+'</span> longs ('+n.strong_buy+' strong buy) · <span class="n neg">'+n.short+'</span> shorts ('+n.strong_short+' strong short) · <span class="n">'+n.other+'</span> watch/hold/avoid = <span class="n">'+n.total+'</span> covered · Top-20 book <span class="n">'+k.long+'</span> L / <span class="n">'+k.short+'</span> S</li>';
     h+='<li><i>Market cap</i>universe <span class="n">'+B(c.total)+'</span> · longs <span class="n">'+B(c.long)+'</span> · shorts <span class="n">'+B(c.short)+'</span> · median <span class="n">'+B(c.median)+'</span></li>';
     h+='<li><i>Where we are long</i>'+flv(s.flav.long,'l','longs')+'</li>';
@@ -159,6 +204,8 @@ function erOf(t){var D=rowsAll();for(var i=0;i<D.length;i++)if(D[i].ticker===t){
       if(document.body.classList.contains('ph-on')&&window.phoneView&&window.phoneView.open){window.phoneView.open(tk);return;}
       var D=rowsAll(),i=-1;for(var j=0;j<D.length;j++)if(D[j].ticker===tk){i=j;break;}if(i>=0&&window.openDrawer)openDrawer(i);});}
   window.openSnapshot=open;
+  // the health score on the desktop Snapshot button (title bar), once the page's calls are in
+  setTimeout(function(){try{var b=document.getElementById('n5snapBtn'),H=HEALTH();if(b&&H){b.textContent='Snapshot · '+H.score.toFixed(1);b.title='Dashboard health '+H.score.toFixed(1)+'/10 ('+hBand(H.score)[0]+'). '+b.title;}}catch(e){}},2500);
   document.addEventListener('click',function(e){if(e.target.closest('#n5snapBtn,[data-snapopen]')){e.preventDefault();open();}});
   document.addEventListener('keydown',function(e){var tg=(e.target&&e.target.tagName)||'';if(/INPUT|TEXTAREA|SELECT/.test(tg)||e.metaKey||e.ctrlKey||e.altKey)return;
     if(e.key==='s'||e.key==='S'){if(document.getElementById('snapOv'))close();else open();}else if(e.key==='Escape')close();});
