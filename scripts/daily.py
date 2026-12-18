@@ -64,9 +64,11 @@ def line(x):
     if x.get("move") is not None: s += f" ({p0(x['move'])} vs XBI)"
     if x.get("url"): s += f" [filing]({x['url']})"
     return s
-t1 = [x for x in rows if x["tier"] == 1]; t1.sort(key=lambda x: (not side_ok(x), x["prio"]))
+t1 = [x for x in rows if x["tier"] == 1 and not x.get("reflected")]; t1.sort(key=lambda x: (not side_ok(x), x["prio"]))
+t1r = [x for x in rows if x["tier"] == 1 and x.get("reflected")]  # Dec 18 2026: already in our inputs (reviewed on/after the filing)
 L += [f"**Needs attention ({len(t1)}):**" if t1 else "**Needs attention:** nothing new that changes inputs.", *[line(x) for x in t1[:15]]]
 if len(t1) > 15: L.append(f"- … and {len(t1) - 15} more on watch names (data/daily-triage.json)")
+if t1r: L.append("- Already in our inputs: " + ", ".join(sorted({x["t"] for x in t1r})))
 L.append("")
 t2 = [x for x in rows if x["tier"] == 2]
 if t2: L += [f"**Worth a look ({len(t2)}, top 10):**", *[line(x) for x in t2[:10]], ""]

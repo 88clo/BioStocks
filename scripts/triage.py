@@ -166,6 +166,9 @@ for n, r in enumerate(D):
             continue
         rows.append(dict(base, tier=2, kind="price shock", d=d, h=f"{m * 100:+.0f}% vs XBI in one day, no company filing", lead="", url="", move=round(m, 4), new=True))
     if n % 50 == 0: print("  ", n, t, len(rows), flush=True)
+for x in rows:
+    rr = next((max(str(r.get("inputs_reviewed") or ""), str(r.get("last_verified") or ""), str((r.get("inputs") or {}).get("date") or "")) for r in D if r["ticker"] == x["t"]), "")
+    x["reflected"] = bool(x.get("d") and rr and rr >= x["d"] and x["kind"] != "price shock")
 rows.sort(key=lambda x: (x["tier"], x["prio"], x.get("d") or "", x["t"]), reverse=False)
 rows.sort(key=lambda x: (x["tier"], x["prio"], -(int((x.get("d") or "0").replace("-", "")))))
 cnt = {k: sum(1 for x in rows if x["tier"] == k) for k in (1, 2, 3)}

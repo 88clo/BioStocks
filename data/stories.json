@@ -1051,6 +1051,14 @@
    "hook": "HS failed; only an SSc option is left",
    "proof": "Cash $188M vs a $109M cap",
    "risk": "SSc Ph2 in 1H 2027 fails too"
+  },
+  "CUVL": {
+   "hook": "Profitable EPP drug priced at about cash",
+   "proof": "Only approved EPP therapy; ~$60-90M sales",
+   "risk": "Disc's bitopertin wins EPP approval",
+   "src": [
+    "https://www.sec.gov/Archives/edgar/data/1290877/000149315226056944/"
+   ]
   }
  }
 }
