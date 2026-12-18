@@ -23,6 +23,8 @@ D_before = {r["ticker"]: r.get("call") for r in json.load(open(root / "data/data
 B_before = json.load(open(root / "data/book-marks.json")) if (root / "data/book-marks.json").exists() else {}
 if "--digest" not in sys.argv:
     run("scripts/moves_since.py"); run("scripts/scan_8k.py"); run("scripts/k8_headlines.py"); run("scripts/latest_filings.py")
+    run("scripts/partners_watch.py")  # Dec 18 2026: 8-Ks that may change a lead's partner terms (data/partners.json)
+    run("scripts/fetch_nols.py", t=3600)  # Dec 18 2026: tax losses + Sec. 382; cached per 10-K, so only new annual reports are downloaded
     run("scripts/fetch_prices.py", t=3600); run("scripts/refresh_apply.py"); set_asof(); run("scripts/rebuild_priceq.py")
     run("scripts/fetch_targets.py", t=1200)  # analyst consensus targets (stockanalysis.com), Nov 27 2026
     run("scripts/fetch_shortint.py", t=1200)  # short interest (stockanalysis.com), Nov 27 2026
@@ -71,6 +73,8 @@ ST = json.load(open(root / "data/stale-flags.json")).get("flags", {}) if (root /
 # Top-20 book, but its call, score and card still show the old thesis until someone updates the inputs and sets inputs_reviewed.
 L[2:2] = ["**Inputs to review first (held out of the book until updated):** " + ("; ".join(f"{t} " + ", ".join(f"{x['date']} {x['what']}" for x in v) + f" ({v[0]['headline'][:70]})" for t, v in ST.items()) if ST else "none"), ""]
 # Dec 17 2026: data consistency (scripts/consistency_check.py): issues where stored inputs disagree with each other
+PF = json.load(open(root / "data/partner-flags.json")).get("flags", []) if (root / "data/partner-flags.json").exists() else []
+if PF: L[4:4] = ["**Partner terms to re-read:** " + "; ".join(f"{f['t']} {f['date']} ({f['why']}): {f['headline'][:70]}" for f in PF[:10]), ""]
 CS = json.load(open(root / "data/consistency.json")) if (root / "data/consistency.json").exists() else {}
 if CS.get("summary"):
     sm = CS["summary"]; hi = [o for o in CS.get("rows", []) if o["severity"] == "high"]

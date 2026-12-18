@@ -14,7 +14,7 @@
  },
  "tax": {
   "value": 0.21,
-  "why": "US federal rate; losses carried forward as NOLs (only losses inside the model; existing NOL balances are not in our data, which understates value slightly)."
+  "why": "US federal rate. Existing NOLs come from data/nol.json (federal NOLs stated in the 10-K, else XBRL, else 70% of the accumulated deficit as a flagged estimate); losses the model itself generates are carried forward too."
  },
  "years_to_approval": {
   "Filed": 1,
@@ -121,7 +121,7 @@
  },
  "peak_is_net": "Peak sales are net revenue (patients x net price), so no gross-to-net is applied in the DCF. The category gtn values are kept only as context for the price inputs.",
  "partner_terms": {
-  "about": "Judged partner economics where we know the terms well; everything else is either modeled as 100% owned or flagged by partnerFlag() when our notes mention a partner/royalty.",
+  "about": "Fallback judged partner economics; data/partners.json (terms from filings) takes precedence.",
   "LEGN": {
    "econ_share": 0.5,
    "why": "Carvykti: Legend and J&J split profits and costs 50/50 worldwide outside Greater China (70/30 in Greater China); the US/EU majority dominates, so 50%."
@@ -130,5 +130,9 @@
  "pre_success_financing_cost": {
   "value": 0.15,
   "why": "Cash the company needs before the outcome (risk-weighted remaining development + overhead, beyond net cash) is raised by selling stock below value: a ~10-15% discount plus 5-7% fees, on the amount raised. Charged in every outcome."
+ },
+ "nol_382_haircut": {
+  "value": 0.5,
+  "why": "When a 10-K says a Sec. 382 ownership change has occurred, pre-change NOLs can only be used up to an annual limit (equity value at the change x the long-term tax-exempt rate, ~3-4%), so for a cash-burning biotech much of the balance is used late or expires. With no disclosed limit we count half; a disclosed limit caps yearly use instead, and no haircut applies when the filing says the NOLs that will expire unused were already removed."
  }
 }
