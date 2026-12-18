@@ -50,6 +50,21 @@
   "BHC|wholeco": "Bausch Health is a $11B-revenue, ~$20B-debt pharma group in the universe only for the DURECT asset; the whole company is not modelled and the call stays Watch (Dec 18 2026)",
   "NBIX|wholeco": "The marketed CRENESSITY program is growth beyond today's sales by design (val_note); today's sales are the lead's run-rate (Dec 18 2026)",
   "KRYS|peak": "VYJUVEK is a topical, redosable gene therapy (weekly), not one-time; patients are treated chronically (Dec 18 2026)",
-  "SRRK|text_cash": "'+$205M cash' is the PRV sale proceeds, not total cash (Dec 18 2026)"
+  "SRRK|text_cash": "'+$205M cash' is the PRV sale proceeds, not total cash (Dec 18 2026)",
+  "SNDX|balance|debt": "Debt $594M = royalty interest financing $344.1M + convertible notes $244.2M (10-Q Sep 30 2026); SEC tag check sees only part (Dec 18 2026)",
+  "BCRX|balance|debt": "Debt $817M = royalty financing $43.7M + $377.9M + secured term loan $395.6M (10-Q Sep 30 2026); royalty liability untagged (Dec 18 2026)",
+  "ZBIO|balance|debt": "Debt $398.5M = royalty obligation $99.2M + term loan $76.1M + convertible notes $223.2M (10-Q Sep 30 2026) (Dec 18 2026)",
+  "ALNY|balance|debt": "Debt $2,748M = convertible debt $361.5M + $651.1M + liabilities for sale of future royalties $272.0M + $1,462.8M (10-Q Sep 30 2026) (Dec 18 2026)",
+  "MIST|balance|debt": "Debt $143M = senior secured convertible notes $60.2M + royalty financing obligation $82.8M (10-Q Sep 30 2026) (Dec 18 2026)",
+  "ARWR|balance|debt": "Debt $1,278M = credit facility $40M + $155.4M + royalty liability $400.4M + convertible notes $683.5M (10-K Sep 30 2026) (Dec 18 2026)",
+  "RIGL|balance|debt": "Debt $7.2M matches the 10-Q; the SEC-tag figure double counts LoansPayable and LoansPayableCurrent (Dec 18 2026)",
+  "GYRE|balance|cash": "Cash $98.8M = cash $41.6M + short-term bank deposits $15.8M + short-term investment $12.6M + long-term certificates of deposit $28.8M (10-Q Sep 30 2026); deposits are untagged (Dec 18 2026)",
+  "PLX|balance|cash": "Cash $48.5M = cash $22.0M + short-term bank deposits $26.5M (10-Q Sep 30 2026); deposits are untagged (Dec 18 2026)",
+  "RAPP|balance|cash": "Cash $815M is pro forma: Sep 30 $395M + Oct 2026 equity (~$230M incl. 424B5) + $30M PIPE + $172.5M 2.25% convertible notes, which are in debt (8-K Oct 2026) (Dec 18 2026)",
+  "STTK|balance|inputs": "Fully diluted 183M = 101.8M basic + remaining pre-funded warrants + in-the-money common warrants from the 2025 private placement (up to 37.4M pre-funded, 52.6M common at ~$0.87; 10-Q Sep 30 2026) (Dec 18 2026)",
+  "RCUS|wholeco": "Revenue is Gilead collaboration and licence revenue (cost sharing, milestones), not a product business to value (Dec 18 2026)",
+  "HCM|peak": "China-only launch at NRDL reimbursement prices (~$8K a year); the orphan price range assumes US pricing (Dec 18 2026)",
+  "INVA|balance|cash": "Cash $581.4M matches the 10-Q; the SEC-tag figure adds $404.8M of equity/long-term investments (strategic stakes), which are not cash. Those stakes and $122M of equity-method investments are NOT valued in the model (conservative) (Dec 18 2026)",
+  "INVA|peak": "Portfolio of hospital anti-infectives priced per course (Giapreza, Xacduro, Xerava, Zevtera): no single net price per patient-year (Dec 18 2026)"
  }
 }

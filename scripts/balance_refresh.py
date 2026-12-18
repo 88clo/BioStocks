@@ -172,7 +172,7 @@ def debt_at(F, E):
 def cover_shares(F):
     rows = F.get("dei:EntityCommonStockSharesOutstanding", [])
     if not rows: return None, None
-    last = max(r[0] for r in rows); v = sum(r[1] for r in rows if r[0] == last and r[2] == max(x[2] for x in rows if x[0] == last))
+    last = max(r[0] for r in rows); v = sum({r[1] for r in rows if r[0] == last and r[2] == max(x[2] for x in rows if x[0] == last)})   # set: a 10-Q filed twice (AVXL) repeats the same count; share classes differ in value
     return v, last
 
 
@@ -291,6 +291,9 @@ def main():
         if basic:
             for s in spl: basic = basic / s["ratio"]
             basic += sh_after_cover
+            # ADS listings (Dec 18 2026): the SEC cover counts ordinary shares; our count and the price are per ADS. r['ads_ratio'] =
+            # ordinary shares per ADS (GPCR 3), so the two compare like for like. Names matching the plc/Ltd pattern are handled in the check.
+            if (r.get('ads_ratio') or 0) > 1: basic = basic / r['ads_ratio']
         R = {"E": E, "cash_E": cash, "cash_src": csrc, "offerings": [{k: o.get(k) for k in ("filed", "shares", "net", "gross", "url")} for o in offs],
              "cash": (cash or 0) + net_after_E if cash is not None else None, "debt": debt, "debt_base": base, "royalty_liab": roy,
              "debt_src": dsrc, "royalty_src": rsrc, "cover_shares": sh, "cover_date": shd, "splits": spl, "basic_shares": basic, "cik": cik}
@@ -335,7 +338,10 @@ def main():
         old = r.get("debt") or 0
         if E >= old_bs and debt is not None and abs(debt - old) > max(0.1 * max(old, debt), 5e6):
             why = f"SEC {E}: debt ${base/1e6:.0f}M ({', '.join(dsrc) or 'none tagged'})" + (f" + royalty-financing liability ${roy/1e6:.0f}M ({', '.join(rsrc)})" if roy else "")
-            if debt > old and (roy > 0 or old == 0 or debt <= 2 * old):
+            # a hand-checked debt figure (debt_note, reviewed after this balance sheet) wins: e.g. IAM's notes converted at its IPO
+            hand = bool(r.get("debt_note")) and str(r.get("inputs_reviewed") or "") > E
+            if hand: pass
+            elif debt > old and (roy > 0 or old == 0 or debt <= 2 * old):
                 changes.append({"t": t, "field": "debt", "old": old, "new": debt, "why": why, "src": f"companyfacts CIK {cik}"})
                 if not DRY: r["debt"] = debt
             elif debt > 0:   # nothing tagged at all says nothing (custom tags); a tagged figure that disagrees is worth a look
