@@ -171,14 +171,14 @@
   },
   "INVA": {
    "call": "WATCH",
-   "peak": 500000000.0,
+   "peak": 350000000.0,
    "net_price": null,
    "pool": 25000,
    "category": "orphan",
    "rules": [
     "no_price"
    ],
-   "detail": "peak $500M with no net price"
+   "detail": "peak $350M with no net price"
   },
   "PYPD": {
    "call": "WATCH",

@@ -1,19 +1,17 @@
 {
 "built": "2026-12-18",
 "summary": {
-"issues": 181,
-"waived": 45,
+"issues": 147,
+"waived": 60,
 "high": 0,
-"names": 132,
+"names": 111,
 "by_check": {
-"balance": 104,
-"launch_odds": 27,
-"peak": 26,
+"balance": 79,
+"launch_odds": 25,
+"peak": 24,
 "peak_build": 11,
-"text_cap": 3,
-"text_cash": 4,
-"text_peak": 3,
-"wholeco": 3
+"text_cash": 6,
+"wholeco": 2
 }
 },
 "rows": [
@@ -56,15 +54,6 @@
 ]
 },
 {
-"t": "GERN",
-"check": "launch_odds",
-"severity": "med",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $240M vs peak $450M",
-"fields": [
-"pos_comm"
-]
-},
-{
 "t": "AAPG",
 "check": "launch_odds",
 "severity": "low",
@@ -89,15 +78,6 @@
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $356M vs peak $800M",
 "fields": [
 "pos_comm"
-]
-},
-{
-"t": "CORT",
-"check": "text_peak",
-"severity": "med",
-"detail": "val_note says '$3B peak'; live peak $1,200M",
-"fields": [
-"val_note"
 ]
 },
 {
@@ -188,6 +168,15 @@
 ]
 },
 {
+"t": "KOD",
+"check": "text_cash",
+"severity": "low",
+"detail": "val_risk says 'Cash of $125.9M'; live cash $572M",
+"fields": [
+"val_risk"
+]
+},
+{
 "t": "IRD",
 "check": "peak_build",
 "severity": "low",
@@ -244,24 +233,6 @@
 ]
 },
 {
-"t": "ATYR",
-"check": "text_cap",
-"severity": "med",
-"detail": "pitch says '$353M cap'; live cap $9M",
-"fields": [
-"pitch"
-]
-},
-{
-"t": "CABA",
-"check": "text_cap",
-"severity": "med",
-"detail": "pitch says '$46M cap'; live cap $76M",
-"fields": [
-"pitch"
-]
-},
-{
 "t": "ADMA",
 "check": "launch_odds",
 "severity": "low",
@@ -306,15 +277,6 @@
 "treated",
 "net_price",
 "peak_sales"
-]
-},
-{
-"t": "INVA",
-"check": "launch_odds",
-"severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $198M vs peak $500M",
-"fields": [
-"pos_comm"
 ]
 },
 {
@@ -386,24 +348,6 @@
 },
 {
 "t": "RZLT",
-"check": "text_peak",
-"severity": "med",
-"detail": "val_note says 'Peak $150M'; live peak $300M",
-"fields": [
-"val_note"
-]
-},
-{
-"t": "RZLT",
-"check": "text_peak",
-"severity": "med",
-"detail": "th_miss says '$150M peak'; live peak $300M",
-"fields": [
-"th_miss"
-]
-},
-{
-"t": "RZLT",
 "check": "peak_build",
 "severity": "low",
 "detail": "600 x $300,000 = $180M vs peak $300M",
@@ -414,21 +358,21 @@
 ]
 },
 {
-"t": "GUTS",
-"check": "text_cap",
-"severity": "med",
-"detail": "pitch says '$107M cap'; live cap $9M",
-"fields": [
-"pitch"
-]
-},
-{
 "t": "SRRK",
 "check": "launch_odds",
 "severity": "low",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $2M vs peak $1200M",
 "fields": [
 "pos_comm"
+]
+},
+{
+"t": "HRMY",
+"check": "text_cash",
+"severity": "low",
+"detail": "pitch says '$470M cash'; live cash $1,052M",
+"fields": [
+"pitch"
 ]
 },
 {
@@ -593,17 +537,6 @@
 ]
 },
 {
-"t": "HCM",
-"check": "peak",
-"severity": "med",
-"detail": "net price $8,000 outside the orphan range $10,000-$3,000,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
 "t": "PRME",
 "check": "peak",
 "severity": "low",
@@ -619,17 +552,6 @@
 "check": "peak",
 "severity": "low",
 "detail": "3K one-time treatments a year from a 15K pool (~5 yrs to use it up)",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "INVA",
-"check": "peak",
-"severity": "low",
-"detail": "peak $500M with no net price",
 "fields": [
 "peak_sales",
 "treated",
@@ -785,39 +707,12 @@
 ]
 },
 {
-"t": "SNDX",
-"check": "balance",
-"severity": "med",
-"detail": "debt: our debt $594M vs SEC-tagged $350M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
 "t": "SLS",
 "check": "balance",
 "severity": "low",
 "detail": "cash: our cash $276M vs SEC $135M at 2026-09-30; our inputs may include a pro forma raise",
 "fields": [
 "cash"
-]
-},
-{
-"t": "KURA",
-"check": "balance",
-"severity": "med",
-"detail": "debt: our debt $55M vs SEC-tagged $10M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "RIGL",
-"check": "balance",
-"severity": "med",
-"detail": "debt: our debt $7M vs SEC-tagged $14M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
 ]
 },
 {
@@ -938,24 +833,6 @@
 ]
 },
 {
-"t": "VSTM",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $173M vs SEC $173M at 2026-09-30 + $235M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "VSTM",
-"check": "balance",
-"severity": "med",
-"detail": "debt: our debt $76M vs SEC-tagged $6M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
 "t": "MGNX",
 "check": "balance",
 "severity": "low",
@@ -1034,15 +911,6 @@
 "detail": "cash: our cash $297M vs SEC $42M at 2026-09-30; our inputs may include a pro forma raise",
 "fields": [
 "cash"
-]
-},
-{
-"t": "MIST",
-"check": "balance",
-"severity": "med",
-"detail": "debt: our debt $143M vs SEC-tagged $60M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
 ]
 },
 {
@@ -1127,15 +995,6 @@
 ]
 },
 {
-"t": "KOD",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $158M vs SEC $89M at 2026-09-30 + $414M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "SRZN",
 "check": "balance",
 "severity": "low",
@@ -1172,30 +1031,12 @@
 ]
 },
 {
-"t": "BCRX",
-"check": "balance",
-"severity": "med",
-"detail": "debt: our debt $817M vs SEC-tagged $396M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
 "t": "CLDX",
 "check": "balance",
 "severity": "low",
 "detail": "cash: our cash $886M vs SEC $650M at 2026-09-30; our inputs may include a pro forma raise",
 "fields": [
 "cash"
-]
-},
-{
-"t": "STTK",
-"check": "balance",
-"severity": "med",
-"detail": "shares: our fully-diluted count 183.3M is 1.8x the SEC basic count 101.8M (2026-11-02); possible unapplied split or stale count",
-"fields": [
-"inputs"
 ]
 },
 {
@@ -1289,24 +1130,6 @@
 ]
 },
 {
-"t": "ZBIO",
-"check": "balance",
-"severity": "med",
-"detail": "debt: our debt $398M vs SEC-tagged $223M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "INVA",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $581M vs SEC $986M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "ARMP",
 "check": "balance",
 "severity": "low",
@@ -1343,39 +1166,12 @@
 ]
 },
 {
-"t": "GYRE",
-"check": "balance",
-"severity": "med",
-"detail": "cash: our cash $99M vs SEC $59M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "PLX",
-"check": "balance",
-"severity": "med",
-"detail": "cash: our cash $48M vs SEC $22M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "IONS",
 "check": "balance",
 "severity": "low",
 "detail": "cash: our cash $1884M vs SEC $2445M at 2026-09-30; our inputs may include a pro forma raise",
 "fields": [
 "cash"
-]
-},
-{
-"t": "ARWR",
-"check": "balance",
-"severity": "med",
-"detail": "debt: our debt $1278M vs SEC-tagged $683M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
 ]
 },
 {
@@ -1394,15 +1190,6 @@
 "detail": "cash: our cash $683M vs SEC $683M at 2026-09-30 + $422M from offerings after it; our inputs may include a pro forma raise",
 "fields": [
 "cash"
-]
-},
-{
-"t": "GPCR",
-"check": "balance",
-"severity": "med",
-"detail": "shares: SEC basic count 214.8M is 2.9x our 73.1M (2026-10-31); ADS ratio or a large issuance - check",
-"fields": [
-"inputs"
 ]
 },
 {
@@ -1451,28 +1238,10 @@
 ]
 },
 {
-"t": "RAPP",
-"check": "balance",
-"severity": "med",
-"detail": "cash: our cash $815M vs SEC $395M at 2026-09-30 + $145M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "PRAX",
 "check": "balance",
 "severity": "low",
 "detail": "cash: our cash $1286M vs SEC $2224M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "HRMY",
-"check": "balance",
-"severity": "med",
-"detail": "cash: our cash $467M vs SEC $1052M at 2026-09-30; our inputs may include a pro forma raise",
 "fields": [
 "cash"
 ]
@@ -1484,15 +1253,6 @@
 "detail": "debt: our debt $188M vs SEC-tagged $120M at 2026-09-30; check the 10-Q",
 "fields": [
 "debt"
-]
-},
-{
-"t": "AVXL",
-"check": "balance",
-"severity": "med",
-"detail": "shares: SEC basic count 185.4M is 2.0x our 92.7M (2026-08-28); ADS ratio or a large issuance - check",
-"fields": [
-"inputs"
 ]
 },
 {
@@ -1559,42 +1319,6 @@
 ]
 },
 {
-"t": "ALNY",
-"check": "balance",
-"severity": "med",
-"detail": "debt: our debt $2748M vs SEC-tagged $1013M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "IAM",
-"check": "balance",
-"severity": "med",
-"detail": "shares: SEC basic count 48.9M is 2.1x our 23.6M (2026-11-16); ADS ratio or a large issuance - check",
-"fields": [
-"inputs"
-]
-},
-{
-"t": "IAM",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $208M vs SEC $252M at 2026-09-30 + $135M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "IAM",
-"check": "balance",
-"severity": "med",
-"detail": "debt: our debt $5M vs SEC-tagged $77M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
 "t": "ASPE",
 "check": "balance",
 "severity": "low",
@@ -1658,48 +1382,12 @@
 ]
 },
 {
-"t": "GPCR",
-"check": "balance",
-"severity": "med",
-"detail": "market cap $1,524M vs price x SEC shares $4,476M",
-"fields": [
-"mc"
-]
-},
-{
-"t": "AVXL",
-"check": "balance",
-"severity": "med",
-"detail": "market cap $49M vs price x SEC shares $98M",
-"fields": [
-"mc"
-]
-},
-{
 "t": "YARW",
 "check": "balance",
 "severity": "low",
 "detail": "market cap $503M vs price x SEC shares $218M",
 "fields": [
 "mc"
-]
-},
-{
-"t": "IAM",
-"check": "balance",
-"severity": "med",
-"detail": "market cap $445M vs price x SEC shares $921M",
-"fields": [
-"mc"
-]
-},
-{
-"t": "RCUS",
-"check": "wholeco",
-"severity": "med",
-"detail": "$100M trailing revenue vs $0M valued: a base business, royalty or product may be missing",
-"fields": [
-"programs"
 ]
 },
 {
