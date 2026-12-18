@@ -36,6 +36,7 @@ if "--digest" not in sys.argv:
     run("scripts/thesis_watch.py"); run("scripts/snapshot_expect.py"); run("scripts/postmortem.py"); run("scripts/calibrate.py")
     run("scripts/backtest_calls.py"); run("scripts/backtest_model.py"); run("scripts/explain_moves.py", t=3600); run("scripts/explain_recent.py", t=1800)  # Today › what moved: why, signal vs noise (Dec 15 2026)
     run("scripts/build.py")
+    run("scripts/snapshot.py")  # Dec 17 2026: the at-a-glance snapshot (calls, caps, names) and what changed since the last one
 # ---- digest
 D = {r["ticker"]: r for r in json.load(open(root / "data/data.json"))}
 MK = json.load(open(root / "data/book-marks.json")); last = MK["marks"][-1] if MK.get("marks") else {}
@@ -79,5 +80,12 @@ if CS.get("summary"):
 PCK = json.load(open(root / "data/price-check.json")).get("rows", []) if (root / "data/price-check.json").exists() else []
 pf = [o for o in PCK if o.get("flag")]
 if pf: L += ["**Price-data flags:** " + "; ".join(f"{o['t']}: {o['flag'][:70]}" for o in pf[:10]), ""]
+# Dec 17 2026: the snapshot's three bullets (+ since last) go at the very top: an invariant check of the dashboard week to week
+try:
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location("snapshot", root / "scripts/snapshot.py"); _sm = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sm)
+    _SL = json.load(open(root / "data/snapshot-latest.json"))
+    L[2:2] = ["**Snapshot (" + _SL["asof"] + "):**"] + _sm.bullets(_SL, _SL.get("diff")) + [""]
+except Exception as _e: print("snapshot bullets skipped:", _e)
 (root / "data/weekly-digest.md").write_text("\n".join(L))
 print("\n".join(L))

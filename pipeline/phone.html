@@ -261,6 +261,7 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
   function row(x){var b=window.BRF,c=b&&b.cb?b.cb(x.r.call):esc(x.r.call||'');
     return '<button class="ph-r" data-t="'+esc(x.t)+'"><span class="ph-t"><b>'+esc(x.t)+'</b>'+(x.held?' <span class="dim" style="font-size:11px">●</span>':'')+'<small>'+esc(x.nm)+'</small></span><span>'+c+'</span><span class="cap">'+mcap(x.mc)+'</span><span '+heat(x.r3)+'>'+pct(x.r3)+'</span><span '+heat(x.er,!x.sd)+'>'+pct(x.er)+'</span><span class="d">'+(x.ev?(x.dd!=null&&x.dd>=0&&x.dd<=30?'<b style="color:var(--text)">'+fd(x.ev.d)+'</b>':x.ev.d&&x.dd!=null&&x.dd>=0?fd(x.ev.d):esc(String(x.ev.lab||'').replace(/^([A-Z][a-z]{2}) '\d\d$/,'$1').replace(/^(early|mid|late)[- ](\d\d)$/i,'$1'))):'')+'</span></button>';}
   function strip(){var MK=J('bookmarks-data')||{},L=(MK.marks||[]).slice(-1)[0],out=[];
+    out.push('<button class="ph-s" data-snapopen="1"><i>Snapshot</i><span>longs, shorts, caps and names at a glance</span></button>');
     if(L)out.push('<button class="ph-s" data-go="h"><i>Book</i><span><b class="'+cls(L.ret)+'">'+pct(L.ret,1)+'</b> since '+fd(MK.inception)+' vs XBI '+pct(L.xbi,1)+'</span></button>');
     var C=rows().filter(function(x){return x.dd!=null&&x.dd>=0&&x.dd<=14&&(x.sd||x.held);}).sort(function(a,z){return a.dd-z.dd;}).slice(0,3).map(function(x){var s=null;try{s=scen(x.r);}catch(e){}var od=s&&s.binary?Math.round(s.p*100)+'% vs '+(s.pImp!=null?Math.round(Math.max(0,Math.min(.99,s.pImp))*100)+'%':'—'):'';return '<b data-t="'+esc(x.t)+'">'+esc(x.t)+'</b> '+fd(x.ev.d)+(od?' <span class="dim">'+od+'</span>':'');});
     if(C.length)out.push('<button class="ph-s" data-go="c"><i>Next 2 wks</i><span>'+C.join(' · ')+'</span></button>');
@@ -358,7 +359,7 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
     a.onclick=function(){setPref('1');a.remove();build();};document.body.appendChild(a);}
   function ready(){return window.BRF&&window.BRF.DA&&window.BRF.DA.length&&typeof window.scen==='function'&&window.cluOf;}
   function start(){if(!narrow())return;if(pref()==='0'){addSwitch();return;}var n=0;(function wait(){if(ready()){try{build();}catch(e){console.log('phone view',e);}return;}if(++n<100)setTimeout(wait,150);})();}
-  window.phoneView={on:function(){setPref('1');start();},off:function(){setPref('0');off();}};
+  window.phoneView={on:function(){setPref('1');start();},off:function(){setPref('0');off();},open:function(t){sheet(t);}};
   if(document.readyState==='complete')start();else window.addEventListener('load',start);
 })();
 </script>
