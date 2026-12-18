@@ -1,0 +1,82 @@
+<!-- SNAPSHOT (Dec 17 2026): an invariant at-a-glance check of the dashboard. Three bullets that always have the same shape
+     (calls, market caps, names) plus what changed since the last snapshot. Computed live from the page's calls, the same way
+     scripts/snapshot.py computes the stored weekly snapshots (tests/snapshot_check.py asserts they match). Desktop: "Snapshot"
+     button in the top bar or shortcut S. iPhone: "Snapshot" in the phone view's top strip. -->
+<script type="application/json" id="snapshot-latest">{{DATA:snapshot-latest}}</script>
+<style>
+#snapOv{position:fixed;inset:0;z-index:100050;display:flex;align-items:flex-start;justify-content:center;padding:56px 16px 16px;background:rgba(15,23,42,.35);overflow:auto}
+#snapOv .sc{background:var(--panel,#fff);color:var(--text,#111827);border:1px solid var(--line,#e5e7eb);border-radius:14px;max-width:760px;width:100%;box-shadow:0 18px 48px rgba(0,0,0,.18);padding:18px 20px 16px;font-size:14px;line-height:1.5}
+#snapOv .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+#snapOv .hd b{font-size:17px}#snapOv .hd span{color:var(--dim,#6b7280);font-size:12.5px}
+#snapOv .x{border:1px solid var(--line,#e5e7eb);background:none;border-radius:8px;width:34px;height:34px;font-size:16px;cursor:pointer;color:var(--dim,#6b7280);flex:none}
+#snapOv ul{margin:0;padding:0;list-style:none}#snapOv li{padding:9px 0;border-top:1px solid var(--line,#e5e7eb)}
+#snapOv li>i{display:block;font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim,#6b7280);margin-bottom:2px}
+#snapOv .n{font-variant-numeric:tabular-nums;font-weight:700}
+#snapOv .tks{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 6px}
+#snapOv .tk{border:1px solid var(--line,#e5e7eb);background:none;border-radius:6px;padding:1px 6px;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer;color:inherit}
+#snapOv .tk.l{border-color:rgba(22,163,74,.45)}#snapOv .tk.s{border-color:rgba(220,38,38,.45)}
+#snapOv .tk.st.l{background:rgba(22,163,74,.14)}#snapOv .tk.st.s{background:rgba(220,38,38,.12)}
+#snapOv .tk.bk::after{content:" ●";font-size:9px;vertical-align:1px}
+#snapOv .lab{font-size:12px;color:var(--dim,#6b7280);margin-right:4px}
+#snapOv .pos{color:var(--long,#15803d)}#snapOv .neg{color:var(--short,#dc2626)}
+#snapOv details summary{cursor:pointer;color:var(--dim,#6b7280);font-size:12.5px}
+#snapOv .key{font-size:11.5px;color:var(--dim,#6b7280);margin-top:8px}
+@media (max-width:600px){#snapOv{padding:0;align-items:flex-end}#snapOv .sc{border-radius:16px 16px 0 0;max-height:92vh;overflow:auto;font-size:15px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}#snapOv .tk{font-size:13px;padding:3px 7px}}
+</style>
+<script>
+(function(){
+  var LONG={'STRONG BUY':1,'LONG':1},SHORT={'STRONG SHORT':1,'SHORT':1};
+  function J(id){try{return JSON.parse(document.getElementById(id).textContent);}catch(e){return null;}}
+  function rowsAll(){return (window.BRF&&window.BRF.DA)||(typeof DATA!=='undefined'?DATA:[]);}
+  function active(r){return !!(r&&r.ta)&&!/Acquired/.test(String(r.ta));}
+  function side(c){return LONG[c]?'l':SHORT[c]?'s':'o';}
+  function med(a){a=a.slice().sort(function(x,y){return x-y;});var n=a.length;if(!n)return 0;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2;}
+  // the same numbers scripts/snapshot.py stores (keep the two in step)
+  function SNAP(){var A=rowsAll().filter(active),BK=J('book-data')||{},book={};(BK.positions||[]).forEach(function(p){book[p.t]=p.side||((p.w||0)<0?'s':'l');});
+    var by=function(sd,strong){return A.filter(function(r){return side(r.call)===sd;}).sort(function(a,b){return ((a.call!==strong)-(b.call!==strong))||(a.ticker<b.ticker?-1:a.ticker>b.ticker?1:0);});};
+    var L=by('l','STRONG BUY'),S=by('s','STRONG SHORT'),O=A.filter(function(r){return side(r.call)==='o';});
+    var cnt=function(c){return A.filter(function(r){return r.call===c;}).length;},mc=function(R){return Math.round(R.reduce(function(a,r){return a+(r.mc||0);},0));};
+    var item=function(r){return {t:r.ticker,call:r.call,book:!!book[r.ticker]};},calls={};A.forEach(function(r){calls[r.ticker]=r.call;});
+    var bv=Object.keys(book).map(function(k){return book[k];});
+    return {n:{long:L.length,strong_buy:cnt('STRONG BUY'),short:S.length,strong_short:cnt('STRONG SHORT'),watch:cnt('WATCH'),hold:cnt('HOLD'),avoid:cnt('AVOID'),other:O.length,total:A.length},
+      book:{long:bv.filter(function(v){return v==='l';}).length,short:bv.filter(function(v){return v==='s';}).length},
+      cap:{total:mc(A),long:mc(L),short:mc(S),median:Math.round(med(A.filter(function(r){return r.mc;}).map(function(r){return r.mc;})))},
+      longs:L.map(item),shorts:S.map(item),calls:calls};}
+  window.SNAP=SNAP;
+  function asofNow(){var A=J('asof-baked')||{};return (A.snapshot&&A.snapshot.asof)||'';}
+  // "since last": against the previous stored snapshot (or the latest one if the weekly run hasn't stored today's yet)
+  function base(){var SL=J('snapshot-latest');if(!SL||!SL.asof)return null;var now=asofNow();
+    if(now&&SL.asof<now)return {asof:SL.asof,calls:SL.calls,cap:SL.cap,n:SL.n};return SL.prev||null;}
+  function DIFF(s,b){if(!b)return null;var lb={},sb={};Object.keys(b.calls).forEach(function(t){var sd=side(b.calls[t]);if(sd==='l')lb[t]=1;if(sd==='s')sb[t]=1;});
+    var la={},sa={};s.longs.forEach(function(x){la[x.t]=1;});s.shorts.forEach(function(x){sa[x.t]=1;});
+    var minus=function(a,c){return Object.keys(a).filter(function(t){return !c[t];}).sort();};
+    var flips=Object.keys(s.calls).filter(function(t){return b.calls[t]&&b.calls[t]!==s.calls[t];}).sort().map(function(t){return [t,b.calls[t],s.calls[t]];});
+    return {prev:b.asof,added_long:minus(la,lb),removed_long:minus(lb,la),added_short:minus(sa,sb),removed_short:minus(sb,sa),flips:flips,
+      n_chg:{long:s.n.long-(b.n?b.n.long:0),short:s.n.short-(b.n?b.n.short:0)},cap_chg:b.cap&&b.cap.total?s.cap.total/b.cap.total-1:null};}
+  window.SNAP_DIFF=function(){return DIFF(SNAP(),base());};
+  function B(v){return v>=1e9?'$'+(v/1e9).toFixed(1)+'B':'$'+Math.round(v/1e6)+'M';}
+  function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function sg(v){return (v>0?'+':v<0?'−':'±')+Math.abs(v);}
+  function chips(X,sd){return '<div class="tks">'+X.map(function(x){var st=x.call==='STRONG BUY'||x.call==='STRONG SHORT';return '<button class="tk '+sd+(st?' st':'')+(x.book?' bk':'')+'" data-snapt="'+E(x.t)+'" title="'+E(x.call)+(x.book?' · in the Top-20 book':'')+'">'+E(x.t)+'</button>';}).join('')+'</div>';}
+  function tl(A,sd){return A.length?A.map(function(t){return '<button class="tk '+sd+'" data-snapt="'+E(t)+'">'+E(t)+'</button>';}).join(' '):'';}
+  function html(){var s=SNAP(),d=DIFF(s,base()),n=s.n,c=s.cap,k=s.book,now=asofNow();
+    var h='<div class="sc" role="dialog" aria-label="Dashboard snapshot"><div class="hd"><div><b>Snapshot</b> <span>prices as of '+E(now)+' · same three lines every time</span></div><button class="x" data-snapx aria-label="Close">✕</button></div><ul>';
+    h+='<li><i>Calls</i><span class="n pos">'+n.long+'</span> longs ('+n.strong_buy+' strong buy) · <span class="n neg">'+n.short+'</span> shorts ('+n.strong_short+' strong short) · <span class="n">'+n.other+'</span> watch/hold/avoid = <span class="n">'+n.total+'</span> covered · Top-20 book <span class="n">'+k.long+'</span> L / <span class="n">'+k.short+'</span> S</li>';
+    h+='<li><i>Market cap</i>universe <span class="n">'+B(c.total)+'</span> · longs <span class="n">'+B(c.long)+'</span> · shorts <span class="n">'+B(c.short)+'</span> · median <span class="n">'+B(c.median)+'</span></li>';
+    h+='<li><i>Names</i><span class="lab">Longs</span>'+chips(s.longs,'l')+'<span class="lab">Shorts</span>'+chips(s.shorts,'s')+'<div class="key">Shaded = strong buy / strong short · ● = in the Top-20 book · tap a ticker for its card</div></li>';
+    if(d){var ch=[];if(d.added_long.length)ch.push('<span class="lab">+L</span>'+tl(d.added_long,'l'));if(d.removed_long.length)ch.push('<span class="lab">−L</span>'+tl(d.removed_long,'l'));
+      if(d.added_short.length)ch.push('<span class="lab">+S</span>'+tl(d.added_short,'s'));if(d.removed_short.length)ch.push('<span class="lab">−S</span>'+tl(d.removed_short,'s'));
+      var cc=d.cap_chg;h+='<li><i>Since '+E(d.prev)+'</i>longs <span class="n">'+sg(d.n_chg.long)+'</span> · shorts <span class="n">'+sg(d.n_chg.short)+'</span>'+(cc!=null?' · universe cap <span class="n '+(cc>=0?'pos':'neg')+'">'+(cc>=0?'+':'−')+Math.abs(cc*100).toFixed(1)+'%</span>':'')+(ch.length?'<div class="tks" style="align-items:center">'+ch.join(' ')+'</div>':' · no long/short changes')
+        +(d.flips.length?'<details><summary>'+d.flips.length+' call changes</summary><div style="font-size:12.5px;margin-top:4px">'+d.flips.map(function(f){return '<b>'+E(f[0])+'</b> '+E(f[1].toLowerCase())+' → '+E(f[2].toLowerCase());}).join(' · ')+'</div></details>':'')+'</li>';}
+    return h+'</ul></div>';}
+  function close(){var o=document.getElementById('snapOv');if(o)o.remove();}
+  function open(){close();var o=document.createElement('div');o.id='snapOv';o.innerHTML=html();document.body.appendChild(o);
+    o.addEventListener('click',function(e){if(e.target===o||e.target.closest('[data-snapx]')){close();return;}var t=e.target.closest('[data-snapt]');if(!t)return;var tk=t.dataset.snapt;close();
+      if(document.body.classList.contains('ph-on')&&window.phoneView&&window.phoneView.open){window.phoneView.open(tk);return;}
+      var D=rowsAll(),i=-1;for(var j=0;j<D.length;j++)if(D[j].ticker===tk){i=j;break;}if(i>=0&&window.openDrawer)openDrawer(i);});}
+  window.openSnapshot=open;
+  document.addEventListener('click',function(e){if(e.target.closest('#n5snapBtn,[data-snapopen]')){e.preventDefault();open();}});
+  document.addEventListener('keydown',function(e){var tg=(e.target&&e.target.tagName)||'';if(/INPUT|TEXTAREA|SELECT/.test(tg)||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='s'||e.key==='S'){if(document.getElementById('snapOv'))close();else open();}else if(e.key==='Escape')close();});
+})();
+</script>
