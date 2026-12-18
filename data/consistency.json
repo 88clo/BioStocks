@@ -4,15 +4,15 @@
 "issues": 187,
 "waived": 56,
 "high": 0,
-"names": 133,
+"names": 135,
 "by_check": {
 "balance": 79,
-"launch_odds": 24,
+"launch_odds": 23,
 "peak": 23,
-"peak_build": 37,
+"peak_build": 39,
 "text_cash": 13,
 "text_odds": 1,
-"wholeco": 10
+"wholeco": 9
 }
 },
 "rows": [
@@ -227,15 +227,6 @@
 },
 {
 "t": "LQDA",
-"check": "launch_odds",
-"severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $682M vs peak $1000M",
-"fields": [
-"pos_comm"
-]
-},
-{
-"t": "LQDA",
 "check": "peak_build",
 "severity": "low",
 "detail": "17,500 x $120,000 = $2,100M vs peak $1,000M",
@@ -399,6 +390,17 @@
 "check": "peak_build",
 "severity": "low",
 "detail": "86,400 x $55,000 = $4,752M vs peak $3,000M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "ODTX",
+"check": "peak_build",
+"severity": "low",
+"detail": "25,000 x $40,000 = $1,000M vs peak $3,000M",
 "fields": [
 "treated",
 "net_price",
@@ -648,6 +650,17 @@
 "check": "peak_build",
 "severity": "low",
 "detail": "12,000 x $40,000 = $480M vs peak $850M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "SLDB",
+"check": "peak_build",
+"severity": "low",
+"detail": "1,200 x $2,100,000 = $2,520M vs peak $1,400M",
 "fields": [
 "treated",
 "net_price",
@@ -1761,15 +1774,6 @@
 "check": "wholeco",
 "severity": "low",
 "detail": "established product (run-rate $78M vs $150M peak) on default launch odds: judge pos_comm against the launch so far",
-"fields": [
-"pos_comm"
-]
-},
-{
-"t": "LQDA",
-"check": "wholeco",
-"severity": "low",
-"detail": "established product (run-rate $682M vs $1,000M peak) on default launch odds: judge pos_comm against the launch so far",
 "fields": [
 "pos_comm"
 ]
