@@ -85,7 +85,7 @@ def tidy(h):
     if re.match(r"(?:\S+ ){0,3}(?:Contacts?|For Investors|Investor Contact|Media Contact)\b", h, re.I) or re.match(r"8-K \S", h): return ""
     h = re.sub(r"^(?:[A-Z] ){3,}[A-Z]\s*", "", h)                     # spaced-out banners ("A S X A N N O U N C E M E N T")
     h = re.sub(r"^.{0,60}?(?:Börse Frankfurt|Frankfurt Stock Exchange): ?\S+\s*", "", h)   # ASX / dual-listing header
-    h = re.sub(r"^(?:[A-Z]{2,} ?){3,}(?=[A-Z][a-z])", "", h)  # other all-caps banners
+    h = re.sub(r"^(?:[A-Z]{2,}+ ?){3,}(?=[A-Z][a-z])", "", h)  # other all-caps banners
     return h
 
 def fresh_subs(cik):
