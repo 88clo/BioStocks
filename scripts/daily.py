@@ -37,6 +37,7 @@ if "--digest" not in sys.argv:
     else: print("   price-derived steps skipped:", "Yahoo: " + PS["blocked"] if PS.get("blocked") else "no new session" if PS.get("derived_ok") else f"cache incomplete ({PS.get('fresh')}/{PS.get('of')} current)", flush=True)
     run("scripts/scan_8k.py", "--since", (dt.date.today() - dt.timedelta(days=5)).isoformat(), t=1800); run("scripts/k8_headlines.py"); run("scripts/latest_filings.py")
     run("scripts/triage.py", t=1800)
+    run("scripts/balance_refresh.py", "--recent", "3", t=900)  # Dec 18 2026: shares/cash/debt for companies that filed an 8-K (offerings, splits)
     run("scripts/stale_scan.py", t=1800); run("scripts/consistency_check.py"); run("scripts/benchmark_check.py")
     if PRICES: run("scripts/mark_book.py")
     run("scripts/build.py", t=1800)

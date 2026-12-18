@@ -126,6 +126,20 @@ for r in D:
     ind = " ".join(str(r.get(k) or "") for k in ("indication", "indgroup"))
     if _ONC.search(ind) and not str(r.get("ta") or "").startswith("Cancer") and not re.search("Platform|Acquired", str(r.get("ta") or "")):
         add(t, "tag_area", sev, f"lead indication reads as cancer ({ind[:50]}) but therapy area is '{r.get('ta')}'", ["ta"])
+# balance sheet (Dec 18 2026, scripts/balance_refresh.py -> data/balance.json): what it could not apply automatically -
+# our share count far from the SEC count (possible unapplied split), cash that disagrees with the SEC balance sheet, debt above
+# what SEC tags show - plus a direct check that market cap matches price x the SEC share count.
+_BAL = json.load(open(root / "data/balance.json")) if (root / "data/balance.json").exists() else {}
+_BD = {r["ticker"]: r for r in D}
+_ADR = re.compile(r"\b(?:plc|Ltd|Limited|AG|N\.?V\.?|S\.?A\.?|SE|A/S|ASA|AB|Oyj)\b\.?$", re.I)
+for _f in _BAL.get("flags", []):
+    _r = _BD.get(_f["t"]) or {}
+    _big = _f["check"] == "shares" or re.search(r"\$(\d[\d,]*)M vs SEC[^$]*\$(\d[\d,]*)M", _f["detail"]) and (lambda m: (lambda a, c: a and c and (a / c > 1.5 or c / a > 1.5))(float(m.group(1).replace(",", "")), float(m.group(2).replace(",", ""))))(re.search(r"\$(\d[\d,]*)M vs SEC[^$]*\$(\d[\d,]*)M", _f["detail"]))
+    add(_f["t"], "balance", "med" if (_r.get("call") in LONGC + SHORTC and _big and not _ADR.search(str(_r.get("name") or ""))) else "low", _f["check"] + ": " + _f["detail"], [{"shares": "inputs", "cash": "cash", "debt": "debt"}.get(_f["check"], "mc")])
+for _t, _b in (_BAL.get("rows") or {}).items():
+    _r = _BD.get(_t) or {}; _px, _mc, _sh = _r.get("price"), _r.get("mc"), _b.get("basic_shares")
+    if _px and _mc and _sh and str(_b.get("cover_date") or "") >= (dt.date.today() - dt.timedelta(days=200)).isoformat() and not (0.8 <= _mc / (_px * _sh) <= 2.0):
+        add(_t, "balance", "med" if _r.get("call") in LONGC + SHORTC and not _ADR.search(str(_r.get("name") or "")) else "low", f"market cap ${_mc/1e6:,.0f}M vs price x SEC shares ${_px*_sh/1e6:,.0f}M", ["mc"])
 # reviewed exceptions (data/consistency-ok.json): "TICKER|check" or "TICKER|check|field" -> reason; kept out of the counts
 OK = json.load(open(root / "data/consistency-ok.json")).get("ok", {}) if (root / "data/consistency-ok.json").exists() else {}
 waived = [o for o in out if f"{o['t']}|{o['check']}" in OK or f"{o['t']}|{o['check']}|{o['fields'][0]}" in OK]

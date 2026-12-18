@@ -66,7 +66,11 @@ for r in DATA:
                 rev = F.get("TotalRevenue", {}).get(new_bs)
                 if rev is not None: r["rev_q"] = rev
                 r["runway_q"] = round(c/burn, 1) if burn and burn > 0 else None
-                if inp.get("fd_shares_m") and sh_new and sh_old and sh_new/sh_old > 1.02:   # keep curated warrants overlay
+                if inp.get("fd_shares_m") and sh_new and sh_old and sh_new/sh_old < 0.5 and not any(sd > ref for sd, _ in s["splits"]):
+                    # Dec 18 2026: a reverse split seen only as a drop in Yahoo's share count (GUTS 1-for-12 was never applied because
+                    # this update moved inputs.date past the split date); scale our count the same way
+                    inp["fd_shares_m"] = round(inp["fd_shares_m"]*sh_new/sh_old, 4); r["mc"] = px*inp["fd_shares_m"]*1e6; ch["shares_x"] = round(sh_new/sh_old, 3)
+                elif inp.get("fd_shares_m") and sh_new and sh_old and sh_new/sh_old > 1.02:   # keep curated warrants overlay
                     inp["fd_shares_m"] = round(inp["fd_shares_m"]*sh_new/sh_old, 4); r["mc"] = px*inp["fd_shares_m"]*1e6; ch["shares_x"] = round(sh_new/sh_old, 3)
                 elif not inp.get("fd_shares_m") and sh_new: inp["fd_shares_m"] = round(sh_new/1e6, 4); r["mc"] = px*sh_new
                 inp.update({"bs_date": new_bs, "date": str(dt.date.today()), "conf": "medium", "src": "Yahoo fundamentals timeseries (auto; curated FD overlay scaled)"})

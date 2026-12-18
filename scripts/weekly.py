@@ -38,6 +38,7 @@ if "--digest" not in sys.argv:
     run("scripts/overhang.py", t=3600)
     run("scripts/deal_history.py", t=3600); run("scripts/deal_runup.py"); run("scripts/deal_news.py"); run("scripts/ecm_universe.py", t=3600); run("scripts/deal_drivers_auto.py", t=3600)  # every biotech deal + what drove it (Dec 15 2026)
     run("scripts/ecm_ledger.py"); run("scripts/betas.py"); run("scripts/alpha.py")  # post-deal base rates and betas to XBI (Nov 27 2026)
+    run("scripts/balance_refresh.py", t=2400)  # Dec 18 2026: shares, cash, debt on one date from SEC filings (blind-audit fix)
     run("scripts/fetch_opex.py", t=1800); run("scripts/build_pipeline_programs.py")  # DCF engine v4 (Dec 18 2026): company R&D/SG&A and the programs beyond the lead
     run("scripts/build.py", "--no-audit")
     run("scripts/stale_scan.py", t=3600); run("scripts/consistency_check.py"); run("scripts/benchmark_check.py"); run("scripts/build.py", "--no-audit")  # benchmark_check: bars vs best competitor data (Dec 17 2026)  # consistency check (Dec 17 2026)
