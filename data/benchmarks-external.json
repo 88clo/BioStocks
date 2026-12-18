@@ -1,0 +1,74 @@
+{
+ "about": "Best-in-class comparators outside our coverage (approved or pivotal), used by scripts/benchmark_check.py. A name whose lead indication matches every keyword is flagged if its benchmark text names none of 'names' and cites a weaker number on the same endpoint. Verified Dec 17 2026; update when a new approval or pivotal readout raises the bar.",
+ "rows": [
+  {
+   "kw": [
+    "desmoid"
+   ],
+   "drug": "nirogacestat (Ogsiveo, SpringWorks/Merck KGaA)",
+   "names": [
+    "nirogacestat",
+    "ogsiveo"
+   ],
+   "endpoint": "ORR",
+   "value": 41,
+   "status": "approved Nov 2023",
+   "src": "DeFi Ph3, NEJM 2023 (ORR 41% vs 8%, PFS HR 0.29)"
+  },
+  {
+   "kw": [
+    "bcg-unresponsive"
+   ],
+   "drug": "Inlexzo (TAR-200, gemcitabine intravesical system, J&J)",
+   "names": [
+    "inlexzo",
+    "tar-200",
+    "gemcitabine intravesical"
+   ],
+   "endpoint": "CR",
+   "value": 82,
+   "status": "approved Sep 9 2025",
+   "src": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-gemcitabine-intravesical-system-non-muscle-invasive-bladder-cancer"
+  },
+  {
+   "kw": [
+    "atopic dermatitis"
+   ],
+   "drug": "upadacitinib (Rinvoq, AbbVie)",
+   "names": [
+    "upadacitinib",
+    "rinvoq",
+    "jak"
+   ],
+   "endpoint": "EASI-75",
+   "value": 70,
+   "status": "approved 2022",
+   "src": "Measure Up 1/2 (Lancet 2021): EASI-75 ~70% (15 mg) / ~80% (30 mg) vs ~16% placebo at W16",
+   "not": [
+    "topical"
+   ]
+  },
+  {
+   "kw": [
+    "melanoma"
+   ],
+   "drug": "lifileucel (Amtagvi, Iovance)",
+   "names": [
+    "lifileucel",
+    "amtagvi",
+    "iovance",
+    "til"
+   ],
+   "endpoint": "ORR",
+   "value": 31,
+   "status": "approved Feb 2024",
+   "src": "C-144-01, ORR 31.5% post-PD-1",
+   "not": [
+    "uveal",
+    "choroidal",
+    "ocular",
+    "advanced solid tumors"
+   ]
+  }
+ ]
+}

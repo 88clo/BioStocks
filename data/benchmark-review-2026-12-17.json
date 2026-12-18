@@ -1,0 +1,167 @@
+{
+ "asof": "2026-12-17",
+ "about": "Benchmark review: flags from scripts/benchmark_check.py before the patch, what was rewritten, sources, and items for PM judgement (no odds/peak/call changed).",
+ "flags_before": 48,
+ "names_before": 33,
+ "fixed": {
+  "PBLS": [
+   "bench_short",
+   "benchmark",
+   "threat"
+  ],
+  "IMNM": [
+   "bench_short",
+   "benchmark",
+   "threat"
+  ],
+  "CGON": [
+   "bench_short",
+   "benchmark",
+   "threat"
+  ],
+  "IBRX": [
+   "bench_short",
+   "benchmark",
+   "threat"
+  ],
+  "ENGN": [
+   "bench_short",
+   "benchmark",
+   "threat"
+  ],
+  "RLMD": [
+   "bench_short",
+   "benchmark"
+  ],
+  "TARA": [
+   "bench_short",
+   "benchmark",
+   "threat"
+  ],
+  "TYRA": [
+   "benchmark"
+  ],
+  "PTGX": [
+   "bench_short",
+   "benchmark",
+   "threat"
+  ],
+  "ALMS": [
+   "threat"
+  ],
+  "CTOR": [
+   "threat"
+  ],
+  "XNCR": [
+   "benchmark"
+  ],
+  "IMTX": [
+   "threat"
+  ],
+  "IOVA": [
+   "threat"
+  ],
+  "REPL": [
+   "threat"
+  ],
+  "NKTR": [
+   "bench_short",
+   "benchmark"
+  ],
+  "EVMN": [
+   "bench_short",
+   "benchmark"
+  ],
+  "BBTX": [
+   "benchmark"
+  ],
+  "GNLX": [
+   "threat"
+  ],
+  "VSTM": [
+   "threat"
+  ],
+  "ADCT": [
+   "threat"
+  ]
+ },
+ "not_comparable": {
+  "BBOT|NUVB|ORR": "different biomarker (KRAS G12C vs ROS1)",
+  "BLSM|AVBP|ORR": "different EGFR population (C797S after osimertinib vs 1L PACC/ex20ins)",
+  "BLSM|BDTX|ORR": "different EGFR population (C797S vs 1L non-classical); BDTX 86% is CNS ORR n=7",
+  "AVBP|BDTX|ORR": "BDTX 86% is CNS ORR in 7 patients; systemic ORR 60% equals FURVENT",
+  "CCCC|LEGN|ORR": "different modality and line (BCMA CAR-T vs oral CELMoD after CAR-T/bispecifics)",
+  "CRDF|PDSB|ORR": "PDSB is a small NCI study with liver-directed therapy in MSS CRC; not the 1L RAS-mut chemo setting",
+  "CTMX|PDSB|ORR": "PDSB small NCI study, different line/setting",
+  "CTMX|CRDF|ORR": "CRDF is 1L with FOLFIRI/bev; CTMX is 3L+ monotherapy",
+  "ADAG|PDSB|ORR": "PDSB is in patients with liver mets plus liver-directed therapy; ADAG is no-liver-mets IO",
+  "ADAG|CRDF|ORR": "CRDF is 1L chemo combo; ADAG is late-line IO",
+  "ADAG|CTMX|ORR": "different mechanism and line; not a bar for IO in MSS CRC",
+  "ZNTL|GNLX|ORR": "GNLX 33% is in SCLC, not ovarian",
+  "ZNTL|CRDF|ORR": "indication-word match only (colorectal vs ovarian)",
+  "CGON|CRDF|ORR": "indication-word match only",
+  "PBYI|ALXO|ORR": "PBYI benchmark is alisertib in SCLC; ALXO is HER2+ gastric subgroup",
+  "PBYI|ORKA|PASI-90": "indication-word match only",
+  "ENGN|TYRA|CR": "TYRA is FGFR3 IR-NMIBC, not BCG-unresponsive CIS",
+  "TYRA|RLMD|CR": "RLMD is BCG-unresponsive HR NMIBC, not FGFR3 IR-NMIBC",
+  "TYRA|TARA|CR": "TARA is BCG-naive/unresponsive HR, not FGFR3 IR-NMIBC",
+  "GNLX|ZNTL|ORR": "ZNTL is Cyclin E1+ biomarker-selected PROC; GNLX bar is PFS; relacorilant added as the randomized bar",
+  "EVMN|BBTX|EASI-75": "BBTX is a 6-week Phase 1; upadacitinib/dupilumab are the bar",
+  "NKTR|BBTX|EASI-75": "BBTX is a 6-week Phase 1; upadacitinib/dupilumab are the bar",
+  "ARQT|EXT:upadacitinib|EASI-75": "topical product; systemic JAK not its bar",
+  "TTRX|EXT:upadacitinib|EASI-75": "topical product; systemic JAK not its bar",
+  "ATTO|EXT:upadacitinib|EASI-75": "itch-focused (CPUO) program; nemolizumab is its bar",
+  "IBRX|RLMD|CR": "NDV-01 named in IBRX threat as early (n=23)",
+  "ENGN|RLMD|CR": "NDV-01 is an early ex-US Ph2 (n=23); Inlexzo is the approved bar",
+  "PTGX|ORKA|PASI-90": "ORKA-001 is an injectable IL-23 (covered by 'injectable IL-23s'), not an oral comparator"
+ },
+ "sources": {
+  "PBLS": [
+   "https://www.businesswire.com/news/home/20260530890115/en/Immunome-Announces-Detailed-Phase-3-RINGSIDE-Data-for-Varegacestat-in-Adults-with-Progressing-Desmoid-Tumors-at-the-2026-ASCO-Annual-Meeting",
+   "https://pharmacally.com/parabilis-zolucatetide-72-percent-response-rate-desmoid-tumors/"
+  ],
+  "IMNM": [
+   "https://www.businesswire.com/news/home/20260530890115/en/Immunome-Announces-Detailed-Phase-3-RINGSIDE-Data-for-Varegacestat-in-Adults-with-Progressing-Desmoid-Tumors-at-the-2026-ASCO-Annual-Meeting"
+  ],
+  "_TAR200": [
+   "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-gemcitabine-intravesical-system-non-muscle-invasive-bladder-cancer"
+  ],
+  "_UPA": [
+   "Measure Up 1/2, Lancet 2021 (Guttman-Yassky et al.)",
+   "https://jamanetwork.com/journals/jamadermatology/fullarticle/2803775"
+  ],
+  "_COVERED": "Covered-peer numbers (ALMS, ORKA, IPHA, RCUS, OBX, CGON, RLMD, LYEL, TNGX, CORT) from their own efficacy fields in data.json"
+ },
+ "pm_judgement": [
+  {
+   "t": "PBLS",
+   "what": "Bar now varegacestat (Ph3 ORR 56%, HR 0.16, filed) + nirogacestat (41%, approved): two GSIs in desmoid.",
+   "recommend": "Reconcile peak: PBLS carries $2.55B (desmoid + other Wnt tumors) while IMNM, with Ph3 data in the same desmoid market, carries $650M. Cut the desmoid component to a third-entrant share (~$300-500M) and value the other Wnt tumors as options: peak ~$1.0-1.5B. Odds 10% can stay (Ph1/2, single-arm)."
+  },
+  {
+   "t": "TARA",
+   "what": "BCG-unresponsive bar is now Inlexzo CR 82% (approved Sep 2025); TARA-002 63% any time, 43% at 12 mo.",
+   "recommend": "Strong buy rests on 40% odds / $850M peak; the BCG-unresponsive cohort no longer looks competitive vs an approved 82% CR. Rest the case on BCG-naive; consider odds 30-35% or peak ~$600M. Could change the call."
+  },
+  {
+   "t": "RLMD",
+   "what": "Inlexzo is an approved intravesical gemcitabine (82% CR); NDV-01 is intravesical gem/doce (96%, n=23).",
+   "recommend": "Differentiation 4 -> 3 (same delivery concept, approved incumbent); peak $937M -> ~$600-700M unless randomized/durability data separate it. Long call likely survives at the $328M cap but expected return falls."
+  },
+  {
+   "t": "CGON",
+   "what": "No longer the highest CR in BCG-unresponsive CIS (Inlexzo 82% vs 75.5%).",
+   "recommend": "Peak $2.7B: trim 15-25% for share against an approved J&J product, unless PIVOT-006 intermediate-risk drives the case. Odds 80% unchanged."
+  },
+  {
+   "t": "PTGX",
+   "what": "Oral comparator envudeucitinib (ALMS, filed) PASI-90 68%/62% at W24 vs icotrokinra 50-55% at W16 (cross-trial, different timepoints).",
+   "recommend": "No change; judged launch odds 60% already reflect competition. Watch ALMS approval (2027)."
+  },
+  {
+   "t": "IMNM",
+   "what": "Bar text now shows its own Ph3 (ORR 56%, HR 0.16) vs nirogacestat; zolucatetide added as emerging.",
+   "recommend": "No change."
+  }
+ ]
+}
