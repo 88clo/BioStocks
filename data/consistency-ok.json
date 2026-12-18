@@ -48,6 +48,8 @@
   "SRPT|wholeco": "Judged 1.5x whole-company multiple on today's run-rate; trailing revenue is higher because ELEVIDYS sales are falling (Dec 18 2026)",
   "EBS|wholeco": "Quarterly revenue is lumpy government timing; valued on FY26 guidance ($645-675M) as the peak (Dec 18 2026)",
   "BHC|wholeco": "Bausch Health is a $11B-revenue, ~$20B-debt pharma group in the universe only for the DURECT asset; the whole company is not modelled and the call stays Watch (Dec 18 2026)",
-  "NBIX|wholeco": "The marketed CRENESSITY program is growth beyond today's sales by design (val_note); today's sales are the lead's run-rate (Dec 18 2026)"
+  "NBIX|wholeco": "The marketed CRENESSITY program is growth beyond today's sales by design (val_note); today's sales are the lead's run-rate (Dec 18 2026)",
+  "KRYS|peak": "VYJUVEK is a topical, redosable gene therapy (weekly), not one-time; patients are treated chronically (Dec 18 2026)",
+  "SRRK|text_cash": "'+$205M cash' is the PRV sale proceeds, not total cash (Dec 18 2026)"
  }
 }
