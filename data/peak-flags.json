@@ -1,0 +1,632 @@
+{
+ "asof": "2026-12-18",
+ "n_checked": 399,
+ "n_flags": 52,
+ "n_accepted": 4,
+ "flags": {
+  "IPHA": {
+   "call": "AVOID",
+   "peak": 150000000.0,
+   "net_price": 180000,
+   "pool": 1100,
+   "category": "cellgene",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "833 treated = 76% of a 1K pool x $180,000"
+  },
+  "ELVN": {
+   "call": "WATCH",
+   "peak": 3500000000.0,
+   "net_price": 150000,
+   "pool": 25000,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "23K treated = 93% of a 25K pool x $150,000"
+  },
+  "JAZZ": {
+   "call": "WATCH",
+   "peak": 5000000000.0,
+   "net_price": 200000,
+   "pool": 25000,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "25K treated = 100% of a 25K pool x $200,000"
+  },
+  "EXEL": {
+   "call": "WATCH",
+   "peak": 5000000000.0,
+   "net_price": 200000,
+   "pool": 154000,
+   "category": "oncology",
+   "rules": [
+    "no_basis"
+   ],
+   "detail": "peak $5.0B with no recorded basis"
+  },
+  "TNGX": {
+   "call": "WATCH",
+   "peak": 2500000000.0,
+   "net_price": 200000,
+   "pool": 8000,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "12K treated = 156% of a 8K pool x $200,000"
+  },
+  "ORIC": {
+   "call": "WATCH",
+   "peak": 960000000.0,
+   "net_price": 120000,
+   "pool": 35000,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "8K one-time treatments a year from a 35K pool (~4 yrs to use it up)"
+  },
+  "CORT": {
+   "call": "WATCH",
+   "peak": 3000000000.0,
+   "net_price": 200000,
+   "pool": 18000,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "15K treated = 83% of a 18K pool x $200,000"
+  },
+  "PDSB": {
+   "call": "HOLD",
+   "peak": 1200000000.0,
+   "net_price": 120000,
+   "pool": 15000,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "10K treated = 67% of a 15K pool x $120,000"
+  },
+  "SMMT": {
+   "call": "WATCH",
+   "peak": 4200000000.0,
+   "net_price": 160000,
+   "pool": 21000,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "26K treated = 125% of a 21K pool x $160,000"
+  },
+  "NUVB": {
+   "call": "WATCH",
+   "peak": 800000000.0,
+   "net_price": 175000,
+   "pool": 3500,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "5K treated = 131% of a 4K pool x $175,000"
+  },
+  "DRTS": {
+   "call": "WATCH",
+   "peak": 600000000.0,
+   "net_price": 40000,
+   "pool": 14000,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "15K treated = 107% of a 14K pool x $40,000"
+  },
+  "IDYA": {
+   "call": "WATCH",
+   "peak": 500000000.0,
+   "net_price": 200000,
+   "pool": 2500,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "2K treated = 100% of a 2K pool x $200,000"
+  },
+  "AURA": {
+   "call": "WATCH",
+   "peak": 300000000.0,
+   "net_price": 120000,
+   "pool": 3500,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "2K treated = 71% of a 4K pool x $120,000"
+  },
+  "ERAS": {
+   "call": "WATCH",
+   "peak": 3600000000.0,
+   "net_price": 180000,
+   "pool": 80000,
+   "category": "oncology",
+   "rules": [
+    "no_basis"
+   ],
+   "detail": "peak $3.6B with no recorded basis"
+  },
+  "IMNM": {
+   "call": "WATCH",
+   "peak": 650000000,
+   "net_price": 650000,
+   "pool": 11000,
+   "category": "oncology",
+   "rules": [
+    "price_range"
+   ],
+   "detail": "net price $650,000 outside the oncology range $10,000-$450,000"
+  },
+  "INBX": {
+   "call": "WATCH",
+   "peak": 400000000.0,
+   "net_price": 150000,
+   "pool": 900,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "3K treated = 296% of a 900 pool x $150,000"
+  },
+  "FENC": {
+   "call": "WATCH",
+   "peak": 150000000.0,
+   "net_price": 20000,
+   "pool": 2500,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "8K treated = 300% of a 2K pool x $20,000"
+  },
+  "PBLS": {
+   "call": "WATCH",
+   "peak": 1250000000.0,
+   "net_price": 170000,
+   "pool": 5000,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "7K treated = 147% of a 5K pool x $170,000"
+  },
+  "BBIO": {
+   "call": "WATCH",
+   "peak": 6400000000.0,
+   "net_price": 200000,
+   "pool": 150000,
+   "category": "orphan",
+   "rules": [
+    "no_basis"
+   ],
+   "detail": "peak $6.4B with no recorded basis"
+  },
+  "CYTK": {
+   "call": "WATCH",
+   "peak": 3375000000.0,
+   "net_price": 75000,
+   "pool": 700000,
+   "category": "specialty",
+   "rules": [
+    "no_basis"
+   ],
+   "detail": "peak $3.4B with no recorded basis"
+  },
+  "LXEO": {
+   "call": "WATCH",
+   "peak": 1560000000.0,
+   "net_price": 1200000,
+   "pool": 5000,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "1K one-time treatments a year from a 5K pool (~4 yrs to use it up)"
+  },
+  "LGVN": {
+   "call": "AVOID",
+   "peak": 105000000,
+   "net_price": 250000,
+   "pool": 2000,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "420 one-time treatments a year from a 2K pool (~5 yrs to use it up)"
+  },
+  "KRYS": {
+   "call": "WATCH",
+   "peak": 1260000000.0,
+   "net_price": 700000,
+   "pool": 3000,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "2K one-time treatments a year from a 3K pool (~2 yrs to use it up)"
+  },
+  "BLTE": {
+   "call": "WATCH",
+   "peak": 3500000000.0,
+   "net_price": 70000,
+   "pool": 30000,
+   "category": "orphan",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "50K treated = 167% of a 30K pool x $70,000"
+  },
+  "IRD": {
+   "call": "WATCH",
+   "peak": 420000000.0,
+   "net_price": 600000,
+   "pool": 1300,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "700 one-time treatments a year from a 1K pool (~2 yrs to use it up)"
+  },
+  "ROIV": {
+   "call": "WATCH",
+   "peak": 4200000000.0,
+   "net_price": 70000,
+   "pool": 50000,
+   "category": "orphan",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "60K treated = 120% of a 50K pool x $70,000"
+  },
+  "PRME": {
+   "call": "WATCH",
+   "peak": 3000000000.0,
+   "net_price": 1500000,
+   "pool": 9000,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "2K one-time treatments a year from a 9K pool (~4 yrs to use it up)"
+  },
+  "MESO": {
+   "call": "WATCH",
+   "peak": 900000000.0,
+   "net_price": 300000,
+   "pool": 15000,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "3K one-time treatments a year from a 15K pool (~5 yrs to use it up)"
+  },
+  "INVA": {
+   "call": "WATCH",
+   "peak": 500000000.0,
+   "net_price": null,
+   "pool": 25000,
+   "category": "orphan",
+   "rules": [
+    "no_price"
+   ],
+   "detail": "peak $500M with no net price"
+  },
+  "PYPD": {
+   "call": "WATCH",
+   "peak": 120000000.0,
+   "net_price": 2000,
+   "pool": 150000,
+   "category": "orphan",
+   "rules": [
+    "price_range"
+   ],
+   "detail": "net price $2,000 outside the orphan range $10,000-$3,000,000"
+  },
+  "VALN": {
+   "call": "WATCH",
+   "peak": 360000000.0,
+   "net_price": 120,
+   "pool": 2400000,
+   "category": "vaccine",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "3.0M treated = 125% of a 2.4M pool x $120"
+  },
+  "SIGA": {
+   "call": "WATCH",
+   "peak": 200000000.0,
+   "net_price": null,
+   "pool": 330000000,
+   "category": "primary",
+   "rules": [
+    "no_price"
+   ],
+   "detail": "peak $200M with no net price"
+  },
+  "PCVX": {
+   "call": "WATCH",
+   "peak": 6250000000.0,
+   "net_price": 250,
+   "pool": 35000000,
+   "category": "vaccine",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "25.0M treated = 71% of a 35.0M pool x $250"
+  },
+  "BHC": {
+   "call": "WATCH",
+   "peak": 1500000000.0,
+   "net_price": 75000,
+   "pool": 120000,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "20K one-time treatments a year from a 120K pool (~6 yrs to use it up)"
+  },
+  "UTHR": {
+   "call": "WATCH",
+   "peak": 4200000000.0,
+   "net_price": 120000,
+   "pool": 100000,
+   "category": "orphan",
+   "rules": [
+    "no_basis"
+   ],
+   "detail": "peak $4.2B with no recorded basis"
+  },
+  "SVRA": {
+   "call": "WATCH",
+   "peak": 455000000.0,
+   "net_price": 130000,
+   "pool": 5500,
+   "category": "vaccine",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "4K treated = 64% of a 6K pool x $130,000"
+  },
+  "PTCT": {
+   "call": "WATCH",
+   "peak": 1500000000.0,
+   "net_price": 100000,
+   "pool": 16000,
+   "category": "orphan",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "15K treated = 94% of a 16K pool x $100,000"
+  },
+  "ASND": {
+   "call": "WATCH",
+   "peak": 3000000000.0,
+   "net_price": 150000,
+   "pool": 15000,
+   "category": "orphan",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "20K treated = 133% of a 15K pool x $150,000"
+  },
+  "BMRN": {
+   "call": "WATCH",
+   "peak": 5000000000.0,
+   "net_price": 200000,
+   "pool": 40000,
+   "category": "orphan",
+   "rules": [
+    "pool_share",
+    "no_basis"
+   ],
+   "detail": "25K treated = 62% of a 40K pool x $200,000; peak $5.0B with no recorded basis"
+  },
+  "IRON": {
+   "call": "WATCH",
+   "peak": 2000000000.0,
+   "net_price": 50000,
+   "pool": 2500,
+   "category": "orphan",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "40K treated = 1600% of a 2K pool x $50,000"
+  },
+  "DNLI": {
+   "call": "WATCH",
+   "peak": 1200000000.0,
+   "net_price": 120000,
+   "pool": 500,
+   "category": "orphan",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "10K treated = 2000% of a 500 pool x $120,000"
+  },
+  "RARE": {
+   "call": "WATCH",
+   "peak": 1500000000.0,
+   "net_price": 100000,
+   "pool": 3000,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "15K one-time treatments a year from a 3K pool (~0 yrs to use it up)"
+  },
+  "MDGL": {
+   "call": "WATCH",
+   "peak": 5170000000.0,
+   "net_price": 47000,
+   "pool": 460000,
+   "category": "specialty",
+   "rules": [
+    "no_basis"
+   ],
+   "detail": "peak $5.2B with no recorded basis"
+  },
+  "GALT": {
+   "call": "WATCH",
+   "peak": 3600000000.0,
+   "net_price": 60000,
+   "pool": 245000,
+   "category": "specialty",
+   "rules": [
+    "no_basis"
+   ],
+   "detail": "peak $3.6B with no recorded basis"
+  },
+  "RYTM": {
+   "call": "WATCH",
+   "peak": 2700000000.0,
+   "net_price": 180000,
+   "pool": 10000,
+   "category": "orphan",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "15K treated = 150% of a 10K pool x $180,000"
+  },
+  "EWTX": {
+   "call": "WATCH",
+   "peak": 3500000000.0,
+   "net_price": 100000,
+   "pool": 12000,
+   "category": "orphan",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "35K treated = 292% of a 12K pool x $100,000"
+  },
+  "CAPR": {
+   "call": "HOLD",
+   "peak": 900000000.0,
+   "net_price": 300000,
+   "pool": 15000,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "3K one-time treatments a year from a 15K pool (~5 yrs to use it up)"
+  },
+  "BHVN": {
+   "call": "WATCH",
+   "peak": 4200000000.0,
+   "net_price": 120000,
+   "pool": 1500000,
+   "category": "orphan",
+   "rules": [
+    "no_basis"
+   ],
+   "detail": "peak $4.2B with no recorded basis"
+  },
+  "AXSM": {
+   "call": "WATCH",
+   "peak": 4000000000.0,
+   "net_price": 8000,
+   "pool": 6700000,
+   "category": "primary",
+   "rules": [
+    "no_basis"
+   ],
+   "detail": "peak $4.0B with no recorded basis"
+  },
+  "COYA": {
+   "call": "WATCH",
+   "peak": 787500000,
+   "net_price": 150000,
+   "pool": 30000,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "5K one-time treatments a year from a 30K pool (~6 yrs to use it up)"
+  },
+  "HALO": {
+   "call": "WATCH",
+   "peak": 2600000000.0,
+   "net_price": null,
+   "pool": 35000,
+   "category": "orphan",
+   "rules": [
+    "no_price"
+   ],
+   "detail": "peak $2.6B with no net price"
+  },
+  "NBIX": {
+   "call": "WATCH",
+   "peak": 4500000000.0,
+   "net_price": 15000,
+   "pool": 21000000,
+   "category": "primary",
+   "rules": [
+    "no_basis"
+   ],
+   "detail": "peak $4.5B with no recorded basis"
+  }
+ },
+ "accepted": {
+  "IMCR": {
+   "call": "LONG",
+   "peak": 500000000.0,
+   "net_price": 300000,
+   "pool": 2500,
+   "category": "oncology",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "2K treated = 67% of a 2K pool x $300,000",
+   "ok": "Approved and the only therapy for HLA-A*02:01+ metastatic uveal melanoma: run-rate ~$430M (9M26 $325M) already treats most eligible patients, so a high share is fact, not an input error"
+  },
+  "FBIO": {
+   "call": "LONG",
+   "peak": 150000000.0,
+   "net_price": null,
+   "pool": 16000000,
+   "category": "primary",
+   "rules": [
+    "no_price"
+   ],
+   "detail": "peak $150M with no net price",
+   "ok": "Holding company: valued as a sum of parts (cash, Journey stake, royalties), so no per-patient price applies"
+  },
+  "ANIK": {
+   "call": "LONG",
+   "peak": 200000000.0,
+   "net_price": 5000,
+   "pool": 32000000,
+   "category": "cellgene",
+   "rules": [
+    "price_range"
+   ],
+   "detail": "net price $5,000 outside the cellgene range $10,000-$4,500,000",
+   "ok": "HA scaffold / injection priced per procedure; the 'Cell therapy' modality tag is wrong (device), so the cell/gene price range does not apply"
+  },
+  "EBS": {
+   "call": "LONG",
+   "peak": 660000000.0,
+   "net_price": 40,
+   "pool": 3000000,
+   "category": "primary",
+   "rules": [
+    "price_range",
+    "pool_share"
+   ],
+   "detail": "net price $40 outside the primary range $300-$120,000; 16.5M treated = 550% of a 3.0M pool x $40",
+   "ok": "Per-unit pricing (NARCAN cartons, biodefense doses), not patient-years; peak = company product revenue (FY26 guidance $645-675M)"
+  }
+ }
+}

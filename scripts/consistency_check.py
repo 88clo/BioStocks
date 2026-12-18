@@ -11,6 +11,7 @@ Checks (severity high / med / low):
   call_words         a text field argues the opposite side of the current call
   truncated          stored text that ends mid-word, with an ellipsis or an open parenthesis
   peak_build         patients x net price more than 25% off the peak sales we use
+  peak               peak fails a plausibility check: patients vs the eligible pool, one-time therapy pool use, price range, no basis (scripts/peak_check.py)
   next_cat_past      the next catalyst's window has already closed
   stale_inputs       the stale scan holds the name out (news after our inputs)
   alias_dup          a pipeline program that is the lead under another name, not folded on the card
@@ -104,6 +105,12 @@ for r in D:
     for k in ("efficacy", "eff_short", "pitch", "call_reason"):
         if re.search(r"\b\d{1,3}, \d{3}\b(?!\s*(?:and|patients?\b))", str(r.get(k) or "")) and re.search(r"n\s?=\s?\d{1,3}, \d{3}", str(r.get(k) or "")):
             add(t, "garbled_number", "low", f"{k}: split number", [k])
+# peak plausibility (scripts/peak_check.py -> data/peak-flags.json): patients vs pool, one-time therapies, price range,
+# big peaks with no basis. Medium on names we act on (long/short calls), low elsewhere.
+import importlib.util as _ilu
+_sp = _ilu.spec_from_file_location("peak_check", root / "scripts/peak_check.py"); _pc = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_pc)
+for _t, _f in _pc.run()["flags"].items():
+    add(_t, "peak", "med" if _f.get("call") in LONGC + SHORTC else "low", _f["detail"], ["peak_sales", "treated", "net_price"])
 # reviewed exceptions (data/consistency-ok.json): "TICKER|check" or "TICKER|check|field" -> reason; kept out of the counts
 OK = json.load(open(root / "data/consistency-ok.json")).get("ok", {}) if (root / "data/consistency-ok.json").exists() else {}
 waived = [o for o in out if f"{o['t']}|{o['check']}" in OK or f"{o['t']}|{o['check']}|{o['fields'][0]}" in OK]
