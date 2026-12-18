@@ -1,13 +1,13 @@
 {
 "built": "2026-12-17",
 "summary": {
-"issues": 49,
+"issues": 50,
 "waived": 26,
 "high": 0,
-"names": 49,
+"names": 50,
 "by_check": {
 "launch_odds": 46,
-"text_cash": 1,
+"text_cash": 2,
 "text_peak": 2
 }
 },
@@ -451,6 +451,15 @@
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $5160M vs peak $12000M",
 "fields": [
 "pos_comm"
+]
+},
+{
+"t": "RTSN",
+"check": "text_cash",
+"severity": "low",
+"detail": "ol_sum says '$13M of cash'; live cash $9M",
+"fields": [
+"ol_sum"
 ]
 }
 ]

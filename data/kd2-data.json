@@ -782,14 +782,14 @@
  "EXEL": {
   "ticker": "EXEL",
   "kind": "clinical",
-  "datum": "STELLAR-303 non-liver-metastases subgroup missed OS (reported Jun 22 2026): HR 0.83, p=0.1185, median 15.9 vs 12.7 months; the NDA (PDUFA Dec 3 2026) rests on ITT HR 0.80.",
+  "datum": "STELLAR-303 non-liver-metastases subgroup missed OS (HR 0.83, p=0.1185, median 15.9 vs 12.7 months; Jun 22 2026); the NDA rests on ITT HR 0.80 and its PDUFA moved to Mar 3 2027 after a major amendment (Sep 11).",
   "metric": "NLM subgroup OS miss",
   "direction": "bad",
   "why_underappreciated": "Subgroup was the best-case population; the miss is secondary to the positive ITT headline.",
   "source": "https://www.onclive.com/view/zanzalintinib-plus-atezolizumab-misses-os-end-point-in-non-liver-metastases-subgroup-in-refractory-mcrc",
-  "suggestion": "Before the Dec 3 PDUFA, show OS by liver-metastasis status and tolerability versus regorafenib to support an ITT-based label; do not lean on the non-significant NLM subgroup.",
+  "suggestion": "Explain what the Sep 11 major amendment added and how the NLM-subgroup OS miss is handled in label talks ahead of the Mar 3 2027 PDUFA.",
   "type": "data",
-  "why": "Label rests on ITT; subgroup framing could backfire.",
+  "why": "The label population sets the mCRC opportunity.",
   "conf": "high"
  },
  "IMRX": {
@@ -1003,11 +1003,11 @@
  "ENGN": {
   "ticker": "ENGN",
   "kind": "clinical",
-  "datum": "LEGEND cohort 1: 54% CR any time (67/124); at Apr 21 2026 cutoff 21 patients still pending 6/9/12-month assessments and no 12-month durability disclosed; ~50% workforce cut, cohorts 2a/2b/3 paused (Jun 15 2026).",
-  "metric": "12-month durability not yet reported",
-  "direction": "bad",
+  "datum": "LEGEND cohort 1 (cutoff Oct 29 2026): 12-month duration-of-response rate 43% (95% CI 30-55%, up from 25%), median DOR 10.1 months, 12-month landmark CR 24% (n=110); BLA start by YE2026, completion 1H27.",
+  "metric": "12-month DOR rate 43%",
+  "direction": "good",
   "why_underappreciated": "Dashboard's ~25% 12-month figure is unsupported by company disclosure; restructuring and pending data are newer.",
-  "source": "https://www.biospace.com/press-releases/engene-reports-second-quarter-2026-financial-results-and-provides-business-update",
+  "source": "https://www.biopharminternational.com/view/engene-detalimogene-bla-legend-bcg-unresponsive-nmibc",
   "suggestion": "Release per-patient 12-month CR including the 21 pending before the FDA meeting; seek a label on 6-month CR only if durability is mature.",
   "type": "data",
   "why": "Durability data decide label and reimbursement.",
@@ -1281,9 +1281,9 @@
   "direction": "good",
   "why_underappreciated": "Narrative anchors on Korlym generic erosion; launch uptake and NCCN status are newer than models.",
   "source": "https://www.biospace.com/press-releases/corcept-therapeutics-announces-second-quarter-2026-financial-results-and-provides-corporate-update",
-  "suggestion": "Disclose Lifyorli patient persistence, treatment duration and new-patient starts monthly, with SG&A trajectory, so investors can model launch economics ahead of the EC and December 17 Cushing's PDUFA.",
+  "suggestion": "With the relacorilant review extended to Mar 17 2027 over label terms, disclose the label points under negotiation and Lifyorli's Q4 run-rate.",
   "type": "data",
-  "why": "Persistence drives ovarian revenue; SG&A rose 51% year over year.",
+  "why": "The extension signals approval is likely but the label is in play.",
   "conf": "high"
  },
  "FTH": {
@@ -2126,9 +2126,9 @@
   "direction": "bad",
   "why_underappreciated": "Approval is about five months later than a Dec 2026 review catalyst implies.",
   "source": "https://www.sec.gov/Archives/edgar/data/0001953926/000110465926095437/tm2622871d1_ex99-1.htm",
-  "suggestion": "Set SLE Phase 3 go/no-go criteria before SunStone Phase 2 data in Q4 2026, and avoid further ATM sales near $27 ahead of the May 2027 PDUFA.",
+  "suggestion": "After the SunStone SLE miss, say whether the biomarker-positive (~50%) subgroup justifies another lupus study or capital goes to the IgG4-RD launch and ZB021.",
   "type": "action",
-  "why": "SunStone readout drives value; ATM dilution is optional with funding to Q2 2029.",
+  "why": "Capital allocation after the SLE miss decides the post-approval story.",
   "conf": "high"
  },
  "ARMP": {
@@ -3992,15 +3992,15 @@
  },
  "ABSI": {
   "ticker": "ABSI",
-  "kind": "biological",
-  "datum": "HEADLINE SAD (n=32, cutoff Jun 8 2026) reported half-life of at least 65 days and no SAEs, but no prolactin-receptor target-engagement biomarker and no human hair data; regrowth evidence is mouse-only vs minoxidil.",
-  "metric": "No human efficacy or biomarker data",
-  "direction": "bad",
-  "why_underappreciated": "Half-life and safety headline overshadows that proof of target engagement and efficacy in humans is absent.",
-  "source": "https://investors.absci.com/news-releases/news-release-details/absci-announces-positive-interim-phase-1-data-headlinetm-trial",
-  "suggestion": "Report receptor occupancy or prolactin-rise target engagement from the MAD cohorts alongside the hair-count interim, so a miss can be separated from underdosing.",
+  "kind": "clinical",
+  "datum": "Dec 15 2026 interim: ABS-201 300 mg +30.6 hairs/cm² placebo-adjusted (TAHC) at 26 weeks, +52.3/cm² total hair count; 600/1,200 mg only trend; blinded safety, no treatment-related SAEs; full 26-week data 2Q27.",
+  "metric": "+30.6 hairs/cm² at 300 mg",
+  "direction": "good",
+  "why_underappreciated": "Only the lowest dose has read out; the dose response is the real test.",
+  "source": "Absci 8-K Ex.99.1 Dec 15 2026",
+  "suggestion": "Explain why the higher doses only trend and what the full 26-week data (2Q27) must show for a Ph3 go decision.",
   "type": "data",
-  "why": "Separates dosing failure from target failure before the binary readout.",
+  "why": "Dose response decides whether the interim is real.",
   "conf": "high"
  },
  "CNXU": {
@@ -4141,9 +4141,9 @@
   "direction": "good",
   "why_underappreciated": "Buried in extension update; market focused on the September lupus miss.",
   "source": "https://www.sec.gov/Archives/edgar/data/0001847367/000184736726000016/alms-20260813xex99d1.htm",
-  "suggestion": "Use ONWARD3 54% PASI 100 at 48 weeks to seek an ex-US partner or co-promote before the Q4 2026 NDA; runway ends Q4 2027, a year after NDA.",
-  "type": "action",
-  "why": "Partner upfront funds launch before runway ends in Q4 2027.",
+  "suggestion": "With the NDA submitted Dec 9, disclose the FDA filing decision (~Feb 2027), launch funding after the 1/3 workforce cut, and the 48-week ONWARD3 data (54% PASI 100) in the label talks.",
+  "type": "data",
+  "why": "Acceptance, the review class and cash to launch are the next tests.",
   "conf": "high"
  },
  "ARQT": {
@@ -4266,14 +4266,14 @@
  "MLTX": {
   "ticker": "MLTX",
   "kind": "regulatory",
-  "datum": "BLA submitted Sep 30 2026 (that date is not a PDUFA date); FDA filing decision due about 60 days later, ~late Nov 2026, with Day-74 point mid-Dec; Hercules loan $100M drawn.",
-  "metric": "BLA filing acceptance timing",
+  "datum": "FDA accepted the sonelokimab HS BLA with a PDUFA goal of Sep 30 2027 and no advisory committee (Dec 15 2026); NOVA Ph3 in palmoplantar pustulosis dosed its first patient; Hercules loan $100M drawn.",
+  "metric": "PDUFA Sep 30 2027",
   "direction": "good",
-  "why_underappreciated": "Supplied catalyst date mislabels submission as decision; acceptance and review class are next events.",
-  "source": "https://www.panabee.com/news/moonlake-submits-bla-for-sonelokimab-in-hidradenitis-suppurativa ; MoonLake Q2 2026 10-Q",
-  "suggestion": "Disclose by the Day-74 letter (~mid-Dec 2026) whether review is priority or standard, and FDA's pre-BLA data-package agreement, alongside 52-week VELA HiSCR75 67.2% versus bimekizumab.",
+  "why_underappreciated": "Standard review pushes approval to late 2027, so debt service and launch build run ~9 months before revenue.",
+  "source": "https://www.sec.gov/Archives/edgar/data/1821586/000121390026129482/",
+  "suggestion": "Lay out cash to the Sep 30 2027 PDUFA and launch, including Hercules covenants, and show 52-week VELA HiSCR75 (67.2%) against bimekizumab in the label discussion.",
   "type": "data",
-  "why": "Review class sets approval timing, which drives the debt and launch plan.",
+  "why": "With approval ~9 months out, runway and the label carry the stock.",
   "conf": "med"
  },
  "NKTR": {
@@ -4908,9 +4908,9 @@
   "direction": "bad",
   "why_underappreciated": "Efficacy headline dominates; systemic-reaction data are missing and going-concern language is new.",
   "source": "https://www.biospace.com/press-releases/dbv-technologies-announces-positive-topline-results-from-phase-3-vitesse-trial-of-viaskin-peanut-patch-in-peanut-allergic-children-aged-4-7-years ; https://www.sec.gov/Archives/edgar/data/0001613780/000162828026067930/dbvt-20260930.htm",
-  "suggestion": "Disclose systemic-reaction and epinephrine-use rates and reasons for the 3.2% AE discontinuations ahead of the Q4 2026 filing decision; label risk, not efficacy, is the open question.",
-  "type": "action",
-  "why": "Label risk shapes uptake and Priority Review odds.",
+  "suggestion": "With standard review and a Sep 29 2027 PDUFA, show cash runway past the decision (going-concern note, $165.7M into Q3 2027) and the financing plan.",
+  "type": "data",
+  "why": "The decision now lands at the edge of the cash runway.",
   "conf": "high"
  },
  "SRPT": {
@@ -6151,14 +6151,14 @@
  "IVA": {
   "ticker": "IVA",
   "kind": "clinical",
-  "datum": "NATiV3 main cohort has 1,009 F2-F3 patients, 90% power under assumptions more conservative than Phase IIb; 72-week last visit done Sep 2026, topline Q4 2026.",
-  "metric": "NATiV3 power assumptions",
-  "direction": "good",
+  "datum": "NATiV3 topline (guided Q4 2026) was not delivered: liver-biopsy reads were unreliable and an FDA-agreed re-read plan pushes topline into 2027 (Dec 9); cash only to mid-2027 and the EUR55M debt tranche needs a positive readout.",
+  "metric": "Topline delayed to 2027",
+  "direction": "bad",
   "why_underappreciated": "Conservative power assumptions rarely modeled; readout priced as a coin flip.",
   "source": "https://www.marketbeat.com/instant-alerts/transcript-inventiva-q2-earnings-call-highlights-2026-09-28/",
-  "suggestion": "Before NATiV3 topline, line up milestone-linked financing and a lanifibranor partnership option, since runway ends Q2 2027 and Tranche 3 warrants depend on positive data.",
-  "type": "action",
-  "why": "Runway to Q2 2027 and warrant overhang make dilution the risk.",
+  "suggestion": "Give a firm NATiV3 re-read timeline and a financing plan that does not depend on the EUR55M tranche.",
+  "type": "data",
+  "why": "Cash runs out around the new readout.",
   "conf": "med"
  }
 }
