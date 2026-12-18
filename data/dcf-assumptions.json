@@ -181,5 +181,9 @@
    150000
   ],
   "why": "Plausible US net price per patient-year (one-time for gene therapy) by cost category, used only by scripts/peak_check.py to catch input errors, so the ranges are wide: orphan $10K-$3M, specialty $3K-$200K, primary-care-sized populations $300-$120K (a big population can still carry a specialty biologic price), oncology $10K-$450K a year, cell/gene $10K (repeat-dose cell products) to $4.5M one-time, vaccines/anti-infectives $20 a dose to ~$150K (antivirals, rare-infection biologics). A price outside these is usually a unit error (per dose vs per year)."
+ },
+ "nol_382_haircut": {
+  "value": 0.5,
+  "why": "When a 10-K says a Sec. 382 ownership change has occurred, pre-change NOLs can only be used up to an annual limit (equity value at the change x the long-term tax-exempt rate, ~3-4%), so for a cash-burning biotech much of the balance is used late or expires. With no disclosed limit we count half; a disclosed limit caps yearly use instead, and no haircut applies when the filing says the NOLs that will expire unused were already removed."
  }
 }

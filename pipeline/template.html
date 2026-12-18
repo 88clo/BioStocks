@@ -3081,16 +3081,18 @@ function dcfRun(r,o){ // COMMERCIAL cash flows of one product if approved (no od
   // of sales with a launch floor), a post-launch R&D tail, tax with loss carry-forwards. Partner share / royalty applied.
   const A=DCF_A,c=dcfCat(r);if(!A||!c)return null;const rate=o.rate||r._rate||A.discount_rate.value,peak=o.peak;if(!(peak>0))return null;
   const L=Math.max(0,o.yrs||0),ramp=o.rampYrs||(c.ramp+(o.late?A.competition.later_entrant_ramp_years:0)+(o.rampAdd||0)),life=o.lifeLeft||c.life,ero=c.erosion;
-  const PT=(A.partner_terms||{})[r.ticker]||{},keep=(typeof r.econ_share==='number')?r.econ_share:(typeof PT.econ_share==='number'?PT.econ_share:1),roy=(typeof r.royalty_rate==='number')?r.royalty_rate:(typeof PT.royalty_rate==='number'?PT.royalty_rate:null);
-  const start=o.start||0,end=L+life+ero+1;let npv=0,nol=o.nol||0,cum=0,minCum=0;const rows=[];
+  const P=partnerOf(r),terr=P.terr,keep=terr*P.split,pkx=P.pkx,peakS=peak*pkx; // product sales; the company books terr x split of them
+  const start=(o.start>0&&P.product_now)?P.product_now:(o.start||0)*pkx,end=L+life+ero+1;let npv=0,nolPre=o.nol||0,nolNew=0,cum=0,minCum=0;const nolCap=o.nolCap>0?o.nolCap:Infinity,rows=[];
   for(let t=1;t<=end;t++){const since=t-L;let sales;
     if(since<=0)sales=start;else if(since<=ramp){const x=since/ramp,k=8,lo=1/(1+Math.exp(k/2)),hi=1/(1+Math.exp(-k/2)),f=(1/(1+Math.exp(-k*(x-0.5)))-lo)/(hi-lo);sales=start+(peak-start)*f;}
-    else if(since<=life)sales=peak;else sales=peak*Math.exp(-3*(since-life)/Math.max(1,ero));
-    let net,cogs,sg,rd,ebit;
-    if(roy!=null){net=sales*roy;cogs=0;sg=0;rd=0;ebit=net;}
-    else{const ns=sales*keep;net=ns;cogs=ns*c.cogs;const fl=o.floor===false?0:c.sgna_floor*keep;sg=(since>0||start>0)?Math.max(ns*c.sgna,fl):(t===L?fl*0.5:0); // launch prep in the approval year
-      rd=(since>0||start>0)?ns*A.rd_tail.value:0;ebit=ns-cogs-sg-rd;}
-    let tax=0;if(ebit<0)nol+=-ebit;else{const u=Math.min(nol,ebit);nol-=u;tax=(ebit-u)*A.tax.value;}
+    else if(since<=life)sales=peakS;else sales=peakS*Math.exp(-3*(since-life)/Math.max(1,ero));
+    let net,cogs=0,sg=0,rd=0,ebit;
+    const ns=sales*keep,ri=P.royIn(sales*(1-terr)),ro=ns*P.roy_out;net=ns+ri; // booked sales, royalties received on the partner's sales, royalties paid to a licensor
+    if(keep>0){cogs=ns*c.cogs;const fl=o.floor===false?0:c.sgna_floor*keep;sg=(since>0||start>0)?Math.max(ns*c.sgna,fl):(t===L?fl*0.5:0); // launch prep in the approval year
+      rd=(since>0||start>0)?ns*A.rd_tail.value:0;}
+    ebit=ns-cogs-sg-rd-ro+ri;
+    // tax losses: the model's own losses offset profits first, uncapped; pre-existing NOLs at most nolCap a year (Sec. 382)
+    let tax=0;if(ebit<0)nolNew+=-ebit;else{const u1=Math.min(nolNew,ebit),u2=Math.min(nolPre,nolCap,ebit-u1);nolNew-=u1;nolPre-=u2;tax=(ebit-u1-u2)*A.tax.value;}
     const cf=ebit-tax;cum+=cf;minCum=Math.min(minCum,cum);const pv=cf/Math.pow(1+rate,t);npv+=pv;rows.push({t:t,sales:sales,net:net,costs:net-ebit,ni:cf,pv:pv});}
   return {npv:npv,minCum:minCum,cat:c,rate:rate,ramp:ramp,life:life,rows:rows};}
 // Timing from the catalyst (Dec 18 2026): the stage table says a Phase 2 is ~6 years from approval, but a registrational Phase 2
@@ -3116,7 +3118,14 @@ function dcfDevRisk(r,L,rate,fullOh){const out={dev:0,oh:0,need:0,needOh:0,rows:
   return out;}
 // Tax losses (data/nol.json from SEC XBRL): disclosed federal NOLs, else 70% of the accumulated deficit (flagged estimate).
 const NOL_D=(function(){try{return {{DATA:nol}};}catch(e){return {};}})();
-function nolOf(r){const x=NOL_D&&NOL_D[r.ticker];if(!x)return null;if(x.nol>0)return {v:x.nol,est:false,src:'disclosed NOLs ('+x.end+')'};if(x.deficit>0)return {v:.7*x.deficit,est:true,src:'est. 70% of the '+fmtB(x.deficit)+' accumulated deficit ('+x.end+')'};return null;}
+// Sec. 382 (Dec 18 2026): when the 10-K says an ownership change has occurred, pre-change NOLs can be used only up to an annual
+// limit: that limit caps their yearly use when disclosed; otherwise the balance is cut by dcf-assumptions nol_382_haircut, unless
+// the filing says the NOLs that will expire unused were already removed from the disclosed balance.
+function nolOf(r){const x=NOL_D&&NOL_D[r.ticker];if(!x)return null;let o=null;
+  if(x.nol>0)o={v:x.nol,est:false,src:(x.src==='10-K text'?'federal NOLs, 10-K':'disclosed NOLs')+' ('+(x.end||x.tenk)+')'};else if(x.deficit>0)o={v:.7*x.deficit,est:true,src:'est. 70% of the '+fmtB(x.deficit)+' accumulated deficit ('+x.end+')'};
+  if(!o)return null;if(x.limited){o.limited=true;if(x.annual_limit>0){o.cap=x.annual_limit;o.src+='; Sec. 382 limit '+fmtB(x.annual_limit)+'/yr';}
+    else if(!x.reflected){const h=((DCF_A||{}).nol_382_haircut||{}).value||.5;o.v*=1-h;o.src+='; Sec. 382 ownership change: '+Math.round(h*100)+'% haircut';}else o.src+='; Sec. 382 limits already reflected';}
+  return o;}
 window.nolOf=nolOf;
 // Lifecycle credit: +10% of the lead's commercial value, only when our notes show a concrete label expansion under way
 // (a second indication in a registrational trial, a supplemental filing, a move to earlier lines). Flagged on the card.
@@ -3128,12 +3137,26 @@ window.lifecycleOf=lifecycleOf;
 // worth nothing; an established company selling it through an existing sales force has no floor. The product's value is the
 // better of (a) launching it alone and (b) a sale/partnership at DCF_A.acquirer_capture of the no-floor DCF (the seller's share
 // of the deal value; a 50/50 split of the surplus as a neutral bargaining assumption).
-function dcfBest(r,o){const a=dcfRun(r,o);if(!a)return null;const b=dcfRun(r,Object.assign({},o,{floor:false}));const cap=(DCF_A.acquirer_capture||{}).value||0.5;
+function dcfBest(r,o){const a=dcfRun(r,o);if(!a)return null;if(PARTNERS[r.ticker]&&partnerOf(r).partnered){a.via='terms';return a;} /* the lead is already partnered: its real terms, not a hypothetical deal */ const b=dcfRun(r,Object.assign({},o,{floor:false}));const cap=(DCF_A.acquirer_capture||{}).value||0.5;
   if(b){const pv=cap*b.npv;/* development is charged separately; only the commercial value is shared */ if(pv>a.npv){b.npv=pv;b.minCum=0;b.via='partner';return b;}}a.via='alone';return a;}
+// Partner terms (Dec 18 2026, data/partners.json): the lead's real economics from filings (territory, profit split, royalties in
+// and out, development cost share, milestones). Precedence: judged fields in the inputs (econ_share / royalty_rate) > partners.json
+// > dcf-assumptions partner_terms > 100% owned.
+const PARTNERS=(function(){try{return {{DATA:partners}};}catch(e){return {};}})();window.PARTNERS=PARTNERS;
+function partnerOf(r){const E=PARTNERS[r.ticker]||(DCF_A&&(DCF_A.partner_terms||{})[r.ticker])||{};const P={terr:1,split:1,roy_out:0,dev_share:1,milestones:0,pkx:1,product_now:null,src:E.src||null,why:E.why||null,known:!!PARTNERS[r.ticker]};
+  if(typeof E.terr==='number')P.terr=E.terr;if(typeof E.split==='number')P.split=E.split;else if(typeof E.econ_share==='number')P.split=E.econ_share;
+  if(typeof E.roy_out==='number')P.roy_out=E.roy_out;if(typeof E.dev_share==='number')P.dev_share=E.dev_share;if(E.milestones>0)P.milestones=E.milestones;
+  if(E.product_peak>0&&r.peak_sales>0)P.pkx=E.product_peak/r.peak_sales;if(E.product_now>0)P.product_now=E.product_now;
+  let rin=typeof E.roy_in==='number'?E.roy_in:(typeof E.royalty_rate==='number'?E.royalty_rate:0),tiers=Array.isArray(E.roy_tiers)?E.roy_tiers:null;
+  if(typeof r.econ_share==='number')P.split=r.econ_share;if(typeof r.royalty_rate==='number'){P.terr=0;rin=r.royalty_rate;tiers=null;}
+  if(!PARTNERS[r.ticker]&&typeof E.royalty_rate==='number')P.terr=0;
+  P.royIn=tiers?function(x){let v=0;for(let i=0;i<tiers.length;i++){const lo=tiers[i][0],hi=i+1<tiers.length?tiers[i+1][0]:Infinity;if(x>lo)v+=(Math.min(x,hi)-lo)*tiers[i][1];}return v;}:function(x){return x*rin;};
+  P.partnered=P.terr<1||P.split<1||rin>0||!!tiers;return P;}
+window.partnerOf=partnerOf;
 // Partner economics (Dec 18 2026): we have no structured partner fields. A judged share sits in dcf-assumptions partner_terms;
 // otherwise, when our notes say the lead is partnered, licensed or earns royalties, the card flags that the DCF assumes the
 // company keeps 100% of the economics.
-function partnerFlag(r){const PT=DCF_A&&(DCF_A.partner_terms||{})[r.ticker];if(PT)return {judged:true,why:PT.why};if(typeof r.econ_share==='number'||typeof r.royalty_rate==='number')return {judged:true,why:'judged in inputs'};
+function partnerFlag(r){const PT=PARTNERS[r.ticker]||(DCF_A&&(DCF_A.partner_terms||{})[r.ticker]);if(PT)return {judged:true,why:PT.why,src:PT.src||null};if(typeof r.econ_share==='number'||typeof r.royalty_rate==='number')return {judged:true,why:'judged in inputs'};
   const tx=['drug','value_driver','pitch_concise','deal','pipeline_note','notes','val_note','stage_full','diff_detail'].map(k=>String(r[k]||'')).join(' ');
   const m=tx.match(/[^.;]{0,40}(partner(ed|ship)? with|collaborat\w* with|co-?commerciali\w*|licensed (to|from)|out-?licens\w*|royalt\w*|profit[- ]shar\w*|50\/50)[^.;]{0,40}/i);return m?{judged:false,why:m[0].trim()}:null;}
 window.partnerFlag=partnerFlag;
@@ -3232,14 +3255,17 @@ function valParts(r){
   const rate=r._rate||(DCF_A?DCF_A.discount_rate.value:.1);
   if(useDCF){nl=nolOf(r);life=lifecycleOf(r);}
   if(useDCF&&y0>0){const fy=dcfFilingYrs(r);if(fy!=null&&fy<y){N.push('approval in ~'+fy+' yr'+(fy>1?'s':'')+' (filing dated in the catalyst; the stage table says '+y+')');y=fy;}
-    if(r._dy)y+=r._dy;const o={peak:pk,yrs:y,late:dcfLate(r),nol:nl?nl.v:0};D=dcfBest(r,o);
+    if(r._dy)y+=r._dy;const o={peak:pk,yrs:y,late:dcfLate(r),nol:nl?nl.v:0,nolCap:nl&&nl.cap||0};D=dcfBest(r,o);
     if(D){const D0=nl?dcfBest(r,Object.assign({},o,{nol:0})):D,Dnf=dcfRun(r,Object.assign({},o,{floor:false}));var LcNF=Dnf?Math.max(0,Dnf.npv):0;Lc=Math.max(0,D.npv);nolV=Math.max(0,Lc-Math.max(0,D0.npv));
       if(life){const add=life.k*Lc;Lc+=add;life=Object.assign({add:add},life);}
-      pipe=dcfPipe(r,rate,Lc);devR=dcfDevRisk(r,y,rate,pipe.v>0);pipe.rows.forEach(x=>{if(x.via==='alone')devR.need+=x.dev;}); /* engine v4: the valued programs carry their own overhead share and their development needs funding too */
+      pipe=dcfPipe(r,rate,Lc);devR=dcfDevRisk(r,y,rate,pipe.v>0);const PP=partnerOf(r); /* engine v4 + partner terms */
+      if(PP.dev_share<1){let dv=0;devR.rows.forEach(x=>{dv+=x.dev;x.dev*=PP.dev_share;});devR.need-=dv*(1-PP.dev_share);devR.dev*=PP.dev_share;N.push('partner pays '+Math.round((1-PP.dev_share)*100)+'% of remaining development');}
+      if(PP.milestones>0){const ms=PP.milestones/Math.pow(1+rate,y);Lc+=ms;N.push('+ '+fmtB(ms)+' partner milestones on approval (PV of '+fmtB(PP.milestones)+')');}
+      pipe.rows.forEach(x=>{if(x.via==='alone')devR.need+=x.dev;}); /* the valued programs' development needs funding too */
       const nc=netCash(r);fin=Math.max(0,devR.need-Math.max(0,nc))*DCF_A.pre_success_financing_cost.value;devR.finOh=Math.max(0,devR.needOh-Math.max(0,nc))*DCF_A.pre_success_financing_cost.value;
       fundS=Math.max(0,-D.minCum-Math.max(0,nc-devR.need))*DCF_A.post_success_funding_cost.value;
       Lu=Lc;lead=pos*Lc-devR.dev-devR.oh-fin;lpk=pk>0?Lc/pk:lpk;
-      N.push('if approved: DCF at '+Math.round(D.rate*100)+'% ('+D.cat.label+(D.via==='partner'?', sold/partnered':'')+') = '+fmtB(Lc)+'; remaining development '+fmtB(devR.dev)+' and overhead '+fmtB(devR.oh)+' (risk-weighted)'+(fin>0?'; financing '+fmtB(fin):''));}}
+      N.push('if approved: DCF at '+Math.round(D.rate*100)+'% ('+D.cat.label+(D.via==='partner'?', sold/partnered':D.via==='terms'?', partner terms':'')+') = '+fmtB(Lc)+'; remaining development '+fmtB(devR.dev)+' and overhead '+fmtB(devR.oh)+' (risk-weighted)'+(fin>0?'; financing '+fmtB(fin):''));}}
   const rq=r.rev_q, run=(typeof rq==='number'&&rq>0)?4*rq:0;
   // Approved products: a launch is still a bet. Two DCFs from today's sales: one ramping to our peak over the years left to peak
   // (r.yrs_peak, else ~4), one stalling at today's sales. The launch odds (r.pos_comm when judged, else PoS when below 100%, else
@@ -3249,7 +3275,7 @@ function valParts(r){
     pc=(typeof r.pos_comm==='number')?r.pos_comm:(run>=.7*pk?pos:Math.min(pos,commMed()));
     const lossy=typeof r.net_income==='number'&&r.net_income<0;Lf=run*(lossy?Math.min(PM,1):PM);Lu=Math.max(Lf,PM*pk*dfp);
     if(useDCF){const yrsOn=r.approved_on?Math.max(0,(Date.now()-Date.parse(r.approved_on))/3.156e10):0,c0=dcfCat(r),lifeLeft=c0?Math.max(5,Math.round(c0.life-yrsOn)):null;
-      const ow={peak:Math.max(pk,run),yrs:0,start:run,rampYrs:Math.max(1,yp+(r._dy||0)),lifeLeft:lifeLeft,nol:nl?nl.v:0},os=Object.assign({},ow,{peak:Math.max(run,1e6)});
+      const ow={peak:Math.max(pk,run),yrs:0,start:run,rampYrs:Math.max(1,yp+(r._dy||0)),lifeLeft:lifeLeft,nol:nl?nl.v:0,nolCap:nl&&nl.cap||0},os=Object.assign({},ow,{peak:Math.max(run,1e6)});
       const Dw=dcfBest(r,ow),Ds=dcfBest(r,os);
       if(Dw&&Ds){Lf=Math.max(0,Ds.npv);Lu=Math.max(Lf,Dw.npv);if(nl){const Dw0=dcfBest(r,Object.assign({},ow,{nol:0}));nolV=Math.max(0,Lu-Math.max(0,Dw0.npv));}
         if(life){const add=life.k*Lu;Lu+=add;life=Object.assign({add:add},life);}

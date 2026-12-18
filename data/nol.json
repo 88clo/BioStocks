@@ -1,1762 +1,2931 @@
 {
 "ABCL": {
 "deficit": 168832000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-24"
 },
 "ABEO": {
-"end": "2025-12-31",
-"nol": 11600000,
-"src": "10-K tax note"
+"end": "2026-03-17",
+"nol": 310700000.0,
+"src": "10-K text",
+"tenk": "2026-03-17",
+"url": "https://www.sec.gov/Archives/edgar/data/318306/000149315226010413/form10-k.htm",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 11600000
 },
 "ABSI": {
-"end": "2025-12-31",
-"nol": 322100000,
-"src": "10-K tax note"
+"end": "2026-03-24",
+"nol": 322100000.0,
+"src": "10-K text",
+"tenk": "2026-03-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000068/absi-20251231.htm",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 322100000
 },
 "ABUS": {
 "deficit": 1156406000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-23"
 },
 "ACAD": {
 "deficit": 1724725000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"limited": true,
+"src": "est",
+"tenk": "2026-02-26",
+"why382": "We have experienced ownership changes in the past and we may experience additional ownership changes in the future as a result of subsequent shifts in our stock ownership, some of which may be outside of our control."
 },
 "ACOG": {
 "deficit": 118909554,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-31",
+"nol": 11000000.0,
+"src": "10-K text",
+"tenk": "2026-03-31",
+"url": "https://www.sec.gov/Archives/edgar/data/1655923/000121390026037614/ea0280314-10k_alphacog.htm"
 },
 "ACRS": {
 "deficit": 1027623000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 568200000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1557746/000110465926020540/acrs-20251231x10k.htm"
 },
 "ACRV": {
 "deficit": 329784000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-19",
+"nol": 153200000.0,
+"src": "10-K text",
+"tenk": "2026-03-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1781174/000119312526115123/acrv-20251231.htm"
 },
 "ADAG": {
 "end": "2025-12-31",
 "nol": 158248572,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 158248572
 },
 "ADCT": {
 "deficit": 1710778000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-10"
 },
 "ADMA": {
 "deficit": 28619000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-25",
+"nol": 28100000.0,
+"src": "10-K text",
+"tenk": "2026-02-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1368514/000114036126006815/ef20059416_10-k.htm"
 },
 "ADRX": {
 "deficit": 297242000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "AGEN": {
 "deficit": 2141355000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-16",
+"nol": 992400000.0,
+"src": "10-K text",
+"tenk": "2026-03-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1098972/000119312526108632/agen-20251231.htm"
 },
 "AGIO": {
 "deficit": 826564000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-12",
+"limited": true,
+"nol": 515799999.99999994,
+"reflected": true,
+"src": "10-K text",
+"tenk": "2026-02-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1439222/000143922226000025/agio-20251231.htm",
+"why382": "The impact of the historical ownership changes has been reflected in our deferred tax assets in the table above."
 },
 "AKBA": {
 "deficit": 1716021000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-26"
 },
 "AKTS": {
 "deficit": 228972000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-30",
+"nol": 45800000.0,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/2035832/000119312526131748/aktis_12.31.25_10k.htm"
 },
 "ALEC": {
 "deficit": 893376000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-25",
+"nol": 375600000.0,
+"src": "10-K text",
+"tenk": "2026-02-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm"
 },
 "ALKS": {
 "deficit": 784486000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-25"
 },
 "ALLO": {
 "deficit": 2146362000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-12"
 },
 "ALMS": {
 "deficit": 1232031000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-19",
+"limited": true,
+"nol": 281200000.0,
+"src": "10-K text",
+"tenk": "2026-03-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1847367/000184736726000006/alms-20251231x10k.htm",
+"why382": "As of December 31, 2025, we completed a Section 382 analysis which indicated that we have experienced an ownership change and resulted in the expiration of US federal net credits before utilization and, as such, we recognized a reduction of deferred tax assets."
 },
 "ALNY": {
 "deficit": 4164704000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-12",
+"nol": 3230000000.0,
+"src": "10-K text",
+"tenk": "2026-02-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1178670/000162828026007497/alny-20251231.htm"
 },
 "ALT": {
 "deficit": 726479000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-06",
+"nol": 366600000.0,
+"src": "10-K text",
+"tenk": "2026-03-06",
+"url": "https://www.sec.gov/Archives/edgar/data/1326190/000132619026000018/alt-20251231x10k.htm"
 },
 "ALXO": {
 "deficit": 780541000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-09"
 },
 "AMLX": {
 "deficit": 881623000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-03",
+"nol": 362100000.0,
+"src": "10-K text",
+"tenk": "2026-03-03",
+"url": "https://www.sec.gov/Archives/edgar/data/1658551/000119312526086645/amlx-20251231.htm"
 },
 "AMRN": {
 "deficit": 1725261000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-02"
 },
 "ANAB": {
-"end": "2025-12-31",
-"nol": 154100000,
-"src": "10-K tax note"
+"end": "2026-09-21",
+"nol": 174200000.0,
+"src": "10-K text",
+"tenk": "2026-09-21",
+"url": "https://www.sec.gov/Archives/edgar/data/1370053/000119312526396696/anab-20260630.htm",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 154100000
 },
 "ANIX": {
 "deficit": 259364000,
+"deficit_end": "2026-07-31",
 "end": "2026-07-31",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-01-12"
 },
 "ANNX": {
 "deficit": 1068097000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-30",
+"limited": true,
+"nol": 556100000.0,
+"reflected": true,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/1528115/000119312526131782/annx-20251231.htm",
+"why382": "We completed a study through December 31, 2025, to determine whether an ownership change had occurred under Section 382 or 383 of the Code, and we determined that ownership changes occurred in 2011, 2014, 2020 and 2023."
 },
 "ANRO": {
 "deficit": 280633000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-16",
+"nol": 78500000.0,
+"src": "10-K text",
+"tenk": "2026-03-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1999480/000199948026000002/alto-20251231.htm"
 },
 "ANTX": {
 "deficit": 267120000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-17"
 },
 "APMD": {
 "deficit": 233214000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "AQST": {
 "deficit": 494415000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-04"
 },
 "ARCT": {
 "deficit": 572753000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-03",
+"nol": 115500000.0,
+"src": "10-K text",
+"tenk": "2026-03-03",
+"url": "https://www.sec.gov/Archives/edgar/data/1768224/000119312526088391/arct-20251231.htm"
 },
 "ARDX": {
 "deficit": 1002002000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-19",
+"limited": true,
+"nol": 572800000.0,
+"src": "10-K text",
+"tenk": "2026-02-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000013/ardx-20251231.htm",
+"why382": "We have experienced ownership changes in the past and may experience additional ownership changes in the future, as a result of subsequent changes in our stock ownership, some of which are outside our control."
 },
 "ARMP": {
 "deficit": 487882000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-25",
+"nol": 194200000.0,
+"src": "10-K text",
+"tenk": "2026-03-25",
+"url": "https://www.sec.gov/Archives/edgar/data/921114/000110465926034532/armp-20251231x10k.htm"
 },
 "ARQT": {
 "deficit": 1125569000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-25",
+"limited": true,
+"nol": 761300000.0,
+"src": "10-K text",
+"tenk": "2026-02-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1787306/000178730626000018/arqt-20251231.htm",
+"why382": "The Company has completed Section 382 studies that concluded the Company has experienced ownership changes since inception."
 },
 "ARTV": {
 "deficit": 407892000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-10",
+"nol": 195000000.0,
+"src": "10-K text",
+"tenk": "2026-03-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1817241/000119312526100135/artv-20251231.htm"
 },
 "ARVN": {
 "deficit": 1554500000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-24",
+"limited": true,
+"nol": 533600000.0,
+"src": "10-K text",
+"tenk": "2026-02-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1655759/000162828026011226/arvn-20251231.htm",
+"why382": "Based on this analysis, the Company determined that ownership changes occurred on July 31, 2018 and December 31, 2020 due to various equity offerings, vesting of restricted stock awards and stock option exercises."
 },
 "ARWR": {
 "deficit": 2351360000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-11-12",
+"nol": 635400000.0,
+"src": "10-K text",
+"tenk": "2026-11-12",
+"url": "https://www.sec.gov/Archives/edgar/data/879407/000087940726000078/arwr-20260930.htm"
 },
 "ASMB": {
 "deficit": 865239000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"limited": true,
+"reflected": true,
+"src": "est",
+"tenk": "2026-03-19",
+"why382": "We have experienced ownership changes in the past, most recently in August 2025, and future equity issuances may result in additional ownership change."
 },
 "ASPE": {
 "deficit": 289132000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "ATRA": {
 "deficit": 2033073000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"limited": true,
+"src": "est",
+"tenk": "2026-03-16",
+"why382": "We performed a Section 382 analysis of transactions in our stock through December 31, 2024 and concluded that we have experienced ownership changes since inception that we believe under Section 382 of the Code will result in limitations on our ability to use certain pre-change NOLs and credits."
 },
 "ATTO": {
 "deficit": 172624000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "ATYR": {
 "deficit": 645525000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"limited": true,
+"src": "est",
+"tenk": "2026-03-05",
+"why382": "We have experienced ownership changes in the past, and may experience future ownership changes, under Section 382 of the Code that could affect our ability to utilize our NOL carryforwards to offset our income."
 },
 "AUPH": {
 "end": "2025-12-31",
 "nol": 197400000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-02-26",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 197400000
 },
 "AURA": {
 "deficit": 591806000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-30",
+"nol": 318900000.0,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/1501796/000119312526130401/aura-20251231.htm"
 },
 "AUTL": {
 "end": "2025-12-31",
 "nol": 953600000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-27",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 953600000
 },
 "AVBP": {
 "deficit": 538167000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-05"
 },
 "AVIR": {
 "deficit": 633104000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-05",
+"nol": 202800000.0,
+"src": "10-K text",
+"tenk": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1593899/000119312526094159/avir-20251231.htm"
 },
 "AVLN": {
 "deficit": 350822000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "AVTX": {
 "deficit": 523455000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"limited": true,
+"src": "est",
+"tenk": "2026-03-23",
+"why382": "The Company has undergone an ownership change study through June 2020 and has determined that a \u201cchange in ownership\u201d as defined by IRC Section 382 of the Internal Revenue Code of 1986, as amended, and the rules and regulations promulgated thereunder, did occur in February 2012, July 2014, and April"
 },
 "AVXL": {
-"end": "2025-09-30",
-"nol": 12100000,
-"src": "10-K tax note"
+"end": "2025-11-25",
+"nol": 12100000.0,
+"src": "10-K text",
+"tenk": "2025-11-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1314052/000173112225001596/e7052_10-k.htm",
+"xbrl_end": "2025-09-30",
+"xbrl_nol": 12100000
 },
 "AXSM": {
-"end": "2025-12-31",
-"nol": 577900000,
-"src": "10-K tax note"
+"end": "2026-02-23",
+"nol": 577900000.0,
+"src": "10-K text",
+"tenk": "2026-02-23",
+"url": "https://www.sec.gov/Archives/edgar/data/1579428/000119312526064267/axsm-20251231.htm",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 577900000
 },
 "BBIO": {
 "deficit": 4194163000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-24",
+"nol": 1700000000.0,
+"src": "10-K text",
+"tenk": "2026-02-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000009/bbio-20251231.htm"
 },
 "BBOT": {
 "deficit": 489303000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-05",
+"nol": 148800000.0,
+"src": "10-K text",
+"tenk": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1869105/000119312526094112/bbot-20251231.htm"
 },
 "BBTX": {
 "deficit": 91822000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "BCAX": {
 "deficit": 541862000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-30",
+"nol": 191600000.0,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/2023658/000162828026022010/bcax-20251231.htm"
 },
 "BCRX": {
 "deficit": 2111680000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-26"
 },
 "BCYC": {
 "deficit": 1021387000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-17"
 },
 "BDTX": {
 "deficit": 493693000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-16",
+"nol": 322000000.0,
+"src": "10-K text",
+"tenk": "2026-03-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1701541/000170154126000009/bdtx-20251231.htm"
 },
 "BEAM": {
 "deficit": 1992620000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-24",
+"limited": true,
+"nol": 511700000.0,
+"src": "10-K text",
+"tenk": "2026-02-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1745999/000119312526065194/beam-20251231.htm",
+"why382": "We completed a Section 382 study as of December 31, 2024, and determined that no historical ownership changes occurred since December 2021."
 },
 "BHC": {
 "deficit": 10396000000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-19"
 },
 "BHVN": {
 "end": "2023-09-30",
 "nol": 598679000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-02",
+"xbrl_end": "2023-09-30",
+"xbrl_nol": 598679000
 },
 "BIOA": {
 "deficit": 415270000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-24",
+"nol": 204100000.0,
+"src": "10-K text",
+"tenk": "2026-03-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1709941/000119312526120873/bioa-20251231.htm"
 },
 "BLSM": {
 "deficit": 203800000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "BLTE": {
 "end": "2024-12-31",
 "nol": 4897000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"xbrl_end": "2024-12-31",
+"xbrl_nol": 4897000
 },
 "BMRN": {
 "deficit": 9009000,
+"deficit_end": "2025-03-31",
 "end": "2025-03-31",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-26"
 },
 "BNTC": {
 "deficit": 286647000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-09-14"
 },
 "BRVE": {
 "deficit": 122402000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "CABA": {
 "deficit": 664543000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-23",
+"nol": 319900000.0,
+"src": "10-K text",
+"tenk": "2026-03-23",
+"url": "https://www.sec.gov/Archives/edgar/data/1759138/000175913826000011/caba-20251231.htm"
 },
 "CADL": {
 "deficit": 300026000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-12",
+"nol": 141100000.0,
+"src": "10-K text",
+"tenk": "2026-03-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1841387/000119312526103134/cadl-20251231.htm"
 },
 "CAMP": {
 "deficit": 372973000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-05"
 },
 "CAPR": {
 "deficit": 422209585,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"limited": true,
+"src": "est",
+"tenk": "2026-03-17",
+"why382": "We have experienced an ownership change that we believe under Section 382 of the Code will result in limitation in our ability to utilize net operating losses and credits."
 },
 "CBIO": {
 "deficit": 257655000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 46600000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1253689/000162828026011983/cbio-20251231.htm"
 },
 "CCCC": {
 "deficit": 809300000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 474900000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1662579/000162828026012000/cccc-20251231.htm"
 },
 "CELC": {
 "deficit": 653939000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-26"
 },
 "CGEM": {
 "end": "2025-12-31",
+"limited": true,
 "nol": 312600000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-10",
+"why382": "We have experienced ownership changes in the past, and we may also experience additional ownership changes in the future as a result of subsequent shifts in our stock ownership, some of which may be outside of our control.",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 312600000
 },
 "CGEN": {
 "deficit": 453415000,
+"deficit_end": "2025-12-31",
 "end": "2025-12-31",
-"src": "accumulated deficit"
+"src": "est"
 },
 "CGON": {
 "deficit": 575125000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-27"
 },
 "CGTX": {
 "deficit": 211294000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-26",
+"nol": 136700000.0,
+"src": "10-K text",
+"tenk": "2026-03-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1455365/000110465926034880/cgtx-20251231x10k.htm"
 },
 "CHRS": {
 "deficit": 1481261000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-09",
+"nol": 792600000.0,
+"src": "10-K text",
+"tenk": "2026-03-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1512762/000110465926025308/chrs-20251231x10k.htm"
 },
 "CING": {
 "deficit": 155288781,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-18"
 },
 "CLDX": {
 "deficit": 2041726000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-25",
+"nol": 842900000.0,
+"src": "10-K text",
+"tenk": "2026-02-25",
+"url": "https://www.sec.gov/Archives/edgar/data/744218/000110465926019652/cldx-20251231x10k.htm"
 },
 "CLYM": {
 "deficit": 331520000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-05"
 },
 "CMPX": {
 "deficit": 501814000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-05",
+"nol": 200400000.0,
+"src": "10-K text",
+"tenk": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1738021/000117184326001337/cmpx20251231_10k.htm"
 },
 "CNXU": {
 "deficit": 16270277,
+"deficit_end": "2026-07-31",
 "end": "2026-07-31",
-"src": "accumulated deficit"
+"src": "est"
 },
 "COAG": {
 "deficit": 255999000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "COGT": {
 "deficit": 1493603000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-17",
+"nol": 428300000.0,
+"src": "10-K text",
+"tenk": "2026-02-17",
+"url": "https://www.sec.gov/Archives/edgar/data/1622229/000119312526053334/cogt-20251231.htm"
 },
 "COLL": {
 "deficit": 79925000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 66599999.99999999,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1267565/000162828026011992/coll-20251231.htm"
+},
+"CORT": {
+"end": "2026-02-24",
+"nol": 397800000.0,
+"src": "10-K text",
+"tenk": "2026-02-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026011091/cort-20251231.htm"
 },
 "COYA": {
 "deficit": 86426268,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-16"
 },
 "CPIX": {
 "end": "2026-06-30",
 "nol": 44100000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-09",
+"xbrl_end": "2026-06-30",
+"xbrl_nol": 44100000
 },
 "CRBP": {
 "deficit": 651190000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-09",
+"nol": 292300000.0,
+"src": "10-K text",
+"tenk": "2026-03-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1595097/000119312526098530/crbp-20251231.htm"
 },
 "CRDF": {
 "deficit": 460464000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-24"
 },
 "CRMD": {
 "end": "2025-12-31",
 "nol": 91.5,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-05",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 91.5
 },
 "CRSP": {
 "deficit": 2273073000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-12"
 },
 "CRVS": {
 "deficit": 464287000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-12",
+"nol": 285900000.0,
+"src": "10-K text",
+"tenk": "2026-03-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1626971/000110465926027047/crvs-20251231x10k.htm"
 },
 "CTMX": {
 "deficit": 770861000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-16",
+"nol": 394500000.0,
+"src": "10-K text",
+"tenk": "2026-03-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1501989/000119312526107146/ctmx-20251231.htm"
 },
 "CTNM": {
 "deficit": 225687000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-05",
+"nol": 135500000.0,
+"src": "10-K text",
+"tenk": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1855175/000162828026015165/ctnm-20251231.htm"
 },
 "CTOR": {
 "deficit": 105107566,
+"deficit_end": "2026-06-30",
 "end": "2026-06-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2025-12-23"
 },
 "CTY": {
 "deficit": 166453000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "CUE": {
 "deficit": 576727000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-16",
+"nol": 224100000.0,
+"src": "10-K text",
+"tenk": "2026-03-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1645460/000119312526108287/cue-20251231.htm"
 },
 "CYTK": {
 "deficit": 4081581000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"limited": true,
+"src": "est",
+"tenk": "2026-02-26",
+"why382": "We do not believe the Company has experienced an ownership change since 2006, however, a portion of its NOLs and tax credits prior to 2007 will be subject to limitations under Section 382."
 },
 "DBVT": {
 "deficit": 334800000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-26"
 },
 "DERM": {
 "deficit": 102315000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-26"
 },
 "DFTX": {
 "deficit": 869717000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 323400000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1813814/000119312526076742/dftx-20251231.htm"
 },
 "DMAC": {
 "deficit": 204259000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-30"
 },
 "DMRA": {
 "deficit": 578311000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-19",
+"nol": 65599999.99999999,
+"src": "10-K text",
+"tenk": "2026-03-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1800315/000119312526115922/dmra-20251231.htm"
 },
 "DNLI": {
 "deficit": 2237398000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"limited": true,
+"nol": 964900000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1714899/000171489926000021/dnli-20251231.htm",
+"why382": "We have experienced ownership changes in the past, and we may also experience ownership changes in the future as a result of subsequent shifts in our stock ownership, including in connection with our October 2022 and December 2025 offerings, some of which are outside our control."
 },
 "DNTH": {
-"end": "2025-09-30",
-"nol": 21700000,
-"src": "10-K tax note"
+"end": "2026-03-09",
+"limited": true,
+"nol": 475900000.0,
+"src": "10-K text",
+"tenk": "2026-03-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1690585/000169058526000006/dnth-20251231.htm",
+"why382": "We have experienced ownership changes in the past and may experience additional ownership changes in the future, as a result of subsequent changes in our stock ownership, some of which are outside our control; however, we have not completed an analysis to determine whether any such limitations have ",
+"xbrl_end": "2025-09-30",
+"xbrl_nol": 21700000
 },
 "DRTS": {
 "end": "2025-12-31",
 "nol": 111356000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 111356000
 },
 "DSGN": {
 "deficit": 355095000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-09",
+"limited": true,
+"nol": 145500000.0,
+"src": "10-K text",
+"tenk": "2026-03-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1807120/000119312526098491/dsgn-20251231.htm",
+"why382": "Based upon the study, we determined that we experienced multiple ownership changes during 2020, causing the annual utilization of NOLs, R&D credits, and other applicable tax attributes generated before then to be limited."
 },
 "DTIL": {
 "deficit": 586867000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-12",
+"nol": 340200000.0,
+"src": "10-K text",
+"tenk": "2026-03-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1357874/000162828026017019/dtil-20251231.htm"
 },
 "DYN": {
 "deficit": 1889104000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-02",
+"limited": true,
+"nol": 981600000.0,
+"src": "10-K text",
+"tenk": "2026-03-02",
+"url": "https://www.sec.gov/Archives/edgar/data/1818794/000119312526084178/dyn-20251231.htm",
+"why382": "We completed a Section 382 study of transactions in our stock through December 10, 2025 and concluded that we have experienced ownership changes since inception that we believe under Sections 382 and 383 of the Code will result in limitations in our ability to use certain pre-change NOLs and credits"
 },
 "EBS": {
 "deficit": 365900000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-27",
+"nol": 1058400000.0,
+"src": "10-K text",
+"tenk": "2026-02-27",
+"url": "https://www.sec.gov/Archives/edgar/data/1367644/000136764426000015/ebs-20251231.htm"
 },
 "EDIT": {
 "deficit": 1695108000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-09"
 },
 "EIKN": {
 "deficit": 1177988000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-30",
+"nol": 423600000.0,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/1861123/000119312526130395/eikn_form_10-k_2025.htm"
 },
 "ELDN": {
 "deficit": 475791000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-19",
+"nol": 117500000.0,
+"src": "10-K text",
+"tenk": "2026-03-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1404281/000119312526116164/eldn-20251231.htm"
 },
 "ELOX": {
 "deficit": 314379000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-17",
+"nol": 190100000.0,
+"src": "10-K text",
+"tenk": "2026-03-17",
+"url": "https://www.sec.gov/Archives/edgar/data/1035354/000119312526108687/elox-20251231.htm"
 },
 "ELVN": {
 "deficit": 430981000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-03",
+"limited": true,
+"nol": 266899999.99999997,
+"src": "10-K text",
+"tenk": "2026-03-03",
+"url": "https://www.sec.gov/Archives/edgar/data/1672619/000119312526088232/elvn-20251231.htm",
+"why382": "We have completed an analysis through December 31, 2025, and determined that ownership changes have occurred under Section 382 in the past, including in 2023 due to the Merger."
 },
 "ENGN": {
 "deficit": 464512000,
+"deficit_end": "2026-07-31",
 "end": "2026-07-31",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2025-12-22"
 },
 "ENTA": {
 "deficit": 473177000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"limited": true,
+"reflected": true,
+"src": "est",
+"tenk": "2026-11-18",
+"why382": "The impact of historical ownership changes has been reflected within the Company's deferred tax assets shown in the table above."
 },
 "ENTX": {
 "end": "2024-12-31",
 "nol": 83500000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-27",
+"xbrl_end": "2024-12-31",
+"xbrl_nol": 83500000
 },
 "EOLS": {
 "deficit": 692282000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-03"
 },
 "EQ": {
 "deficit": 230792000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-25",
+"nol": 139800000.0,
+"src": "10-K text",
+"tenk": "2026-03-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1746466/000119312526124143/eq-20251231.htm"
 },
 "ERAS": {
 "deficit": 1171059000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-12",
+"nol": 413800000.0,
+"src": "10-K text",
+"tenk": "2026-03-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526104150/eras-20251231.htm"
 },
 "ETRA": {
 "deficit": 245818000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "EVMN": {
 "deficit": 305886000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-05",
+"nol": 44100000.0,
+"src": "10-K text",
+"tenk": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/2044725/000119312526093932/evmn-20251231.htm"
 },
 "EWTX": {
 "deficit": 652711000,
-"end": "2026-06-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-06-30",
+"end": "2026-02-26",
+"nol": 319700000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1710072/000110465926020112/ewtx-20251231x10k.htm"
 },
 "EXEL": {
 "deficit": 258802000,
+"deficit_end": "2026-10-02",
 "end": "2026-10-02",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-10"
 },
 "FATE": {
 "deficit": 1626368000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 879100000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1434316/000119312526073699/fate-20251231.htm"
 },
 "FBIO": {
 "deficit": 629992000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-31"
 },
 "FDMT": {
-"end": "2024-12-31",
-"nol": 298300000,
-"src": "10-K tax note"
+"end": "2026-03-18",
+"limited": true,
+"nol": 605700000.0,
+"reflected": true,
+"src": "10-K text",
+"tenk": "2026-03-18",
+"url": "https://www.sec.gov/Archives/edgar/data/1650648/000119312526114075/fdmt-20251231.htm",
+"why382": "We have experienced ownership changes in the past.",
+"xbrl_end": "2024-12-31",
+"xbrl_nol": 298300000
 },
 "FENC": {
 "deficit": 222608000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-27"
 },
 "FHTX": {
 "deficit": 601383000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-11",
+"nol": 198500000.0,
+"src": "10-K text",
+"tenk": "2026-03-11",
+"url": "https://www.sec.gov/Archives/edgar/data/1822462/000162828026016814/fhtx-20251231.htm"
 },
 "FTH": {
 "deficit": 489778000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-30",
+"nol": 137200000.0,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/1829802/000119312526132014/snse-20251231.htm"
 },
 "GALT": {
 "deficit": 450356000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-31"
 },
 "GENB": {
 "deficit": 892651000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "GERN": {
 "deficit": 1874813000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-02",
+"nol": 1000000000.0,
+"src": "10-K text",
+"tenk": "2026-03-02",
+"url": "https://www.sec.gov/Archives/edgar/data/886744/000088674426000008/gern-20251231.htm"
 },
 "GLSI": {
-"end": "2025-12-31",
-"nol": 44200000,
-"src": "10-K tax note"
+"end": "2026-06-01",
+"nol": 44200000.0,
+"src": "10-K text",
+"tenk": "2026-06-01",
+"url": "https://www.sec.gov/Archives/edgar/data/1799788/000149315226026651/form10-k.htm",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 44200000
 },
 "GLUE": {
 "deficit": 562051000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-17",
+"nol": 10000000.0,
+"src": "10-K text",
+"tenk": "2026-03-17",
+"url": "https://www.sec.gov/Archives/edgar/data/1826457/000119312526109360/glue-20251231.htm"
 },
 "GNLX": {
 "deficit": 312222000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-19",
+"nol": 192200000.0,
+"src": "10-K text",
+"tenk": "2026-03-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1231457/000149315226011616/form10-k.htm"
 },
 "GOSS": {
 "deficit": 1516774000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-17",
+"nol": 540600000.0,
+"src": "10-K text",
+"tenk": "2026-03-17",
+"url": "https://www.sec.gov/Archives/edgar/data/1728117/000172811726000017/goss-20251231.htm"
 },
 "GPCR": {
 "deficit": 797184000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-26"
 },
 "GUTS": {
 "deficit": 586734000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-24",
+"nol": 374100000.0,
+"src": "10-K text",
+"tenk": "2026-03-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1572616/000119312526121793/guts-20251231.htm"
 },
 "GYRE": {
 "deficit": 142015000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-13",
+"limited": true,
+"nol": 191900000.0,
+"src": "10-K text",
+"tenk": "2026-03-13",
+"url": "https://www.sec.gov/Archives/edgar/data/1124105/000119312526106251/gyre-20251231.htm",
+"why382": "We have experienced several ownership changes."
 },
 "HALO": {
 "deficit": 58134000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"limited": true,
+"src": "est",
+"tenk": "2026-02-17",
+"why382": "Based upon the analysis, we determined that ownership changes occurred in prior years; however, the annual limitations on net operating loss and research and development tax credit carryforwards will not have a material impact on the future utilization of such carryforwards."
 },
 "HCM": {
 "end": "2025-12-31",
 "nol": 2095242000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 2095242000
 },
 "HRMY": {
 "deficit": 47259000,
-"end": "2024-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2024-09-30",
+"end": "2026-02-24",
+"nol": 203800000.0,
+"src": "10-K text",
+"tenk": "2026-02-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1802665/000110465926018859/hrmy-20251231x10k.htm"
 },
 "HROW": {
 "end": "2025-12-31",
 "nol": 37124000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-02",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 37124000
 },
 "HRTX": {
 "deficit": 1958395000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 1300000000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/818033/000119312526073515/hrtx-20251231.htm"
 },
 "HUMA": {
 "deficit": 796807000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-27",
+"nol": 599400000.0,
+"src": "10-K text",
+"tenk": "2026-03-27",
+"url": "https://www.sec.gov/Archives/edgar/data/1818382/000181838226000004/huma-20251231.htm"
 },
 "HURA": {
 "deficit": 164360650,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-31",
+"nol": 416400000.0,
+"src": "10-K text",
+"tenk": "2026-03-31",
+"url": "https://www.sec.gov/Archives/edgar/data/1498382/000119312526134950/hura-20251231.htm"
 },
 "IAM": {
 "deficit": 283806000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "IBRX": {
 "deficit": 4774356000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-23",
+"nol": 267500000.0,
+"src": "10-K text",
+"tenk": "2026-02-23",
+"url": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000030/ibrx-20251231.htm"
 },
 "IDYA": {
 "deficit": 1073279000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-17",
+"limited": true,
+"nol": 134199999.99999999,
+"reflected": true,
+"src": "10-K text",
+"tenk": "2026-02-17",
+"url": "https://www.sec.gov/Archives/edgar/data/1676725/000119312526054533/idya-20251231.htm",
+"why382": "We have experienced ownership changes in the past, and we may experience ownership changes in the future due to subsequent shifts in our stock ownership (some of which may be outside our control)."
 },
 "IKT": {
 "deficit": 199119205,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-26",
+"limited": true,
+"nol": 58400000.0,
+"src": "10-K text",
+"tenk": "2026-03-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1750149/000119312526126371/ikt-20251231.htm",
+"why382": "We preliminarily determined that we experienced ownership changes in connection with our June 2021 Offering, and October 2024 Offering and may do so in the future as a result of subsequent shifts in our stock ownership, some of which are outside our control including, without limitation, the exercis"
 },
 "IMCR": {
 "deficit": 833334000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-25"
 },
 "IMMX": {
 "deficit": 140034153,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-25",
+"nol": 52500000.0,
+"src": "10-K text",
+"tenk": "2026-03-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1873835/000149315226012714/form10-k.htm"
 },
 "IMNM": {
 "deficit": 940913000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-03",
+"nol": 260200000.0,
+"src": "10-K text",
+"tenk": "2026-03-03",
+"url": "https://www.sec.gov/Archives/edgar/data/1472012/000119312526088172/imnm-20251231.htm"
 },
 "IMRX": {
 "deficit": 335243989,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-06",
+"nol": 174800000.0,
+"src": "10-K text",
+"tenk": "2026-03-06",
+"url": "https://www.sec.gov/Archives/edgar/data/1790340/000179034026000042/imrx-20251231.htm"
 },
 "IMUX": {
 "deficit": 717567000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-26"
 },
 "IMVT": {
 "deficit": 1995599000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-05-20"
 },
 "INBX": {
 "deficit": 355011000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-19"
 },
 "INCY": {
 "deficit": 85510000,
+"deficit_end": "2025-09-30",
 "end": "2025-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-10"
 },
 "INO": {
 "deficit": 1890065208,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-12",
+"nol": 1200000000.0,
+"src": "10-K text",
+"tenk": "2026-03-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1055726/000105572626000008/ino-20251231.htm"
 },
 "INVA": {
 "deficit": 48381000,
-"end": "2025-03-31",
-"src": "accumulated deficit"
+"deficit_end": "2025-03-31",
+"end": "2026-02-25",
+"nol": 497700000.0,
+"src": "10-K text",
+"tenk": "2026-02-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1080014/000119312526071776/inva-20251231.htm"
 },
 "IONS": {
 "deficit": 2948340000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 1206500000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000115/form10k.htm"
 },
 "IOVA": {
-"end": "2024-12-31",
-"nol": 15200000,
-"src": "10-K tax note"
+"end": "2026-02-24",
+"nol": 1700000000.0,
+"src": "10-K text",
+"tenk": "2026-02-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926018899/iova-20251231x10k.htm",
+"xbrl_end": "2024-12-31",
+"xbrl_nol": 15200000
 },
 "IPSC": {
 "deficit": 871565000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-12"
 },
 "IRD": {
-"end": "2025-12-31",
-"nol": 31500000,
-"src": "10-K tax note"
+"end": "2026-03-12",
+"nol": 31500000.0,
+"src": "10-K text",
+"tenk": "2026-03-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1228627/000114036126009247/ef20060643_10k.htm",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 31500000
 },
 "IRON": {
 "deficit": 692757000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 342900000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1816736/000119312526073602/iron-20251231.htm"
 },
 "IRWD": {
 "deficit": 1521816000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-26"
 },
 "IVVD": {
 "deficit": 1073744000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-05",
+"nol": 485800000.0,
+"src": "10-K text",
+"tenk": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1832038/000119312526092547/ivvd-20251231.htm"
 },
 "JANX": {
 "deficit": 419285000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 138900000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1817713/000119312526076918/janx-20251231.htm"
+},
+"JAZZ": {
+"end": "2026-02-24",
+"src": null,
+"tenk": "2026-02-24"
 },
 "JBIO": {
 "deficit": 305577000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-06",
+"nol": 54500000.0,
+"src": "10-K text",
+"tenk": "2026-03-06",
+"url": "https://www.sec.gov/Archives/edgar/data/1798749/000119312526096550/ck0001798749-20251231.htm"
 },
 "KARD": {
 "deficit": 511964000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "KLRA": {
 "deficit": 654505000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "KNSA": {
 "deficit": 366769000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-24"
 },
 "KOD": {
 "deficit": 1748729000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-31"
 },
 "KROS": {
 "deficit": 520030000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-04",
+"nol": 159100000.0,
+"src": "10-K text",
+"tenk": "2026-03-04",
+"url": "https://www.sec.gov/Archives/edgar/data/1664710/000166471026000018/kros-20251231.htm"
 },
 "KRRO": {
 "deficit": 439935000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-12"
 },
 "KRSA": {
 "deficit": 113025000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-30",
+"nol": 211000000.0,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/1755237/000119312526132193/cycn-20251231.htm"
 },
 "KRYS": {
 "deficit": 27237000,
+"deficit_end": "2025-09-30",
 "end": "2025-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-17"
 },
 "KURA": {
 "deficit": 1385963000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-05",
+"limited": true,
+"nol": 310500000.0,
+"src": "10-K text",
+"tenk": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1422143/000119312526092567/kura-20251231.htm",
+"why382": "We have experienced an ownership change in the past and we may also experience additional ownership changes in the future as a result of subsequent shifts in our stock ownership, some of which may be outside of our control."
 },
 "KYMR": {
-"end": "2024-12-31",
-"nol": 211500000,
-"src": "10-K tax note"
+"end": "2026-02-26",
+"nol": 571600000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1815442/000119312526073395/kymr-20251231.htm",
+"xbrl_end": "2024-12-31",
+"xbrl_nol": 211500000
 },
 "KYTX": {
 "deficit": 544815000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-26"
 },
 "LBRX": {
 "deficit": 259251000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-26",
+"nol": 70300000.0,
+"src": "10-K text",
+"tenk": "2026-03-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1691082/000119312526126368/lbrx-20251231.htm"
 },
 "LCTX": {
 "deficit": 466096000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-05",
+"nol": 187300000.0,
+"src": "10-K text",
+"tenk": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/876343/000119312526093992/lctx-20251231.htm"
 },
 "LENZ": {
 "deficit": 331516000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-24",
+"nol": 178900000.0,
+"src": "10-K text",
+"tenk": "2026-03-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1815776/000181577626000011/lenz-20251231.htm"
 },
 "LGVN": {
 "deficit": 149255000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-17"
 },
 "LQDA": {
 "deficit": 735057000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-05"
 },
 "LRMR": {
 "deficit": 528361000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-19",
+"nol": 343900000.0,
+"src": "10-K text",
+"tenk": "2026-03-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1374690/000119312526115878/lrmr-20251231.htm"
 },
 "LTGO": {
 "deficit": 312838000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "LXEO": {
 "deficit": 464497000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-30",
+"limited": true,
+"nol": 362900000.0,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/1907108/000119312526132085/lxeo-20251231.htm",
+"why382": "We have determined that we experienced ownership changes on November 7, 2023 and May 28, 2025, each of which has limited our ability to utilize our federal NOLs and federal tax credits."
 },
 "LXRX": {
 "deficit": 2064406000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-05"
 },
 "LYCA": {
 "deficit": 148926000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "LYEL": {
 "deficit": 1733991000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-12",
+"nol": 868600000.0,
+"src": "10-K text",
+"tenk": "2026-03-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1806952/000162828026017253/lyel-20251231.htm"
 },
 "MAIA": {
 "deficit": 131122381,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-23"
 },
 "MANE": {
-"end": "2025-12-31",
-"nol": 180300000,
-"src": "10-K tax note"
+"end": "2026-03-30",
+"nol": 180300000.0,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/1827635/000182763526000013/mane-20251231.htm",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 180300000
 },
 "MAZE": {
 "deficit": 606451000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-25"
 },
 "MBX": {
 "deficit": 347509000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-12",
+"nol": 128300000.00000001,
+"src": "10-K text",
+"tenk": "2026-03-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1776111/000119312526103121/mbx-20251231.htm"
 },
 "MDGL": {
 "deficit": 2187354000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-19",
+"nol": 1179000000.0,
+"src": "10-K text",
+"tenk": "2026-02-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1157601/000162828026009514/mdgl-20251231.htm"
 },
 "MENS": {
 "deficit": 37751000,
+"deficit_end": "2025-12-31",
 "end": "2025-12-31",
-"src": "accumulated deficit"
+"src": "est"
 },
 "MGNX": {
 "deficit": 1281673000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-09"
 },
 "MGTX": {
 "deficit": 753028000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-30"
 },
 "MIRM": {
 "deficit": 1565692000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-25",
+"nol": 185900000.0,
+"src": "10-K text",
+"tenk": "2026-02-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1759425/000175942526000013/mirm-20251231.htm"
 },
 "MIST": {
 "deficit": 511079000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-20",
+"nol": 103200000.0,
+"src": "10-K text",
+"tenk": "2026-03-20",
+"url": "https://www.sec.gov/Archives/edgar/data/1408443/000110465926032415/mist-20251231x10k.htm"
 },
 "MLTX": {
 "end": "2025-12-31",
 "nol": 403500000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-02-25",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 403500000
 },
 "MLYS": {
 "deficit": 794907000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-12",
+"limited": true,
+"nol": 244600000.0,
+"src": "10-K text",
+"tenk": "2026-03-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1933414/000193341426000056/mlys-20251231.htm",
+"why382": "The Company completed an ownership change analysis pursuant to IRC Section 382 through December 31, 2025 and determined that the Company experienced ownership changes on February 16, 2021, June 1, 2022, and September 4, 2025."
 },
 "MNKD": {
 "deficit": 3254831000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 2200000000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/899460/000119312526073516/mnkd-20251231.htm"
 },
 "MNOV": {
 "deficit": 446492558,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-10"
 },
 "MNPR": {
 "deficit": 104912355,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-27"
 },
 "MPLT": {
 "deficit": 532996000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-26",
+"nol": 96600000.0,
+"src": "10-K text",
+"tenk": "2026-03-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1770069/000119312526125072/mplt-20251231.htm"
 },
 "NAMS": {
 "deficit": 892355000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-18"
 },
 "NBIX": {
 "deficit": 5300000,
+"deficit_end": "2025-03-31",
 "end": "2025-03-31",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-11"
 },
 "NBP": {
 "deficit": 1332308000,
+"deficit_end": "2025-12-31",
 "end": "2025-12-31",
-"src": "accumulated deficit"
+"src": "est"
 },
 "NERV": {
 "deficit": 695991278,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-11",
+"nol": 188200000.0,
+"src": "10-K text",
+"tenk": "2026-03-11",
+"url": "https://www.sec.gov/Archives/edgar/data/1598646/000119312526101117/nerv-20251231.htm"
 },
 "NGNE": {
 "deficit": 447094000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-24",
+"nol": 372200000.0,
+"src": "10-K text",
+"tenk": "2026-03-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1404644/000140464426000019/ngne-20251231.htm"
 },
 "NKTR": {
 "deficit": 3901463000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "NKTX": {
 "deficit": 749834000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-25",
+"nol": 298100000.0,
+"src": "10-K text",
+"tenk": "2026-03-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1787400/000178740026000006/nktx-20251231.htm"
 },
 "NMRA": {
 "deficit": 1315129000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-30"
 },
 "NRIX": {
 "deficit": 630128000,
-"end": "2026-08-31",
-"src": "accumulated deficit"
+"deficit_end": "2026-08-31",
+"end": "2026-01-28",
+"nol": 323400000.0,
+"src": "10-K text",
+"tenk": "2026-01-28",
+"url": "https://www.sec.gov/Archives/edgar/data/1549595/000154959526000016/nrix-20251130.htm"
 },
 "NRXP": {
 "deficit": 327020000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-23"
 },
 "NTHI": {
 "deficit": 140254840,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-31"
 },
 "NTLA": {
 "deficit": 2920444000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 1671300000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1652130/000119312526076550/ntla-20251231.htm"
 },
 "NTRB": {
 "deficit": 50813645,
+"deficit_end": "2026-10-31",
 "end": "2026-10-31",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-04-29"
 },
 "NUVB": {
 "deficit": 1214712000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-02",
+"nol": 330600000.0,
+"src": "10-K text",
+"tenk": "2026-03-02",
+"url": "https://www.sec.gov/Archives/edgar/data/1811063/000119312526085584/nuvb-20251231.htm"
 },
 "NVAX": {
 "deficit": 4662402000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 2600000000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1000694/000100069426000007/nvax-20251231.htm"
 },
 "NVCT": {
 "end": "2025-12-31",
 "nol": 56100000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-02-11",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 56100000
 },
 "OBX": {
 "deficit": 392088000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "OCGN": {
 "deficit": 455719000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-04",
+"nol": 350300000.0,
+"src": "10-K text",
+"tenk": "2026-03-04",
+"url": "https://www.sec.gov/Archives/edgar/data/1372299/000162828026014435/ocgn-20251231.htm"
 },
 "OCUL": {
 "deficit": 1419180000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-05",
+"nol": 777700000.0,
+"src": "10-K text",
+"tenk": "2026-02-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1393434/000110465926010664/ocul-20251231x10k.htm"
 },
 "ODTX": {
 "deficit": 712248000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "OKUR": {
 "deficit": 262590000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-12",
+"nol": 236500000.0,
+"src": "10-K text",
+"tenk": "2026-03-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1637715/000119312526104147/okur-20251231.htm"
 },
 "OLMA": {
 "deficit": 787445000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-16",
+"nol": 305000000.0,
+"src": "10-K text",
+"tenk": "2026-03-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1750284/000119312526107169/olma-20251231.htm"
 },
 "OMER": {
 "deficit": 901759000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-31",
+"nol": 386400000.0,
+"src": "10-K text",
+"tenk": "2026-03-31",
+"url": "https://www.sec.gov/Archives/edgar/data/1285819/000143774926010636/omer20251231_10k.htm"
 },
 "ORIC": {
 "end": "2025-12-31",
 "nol": 424300000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-02-23",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 424300000
 },
 "ORKA": {
 "end": "2023-12-31",
 "nol": 208100000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-12",
+"xbrl_end": "2023-12-31",
+"xbrl_nol": 208100000
 },
 "OTLK": {
 "deficit": 653540250,
+"deficit_end": "2026-06-30",
 "end": "2026-06-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2025-12-19"
 },
 "OVID": {
 "deficit": 374490000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-18"
 },
 "PALI": {
 "deficit": 129100000,
+"deficit_end": "2024-06-30",
 "end": "2024-06-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-20"
 },
 "PBLS": {
 "deficit": 683774000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "PBYI": {
 "deficit": 1273383000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 827800000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1401667/000143774926005891/pbyi20251231_10k.htm"
 },
 "PCVX": {
 "deficit": 3056933000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"limited": true,
+"src": "est",
+"tenk": "2026-02-24",
+"why382": "We have experienced ownership changes in the past."
 },
 "PDSB": {
 "deficit": 241327060,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-30",
+"nol": 128600000.0,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/1472091/000114036126012030/ef20060644_10k.htm"
 },
 "PEPG": {
 "deficit": 416084000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-04",
+"nol": 177300000.0,
+"src": "10-K text",
+"tenk": "2026-03-04",
+"url": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526091536/pepg-20251231.htm"
 },
 "PGEN": {
 "deficit": 2293440000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-25"
 },
 "PHAT": {
 "deficit": 1546106000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 1000000000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1783183/000119312526073379/phat-20251231.htm"
 },
 "PLX": {
 "end": "2025-12-31",
 "nol": 219800000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-18",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 219800000
 },
 "PLYX": {
-"end": "2025-12-31",
-"nol": 18700000,
-"src": "10-K tax note"
+"end": "2026-03-24",
+"nol": 18700000.0,
+"src": "10-K text",
+"tenk": "2026-03-24",
+"url": "https://www.sec.gov/Archives/edgar/data/2075320/000121390026033064/ea0281719-10k_polaryx.htm",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 18700000
 },
 "PMVP": {
 "deficit": 516950000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-06",
+"nol": 290000000.0,
+"src": "10-K text",
+"tenk": "2026-03-06",
+"url": "https://www.sec.gov/Archives/edgar/data/1699382/000119312526095014/pmvp-20251231.htm"
 },
 "PRAX": {
 "deficit": 1410523000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-19",
+"nol": 657200000.0,
+"src": "10-K text",
+"tenk": "2026-02-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1689548/000168954826000029/prax-20251231.htm"
 },
 "PRLD": {
 "deficit": 719911000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-10",
+"nol": 432600000.0,
+"src": "10-K text",
+"tenk": "2026-03-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1678660/000119312526099428/prld-20251231.htm"
 },
 "PRME": {
 "deficit": 1018628000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-03"
 },
 "PROK": {
 "deficit": 1353886000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-18"
 },
 "PRTA": {
 "deficit": 1348804000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-27",
+"nol": 14100000.0,
+"src": "10-K text",
+"tenk": "2026-02-27",
+"url": "https://www.sec.gov/Archives/edgar/data/1559053/000155905326000008/prta-20251231.htm"
 },
 "PTCT": {
 "deficit": 2935235000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-19"
 },
 "PTGX": {
 "deficit": 84024000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "PVLA": {
 "deficit": 197730000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-31",
+"nol": 129400000.0,
+"src": "10-K text",
+"tenk": "2026-03-31",
+"url": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526133372/pvla-20251231.htm"
 },
 "PYPD": {
 "end": "2025-12-31",
 "nol": 257690000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 257690000
 },
 "PYXS": {
 "deficit": 511779000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-23",
+"nol": 82100000.0,
+"src": "10-K text",
+"tenk": "2026-03-23",
+"url": "https://www.sec.gov/Archives/edgar/data/1782223/000119312526118532/pyxs-20251231.htm"
 },
 "QTTB": {
-"end": "2023-12-31",
-"nol": 400000,
-"src": "10-K tax note"
+"end": "2026-03-10",
+"nol": 423300000.0,
+"src": "10-K text",
+"tenk": "2026-03-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526099339/qttb-20251231.htm",
+"xbrl_end": "2023-12-31",
+"xbrl_nol": 400000
 },
 "QURE": {
 "end": "2025-12-31",
 "nol": 539200000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-02",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 539200000
 },
 "RANI": {
 "deficit": 154733000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-26"
 },
 "RAPP": {
 "deficit": 351935000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-10",
+"nol": 46100000.0,
+"src": "10-K text",
+"tenk": "2026-03-10",
+"url": "https://www.sec.gov/Archives/edgar/data/2012593/000119312526099360/rapp-20251231.htm"
 },
 "RARE": {
 "deficit": 4927000000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-18"
 },
 "RCKT": {
 "deficit": 1414853000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-26"
 },
 "RCUS": {
 "deficit": 1832000000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-25"
 },
 "REPL": {
 "deficit": 1389406000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-06-29"
 },
 "RGNX": {
 "deficit": 1234107000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-05",
+"nol": 754400000.0,
+"src": "10-K text",
+"tenk": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1590877/000119312526094013/rgnx-20251231.htm"
 },
 "RIGL": {
 "deficit": 983912000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-03"
 },
 "RLAY": {
 "deficit": 2253512000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 923900000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1812364/000119312526076739/rlay-20251231.htm"
 },
 "RLMD": {
 "end": "2025-12-31",
 "nol": 4765000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-19",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 4765000
 },
 "RNA": {
 "deficit": 12324000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "RNAC": {
 "deficit": 857258000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-09"
 },
 "ROIV": {
 "deficit": 1164473000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-05-20"
 },
 "RTSN": {
 "deficit": 21758323,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "RXRX": {
 "deficit": 2443547000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-25"
 },
 "RYTM": {
 "deficit": 1498183000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 917300000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1649904/000162828026012399/rytm-20251231.htm"
 },
 "RZLT": {
 "deficit": 499929000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-09-24",
+"nol": 248900000.0,
+"src": "10-K text",
+"tenk": "2026-09-24",
+"url": "https://www.sec.gov/Archives/edgar/data/1509261/000110465926110420/rzlt-20260630x10k.htm"
 },
 "SABS": {
 "deficit": 174555000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-09",
+"nol": 82600000.0,
+"src": "10-K text",
+"tenk": "2026-03-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1833214/000183321426000003/sabs-20251231.htm"
 },
 "SANA": {
 "deficit": 1939460000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-03",
+"nol": 245200000.0,
+"src": "10-K text",
+"tenk": "2026-03-03",
+"url": "https://www.sec.gov/Archives/edgar/data/1770121/000119312526088215/sana-20251231.htm"
 },
 "SCTX": {
 "deficit": 191394000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "SEPN": {
 "deficit": 215514000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-09",
+"nol": 45800000.0,
+"src": "10-K text",
+"tenk": "2026-03-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1984086/000119312526098507/sepn-20251231.htm"
 },
 "SGMT": {
 "deficit": 390101000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-11",
+"nol": 213600000.0,
+"src": "10-K text",
+"tenk": "2026-03-11",
+"url": "https://www.sec.gov/Archives/edgar/data/1400118/000110465926026140/sgmt-20251231x10k.htm"
 },
 "SGP": {
 "deficit": 162665000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-26",
+"nol": 76500000.0,
+"src": "10-K text",
+"tenk": "2026-03-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1778922/000177892226000020/sgp-20251231.htm"
 },
 "SIGA": {
 "deficit": 80862568,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-10"
 },
 "SION": {
 "deficit": 345437000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-02",
+"nol": 148000000.0,
+"src": "10-K text",
+"tenk": "2026-03-02",
+"url": "https://www.sec.gov/Archives/edgar/data/2036042/000162828026012996/sionna-20251231.htm"
 },
 "SLDB": {
 "deficit": 1123259000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-19"
 },
 "SLGL": {
 "end": "2025-12-31",
 "nol": 232200000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 232200000
 },
 "SLS": {
 "deficit": 303091000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-19",
+"nol": 77700000.0,
+"src": "10-K text",
+"tenk": "2026-03-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000003/sls-20251231.htm"
 },
 "SMMT": {
 "deficit": 2907668000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-23"
 },
 "SNDX": {
 "deficit": 1648049000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"limited": true,
+"nol": 585300000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1395937/000119312526076536/sndx-20251231.htm",
+"why382": "Prior analyses determined that on March 30, 2007, August 21, 2015, and May 4, 2020, ownership changes had occurred."
 },
 "SPRB": {
 "deficit": 341735000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-09",
+"nol": 163100000.0,
+"src": "10-K text",
+"tenk": "2026-03-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1683553/000119312526097558/sprb-20251231.htm"
 },
 "SPRO": {
-"end": "2025-12-31",
-"nol": 226100000,
-"src": "10-K tax note"
+"end": "2026-03-26",
+"nol": 226100000.0,
+"src": "10-K text",
+"tenk": "2026-03-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1701108/000119312526126192/spro-20251231.htm",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 226100000
 },
 "SPRY": {
 "deficit": 453147000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-09",
+"nol": 150500000.0,
+"src": "10-K text",
+"tenk": "2026-03-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1671858/000119312526097478/spry-20251231.htm"
 },
 "SPTX": {
 "deficit": 228511000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "SRPT": {
 "deficit": 4579376000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-02",
+"nol": 200800000.0,
+"src": "10-K text",
+"tenk": "2026-03-02",
+"url": "https://www.sec.gov/Archives/edgar/data/873303/000119312526084144/srpt-20251231.htm"
 },
 "SRRK": {
 "deficit": 1623299000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-03",
+"nol": 871400000.0,
+"src": "10-K text",
+"tenk": "2026-03-03",
+"url": "https://www.sec.gov/Archives/edgar/data/1727196/000110465926022551/srrk-20251231x10k.htm"
 },
 "SRZN": {
 "deficit": 734337000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-23",
+"limited": true,
+"nol": 76200000.0,
+"src": "10-K text",
+"tenk": "2026-03-23",
+"url": "https://www.sec.gov/Archives/edgar/data/1824893/000119312526119818/srzn-20251231.htm",
+"why382": "The Company completed an assessment of the available NOLs under Section 382 and determined that the Company underwent an ownership change in September 2020, April 2024 and November 2025."
 },
 "STOK": {
 "deficit": 682980000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-16",
+"limited": true,
+"nol": 301700000.0,
+"src": "10-K text",
+"tenk": "2026-03-16",
+"url": "https://www.sec.gov/Archives/edgar/data/1623526/000119312526108362/stok-20251231.htm",
+"why382": "We have experienced ownership changes in the past and based on the existing Section 382 limitations, $0.9 million and $0.02 million of existing Federal NOLs and R&D credits, respectively, will not be utilizable."
 },
 "STRO": {
 "deficit": 1086461000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-23",
+"nol": 376300000.0,
+"src": "10-K text",
+"tenk": "2026-03-23",
+"url": "https://www.sec.gov/Archives/edgar/data/1382101/000119312526119873/stro-20251231.htm"
 },
 "STTK": {
 "deficit": 485651000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-05",
+"nol": 251000000.0,
+"src": "10-K text",
+"tenk": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1680367/000162828026014989/sttk-20251231.htm"
 },
 "SVRA": {
 "deficit": 728588000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-13",
+"nol": 195300000.0,
+"src": "10-K text",
+"tenk": "2026-03-13",
+"url": "https://www.sec.gov/Archives/edgar/data/1160308/000119312526105076/svra-20251231.htm"
 },
 "SYRE": {
 "end": "2025-12-31",
 "nol": 560100000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-02-19",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 560100000
 },
 "TARA": {
 "deficit": 363557000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"limited": true,
+"src": "est",
+"tenk": "2026-03-10",
+"why382": "We have experienced ownership changes in the past and we may also experience additional ownership changes in the future as a result of subsequent shifts in our stock ownership, some of which may be outside of our control."
 },
 "TARS": {
-"end": "2025-12-31",
-"nol": 176100000,
-"src": "10-K tax note"
+"end": "2026-02-23",
+"limited": true,
+"nol": 176100000.0,
+"src": "10-K text",
+"tenk": "2026-02-23",
+"url": "https://www.sec.gov/Archives/edgar/data/1819790/000181979026000019/tars-20251231.htm",
+"why382": "We have experienced ownership changes in the past due to several offerings of our common stock and, prior to our IPO, preferred stock.",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 176100000
 },
 "TECX": {
 "deficit": 291610000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 453300000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1681087/000119312526076793/tecx-20251231.htm"
 },
 "TENX": {
 "deficit": 417677000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-10",
+"nol": 208500000.0,
+"src": "10-K text",
+"tenk": "2026-03-10",
+"url": "https://www.sec.gov/Archives/edgar/data/34956/000119312526099393/tennx-20251231.htm"
 },
 "TGTX": {
 "deficit": 998994000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-27"
 },
 "TNGX": {
 "deficit": 772401000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-05",
+"nol": 287000000.0,
+"src": "10-K text",
+"tenk": "2026-03-05",
+"url": "https://www.sec.gov/Archives/edgar/data/1819133/000119312526092518/tngx-20251231.htm"
 },
 "TNYA": {
 "deficit": 686611000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-11"
 },
 "TRAX": {
 "deficit": 55932000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "TRDA": {
 "deficit": 395316000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"limited": true,
+"nol": 178300000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1689375/000168937526000011/trda-20251231.htm",
+"why382": "We have determined that such ownership changes have occurred in the past, and we may experience additional ownership changes in the future as a result of shifts in our stock ownership, some of which are outside our control."
 },
 "TRVI": {
 "deficit": 382245000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-17",
+"limited": true,
+"nol": 238300000.0,
+"src": "10-K text",
+"tenk": "2026-03-17",
+"url": "https://www.sec.gov/Archives/edgar/data/1563880/000119312526110783/trvi-20251231.htm",
+"why382": "We previously completed a Section 382 analysis, and due to multiple historical ownership changes, all of our net operating loss carryforwards as of December 31, 2022, and research and development tax credits were subject to limitation."
 },
 "TRXB": {
 "deficit": 136806000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "TSHA": {
 "end": "2025-12-31",
 "nol": 217900000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-19",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 217900000
 },
 "TTRX": {
 "deficit": 35441826,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-31",
+"nol": 14500000.0,
+"src": "10-K text",
+"tenk": "2026-03-31",
+"url": "https://www.sec.gov/Archives/edgar/data/2023016/000121390026037505/ea0281342-10k_turntherap.htm"
 },
 "TVTX": {
 "deficit": 1596949000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-19",
+"limited": true,
+"nol": 232600000.0,
+"src": "10-K text",
+"tenk": "2026-02-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1438533/000143853326000014/tvtx-20251231.htm",
+"why382": "We continue to evaluate potential historical ownership changes and we may experience ownership changes in the future as a result of subsequent shifts in our stock ownership, some of which may be outside of our control."
 },
 "TYRA": {
 "deficit": 507243000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-02",
+"nol": 188700000.0,
+"src": "10-K text",
+"tenk": "2026-03-02",
+"url": "https://www.sec.gov/Archives/edgar/data/1863127/000119312526085490/tyra-20251231.htm"
 },
 "UNCY": {
 "deficit": 149367000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-30",
+"nol": 64000000.0,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/1766140/000121390026035903/ea0281982-10k_unicycive.htm"
 },
 "UPB": {
 "deficit": 455708000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-26",
+"nol": 66900000.00000001,
+"src": "10-K text",
+"tenk": "2026-03-26",
+"url": "https://www.sec.gov/Archives/edgar/data/2022626/000119312526126188/upb-20251231.htm"
 },
 "URGN": {
 "end": "2025-12-31",
 "nol": 626700000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-02",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 626700000
 },
 "VANI": {
 "end": "2025-12-31",
 "nol": 65351000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-26",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 65351000
 },
 "VCEL": {
 "deficit": 366232000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-26"
 },
 "VERA": {
 "deficit": 1085081000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-26",
+"nol": 389900000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1831828/000119312526077442/vera-20251231.htm"
 },
 "VIR": {
 "deficit": 1339638000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-23"
 },
 "VKTX": {
 "deficit": 1317079000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-11",
+"nol": 194700000.0,
+"src": "10-K text",
+"tenk": "2026-02-11",
+"url": "https://www.sec.gov/Archives/edgar/data/1607678/000119312526046876/vktx-20251231.htm"
 },
 "VNDA": {
 "deficit": 528408000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-12"
 },
 "VOGX": {
 "deficit": 16609155,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est"
 },
 "VOR": {
 "deficit": 1522094000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-30",
+"nol": 411700000.0,
+"src": "10-K text",
+"tenk": "2026-03-30",
+"url": "https://www.sec.gov/Archives/edgar/data/1817229/000119312526130451/vor-20251231.htm"
 },
 "VRCA": {
 "deficit": 360155000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-11",
+"nol": 238600000.0,
+"src": "10-K text",
+"tenk": "2026-03-11",
+"url": "https://www.sec.gov/Archives/edgar/data/1660334/000166033426000008/vrca-20251231.htm"
 },
 "VRDN": {
 "deficit": 1671687000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-02-26"
 },
 "VSTM": {
 "deficit": 1310985000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-04",
+"nol": 309300000.0,
+"src": "10-K text",
+"tenk": "2026-03-04",
+"url": "https://www.sec.gov/Archives/edgar/data/1526119/000110465926023444/vstm-20251231x10k.htm"
 },
 "VTVT": {
 "deficit": 327232000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-10",
+"nol": 171100000.0,
+"src": "10-K text",
+"tenk": "2026-03-10",
+"url": "https://www.sec.gov/Archives/edgar/data/1641489/000164148926000010/vtvt-20251231.htm"
 },
 "VXRT": {
 "deficit": 486199000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-13",
+"nol": 254000000.0,
+"src": "10-K text",
+"tenk": "2026-03-13",
+"url": "https://www.sec.gov/Archives/edgar/data/72444/000143774926008023/vxrt20251231_10k.htm"
 },
 "VYGR": {
 "deficit": 523009000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-09",
+"nol": 249400000.0,
+"src": "10-K text",
+"tenk": "2026-03-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1640266/000110465926025197/vygr-20251231x10k.htm"
 },
 "WHWK": {
 "deficit": 413293000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-12",
+"nol": 118900000.0,
+"src": "10-K text",
+"tenk": "2026-03-12",
+"url": "https://www.sec.gov/Archives/edgar/data/1422142/000119312526104158/whwk-20251231.htm"
 },
 "WVE": {
-"end": "2023-12-31",
-"nol": 54700000,
-"src": "10-K tax note"
+"end": "2026-02-26",
+"nol": 501300000.0,
+"src": "10-K text",
+"tenk": "2026-02-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1631574/000119312526073472/wve-20251231.htm",
+"xbrl_end": "2023-12-31",
+"xbrl_nol": 54700000
 },
 "XBIT": {
 "deficit": 153070000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-13"
 },
 "XENE": {
 "end": "2025-12-31",
 "nol": 932225000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-02-26",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 932225000
 },
 "XERS": {
 "deficit": 688884000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-02",
+"nol": 490700000.0,
+"src": "10-K text",
+"tenk": "2026-03-02",
+"url": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000016/xers-20251231.htm"
 },
 "XFOR": {
 "deficit": 651150000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-17",
+"nol": 384000000.0,
+"src": "10-K text",
+"tenk": "2026-03-17",
+"url": "https://www.sec.gov/Archives/edgar/data/1501697/000150169726000018/xfor-20251231.htm"
 },
 "XLO": {
 "deficit": 440639000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-23",
+"nol": 263500000.0,
+"src": "10-K text",
+"tenk": "2026-03-23",
+"url": "https://www.sec.gov/Archives/edgar/data/1840233/000119312526118550/xlo-20251231.htm"
 },
 "XNCR": {
 "deficit": 907168000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-25",
+"nol": 341100000.0,
+"src": "10-K text",
+"tenk": "2026-02-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1326732/000132673226000015/xncr-20251231.htm"
 },
 "YARW": {
 "deficit": 89975000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-02-27",
+"limited": true,
+"nol": 332100000.0,
+"src": "10-K text",
+"tenk": "2026-02-27",
+"url": "https://www.sec.gov/Archives/edgar/data/1566044/000156604426000002/vyne-20251231.htm",
+"why382": "We have not completed a Section 382 study through December 31, 2025; however, we have completed a 382 study through March 31, 2025, and we determined that the Company experienced ownership changes in connection with the 2020 merger between Menlo Therapeutics (our predecessor company) and Foamix Phar"
 },
 "ZBIO": {
 "deficit": 1066494000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-30",
-"src": "accumulated deficit"
+"src": "est",
+"tenk": "2026-03-16"
 },
 "ZLAB": {
 "end": "2025-12-31",
 "nol": 2121678000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-02-26",
+"xbrl_end": "2025-12-31",
+"xbrl_nol": 2121678000
 },
 "ZNTL": {
 "deficit": 1297908000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-26",
+"nol": 591300000.0,
+"src": "10-K text",
+"tenk": "2026-03-26",
+"url": "https://www.sec.gov/Archives/edgar/data/1725160/000172516026000014/zntl-20251231.htm"
 },
 "ZURA": {
 "deficit": 300899000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-19",
+"nol": 59400000.0,
+"src": "10-K text",
+"tenk": "2026-03-19",
+"url": "https://www.sec.gov/Archives/edgar/data/1855644/000110465926032080/zura-20251231x10k.htm"
 },
 "ZVRA": {
 "deficit": 356210000,
-"end": "2026-09-30",
-"src": "accumulated deficit"
+"deficit_end": "2026-09-30",
+"end": "2026-03-09",
+"limited": true,
+"nol": 230400000.0,
+"src": "10-K text",
+"tenk": "2026-03-09",
+"url": "https://www.sec.gov/Archives/edgar/data/1434647/000143464726000011/zvra-20251231.htm",
+"why382": "We performed a Section 382 ownership change analysis through the period ending November 26, 2025 and determined that we experienced ownership changes in 2016, 2020, and 2021, which resulted in a portion of our net operating loss carryforwards being subject to an annual limitation under Section 382 f"
 },
 "ZYME": {
 "end": "2024-12-31",
 "nol": 657995000,
-"src": "10-K tax note"
+"src": "10-K XBRL",
+"tenk": "2026-03-02",
+"xbrl_end": "2024-12-31",
+"xbrl_nol": 657995000
 }
 }

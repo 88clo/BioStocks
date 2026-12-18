@@ -1,0 +1,53 @@
+{
+ "built": "2026-12-18",
+ "flags": [
+  {
+   "t": "ELDN",
+   "date": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1404281/000119312526501509/d207578d8k.htm",
+   "headline": "",
+   "known": false,
+   "why": "no terms on file: add if the lead is affected"
+  },
+  {
+   "t": "CLYM",
+   "date": "2026-12-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526500304/clym-20261214.htm",
+   "headline": "",
+   "known": false,
+   "why": "no terms on file: add if the lead is affected"
+  },
+  {
+   "t": "VXRT",
+   "date": "2026-12-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/72444/000143774926039961/vxrt20261214_8k.htm",
+   "headline": "",
+   "known": false,
+   "why": "no terms on file: add if the lead is affected"
+  },
+  {
+   "t": "FHTX",
+   "date": "2026-12-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/1822462/000162828026079689/fhtx-20261214.htm",
+   "headline": "",
+   "known": false,
+   "why": "no terms on file: add if the lead is affected"
+  },
+  {
+   "t": "MLTX",
+   "date": "2026-12-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/1821586/000121390026129482/",
+   "headline": "PRESS RELEASE, DATED DECEMBER 15, 2026 Exhibit 99.1       MoonLake Announces the PDUFA Goal Date for its Biologics License Application for Sonelokimab in Hidrad",
+   "known": false,
+   "why": "no terms on file: add if the lead is affected"
+  },
+  {
+   "t": "DNTH",
+   "date": "2026-12-14",
+   "url": "https://www.sec.gov/Archives/edgar/data/1690585/000119312526495213/d176741d8k.htm",
+   "headline": "",
+   "known": false,
+   "why": "no terms on file: add if the lead is affected"
+  }
+ ]
+}
