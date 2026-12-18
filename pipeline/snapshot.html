@@ -5,7 +5,7 @@
 <script type="application/json" id="snapshot-latest">{{DATA:snapshot-latest}}</script>
 <style>
 #snapOv{position:fixed;inset:0;z-index:100050;display:flex;align-items:flex-start;justify-content:center;padding:56px 16px 16px;background:rgba(15,23,42,.35);overflow:auto}
-#snapOv .sc{background:var(--panel,#fff);color:var(--text,#111827);border:1px solid var(--line,#e5e7eb);border-radius:14px;max-width:760px;width:100%;box-shadow:0 18px 48px rgba(0,0,0,.18);padding:18px 20px 16px;font-size:14px;line-height:1.5}
+#snapOv .sc{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',system-ui,sans-serif;background:var(--panel,#fff);color:var(--text,#111827);border:1px solid var(--line,#e5e7eb);border-radius:14px;max-width:760px;width:100%;box-shadow:0 18px 48px rgba(0,0,0,.18);padding:18px 20px 16px;font-size:14px;line-height:1.5}
 #snapOv .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
 #snapOv .hd b{font-size:17px}#snapOv .hd span{color:var(--dim,#6b7280);font-size:12.5px}
 #snapOv .x{border:1px solid var(--line,#e5e7eb);background:none;border-radius:8px;width:34px;height:34px;font-size:16px;cursor:pointer;color:var(--dim,#6b7280);flex:none}
@@ -20,9 +20,17 @@
 #snapOv .lab{font-size:12px;color:var(--dim,#6b7280);margin-right:4px}
 #snapOv .pos{color:var(--long,#15803d)}#snapOv .neg{color:var(--short,#dc2626)}
 #snapOv details summary{cursor:pointer;color:var(--dim,#6b7280);font-size:12.5px}
+#snapOv .tw{display:inline-flex;align-items:baseline;gap:3px;margin:0 6px 5px 0;white-space:nowrap}
+#snapOv .tk.sl{background:var(--long,#15803d);border-color:var(--long,#15803d);color:#fff}#snapOv .tk.ss{background:var(--short,#b91c1c);border-color:var(--short,#b91c1c);color:#fff}
+#snapOv .tk.o{border-color:var(--line,#d1d5db)}
+#snapOv .er{display:none;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace}#snapOv .sc.up .er{display:inline}
+#snapOv .ft{font-size:11px;color:var(--dim,#6b7280)}
+#snapOv .ar{display:flex;flex-wrap:wrap;align-items:baseline;margin:3px 0 2px}#snapOv .an{font-size:12px;color:var(--dim,#6b7280);margin-right:6px;min-width:0}
+#snapOv ol.fl2>li{padding:6px 0;border-top:1px dashed var(--line,#e5e7eb)}#snapOv ol.fl2>li:first-child{border-top:0}
+#snapOv .tg{font-size:12px;color:var(--dim,#6b7280);display:inline-flex;align-items:center;gap:5px;margin-left:auto;margin-right:8px;white-space:nowrap;cursor:pointer}
 #snapOv ol.fl{margin:2px 0 0;padding-left:18px}#snapOv ol.fl li{border:0;padding:3px 0}#snapOv ol.fl .tk{font-size:11px;padding:0 5px}
 #snapOv .key{font-size:11.5px;color:var(--dim,#6b7280);margin-top:8px}
-@media (max-width:600px){#snapOv{padding:0;align-items:flex-end}#snapOv .sc{border-radius:16px 16px 0 0;max-height:92vh;overflow:auto;font-size:15px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}#snapOv .tk{font-size:13px;padding:3px 7px}}
+@media (max-width:600px){#snapOv .tag{display:none}#snapOv{padding:0;align-items:flex-end}#snapOv .sc{border-radius:16px 16px 0 0;max-height:92vh;overflow:auto;font-size:15px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}#snapOv .tk{font-size:13px;padding:3px 7px}}
 </style>
 <script>
 (function(){
@@ -51,8 +59,13 @@
       AR.slice(0,3).forEach(function(a){if(ar[a]>=2||R.length<=3)mostly.push([a,ar[a]]);});
       var ex=R.slice().sort(function(a,b){return ((!book[b.ticker])-(!book[a.ticker]))*-1||((b.call==='STRONG BUY'||b.call==='STRONG SHORT')-(a.call==='STRONG BUY'||a.call==='STRONG SHORT'))||((b.mc||0)-(a.mc||0));}).slice(0,4).map(function(r){return r.ticker;});
       var w=0;R.forEach(function(r){if(book[r.ticker])w+=Math.abs(book[r.ticker].w||0);});
-      return {k:k,label:FL[k],n:R.length,areas:mostly,ex:ex,bookw:Math.round(w*1000)/1000};}).sort(function(a,b){return b.n-a.n||b.bookw-a.bookw||(a.k<b.k?-1:1);});
-    var top=out.slice(0,3),cov=A.length?top.reduce(function(a,f){return a+f.n;},0)/A.length:0;return {top:top,all:out,coverage:Math.round(cov*1000)/1000};}
+      return {k:k,label:FL[k],n:R.length,areas:mostly,ex:ex,bookw:Math.round(w*1000)/1000,groups:byArea(R,book)};}).sort(function(a,b){return b.n-a.n||b.bookw-a.bookw||(a.k<b.k?-1:1);});
+    var top=out.slice(0,3),rest=[];out.slice(3).forEach(function(f){G[f.k].forEach(function(r){rest.push(r);});});
+    var cov=A.length?top.reduce(function(a,f){return a+f.n;},0)/A.length:0;
+    return {top:top,all:out,coverage:Math.round(cov*1000)/1000,other:{n:rest.length,groups:byArea(rest,book),kinds:out.slice(3).map(function(f){return [f.label,f.n];})}};}
+  // every ticker of a group, one line per area (largest first); within an area book names, then strong calls, then by size
+  function byArea(R,book){var G={};R.forEach(function(r){var a=clu(r.ta);(G[a]=G[a]||[]).push(r);});
+    return Object.keys(G).sort(function(a,b){return G[b].length-G[a].length||(a<b?-1:1);}).map(function(a){return {a:a,n:G[a].length,tk:G[a].slice().sort(function(x,y){return ((!book[x.ticker])-(!book[y.ticker]))||((y.call==='STRONG BUY'||y.call==='STRONG SHORT')-(x.call==='STRONG BUY'||x.call==='STRONG SHORT'))||((y.mc||0)-(x.mc||0));}).map(function(r){return {t:r.ticker,call:r.call,book:!!book[r.ticker]};})};});}
   // the same numbers scripts/snapshot.py stores (the script reads them from this function, so the two always match)
   function SNAP(){var A=rowsAll().filter(active),BK=J('book-data')||{},book={};(BK.positions||[]).forEach(function(p){book[p.t]={side:p.side||((p.w||0)<0?'s':'l'),w:p.w||0};});
     var by=function(sd,strong){return A.filter(function(r){return side(r.call)===sd;}).sort(function(a,b){return ((a.call!==strong)-(b.call!==strong))||(a.ticker<b.ticker?-1:a.ticker>b.ticker?1:0);});};
@@ -90,8 +103,8 @@
     var minus=function(a,c){return Object.keys(a).filter(function(t){return !c[t];}).sort();};
     var flips=Object.keys(s.calls).filter(function(t){return b.calls[t]&&b.calls[t]!==s.calls[t];}).sort().map(function(t){return [t,b.calls[t],s.calls[t]];});
     var D=rowsAll(),IX={};D.forEach(function(r){IX[r.ticker]=r;});var today=new Date().toISOString().slice(0,10),C={};
-    flips.forEach(function(f){var k=cause(f[0],IX[f[0]],(b.per||{})[f[0]],b,s,today);(C[k]=C[k]||[]).push(f[0]+' '+short(f[1])+'→'+short(f[2]));});
-    var causes=Object.keys(C).map(function(k){return {k:k,label:CS[k],n:C[k].length,ex:C[k].slice(0,4)};}).sort(function(a,c){return c.n-a.n||(a.k<c.k?-1:1);});
+    flips.forEach(function(f){var k=cause(f[0],IX[f[0]],(b.per||{})[f[0]],b,s,today);(C[k]=C[k]||[]).push(f);});
+    var causes=Object.keys(C).map(function(k){return {k:k,label:CS[k],n:C[k].length,ex:C[k].slice(0,4).map(function(f){return f[0]+' '+short(f[1])+'→'+short(f[2]);}),items:C[k].map(function(f){return {t:f[0],o:f[1],c:f[2]};})};}).sort(function(a,c){return c.n-a.n||(a.k<c.k?-1:1);});
     var shift={};['l','s'].forEach(function(sd){var cur={},prv={};Object.keys(s.per).forEach(function(t){if(side(s.per[t].c)===sd&&s.per[t].f)cur[s.per[t].f]=(cur[s.per[t].f]||0)+1;});
       Object.keys(b.per||{}).forEach(function(t){var q=b.per[t];if(side(q.c)===sd&&q.f)prv[q.f]=(prv[q.f]||0)+1;});
       var ks={};Object.keys(cur).concat(Object.keys(prv)).forEach(function(k){ks[k]=1;});
@@ -102,27 +115,35 @@
   function B(v){return v>=1e9?'$'+(v/1e9).toFixed(1)+'B':'$'+Math.round(v/1e6)+'M';}
   function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function sg(v){return (v>0?'+':v<0?'−':'±')+Math.abs(v);}
+  var CC={'STRONG BUY':'sl','LONG':'l','STRONG SHORT':'ss','SHORT':'s'};
+  function erOf(t){var D=rowsAll();for(var i=0;i<D.length;i++)if(D[i].ticker===t){try{var v=(typeof callUpPct==='function')?callUpPct(D[i]):null;return v==null||!isFinite(v)?null:v;}catch(e){return null;}}return null;}
+  function chip(x){var v=erOf(x.t);return '<span class="tw"><button class="tk '+(CC[x.call]||'o')+(x.book?' bk':'')+'" data-snapt="'+E(x.t)+'" title="'+E(x.call||'')+(x.book?' · in the Top-20 book':'')+'">'+E(x.t)+'</button>'+(v!=null?'<span class="er '+(v>=0?'pos':'neg')+'">'+(Math.round(v)===0?'':(v>=0?'+':'−'))+Math.abs(Math.round(v))+'%</span>':'')+'</span>';}
+  function areaLines(G){return G.map(function(g){return '<div class="ar"><span class="an">'+E(g.a)+' <b>'+g.n+'</b></span>'+g.tk.map(chip).join('')+'</div>';}).join('');}
   function chips(X,sd){return '<div class="tks">'+X.map(function(x){var st=x.call==='STRONG BUY'||x.call==='STRONG SHORT';return '<button class="tk '+sd+(st?' st':'')+(x.book?' bk':'')+'" data-snapt="'+E(x.t)+'" title="'+E(x.call)+(x.book?' · in the Top-20 book':'')+'">'+E(x.t)+'</button>';}).join('')+'</div>';}
   function tl(A,sd){return A.length?A.map(function(t){return '<button class="tk '+sd+'" data-snapt="'+E(t)+'">'+E(t)+'</button>';}).join(' '):'';}
-  function flv(F,sd,word){return '<ol class="fl">'+F.top.map(function(f){return '<li><b>'+E(f.label)+'</b> <span class="n">'+f.n+'</span> '+word+(f.areas.length?' — '+f.areas.map(function(x){return E(x[0].toLowerCase())+' '+x[1];}).join(' · '):'')+(f.bookw?' · '+Math.round(f.bookw*100)+'% of book':'')+' '+f.ex.map(function(t){return '<button class="tk '+sd+'" data-snapt="'+E(t)+'">'+E(t)+'</button>';}).join(' ')+'</li>';}).join('')+'</ol><div class="key">Top 3 cover '+Math.round(F.coverage*100)+'% of '+word+'</div>';}
-  function html(){var s=SNAP(),d=DIFF(s,base()),n=s.n,c=s.cap,k=s.book,now=asofNow();
-    var h='<div class="sc" role="dialog" aria-label="Dashboard snapshot"><div class="hd"><div><b>Snapshot</b> <span>prices as of '+E(now)+' · same lines every time</span></div><button class="x" data-snapx aria-label="Close">✕</button></div><ul>';
+  function flv(F,sd,word){var W=word==='longs'?'longs':'shorts';
+    return '<ol class="fl fl2">'+F.top.map(function(f){return '<li><b>'+E(f.label)+'</b> <span class="n">'+f.n+'</span>'+(f.bookw?' <span class="lab">· '+Math.round(f.bookw*100)+'% of book</span>':'')+areaLines(f.groups)+'</li>';}).join('')
+      +(F.other.n?'<li><b>Other '+W+'</b> <span class="n">'+F.other.n+'</span> <span class="lab">('+E(F.other.kinds.map(function(x){return x[0].toLowerCase()+' '+x[1];}).join('; '))+')</span>'+areaLines(F.other.groups)+'</li>':'')+'</ol>';}
+  function html(){var s=SNAP(),d=DIFF(s,base()),n=s.n,c=s.cap,k=s.book,now=asofNow(),BKS={};s.longs.concat(s.shorts).forEach(function(x){if(x.book)BKS[x.t]=1;});
+    var h='<div class="sc'+(upOn()?' up':'')+'" role="dialog" aria-label="Dashboard snapshot"><div class="hd"><div><b>Snapshot</b> <span>as of '+E(now)+'<span class="tag"> · same lines every time</span></span></div><label class="tg"><input type="checkbox" data-snapup'+(upOn()?' checked':'')+'> Show upside</label><button class="x" data-snapx aria-label="Close">✕</button></div><ul>';
     h+='<li><i>Calls</i><span class="n pos">'+n.long+'</span> longs ('+n.strong_buy+' strong buy) · <span class="n neg">'+n.short+'</span> shorts ('+n.strong_short+' strong short) · <span class="n">'+n.other+'</span> watch/hold/avoid = <span class="n">'+n.total+'</span> covered · Top-20 book <span class="n">'+k.long+'</span> L / <span class="n">'+k.short+'</span> S</li>';
     h+='<li><i>Market cap</i>universe <span class="n">'+B(c.total)+'</span> · longs <span class="n">'+B(c.long)+'</span> · shorts <span class="n">'+B(c.short)+'</span> · median <span class="n">'+B(c.median)+'</span></li>';
     h+='<li><i>Where we are long</i>'+flv(s.flav.long,'l','longs')+'</li>';
     h+='<li><i>Where we are short</i>'+flv(s.flav.short,'s','shorts')+'</li>';
     if(d){var cc=d.cap_chg,sh=function(A){return A.map(function(x){return (x.d>0?'+':'−')+Math.abs(x.d)+' '+E(x.label.toLowerCase());}).join(', ');};
       h+='<li><i>Since '+E(d.prev)+': why it changed</i>longs <span class="n">'+sg(d.n_chg.long)+'</span> · shorts <span class="n">'+sg(d.n_chg.short)+'</span>'+(cc!=null?' · universe cap <span class="n '+(cc>=0?'pos':'neg')+'">'+(cc>=0?'+':'−')+Math.abs(cc*100).toFixed(1)+'%</span>':'')
-        +(d.causes.length?'<ol class="fl">'+d.causes.slice(0,3).map(function(x){return '<li><b>'+E(x.label)+'</b> <span class="n">'+x.n+'</span>: '+E(x.ex.join(', '))+(x.n>x.ex.length?' +'+(x.n-x.ex.length)+' more':'')+'</li>';}).join('')+'</ol>':' · no call changes')
+        +(d.causes.length?'<ol class="fl fl2">'+d.causes.map(function(x){return '<li><b>'+E(x.label)+'</b> <span class="n">'+x.n+'</span><div class="ar">'+x.items.map(function(it){return '<span class="tw">'+chip({t:it.t,call:it.c,book:!!BKS[it.t]})+'<span class="ft">'+E(short(it.o))+'→'+E(short(it.c))+'</span></span>';}).join('')+'</div></li>';}).join('')+'</ol>':' · no call changes')
         +((d.shift.l&&d.shift.l.length)||(d.shift.s&&d.shift.s.length)?'<div class="key">Flavor shift: '+[d.shift.l.length?'longs '+sh(d.shift.l):'',d.shift.s.length?'shorts '+sh(d.shift.s):''].filter(Boolean).join(' · ')+'</div>':'');
       var ch=[];if(d.added_long.length)ch.push('<span class="lab">+L</span>'+tl(d.added_long,'l'));if(d.removed_long.length)ch.push('<span class="lab">−L</span>'+tl(d.removed_long,'l'));
       if(d.added_short.length)ch.push('<span class="lab">+S</span>'+tl(d.added_short,'s'));if(d.removed_short.length)ch.push('<span class="lab">−S</span>'+tl(d.removed_short,'s'));
       h+=(ch.length||d.flips.length?'<details><summary>Names in and out, and all '+d.flips.length+' call changes</summary>'+(ch.length?'<div class="tks" style="align-items:center">'+ch.join(' ')+'</div>':'')+'<div style="font-size:12.5px;margin-top:4px">'+d.flips.map(function(f){return '<b>'+E(f[0])+'</b> '+E(short(f[1]))+' → '+E(short(f[2]));}).join(' · ')+'</div></details>':'')+'</li>';}
-    h+='<li><details><summary>All '+n.long+' longs and '+n.short+' shorts</summary><span class="lab">Longs</span>'+chips(s.longs,'l')+'<span class="lab">Shorts</span>'+chips(s.shorts,'s')+'<div class="key">Shaded = strong buy / strong short · ● = in the Top-20 book · tap a ticker for its card</div></details></li>';
+    h+='<li class="key" style="border-top:0">Dark = strong buy / strong short · ● = in the Top-20 book · tap a ticker for its card</li>';
     return h+'</ul></div>';}
+  function upOn(){try{return localStorage.getItem('snap-up')==='1';}catch(e){return false;}}
   function close(){var o=document.getElementById('snapOv');if(o)o.remove();}
   function open(){close();var o=document.createElement('div');o.id='snapOv';o.innerHTML=html();document.body.appendChild(o);
-    o.addEventListener('click',function(e){if(e.target===o||e.target.closest('[data-snapx]')){close();return;}var t=e.target.closest('[data-snapt]');if(!t)return;var tk=t.dataset.snapt;close();
+    var cb=o.querySelector('[data-snapup]');if(cb)cb.addEventListener('change',function(){var on=cb.checked;try{localStorage.setItem('snap-up',on?'1':'0');}catch(e){}o.querySelector('.sc').classList.toggle('up',on);});
+    o.addEventListener('click',function(e){if(e.target.closest('.tg'))return;if(e.target===o||e.target.closest('[data-snapx]')){close();return;}var t=e.target.closest('[data-snapt]');if(!t)return;var tk=t.dataset.snapt;close();
       if(document.body.classList.contains('ph-on')&&window.phoneView&&window.phoneView.open){window.phoneView.open(tk);return;}
       var D=rowsAll(),i=-1;for(var j=0;j<D.length;j++)if(D[j].ticker===tk){i=j;break;}if(i>=0&&window.openDrawer)openDrawer(i);});}
   window.openSnapshot=open;

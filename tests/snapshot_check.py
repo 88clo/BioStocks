@@ -33,7 +33,14 @@ async def main():
         for sd in ("long", "short"):
             a_ = [(f["k"], f["n"], f["ex"]) for f in got["flav"][sd]["top"]]; b_ = [(f["k"], f["n"], f["ex"]) for f in STORED["flav"][sd]["top"]]
             if a_ != b_: bad.append(("flavors " + sd, a_, b_))
+        # every long and every short appears exactly once across the theme groups (top 3 + other), and group counts add up
+        for sd, lst in (("long", "longs"), ("short", "shorts")):
+            F = got["flav"][sd]; seen = [x["t"] for f in F["top"] for g in f["groups"] for x in g["tk"]] + [x["t"] for g in F["other"]["groups"] for x in g["tk"]]
+            if sorted(seen) != sorted(x["t"] for x in got[lst]) or len(seen) != len(set(seen)): bad.append(("groups " + sd, len(seen), len(got[lst])))
+            for f in F["top"]:
+                if sum(g["n"] for g in f["groups"]) != f["n"] or any(g["n"] != len(g["tk"]) for g in f["groups"]): bad.append(("group counts", f["k"]))
         dd = await pg.evaluate("window.SNAP_DIFF()")
+        if dd and sum(len(c["items"]) for c in dd["causes"]) != len(dd["flips"]): bad.append(("cause items", sum(len(c["items"]) for c in dd["causes"]), len(dd["flips"])))
         if STORED.get("diff") and dd and [(c["k"], c["n"]) for c in dd["causes"]] != [(c["k"], c["n"]) for c in STORED["diff"]["causes"]]: bad.append(("causes", dd["causes"], STORED["diff"]["causes"]))
         if any(abs(got["cap"][k] - want["cap"][k]) > 1e6 for k in want["cap"]): bad.append(("cap", got["cap"], want["cap"]))  # within $1M (float sum order)
         for k in ("longs", "shorts"):
