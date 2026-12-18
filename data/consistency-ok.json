@@ -28,6 +28,8 @@
   "VALN|failed_not_applied": "VALOR technically missed its CI bound but showed >70% efficacy; 45% odds already reflect the regulatory risk",
   "BHC|failed_not_applied": "larsucosterol AHFIRM miss already reflected in 25% odds (US-subgroup path only)",
   "FBIO|tag_modality": "Holding company (ZYCUBO + Journey Medical + royalties); no single modality (Dec 18 2026)",
-  "RZLT|tag_area": "Tumor-induced hypoglycemia is a metabolic complication treated by an insulin-receptor antibody, not a cancer drug (Dec 18 2026)"
+  "RZLT|tag_area": "Tumor-induced hypoglycemia is a metabolic complication treated by an insulin-receptor antibody, not a cancer drug (Dec 18 2026)",
+  "KRYS|peak": "VYJUVEK is a topical, redosable gene therapy (weekly), not one-time; patients are treated chronically (Dec 18 2026)",
+  "SRRK|text_cash": "'+$205M cash' is the PRV sale proceeds, not total cash (Dec 18 2026)"
  }
 }
