@@ -820,7 +820,7 @@
   "RLMD": {
    "hook": "Priced at {price} odds; we see {ours}",
    "proof": "94% complete response; 86% held at 18 months",
-   "risk": "CG Oncology is ~2 years ahead"
+   "risk": "Inlexzo approved; CG Oncology ~2 years ahead"
   },
   "RNAC": {
    "hook": "Priced at {price} odds; we see {ours}",
@@ -915,7 +915,7 @@
   "TARA": {
    "hook": "Cap $151M ≈ cash; priced at {price} odds",
    "proof": "BCG-naive: 72% complete response any time",
-   "risk": "BCG-unresponsive 12-month CR only 43%"
+   "risk": "Unresponsive 43% at 12 mo vs Inlexzo 82%"
   },
   "TENX": {
    "hook": "Trades at {cap} against $114M of cash",

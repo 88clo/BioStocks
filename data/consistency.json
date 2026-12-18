@@ -1,13 +1,13 @@
 {
 "built": "2026-12-17",
 "summary": {
-"issues": 50,
+"issues": 53,
 "waived": 26,
 "high": 0,
-"names": 50,
+"names": 51,
 "by_check": {
-"launch_odds": 46,
-"text_cash": 2,
+"launch_odds": 47,
+"text_cash": 4,
 "text_peak": 2
 }
 },
@@ -355,6 +355,15 @@
 ]
 },
 {
+"t": "GYRE",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $132M vs peak $500M",
+"fields": [
+"pos_comm"
+]
+},
+{
 "t": "KMDA",
 "check": "launch_odds",
 "severity": "low",
@@ -409,12 +418,30 @@
 ]
 },
 {
+"t": "SRRK",
+"check": "text_cash",
+"severity": "low",
+"detail": "val_note says '$205M cash'; live cash $619M",
+"fields": [
+"val_note"
+]
+},
+{
 "t": "HRMY",
 "check": "launch_odds",
 "severity": "low",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $1076M vs peak $1680M",
 "fields": [
 "pos_comm"
+]
+},
+{
+"t": "HRMY",
+"check": "text_cash",
+"severity": "low",
+"detail": "pitch says '$1.1B cash'; live cash $467M",
+"fields": [
+"pitch"
 ]
 },
 {
