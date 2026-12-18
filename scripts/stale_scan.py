@@ -53,6 +53,25 @@ for n, r in enumerate(D):
     for d, m in shocks(t):
         if rv and rv >= d: continue
         out.setdefault(t, []).append({"date": d, "what": "price shock", "headline": f"{m*100:+.0f}% vs XBI in one day; check the inputs"})
+# Dec 18 2026 (blind audit, 11 of 30 names with call-changing errors, several from news our inputs missed): every tier-1 event
+# that triage logged (data/tier1-log.json: readout, FDA action, halt / discontinuation, M&A, partnership ended, strategic review,
+# going concern) in the last 90 days flags ANY covered name, watch names included, until it is signed off: inputs_reviewed on
+# or after the event, or a cat_sched entry marked done on or after it. Unlike the checks above, a bulk last_verified date does
+# not clear it (the Nov 17 bulk date had passed over LQDA's Oct 14 settlement). Quarterly-results releases and call / event
+# announcements are skipped: the news in them has its own release.
+T1K = {"data", "FDA", "halt", "M&A", "partnership ended", "strategic review", "going concern"}
+cut90 = (dt.date.today() - dt.timedelta(days=90)).isoformat()
+LOGF = root / "data/tier1-log.json"
+SKIPH = re.compile(r"financial results|quarter(?:ly)? (?:20\d\d )?(?:financial|results|report)|(?:first|second|third|fourth) quarter|to host|to present|will present|investor call|webcast|conference call|forward-looking statements|annual general meeting|statutory auditor", re.I)
+IX = {r["ticker"]: r for r in D}
+for e in (json.load(open(LOGF)).get("rows", []) if LOGF.exists() else []):
+    t, d = e.get("t"), e.get("d") or ""
+    r = IX.get(t)
+    if not r or d < cut90 or e.get("kind") not in T1K or SKIPH.search(e.get("h") or ""): continue
+    if str(r.get("inputs_reviewed") or "") >= d: continue
+    if any((x.get("st") == "done" and str(x.get("dd") or "") >= d) for x in (r.get("cat_sched") or [])): continue
+    if any(x.get("headline", "").startswith("tier-1") and x.get("date") == d for x in out.get(t, [])): continue
+    out.setdefault(t, []).append({"date": d, "what": "tier-1 " + e["kind"], "headline": (e.get("h") or "")[:200], "url": e.get("url")})
 json.dump({"built": dt.date.today().isoformat(), "since": cut, "flags": out}, open(root / "data/stale-flags.json", "w"), separators=(",", ":"))
 print(len(out), "names with news our inputs may not reflect:")
 for t, L in out.items(): print("  ", t, "|", "; ".join(f"{x['date']} {x['what']}: {x['headline'][:90]}" for x in L[:2]))
