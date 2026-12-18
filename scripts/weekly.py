@@ -22,10 +22,16 @@ def set_asof():
 D_before = {r["ticker"]: r.get("call") for r in json.load(open(root / "data/data.json"))}
 B_before = json.load(open(root / "data/book-marks.json")) if (root / "data/book-marks.json").exists() else {}
 if "--digest" not in sys.argv:
-    run("scripts/moves_since.py"); run("scripts/scan_8k.py"); run("scripts/k8_headlines.py"); run("scripts/latest_filings.py")
     run("scripts/partners_watch.py")  # Dec 18 2026: 8-Ks that may change a lead's partner terms (data/partners.json)
-    run("scripts/fetch_nols.py", t=3600)  # Dec 18 2026: tax losses + Sec. 382; cached per 10-K, so only new annual reports are downloaded
-    run("scripts/fetch_prices.py", t=3600); run("scripts/refresh_apply.py"); set_asof(); run("scripts/rebuild_priceq.py")
+    run("scripts/fetch_nols.py", t=3600)  # Dec 18 2026: tax losses + Sec. 382; cached per 10-K
+    run("scripts/scan_8k.py"); run("scripts/k8_headlines.py"); run("scripts/latest_filings.py")
+    # Dec 18 2026: incremental prices (data/px store, scripts/yahoo.py); moves_since now reads the cache, so it runs after the
+    # fetch; caps / returns / quarter prices only from a complete, current cache (a partial one corrupted them on Dec 18)
+    run("scripts/fetch_prices.py", t=3600)
+    try: PS = json.load(open(root / "data/prices-status.json"))
+    except Exception: PS = {}
+    if PS.get("derived_ok"): run("scripts/refresh_apply.py"); set_asof(); run("scripts/rebuild_priceq.py"); run("scripts/moves_since.py")
+    else: print("   WARNING price-derived steps skipped:", PS.get("blocked") or f"cache incomplete ({PS.get('fresh')}/{PS.get('of')} current)", "- prices are from the last stored close", flush=True)
     run("scripts/fetch_targets.py", t=1200)  # analyst consensus targets (stockanalysis.com), Nov 27 2026
     run("scripts/fetch_shortint.py", t=1200)  # short interest (stockanalysis.com), Nov 27 2026
     run("scripts/trade_info.py", t=3600); run("scripts/fetch_13dg.py", t=3600); run("scripts/fetch_form4.py", t=3600); run("scripts/price_check.py", t=1800)

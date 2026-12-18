@@ -85,7 +85,7 @@ def tidy(h):
     if re.match(r"(?:\S+ ){0,3}(?:Contacts?|For Investors|Investor Contact|Media Contact)\b", h, re.I) or re.match(r"8-K \S", h): return ""
     h = re.sub(r"^(?:[A-Z] ){3,}[A-Z]\s*", "", h)                     # spaced-out banners ("A S X A N N O U N C E M E N T")
     h = re.sub(r"^.{0,60}?(?:Börse Frankfurt|Frankfurt Stock Exchange): ?\S+\s*", "", h)   # ASX / dual-listing header
-    h = re.sub(r"^(?:[A-Z]{2,} ?){3,}(?=[A-Z][a-z])", "", h)  # other all-caps banners
+    h = re.sub(r"^(?:[A-Z]{2,}+ ?){3,}(?=[A-Z][a-z])", "", h)  # other all-caps banners
     return h
 
 def fresh_subs(cik):
@@ -159,13 +159,19 @@ for n, r in enumerate(D):
         rows.append(dict(base, tier=tier, kind=kind, d=f["date"], items=f.get("items"), h=clean(h, 180, True) or "(no headline)",
                          lead=clean(lead, 220), url=url, new=url not in seen))
         seen_now.add(url)
-    for d, m in shock(t):
+    for d, m in (shock(t) if XB else []):   # no XBI in the cache: moves vs XBI cannot be measured (Dec 18 2026)
         near = [x for x in rows if x["t"] == t and x.get("d") and abs((dt.date.fromisoformat(x["d"]) - dt.date.fromisoformat(d)).days) <= 1]
         if near:
             for x in near: x["move"] = round(m, 4)
             continue
         rows.append(dict(base, tier=2, kind="price shock", d=d, h=f"{m * 100:+.0f}% vs XBI in one day, no company filing", lead="", url="", move=round(m, 4), new=True))
     if n % 50 == 0: print("  ", n, t, len(rows), flush=True)
+if not XB:   # Dec 18 2026: keep the previous run's price shocks (and moves on filing rows) rather than raw moves mislabelled "vs XBI"
+    print("   no XBI prices in cache/prices: price shocks carried over from the previous run", flush=True)
+    pm = {x.get("url"): x["move"] for x in prev.get("rows", []) if x.get("url") and x.get("move") is not None}
+    for x in rows:
+        if x.get("url") in pm: x["move"] = pm[x["url"]]
+    rows += [x for x in prev.get("rows", []) if x.get("kind") == "price shock" and (x.get("d") or "") >= since]
 for x in rows:
     rr = next((max(str(r.get("inputs_reviewed") or ""), str(r.get("last_verified") or ""), str((r.get("inputs") or {}).get("date") or "")) for r in D if r["ticker"] == x["t"]), "")
     x["reflected"] = bool(x.get("d") and rr and rr >= x["d"] and x["kind"] != "price shock")

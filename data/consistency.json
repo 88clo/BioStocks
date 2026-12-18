@@ -1,5 +1,5 @@
 {
-"built": "2026-12-17",
+"built": "2026-12-18",
 "summary": {
 "issues": 57,
 "waived": 26,
@@ -7,8 +7,8 @@
 "names": 55,
 "by_check": {
 "launch_odds": 47,
-"text_cap": 4,
-"text_cash": 4,
+"text_cap": 3,
+"text_cash": 5,
 "text_peak": 2
 }
 },
@@ -113,6 +113,15 @@
 ]
 },
 {
+"t": "PDSB",
+"check": "text_cash",
+"severity": "low",
+"detail": "ol_sum says '$15M of cash'; live cash $26M",
+"fields": [
+"ol_sum"
+]
+},
+{
 "t": "NUVB",
 "check": "launch_odds",
 "severity": "low",
@@ -124,7 +133,7 @@
 {
 "t": "NVCT",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Approved (China only); US pre-IND: launch odds not judged (model uses 50%); run-rate $0M vs peak $1000M",
 "fields": [
 "pos_comm"
@@ -205,7 +214,7 @@
 {
 "t": "OTLK",
 "check": "launch_odds",
-"severity": "med",
+"severity": "low",
 "detail": "Approved / Launching: launch odds not judged (model uses 50%); run-rate $0M vs peak $150M",
 "fields": [
 "pos_comm"
@@ -290,15 +299,6 @@
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $318M vs peak $650M",
 "fields": [
 "pos_comm"
-]
-},
-{
-"t": "ANNX",
-"check": "text_cap",
-"severity": "med",
-"detail": "pitch says '$788M cap'; live cap $340M",
-"fields": [
-"pitch"
 ]
 },
 {

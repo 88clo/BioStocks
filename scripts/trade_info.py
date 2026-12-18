@@ -24,7 +24,7 @@ def series(tk):
 XB = {d: c for d, c, v in (series("XBI") or [])}
 def reach(url):
     try:
-        urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=8).read(200); return True
+        urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "BioStocks-dashboard/1.0 (research script; low volume)"}), timeout=8).read(200); return True
     except Exception:
         return False
 CBOE = reach("https://cdn-api.cboe.com/api/global/delayed_quotes/options/XBI.json")  # cdn.cboe.com 307-redirects here
@@ -39,7 +39,7 @@ def finra_days(n=20):
         d -= dt.timedelta(days=1); tries += 1
         if d.weekday() >= 5: continue
         try:
-            txt = urllib.request.urlopen(urllib.request.Request(f"https://cdn.finra.org/equity/regsho/daily/CNMSshvol{d:%Y%m%d}.txt", headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode()
+            txt = urllib.request.urlopen(urllib.request.Request(f"https://cdn.finra.org/equity/regsho/daily/CNMSshvol{d:%Y%m%d}.txt", headers={"User-Agent": "BioStocks-dashboard/1.0 (research script; low volume)"}), timeout=30).read().decode()
         except Exception:
             continue
         day = {}
@@ -60,7 +60,7 @@ for r in D:
 def options_move(tk, after):
     """ATM straddle / spot for the first expiry on or after `after` (Cboe delayed quotes)."""
     try:
-        j = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://cdn-api.cboe.com/api/global/delayed_quotes/options/{tk}.json", headers={"User-Agent": "Mozilla/5.0"}), timeout=15).read())
+        j = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://cdn-api.cboe.com/api/global/delayed_quotes/options/{tk}.json", headers={"User-Agent": "BioStocks-dashboard/1.0 (research script; low volume)"}), timeout=15).read())
         dta = j["data"]; spot = dta["current_price"]; by = {}
         for o in dta["options"]:
             sym = o["option"]; exp = "20" + sym[-15:-9]; exp = f"{exp[:4]}-{exp[4:6]}-{exp[6:8]}"; cp = sym[-9]; k = int(sym[-8:]) / 1000
