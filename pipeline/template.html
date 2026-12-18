@@ -2607,7 +2607,9 @@ function abbrevIndication(text){
   return [lineTag,rrFlag?'R/R':'',abbrev].filter(Boolean).join(' ');
 }
 // Net cash = cash minus debt (Nov 25 2026). Valuing equity off gross cash overstated levered companies (COLL, AMPH, CELC, ANAB).
-function netCash(r){const c=(typeof r.cash==='number'&&r.cash>0)?r.cash:0,d=(!r.debt_excl&&typeof r.debt==='number'&&r.debt>0)?r.debt:0;return c-d;}
+// Dec 18 2026 (review): r.investments = strategic equity stakes / investments that are not cash (e.g. INVA's $535M), counted at
+// r.inv_haircut (default 75%) for illiquidity
+function netCash(r){const c=(typeof r.cash==='number'&&r.cash>0)?r.cash:0,d=(!r.debt_excl&&typeof r.debt==='number'&&r.debt>0)?r.debt:0,iv=(typeof r.investments==='number'&&r.investments>0)?r.investments*(typeof r.inv_haircut==='number'?r.inv_haircut:0.75):0;return c+iv-d;}
 window.netCash=netCash;
 function callUpPct(r){ // Dec 1 2026: the number beside a call is the same one the call comes from: the scenario expected return
   const o=scen(r); if(!o||o.ER==null||!isFinite(o.ER))return null; return o.ER*100;
