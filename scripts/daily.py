@@ -93,6 +93,14 @@ if bk or top:
     L += ["**Big moves (last day, vs XBI):** " + ("book: " + ", ".join(fm(t, m) for t, m in bk) if bk else "") + (" · others: " + ", ".join(fm(t, m) for t, m in top) if top else ""), ""]
 c3 = sum(1 for x in rows if x["tier"] == 3)
 ST = J("data/stale-flags.json", {}).get("flags", {}); CS = (J("data/consistency.json", {}) or {}).get("summary", {})
+# Dec 18 2026: tier-1 news newer than a name's sign-off, on ANY covered name (watch included), from scripts/stale_scan.py.
+# These are the inputs this run (or the next) must update: odds, stage, peak, catalyst outcome, call reason; then set
+# inputs_reviewed in a dated patch. Book / long / short names first.
+T1S = sorted(((t, x) for t, xs in ST.items() for x in xs if str(x.get("what", "")).startswith("tier-1")),
+             key=lambda z: (not (z[0] in held or re.search("BUY|LONG|SHORT", (D.get(z[0]) or {}).get("call") or "")), z[1]["date"]))
+if T1S:
+    L += [f"**Inputs to update ({len({t for t, _ in T1S})} names; tier-1 news newer than our last sign-off):**",
+          *[f"- {t} {((D.get(t) or {}).get('call') or '').lower()} · {x['date']} · {x['what'][7:]}: {x['headline'][:120]}" + (f" [filing]({x['url']})" if x.get("url") else "") for t, x in T1S[:20]], ""]
 L += [f"**Routine filings skipped:** {c3} · **Inputs to review:** {len(ST)} · **Consistency:** {CS.get('issues', '?')} issues ({CS.get('high', 0)} high)", ""]
 ch = [(t, D_before.get(t), r.get("call")) for t, r in D.items() if D_before.get(t) and r.get("call") and D_before.get(t) != r.get("call")]
 L += ["**Call changes today:** " + ("; ".join(f"{t} {a.lower()}→{b.lower()}" for t, a, b in ch) if ch else "none"), ""]

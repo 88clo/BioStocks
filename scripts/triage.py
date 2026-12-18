@@ -180,4 +180,15 @@ rows.sort(key=lambda x: (x["tier"], x["prio"], -(int((x.get("d") or "0").replace
 cnt = {k: sum(1 for x in rows if x["tier"] == k) for k in (1, 2, 3)}
 json.dump({"run": today, "since": since, "counts": cnt, "rows": rows}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(sorted(seen_now)[-3000:], open(SEEN, "w"))
+# Dec 18 2026 (blind audit: inputs left stale after news on names outside the book): every tier-1 filing is also kept in a
+# rolling 120-day log, data/tier1-log.json, which scripts/stale_scan.py reads to flag ANY name whose inputs predate it.
+LOG = root / "data/tier1-log.json"
+log = json.load(open(LOG)) if LOG.exists() else {"rows": []}
+have = {x.get("url") for x in log.get("rows", []) if x.get("url")}
+keep_from = (dt.date.today() - dt.timedelta(days=120)).isoformat()
+log["rows"] = [x for x in log.get("rows", []) if (x.get("d") or "") >= keep_from] + [
+    {k: x.get(k) for k in ("t", "d", "kind", "h", "lead", "url")} for x in rows if x["tier"] == 1 and x.get("url") and x["url"] not in have]
+log["rows"].sort(key=lambda x: (x.get("d") or "", x.get("t") or "")); log["built"] = today
+json.dump(log, open(LOG, "w"), ensure_ascii=False, separators=(",", ":"))
+
 print(f"triage since {since}: tier1 {cnt[1]} · tier2 {cnt[2]} · tier3 {cnt[3]}")
