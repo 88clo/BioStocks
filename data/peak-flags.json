@@ -1,7 +1,7 @@
 {
  "asof": "2026-12-18",
  "n_checked": 399,
- "n_flags": 27,
+ "n_flags": 26,
  "n_accepted": 3,
  "flags": {
   "IPHA": {
@@ -137,7 +137,7 @@
    "detail": "2K one-time treatments a year from a 3K pool (~2 yrs to use it up)"
   },
   "HCM": {
-   "call": "LONG",
+   "call": "AVOID",
    "peak": 200000000.0,
    "net_price": 8000,
    "pool": 150000,
@@ -170,7 +170,7 @@
    "detail": "3K one-time treatments a year from a 15K pool (~5 yrs to use it up)"
   },
   "INVA": {
-   "call": "WATCH",
+   "call": "STRONG BUY",
    "peak": 350000000.0,
    "net_price": null,
    "pool": 25000,
@@ -247,17 +247,6 @@
    ],
    "detail": "peak $5.2B with no recorded basis"
   },
-  "GALT": {
-   "call": "WATCH",
-   "peak": 3600000000.0,
-   "net_price": 60000,
-   "pool": 245000,
-   "category": "specialty",
-   "rules": [
-    "no_basis"
-   ],
-   "detail": "peak $3.6B with no recorded basis"
-  },
   "CAPR": {
    "call": "HOLD",
    "peak": 900000000.0,
@@ -330,7 +319,7 @@
   },
   "EBS": {
    "call": "LONG",
-   "peak": 660000000.0,
+   "peak": 622000000.0,
    "net_price": 40,
    "pool": 3000000,
    "category": "primary",
@@ -338,7 +327,7 @@
     "price_range",
     "pool_share"
    ],
-   "detail": "net price $40 outside the primary range $300-$120,000; 16.5M treated = 550% of a 3.0M pool x $40",
+   "detail": "net price $40 outside the primary range $300-$120,000; 15.6M treated = 518% of a 3.0M pool x $40",
    "ok": "Per-unit pricing (NARCAN cartons, biodefense doses), not patient-years; peak = company product revenue (FY26 guidance $645-675M)"
   }
  }

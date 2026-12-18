@@ -1,17 +1,18 @@
 {
 "built": "2026-12-18",
 "summary": {
-"issues": 147,
-"waived": 60,
+"issues": 186,
+"waived": 56,
 "high": 0,
-"names": 111,
+"names": 133,
 "by_check": {
 "balance": 79,
-"launch_odds": 25,
-"peak": 24,
-"peak_build": 11,
-"text_cash": 6,
-"wholeco": 2
+"launch_odds": 24,
+"peak": 23,
+"peak_build": 37,
+"text_cash": 12,
+"text_odds": 1,
+"wholeco": 10
 }
 },
 "rows": [
@@ -45,12 +46,34 @@
 ]
 },
 {
+"t": "KURA",
+"check": "peak_build",
+"severity": "low",
+"detail": "4,700 x $190,000 = $893M vs peak $450M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "OMER",
 "check": "launch_odds",
 "severity": "low",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $144M vs peak $375M",
 "fields": [
 "pos_comm"
+]
+},
+{
+"t": "CCCC",
+"check": "peak_build",
+"severity": "low",
+"detail": "12,000 x $200,000 = $2,400M vs peak $1,200M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
@@ -81,6 +104,39 @@
 ]
 },
 {
+"t": "ENGN",
+"check": "peak_build",
+"severity": "low",
+"detail": "860 x $140,000 = $120M vs peak $180M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "CELC",
+"check": "peak_build",
+"severity": "low",
+"detail": "25,000 x $120,000 = $3,000M vs peak $1,500M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "GLSI",
+"check": "peak_build",
+"severity": "low",
+"detail": "3,500 x $60,000 = $210M vs peak $400M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "CORT",
 "check": "peak_build",
 "severity": "low",
@@ -89,6 +145,37 @@
 "treated",
 "net_price",
 "peak_sales"
+]
+},
+{
+"t": "PMVP",
+"check": "peak_build",
+"severity": "low",
+"detail": "600 x $200,000 = $120M vs peak $200M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "BCAX",
+"check": "peak_build",
+"severity": "low",
+"detail": "4,400 x $180,000 = $792M vs peak $1,100M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "PYXS",
+"check": "text_cash",
+"severity": "low",
+"detail": "pitch says '$57M cash'; live cash $159M",
+"fields": [
+"pitch"
 ]
 },
 {
@@ -159,6 +246,26 @@
 ]
 },
 {
+"t": "ABSI",
+"check": "peak_build",
+"severity": "low",
+"detail": "50,000 x $8,000 = $400M vs peak $1,200M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "FBIO",
+"check": "text_cash",
+"severity": "low",
+"detail": "peak_basis says '$196M cash'; live cash $114M",
+"fields": [
+"peak_basis"
+]
+},
+{
 "t": "OTLK",
 "check": "launch_odds",
 "severity": "low",
@@ -174,6 +281,48 @@
 "detail": "val_risk says 'Cash of $125.9M'; live cash $572M",
 "fields": [
 "val_risk"
+]
+},
+{
+"t": "KOD",
+"check": "peak_build",
+"severity": "low",
+"detail": "35,000 x $10,000 = $350M vs peak $3,500M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "SRZN",
+"check": "text_cash",
+"severity": "low",
+"detail": "pitch says '$100M cash'; live cash $220M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "SRZN",
+"check": "peak_build",
+"severity": "low",
+"detail": "10,000 x $15,000 = $150M vs peak $1,000M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "BLTE",
+"check": "peak_build",
+"severity": "low",
+"detail": "50,000 x $120,000 = $6,000M vs peak $1,400M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
@@ -197,6 +346,17 @@
 ]
 },
 {
+"t": "IRWD",
+"check": "peak_build",
+"severity": "low",
+"detail": "3,000 x $300,000 = $900M vs peak $600M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "SPRY",
 "check": "launch_odds",
 "severity": "low",
@@ -206,12 +366,63 @@
 ]
 },
 {
+"t": "TRAX",
+"check": "text_cash",
+"severity": "low",
+"detail": "pitch says '$156M cash'; live cash $343M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "TRAX",
+"check": "text_cash",
+"severity": "low",
+"detail": "ol_sum says '$156M of cash'; live cash $343M",
+"fields": [
+"ol_sum"
+]
+},
+{
+"t": "AGMB",
+"check": "peak_build",
+"severity": "low",
+"detail": "14,000 x $60,000 = $840M vs peak $2,000M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "ABVX",
+"check": "peak_build",
+"severity": "low",
+"detail": "86,400 x $55,000 = $4,752M vs peak $3,000M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "VRDN",
 "check": "launch_odds",
 "severity": "low",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $99M vs peak $2100M",
 "fields": [
 "pos_comm"
+]
+},
+{
+"t": "TVTX",
+"check": "peak_build",
+"severity": "low",
+"detail": "13,000 x $100,000 = $1,300M vs peak $2,200M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
@@ -307,6 +518,17 @@
 ]
 },
 {
+"t": "GYRE",
+"check": "peak_build",
+"severity": "low",
+"detail": "12,000 x $3,000 = $36M vs peak $500M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "KMDA",
 "check": "launch_odds",
 "severity": "low",
@@ -320,6 +542,28 @@
 "check": "peak_build",
 "severity": "low",
 "detail": "30,000 x $25,000 = $750M vs peak $1,500M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "ASND",
+"check": "peak_build",
+"severity": "low",
+"detail": "20,000 x $150,000 = $3,000M vs peak $5,500M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "IRON",
+"check": "peak_build",
+"severity": "low",
+"detail": "40,000 x $220,000 = $8,800M vs peak $800M",
 "fields": [
 "treated",
 "net_price",
@@ -347,6 +591,17 @@
 ]
 },
 {
+"t": "MNPR",
+"check": "peak_build",
+"severity": "low",
+"detail": "8,000 x $100,000 = $800M vs peak $350M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "RZLT",
 "check": "peak_build",
 "severity": "low",
@@ -358,21 +613,76 @@
 ]
 },
 {
-"t": "SRRK",
-"check": "launch_odds",
+"t": "GALT",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $2M vs peak $1200M",
+"detail": "60,000 x $35,000 = $2,100M vs peak $900M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
-"t": "HRMY",
+"t": "WVE",
+"check": "peak_build",
+"severity": "low",
+"detail": "10,000 x $800,000 = $8,000M vs peak $600M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "VCEL",
+"check": "peak_build",
+"severity": "low",
+"detail": "12,000 x $40,000 = $480M vs peak $850M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "SRRK",
+"check": "peak_build",
+"severity": "low",
+"detail": "8,000 x $450,000 = $3,600M vs peak $1,600M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "BHVN",
 "check": "text_cash",
 "severity": "low",
-"detail": "pitch says '$470M cash'; live cash $1,052M",
+"detail": "pitch says '$164M cash'; live cash $560M",
 "fields": [
 "pitch"
+]
+},
+{
+"t": "OVID",
+"check": "peak_build",
+"severity": "low",
+"detail": "15,000 x $40,000 = $600M vs peak $1,000M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "NGEN",
+"check": "text_cash",
+"severity": "low",
+"detail": "call_reason says '$80M cash'; live cash $56M",
+"fields": [
+"call_reason"
 ]
 },
 {
@@ -400,6 +710,37 @@
 "check": "peak_build",
 "severity": "low",
 "detail": "38,000 x $15,000 = $570M vs peak $1,500M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "GHRS",
+"check": "text_odds",
+"severity": "med",
+"detail": "ol_sum says our 57%; live odds 45%",
+"fields": [
+"ol_sum"
+]
+},
+{
+"t": "BLSM",
+"check": "peak_build",
+"severity": "low",
+"detail": "8,000 x $180,000 = $1,440M vs peak $800M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "CUVL",
+"check": "peak_build",
+"severity": "low",
+"detail": "1,500 x $130,000 = $195M vs peak $90M",
 "fields": [
 "treated",
 "net_price",
@@ -618,17 +959,6 @@
 "check": "peak",
 "severity": "low",
 "detail": "peak $5.2B with no recorded basis",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "GALT",
-"check": "peak",
-"severity": "low",
-"detail": "peak $3.6B with no recorded basis",
 "fields": [
 "peak_sales",
 "treated",
@@ -1391,6 +1721,24 @@
 ]
 },
 {
+"t": "URGN",
+"check": "wholeco",
+"severity": "low",
+"detail": "established product (run-rate $356M vs $800M peak) on default launch odds: judge pos_comm against the launch so far",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "TLX",
+"check": "wholeco",
+"severity": "low",
+"detail": "approved lead plus separately valued marketed products, but no rev_other_q: check the lead's run-rate does not include them",
+"fields": [
+"rev_other_q"
+]
+},
+{
 "t": "CORT",
 "check": "wholeco",
 "severity": "low",
@@ -1400,10 +1748,64 @@
 ]
 },
 {
+"t": "FENC",
+"check": "wholeco",
+"severity": "low",
+"detail": "established product (run-rate $78M vs $150M peak) on default launch odds: judge pos_comm against the launch so far",
+"fields": [
+"pos_comm"
+]
+},
+{
 "t": "LQDA",
 "check": "wholeco",
 "severity": "low",
-"detail": "established product (run-rate $682M vs $1,000M peak) on default launch odds: judge pos_comm",
+"detail": "established product (run-rate $682M vs $1,000M peak) on default launch odds: judge pos_comm against the launch so far",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "AUPH",
+"check": "wholeco",
+"severity": "low",
+"detail": "established product (run-rate $318M vs $650M peak) on default launch odds: judge pos_comm against the launch so far",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "ADMA",
+"check": "wholeco",
+"severity": "low",
+"detail": "established product (run-rate $564M vs $1,200M peak) on default launch odds: judge pos_comm against the launch so far",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "ARQT",
+"check": "wholeco",
+"severity": "low",
+"detail": "established product (run-rate $576M vs $1,125M peak) on default launch odds: judge pos_comm against the launch so far",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "KMDA",
+"check": "wholeco",
+"severity": "low",
+"detail": "established product (run-rate $208M vs $350M peak) on default launch odds: judge pos_comm against the launch so far",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "RARE",
+"check": "wholeco",
+"severity": "low",
+"detail": "established product (run-rate $692M vs $1,500M peak) on default launch odds: judge pos_comm against the launch so far",
 "fields": [
 "pos_comm"
 ]

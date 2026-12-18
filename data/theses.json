@@ -173,7 +173,7 @@
   },
   "ABSI": {
    "th_view": "ABS-201 interim PoC was positive: +30.6 hairs/cm2 placebo-adjusted at 26 weeks on the lowest dose, in range of MANE's VDPHL01, but higher doses only trend.",
-   "th_miss": "At {cap} the market implies ~{imp} odds that ABS-201 reaches a $2.5B peak; we use {ours}. One interim cohort is not a dose-response, and hair loss is crowded (finasteride, minoxidil, MANE).",
+   "th_miss": "At {cap} the market implies ~{imp} odds that ABS-201 reaches a $1.2B hair-loss peak; we use {ours}. One interim cohort is not a dose-response, and hair loss is crowded (finasteride, minoxidil, MANE).",
    "th_cat": "Full 26-week PoC data (2Q 2027). We are wrong if the 600/1,200 mg cohorts fail to beat 300 mg or the placebo-adjusted gain falls below ~20 hairs/cm2.",
    "ceo_notes": [
     {
@@ -355,7 +355,7 @@
   "ANNX": {
    "th_view": "Long: tanruprubart is the first drug to beat placebo in Guillain-Barré syndrome with one infusion (Ph3, n=241), where no drug is approved.",
    "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds; we use {ours} because the EU review is under way and the effect is visible from week 1. The discount reflects the unfiled US BLA and short cash runway, not the data.",
-   "th_cat": "US BLA submission (guided Q4 2026). We would cut if the filing slips into 2027 or FDA asks for a second trial.",
+   "th_cat": "CHMP final opinion (Jan 2027), then the US BLA (1Q27, with IGOS data). The filing already slipped from 4Q26 and we cut our odds; we would cut again on a negative CHMP opinion or a request for a second trial.",
    "ceo_notes": [
     {
      "cat": "money",
@@ -394,7 +394,7 @@
    ]
   },
   "GYRE": {
-   "th_view": "Long: hydronidone showed fibrosis regression in a China Ph3 in hepatitis B liver fibrosis and is under NMPA priority review, with no approved competitor.",
+   "th_view": "Long: CONPRAY (hydronidone) won full NMPA approval for CHB liver fibrosis on Dec 16 with no approved competitor; launch 1H27, NRDL 2027. Gyre owns 69.7% of the operating company, which also sells ETUARY.",
    "th_miss": "At {cap} the market implies ~{imp} odds; we use {ours} because priority review and a met Ph3 endpoint usually lead to approval in China. The market discounts China-only value and the 69.7% ownership of the operating subsidiary.",
    "th_cat": "China NDA decision (expected by YE2026 to 1H 2027). We would cut on a request for more data or a narrow conditional label.",
    "ceo_notes": [
@@ -568,8 +568,8 @@
    "th_cat": "BLA submission (mid-2027, after FDA dialogue on the assay). We would cut if FDA requires a new trial or the BLA slips past 2027."
   },
   "ATYR": {
-   "th_view": "Strong short: efzofitimod missed its Ph3 primary endpoint (p=0.33), and a new Ph3 needs funding the company does not have ({cash} of cash).",
-   "th_cat": "Global Ph3 start or a funding partner (2027). We would cover if a partner funds the FVC-primary Ph3."
+   "th_view": "Efzofitimod missed its Ph3 primary endpoint (p=0.33); a partner-dependent FVC Ph3 is the path. After the 1-for-40 split the stock trades well below its {cash} of cash, but ~$4M a month of burn erodes it.",
+   "th_cat": "A Phase 3 partner or a return of capital. We would cut if burn continues with no partner by mid-2027."
   },
   "AVTX": {
    "th_view": "Long: abdakibart met its HS Ph2 primary endpoint (HiSCR75 ~42% vs 25.6% placebo) and the company trades below its {cash} of cash.",
@@ -612,7 +612,7 @@
    "th_cat": "HWK-007 Ph1 data (1H 2027). We would cover if early responses appear in NSCLC or ovarian cancer at tolerable doses."
   },
   "GLSI": {
-   "th_view": "Agree.",
+   "th_view": "Short: a Ph3 built on a small post-hoc Ph2b subgroup, ~$6M of cash, priced at {cap}.",
    "th_cat": "FLAMINGO-01 first interim at 28 events (undated). We would cover on a clean interim with funding secured."
   },
   "ADCT": {
@@ -660,16 +660,16 @@
    "th_cat": "Ph2 PV first data (YE2026). We would cover if oral dosing controls hematocrit without phlebotomy in most patients."
   },
   "CUVL": {
-   "th_view": "Agree; vitiligo is the option.",
-   "th_cat": "CUV105 vitiligo Ph3 topline (Dec 2026). We would cut on a vitiligo miss only if core EPP sales also slow."
+   "th_view": "Profitable EPP business priced near its cash after the vitiligo miss.",
+   "th_cat": "Board decision on the vitiligo program (mid-Jan 2027). We would cut if EPP sales fall >15% as dersimelagon and bitopertin arrive."
   },
   "DTIL": {
    "th_view": "Short: PBGENE-HBV has paired-biopsy evidence of cccDNA editing in 16 patients, but durable HBsAg loss is unproven.",
    "th_cat": "Ph2 dose selection and PBGENE-DMD safety data (YE2026). We would cover on sustained HBsAg loss off therapy in several patients."
   },
   "PYXS": {
-   "th_view": "Strong short: MICVO's monotherapy response rate fell from 46% to 36% as the head and neck cohort grew to 33, and cash is {cash}.",
-   "th_cat": "First-line MICVO plus pembrolizumab data (Dec 2026). We would cover if the combination holds ~70% responses in 20+ patients."
+   "th_view": "MICVO: 36% response alone in 2L+ head and neck cancer and 50-70% with pembrolizumab in 1L (n=22); Ph3 aligned, start mid-2027; {cash} of cash after the October raise.",
+   "th_cat": "EOP2 dose feedback (Q1 2027) and Ph3 start (mid-2027). The first-line combination held 50-70% responses in 22 patients (Dec 15)."
   },
   "RNAC": {
    "th_view": "Long: Descartes-08 is an outpatient mRNA CAR-T in myasthenia gravis with a 6.6-point MG-ADL reduction at 12 months after retreatment and an SPA-locked Ph3.",
@@ -688,9 +688,9 @@
    "th_cat": "OpRegen Ph2 GA data from Roche. We would cover if Roche expands the program on controlled data."
   },
   "ARTV": {
-   "th_view": "Long as a liquidation: the lead was discontinued Oct 27 and a strategic review includes liquidation, but cash of {cash} exceeds the {cap} cap.",
+   "th_view": "Value to holders is set by the Pinnacle merger: ~$240M of dividends plus 2.2% of the merged company and a legacy-asset CVR, against a {cap} cap. Closing 1H 2027.",
    "th_cat": "Strategic review outcome. We would exit if management spends the cash on a new pipeline rather than returning it.",
-   "th_miss": "With the lead discontinued, value is cash less wind-down costs; the {cap} cap is below {cash} of cash."
+   "th_miss": "The dividends (~$240M) plus 2.2% of the combined company are worth a little more than the {cap} cap; the CVR is a free option."
   },
   "VTVT": {
    "th_view": "Long: cadisegliatin, an oral adjunct for type 1 diabetes with Breakthrough designation, halved hypoglycemic events in Ph2 (p=0.0017).",
