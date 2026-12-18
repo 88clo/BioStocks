@@ -353,8 +353,8 @@ mark.syn-key{background:rgba(255,214,0,.42);color:var(--text);font-weight:700;bo
     var out={},L=[],S=[],P=function(v){return Math.round(v*100)+'%';},X=function(v){return v>=10?Math.round(v)+'x':v.toFixed(1)+'x';};
     A.forEach(function(x){var r=x.r,o=window.scen?scen(r):null;if(!o)return;var d=[];
       if(o.binary){d.push((o.v.y0===0?'our odds the launch reaches peak ':'our PoS ')+P(o.p)+(o.pImp!=null?', the price implies '+P(o.pImp)+'; we bet on '+P(o.pu)+' (our view weighted '+P(o.W)+' against the market\u2019s, from our track record)':''));
-        d.push((o.v.y0===0?'if it does ':'if it works ')+X(o.Vs/o.mc)+' ('+B.M(o.Vs)+'); if it fails '+(o.Vf>=o.mc?'+':'-')+Math.round(Math.abs(o.Vf/o.mc-1)*100)+'% ('+B.M(o.Vf)+(o.v.y0===0?', today\u2019s sales and cash':', cash after burn to the readout')+')');}
-      else{d.push(o.shell?'cash shell: worth its cash after burn and wind-down ('+B.M(o.EV)+')':'no binary event ahead: our base case '+B.M(o.EV)+' vs '+B.M(o.mc)+', volatility '+P(o.sigma)+'/yr');}
+        d.push('our rNPV value '+B.M(o.EV)+' vs '+B.M(o.mc)+' ('+(o.ER>=0?'+':'-')+Math.round(Math.abs(o.ER)*100)+'%); if it '+(o.v.y0===0?'stalls ':'fails ')+(o.Vf>=o.mc?'+':'-')+Math.round(Math.abs(o.Vf/o.mc-1)*100)+'% ('+B.M(o.Vf)+(o.v.y0===0?', today\u2019s sales and cash':', the cash floor')+')');}
+      else{d.push(o.shell?'cash shell: worth its cash after burn and wind-down ('+B.M(o.EV)+')':'no odds on the lead: our rNPV value '+B.M(o.EV)+' vs '+B.M(o.mc)+', volatility '+P(o.sigma)+'/yr');}
       d.push('expected '+B.P(o.ER*100)+(o.ERo!=null&&Math.abs(o.ERo-o.ER)>.005?' (on our view alone '+B.P(o.ERo*100)+')':''));
       var pl=d.map(function(t){return [null,t];}),ps=pl.slice();
       pl.push([null,'quarter-Kelly long '+P(o.kL)]);ps.push([null,'quarter-Kelly short '+P(o.kS)]);

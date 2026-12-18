@@ -338,15 +338,15 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
         needQ=Math.max(0,(qs+2)-(r.runway_q>0?r.runway_q:99)),fc=needQ>0?.2*needQ*burn:0,Vs=Math.max(0,v.Lu+v.book-v.cost+cash-fc),Vf=Math.max(0,v.Lf+keep+Math.max(0,v.book)-fc);
       var vm=Math.max(0,v.Lf)+.8*Math.max(0,keep-fc)+.5*Math.max(0,v.book);if(vm<Vf)Vf=vm;var cap=Math.min(.75*mc,Math.max(.5*mc,.8*Math.max(0,keep-fc)));if(Vf>cap){Vs=Math.max(cap,Vs-Math.min(Vf-cap,Math.max(0,v.book)));Vf=cap;}
       if(Vs<Vf)Vs=Vf;var W=(typeof calW==='function')?calW():.5;return {p:p,up:Vs/mc-1,dn:Vf/mc-1,ex:W*((p*Vs+(1-p)*Vf)/mc-1)};};
-    ROWS.forEach(function(z){var s=null;try{s=scen(z.r);}catch(e){}z.s=s;if(z.lead&&s&&!s.binary){var nb=null;try{nb=dispNB(z.r,s);}catch(e){}if(nb){z.nb=nb;z.up=nb.up;z.dn=nb.dn;z.ex=nb.ex;}}if(!(z.lead&&s&&s.binary&&s.mc>0))return;z.up=s.Vs/s.mc-1;z.dn=s.Vf/s.mc-1;z.ex=s.ER;var gap=s.pImp==null?.3:Math.abs(s.p-s.pImp),sw=Math.max(Math.abs(z.up),Math.abs(z.dn));
+    ROWS.forEach(function(z){var s=null;try{s=scen(z.r);}catch(e){}z.s=s;if(!(z.lead&&s&&s.binary&&s.mc>0))return;z.up=s.Vs/s.mc-1;z.dn=s.Vf/s.mc-1;z.ex=s.ER; /* Dec 18 2026: ex = the rNPV upside; up/dn only rank the swing */var gap=s.pImp==null?.3:Math.abs(s.p-s.pImp),sw=Math.max(Math.abs(z.up),Math.abs(z.dn));
       z.cand=!!H[z.r.ticker]||(sw>=.4&&gap>=.2&&/LONG|BUY|SHORT/.test(z.r.call||''));z.imp=(H[z.r.ticker]?2:1)*Math.max(gap,.05)*(z.up-z.dn);});
     // key = every event on a name we hold, plus the five biggest others by (odds gap x swing): a short list, not every binary
     var KEY=ROWS.filter(function(z){return z.cand;}).sort(function(a,c){return c.imp-a.imp;}),nk=0;KEY=KEY.filter(function(z){return H[z.r.ticker]||nk++<5;});KEY.forEach(function(z){z.key=1;});
-    var nbWhy=function(s){if(!s)return 'not valued';if(s.shell)return 'cash shell: no lead value';var v=s.v||{};if(v.Lu!=null&&Math.max(0,v.Lu+(v.book||0)-(v.cost||0)+(s.cash||0))<=s.mc)return 'price above our if-it-works value';if(v.Lu!=null&&v.Lf!=null&&v.Lu<=v.Lf)return 'no binary in our value (approved product)';return 'no odds on this event';};
-    var swTxt=function(z){return '<b class="'+(z.up>=0?'v3-pos':'v3-neg')+'">'+pct(z.up,0)+'</b> / <b class="v3-neg">'+pct(z.dn,0)+'</b>';};
+    var nbWhy=function(s){if(!s)return 'not valued';if(s.shell)return 'cash shell: no lead value';var v=s.v||{};if(v.y0===0)return 'approved: no launch bet in our value';if(s.p===1||s.p==null)return 'no odds on the lead';return 'no odds on this event';};
+    var swTxt=function(z){return 'fails <b class="v3-neg">'+pct(z.dn,0)+'</b>';};
     var watch=KEY.length?'<div class="v3-watch"><b>Watch most</b> <span class="v3-dim">(highlighted: we hold it, or a big swing where our odds differ most from the price’s)</span>: '+KEY.slice(0,4).map(function(z){return '<b>'+E(z.r.ticker)+'</b> '+E(z.o.lab&&!/^\d{4}-/.test(z.o.lab)?z.o.lab:fmtD(z.o.d))+' ('+(H[z.r.ticker]?'held, ':'')+swTxt(z)+')';}).join(' · ')+'</div>':'';
-    var TH='<table class="v3-t"><tr><th style="width:62px">Date</th><th style="width:150px">Name</th><th style="width:118px">Call</th><th style="width:27%">What</th><th>Why we differ from the price</th><th style="width:215px">Our odds vs the price’s</th><th style="width:118px" title="Expected move of the stock at our odds blended with the price’s (where the price sits above our if-it-works value: our odds-weighted value blended with today’s price, by our calibration weight). In brackets: the stock if the lead-program event works / fails (our scenario values vs today’s market cap).">Expected (works / fails)</th></tr>';var rowH=function(z){var r=z.r,s=z.s;var sd=/SHORT/.test(r.call||'')?-1:1,w=whyDiffer(r,s),pre='';
-      var swing=z.up!=null?'<td class="v3-sw" style="white-space:nowrap"><b class="'+(z.ex>=0?'v3-pos':'v3-neg')+'">'+pct(z.ex,0)+'</b> <span class="v3-dim">(</span>'+swTxt(z)+'<span class="v3-dim">)</span></td>':(z.lead&&s&&!s.binary&&s.ER!=null&&isFinite(s.ER)?'<td class="v3-dim">'+erH(s.ER,0,true,'span')+' to our value</td>':'<td class="v3-dim">—</td>');
+    var TH='<table class="v3-t"><tr><th style="width:62px">Date</th><th style="width:150px">Name</th><th style="width:118px">Call</th><th style="width:27%">What</th><th>Why we differ from the price</th><th style="width:215px">Our odds vs the price’s</th><th style="width:118px" title="Upside = our rNPV value per share (at calibrated odds: ours blended with the price’s by our record) vs today’s price. In brackets: where the stock goes if the lead-program event fails (the cash floor).">Upside (if it fails)</th></tr>';var rowH=function(z){var r=z.r,s=z.s;var sd=/SHORT/.test(r.call||'')?-1:1,w=whyDiffer(r,s),pre='';
+      var swing=z.up!=null?'<td class="v3-sw" style="white-space:nowrap"><b class="'+(z.ex>=0?'v3-pos':'v3-neg')+'">'+pct(z.ex,0)+'</b> <span class="v3-dim">(</span>'+swTxt(z)+'<span class="v3-dim">)</span></td>':(z.lead&&s&&!s.binary&&s.ER!=null&&isFinite(s.ER)?'<td class="v3-dim">'+erH(s.ER,0,true,'span')+'</td>':'<td class="v3-dim">—</td>');
       var odds=s&&s.binary?'<span style="white-space:nowrap">'+oddsBar(s.p,oddsPI(s),sd)+' <span class="v3-dim">'+oddsTxt(s)+'</span></span>':z.nb?'<span style="white-space:nowrap" title="The price is above our if-it-works value, so no market odds can be backed out of our two outcomes">'+oddsBar(z.nb.p,null,sd)+' <span class="v3-dim">'+(lnOf(s,z.nb.p)?'launch odds '+pc0(z.nb.p)+' ('+lnOf(s,z.nb.p)+')':pc0(z.nb.p)+' · '+(z.nb.up<0?'price &gt; our best case':'no market odds'))+'</span></span>':'<span class="v3-dim">'+nbWhy(s)+'</span>';
       // Dec 15 2026: our odds, swing and 'why' are about the lead program; on another program's event say so rather than borrow them
       if(z.k==='ev'&&!z.lead){odds='<span class="v3-dim">not the program we value</span>';w={full:''};}
@@ -559,10 +559,10 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     if(/strategic review/i.test(evt))kl='Strategic review';
     if(evt)kl=evName(o.e)||kl; // Dec 17 2026: the same event name as the phone card's NEXT tile
     var V=[b.cb(r.call)];
-    if(pos&&ER!=null)V.push('<span class="c3-big '+(ER>=0?'v3-pos':'v3-neg')+'">'+pct(ER)+'</span><span class="c3-sm">'+(isS?'stock ':'')+'expected'+(up!=null?'<br><span title="works '+M(Vs)+' · today '+M(mc)+' · fails '+M(Vf)+' (company value)" style="cursor:help">works <b class="v3-pos">'+pct(up)+'</b> / fails <b class="v3-neg">'+pct(dn)+'</b></span>':'')+'</span>');
+    if(pos&&ER!=null)V.push('<span class="c3-big '+(ER>=0?'v3-pos':'v3-neg')+'">'+pct(ER)+'</span><span class="c3-sm">'+(isS?'stock ':'')+'upside'+(ER!=null&&px?'<br><span title="rNPV value per share at calibrated odds vs today\u2019s price'+(dn!=null&&s&&s.binary?'; if the lead fails the cash floor is '+M(Vf):'')+'" style="cursor:help">value <b>$'+(px*(1+ER)>=100?Math.round(px*(1+ER)):(px*(1+ER)).toFixed(2))+'</b> vs $'+(px>=100?Math.round(px):px.toFixed(2))+(dn!=null&&s&&s.binary?' · '+(s.v&&s.v.y0===0?'stalls':'fails')+' <b class="'+(dn>=0?'v3-pos':'v3-neg')+'">'+pct(dn)+'</b>':'')+'</span>':'')+'</span>');
     else{var rs=r.call_override?String(r.call_reason||''):why.replace(/^expected return ([+−-]?\d+%)[,:]?\s*/,'edge $1, ');rs=rs.replace(/\s*\(stock[^)]*\)/,'').replace(/ Dec \d+ 20\d\d/,'');V.push('<span class="c3-why" title="'+E(r.call_reason||why)+'">'+erIn(E(cut1(rs,48)),ER,true)+'</span>');}
-    if(p!=null&&LN)V.push('<span class="c3-odds"><span class="c3-sm">launch odds <b>'+pc0(p)+'</b><br>'+LN+'</span></span>');
-    else if(p!=null)V.push('<span class="c3-odds">'+oddsBar(p,pi,side)+'<span class="c3-sm">odds <b>'+pc0(p)+'</b> ours<br><b>'+(pi!=null?pc0(Math.max(0,Math.min(.99,pi))):'above best case')+'</b> price</span></span>');
+    if(p!=null&&LN)V.push('<span class="c3-odds"><span class="c3-sm">launch odds <b>'+pc0(p)+'</b><br>'+LN+(s&&s.binary&&s.pu!=null?'<br><span title="calibrated launch odds used in the value">used <b>'+pc0(s.pu)+'</b></span>':'')+'</span></span>');
+    else if(p!=null)V.push('<span class="c3-odds">'+oddsBar(p,pi,side)+'<span class="c3-sm">odds <b>'+pc0(p)+'</b> ours<br><b>'+(pi!=null?pc0(Math.max(0,Math.min(.99,pi))):'above best case')+'</b> price'+(s&&s.pu!=null&&s.binary?'<br><span title="calibrated odds used in the value: our odds blended with the price\u2019s by our track record">used <b>'+pc0(s.pu)+'</b></span>':'')+'</span></span>');
     if(evt)V.push('<span class="c3-ev" title="'+E(o.e)+'"><b>'+E(kl)+'</b><br><span class="c3-sm">'+E(evd)+(o.d?(function(){var t0=new Date();t0=Date.UTC(t0.getFullYear(),t0.getMonth(),t0.getDate());var dd=Math.round((Date.parse(o.d+'T00:00:00Z')-t0)/864e5);return dd>=0&&dd<=45?' · '+dd+'d':'';})():'')+'</span></span>');
     if(hw!=null||pos&&w>0)V.push('<span class="c3-sz"'+(hw!=null&&Math.abs(wM-hw)>.0005?' title="model size '+(wM*100).toFixed(1)+'%; the book rebalances in steps"':'')+'><b>'+(w*100).toFixed(1)+'%</b><br><span class="c3-sm">'+(hw!=null?'held':'size')+'</span></span>');
     var strip='<div class="c3-strip '+(isL?'l':isS?'s':'n')+'">'+V.join('')+'</div>';
@@ -586,8 +586,8 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var ins=I.slice(0,4).map(function(x){var f=x[3]&&/…/.test(x[1])?String(x[3]).replace(/<[^>]+>/g,''):'';return '<li'+(f?' class="c3-xp" title="'+E(f)+'" onclick="this.classList.toggle(\'c3-x\')"':'')+'><span class="c3-il">'+x[2]+'</span><span>'+x[1]+(f?'<span class="c3-full">'+E(f)+'</span>':'')+'</span></li>';}).join('');
     // ---- 3. payoff: three numbers
     var pay='';if(Vs!=null&&Vf!=null&&mc){var lo=Math.min(Vf,mc),hi=Math.max(Vs,mc),pc=function(v){return Math.max(0,Math.min(100,(v-lo)/((hi-lo)||1)*100));};
-      pay='<div class="c3-pay"><div class="c3-bar"><span class="f" style="left:'+pc(Vf)+'%"></span><span class="t" style="left:'+pc(mc)+'%"></span><span class="w" style="left:'+pc(Vs)+'%"></span></div>'+
-        '<div class="c3-nums"><div><i>fails</i><b class="v3-neg">'+M(Vf)+'</b><span>'+pct(dn)+'</span></div><div><i>today</i><b>'+M(mc)+'</b><span>$'+px.toFixed(2)+'</span></div><div><i>works</i><b class="v3-pos">'+M(Vs)+'</b><span>'+pct(up)+'</span></div></div></div>';}
+      var EVp=ER!=null?mc*(1+ER):Vs;lo=Math.min(Vf,mc,EVp);hi=Math.max(EVp,mc);pay='<div class="c3-pay"><div class="c3-bar"><span class="f" style="left:'+pc(Vf)+'%"></span><span class="t" style="left:'+pc(mc)+'%"></span><span class="w" style="left:'+pc(EVp)+'%"></span></div>'+
+        '<div class="c3-nums"><div><i>lead fails</i><b class="v3-neg">'+M(Vf)+'</b><span>'+pct(dn)+'</span></div><div><i>today</i><b>'+M(mc)+'</b><span>$'+px.toFixed(2)+'</span></div><div><i>our value</i><b class="'+(ER!=null&&ER>=0?'v3-pos':'v3-neg')+'">'+M(ER!=null?mc*(1+ER):Vs)+'</b><span>'+(ER!=null?pct(ER):pct(up))+'</span></div></div></div>';}
     // ---- 4. flags: only what is wrong or worth watching
     var OV=((J('overhang-data')||{}).rows||{})[r.ticker]||{},SI=(J('shortint-data')||{})[r.ticker],FL=((J('f13-data')||{}).flow||{})[r.ticker],PT=(J('price-targets-baked')||{})[r.ticker],ST=((J('stale-data')||{}).flags||{})[r.ticker],TW=null;
     ((J('thesiswatch-data')||{}).rows||[]).forEach(function(x){if(x.t===r.ticker)TW=x;});
@@ -596,6 +596,8 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     if(ST&&ST.length)FG.push(chip('Inputs','under review','bad',ST.map(function(x){return x.date+' '+x.what+': '+x.headline;}).join('; ')));
     if(TW&&TW.status&&TW.status!=='intact')FG.push(chip('Thesis',TW.status,TW.status==='break?'?'bad':'warn',(TW.flags||[]).join('; ')));
     if(need&&!I.slice(0,4).some(function(x){return /Must raise/.test(x[1]);}))FG.push(chip('Raise','before event','bad'));
+    // Dec 18 2026: the book tests (edge beyond error band, dated test, evidence, holdable size): why a long/short is not in the book
+    try{var BT=window.bookTests?bookTests(r):null;if(BT&&!BT.ok&&BT.short)FG.push(chip('Not in book',BT.short,'warn',BT.long));}catch(e){}
     var siC=SI&&SI.pct_float!=null?chip('Short int.',SI.pct_float.toFixed(0)+'% · '+(SI.dtc!=null?SI.dtc.toFixed(1)+'d':''),(SI.pct_float>=20||SI.dtc>=7)?'warn':'','% of float short · days to cover'):'';
     if(siC)(/warn/.test(siC)?FG:NM).push(siC);
     var flC=FL&&FL.net!=null?chip('Specialists',(FL.net>=0?'bought +':'sold −')+Math.abs(FL.net).toFixed(1)+'%',FL.net*side<=-1.5?'warn':'','net % of shares bought by specialist funds last quarter (13F)'):'';
@@ -609,7 +611,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var vw=t3&&t3.view?t3.view:(r.call_reason||'');vw=String(vw).replace(/<[^>]+>/g,'').replace(/^(Strong )?(Long|Short|Buy|Watch|Avoid)( into [^:]{0,40})?:\s*/i,'');
     var st=String(r.stage||'')+' '+String(r.catalyst||''),appr=s&&s.v&&s.v.y0===0,onc=/cancer|tumou?r|lymphoma|leuk|myeloma|carcinoma|NSCLC|oncolog/i.test(String(r.indication||'')+' '+String(r.ta||''));
     var dec=r.endpoint||(appr?'launch uptake vs our peak':/PDUFA|Filed|NDA|BLA/i.test(st)?'approval and label breadth':onc&&/Phase 3|Ph3/i.test(st)?'overall survival in a randomized trial':/Phase 3|Ph3/i.test(st)?'primary endpoint vs control, with durability':'effect size vs standard of care, randomized');
-    var pk='';try{var v=s.v,PMx=(r.ps_mult||state.psMult);if(v&&v.y0>0&&p>0&&v.df>0){var pki=((mc-(1-p)*Vf)/p-v.book+v.cost-(s.cash||0))/(PMx*v.df);if(pki>0&&v.pk>0)pk='price pays for '+M(pki)+' peak sales vs our '+M(v.pk);}}catch(e){}
+    var pk='';try{var v=s.v,PMx=(r.ps_mult||state.psMult);if(v&&v.y0>0&&p>0&&v.df>0){var pki=((mc-(1-p)*Vf)/p-v.book+v.cost-(s.cash||0))/(v.lpk||PMx*v.df);if(pki>0&&v.pk>0)pk='price pays for '+M(pki)+' peak sales vs our '+M(v.pk);}}catch(e){}
     var grpK=r.indgroup||r.ta,PE=b.DA.filter(function(x){return x&&x.ticker!==r.ticker&&(x.indgroup||x.ta)===grpK&&x.ta&&!/Acquired/.test(x.ta);}).sort(function(a,z){return (z.mc||0)-(a.mc||0);}).slice(0,3);
     var peers=PE.length?'<table class="v3-t c2-peers"><tr><th>Peer</th><th>Stage</th><th class="r">Odds</th><th class="r">Peak</th><th class="r">Cap</th><th>Call</th></tr>'+PE.map(function(x){return '<tr><td>'+b.tk(x.ticker)+'</td><td>'+E(String(x.stage||'').replace(/\s*\+.*$/,'').slice(0,12))+'</td><td class="r">'+(x.pos!=null?pc0(x.pos):'—')+'</td><td class="r">'+(x.peak_sales?M(x.peak_sales):'—')+'</td><td class="r">'+(x.mc?M(x.mc):'—')+'</td><td>'+b.cb(x.call)+'</td></tr>';}).join('')+'</table>':'';
     var CH=((J('callhist-data')||{})[r.ticker]||[]).slice().sort(function(a,z){return a.d<z.d?-1:1;}),tr=[];
@@ -686,7 +688,57 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var oddsOf=function(x){var v=window.c3vals?c3vals(x):null;return v&&v.p!=null?v.p:x.pos;};
     if(PE.length)h+=c3h('Peers')+'<table class="v3-t c3-t"><tr><th>Peer</th><th>Stage</th><th>Latest data</th><th class="r">Odds</th><th class="r">Peak</th><th class="r">Cap</th><th>Call</th></tr>'+[r].concat(PE).map(function(x,i){var d=String(x.eff_short||x.efficacy||''),ox=oddsOf(x);return '<tr'+(i===0?' class="c3-self"':'')+'><td class="nw">'+b.tk(x.ticker)+'</td><td class="nw">'+E(String(x.stage||'').replace(/\s*[+(].*$/,'').slice(0,12))+'</td><td class="c3-ld" title="'+E(d)+'">'+E(words(d,8))+'</td><td class="r">'+(ox!=null?pc0(ox):'—')+'</td><td class="r">'+(x.peak_sales?M(x.peak_sales):'—')+'</td><td class="r">'+(x.mc?M(x.mc):'—')+'</td><td>'+b.cb(x.call)+'</td></tr>';}).join('')+'</table>';
     return h;}
-  function tabValuation(r){var h=window.dcfCardHtml?window.dcfCardHtml(r,true):'';return h||'<div class="v3-empty">No DCF: the lead program lacks the inputs (peak sales, odds, timing).</div>';}
+  // Dec 18 2026 (DCF framework): the Valuation tab shows the one engine every view uses. Works = the lead's DCF if approved
+  // (no odds inside) + other programs (each odds-weighted) + net cash - funding; fails = cash left after the event at the
+  // cash-shell discount + other programs; expected = blended odds x works + the rest x fails. Then the category assumptions,
+  // the error band (edgeBand) and the year-by-year DCF.
+  function valV2(r){var b=B(),E=b.E,M=b.M,s=null;try{r._sc=undefined;s=scen(r);}catch(e){}if(!s||!s.v||!s.v.useDCF)return '';var v=s.v,D=v.dcf,A=window.DCF_A||{};if(!D)return '';var c=D.cat;
+    var mc=r.mc,px=+r.price||0,sh=px?mc/px:null,cash=s.cash||0,appr=v.y0===0,P=function(x){return Math.round(x*100)+'%';},ER=s.ER,EV=s.EV;
+    var m=function(x){return (x<0?'−':'')+M(Math.abs(x));},ps=function(x){return sh?'$'+(Math.abs(x/sh)>=100?Math.round(x/sh):(x/sh).toFixed(2)):'';};
+    var pu=s.pu,p=s.p,pI=s.pImp,mode=s.mode;
+    // 1. the answer
+    var h='<div class="c3-eq"><span><i>Value per share</i><b>'+ps(EV)+'</b></span><em>vs</em><span><i>Price</i><b>$'+(px>=100?Math.round(px):px.toFixed(2))+'</b></span><span class="c3-eqr '+(ER>=0?'v3-pos':'v3-neg')+'">'+(ER>=0?'+':'−')+Math.abs(Math.round(ER*100))+'%</span><span><i>Company value</i><b>'+M(EV)+'</b></span><em>vs</em><span><i>Market cap</i><b>'+M(mc)+'</b></span></div>';
+    // 2. odds
+    if(p!=null&&p>0&&p<1){h+='<div class="c3-rec"><b>'+(appr?'Launch odds':'Odds')+' used: '+P(pu)+'</b> (calibrated) = '+P(s.W)+' × ours '+P(p)+(pI!=null?' + '+P(1-s.W)+' × the price’s '+P(pI):'')+'. The weight is our record against the market on resolved events.</div>';}
+    // 3. the build
+    var row=function(l,st,pk,od,val){return '<tr><td>'+l+'</td><td>'+(st||'')+'</td><td class="r">'+(pk||'')+'</td><td class="r">'+(od||'')+'</td><td class="r">'+m(val)+'</td><td class="r v3-dim">'+ps(val)+'</td></tr>';};
+    var T='<table class="v3-t c3-t"><tr><th>Part</th><th>Stage</th><th class="r">Peak</th><th class="r">Odds</th><th class="r">rNPV</th><th class="r">/ share</th></tr>',R=[];
+    var drug=String(r.drug||'Lead').split(/ \(| — |;|,/)[0].slice(0,28);
+    if(appr){var lv=v.Lf+pu*(v.Lu-v.Lf);R.push(['<b>'+E(drug)+'</b> (launch)',E(String(r.stage||'').split(' (')[0]),M(v.pk),P(pu),lv]);R.push(['<span class="v3-dim">· stalls at today’s sales / reaches peak</span>','','','',null,M(v.Lf)+' / '+M(v.Lu)]);}
+    else{var lc=pu*(v.Lc-v.fundS),dv=v.devR.dev,fa=v.fin-v.devR.finOh;
+      if(mode==='partner'){var LP=Math.max(v.Lc,v.LcNF||0);R.push(['<b>'+E(drug)+'</b> partnered: half of ('+M(pu*LP)+' − '+M(dv)+' development)',E(String(r.stage||'').split(' (')[0]),M(v.pk),P(pu),.5*(pu*LP-dv)]);}
+      else if(mode==='stop'){R.push(['<b>'+E(drug)+'</b> (not worth funding: dropped)',E(String(r.stage||'').split(' (')[0]),M(v.pk),P(pu),0]);}
+      else{R.push(['<b>'+E(drug)+'</b> if approved × odds',E(String(r.stage||'').split(' (')[0]),M(v.pk),P(pu),lc]);R.push(['− remaining development (risk-weighted)','','','',-dv]);if(fa>0)R.push(['− financing the development shortfall','','','',-fa]);}}
+    (v.progs||[]).forEach(function(g){R.push([E(g.name),E(g.stage||''),M(g.peak),P(g.pos),g.v]);});
+    var bkx=v.book-(v.progs||[]).reduce(function(a,g){return a+g.v;},0);if(bkx>1e6)R.push(['Existing business','','','',bkx]);
+    R.push(['Net cash','','','',cash]);
+    if(!appr&&v.devR){R.push(['− overhead (G&A) until launch, risk-weighted','','','',-v.devR.oh]);if(v.devR.finOh>0)R.push(['− financing the overhead shortfall','','','',-v.devR.finOh]);}
+    T+=R.map(function(x){return x[4]==null?'<tr><td colspan="4">'+x[0]+'</td><td class="r v3-dim">'+x[5]+'</td><td></td></tr>':row(x[0],x[1],x[2],x[3],x[4]);}).join('');
+    T+='<tr class="c3-tot"><td colspan="4"><b>Value</b></td><td class="r"><b>'+M(EV)+'</b></td><td class="r"><b>'+ps(EV)+'</b></td></tr></table>';
+    h+='<div class="c3-th">How we get there (rNPV)</div>'+T;
+    // 4. inside the lead's number
+    var inc=[];if(v.nolV>0&&v.nol)inc.push('tax losses add '+M(v.nolV)+' if it works ('+E(v.nol.src)+(v.nol.est?', <b>estimate</b>':'')+')');
+    if(v.life&&v.life.add)inc.push('<b>lifecycle credit</b> +'+M(v.life.add)+' (“'+E(String(v.life.why).slice(0,70))+'”)');
+    if(D.via==='partner')inc.push('too small to carry its own sales force: valued at '+P((A.acquirer_capture||{}).value||.5)+' of an established seller’s DCF');
+    var pf=window.partnerFlag?partnerFlag(r):null;if(pf)inc.push(pf.judged?'partner share: '+E(pf.why):'<b class="v3-neg">partner terms not modeled</b> (assumes 100%)');
+    h+='<div class="c3-std"><b>'+E(c.label)+'</b> · COGS '+P(c.cogs)+' · SG&amp;A '+P(c.sgna)+' (min '+M(c.sgna_floor)+'/yr) · R&amp;D after launch '+P(A.rd_tail?A.rd_tail.value:.05)+' · '+D.ramp+'-yr ramp'+(!appr&&dcfLate(r)?' (a year slower: an approved rival)':'')+' · '+D.life+' yrs to exclusivity loss · tax '+P(A.tax?A.tax.value:.21)+' · discount '+P(D.rate)+' · peak sales are net'+(inc.length?'<br>'+inc.join(' · '):'')+'</div>';
+    // 5. risk (sizing only)
+    var eb=window.edgeBand?edgeBand(r):null,eg=window.evidenceGrade?evidenceGrade(r):null,BT=window.bookTests?bookTests(r):null;
+    var rk=[];if(eb)rk.push('<b>Sensitivity</b> (peak ±30%, a year later, odds ±10 pts, discount 9–12%): upside '+(eb.lo>=0?'+':'−')+Math.abs(Math.round(eb.lo*100))+'% to '+(eb.hi>=0?'+':'−')+Math.abs(Math.round(eb.hi*100))+'%, '+eb.up+' of '+eb.n+' cases up');
+    if(s.binary)rk.push('<b>'+(appr?'If the launch stalls':'If the lead fails')+'</b>: '+(appr?'':'cash floor ')+M(s.Vf)+' ('+(s.floor>=0?'+':'−')+Math.abs(Math.round(s.floor*100))+'%)');
+    if(eg)rk.push('<b>Evidence</b> '+eg.g+' ('+E(eg.why)+')');if(BT)rk.push('<b>'+(BT.ok?'In book':'Not in book')+'</b>'+(BT.ok?'':': '+E(BT.long||BT.short)));
+    h+='<div class="c3-rec">'+rk.join('. ')+'.</div>';
+    // 6. the lead's cash flows if approved
+    var ys=D.rows.filter(function(y){return y.sales>0||y.costs>0;}),n=ys.length,yr0=new Date().getFullYear();if(n){var Wd=760,Hd=200,ml=52,mr=90,mt=16,mb=26,pw=(Wd-ml-mr)/n,bw=Math.min(26,pw*.62),X=function(i){return ml+(i+.5)*pw;},cum=0,CUM=ys.map(function(y){cum+=y.pv;return cum;});
+      var top=Math.max.apply(null,ys.map(function(y){return y.net;}).concat(CUM).concat([1])),bot=Math.min(0,Math.min.apply(null,ys.map(function(y){return y.pv;}).concat(CUM))),Y=function(x){return mt+(top-x)/((top-bot)||1)*(Hd-mt-mb);};
+      var g='<svg viewBox="0 0 '+Wd+' '+Hd+'" style="width:100%;font:11px system-ui" role="img" aria-label="Lead cash flows if approved"><line x1="'+ml+'" x2="'+(Wd-mr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--dim)"/>';
+      ys.forEach(function(y,i){g+='<rect x="'+(X(i)-bw/2)+'" y="'+Y(Math.max(0,y.net))+'" width="'+bw+'" height="'+Math.abs(Y(0)-Y(y.net))+'" rx="2" fill="color-mix(in srgb,var(--cyan) 28%,transparent)"><title>'+(yr0+y.t-1)+': net sales '+m(y.net)+'</title></rect><rect x="'+(X(i)-bw/4)+'" y="'+Math.min(Y(0),Y(y.pv))+'" width="'+(bw/2)+'" height="'+Math.max(1,Math.abs(Y(y.pv)-Y(0)))+'" rx="1.5" fill="'+(y.pv>=0?'var(--long)':'var(--short)')+'"><title>'+(yr0+y.t-1)+': discounted cash flow '+m(y.pv)+'</title></rect>';
+        if(i%Math.ceil(n/12)===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(Hd-8)+'" text-anchor="middle" fill="var(--dim)">'+(yr0+y.t-1)+'</text>';});
+      g+='<path d="'+CUM.map(function(x,i){return (i?'L':'M')+X(i).toFixed(1)+','+Y(x).toFixed(1);}).join('')+'" fill="none" stroke="var(--text)" stroke-width="2"/><text x="'+(X(n-1)+8)+'" y="'+(Y(CUM[n-1])+4)+'" font-weight="700" fill="var(--text)">'+(D.via==='partner'?'Seller’s ':'')+'DCF '+m(CUM[n-1])+'</text></svg>';
+      h+='<div class="c3-th">'+E(drug)+' if approved: cash flows by year</div>'+g+'<div class="dim" style="font-size:11.5px;margin:2px 0 8px">bars: net sales · inner bars: discounted cash flow · line: cumulative · before odds, development and overhead</div>';
+      h+='<details class="d-grp"><summary>Year-by-year table<span>net sales, costs, cash flow, discounted</span></summary><table class="d-dcf"><tr><th>Year</th><th>Net sales</th><th>Costs</th><th>Cash flow</th><th>Discounted</th></tr>'+ys.map(function(y){return '<tr><td>'+(yr0+y.t-1)+'</td><td>'+m(y.net)+'</td><td>'+m(y.costs)+'</td><td>'+m(y.ni)+'</td><td>'+m(y.pv)+'</td></tr>';}).join('')+'</table></details>';}
+    return h;}
+  function tabValuation(r){var h2='';try{h2=valV2(r);}catch(e){console.log(e);}if(h2)return h2;var h=window.dcfCardHtml?window.dcfCardHtml(r,true):'';return h||'<div class="v3-empty">No DCF: the lead program lacks the inputs (peak sales, odds, timing).</div>';}
   function tabMoney(r){var b=B(),E=b.E,M=b.M,s=null;try{s=scen(r);}catch(e){}var h='',px=+r.price||0,o=nextEv(r.ticker)||{},side=/SHORT/.test(r.call||'')?-1:1;
     var mos=o.d?Math.max(0,(new Date(o.d+'T00:00:00Z')-new Date((asof()||'2026-12-14')+'T00:00:00Z'))/2629.8e6):null,rq=r.runway_q,need=rq!=null&&mos!=null&&rq*3<mos+6;
     var OV=((J('overhang-data')||{}).rows||{})[r.ticker]||{},SI=(J('shortint-data')||{})[r.ticker],PT=(J('price-targets-baked')||{})[r.ticker],T=J('f13-data')||{},own=(T.own_all||{})[r.ticker]||(T.own||{})[r.ticker];
@@ -738,7 +790,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
   // ---------- Pitch Q&A (Dec 16 2026, PM review): four questions that matter, no overlap: the variant view, why we are right,
   // whether our peak sales hold up against every other estimate we have, and what we lose if wrong. Two lines each.
   function peakTri(r,s){var v=s&&s.v,out={};if(!v)return out;var nb=!s.binary?cardNB(r,s):null,p=s.binary?s.p:nb?nb.p:null,Vf=s.binary?s.Vf:nb?nb.Vf:null,PMx=(r.ps_mult||state.psMult),cash=s.cash||0;
-    var back=function(cap){if(!(v.y0>0&&p>0&&v.df>0&&Vf!=null))return null;var x=((cap-(1-p)*Vf)/p-v.book+v.cost-cash)/(PMx*v.df);return x>0?x:null;};
+    var back=function(cap){if(!(v.y0>0&&p>0&&v.df>0&&Vf!=null))return null;var x=((cap-(1-p)*Vf)/p-v.book+v.cost-cash)/(v.lpk||PMx*v.df);return x>0?x:null;};
     out.ours=r.peak_sales||v.pk||null;out.price=back(r.mc);var PT=(J('price-targets-baked')||{})[r.ticker];if(PT&&PT.target&&r.price&&r.mc){out.streetCap=PT.target*r.mc/r.price;out.street=back(out.streetCap);out.nAn=PT.analysts;}
     var grp=r.indgroup||r.ta,P=B().DA.filter(function(x){return x&&x.ticker!==r.ticker&&(x.indgroup||x.ta)===grp&&x.peak_sales>0&&x.ta&&!/Acquired/.test(x.ta);}).map(function(x){return x.peak_sales;}).sort(function(a,z){return a-z;});
     if(P.length){out.peerMed=P[Math.floor((P.length-1)/2)]+(P.length%2?0:(P[P.length/2]-P[Math.floor((P.length-1)/2)])/2);out.peerLo=P[0];out.peerHi=P[P.length-1];out.peerN=P.length;}
@@ -921,8 +973,7 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var d0=asof()||'',UP=(r.cat_sched||[]).filter(function(x){return x.st!=='done'&&x.st!=='late'&&x.d&&x.d>=d0;}).sort(function(a,z){return a.d<z.d?-1:1;}),nx=UP.filter(function(x){return !o.d||x.d>o.d;})[0];
     K.cat=kl?'<b>'+E(kl)+' '+(o.d?E(V.evd):E(o.lab||''))+'</b>'+(nx?' · then '+E(fit(evClean(nx.e),26))+' '+fmtD(nx.d):''):'';
     var bear0=BN.first;K.bb=bear0?(BN.stale?'Now: ':'Bear: ')+bnum(E(fit(bear0,62))):'';
-    var f=null;try{f=dcfFull(r,true);}catch(e){}
-    K.val=(Vs!=null?'Works <b>'+M(Vs)+'</b> · fails <b>'+M(Vf)+'</b>':ER!=null?'Value <b>'+M(mc*(1+ER))+'</b> vs '+M(mc):'')+(f&&f.upside!=null&&isFinite(f.upside)&&f.upside>-.95?' · DCF <b class="'+(f.upside>=0?'v3-pos':'v3-neg')+'">'+pct(f.upside)+'</b>':'');
+    K.val=(Vs!=null?'Works <b>'+M(Vs)+'</b> · fails <b>'+M(Vf)+'</b>':ER!=null?'Value <b>'+M(mc*(1+ER))+'</b> vs '+M(mc):''); // Dec 18 2026: works / fails are the DCF
     var sh=px?mc/px:null,rq=r.runway_q,FL=((J('f13-data')||{}).flow||{})[r.ticker],I=XR('insiders-data',r.ticker),M2=[];
     if(r.cash&&sh)M2.push('cash <b>$'+(r.cash/sh).toFixed(2)+'</b>/sh');if(rq!=null)M2.push('runway <b>'+(rq>=12?'3y+':Math.round(rq)+'q')+'</b>');
     if(I&&(I.buy_usd_6m||I.sell_usd_6m)){var nt=(I.buy_usd_6m||0)-(I.sell_usd_6m||0);M2.push('insiders <b class="'+(nt>=0?'v3-pos':'v3-neg')+'">'+(nt>=0?'+':'−')+M(Math.abs(nt))+'</b> 6m');}
@@ -956,7 +1007,8 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     // tiles
     var LN1=lnOf(s,p);if(LN1)pi=null;
     var T=LN1?[['Launch odds',pc0(p),LN1]]:[['Odds',p!=null?(pi!=null?Math.round(p*100)+' / '+pc0(pi):pc0(p)):'—',p!=null?(pi!=null?'ours vs price':'price above best case'):'no binary event']];
-    if(pos&&up!=null)T.push(['Works / fails','<span class="'+(up>=0?'v3-pos':'v3-neg')+'">'+p0(up)+'</span> / <span class="v3-neg">'+p0(dn)+'%</span>','company value']);
+    // Dec 18 2026 (rNPV): one value and one upside; the lead-fails floor is a risk line, not part of the upside
+    if(EV!=null&&px)T.push(['Value',ps(EV)+' vs $'+(px>=100?Math.round(px):px.toFixed(2)),'<span class="'+(ER>=0?'v3-pos':'v3-neg')+'">'+(ER>=0?'+':'−')+Math.abs(Math.round(ER*100))+'%</span>'+(dn!=null&&s&&s.binary?' · fails '+p0(dn)+'%':'')]);
     else T.push(['Value / price',EV!=null?M(EV)+' / '+M(mc):M(mc),EV!=null?'<span class="'+(ER>=0?'v3-pos':'v3-neg')+'">'+(ER>=0?'+':'−')+Math.abs(Math.round(ER*100))+'%</span> expected':'market cap']);
     var evt=o.e?evClean(o.e):'',appr=/Approved|Commercial|Marketed/i.test(r.stage||''),nl=evt?evName(o.e):appr?'Earnings':'';
     T.push(['Next',E(nl||'—'),E(V.evd||(nl==='Earnings'?'next quarter':''))]);
@@ -1020,8 +1072,9 @@ body.v3-clean .v3-sub,body.v3-clean .v3-hd>span,body.v3-clean .brf-h>span,body.v
     var bb=bf(frags(bar),80);if(bb)g('Bar',bu(E(bb)));
     var rv=pick0(frags(th).filter(function(x){return x.length>=12;}),80);if(rv)g('Rival',E(rv));
     if(pk)g('Peak',pk[1]);
-    var f=null;try{f=dcfFull(r,true);}catch(e){}var dcf=f&&f.upside!=null&&isFinite(f.upside)&&f.upside>-.95?' · DCF <b class="'+(f.upside>=0?'v3-pos':'v3-neg')+'">'+pct(f.upside)+'</b>':'';
-    if(Vs!=null)g('Value','works <b>'+M(Vs)+'</b>'+(ps(Vs)?' ('+ps(Vs)+')':'')+' · fails <b>'+M(Vf)+'</b>'+(ps(Vf)?' ('+ps(Vf)+')':'')+dcf);else if(EV!=null)g('Value','ours <b>'+M(EV)+'</b> vs <b>'+M(mc)+'</b> cap'+dcf);
+    var dcf=''; // Dec 18 2026: works / fails are the DCF now, so no separate DCF cross-check
+    if(EV!=null)g('Value','ours <b>'+M(EV)+'</b>'+(ps(EV)?' ('+ps(EV)+')':'')+' vs <b>'+M(mc)+'</b> cap'+(Vf!=null&&s&&s.binary?' · lead fails <b>'+M(Vf)+'</b>':'')+dcf);
+    try{var BT2=window.bookTests?bookTests(r):null;if(BT2&&(BT2.short||BT2.long))g('Book',BT2.ok?'<b class="v3-pos">In book</b>'+(BT2.long?' · '+E(BT2.long):''):'<b class="v3-neg">Not in book</b>: '+E(BT2.long||BT2.short));}catch(e){}
     // cash in dollars: the balance, the quarterly burn and the date it runs out, against the next event (per-share cash is secondary)
     var burnQ=rq>0&&r.cash>0?r.cash/rq:null,rdate=function(q){var d=new Date((asof()||'2026-12-14')+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+Math.round(q*3));return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+" '"+String(d.getUTCFullYear()).slice(2);};
     var cashLine=r.cash?'<b>'+M(r.cash)+'</b>'+(burnQ?' · burn <b>'+M(burnQ)+'</b>/qtr':'')+(rq!=null?' · runway '+(rq>=20?'<b>5y+</b>':'to <b>'+rdate(rq)+'</b> ('+(rq>=12?'3y+':Math.round(rq)+' qtrs')+')'):'')+(o.d&&rq!=null?(need?' · <b class="v3-neg">raise likely before '+fmtD(o.d)+'</b>':' · funded past '+fmtD(o.d)):''):'';

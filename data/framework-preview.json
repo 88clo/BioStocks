@@ -1,0 +1,1644 @@
+{
+ "asof": "2026-12-18",
+ "model": "rnpv-2026-12-18",
+ "before": "origin/main bd0106f (peak x multiple, works/fails blend)",
+ "after": "framework-v3 (rNPV)",
+ "call_changes": [
+  {
+   "t": "AUTL",
+   "from": "WATCH",
+   "to": "SHORT",
+   "er_from": 16,
+   "er_to": -48
+  },
+  {
+   "t": "CLLS",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": -4,
+   "er_to": -22
+  },
+  {
+   "t": "LYEL",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 56,
+   "er_to": 14
+  },
+  {
+   "t": "IPHA",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": -11,
+   "er_to": -100
+  },
+  {
+   "t": "CTOR",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": -14,
+   "er_to": -18
+  },
+  {
+   "t": "SNDX",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_from": 43,
+   "er_to": 151
+  },
+  {
+   "t": "RIGL",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -15,
+   "er_to": 58
+  },
+  {
+   "t": "GERN",
+   "from": "WATCH",
+   "to": "STRONG BUY",
+   "er_from": -5,
+   "er_to": 78
+  },
+  {
+   "t": "CMPX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 31,
+   "er_to": 9
+  },
+  {
+   "t": "ZYME",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -26,
+   "er_to": 79
+  },
+  {
+   "t": "AGEN",
+   "from": "WATCH",
+   "to": "SHORT",
+   "er_from": -4,
+   "er_to": -37
+  },
+  {
+   "t": "CRDF",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 105,
+   "er_to": 28
+  },
+  {
+   "t": "ENGN",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 6,
+   "er_to": 60
+  },
+  {
+   "t": "TLX",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -10,
+   "er_to": 30
+  },
+  {
+   "t": "JANX",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 2,
+   "er_to": 42
+  },
+  {
+   "t": "CADL",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 70,
+   "er_to": 5
+  },
+  {
+   "t": "CELC",
+   "from": "WATCH",
+   "to": "STRONG BUY",
+   "er_from": 11,
+   "er_to": 48
+  },
+  {
+   "t": "OKUR",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -2,
+   "er_to": 28
+  },
+  {
+   "t": "VSTM",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 4,
+   "er_to": 49
+  },
+  {
+   "t": "ZNTL",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 131,
+   "er_to": 6
+  },
+  {
+   "t": "GNLX",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": -9,
+   "er_to": -44
+  },
+  {
+   "t": "PMVP",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 42,
+   "er_to": 37
+  },
+  {
+   "t": "FTH",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 16,
+   "er_to": 0
+  },
+  {
+   "t": "CHRS",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 8,
+   "er_to": 175
+  },
+  {
+   "t": "NVCT",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_from": 16,
+   "er_to": 56
+  },
+  {
+   "t": "PBYI",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -15,
+   "er_to": 102
+  },
+  {
+   "t": "IMCR",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 9,
+   "er_to": 28
+  },
+  {
+   "t": "LXEO",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 63,
+   "er_to": -8
+  },
+  {
+   "t": "RNA",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -1,
+   "er_to": 103
+  },
+  {
+   "t": "TNYA",
+   "from": "LONG",
+   "to": "AVOID",
+   "er_from": 19,
+   "er_to": -20
+  },
+  {
+   "t": "MLYS",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 88,
+   "er_to": 16
+  },
+  {
+   "t": "SGMT",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 27,
+   "er_to": -15
+  },
+  {
+   "t": "VRCA",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": 6,
+   "er_to": -48
+  },
+  {
+   "t": "MDWD",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 38,
+   "er_to": -24
+  },
+  {
+   "t": "FDMT",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_from": 101,
+   "er_to": 55
+  },
+  {
+   "t": "OCGN",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 53,
+   "er_to": -11
+  },
+  {
+   "t": "TARS",
+   "from": "WATCH",
+   "to": "STRONG BUY",
+   "er_from": 13,
+   "er_to": 37
+  },
+  {
+   "t": "PHAT",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_from": 98,
+   "er_to": 167
+  },
+  {
+   "t": "IRWD",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 3,
+   "er_to": 33
+  },
+  {
+   "t": "PHVS",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 21,
+   "er_to": 13
+  },
+  {
+   "t": "BCRX",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -16,
+   "er_to": 48
+  },
+  {
+   "t": "CLDX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 22,
+   "er_to": -5
+  },
+  {
+   "t": "ABVX",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 46,
+   "er_to": 25
+  },
+  {
+   "t": "VTVT",
+   "from": "LONG",
+   "to": "AVOID",
+   "er_from": 24,
+   "er_to": -25
+  },
+  {
+   "t": "UPB",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 369,
+   "er_to": 236
+  },
+  {
+   "t": "ANNX",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_from": 227,
+   "er_to": 261
+  },
+  {
+   "t": "LKFT",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -9,
+   "er_to": 16
+  },
+  {
+   "t": "ELDN",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 34,
+   "er_to": 4
+  },
+  {
+   "t": "QTTB",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 19,
+   "er_to": -4
+  },
+  {
+   "t": "TTRX",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": 0,
+   "er_to": -46
+  },
+  {
+   "t": "ZURA",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 11,
+   "er_to": 44
+  },
+  {
+   "t": "IFRX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 66,
+   "er_to": 23
+  },
+  {
+   "t": "AVTX",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "er_from": 54,
+   "er_to": 7
+  },
+  {
+   "t": "ALMS",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 162,
+   "er_to": 46
+  },
+  {
+   "t": "XBIT",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 14,
+   "er_to": 44
+  },
+  {
+   "t": "FATE",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 43,
+   "er_to": 3
+  },
+  {
+   "t": "ANAB",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 1,
+   "er_to": 21
+  },
+  {
+   "t": "ARTV",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 12,
+   "er_to": 26
+  },
+  {
+   "t": "SPRO",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": 33,
+   "er_to": -100
+  },
+  {
+   "t": "PCVX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 27,
+   "er_to": 14
+  },
+  {
+   "t": "PROK",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 26,
+   "er_to": -6
+  },
+  {
+   "t": "AKBA",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 90,
+   "er_to": 190
+  },
+  {
+   "t": "UNCY",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 50,
+   "er_to": 1
+  },
+  {
+   "t": "GYRE",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 10,
+   "er_to": 30
+  },
+  {
+   "t": "SION",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -5,
+   "er_to": 80
+  },
+  {
+   "t": "PLX",
+   "from": "WATCH",
+   "to": "SHORT",
+   "er_from": -7,
+   "er_to": -27
+  },
+  {
+   "t": "ZVRA",
+   "from": "WATCH",
+   "to": "STRONG BUY",
+   "er_from": 7,
+   "er_to": 69
+  },
+  {
+   "t": "IVA",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 80,
+   "er_to": 40
+  },
+  {
+   "t": "VANI",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": -7,
+   "er_to": -55
+  },
+  {
+   "t": "GUTS",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": 12,
+   "er_to": -57
+  },
+  {
+   "t": "RANI",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": 5,
+   "er_to": -43
+  },
+  {
+   "t": "DYN",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 15,
+   "er_to": 7
+  },
+  {
+   "t": "SLDB",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 38,
+   "er_to": 3
+  },
+  {
+   "t": "CPIX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 48,
+   "er_to": 6
+  },
+  {
+   "t": "PRTA",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 15,
+   "er_to": -7
+  },
+  {
+   "t": "HRMY",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 8,
+   "er_to": 16
+  },
+  {
+   "t": "AVXL",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 20,
+   "er_to": 105
+  },
+  {
+   "t": "QURE",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 22,
+   "er_to": 1
+  },
+  {
+   "t": "ACIU",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 32,
+   "er_to": -19
+  },
+  {
+   "t": "LXRX",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 10,
+   "er_to": 24
+  },
+  {
+   "t": "CING",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 40,
+   "er_to": -10
+  },
+  {
+   "t": "DFTX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 16,
+   "er_to": -10
+  },
+  {
+   "t": "HELP",
+   "from": "LONG",
+   "to": "SHORT",
+   "er_from": 34,
+   "er_to": -20
+  },
+  {
+   "t": "VNDA",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -1,
+   "er_to": 81
+  },
+  {
+   "t": "NERV",
+   "from": "LONG",
+   "to": "AVOID",
+   "er_from": 77,
+   "er_to": -31
+  },
+  {
+   "t": "EBS",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 13,
+   "er_to": 28
+  },
+  {
+   "t": "ACHV",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 165,
+   "er_to": 39
+  },
+  {
+   "t": "APMD",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "er_from": 36,
+   "er_to": -9
+  },
+  {
+   "t": "SCTX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 44,
+   "er_to": 22
+  },
+  {
+   "t": "ALNY",
+   "from": "SHORT",
+   "to": "LONG",
+   "er_from": -17,
+   "er_to": 18
+  },
+  {
+   "t": "BNTX",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -5,
+   "er_to": 23
+  }
+ ],
+ "book_before": {
+  "L": [
+   {
+    "t": "ALMS",
+    "upside": 162,
+    "size_pct": 2.4,
+    "stage": "Filed",
+    "evidence": null,
+    "odds_ours": 0.85,
+    "odds_used": 0
+   },
+   {
+    "t": "ACHV",
+    "upside": 165,
+    "size_pct": 2.8,
+    "stage": "Filed (CRL; resubmission Q4 2026)",
+    "evidence": null,
+    "odds_ours": 0.884,
+    "odds_used": 0
+   },
+   {
+    "t": "MLYS",
+    "upside": 88,
+    "size_pct": 5.6,
+    "stage": "Filed",
+    "evidence": null,
+    "odds_ours": 0.9,
+    "odds_used": 0
+   },
+   {
+    "t": "NTLA",
+    "upside": 100,
+    "size_pct": 6.3,
+    "stage": "Filed",
+    "evidence": null,
+    "odds_ours": 0.9,
+    "odds_used": 0
+   },
+   {
+    "t": "UPB",
+    "upside": 369,
+    "size_pct": 0.4,
+    "stage": "Phase 2",
+    "evidence": null,
+    "odds_ours": 0.38,
+    "odds_used": 0
+   },
+   {
+    "t": "RGNX",
+    "upside": 127,
+    "size_pct": 2.1,
+    "stage": "Phase 3",
+    "evidence": null,
+    "odds_ours": 0.65,
+    "odds_used": 0
+   },
+   {
+    "t": "LEGN",
+    "upside": 55,
+    "size_pct": 8.0,
+    "stage": "Approved",
+    "evidence": null,
+    "odds_ours": 1,
+    "odds_used": 0
+   },
+   {
+    "t": "AGIO",
+    "upside": 59,
+    "size_pct": 8.0,
+    "stage": "Filed",
+    "evidence": null,
+    "odds_ours": 0.8,
+    "odds_used": 0
+   },
+   {
+    "t": "GPCR",
+    "upside": 76,
+    "size_pct": 7.5,
+    "stage": "Phase 3",
+    "evidence": null,
+    "odds_ours": 0.496,
+    "odds_used": 0
+   },
+   {
+    "t": "OCUL",
+    "upside": 106,
+    "size_pct": 6.1,
+    "stage": "Phase 3",
+    "evidence": null,
+    "odds_ours": 0.75,
+    "odds_used": 0
+   },
+   {
+    "t": "AKBA",
+    "upside": 90,
+    "size_pct": 0.2,
+    "stage": "Approved",
+    "evidence": null,
+    "odds_ours": 0.939,
+    "odds_used": 0
+   },
+   {
+    "t": "APMD",
+    "upside": 36,
+    "size_pct": 3.6,
+    "stage": "Filed",
+    "evidence": null,
+    "odds_ours": 0.8,
+    "odds_used": 0
+   },
+   {
+    "t": "ABVX",
+    "upside": 46,
+    "size_pct": 8.0,
+    "stage": "Phase 3",
+    "evidence": null,
+    "odds_ours": 0.85,
+    "odds_used": 0
+   },
+   {
+    "t": "AVTX",
+    "upside": 54,
+    "size_pct": 2.0,
+    "stage": "Phase 2 completed / Phase 3 planned",
+    "evidence": null,
+    "odds_ours": 0.35,
+    "odds_used": 0
+   },
+   {
+    "t": "PMVP",
+    "upside": 42,
+    "size_pct": 0.3,
+    "stage": "Phase 2",
+    "evidence": null,
+    "odds_ours": 0.693,
+    "odds_used": 0
+   }
+  ],
+  "S": [
+   {
+    "t": "LYCA",
+    "upside": -39,
+    "size_pct": 3.0,
+    "stage": "Phase 1",
+    "evidence": null,
+    "odds_ours": 0.06,
+    "odds_used": 0
+   },
+   {
+    "t": "SEPN",
+    "upside": -36,
+    "size_pct": 3.0,
+    "stage": "Phase 1",
+    "evidence": null,
+    "odds_ours": 0.1,
+    "odds_used": 0
+   },
+   {
+    "t": "NBTX",
+    "upside": -34,
+    "size_pct": 3.0,
+    "stage": "Phase 3",
+    "evidence": null,
+    "odds_ours": 0.4,
+    "odds_used": 0
+   },
+   {
+    "t": "SYRE",
+    "upside": -31,
+    "size_pct": 5.0,
+    "stage": "Phase 2",
+    "evidence": null,
+    "odds_ours": 0.371,
+    "odds_used": 0
+   },
+   {
+    "t": "DMRA",
+    "upside": -36,
+    "size_pct": 3.0,
+    "stage": "Phase 1/1b",
+    "evidence": null,
+    "odds_ours": 0.1,
+    "odds_used": 0
+   }
+  ]
+ },
+ "book_after": {
+  "L": [
+   {
+    "t": "SNDX",
+    "upside": 151,
+    "size_pct": 3.5,
+    "stage": "Approved",
+    "evidence": "A",
+    "odds_ours": 1,
+    "odds_used": 0.28
+   },
+   {
+    "t": "AGIO",
+    "upside": 66,
+    "size_pct": 8.0,
+    "stage": "Filed",
+    "evidence": "A",
+    "odds_ours": 0.8,
+    "odds_used": 0.49
+   },
+   {
+    "t": "LEGN",
+    "upside": 56,
+    "size_pct": 8.0,
+    "stage": "Approved",
+    "evidence": "A",
+    "odds_ours": 1,
+    "odds_used": 0.35
+   },
+   {
+    "t": "ANNX",
+    "upside": 261,
+    "size_pct": 1.7,
+    "stage": "Phase 3",
+    "evidence": "B",
+    "odds_ours": 0.526,
+    "odds_used": 0.28
+   },
+   {
+    "t": "OCUL",
+    "upside": 77,
+    "size_pct": 6.1,
+    "stage": "Phase 3",
+    "evidence": "A",
+    "odds_ours": 0.75,
+    "odds_used": 0.48
+   },
+   {
+    "t": "RGNX",
+    "upside": 188,
+    "size_pct": 2.1,
+    "stage": "Phase 3",
+    "evidence": "A",
+    "odds_ours": 0.65,
+    "odds_used": 0.31
+   },
+   {
+    "t": "PHAT",
+    "upside": 167,
+    "size_pct": 2.2,
+    "stage": "Approved",
+    "evidence": "A",
+    "odds_ours": 1,
+    "odds_used": 0.24
+   },
+   {
+    "t": "NTLA",
+    "upside": 58,
+    "size_pct": 6.3,
+    "stage": "Filed",
+    "evidence": "A",
+    "odds_ours": 0.9,
+    "odds_used": 0.58
+   },
+   {
+    "t": "GPCR",
+    "upside": 42,
+    "size_pct": 7.5,
+    "stage": "Phase 3",
+    "evidence": "A",
+    "odds_ours": 0.496,
+    "odds_used": 0.3
+   },
+   {
+    "t": "TARS",
+    "upside": 37,
+    "size_pct": 8.0,
+    "stage": "Approved",
+    "evidence": "A",
+    "odds_ours": 1,
+    "odds_used": 0.33
+   },
+   {
+    "t": "CELC",
+    "upside": 48,
+    "size_pct": 6.1,
+    "stage": "Approved",
+    "evidence": "A",
+    "odds_ours": 1,
+    "odds_used": 0.35
+   },
+   {
+    "t": "GERN",
+    "upside": 78,
+    "size_pct": 2.5,
+    "stage": "Approved",
+    "evidence": "A",
+    "odds_ours": 0.38,
+    "odds_used": 0.18
+   },
+   {
+    "t": "ZVRA",
+    "upside": 69,
+    "size_pct": 2.7,
+    "stage": "Approved",
+    "evidence": "A",
+    "odds_ours": 1,
+    "odds_used": 0.19
+   },
+   {
+    "t": "FDMT",
+    "upside": 55,
+    "size_pct": 3.7,
+    "stage": "Phase 3",
+    "evidence": "B",
+    "odds_ours": 0.548,
+    "odds_used": 0.37
+   },
+   {
+    "t": "NVCT",
+    "upside": 56,
+    "size_pct": 3.3,
+    "stage": "Approved (China only); US pre-IND",
+    "evidence": "A",
+    "odds_ours": 0.45,
+    "odds_used": 0.31
+   }
+  ],
+  "S": [
+   {
+    "t": "LYCA",
+    "upside": -65,
+    "size_pct": 3.0,
+    "stage": "Phase 1",
+    "evidence": "A",
+    "odds_ours": 0.06,
+    "odds_used": 0.56
+   },
+   {
+    "t": "NBTX",
+    "upside": -53,
+    "size_pct": 3.0,
+    "stage": "Phase 3",
+    "evidence": "C",
+    "odds_ours": 0.4,
+    "odds_used": 0.72
+   },
+   {
+    "t": "SEPN",
+    "upside": -52,
+    "size_pct": 3.0,
+    "stage": "Phase 1",
+    "evidence": "C",
+    "odds_ours": 0.1,
+    "odds_used": 0.58
+   },
+   {
+    "t": "SYRE",
+    "upside": -40,
+    "size_pct": 5.0,
+    "stage": "Phase 2",
+    "evidence": "A",
+    "odds_ours": 0.371,
+    "odds_used": 0.7
+   },
+   {
+    "t": "DMRA",
+    "upside": -41,
+    "size_pct": 3.0,
+    "stage": "Phase 1/1b",
+    "evidence": "C",
+    "odds_ours": 0.1,
+    "odds_used": 0.53
+   }
+  ]
+ },
+ "exits": {
+  "ABVX": {
+   "call": "LONG",
+   "upside": 25,
+   "why": "edge inside our error band: 45 of 54 cases up, worst -15%"
+  },
+  "ACHV": {
+   "call": "LONG",
+   "upside": 39,
+   "why": "edge inside our error band: 51 of 54 cases up, worst -5%"
+  },
+  "AKBA": {
+   "call": "LONG",
+   "upside": 190,
+   "why": "too small to hold: max 0.2% of NAV (liquidity (10 days of 20% ADV))"
+  },
+  "ALMS": {
+   "call": "LONG",
+   "upside": 46,
+   "why": "outranked"
+  },
+  "APMD": {
+   "call": "WATCH",
+   "upside": -9,
+   "why": "outranked"
+  },
+  "AVTX": {
+   "call": "WATCH",
+   "upside": 7,
+   "why": "outranked"
+  },
+  "MLYS": {
+   "call": "LONG",
+   "upside": 16,
+   "why": "edge inside our error band: 38 of 54 cases up, worst -16%"
+  },
+  "PMVP": {
+   "call": "LONG",
+   "upside": 37,
+   "why": "too small to hold: max 0.3% of NAV (liquidity (10 days of 20% ADV))"
+  },
+  "UPB": {
+   "call": "LONG",
+   "upside": 236,
+   "why": "too small to hold: max 0.4% of NAV (4.9% of the company)"
+  }
+ },
+ "entries": [
+  "ANNX",
+  "CELC",
+  "FDMT",
+  "GERN",
+  "NVCT",
+  "PHAT",
+  "SNDX",
+  "TARS",
+  "ZVRA"
+ ],
+ "book_blocks": {
+  "evidence too thin": 26,
+  "edge inside our error band": 37,
+  "no dated test within 18 months": 14,
+  "too small to hold": 20
+ },
+ "upside_distribution": {
+  "before": {
+   "n": 396,
+   "median": -3.1,
+   "share_over_50": 0.131,
+   "share_under_minus20": 0.265
+  },
+  "after": {
+   "n": 396,
+   "median": -9.6,
+   "share_over_50": 0.139,
+   "share_under_minus20": 0.402
+  }
+ },
+ "median_upside_by_stage": {
+  "Phase 1": {
+   "n": 38,
+   "before": -23,
+   "after": -28
+  },
+  "Filed": {
+   "n": 32,
+   "before": 15,
+   "after": 3
+  },
+  "Phase 1/2": {
+   "n": 26,
+   "before": -16,
+   "after": -29
+  },
+  "Phase 3": {
+   "n": 92,
+   "before": 6,
+   "after": -9
+  },
+  "Phase 2": {
+   "n": 82,
+   "before": 2,
+   "after": -14
+  },
+  "Preclinical": {
+   "n": 12,
+   "before": -31,
+   "after": -49
+  },
+  "Phase 2/3": {
+   "n": 17,
+   "before": 21,
+   "after": -31
+  },
+  "Approved": {
+   "n": 88,
+   "before": -14,
+   "after": -1
+  },
+  "Commercial": {
+   "n": 5,
+   "before": -1,
+   "after": 30
+  },
+  "other": {
+   "n": 4,
+   "before": -3,
+   "after": -4
+  }
+ },
+ "profitable_large_caps": {
+  "median": -16,
+  "names": {
+   "PTGX": -26,
+   "JAZZ": 10,
+   "EXEL": 4,
+   "LQDA": -9,
+   "KRYS": -61,
+   "INCY": 1,
+   "TGTX": -65,
+   "KNSA": -61,
+   "ROIV": -69,
+   "UTHR": 2,
+   "ASND": -62,
+   "BMRN": 0,
+   "HALO": -22,
+   "NBIX": -9
+  }
+ },
+ "calls_count": {
+  "before": {
+   "WATCH": 238,
+   "STRONG BUY": 15,
+   "SHORT": 22,
+   "LONG": 90,
+   "AVOID": 26,
+   "STRONG SHORT": 5,
+   "HOLD": 3
+  },
+  "after": {
+   "WATCH": 226,
+   "STRONG BUY": 15,
+   "SHORT": 25,
+   "LONG": 86,
+   "AVOID": 39,
+   "STRONG SHORT": 5,
+   "HOLD": 3
+  }
+ },
+ "the_37": {
+  "ACHV": {
+   "before": [
+    "STRONG BUY",
+    165
+   ],
+   "after": [
+    "LONG",
+    39
+   ],
+   "sens_up": 51,
+   "not_in_book": "edge inside our error band: 51 of 54 cases up, worst -5%"
+  },
+  "CADL": {
+   "before": [
+    "LONG",
+    70
+   ],
+   "after": [
+    "WATCH",
+    5
+   ],
+   "sens_up": 15,
+   "not_in_book": null
+  },
+  "QURE": {
+   "before": [
+    "LONG",
+    22
+   ],
+   "after": [
+    "WATCH",
+    1
+   ],
+   "sens_up": 21,
+   "not_in_book": null
+  },
+  "GPCR": {
+   "before": [
+    "STRONG BUY",
+    76
+   ],
+   "after": [
+    "STRONG BUY",
+    42
+   ],
+   "sens_up": 54,
+   "not_in_book": null
+  },
+  "RAPP": {
+   "before": [
+    "LONG",
+    61
+   ],
+   "after": [
+    "LONG",
+    43
+   ],
+   "sens_up": 53,
+   "not_in_book": "edge inside our error band: 53 of 54 cases up, worst -1%; evidence too thin (small open-label, n=27)"
+  },
+  "RLMD": {
+   "before": [
+    "WATCH",
+    6
+   ],
+   "after": [
+    "WATCH",
+    -30
+   ],
+   "sens_up": 0,
+   "not_in_book": null
+  },
+  "ZBIO": {
+   "before": [
+    "LONG",
+    40
+   ],
+   "after": [
+    "LONG",
+    30
+   ],
+   "sens_up": 49,
+   "not_in_book": "edge inside our error band: 49 of 54 cases up, worst -6%"
+  },
+  "TARA": {
+   "before": [
+    "LONG",
+    147
+   ],
+   "after": [
+    "LONG",
+    128
+   ],
+   "sens_up": 54,
+   "not_in_book": null
+  },
+  "IMMX": {
+   "before": [
+    "LONG",
+    48
+   ],
+   "after": [
+    "LONG",
+    19
+   ],
+   "sens_up": 43,
+   "not_in_book": "edge inside our error band: 43 of 54 cases up, worst -11%; evidence too thin (small open-label, n=45)"
+  },
+  "ALLO": {
+   "before": [
+    "LONG",
+    40
+   ],
+   "after": [
+    "LONG",
+    30
+   ],
+   "sens_up": 54,
+   "not_in_book": "evidence too thin (small open-label, n=24)"
+  },
+  "XFOR": {
+   "before": [
+    "LONG",
+    95
+   ],
+   "after": [
+    "LONG",
+    84
+   ],
+   "sens_up": 54,
+   "not_in_book": null
+  },
+  "CCCC": {
+   "before": [
+    "LONG",
+    103
+   ],
+   "after": [
+    "LONG",
+    128
+   ],
+   "sens_up": 54,
+   "not_in_book": "evidence too thin (no controlled data found)"
+  },
+  "LRMR": {
+   "before": [
+    "LONG",
+    102
+   ],
+   "after": [
+    "LONG",
+    69
+   ],
+   "sens_up": 54,
+   "not_in_book": null
+  },
+  "AVTX": {
+   "before": [
+    "STRONG BUY",
+    54
+   ],
+   "after": [
+    "WATCH",
+    7
+   ],
+   "sens_up": 54,
+   "not_in_book": null
+  },
+  "VTVT": {
+   "before": [
+    "LONG",
+    24
+   ],
+   "after": [
+    "AVOID",
+    -25
+   ],
+   "sens_up": 0,
+   "not_in_book": null
+  },
+  "RNAC": {
+   "before": [
+    "LONG",
+    155
+   ],
+   "after": [
+    "LONG",
+    76
+   ],
+   "sens_up": 52,
+   "not_in_book": "edge inside our error band: 52 of 54 cases up, worst -10%; evidence too thin (no controlled data found)"
+  },
+  "AGEN": {
+   "before": [
+    "WATCH",
+    -4
+   ],
+   "after": [
+    "SHORT",
+    -37
+   ],
+   "sens_up": 2,
+   "not_in_book": "edge inside our error band: 52 of 54 cases down, worst +8%"
+  },
+  "BNTC": {
+   "before": [
+    "LONG",
+    73
+   ],
+   "after": [
+    "LONG",
+    38
+   ],
+   "sens_up": 43,
+   "not_in_book": "edge inside our error band: 43 of 54 cases up, worst -20%; evidence too thin (early-stage, no controlled data)"
+  },
+  "VCRE": {
+   "before": [
+    "LONG",
+    135
+   ],
+   "after": [
+    "LONG",
+    152
+   ],
+   "sens_up": 53,
+   "not_in_book": "edge inside our error band: 53 of 54 cases up, worst -1%; too small to hold: max 0.1% of NAV (liquidity (10 days of 20% ADV))"
+  },
+  "AGMB": {
+   "before": [
+    "LONG",
+    70
+   ],
+   "after": [
+    "LONG",
+    71
+   ],
+   "sens_up": 53,
+   "not_in_book": "edge inside our error band: 53 of 54 cases up, worst -3%"
+  },
+  "IVA": {
+   "before": [
+    "LONG",
+    80
+   ],
+   "after": [
+    "WATCH",
+    40
+   ],
+   "sens_up": 35,
+   "not_in_book": null
+  },
+  "TARS": {
+   "before": [
+    "WATCH",
+    13
+   ],
+   "after": [
+    "STRONG BUY",
+    37
+   ],
+   "sens_up": 54,
+   "not_in_book": null
+  },
+  "ANRO": {
+   "before": [
+    "WATCH",
+    -16
+   ],
+   "after": [
+    "WATCH",
+    -26
+   ],
+   "sens_up": 0,
+   "not_in_book": null
+  },
+  "CRVS": {
+   "before": [
+    "WATCH",
+    -22
+   ],
+   "after": [
+    "WATCH",
+    -23
+   ],
+   "sens_up": 0,
+   "not_in_book": null
+  },
+  "ENTX": {
+   "before": [
+    "WATCH",
+    -5
+   ],
+   "after": [
+    "WATCH",
+    -33
+   ],
+   "sens_up": 0,
+   "not_in_book": null
+  },
+  "QTTB": {
+   "before": [
+    "LONG",
+    19
+   ],
+   "after": [
+    "WATCH",
+    -4
+   ],
+   "sens_up": 12,
+   "not_in_book": null
+  },
+  "VNDA": {
+   "before": [
+    "WATCH",
+    -1
+   ],
+   "after": [
+    "LONG",
+    81
+   ],
+   "sens_up": 54,
+   "not_in_book": "no dated test within 18 months"
+  },
+  "PROK": {
+   "before": [
+    "LONG",
+    26
+   ],
+   "after": [
+    "WATCH",
+    -6
+   ],
+   "sens_up": 14,
+   "not_in_book": null
+  },
+  "VOGX": {
+   "before": [
+    "WATCH",
+    13
+   ],
+   "after": [
+    "WATCH",
+    -21
+   ],
+   "sens_up": 16,
+   "not_in_book": null
+  },
+  "RXRX": {
+   "before": [
+    "WATCH",
+    -7
+   ],
+   "after": [
+    "WATCH",
+    -3
+   ],
+   "sens_up": 15,
+   "not_in_book": null
+  },
+  "MSLE": {
+   "before": [
+    "WATCH",
+    33
+   ],
+   "after": [
+    "WATCH",
+    4
+   ],
+   "sens_up": 24,
+   "not_in_book": null
+  },
+  "SABS": {
+   "before": [
+    "WATCH",
+    4
+   ],
+   "after": [
+    "WATCH",
+    -3
+   ],
+   "sens_up": 20,
+   "not_in_book": null
+  },
+  "IPSC": {
+   "before": [
+    "WATCH",
+    -28
+   ],
+   "after": [
+    "WATCH",
+    -31
+   ],
+   "sens_up": 0,
+   "not_in_book": null
+  },
+  "PALI": {
+   "before": [
+    "WATCH",
+    13
+   ],
+   "after": [
+    "WATCH",
+    -23
+   ],
+   "sens_up": 9,
+   "not_in_book": null
+  },
+  "SION": {
+   "before": [
+    "WATCH",
+    -5
+   ],
+   "after": [
+    "LONG",
+    80
+   ],
+   "sens_up": 54,
+   "not_in_book": null
+  },
+  "OKYO": {
+   "before": [
+    "WATCH",
+    -15
+   ],
+   "after": [
+    "WATCH",
+    -48
+   ],
+   "sens_up": 0,
+   "not_in_book": null
+  },
+  "TLSA": {
+   "before": [
+    "WATCH",
+    -8
+   ],
+   "after": [
+    "WATCH",
+    -70
+   ],
+   "sens_up": 0,
+   "not_in_book": null
+  }
+ },
+ "peak_flags": {
+  "ANNX": "$1.8B = 20K of ~22K hospitalised US+EU GBS cases a year (~90% share) x $90K",
+  "TARS": "$4.95B = 4.5M treated x $1.1K with no recorded basis; ~6x today's ~$780M run-rate",
+  "NTLA": "$1.5B = 1.5K one-time treatments a year from a ~6-7K US pool (exhausts in ~5 yrs; no ex-US in the basis)",
+  "NBTX (short)": "treated 12K > prevalence 10K",
+  "SYRE (short)": "$5.25B with no recorded basis",
+  "GPCR": "$3B oral GLP-1 share from Ph2b; plausible but a wide range"
+ },
+ "input_fixes": {
+  "TGTX": "peak $910M -> $1.4B (was below the ~$960M run-rate; FY26 guidance ~$1B)",
+  "ALNY": "checked, not changed: the price feed has $171.22 (fell from ~$454 in Nov 2025), so the $22.9B cap is right"
+ }
+}

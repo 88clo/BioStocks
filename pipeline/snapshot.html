@@ -85,13 +85,13 @@
     return {n:{long:L.length,strong_buy:cnt('STRONG BUY'),short:S.length,strong_short:cnt('STRONG SHORT'),watch:cnt('WATCH'),hold:cnt('HOLD'),avoid:cnt('AVOID'),other:O.length,total:A.length},
       book:{long:bv.filter(function(v){return v==='l';}).length,short:bv.filter(function(v){return v==='s';}).length},
       cap:{total:mc(A),long:mc(L),short:mc(S),median:Math.round(med(A.filter(function(r){return r.mc;}).map(function(r){return r.mc;})))},
-      flav:{long:flavors(L,'l',book),short:flavors(S,'s',book)},W:(typeof calW==='function'?calW():null),
+      flav:{long:flavors(L,'l',book),short:flavors(S,'s',book)},W:(typeof calW==='function'?calW():null),mv:window.MODEL_VERSION||null,
       longs:L.map(item),shorts:S.map(item),calls:calls,per:per};}
   window.SNAP=SNAP;
   function asofNow(){var A=J('asof-baked')||{};return (A.snapshot&&A.snapshot.asof)||'';}
   // "since last": against the previous stored snapshot (or the latest one if the weekly run hasn't stored today's yet)
   function base(){var SL=J('snapshot-latest');if(!SL||!SL.asof)return null;var now=asofNow();
-    if(now&&SL.asof<now)return {asof:SL.asof,calls:SL.calls,cap:SL.cap,n:SL.n,per:SL.per,W:SL.W};return SL.prev||null;}
+    if(now&&SL.asof<now)return {asof:SL.asof,calls:SL.calls,cap:SL.cap,n:SL.n,per:SL.per,W:SL.W,mv:SL.mv||null};return SL.prev||null;}
   var CS={data:'New data or FDA action',inputs:'Our inputs re-judged',price:'Price moves re-priced the odds',cal:'Model recalibration',rank:'Small moves across a threshold'};
   window.SNAP_CAUSES=CS;
   function short(c){return {'STRONG BUY':'s.buy','STRONG SHORT':'s.short'}[c]||String(c||'').toLowerCase();}
@@ -104,6 +104,9 @@
     var dif=function(a,c){return a!=null&&c!=null&&Math.abs(a-c)>=.02;};
     if(dif(P.pos,r.pos)||dif(P.pc,r.pos_comm)||(P.pk&&r.peak_sales&&Math.abs(r.peak_sales/P.pk-1)>.05)||(P.pc==null&&typeof r.pos_comm==='number'))return 'inputs';
     if(P.px&&r.price&&Math.abs(r.price/P.px-1)>=.15)return 'price';
+    // Dec 18 2026: a change of valuation method (MODEL_VERSION, e.g. the rNPV switch) explains every flip that no event, input
+    // or price move explains
+    if((b.mv||null)!==(s.mv||null))return 'cal';
     if(b.W!=null&&s.W!=null&&Math.abs(b.W-s.W)>=.01)return 'cal';return 'rank';}
   function DIFF(s,b){if(!b)return null;var lb={},sb={};Object.keys(b.calls).forEach(function(t){var sd=side(b.calls[t]);if(sd==='l')lb[t]=1;if(sd==='s')sb[t]=1;});
     var la={},sa={};s.longs.forEach(function(x){la[x.t]=1;});s.shorts.forEach(function(x){sa[x.t]=1;});

@@ -82,7 +82,7 @@ async def main():
                 row = P(r'Peak / odds\n(.*)', op)
                 cells = (row or '').split('\t')
                 if len(cells) >= 6:
-                    o['er'] = num(P(r'\(([+−-]\d+)%\)', cells[2])); o['works'] = num(P(r'\(([+−-]\d+)%\)', cells[1]))
+                    o['er'] = num(P(r'([+−-]\d+)%', cells[2]))  # Dec 18 2026: rNPV one-pager: Upside column
                     o['ours'] = num(P(r'/ (\d+)%', cells[5])); o['launch'] = 1 if 'launch' in cells[5] else 0
                 V[t]['one_pager'] = o
                 await pg.evaluate("(document.getElementById('opClose')||{click(){}}).click()")

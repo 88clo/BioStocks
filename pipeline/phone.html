@@ -311,7 +311,7 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
     var sd=side(r.call),S=document.getElementById('phS');
     var Q=null;try{Q=window.c3quick?c3quick(r):null;}catch(e){console.log('phone quick',e);}var v=Q&&Q.v||{};
     var vh='<div class="qv '+(sd||'n')+'"><div class="q1">'+(v.call||'')+(v.er!=null?'<span class="qer '+v.erc+'">'+pct(v.er)+'</span><span class="qs">expected</span>':'')+'</div>'+
-      ((v.works!=null||v.ev)?'<div class="q2">'+(v.works!=null?'works <b class="pos">'+pct(v.works)+'</b> · fails <b class="neg">'+pct(v.fails)+'</b>':'')+(v.works!=null&&v.ev?'<span class="qd">|</span>':'')+(v.ev?'<b>'+esc(v.ev)+'</b> '+esc(v.evd||''):'')+'</div>':'')+'</div>';
+      ((v.fails!=null||v.ev)?'<div class="q2">'+(v.fails!=null?'if it fails <b class="neg">'+pct(v.fails)+'</b>':'')+(v.fails!=null&&v.ev?'<span class="qd">|</span>':'')+(v.ev?'<b>'+esc(v.ev)+'</b> '+esc(v.evd||''):'')+'</div>':'')+'</div>';
     var ah=Q&&Q.a.length?'<ul class="qa5">'+Q.a.map(function(x){return '<li><i>'+esc(x[0])+'</i><span>'+x[1]+'</span></li>';}).join('')+'</ul>':'';
     var meta=[r.ta,r.mc?b.M(r.mc):'',r.stage,typeof r.r3m==='number'?'3M '+pct(r.r3m):''].filter(Boolean).map(esc).join(' · ');
     S.querySelector('.sh').innerHTML='<div class="grab"></div><div class="hd"><div><b>'+esc(r.ticker)+'</b><small>'+esc(r.nick||r.name||'')+'</small></div><button class="x" aria-label="Close">×</button></div><div class="meta">'+meta+'</div>'+

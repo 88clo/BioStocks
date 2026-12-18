@@ -61,7 +61,7 @@ def main():
     json.dump(s, open(SD / f"{asof}.json", "w"), ensure_ascii=False, separators=(",", ":"))
     prev = sorted(p for p in SD.glob("*.json") if p.stem < asof)
     P = json.load(open(prev[-1])) if prev else None
-    pv = {k: P.get(k) for k in ("asof", "calls", "n", "cap", "per", "W")} if P else None
+    pv = {k: P.get(k) for k in ("asof", "calls", "n", "cap", "per", "W", "mv")} if P else None
     json.dump(dict(s, diff=d, prev=pv), open(root / "data/snapshot-latest.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print("\n".join(bullets(s, d, names=False)))
 if __name__ == "__main__": main()
