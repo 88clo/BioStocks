@@ -384,7 +384,7 @@
   },
   "GERN": {
    "th_view": "Long, valuation only: with myelofibrosis gone (IMpactMF stopped Oct 28), RYTELO grew to $60.1M in Q3 (+27%) and Geron is now profitable.",
-   "th_miss": "At {cap}, with {cash} of cash and $122M of debt, the market pays for ~{mktsales}/yr of RYTELO sales against a $240M run rate. It values the company as if RYTELO is shrinking; we model {oursales}.",
+   "th_miss": "At {cap}, with {cash} of cash and ~$300M of debt-like obligations (Pharmakon loan plus the Royalty Pharma royalty to its cap), the market pays for ~{mktsales}/yr of RYTELO sales against a $240M run rate. It values the company as if RYTELO is shrinking; we model {oursales}.",
    "th_cat": "Germany launch (YE2026) and 2027 guidance. We would exit if quarterly sales fall, which would mean luspatercept is taking the LR-MDS market.",
    "ceo_notes": [
     {
@@ -449,7 +449,7 @@
    ]
   },
   "RZLT": {
-   "th_view": "Agree: at a $490M stub, avoid rather than short.",
+   "th_view": "Ersodetug works in tumor HI (14/16, p<0.0001) and FDA invited a congenital-HI BLA; the question is size: ~$300M peak across both against the {cap} cap.",
    "th_miss": "At {cap} the price exceeds what success in a market we size at ~$150M peak would be worth; we use {ours} odds. upLIFT is fully positive (14 of 16, p<0.0001), but the indication is tiny.",
    "th_cat": "Tumor HI pre-BLA (Q2 2027) and BLA (2H 2027); congenital-HI FDA meeting Q1 2027. We would cover if congenital HI gets a clear path to approval or the label and price point to a larger market.",
    "ceo_notes": [
@@ -726,7 +726,7 @@
    "th_cat": "DENALI Part 2 registration-intent topline (1H 2027). We would cut if response rate falls below ~30%, given relacorilant's approval."
   },
   "GUTS": {
-   "th_view": "Long: Revita met its Ph3 co-primary (patients kept ~80% of GLP-1 weight loss vs 67% with sham), against a {cap} cap.",
+   "th_view": "Revita met its pivotal co-primary (patients kept ~80% of GLP-1 weight loss vs 67% with sham), but runway only reaches Q2 2027, so financing drives the outcome.",
    "th_cat": "De Novo submission (late Q4 2026). We would cut if the submission slips, given runway into Q2 2027."
   },
   "PYPD": {
