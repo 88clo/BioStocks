@@ -1,0 +1,787 @@
+{
+ "built": "2026-12-18",
+ "note": "before = main bd0106f build; after = framework-v1 build (buyer-adjusted multiple + book eligibility + rank by growth at holdable size)",
+ "counts_before": {
+  "WATCH": 238,
+  "STRONG BUY": 15,
+  "SHORT": 22,
+  "LONG": 90,
+  "AVOID": 26,
+  "STRONG SHORT": 5,
+  "HOLD": 3
+ },
+ "counts_after": {
+  "WATCH": 255,
+  "STRONG BUY": 15,
+  "SHORT": 24,
+  "LONG": 67,
+  "AVOID": 30,
+  "HOLD": 3,
+  "STRONG SHORT": 5
+ },
+ "changes": [
+  {
+   "t": "IPHA",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_before": -11.46660539561145,
+   "er_after": -47.199999999999996,
+   "peak": 150000000,
+   "prize_factor": 0.69
+  },
+  {
+   "t": "CTOR",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_before": -13.678654420282378,
+   "er_after": -22.33226867747906,
+   "peak": 245000000,
+   "prize_factor": 0.7000875388819324
+  },
+  {
+   "t": "DMRA",
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "er_before": -36.11281485458823,
+   "er_after": -35.84363397909328,
+   "peak": 2250000000,
+   "prize_factor": 0.7995256197142835
+  },
+  {
+   "t": "BCYC",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 19.948811377566365,
+   "er_after": 13.773433079764086,
+   "peak": 855000000,
+   "prize_factor": 0.7622132412149554
+  },
+  {
+   "t": "GNLX",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_before": -9.41685235023806,
+   "er_after": -22.145150536678816,
+   "peak": 168000000,
+   "prize_factor": 0.69
+  },
+  {
+   "t": "PMVP",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_before": 42.48921636321268,
+   "er_after": 22.58438327927459,
+   "peak": 120000000,
+   "prize_factor": 0.69
+  },
+  {
+   "t": "FTH",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 16.016397829332284,
+   "er_after": 8.458548005407573,
+   "peak": 980000000,
+   "prize_factor": 0.7689957881736754
+  },
+  {
+   "t": "BBOT",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 16.97552482732121,
+   "er_after": 11.130099072935295,
+   "peak": 1000000000,
+   "prize_factor": 0.77
+  },
+  {
+   "t": "NVCT",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 16.1966660173293,
+   "er_after": 3.5650053879231036,
+   "peak": 1000000000,
+   "prize_factor": 0.77
+  },
+  {
+   "t": "BDTX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 15.064904549530645,
+   "er_after": 8.31533645800262,
+   "peak": 720000000,
+   "prize_factor": 0.7536711157636292
+  },
+  {
+   "t": "TNYA",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 19.473600435084126,
+   "er_after": 9.973334538084465,
+   "peak": 1000000000,
+   "prize_factor": 0.77
+  },
+  {
+   "t": "TENX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 16.445997616522455,
+   "er_after": 7.56966686803946,
+   "peak": 192000000,
+   "prize_factor": 0.69
+  },
+  {
+   "t": "HUMA",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 55.181819766803564,
+   "er_after": 31.450893459679374,
+   "peak": 900000000,
+   "prize_factor": 0.7647628664718863
+  },
+  {
+   "t": "SGMT",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 26.922359617179083,
+   "er_after": 12.698430558704189,
+   "peak": 1600000000,
+   "prize_factor": 0.7871126295998578
+  },
+  {
+   "t": "VRCA",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_before": 5.5047106790890865,
+   "er_after": -15.739767059132248,
+   "peak": 300000000,
+   "prize_factor": 0.7101543709130074
+  },
+  {
+   "t": "MDWD",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 37.56113876105911,
+   "er_after": 14.615532029974542,
+   "peak": 500000000,
+   "prize_factor": 0.7355458753541286
+  },
+  {
+   "t": "FDMT",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_before": 100.95764582082012,
+   "er_after": 73.63389918359518,
+   "peak": 2000000000,
+   "prize_factor": 0.7952371901428584
+  },
+  {
+   "t": "BLTE",
+   "from": "WATCH",
+   "to": "SHORT",
+   "er_before": -12.855505453178107,
+   "er_after": -16.645476527269988,
+   "peak": 3500000000,
+   "prize_factor": 0.8673358653218151
+  },
+  {
+   "t": "ARDX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 28.616903056236165,
+   "er_after": 14.709733746746135,
+   "peak": 1300000000,
+   "prize_factor": 0.7795525698073364
+  },
+  {
+   "t": "PHVS",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 21.091423939800723,
+   "er_after": 7.172335792495943,
+   "peak": 1200000000,
+   "prize_factor": 0.7766382493141413
+  },
+  {
+   "t": "CLDX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 22.041829398941616,
+   "er_after": 10.359082049322543,
+   "peak": 1800000000,
+   "prize_factor": 0.7914010591712829
+  },
+  {
+   "t": "SYRE",
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "er_before": -30.883108158869366,
+   "er_after": -30.883108158869366,
+   "peak": 5250000000,
+   "prize_factor": 1
+  },
+  {
+   "t": "VTVT",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 23.639294947897916,
+   "er_after": 6.348123735713163,
+   "peak": 500000000,
+   "prize_factor": 0.7355458753541286
+  },
+  {
+   "t": "UPB",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_before": 369.00427653528556,
+   "er_after": 285.5757736086388,
+   "peak": 1200000000,
+   "prize_factor": 0.7766382493141413
+  },
+  {
+   "t": "ANNX",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_before": 226.84250455058574,
+   "er_after": 172.71552117291967,
+   "peak": 1800000000,
+   "prize_factor": 0.7914010591712829
+  },
+  {
+   "t": "QTTB",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 18.90597212949874,
+   "er_after": 9.33705112206078,
+   "peak": 700000000,
+   "prize_factor": 0.752270831763902
+  },
+  {
+   "t": "AVTX",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_before": 53.660935937083075,
+   "er_after": 38.60197150716607,
+   "peak": 800000000,
+   "prize_factor": 0.7589082492917429
+  },
+  {
+   "t": "PCVX",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_before": 26.64808685582574,
+   "er_after": 26.648087280970767,
+   "peak": 6250000000,
+   "prize_factor": 1
+  },
+  {
+   "t": "PGEN",
+   "from": "WATCH",
+   "to": "SHORT",
+   "er_before": -7.622901259532355,
+   "er_after": -16.737311123360822,
+   "peak": 1200000000,
+   "prize_factor": 0.7766382493141413
+  },
+  {
+   "t": "PROK",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 26.43606029983556,
+   "er_after": 10.59757531820955,
+   "peak": 1200000000,
+   "prize_factor": 0.7766382493141413
+  },
+  {
+   "t": "AKBA",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_before": 89.78719958073326,
+   "er_after": 89.78719958073326,
+   "peak": 100000000,
+   "prize_factor": 0.69
+  },
+  {
+   "t": "PLX",
+   "from": "WATCH",
+   "to": "SHORT",
+   "er_before": -6.741829984784675,
+   "er_after": -15.921655636782095,
+   "peak": 1000000000,
+   "prize_factor": 0.77
+  },
+  {
+   "t": "DYN",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 15.360289305022334,
+   "er_after": 4.488884076017352,
+   "peak": 1500000000,
+   "prize_factor": 0.7847628098571416
+  },
+  {
+   "t": "RAPP",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_before": 61.24581129753477,
+   "er_after": 45.42019349908222,
+   "peak": 3150000000,
+   "prize_factor": 0.8281473496255912
+  },
+  {
+   "t": "PRTA",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 15.226176334883789,
+   "er_after": 4.331902129206733,
+   "peak": 440000000,
+   "prize_factor": 0.7291916881923982
+  },
+  {
+   "t": "QURE",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 21.84020813850289,
+   "er_after": 8.865764429756663,
+   "peak": 2250000000,
+   "prize_factor": 0.7995256197142835
+  },
+  {
+   "t": "ACIU",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 32.28103436199861,
+   "er_after": 19.91569582229267,
+   "peak": 1500000000,
+   "prize_factor": 0.7847628098571416
+  },
+  {
+   "t": "CING",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 39.68177582191594,
+   "er_after": 10.535745957383224,
+   "peak": 80000000,
+   "prize_factor": 0.69
+  },
+  {
+   "t": "DFTX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 16.014878114936536,
+   "er_after": 5.668719423049096,
+   "peak": 3000000000,
+   "prize_factor": 0.81
+  },
+  {
+   "t": "GHRS",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_before": 63.058869728080325,
+   "er_after": 43.14590030382539,
+   "peak": 2500000000,
+   "prize_factor": 0.8033617506858588
+  },
+  {
+   "t": "APMD",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_before": 36.376652034294054,
+   "er_after": 18.478117791677274,
+   "peak": 500000000,
+   "prize_factor": 0.7355458753541286
+  },
+  {
+   "t": "CUVL",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_before": 19.693876169627632,
+   "er_after": 11.038682843173643,
+   "peak": 200000000,
+   "prize_factor": 0.69
+  },
+  {
+   "t": "ALNY",
+   "from": "SHORT",
+   "to": "WATCH",
+   "er_before": -16.831400704105658,
+   "er_after": -5.560004504816932,
+   "peak": 12000000000,
+   "prize_factor": 1
+  },
+  {
+   "t": "KRSA",
+   "from": "SHORT",
+   "to": "STRONG SHORT",
+   "er_before": -37.27462609436887,
+   "er_after": -37.63735571231322,
+   "peak": 3750000000,
+   "prize_factor": 0.8929975490209983
+  },
+  {
+   "t": "CTY",
+   "from": "SHORT",
+   "to": "STRONG SHORT",
+   "er_before": -35.13304139198639,
+   "er_after": -36.86416742842697,
+   "peak": 3000000000,
+   "prize_factor": 0.81
+  }
+ ],
+ "top_before": {
+  "L": [
+   {
+    "t": "ALMS",
+    "w": 0.0236577488,
+    "gy": 0.07546026453697297,
+    "gq": 0.17177655454005797,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "ACHV",
+    "w": 0.0277585,
+    "gy": 0.0893286516540866,
+    "gq": 0.11331301121645468,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "MLYS",
+    "w": 0.056324534700000005,
+    "gy": 0.09445469947500934,
+    "gq": 0.0993572011097174,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "NTLA",
+    "w": 0.06313673520000002,
+    "gy": 0.11871594452460163,
+    "gq": 0.085438818622183,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "UPB",
+    "w": 0.0042114275,
+    "gy": 0.030987663513572752,
+    "gq": 0.07840550231543719,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "RGNX",
+    "w": 0.021172704,
+    "gy": 0.0525912824473322,
+    "gq": 0.07388944927027451,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "LEGN",
+    "w": 0.08,
+    "gy": 0.08218861166988184,
+    "gq": 0.06508663524186717,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "AGIO",
+    "w": 0.08,
+    "gy": 0.08788279692993928,
+    "gq": 0.05824216505269812,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "GPCR",
+    "w": 0.07467538848000001,
+    "gy": 0.10501330416698591,
+    "gq": 0.038689397787133754,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "OCUL",
+    "w": 0.0610508052,
+    "gy": 0.11198354689177097,
+    "gq": 0.03818888620441989,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "AKBA",
+    "w": 0.0019479807000000002,
+    "gy": 0.0008736668867163817,
+    "gq": 0.03187626324884593,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "APMD",
+    "w": 0.03565778412000001,
+    "gy": 0.02487696953076633,
+    "gq": 0.03087400802122118,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "ABVX",
+    "w": 0.08,
+    "gy": 0.0650918371904658,
+    "gq": 0.03079074032820965,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "AVTX",
+    "w": 0.020450836980000005,
+    "gy": 0.021560042333731076,
+    "gq": 0.028033270660400705,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "PMVP",
+    "w": 0.0029928129,
+    "gy": 0.0025394397678888537,
+    "gq": 0.02515101195134586,
+    "er": null,
+    "prize": null
+   }
+  ],
+  "S": [
+   {
+    "t": "LYCA",
+    "w": 0.03,
+    "gy": 0.021507020604123454,
+    "gq": 0.021474691537755355,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "SEPN",
+    "w": 0.03,
+    "gy": 0.021263582307085062,
+    "gq": 0.02123373088409649,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "NBTX",
+    "w": 0.03,
+    "gy": 0.01996279989940042,
+    "gq": 0.01993639623125638,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "SYRE",
+    "w": 0.05,
+    "gy": 0.01869471914687235,
+    "gq": 0.01865664179399023,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "DMRA",
+    "w": 0.03,
+    "gy": 0.01995175590766664,
+    "gq": 0.016289712049928958,
+    "er": null,
+    "prize": null
+   }
+  ]
+ },
+ "top_after": {
+  "L": [
+   {
+    "t": "NTLA",
+    "w": 0.06313673520000002,
+    "gy": 0.0856901870455458,
+    "gq": 0.07087627631301295,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "OCUL",
+    "w": 0.0610508052,
+    "gy": 0.08259256558672766,
+    "gq": 0.031540980930294976,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "GPCR",
+    "w": 0.07467538848000001,
+    "gy": 0.08082330001260245,
+    "gq": 0.03183321289295735,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "LEGN",
+    "w": 0.08,
+    "gy": 0.07863321155968919,
+    "gq": 0.06295647790566353,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "MLYS",
+    "w": 0.056324534700000005,
+    "gy": 0.06662906384990591,
+    "gq": 0.08016592299055872,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "ABVX",
+    "w": 0.08,
+    "gy": 0.06509183739633888,
+    "gq": 0.03079074094508915,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "ACHV",
+    "w": 0.0277585,
+    "gy": 0.0646519246786901,
+    "gq": 0.09753825478799413,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "AGIO",
+    "w": 0.08,
+    "gy": 0.0608420090277757,
+    "gq": 0.043892913617024104,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "ALMS",
+    "w": 0.0236577488,
+    "gy": 0.055966295269780926,
+    "gq": 0.14924337698266296,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "ANNX",
+    "w": 0.016646476,
+    "gy": 0.05592972790090149,
+    "gq": 0.013653113689168564,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "FDMT",
+    "w": 0.0374703,
+    "gy": 0.04831539835333084,
+    "gq": 0.006640497903961659,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "GHRS",
+    "w": 0.061041928836757714,
+    "gy": 0.04608990707901917,
+    "gq": 0.004635983169469983,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "RAPP",
+    "w": 0.05459860828873952,
+    "gy": 0.04339788868196501,
+    "gq": 0.0011160232627225927,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "RGNX",
+    "w": 0.021172704,
+    "gy": 0.03761519064788625,
+    "gq": 0.06101215274603469,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "PCVX",
+    "w": 0.08,
+    "gy": 0.03537335513308918,
+    "gq": 0.014013727867424526,
+    "er": null,
+    "prize": null
+   }
+  ],
+  "S": [
+   {
+    "t": "NBTX",
+    "w": 0.03,
+    "gy": 0.022121304968015603,
+    "gq": 0.022089064418205594,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "LYCA",
+    "w": 0.03,
+    "gy": 0.021507034546613023,
+    "gq": 0.02147470545943192,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "SEPN",
+    "w": 0.03,
+    "gy": 0.021263582307085062,
+    "gq": 0.02123373088409649,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "KRSA",
+    "w": 0.03,
+    "gy": 0.020800386383867272,
+    "gq": 0.016224872604667373,
+    "er": null,
+    "prize": null
+   },
+   {
+    "t": "CTY",
+    "w": 0.03,
+    "gy": 0.020141014845133202,
+    "gq": 0.013665539939935056,
+    "er": null,
+    "prize": null
+   }
+  ]
+ },
+ "why_not_in_book": {
+  "UPB": "too small to hold: 0.4% of NAV max (4.9% of the company)",
+  "NRIX": "no dated event within 18 months",
+  "KURA": "no dated event within 18 months",
+  "ARVN": "no dated event within 18 months",
+  "CABA": "too small to hold: 0.3% of NAV max (4.9% of the company)",
+  "CRBP": "too small to hold: 0.3% of NAV max (4.9% of the company)",
+  "DERM": "too small to hold: 0.5% of NAV max (4.9% of the company)",
+  "LENZ": "too small to hold: 0.4% of NAV max (4.9% of the company)",
+  "SLDB": "no dated event within 18 months",
+  "IFRX": "too small to hold: 0.3% of NAV max (liquidity (10 days of 20% ADV))",
+  "VCRE": "too small to hold: 0.1% of NAV max (liquidity (10 days of 20% ADV))",
+  "CRDF": "too small to hold: 0.2% of NAV max (liquidity (10 days of 20% ADV))",
+  "NERV": "too small to hold: 0.3% of NAV max (liquidity (10 days of 20% ADV))",
+  "CMPX": "too small to hold: 0.4% of NAV max (liquidity (10 days of 20% ADV))",
+  "PMVP": "too small to hold: 0.3% of NAV max (liquidity (10 days of 20% ADV))",
+  "FBIO": "too small to hold: 0.2% of NAV max (liquidity (10 days of 20% ADV))",
+  "NKTX": "too small to hold: 0.3% of NAV max (liquidity (10 days of 20% ADV))",
+  "AKBA": "too small to hold: 0.2% of NAV max (liquidity (10 days of 20% ADV))",
+  "MIST": "no dated event within 18 months; too small to hold: 0.1% of NAV max (liquidity (10 days of 20% ADV))",
+  "STTK": "no dated event within 18 months"
+ },
+ "median_cap_top_longs_b": {
+  "before": 0.73,
+  "after": 1.29
+ }
+}

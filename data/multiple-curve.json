@@ -1,0 +1,271 @@
+{
+ "built": "2026-12-18",
+ "base_multiple": 3.0,
+ "a_derisked": {
+  "n": 120,
+  "fit_log10_ev_over_peak": {
+   "slope": 0.089,
+   "slope_se": 0.083,
+   "slope_ci95": [
+    -0.073,
+    0.251
+   ],
+   "intercept": -0.629,
+   "r2": 0.01
+  },
+  "bins": [
+   {
+    "bin": "$0M\u2013$200M",
+    "n": 14,
+    "median_ev_peak": 1.16,
+    "iqr": [
+     0.53,
+     1.16,
+     3.52
+    ]
+   },
+   {
+    "bin": "$200M\u2013$500M",
+    "n": 25,
+    "median_ev_peak": 1.18,
+    "iqr": [
+     0.38,
+     1.18,
+     2.36
+    ]
+   },
+   {
+    "bin": "$500M\u2013$1B",
+    "n": 22,
+    "median_ev_peak": 1.65,
+    "iqr": [
+     0.67,
+     1.65,
+     2.34
+    ]
+   },
+   {
+    "bin": "$1B\u2013$2B",
+    "n": 30,
+    "median_ev_peak": 1.63,
+    "iqr": [
+     0.58,
+     1.63,
+     3.59
+    ]
+   },
+   {
+    "bin": "$2B\u2013$5B",
+    "n": 23,
+    "median_ev_peak": 1.92,
+    "iqr": [
+     1.19,
+     1.92,
+     3.47
+    ]
+   },
+   {
+    "bin": "$5B\u2013",
+    "n": 6,
+    "median_ev_peak": 3.06,
+    "iqr": [
+     1.93,
+     3.06,
+     3.32
+    ]
+   }
+  ]
+ },
+ "b_rerating": {
+  "n": 12,
+  "bins": [
+   {
+    "bin": "$0M\u2013$300M",
+    "n": 3,
+    "median_post_cap_peak": 1.78,
+    "median_move": -0.067,
+    "median_dollar_gain_m": -12
+   },
+   {
+    "bin": "$300M\u2013$1B",
+    "n": 2,
+    "median_post_cap_peak": 0.83,
+    "median_move": 0.107,
+    "median_dollar_gain_m": 59
+   },
+   {
+    "bin": "$1B\u2013$3B",
+    "n": 3,
+    "median_post_cap_peak": 1.41,
+    "median_move": -0.034,
+    "median_dollar_gain_m": -90
+   },
+   {
+    "bin": "$3B\u2013",
+    "n": 4,
+    "median_post_cap_peak": 2.67,
+    "median_move": 0.144,
+    "median_dollar_gain_m": 1361
+   }
+  ],
+  "events": [
+   {
+    "t": "ADCT",
+    "d": "2026-06-30",
+    "peak": 380800000.0,
+    "mc_pre": 222902293.80846024,
+    "mc_post": 246707396.90423012,
+    "move": 0.10679613335978311,
+    "event": "LOTIS-5 Ph3 confirmatory trial MET primary endpoint (PFS HR=0.73, p=0.008) vs ch"
+   },
+   {
+    "t": "RIGL",
+    "d": "2026-08-31",
+    "peak": 960000000.0,
+    "mc_pre": 875218391.38031,
+    "mc_post": 968803514.3661499,
+    "move": 0.10692773815943979,
+    "event": "In-licensed and launched VEPPANU (vepdegestrant), first FDA-approved PROTAC, for"
+   },
+   {
+    "t": "PTGX",
+    "d": "2026-08-31",
+    "peak": 2500000000.0,
+    "mc_pre": 10352791031.341553,
+    "mc_post": 10353507937.316895,
+    "move": 6.924760416504583e-05,
+    "event": "Rusfertide approved as MIMRYLO for PV (Takeda)"
+   },
+   {
+    "t": "JAZZ",
+    "d": "2026-09-30",
+    "peak": 5000000000.0,
+    "mc_pre": 15033045394.897463,
+    "mc_post": 16046894276.428225,
+    "move": 0.06744135036503551,
+    "event": "FDA approved Ziihera in first-line HER2+ GEA (Aug 25 2026) Second interim OS ana"
+   },
+   {
+    "t": "TLX",
+    "d": "2026-09-11",
+    "peak": 2520000000.0,
+    "mc_pre": 4053139870.0714116,
+    "mc_post": 3218669935.035706,
+    "move": -0.2058823435128586,
+    "event": "FDA approved Sep 14 2026: first FET-PET agent for glioma Pixclara (brain imaging"
+   },
+   {
+    "t": "GLSI",
+    "d": "2026-07-31",
+    "peak": 140000000.0,
+    "mc_pre": 205785566.71905518,
+    "mc_post": 264937888.8015747,
+    "move": 0.28744640853882686,
+    "event": "EU expansion approvals (UK site expansion, HLA population combination)"
+   },
+   {
+    "t": "OTLK",
+    "d": "2026-07-31",
+    "peak": 150000000.0,
+    "mc_pre": 253187990.71311948,
+    "mc_post": 139740300.23217198,
+    "move": -0.44807690191551,
+    "event": "LYTENAVA approved by FDA Jul 24 2026 ONS-5010 (LYTENAVA) wet-AMD US regulatory p"
+   },
+   {
+    "t": "KOD",
+    "d": "2026-09-30",
+    "peak": 3500000000.0,
+    "mc_pre": 5736915372.924804,
+    "mc_post": 7445649734.497069,
+    "move": 0.2978489746661743,
+    "event": "Met primary (non-inferior to aflibercept, Sep 28); 54% of tarcocimab pts on 24-w"
+   },
+   {
+    "t": "CLDX",
+    "d": "2026-10-31",
+    "peak": 1800000000.0,
+    "mc_pre": 2633599533.3766937,
+    "mc_post": 2543479623.298645,
+    "move": -0.03421929148145797,
+    "event": "Met primary and all key secondaries in both Ph3s (Sep 22); BLA planned 2027 Barz"
+   },
+   {
+    "t": "ROIV",
+    "d": "2026-09-30",
+    "peak": 4200000000.0,
+    "mc_pre": 26446440000.0,
+    "mc_post": 32293638978.881836,
+    "move": 0.22109588204997865,
+    "event": "Investor Day updates incl. early positive PHactor data and completed Graves\u2019 enr"
+   },
+   {
+    "t": "IVVD",
+    "d": "2026-11-16",
+    "peak": 90000000.0,
+    "mc_pre": 172039205.07431033,
+    "mc_post": 160510794.92568973,
+    "move": -0.06701036629203816,
+    "event": "Positive DECLARATION data (VYD2311) DECLARATION Ph3 interim analysis (nAb titers"
+   },
+   {
+    "t": "BNTC",
+    "d": "2026-10-31",
+    "peak": 3000000000.0,
+    "mc_pre": 432533848.6728668,
+    "mc_post": 367208383.77571106,
+    "move": -0.15102971732175952,
+    "event": "Positive interim Ph1b/2a high-dose BB-301 data ESGCT poster Oct 27-30"
+   }
+  ]
+ },
+ "c_takeouts": {
+  "n_mna": 58,
+  "median_value_b": 2.6,
+  "smallest_b": [
+   0.47,
+   0.68,
+   0.795,
+   0.8,
+   0.85
+  ],
+  "share_under_1b": 0.12,
+  "note": "deal values only (no target peak sales in data); headline values compiled from memory; selection-biased toward large announced deals"
+ },
+ "d_cash_discount": {
+  "n": 45,
+  "median_cap_to_net_cash": 0.67,
+  "iqr": [
+   0.47,
+   0.67,
+   0.84
+  ]
+ },
+ "curve": {
+  "peaks": [
+   200000000.0,
+   1000000000.0,
+   3000000000.0,
+   5000000000.0
+  ],
+  "evidence_factor": [
+   0.38,
+   0.53,
+   0.63,
+   1.0
+  ],
+  "chosen_factor": [
+   0.69,
+   0.77,
+   0.81,
+   1.0
+  ],
+  "chosen_multiple": [
+   2.07,
+   2.31,
+   2.43,
+   3.0
+  ],
+  "rule": "factor = log-linear between anchors, flat below the first and above the last; multiple = base x factor; a judged r.ps_mult overrides"
+ }
+}

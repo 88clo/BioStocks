@@ -957,8 +957,20 @@
         // whose stock would not at least double if we are right, is a small story however cheap it is (a mature franchise at a
         // discount, a stockpile contract); it is tagged and ranked at a quarter of its score.
         if(p.side>0){var pkq=typeof p.x.r.peak_sales==='number'?p.x.r.peak_sales:(p.x.r.probadj_sales||0),upq=o.binary?(o.b||0):(o.ERo||0);p.small=!(pkq>=5e8&&upq>=1);if(p.small)p.gq*=.25;}});
-      CL.sort(function(a,c){return c.gq-a.gq;});CS.sort(function(a,c){return c.gq-a.gq;});
-      var keep=function(L,k){return {out:L.slice(0,k),skip:[]};};
+      // Dec 18 2026 (PM review, first principles): a price moves to our value only if (1) an event forces re-pricing, (2) the
+      // edge survives a buyer-adjusted success multiple (prizeFactor in the template), and (3) we can hold enough for it to
+      // matter. So the book (and Strong buy / Strong short) takes only names with a dated lead event within 18 months and a
+      // holdable size of at least 0.5% of NAV at the fund settings; trading volume sets the size, not eligibility beyond that.
+      // Within the eligible names the order is Kelly growth per year at the size we can hold (p.gy), not at any fund size.
+      var WHY={};window.TOP20_WHY=WHY;
+      var elig=function(p){var r=p.x.r,o=p.o,why=[];var mos=(typeof r.cat_mos==='number'&&r.cat_mos>=0)?r.cat_mos:null;
+        if(mos==null&&o&&o.d){var dd=(new Date(o.d+'T00:00:00Z')-new Date())/2.63e9;if(isFinite(dd))mos=dd;}
+        if(mos==null||mos>18)why.push('no dated event within 18 months');
+        if(!(p.w>=0.005))why.push('too small to hold: '+(Math.round((p.w||0)*1000)/10)+'% of NAV max ('+p.bind+')');
+        var pf=window.prizeFactor?prizeFactor(r.peak_sales):1;if(pf<0.75&&p.side>0)p.prize='small prize: success at '+(Math.round(pf*state.psMult*10)/10)+'x a '+(r.peak_sales>=1e9?'$'+(r.peak_sales/1e9).toFixed(1)+'B':'$'+Math.round((r.peak_sales||0)/1e6)+'M')+' peak';
+        if(why.length)WHY[p.x.t]=why.join('; ');return !why.length;};
+      CL.sort(function(a,c){return c.gy-a.gy;});CS.sort(function(a,c){return c.gy-a.gy;});
+      var keep=function(L,k){var E=L.filter(elig);return {out:E.slice(0,k),skip:L.filter(function(p){return WHY[p.x.t];})};};
       var KL=keep(CL,15),KS=keep(CS,5);P=KL.out.concat(KS.out);var SKIP=[];
       var gl=P.filter(function(p){return p.side>0;}).reduce(function(a,p){return a+p.w;},0),gs=P.filter(function(p){return p.side<0;}).reduce(function(a,p){return a+p.w;},0);
       var er=P.reduce(function(a,p){return a+(p.o?p.o.ev*p.side*p.w:0);},0);
