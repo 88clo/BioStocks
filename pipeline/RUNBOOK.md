@@ -296,3 +296,15 @@ The calls live in `data/backdrop.json`: `backdrop` (4–6 plain sentences on the
 - **13F, Sep 30 2026 data set.** SEC's 01sep2026-30nov2026 Form 13F data set is in cache/13f_bulk/q2 (bulk period 30-SEP-2026). build_13f.py and price_check.py were hard-coded to Jun 30 2026 (the mapping price check then removed good CUSIPs and flagged 238 names); both now read the data set's main quarter from SUBMISSION.tsv. In a fresh cache, fetch_13f.py needs CIKs: specialist CIKs are re-seeded from data/13f.json `funds[].cik`, and the big-holder CIKs (BlackRock 2012383, FMR 315066, JPMorgan 19617, T. Rowe Price Associates 80255, D. E. Shaw 1009207, Goldman Sachs Group 886982, Morgan Stanley 895421, State Street 93751, Wells Fargo 72971, Susquehanna 1446194) were checked against EDGAR; EDGAR name search picks wrong entities for several of them. fetch_13dg.py was not rerun (the weekly run refreshed data/13dg.json the same morning).
 - **Text fields.** eff_short is rebuilt from `efficacy` by concise_text.py and drops read-through sentences, so outcome and "Read-through:" sentences go into `efficacy` (shown on the card); patch 2026-12-14_efficacy_text.py does that for this month and fixes ten one-liners the events made wrong.
 - Patches: 2026-12-14_monthly_events.py (80 names; log in pipeline/logs/events_2026-12-14.md), 2026-12-14_movers.py (NMRA), 2026-12-14_readthrough.py (KYTX, ALT, endpoints for ALMS/TARA), 2026-12-14_catalyst_fixes.py, 2026-12-14_runway.py (RARE), 2026-12-14_efficacy_text.py, 2026-12-14_cgem_benchmark.py.
+
+## Valuation method: risk-adjusted DCF (live Dec 18 2026)
+Value = the lead's commercial DCF at 10% (category assumptions in `data/dcf-assumptions.json`) × blended odds, less risk-weighted
+remaining development and overhead, plus other programs at stage base rates (capped at 0.5× the lead's risk-adjusted value), plus
+net cash; approved companies are charged actual SG&A/R&D (`data/opex.json`); tax losses and Sec. 382 limits from 10-Ks
+(`data/nol.json`); real partner terms (`data/partners.json`). Upside = value per share ÷ price − 1. Book rules: edge holds in all
+sensitivity cases, a dated test within 18 months, evidence A/B for longs, ≥0.5% of NAV, and the whole company captured (revenue
+explained by what we value). Upkeep runs automatically: `peak_check.py` (patients vs pool, price range) inside consistency_check,
+`fetch_opex.py`, `build_pipeline_programs.py`, `fetch_nols.py`, `partners_watch.py` in the weekly run. To change an assumption,
+edit `dcf-assumptions.json` (each value has a `why`); to change a company, write a dated patch in `pipeline/patches/`.
+Side-by-side test: `data/shadow/{old,new}-2026-12-18.json` freeze both methods' calls; `scripts/shadow_score.py` scores them
+weekly into `data/shadow-score.json`. Review mid-January 2027.

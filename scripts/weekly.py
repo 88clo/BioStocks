@@ -42,6 +42,7 @@ if "--digest" not in sys.argv:
     run("scripts/build.py", "--no-audit")
     run("scripts/stale_scan.py", t=3600); run("scripts/consistency_check.py"); run("scripts/benchmark_check.py"); run("scripts/build.py", "--no-audit")  # benchmark_check: bars vs best competitor data (Dec 17 2026)  # consistency check (Dec 17 2026)
     run("scripts/mark_book.py"); ok, rb = run("scripts/rebalance_book.py"); run("scripts/mark_book.py"); run("scripts/book_history.py"); run("scripts/monthly_review.py")  # Monthly review page (Dec 15 2026)
+    run("scripts/shadow_score.py")  # Dec 18 2026: old vs new valuation method, side by side for a month
     run("scripts/thesis_watch.py"); run("scripts/snapshot_expect.py"); run("scripts/postmortem.py"); run("scripts/calibrate.py")
     run("scripts/backtest_calls.py"); run("scripts/backtest_model.py"); run("scripts/explain_moves.py", t=3600); run("scripts/explain_recent.py", t=1800)  # Today › what moved: why, signal vs noise (Dec 15 2026)
     run("scripts/build.py")

@@ -1,15 +1,17 @@
 {
 "built": "2026-12-18",
 "summary": {
-"issues": 57,
-"waived": 26,
+"issues": 114,
+"waived": 24,
 "high": 0,
-"names": 55,
+"names": 102,
 "by_check": {
-"launch_odds": 47,
+"launch_odds": 49,
+"peak": 52,
+"peak_build": 1,
 "text_cap": 3,
 "text_cash": 5,
-"text_peak": 2
+"text_peak": 4
 }
 },
 "rows": [
@@ -52,7 +54,7 @@
 {
 "t": "RIGL",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Commercial (VEPPANU approved May 2026, launched Aug 13); R289 Phase 1b: launch odds not judged (model uses 50%); run-rate $289M vs peak $960M",
 "fields": [
 "pos_comm"
@@ -61,7 +63,7 @@
 {
 "t": "GERN",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $240M vs peak $450M",
 "fields": [
 "pos_comm"
@@ -97,7 +99,7 @@
 {
 "t": "TLX",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Commercial (imaging); TLX591 Phase 3: launch odds not judged (model uses 50%); run-rate $980M vs peak $2520M",
 "fields": [
 "pos_comm"
@@ -106,7 +108,7 @@
 {
 "t": "VSTM",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Commercial (LGSOC); VS-7375 Phase 1/2: launch odds not judged (model uses 50%); run-rate $100M vs peak $2500M",
 "fields": [
 "pos_comm"
@@ -142,7 +144,7 @@
 {
 "t": "PBYI",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $214M vs peak $450M",
 "fields": [
 "pos_comm"
@@ -224,7 +226,7 @@
 "t": "TARS",
 "check": "launch_odds",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $778M vs peak $4950M",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $778M vs peak $2000M",
 "fields": [
 "pos_comm"
 ]
@@ -277,7 +279,7 @@
 {
 "t": "TVTX",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $881M vs peak $1300M",
 "fields": [
 "pos_comm"
@@ -299,6 +301,24 @@
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $318M vs peak $650M",
 "fields": [
 "pos_comm"
+]
+},
+{
+"t": "TGTX",
+"check": "launch_odds",
+"severity": "low",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $960M vs peak $1400M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "TGTX",
+"check": "text_peak",
+"severity": "med",
+"detail": "pitch says '$910M peak'; live peak $1,400M",
+"fields": [
+"pitch"
 ]
 },
 {
@@ -338,6 +358,26 @@
 ]
 },
 {
+"t": "ANAB",
+"check": "text_peak",
+"severity": "med",
+"detail": "pitch says '$1.5B peak'; live peak $2,700M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "ANAB",
+"check": "peak_build",
+"severity": "low",
+"detail": "20,000 x $75,000 = $1,500M vs peak $2,700M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "INVA",
 "check": "launch_odds",
 "severity": "low",
@@ -367,7 +407,7 @@
 {
 "t": "NVAX",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $103M vs peak $450M",
 "fields": [
 "pos_comm"
@@ -394,7 +434,7 @@
 {
 "t": "GYRE",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $132M vs peak $500M",
 "fields": [
 "pos_comm"
@@ -412,7 +452,7 @@
 {
 "t": "IONS",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $192M vs peak $1800M",
 "fields": [
 "pos_comm"
@@ -421,7 +461,7 @@
 {
 "t": "ARWR",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $26M vs peak $3500M",
 "fields": [
 "pos_comm"
@@ -466,7 +506,7 @@
 {
 "t": "HRMY",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Approved: launch odds not judged (model uses 50%); run-rate $1076M vs peak $1680M",
 "fields": [
 "pos_comm"
@@ -493,8 +533,17 @@
 {
 "t": "LXRX",
 "check": "launch_odds",
-"severity": "low",
+"severity": "med",
 "detail": "Commercial + pipeline: launch odds not judged (model uses 50%); run-rate $5M vs peak $1800M",
+"fields": [
+"pos_comm"
+]
+},
+{
+"t": "EBS",
+"check": "launch_odds",
+"severity": "med",
+"detail": "Approved: launch odds not judged (model uses 50%); run-rate $440M vs peak $660M",
 "fields": [
 "pos_comm"
 ]
@@ -524,6 +573,578 @@
 "detail": "ol_sum says '$13M of cash'; live cash $9M",
 "fields": [
 "ol_sum"
+]
+},
+{
+"t": "IPHA",
+"check": "peak",
+"severity": "low",
+"detail": "833 treated = 76% of a 1K pool x $180,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "ELVN",
+"check": "peak",
+"severity": "low",
+"detail": "23K treated = 93% of a 25K pool x $150,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "JAZZ",
+"check": "peak",
+"severity": "low",
+"detail": "25K treated = 100% of a 25K pool x $200,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "EXEL",
+"check": "peak",
+"severity": "low",
+"detail": "peak $5.0B with no recorded basis",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "TNGX",
+"check": "peak",
+"severity": "low",
+"detail": "12K treated = 156% of a 8K pool x $200,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "ORIC",
+"check": "peak",
+"severity": "low",
+"detail": "8K one-time treatments a year from a 35K pool (~4 yrs to use it up)",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "CORT",
+"check": "peak",
+"severity": "low",
+"detail": "15K treated = 83% of a 18K pool x $200,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "PDSB",
+"check": "peak",
+"severity": "low",
+"detail": "10K treated = 67% of a 15K pool x $120,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "SMMT",
+"check": "peak",
+"severity": "low",
+"detail": "26K treated = 125% of a 21K pool x $160,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "NUVB",
+"check": "peak",
+"severity": "low",
+"detail": "5K treated = 131% of a 4K pool x $175,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "DRTS",
+"check": "peak",
+"severity": "low",
+"detail": "15K treated = 107% of a 14K pool x $40,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "IDYA",
+"check": "peak",
+"severity": "low",
+"detail": "2K treated = 100% of a 2K pool x $200,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "AURA",
+"check": "peak",
+"severity": "low",
+"detail": "2K treated = 71% of a 4K pool x $120,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "ERAS",
+"check": "peak",
+"severity": "low",
+"detail": "peak $3.6B with no recorded basis",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "IMNM",
+"check": "peak",
+"severity": "low",
+"detail": "net price $650,000 outside the oncology range $10,000-$450,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "INBX",
+"check": "peak",
+"severity": "med",
+"detail": "3K treated = 296% of a 900 pool x $150,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "FENC",
+"check": "peak",
+"severity": "low",
+"detail": "8K treated = 300% of a 2K pool x $20,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "PBLS",
+"check": "peak",
+"severity": "low",
+"detail": "7K treated = 147% of a 5K pool x $170,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "BBIO",
+"check": "peak",
+"severity": "low",
+"detail": "peak $6.4B with no recorded basis",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "CYTK",
+"check": "peak",
+"severity": "low",
+"detail": "peak $3.4B with no recorded basis",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "LXEO",
+"check": "peak",
+"severity": "low",
+"detail": "1K one-time treatments a year from a 5K pool (~4 yrs to use it up)",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "LGVN",
+"check": "peak",
+"severity": "low",
+"detail": "420 one-time treatments a year from a 2K pool (~5 yrs to use it up)",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "KRYS",
+"check": "peak",
+"severity": "low",
+"detail": "2K one-time treatments a year from a 3K pool (~2 yrs to use it up)",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "BLTE",
+"check": "peak",
+"severity": "low",
+"detail": "50K treated = 167% of a 30K pool x $70,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "IRD",
+"check": "peak",
+"severity": "med",
+"detail": "700 one-time treatments a year from a 1K pool (~2 yrs to use it up)",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "ROIV",
+"check": "peak",
+"severity": "low",
+"detail": "60K treated = 120% of a 50K pool x $70,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "PRME",
+"check": "peak",
+"severity": "low",
+"detail": "2K one-time treatments a year from a 9K pool (~4 yrs to use it up)",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "MESO",
+"check": "peak",
+"severity": "low",
+"detail": "3K one-time treatments a year from a 15K pool (~5 yrs to use it up)",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "INVA",
+"check": "peak",
+"severity": "low",
+"detail": "peak $500M with no net price",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "PYPD",
+"check": "peak",
+"severity": "low",
+"detail": "net price $2,000 outside the orphan range $10,000-$3,000,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "VALN",
+"check": "peak",
+"severity": "low",
+"detail": "3.0M treated = 125% of a 2.4M pool x $120",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "SIGA",
+"check": "peak",
+"severity": "low",
+"detail": "peak $200M with no net price",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "PCVX",
+"check": "peak",
+"severity": "low",
+"detail": "25.0M treated = 71% of a 35.0M pool x $250",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "BHC",
+"check": "peak",
+"severity": "low",
+"detail": "20K one-time treatments a year from a 120K pool (~6 yrs to use it up)",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "UTHR",
+"check": "peak",
+"severity": "low",
+"detail": "peak $4.2B with no recorded basis",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "SVRA",
+"check": "peak",
+"severity": "low",
+"detail": "4K treated = 64% of a 6K pool x $130,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "PTCT",
+"check": "peak",
+"severity": "low",
+"detail": "15K treated = 94% of a 16K pool x $100,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "ASND",
+"check": "peak",
+"severity": "low",
+"detail": "20K treated = 133% of a 15K pool x $150,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "BMRN",
+"check": "peak",
+"severity": "low",
+"detail": "25K treated = 62% of a 40K pool x $200,000; peak $5.0B with no recorded basis",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "IRON",
+"check": "peak",
+"severity": "low",
+"detail": "40K treated = 1600% of a 2K pool x $50,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "DNLI",
+"check": "peak",
+"severity": "med",
+"detail": "10K treated = 2000% of a 500 pool x $120,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "RARE",
+"check": "peak",
+"severity": "low",
+"detail": "15K one-time treatments a year from a 3K pool (~0 yrs to use it up)",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "MDGL",
+"check": "peak",
+"severity": "low",
+"detail": "peak $5.2B with no recorded basis",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "GALT",
+"check": "peak",
+"severity": "low",
+"detail": "peak $3.6B with no recorded basis",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "RYTM",
+"check": "peak",
+"severity": "low",
+"detail": "15K treated = 150% of a 10K pool x $180,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "EWTX",
+"check": "peak",
+"severity": "low",
+"detail": "35K treated = 292% of a 12K pool x $100,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "CAPR",
+"check": "peak",
+"severity": "low",
+"detail": "3K one-time treatments a year from a 15K pool (~5 yrs to use it up)",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "BHVN",
+"check": "peak",
+"severity": "med",
+"detail": "peak $4.2B with no recorded basis",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "AXSM",
+"check": "peak",
+"severity": "low",
+"detail": "peak $4.0B with no recorded basis",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "COYA",
+"check": "peak",
+"severity": "low",
+"detail": "5K one-time treatments a year from a 30K pool (~6 yrs to use it up)",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "HALO",
+"check": "peak",
+"severity": "low",
+"detail": "peak $2.6B with no net price",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "NBIX",
+"check": "peak",
+"severity": "low",
+"detail": "peak $4.5B with no recorded basis",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
 ]
 }
 ]
