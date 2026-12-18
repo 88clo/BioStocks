@@ -1,7 +1,7 @@
 {
 "built": "2026-12-18",
 "summary": {
-"issues": 186,
+"issues": 187,
 "waived": 56,
 "high": 0,
 "names": 133,
@@ -10,7 +10,7 @@
 "launch_odds": 24,
 "peak": 23,
 "peak_build": 37,
-"text_cash": 12,
+"text_cash": 13,
 "text_odds": 1,
 "wholeco": 10
 }
@@ -453,6 +453,15 @@
 ]
 },
 {
+"t": "PRME",
+"check": "text_cash",
+"severity": "low",
+"detail": "ol_sum says '$61M of cash'; live cash $178M",
+"fields": [
+"ol_sum"
+]
+},
+{
 "t": "MESO",
 "check": "launch_odds",
 "severity": "low",
@@ -751,7 +760,7 @@
 "t": "RTSN",
 "check": "text_cash",
 "severity": "low",
-"detail": "ol_sum says '$13M of cash'; live cash $9M",
+"detail": "ol_sum says '$13M of cash'; live cash $48M",
 "fields": [
 "ol_sum"
 ]

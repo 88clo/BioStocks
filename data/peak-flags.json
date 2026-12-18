@@ -294,7 +294,7 @@
  },
  "accepted": {
   "IMCR": {
-   "call": "LONG",
+   "call": "STRONG BUY",
    "peak": 500000000.0,
    "net_price": 300000,
    "pool": 2500,

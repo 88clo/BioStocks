@@ -121,7 +121,7 @@
     P.push({k:'robust',label:'Calls survive our error band',w:.20,s:cl(10*rb/Math.max(1,nb)),why:rb+' of '+nb+' calls hold in every case (peak ±30%, a year later, odds ±10 pts)'});
     var C=J('calibration-data')||{};if(typeof C.brier_ours==='number'&&typeof C.brier_market==='number'){var raw=cl(5+25*(C.brier_market-C.brier_ours)),n=C.n||0,sh=Math.min(1,n/30);
       P.push({k:'skill',label:'Forecast skill vs the market',w:.25,s:5+(raw-5)*sh,why:'our Brier '+C.brier_ours.toFixed(2)+' vs the price’s '+C.brier_market.toFixed(2)+' (lower is better) on '+n+' resolved events'+(n<30?'; small sample, so held near 5':'')});}
-    var AU=J('audit-data');if(AU&&AU.n){var er=AU.errors/AU.n;P.push({k:'audit',label:'Blind audit',w:.10,s:cl(10-20*er),why:AU.errors+' of '+AU.n+' sampled names had a call-changing error ('+AU.asof+')'});}
+    var AU=J('audit-data');if(AU&&AU.n){var er=AU.errors/AU.n;P.push({k:'audit',label:'Blind audit',w:.10,s:cl(10-20*er),why:AU.errors+' of '+AU.n+' sampled names had a call-changing error (round '+(AU.round||1)+', '+AU.asof+')'+(AU.partial&&AU.partial.verified_with_sources?'; a later partial re-check found '+AU.partial.errors_among_verified.length+' of '+AU.partial.verified_with_sources.length+' fully verified names wrong, not counted until a full re-audit':'')});}
     else P.push({k:'audit',label:'Blind audit',w:.10,s:null,why:'not measured yet'});
     var M=P.filter(function(x){return x.s!=null;}),W=M.reduce(function(a,x){return a+x.w;},0),score=M.reduce(function(a,x){return a+x.w*x.s;},0)/W;
     var weak=M.slice().sort(function(a,c){return a.s-c.s;})[0];
