@@ -1,5 +1,927 @@
 {
 "asof": "2026-12-18",
+"round": 2,
+"n": 30,
+"errors": 16,
+"material": 10,
+"seed": 20261219,
+"sample": [
+"NVCT",
+"ENGN",
+"XENE",
+"OCUL",
+"RNAC",
+"MNPR",
+"LRMR",
+"DNLI",
+"NBTX",
+"BBOT",
+"RGNX",
+"OVID",
+"ZURA",
+"BCRX",
+"BLSM",
+"GALT",
+"IRON",
+"BCAX",
+"INO",
+"KMDA",
+"MAZE",
+"ZLAB",
+"MSLE",
+"ASND",
+"ENTA",
+"VXRT",
+"KRYS",
+"BRVE",
+"SCTX",
+"SRRK"
+],
+"call_changing": [
+"MNPR",
+"SRRK",
+"XENE",
+"VXRT",
+"ENGN",
+"ENTA",
+"LRMR",
+"BCAX",
+"KRYS",
+"ZLAB",
+"GALT",
+"BRVE",
+"INO",
+"ASND",
+"DNLI",
+"NBTX"
+],
+"method": "Blind: 3 independent reviewers built each name from primary sources before seeing the dashboard, then compared. Stratified random sample: 15 long/short + 15 other names (seed 20261219, excluding round 1 names). Round 2 was run after the round-1 fixes and universe sweeps.",
+"details": {
+"MNPR": {
+"call_changing": [
+{
+"field": "peak_sales / prevalence",
+"ours": "$800M peak; prevalence 1,000,000",
+"correct": "~$300-400M peak; Wilson prevalence ~1/30,000 (US ~10-11k, EU ~15k diagnosed). $800M at $100k net needs ~8k pts on drug, about 1/3 of every diagnosed patient in US+EU, against cheap generic trientine, penicillamine and zinc",
+"why": "Peak is >2x a bottom-up estimate. Combined with the royalty item below, expected value drops below the $656M market cap, so upside goes from +38% to negative and the call moves from LONG to WATCH",
+"src": "https://www.niddk.nih.gov/health-information/liver-disease/wilson-disease/definition-facts"
+},
+{
+"field": "partner economics (missing)",
+"ours": "no royalty/milestone burden modeled",
+"correct": "Monopar owes Alexion tiered 10-20% royalties on net sales plus up to $94M regulatory/sales milestones, an extra single-digit EU royalty to a third party, and 35-45% of any sublicense income to Alexion",
+"why": "Cuts the value if the drug works by ~15-20%; together with the peak fix it changes the call",
+"src": "https://www.sec.gov/Archives/edgar/data/0001645469/000143774926036384/mnpr20260930_10q.htm"
+}
+],
+"material": [],
+"minor": [
+{
+"field": "cat_sched",
+"ours": "first entry labelled 3Q26",
+"correct": "NDA completion was Dec 10 2026 (4Q26)",
+"why": "date label"
+},
+{
+"field": "ta",
+"ours": "Metabolic protein",
+"correct": "Metabolic / hepatology (copper metabolism)",
+"why": "wording"
+}
+],
+"verdict": "call_changing"
+},
+"MSLE": {
+"call_changing": [],
+"material": [],
+"minor": [
+{
+"field": "peak_basis",
+"ours": "text says PoS 0.25",
+"correct": "pos field is 0.12; the text should match",
+"why": "internal inconsistency"
+}
+],
+"verdict": "ok"
+},
+"RGNX": {
+"call_changing": [],
+"material": [
+{
+"field": "cash",
+"ours": "$251.0M",
+"correct": "$290M ($251.0M at 9/30 plus the $39.0M Sarepta settlement received Oct 2026)",
+"why": "About 9% of market cap left out",
+"src": "https://www.sec.gov/Archives/edgar/data/0001590877/000119312526448559/rgnx-ex99_1.htm"
+},
+{
+"field": "pipeline / risk notes",
+"ours": "RGX-121 not mentioned",
+"correct": "RGX-121 (MPS II) got an FDA CRL on Feb 7 2026, then a clinical hold in Aug 2026 for spine MRI findings. It is not valued, so no valuation effect, but it is CBER-strictness evidence relevant to RGX-202 odds",
+"why": "context for the 0.65 odds on RGX-202",
+"src": "https://download.open.fda.gov/crl/CRL_BLA125840_20260207.pdf"
+}
+],
+"minor": [
+{
+"field": "base business",
+"ours": "none",
+"correct": "ITVISMA royalties ~$2.8M/qtr (patents to 2037); Zolgensma royalties declining after US patent expiry Jan 2026, and mostly sold to HCR (the $185.7M liability)",
+"why": "small"
+},
+{
+"field": "debt",
+"ours": "$185.7M treated as debt",
+"correct": "Non-recourse royalty monetization liability; treating it as debt is defensible but conservative",
+"why": "judgement"
+}
+],
+"verdict": "material"
+},
+"SRRK": {
+"call_changing": [
+{
+"field": "net_price / peak_sales",
+"ours": "$150K net; $1.2B peak",
+"correct": "ISEMBYLD lists at ~$76/mg (~$11.4k per 150mg vial). At 20 mg/kg every 4 weeks that is ~$19.75k per kg per year, so ~$450-500k for a 25 kg child and far more for an adult. Even at ~$350k US / $200k EU net, peak is ~$1.8-2.5B",
+"why": "Price is understated 2-3x, so peak is understated >40%. The model's -61% upside would move by >20 points",
+"src": "https://www.drugs.com/price-guide/isembyld"
+},
+{
+"field": "model odds",
+"ours": "pos input 1.0 but MODEL uses blended odds 0.5 (value if fails $5M)",
+"correct": "An approved, launched product should carry odds ~0.9-1.0 (commercial-execution haircut only)",
+"why": "Blending our 1.0 with a price-implied 1.0 gives 0.5, which looks like a formula bug. It halves the value of an approved drug: at 1.0, upside goes from -61% to about -39% before the price fix, and to about 0% to positive after it",
+"src": "ourview.py output (internal)"
+}
+],
+"material": [
+{
+"field": "call_reason",
+"ours": "'SMA add-on market is small'",
+"correct": "About 10k US + 12k EU SMN-treated patients at roughly $0.4-1M WAC is not a small market; the +1.8 HFMSE benefit is modest but was enough for approval",
+"why": "framing follows from the price error"
+}
+],
+"minor": [
+{
+"field": "cat_sched",
+"ours": "Japan JNDA submission Dec '26 'up'",
+"correct": "JNDA already submitted and accepted for priority review (Q3 release)",
+"why": "stale",
+"src": "https://s2.q4cdn.com/783488452/files/doc_news/Scholar-Rock-Reports-Third-Quarter-2026-Financial-Results-and-Recent-Business-Highlights-2026.pdf"
+}
+],
+"verdict": "call_changing"
+},
+"RNAC": {
+"call_changing": [],
+"material": [],
+"minor": [
+{
+"field": "mc vs price",
+"ours": "mc $186.8M with price $5.46",
+"correct": "30.49M sh x $5.46 = ~$166M on basic shares. Convertible Series A/B preferred also exists (Series A 98,050 sh outstanding) and should be added for a fully diluted count",
+"why": "stale mc, ~12% gap",
+"src": "https://biospace.com/press-releases/cartesian-therapeutics-reports-third-quarter-2026-financial-results-and-provides-business-update"
+},
+{
+"field": "cat_sched",
+"ours": "AURORA topline listed twice",
+"correct": "one entry",
+"why": "duplicate"
+},
+{
+"field": "cash",
+"ours": "$123.0M",
+"correct": "$124.7M including restricted cash",
+"why": "trivial"
+}
+],
+"verdict": "ok"
+},
+"XENE": {
+"call_changing": [
+{
+"field": "net_price / peak_sales",
+"ours": "$35K net; $2.94B peak for focal epilepsy",
+"correct": "The best recent branded ASM comparator, Xcopri (cenobamate), is ~$40/200mg tablet, about $14.5k/yr WAC and ~$11-12k net. At ~$15k net and the same 84k patients, epilepsy peak is ~$1.3B, or ~$1.5-2.0B with EU and share upside",
+"why": "Peak is >40% high on a clear price basis. Fixing it cuts the epilepsy value ~45-55%, turning +18% upside negative (LONG to WATCH) even with the MDD program kept",
+"src": "https://www.drugpatentwatch.com/p/drug-price/drugname/XCOPRI"
+}
+],
+"material": [],
+"minor": [
+{
+"field": "call_reason",
+"ours": "MDD success framed without the tolerability caveat",
+"correct": "X-NOVA2 had 19.8% discontinuations for AEs vs 1.7% on placebo, and the MDD/BPD enrollment pause is not yet lifted",
+"why": "context for MDD 0.5 odds",
+"src": "https://www.fiercebiotech.com/biotech/xenons-phase-3-win-depression-drug-soothes-analysts-safety-concerns"
+},
+{
+"field": "cat_sched",
+"ours": "duplicated filing-acceptance entries",
+"correct": "one entry",
+"why": "clutter"
+}
+],
+"verdict": "call_changing"
+},
+"SCTX": {
+"call_changing": [],
+"material": [],
+"minor": [
+{
+"field": "call_reason / peak_basis",
+"ours": "'Preclinical'",
+"correct": "STX-1150 Phase 1 first-in-human started mid-2026; SAD data 1H27",
+"why": "stale wording (stage field is already Phase 1)",
+"src": "https://biospace.com/press-releases/scribe-therapeutics-reports-third-quarter-2026-financial-results-and-recent-corporate-highlights"
+},
+{
+"field": "cat_sched",
+"ours": "'2027 STX-1150 IND / first-in-human'",
+"correct": "already in clinic; remove",
+"why": "stale"
+},
+{
+"field": "peak_basis",
+"ours": "'one-time editing'",
+"correct": "epigenetic silencing (no DSB edit), as the moa field already says",
+"why": "wording"
+}
+],
+"verdict": "ok"
+},
+"VXRT": {
+"call_changing": [
+{
+"field": "lead asset / partner economics",
+"ours": "Lead = Phase 1 oral norovirus vaccine (pos 0.05, $250M peak); COVID program valued at $0 (pipeline $0M)",
+"correct": "The value driver is the oral COVID vaccine licensed to Dynavax: $25M upfront + $5M equity already paid; $50M opt-in after the Ph2b (~5,400 pts, BARDA-funded, topline mid-2027); up to $195M regulatory + $425M sales milestones; low-to-mid-teens royalties; Dynavax books sales. A ~15% chance at opt-in plus milestones and royalties is worth roughly $40-70M risk-adjusted",
+"why": "Against an ~$83M market cap, adding the COVID program moves -39% upside by +50-80 points. Runway into Q2 2027 means dilution first, but the program cannot be zero",
+"src": "https://www.biospace.com/press-releases/dynavax-enters-exclusive-license-agreement-for-vaxarts-novel-oral-covid-19-vaccine-program"
+}
+],
+"material": [
+{
+"field": "stage",
+"ours": "Phase 1",
+"correct": "Phase 2b (COVID, the most advanced program)",
+"why": "follows from the lead mis-spec",
+"src": "https://biospace.com/press-releases/vaxart-provides-business-update-and-reports-third-quarter-2026-financial-results"
+}
+],
+"minor": [
+{
+"field": "debt",
+"ours": "$4.7M",
+"correct": "$5.3M liability from the sale of future royalties (not debt)",
+"why": "trivial"
+}
+],
+"verdict": "call_changing"
+},
+"IRON": {
+"call_changing": [],
+"material": [
+{
+"field": "cash",
+"ours": "$682.8M",
+"correct": "~$1,169M ($682.8M at 9/30 plus ~$485.9M net from the Oct 2026 offering). The market cap ($82.03 x ~45.5M shares) already includes the offering shares, so the offering cash must be included too",
+"why": "Understates net cash by ~13% of market cap, about +13 points of upside. Likely still WATCH because price-implied odds are ~0.96",
+"src": "https://biospace.com/press-releases/disc-medicine-reports-third-quarter-2026-financial-results-and-provides-business-update"
+},
+{
+"field": "peak / pos structure",
+"ours": "$2.0B peak blending bitopertin EPP with DISC-0974 anemia at a single pos 0.75; prevalence 1,000,000; net $50K",
+"correct": "Bitopertin EPP alone ~$0.7-0.9B peak (~6-8k US diagnosed EPP x ~45% x ~$220k, plus EU) at ~0.85 after APOLLO succeeded on both co-primaries. DISC-0974 (MF anemia, end-of-Ph2) should be a separate program at ~0.3-0.4",
+"why": "Wrongly mixes a post-Ph3 asset with a Ph2 asset; the net effect on value is partly offsetting",
+"src": "https://biospace.com/press-releases/disc-medicine-reports-third-quarter-2026-financial-results-and-provides-business-update"
+},
+{
+"field": "modality",
+"ours": "Antibody & protein",
+"correct": "Small molecule (bitopertin, oral GlyT1 inhibitor) for the lead",
+"why": "wrong modality for the lead; may drive the cost/DCF template"
+}
+],
+"minor": [
+{
+"field": "cat_sched",
+"ours": "APOLLO topline 'up, no update'",
+"correct": "Reported positive (PPIX -41.4%, +12.2h light time); presented at ASH Dec 2026",
+"why": "stale"
+},
+{
+"field": "ta",
+"ours": "Metabolic protein",
+"correct": "Hematology (porphyria)",
+"why": "label"
+}
+],
+"verdict": "material"
+},
+"ENGN": {
+"call_changing": [
+{
+"field": "pos",
+"ours": "0.30",
+"correct": "~0.55-0.65. Direct precedent: Adstiladrin was approved in the same indication on a single-arm 51% CR with 46% of responders durable at 12 months (~24% landmark). Detalimogene shows 56% CR, 24% 12-month landmark CR and 43% DOR>=12mo, essentially the same bar",
+"why": "Odds are >20 points low with concrete regulatory precedent, which raises upside by >20 points",
+"src": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-first-adenoviral-vector-based-gene-therapy-high-risk-bacillus-calmette-guerin"
+}
+],
+"material": [
+{
+"field": "peak_sales / net_price",
+"ours": "$120M; $140K net",
+"correct": "~$200-250M is defensible (comparators: Adstiladrin ~$60k/dose quarterly; Anktiva >$400k first year). Weak durability vs TAR-200 and cretostimogene limits share, so this is partly a judgement call",
+"why": "value if works is low, but the direction is the same as the call",
+"src": "https://www.onclive.com/view/detalimogene-responses-improve-with-longer-follow-up-in-bcg-unresponsive-nmibc-ahead-of-bla-submission"
+},
+{
+"field": "moa",
+"ours": "IL-12 + PD-L1 trap",
+"correct": "Non-viral plasmid encoding IL-12 plus a RIG-I agonist (dual immunomodulator); no PD-L1 trap",
+"why": "factual mechanism error",
+"src": "https://www.onclive.com/view/detalimogene-responses-improve-with-longer-follow-up-in-bcg-unresponsive-nmibc-ahead-of-bla-submission"
+}
+],
+"minor": [
+{
+"field": "stage",
+"ours": "Phase 2",
+"correct": "Pivotal complete / pre-BLA (rolling BLA starting YE2026, completing 1H27)",
+"why": "label"
+},
+{
+"field": "call_reason",
+"ours": "'Agree.'",
+"correct": "Needs a real rationale (e.g. trades below net cash; Adstiladrin-like profile)",
+"why": "placeholder"
+}
+],
+"verdict": "call_changing"
+},
+"ENTA": {
+"call_changing": [
+{
+"field": "debt / base business (HCV royalty)",
+"ours": "debt $121M subtracted; pipeline $0, if-fails $0 (no royalty asset)",
+"correct": "The $121M is the OMERS royalty-sale liability, which is non-recourse and repaid only from 54.5% of the Mavyret royalties (capped at 1.42x $200M, ending by 6/30/2032). Either add the royalty asset (FY26 royalties $63M; 45.5% retained now and 100% after the cap or 2032, PV about $150-200M gross) or drop the liability too. Subtracting the liability without the asset understates equity by about $120M+, roughly 45 points on a $266-271M market cap.",
+"why": "Missing base business; the netting is inconsistent",
+"src": "https://enanta.gcs-web.com/news-releases/news-release-details/enanta-pharmaceuticals-reports-financial-results-its-fiscal-48"
+}
+],
+"material": [
+{
+"field": "modality",
+"ours": "Antibody & protein",
+"correct": "Small molecule (oral N-protein inhibitor)",
+"why": "Zelicapavir is an oral small molecule. A wrong modality can distort cost and benchmark assumptions.",
+"src": "https://enanta.gcs-web.com/news-releases/news-release-details/enanta-pharmaceuticals-reports-financial-results-its-fiscal-48"
+}
+],
+"minor": [
+{
+"field": "cat_sched",
+"ours": "Registrational trial 4Q26 'up, no update'",
+"correct": "Done: RESOLVE Ph2b/3 began dosing in Oct 2026",
+"src": "https://www.panabee.com/news/enanta-pharmaceuticals-earnings-q4-2026"
+},
+{
+"field": "cat_sched",
+"ours": "No EDP-978 entry",
+"correct": "EDP-978 (KIT) Ph1 data slipped from 4Q26 to 1Q27",
+"src": "https://www.panabee.com/news/enanta-pharmaceuticals-earnings-q4-2026"
+},
+{
+"field": "context",
+"ours": "-",
+"correct": "UPC held the EP '265 patent invalid vs Pfizer; the litigation optionality is gone (not valued anyway)",
+"src": "https://www.panabee.com/news/enanta-pharmaceuticals-earnings-q4-2026"
+}
+],
+"verdict": "call_changing"
+},
+"LRMR": {
+"call_changing": [
+{
+"field": "pos",
+"ours": "0.749 used (blended; implies own estimate of about 0.9)",
+"correct": "About 0.45-0.55",
+"why": "The BLA has not yet been accepted. It seeks accelerated approval on a surrogate (tissue frataxin) never used before for approval. Efficacy is uncontrolled (mFARS 2.6 points vs natural history, n=13). 10 of 43 participants discontinued for anaphylaxis, plus 3 for urticaria. Runway only reaches late Q2 2027, before the expected approval. Those concrete risks argue against odds near a typical filed-BLA base rate; at about 0.5 the expected upside falls from +68% to roughly flat (Watch).",
+"src": "https://www.globenewswire.com/news-release/2026/08/04/3338131/0/en/Larimar-Therapeutics-Reports-Second-Quarter-2026-Financial-and-Business-Update.html"
+}
+],
+"material": [],
+"minor": [
+{
+"field": "peak_sales",
+"ours": "$437.5M (12% share)",
+"correct": "Judgement call. Nomlabofusp would add to Skyclarys rather than replace it, so 15-25% share ($550-800M) is defensible, but anaphylaxis may limit uptake. Not flagged as an error.",
+"src": "https://biospace.com/press-releases/larimar-therapeutics-reports-third-quarter-2026-financial-and-business-update"
+}
+],
+"verdict": "call_changing"
+},
+"BCAX": {
+"call_changing": [
+{
+"field": "pos",
+"ours": "0.20",
+"correct": "About 0.40",
+"why": "FORTIFI-HN01 is a randomized Ph2/3 with an interim built for accelerated approval. The Ph1b showed consistent cORR of 48-54% and median OS of 21.3 months against pembrolizumab alone (19% ORR, about 12-month OS, KEYNOTE-048). Merus's petosemtamab plus pembrolizumab (an EGFR bispecific plus PD-1) gives class validation in 1L HNSCC. 0.20 sits below the price-implied 0.28 and below the oncology Ph3 base rate (about 35-40%). At 0.40 the expected upside moves from -8% to about +40%.",
+"src": "https://biospace.com/press-releases/bicara-therapeutics-reports-third-quarter-2026-financial-results-and-provides-business-update"
+}
+],
+"material": [
+{
+"field": "ta",
+"ours": "Cancer lung",
+"correct": "Head & neck cancer (HNSCC)",
+"why": "Wrong therapeutic area; affects comparable sets",
+"src": "https://biospace.com/press-releases/bicara-therapeutics-reports-third-quarter-2026-financial-results-and-provides-business-update"
+},
+{
+"field": "peak_sales",
+"ours": "$800M (about 4.4K patients)",
+"correct": "About $1.2-1.5B: US+EU 1L R/M HPV-negative HNSCC is about 30-35K patients a year, the label would be a pembrolizumab combination, and treatment duration is over 8 months",
+"why": "Judgement, with a moderate gap",
+"src": "https://biospace.com/press-releases/bicara-therapeutics-reports-third-quarter-2026-financial-results-and-provides-business-update"
+}
+],
+"minor": [
+{
+"field": "cat_sched",
+"ours": "No mCRC entry",
+"correct": "Add the Jan 2027 Ph1b 3L+ mCRC expansion data",
+"src": "https://biospace.com/press-releases/bicara-therapeutics-reports-third-quarter-2026-financial-results-and-provides-business-update"
+}
+],
+"verdict": "call_changing"
+},
+"KRYS": {
+"call_changing": [
+{
+"field": "valuation inputs (pos_comm 0.55 'launch odds', 4.0x sales, pipeline)",
+"ours": "pos_comm 0.55 on peak $1.26B; value if works $2.88B, if fails $2.04B; expected -61% vs $10.0B market cap; pipeline only ophthalmic B-VEC + KB707",
+"correct": "VYJUVEK is already launched: Q3 revenue $127.3M (+30% y/y), 9-month revenue $362.9M, 94% gross margin, total opex about $160M a year, so the business is solidly profitable. 'Launch odds' should be about 0.9 on a peak of about $0.9-1.1B (US + EU/Japan launches), or the peak should be kept at $1.26B with odds of 0.8+. The 4x sales multiple for a profitable grower at about 30% is well below commercial rare-disease peers. The valued pipeline also omits KB407 (CF, registrational 2027), KB801 (NK, EMERALD-1), KB111 (positive interim Dec 16, registrational 2H27), KB803 (IOLITE topline about Mar 2027) and KB408. Fixing this plausibly moves the expected upside by more than 20 points; the Watch call may still hold.",
+"why": "Base-business valuation is mis-specified for a commercial product; pipeline is missing",
+"src": "https://biospace.com/press-releases/krystal-biotech-announces-third-quarter-2026-financial-and-operating-results"
+}
+],
+"material": [],
+"minor": [
+{
+"field": "cat_sched",
+"ours": "KB803 IOLITE topline 4Q26 'up'; KB801 enrollment completion 4Q26",
+"correct": "KB803: last patient visit Feb 2027, topline shortly after. KB801: enrollment slower than planned, topline 2027.",
+"src": "https://biospace.com/press-releases/krystal-biotech-announces-third-quarter-2026-financial-and-operating-results"
+}
+],
+"verdict": "call_changing"
+},
+"BCRX": {
+"call_changing": [],
+"material": [
+{
+"field": "modality",
+"ours": "Antibody & protein",
+"correct": "Small molecule (ORLADEYO, the valued lead, is an oral kallikrein inhibitor); navenibart is the antibody",
+"why": "Wrong modality for the lead",
+"src": "https://biospace.com/press-releases/biocryst-reports-third-quarter-2026-financial-results"
+}
+],
+"minor": [
+{
+"field": "prevalence/net_price vs peak_basis",
+"ours": "prevalence 7,000 × $450K, while peak_basis text says 10,000 × $100K",
+"correct": "Inputs are internally inconsistent; the $990M peak is reasonable (US-only after the EU sale to Neopharmed)",
+"src": "https://biospace.com/press-releases/biocryst-reports-third-quarter-2026-financial-results"
+},
+{
+"field": "cat_sched",
+"ours": "'Pipeline (avoralstat) progress 2027'",
+"correct": "The near-term pipeline item is BCX17725 (KLK5, Netherton) initial data by YE2026; STAR-0310 is discontinued",
+"src": "https://biospace.com/press-releases/biocryst-reports-third-quarter-2026-financial-results"
+},
+{
+"field": "cash",
+"ours": "$375.0M",
+"correct": "$376.4M",
+"src": "https://biospace.com/press-releases/biocryst-reports-third-quarter-2026-financial-results"
+}
+],
+"verdict": "material"
+},
+"NVCT": {
+"call_changing": [],
+"material": [
+{
+"field": "partner economics",
+"ours": "Value if works $2.9B on a $1B peak; no explicit Haisco royalty or milestone deduction visible",
+"correct": "Nuvectis owes Haisco tiered royalties on ex-China net sales plus up to $1.421B in development, regulatory and commercial milestones (and $40M upfront/near-term). If the model treats peak as wholly owned, the value is overstated (a high-single-digit to teens royalty is typical). Confirm that the DCF deducts these.",
+"why": "Partner economics may be missing",
+"src": "https://www.biospace.com/press-releases/nuvectis-announces-strategic-portfolio-expansion-via-license-agreement-for-ex-china-rights-with-haisco-pharmaceutical-group-for-two-potentially-best-in-class-clinical-stage-compounds"
+}
+],
+"minor": [
+{
+"field": "cat_sched",
+"ours": "NXP900/osimertinib Ph1b update 4Q26",
+"correct": "The company now guides the NSCLC combination update to 1H 2027",
+"src": "https://biospace.com/press-releases/nuvectis-pharma-reports-third-quarter-2026-financial-results-and-business-highlights"
+},
+{
+"field": "cat_sched",
+"ours": "'NXP100 Ph3 data 2027'",
+"correct": "No ex-China NXP100 Ph3 is underway (US IND targeted YE2026); remove the entry or relabel it as the China IgAN Ph3 run by Haisco",
+"src": "https://biospace.com/press-releases/nuvectis-pharma-reports-third-quarter-2026-financial-results-and-business-highlights"
+},
+{
+"field": "peak_sales scope",
+"ours": "PNH only",
+"correct": "Excludes IgAN and lupus nephritis (Haisco Ph2 IgAN UPCR -57.7%), conservatively",
+"src": "https://www.biospace.com/press-releases/nuvectis-announces-strategic-portfolio-expansion-via-license-agreement-for-ex-china-rights-with-haisco-pharmaceutical-group-for-two-potentially-best-in-class-clinical-stage-compounds"
+}
+],
+"verdict": "material"
+},
+"ZLAB": {
+"call_changing": [
+{
+"field": "base business (China commercial)",
+"ours": "Value if fails $0M; pipeline $0M; peak_basis lumps the China portfolio into a '$1.8B-equivalent' zoci peak",
+"correct": "Value the China commercial business separately. It earns about $430M a year in product revenue (Q3 $107.6M; VYVGART, NUZYRA, ZEJULA, OPTUNE, KarXT launched Jun 2026; VYVGART myositis Ph3 positive) and is still loss-making but guided back to growth in 2027. Use zoci alone for peak (global SCLC/epNEC, about $1.5-2.5B). The business is not worth $0 if zoci fails: even 1-1.5x sales is about $0.4-0.65B.",
+"why": "Missing base business; zoci and the portfolio are conflated",
+"src": "https://biospace.com/press-releases/zai-lab-announces-third-quarter-2026-financial-results-and-recent-corporate-updates"
+}
+],
+"material": [
+{
+"field": "cash / shares",
+"ours": "cash $559.7M; market cap $2.816B (about 112.4M ADS)",
+"correct": "$659.7M cash, restricted cash and short-term investments at 9/30/26, plus $241.2M net from the Oct 27 2026 PIPE (11.34M ADS at $22.04), about $901M pro forma. ADS count is about 123.8M, so market cap is about $3.1B at $25.04. The PIPE cash and shares partly offset each other, but the $100M cash error stands.",
+"why": "Cash understated by 15% at 9/30 and 38% pro forma",
+"src": "https://biospace.com/press-releases/zai-lab-announces-third-quarter-2026-financial-results-and-recent-corporate-updates"
+}
+],
+"minor": [
+{
+"field": "cat_sched",
+"ours": "Zoci SCLC dose-expansion data 2H26 'no update'",
+"correct": "Done: ESMO 2026 1L ES-SCLC data showed ORR 81.8% and 6-month PFS 81.9% (n=33)",
+"src": "https://biospace.com/press-releases/zai-lab-announces-third-quarter-2026-financial-results-and-recent-corporate-updates"
+}
+],
+"verdict": "call_changing"
+},
+"KMDA": {
+"call_changing": [],
+"material": [
+{
+"field": "modality",
+"ours": "Small molecule",
+"correct": "Plasma-derived proteins/immunoglobulins (Antibody & protein)",
+"why": "Wrong modality",
+"src": "https://finviz.com/news/418894/kamada-reports-record-high-first-nine-months-2026-financial-results-increases-2026-annual-guidance-and-projects-double-digit-growth-in-revenues-and-profitability-in-2027"
+}
+],
+"minor": [
+{
+"field": "moa",
+"ours": "IV plasma-derived AAT augmentation, elastase inhibitor",
+"correct": "Diversified hyperimmune and plasma portfolio (KEDRAB, CYTOGAM, VARIZIG, WINRHO, HEPAGAM B, GLASSIA). The inhaled AAT Ph3 was discontinued for futility on Dec 8 2025; the dashboard correctly does not value it.",
+"src": "https://finviz.com/news/248094/kamada-announces-discontinuation-of-its-phase-3-inhaled-aat-clinical-trial-reiterates-2025-full-year-guidance-and-projects-double-digit-growth-in-revenues-and-profitability-in-2026"
+},
+{
+"field": "debt",
+"ours": "0",
+"correct": "No financial debt. Lease liabilities are about $11.7M and contingent consideration about $21.9M.",
+"src": "https://finviz.com/news/418894/kamada-reports-record-high-first-nine-months-2026-financial-results-increases-2026-annual-guidance-and-projects-double-digit-growth-in-revenues-and-profitability-in-2027"
+}
+],
+"verdict": "material"
+},
+"MAZE": {
+"call_changing": [],
+"material": [
+{
+"field": "prevalence / net_price",
+"ours": "1,000,000 × $120K (peak $1.5B)",
+"correct": "Vertex cites about 250K people with AMKD in the US and Europe. A $120K net price is high for a CKD population this size. The $1.5B peak is defensible only as the top of the range; about $1B fits a second-to-market entrant behind inaxaplin.",
+"why": "Inputs are inflated even though the judged peak is near defensible",
+"src": "https://biospace.com/press-releases/maze-therapeutics-reports-third-quarter-2026-financial-results-and-recent-highlights"
+},
+{
+"field": "pipeline",
+"ours": "$0",
+"correct": "MZE782 (SLC6A19) is in the Ph2 CIPheR PKU trial (topline 2027) with a CKD Ph2 starting 1H27, and Shionogi pays milestones/royalties on MZE001 ($20M milestone in Q1 2026). Worth about $150-300M risk-adjusted.",
+"why": "Missing pipeline value, worth about 10 points",
+"src": "https://biospace.com/press-releases/maze-therapeutics-reports-third-quarter-2026-financial-results-and-recent-highlights"
+}
+],
+"minor": [
+{
+"field": "debt",
+"ours": "$39.1M",
+"correct": "The Q3 release discloses no term loan; this is likely a lease liability. Verify.",
+"src": "https://biospace.com/press-releases/maze-therapeutics-reports-third-quarter-2026-financial-results-and-recent-highlights"
+}
+],
+"verdict": "material"
+},
+"GALT": {
+"call_changing": [
+{
+"field": "peak_sales / net_price",
+"ours": "$3.6B (245K × $60K, about 25% share)",
+"correct": "About $0.75-1.0B. Belapectin is a biweekly IV infusion in compensated MASH cirrhosis, competing with oral Rezdiffra (about $47K WAC, lower net) and semaglutide. 10-15% share at about $30-40K net is a more realistic case. The current figure is more than 3x too high, which inflates value-if-works to $4.8B. With the fix, the expected upside falls from -45% to about -70%, which could move Watch to Short given cash through June 2027 only.",
+"why": "Peak off by more than 40% with a clear basis",
+"src": "https://finviz.com/news/423105/galectin-therapeutics-reports-september-30-2026-financial-results-and-provides-business-update"
+}
+],
+"material": [
+{
+"field": "debt",
+"ours": "$38.85M",
+"correct": "Chairman Uihlein converted about $105.8M (5 of 6 facilities) into 34.4M shares on Jul 31 2026; the sixth ($10M) is undrawn. Total liabilities are $46.4M. Check whether the $38.85M is real interest-bearing debt; it may be other liabilities.",
+"why": "Possible stale debt after the conversion",
+"src": "https://finviz.com/news/423105/galectin-therapeutics-reports-september-30-2026-financial-results-and-provides-business-update"
+}
+],
+"minor": [
+{
+"field": "modality",
+"ours": "Small molecule",
+"correct": "Complex carbohydrate polymer given by IV infusion (not an oral small molecule)",
+"src": "https://finviz.com/news/423105/galectin-therapeutics-reports-september-30-2026-financial-results-and-provides-business-update"
+},
+{
+"field": "cat_sched",
+"ours": "Dec 3 2026 stockholder meeting 'late'",
+"correct": "No dated Ph3 start; the only binding constraint is funding or a partner (runway to June 2027)",
+"src": "https://finviz.com/news/423105/galectin-therapeutics-reports-september-30-2026-financial-results-and-provides-business-update"
+}
+],
+"verdict": "call_changing"
+},
+"BRVE": {
+"call_changing": [
+{
+"field": "pos",
+"ours": 0.25,
+"correct": "~0.50-0.55",
+"why": "Asset is in Phase 3 (LIONHEART-HCM enrolling; Hengrui China P3 fully enrolled, topline 1H27) in a mechanism with two FDA approvals (mavacamten, aficamten); 52-wk OLE shows class-typical pVO2 +2.7/KCCQ +17.3 with no serious AEs. 0.25 is a Phase-2-style haircut (call_reason itself still says 'Ph2'). At ~0.5 the expected upside moves ~+20 pts (call likely stays WATCH/negative given $3.2B cap vs $700M peak, but the gap narrows materially).",
+"src": "https://biospace.com/press-releases/braveheart-bio-reports-third-quarter-2026-financial-results-and-provides-business-update"
+}
+],
+"material": [
+{
+"field": "call_reason",
+"ours": "4th-to-class ... Ph2, differentiation unproven",
+"correct": "3rd cardiac myosin inhibitor; Phase 3 (LIONHEART-HCM vs metoprolol enrolling; China P3 readout 1H27)",
+"why": "stage stale/inconsistent with stage field",
+"src": "https://biospace.com/press-releases/braveheart-bio-reports-third-quarter-2026-financial-results-and-provides-business-update"
+},
+{
+"field": "val_note",
+"ours": "Peak cut $3.0B->$1.0B",
+"correct": "peak field is $700M; note should match",
+"why": "internal inconsistency",
+"src": "internal"
+},
+{
+"field": "cat_sched",
+"ours": "2027 BHB-1893 HCM Ph2 data",
+"correct": "nHCM 52-wk OLE data 1H27; NOBLEHEART nHCM P3 start 1H27; TRUEHEART Ph2b start 1H27",
+"why": "generic/stale entry",
+"src": "https://biospace.com/press-releases/braveheart-bio-reports-third-quarter-2026-financial-results-and-provides-business-update"
+}
+],
+"minor": [
+"partner economics (Hengrui tiered royalties + up to ~$1B milestones, $65M upfront) not shown"
+],
+"verdict": "call_changing"
+},
+"OCUL": {
+"call_changing": [],
+"material": [
+{
+"field": "call_reason",
+"ours": "74.1% vs 65.9% (p=0.0006)",
+"correct": "74.1% vs 55.8% at Week 36 (p=0.0006); Week 52 65.9% vs 44.2%",
+"why": "65.9% is AXPAXLI's week-52 rate, not the aflibercept comparator; misstates (understates) effect size",
+"src": "https://www.biospace.com/press-releases/ocular-therapeutix-reports-positive-results-from-landmark-sol-1-phase-3-superiority-trial-in-wet-amd"
+},
+{
+"field": "cat_sched SOL-R",
+"ours": "2027 SOL-R confirmatory Ph3",
+"correct": "SOL-R topline Q1 2028 (primary moved to wk40; guidance moved from Q1 2027)",
+"why": "stale catalyst date",
+"src": "https://finviz.com/news/419255/ocular-therapeutix-misses-as-spending-climbs-but-the-axpaxli-nda-filing-and-a-redrawn-sol-r-timeline-define-the-quarter"
+}
+],
+"minor": [
+"pos 0.75 is at the high end: FDA may not accept a single pivotal trial (company's own risk language) and SOL-R is now 2028; ~0.6-0.65 would be my number but this is judgment",
+"THESIS th_cat still says 'NDA submission (Q4 2026)'; rolling NDA initiated Dec 8 2026 with Fast Track, completion 2027"
+],
+"verdict": "material"
+},
+"INO": {
+"call_changing": [
+{
+"field": "cash",
+"ours": 48400000,
+"correct": "~139,800,000 (48.4M at 9/30 + ~$80.5M net Nov 2026 offering + ~$10.9M warrant exercises)",
+"why": "Cash is the pre-offering 9/30 figure while mc ($314M at $1.45 = ~216M shares) already includes the ~71M new shares/pre-funded warrants from the Nov 5 offering ($1.05). Mismatch understates value by ~$91M on a $314M cap (~+29 pts upside).",
+"src": "https://biospace.com/press-releases/inovio-reports-third-quarter-2026-financial-results-and-recent-business-highlights ; https://biospace.com/press-releases/inovio-announces-pricing-of-approximately-75-million-public-offering"
+}
+],
+"material": [
+{
+"field": "value if fails / other assets",
+"ours": "$2M",
+"correct": "consider ~$80.4M court judgment vs VGXI/GeneOne (collectability uncertain, partial credit)",
+"why": "non-lead asset omitted",
+"src": "https://stockanalysis.com/stocks/ino/"
+},
+{
+"field": "net_price",
+"ours": 80000,
+"correct": "likely materially higher per treatment course (competitor PAPZIMEOS priced in the hundreds of $K per course); peak of ~$200M is nonetheless reasonable for a 2nd entrant",
+"why": "patient x price split looks off even though peak is defensible",
+"src": "https://www.fda.gov/media/196199/download"
+}
+],
+"minor": [
+"cat_sched first item t='Oct 2026' but describes Dec 2026 shipping",
+"modality 'Vaccine & microbiome'/ta 'Infectious viral' — it is a DNA plasmid immunotherapy for HPV-driven RRP; acceptable"
+],
+"verdict": "call_changing"
+},
+"OVID": {
+"call_changing": [],
+"material": [
+{
+"field": "net_price vs peak_basis",
+"ours": "net_price 80000; peak_basis says ~25K pts x ~$40K net",
+"correct": "pick one (~$40K net consistent with $1.0B peak)",
+"why": "internal inconsistency that could distort any patient-implied calc",
+"src": "internal"
+},
+{
+"field": "other assets",
+"ours": "none",
+"correct": "soticlestat assigned to Perceptive NewCo: up to $294.5M milestones (part to Ligand) + low-mid single-digit royalties",
+"why": "small optionality omitted (soticlestat failed Ph3, so low value)",
+"src": "https://finviz.com/news/419858/ovid-therapeutics-reports-business-updates-and-third-quarter-2026-financial-results"
+}
+],
+"minor": [
+"cat_sched 'OV329 Ph2 DBPC initiation 2H26' still 'up' — Ph2 is already enrolling (Q3 PR), should be done",
+"OV4071 Ph1 SAD/MAD + ketamine challenge readouts Q1 2027 missing from catalysts"
+],
+"verdict": "material"
+},
+"BBOT": {
+"call_changing": [],
+"material": [],
+"minor": [
+"pos 0.07 is low for BBO-8520 given 63% ORR (26/41) mono in 2L+ G12Ci-naive NSCLC, competitive vs approved G12C inhibitors; ~0.10-0.15 would be my number but within judgment and call (Long, below cash) unaffected",
+"cash is 9/30 ($315M); ~$35M/q burn implies ~$280M at YE — not call-changing given $127M cap"
+],
+"verdict": "ok"
+},
+"ASND": {
+"call_changing": [
+{
+"field": "peak_sales",
+"ours": "$3.0B for Yorvipath+navepegritide+Skytrofa combined",
+"correct": "~$5.5-6.5B company peak (Yorvipath alone ~$3B+; TransCon CNP/Yuviwel ~$1B+; Skytrofa ~$0.4-0.5B)",
+"why": "Q3 2026 product revenue already EUR366M (+89% Y/Y; ~$1.7B annualized) with Yorvipath EUR291M (+103% Y/Y, ~$1.35B annualized and still steep), Yuviwel first quarter EUR16M with US launch underway and EU approval imminent. A $3B combined peak implies <2x from a run-rate growing ~90% Y/Y; with ~$6B peak at the same 3.5x multiple value roughly doubles, flipping -62% to around flat/positive.",
+"src": "https://biospace.com/press-releases/ascendis-pharma-reports-third-quarter-2026-financial-results"
+}
+],
+"material": [
+{
+"field": "pos_comm",
+"ours": 0.75,
+"correct": "~0.95",
+"why": "products are approved and at ~$1.7B run-rate; 25% failure haircut is not meaningful here (low leverage on value since 'if fails' is ~equal, but conceptually wrong)",
+"src": "https://biospace.com/press-releases/ascendis-pharma-reports-third-quarter-2026-financial-results"
+},
+{
+"field": "val_note",
+"ours": "No other program large enough to add",
+"correct": "Novo Nordisk TransCon collaboration (metabolic) and infant CNP/hypochondroplasia expansions are separate value",
+"why": "omitted pipeline/partner value",
+"src": "https://biospace.com/press-releases/ascendis-pharma-reports-third-quarter-2026-financial-results"
+}
+],
+"minor": [
+"duplicate EC/EMA CNP catalyst entries"
+],
+"verdict": "call_changing"
+},
+"BLSM": {
+"call_changing": [],
+"material": [
+{
+"field": "peak_sales",
+"ours": 1440000000,
+"correct": "~$0.5-0.8B for the C797S post-osimertinib label being pursued (SOLARA-2 single-arm in C797S); $1.4B needs TKI-naive/atypical expansion not yet supported",
+"why": "8K treated x $180K assumes ~100% share of a broad subset; C797S is ~10-15% of post-osimertinib progressors",
+"src": "https://finviz.com/news/422055/blossomhill-therapeutics-reports-third-quarter-2026-financial-results-and-recent-business-highlights"
+},
+{
+"field": "call_reason",
+"ours": "No edge I can defend with data; downgrade.",
+"correct": "text contradicts model call LONG (+57%); needs a real thesis",
+"why": "inconsistent narrative",
+"src": "internal"
+}
+],
+"minor": [
+"4Q26 'end-of-Ph1 FDA meeting' still 'up' — FDA already aligned on 50 mg BID and pivotal SOLARA-2 (Q3 PR); mark done",
+"peak_basis says 'PoS 0.25' while pos field 0.30"
+],
+"verdict": "material"
+},
+"DNLI": {
+"call_changing": [
+{
+"field": "pipeline value / pos_comm",
+"ours": "pipeline $0M despite programs entry (zafinofusp peak $400M, pos 0.65); pos_comm 0.70 on Avlayah",
+"correct": "value zafinofusp alfa (met pivotal primary Dec 7-9 2026; accelerated BLA 2027) ~ $0.5-0.8B risk-adjusted; Avlayah commercial odds ~0.9 (Q3 $17.8M beat; Q4 guide $30-32M, ~3x Q/Q)",
+"why": "Model prints pipeline $0M so the listed DNL126 program appears unvalued; plus a 30% commercial-failure haircut on a launch tracking ~$120M+ annualized within 9 months. Together these add roughly $0.8-1.1B (~20-25 pts) to a STRONG SHORT at -55%, plausibly moving it to SHORT/WATCH.",
+"src": "https://www.sec.gov/Archives/edgar/data/0001714899/000171489926000107/ex991pressreleaseq32026.htm ; https://www.neurologylive.com/view/zafinofusp-alfa-meets-primary-biomarker-end-point-phase-1-2-study-sanfilippo-syndrome-type-a"
+}
+],
+"material": [
+{
+"field": "debt / partner economics",
+"ours": "debt 0",
+"correct": "$209.7M revenue participation right liability (synthetic royalty on Avlayah sales) should reduce Avlayah economics or be treated as debt-like",
+"why": "omitted financing obligation (~5% of cap)",
+"src": "https://www.sec.gov/Archives/edgar/data/0001714899/000171489926000107/ex991pressreleaseq32026.htm"
+}
+],
+"minor": [
+"DNL126 'pivotal Ph1/2 topline 2026-12' should be marked done",
+"drug field lists BIIB122; Denali's own Q3 PR names DNL151 BEACON Ph2a (1H27) as the LRRK2 readout"
+],
+"verdict": "call_changing"
+},
+"NBTX": {
+"call_changing": [
+{
+"field": "value if works (partner economics)",
+"ours": "$378M; peak modeled as $600M sales-equivalent of royalties only",
+"correct": "add J&J milestones: ~$1.77B aggregate dev/regulatory/sales milestones for first programs (H&N + stage 3 NSCLC) plus ~$650M for optional indications; royalties tiered low-10s to low-20s %",
+"why": "Milestones are omitted entirely; even a fraction (regulatory + early sales milestones of several hundred $M on approval) roughly doubles value-if-works and moves expected upside from -84% by >20 pts (call probably remains a short, but magnitude is overstated).",
+"src": "https://www.biospace.com/press-releases/nanobiotix-strengthens-financial-position-through-amendment-of-global-licensing-agreement-for-jnj-1900-nbtxr3-and-extends-cash-visibility-to-mid-2026"
+}
+],
+"material": [
+{
+"field": "catalyst",
+"ours": "1H27 NANORAY-312 path to final analysis",
+"correct": "NANORAY-312 estimated primary completion Q4 2028; no dated 2027 binary",
+"why": "catalyst timing implies a nearer readout than guided",
+"src": "https://www.sec.gov/Archives/edgar/data/0001760854/000117184326008149/exh_991.htm"
+}
+],
+"minor": [
+"ta 'Cancer lung' while lead indication is head & neck (lung is CONVERGE expansion)",
+"cash is 6/30 (EUR110.9M); NBTX reports semiannually"
+],
+"verdict": "call_changing"
+},
+"ZURA": {
+"call_changing": [],
+"material": [
+{
+"field": "cat_sched lead catalyst",
+"ours": "label 'Q4 2026', dated 2028-10-01..2028-12-31 (4Q28)",
+"correct": "next catalyst is SSc Ph2 readout 1H 2027; PMR late 2028 is secondary",
+"why": "lead catalyst mis-dated by ~1.5 years",
+"src": "https://www.fiercebiotech.com/biotech/zura-scraps-hidradenitis-suppurativa-program-after-phase-2-miss"
+}
+],
+"minor": [
+"ta 'Immuno skin' — HS discontinued; remaining SSc/PMR are rheumatology",
+"call_reason text 'You're right:' is conversational, not a thesis"
+],
+"verdict": "material"
+}
+},
+"history": [
+{
+"asof": "2026-12-18",
 "n": 30,
 "errors": 11,
 "material": 12,
@@ -48,923 +970,7 @@
 "GERN",
 "CRSP",
 "CTOR"
-],
-"method": "Blind: 3 independent reviewers built each name from primary sources before seeing the dashboard, then compared. Stratified random sample: 15 long/short + 15 other names (seed 20261218).",
-"details": {
-"RAPP": {
-"call_changing": [],
-"material": [
-{
-"field": "programs (bipolar mania)",
-"ours": "pipeline $0M; bipolar mania listed only in indication text",
-"correct": "Add RAP-219 bipolar mania as a pipeline program (Ph2 met primary Oct 20 2026, YMRS -3.1 pbo-adj, p=0.045, n=253; two Ph3s planned 2H27), e.g. peak ~$0.6-0.8B, PoS ~0.3-0.35",
-"why": "Positive controlled Ph2 in a second large indication carries real option value (~10-20 pts of a $1.4B cap); would reinforce rather than change LONG",
-"src": "https://biospace.com/press-releases/rapport-therapeutics-reports-third-quarter-2026-financials-and-provides-business-update"
+]
 }
-],
-"minor": [
-{
-"field": "pos",
-"ours": "0.45",
-"correct": "0.55-0.60 is my view (adjunct FOS Ph3 with seizure-count endpoint has high historical success) but 0.45 is defensible given open-label Ph2a",
-"why": "judgement difference, not an error"
-}
-],
-"verdict": "material"
-},
-"ACAD": {
-"call_changing": [
-{
-"field": "valuation structure / pos applied to commercial base",
-"ours": "Lead = Nuplazid+Daybue+remlifanserin bundled at peak $3.04B with pos 0.25; value if fails $0M; pipeline $117M; call SHORT -22%",
-"correct": "Model Nuplazid+Daybue as marketed programs at pos 1.0 (2026 revenue guide $1.265-1.295B; Q3 rev $342.3M, Daybue +39% y/y, Q3 net income $53.5M; Daybue EU approved Aug 2026) with peak ~$1.8-2.0B; model remlifanserin ADP separately (peak ~$1.5B, pos ~0.25-0.3). 'If remlifanserin fails' value is the profitable base business + $976M cash, not $0",
-"why": "A profitable $1.3B/yr franchise is being haircut by a Ph2-miss pipeline asset's 25% odds; fixing almost certainly flips SHORT to Watch/Long",
-"src": "https://www.sec.gov/Archives/edgar/data/0001070494/000119312526447276/acad-ex99_1.htm"
-}
-],
-"material": [
-{
-"field": "catalyst / Nuplazid exclusivity",
-"ours": "'Nuplazid is mature and generic-exposed'; no patent catalyst",
-"correct": "Add Federal Circuit ruling on '721 formulation patent expected 1H27 (upheld -> protection to Feb 2038; lost -> Oct 2030 via CoM + pediatric) and IRA negotiated Medicare price effective 2029",
-"why": "This is the real binary for the base business and should drive the Nuplazid tail, not a blanket 'generic-exposed'",
-"src": "https://finviz.com/news/419718/acadia-pharmaceuticals-comments-on-federal-circuit-oral-argument-in-nuplazid-formulation-patent-appeal"
-},
-{
-"field": "stage",
-"ours": "Phase 3",
-"correct": "Approved/Commercial (two marketed products)",
-"why": "Stage drives DCF category/cost assumptions",
-"src": "https://www.sec.gov/Archives/edgar/data/0001070494/000119312526447276/acad-ex99_1.htm"
-}
-],
-"minor": [
-{
-"field": "prevalence/net_price",
-"ours": "6.7M x $80,000",
-"correct": "meaningless for a bundled franchise; drop or split per product",
-"why": "inconsistent inputs"
-},
-{
-"field": "cat_sched",
-"ours": "CTAD Nov 17 RADIANT detail 'no update found'",
-"correct": "Occurred Nov 17 2026 (CGI-S secondary signals reported)",
-"why": "stale",
-"src": "https://www.neurologylive.com/view/remlifanserin-misses-primary-end-point-radiant-shows-secondary-signals-ad-psychosis"
-}
-],
-"verdict": "call_changing"
-},
-"KRSA": {
-"call_changing": [],
-"material": [],
-"minor": [
-{
-"field": "stage",
-"ours": "Preclinical",
-"correct": "Entering Phase 1 (HV data guided mid-2027); confirm first dosing",
-"why": "label only"
-},
-{
-"field": "call_reason vs MODEL",
-"ours": "call_reason 'Strong short'",
-"correct": "model outputs SHORT",
-"why": "text/model mismatch"
-}
-],
-"verdict": "ok"
-},
-"LEGN": {
-"call_changing": [],
-"material": [],
-"minor": [
-{
-"field": "thesis th_view",
-"ours": "Q2 net trade sales $657M, ~$2.6B annualized",
-"correct": "Q3 2026 ~$710M (+36% y/y), ~$2.8B annualized; Legend Q3 net income $51.7M",
-"why": "stale narrative",
-"src": "https://www.sec.gov/Archives/edgar/data/0001801198/000180119826000026/a991earningsreleaseq32026.htm"
-},
-{
-"field": "cat_sched LB2501",
-"ours": "one item says multiple myeloma, another says CD19/CD20 B-cell malignancies",
-"correct": "LB2501 is CD19/CD20 in vivo CAR-T (B-cell malignancies); IND cleared",
-"why": "internal inconsistency"
-}
-],
-"verdict": "ok"
-},
-"AKTS": {
-"call_changing": [],
-"material": [
-{
-"field": "programs",
-"ours": "pipeline $0M",
-"correct": "Add AKY-2519 (Ac-225 B7-H3) Ph1b in mCRPC (Pluvicto-naive and -experienced backfill cohorts) and NSCLC; data 2027; plus Lilly discovery collaboration revenue ($10.5M 9M26)",
-"why": "Second clinical alpha-RLT asset in a large market (mCRPC) is ignored; adds ~10-15 pts",
-"src": "https://mfn.se/all/a/aktis-oncology/aktis-oncology-reports-third-quarter-financial-results-and-highlights-clinical-trial-progress-6b57440c"
-}
-],
-"minor": [
-{
-"field": "peak_sales",
-"ours": "$800M (post-EV UC only)",
-"correct": "$1.0-1.5B if breast/other Nectin-4 tumors included (trial enrolls UC, breast, others)",
-"why": "defensible judgement"
-}
-],
-"verdict": "material"
-},
-"CORT": {
-"call_changing": [],
-"material": [
-{
-"field": "peak_sales (lead Lifyorli) and possible double count",
-"ours": "Lead peak $3.0B described as 'Korlym + relacorilant (Cushing's) + oncology', while Korlym ($0.9B) and Cushing relacorilant ($0.8B) are ALSO entered as separate programs",
-"correct": "Lead = Lifyorli PROC only, peak ~$1.0-1.3B (Q3 $91.4M, +92% q/q; ~US+EU PROC post-bev ~10-15k pts/yr x ~6 mo therapy); keep Korlym and Cushing relacorilant as separate programs",
-"why": "Franchise counted in lead peak and again in programs; partly offset in the output by the low pos_comm 0.4, so net effect on upside is modest, but both inputs are wrong",
-"src": "https://www.sec.gov/Archives/edgar/data/0001088856/000162828026069494/cort110326ex991pressrelease.htm"
-},
-{
-"field": "pos_comm (Lifyorli)",
-"ours": "0.40",
-"correct": "~0.75-0.8 against a ~$1.2B peak (already $91M/qtr in 2nd launch quarter; OS benefit HR 0.65; EU decision YE26)",
-"why": "0.4 is only sensible against an inflated $3B peak",
-"src": "https://www.sec.gov/Archives/edgar/data/0001088856/000162828026069494/cort110326ex991pressrelease.htm"
-},
-{
-"field": "programs: relacorilant Cushing's pos",
-"ours": "0.40 ('path being agreed with FDA')",
-"correct": "~0.7-0.75: NDA resubmitted Jun 17 2026; FDA extended PDUFA to Mar 17 2027 specifically to negotiate labeling",
-"why": "Label negotiation is a concrete late-review positive signal",
-"src": "https://hcplive.com/view/fda-extends-relacorilant-review-for-hypercortisolism-to-march-2027"
-},
-{
-"field": "catalyst",
-"ours": "'Relacorilant Cushing's NDA PDUFA Dec 17 2026'",
-"correct": "PDUFA Mar 17 2027 (extended Dec 11 2026)",
-"why": "stale headline catalyst (cat_sched has it right)",
-"src": "https://hcplive.com/view/fda-extends-relacorilant-review-for-hypercortisolism-to-march-2027"
-}
-],
-"minor": [
-{
-"field": "Korlym program peak",
-"ours": "$0.9B",
-"correct": "Korlym+AG already ~$1.0B annualized (Q3 $249.1M, +19% q/q)",
-"why": "slightly low"
-}
-],
-"verdict": "material"
-},
-"LXEO": {
-"call_changing": [
-{
-"field": "peak_sales (LX2006)",
-"ours": "$1.56B/yr (prevalence 5,000 x $1.2M)",
-"correct": "~$0.5-0.8B: one-time AAV therapy; FA ~5k US, ~60% with cardiomyopathy (~3k), EU similar; realistic ~250-400 treated/yr at $1.5-3M. $1.56B/yr implies treating ~1,300/yr, i.e. the whole US FA-cardiomyopathy pool in ~2-3 years",
-"why": "Peak off >2x for a one-time therapy; value-if-works ($1.54B) is ~5x the $0.30B cap so this alone swings upside by far more than 20 pts",
-"src": "https://www.sec.gov/Archives/edgar/data/0001907108/000119312526345722/lxeo-ex99_1.htm"
-},
-{
-"field": "programs (LX2020 PKP2-ACM)",
-"ours": "pipeline $76M; call_reason ignores it",
-"correct": "LX2020: positive interim Nov 2026 (high-dose n=7: NSVT -80%, PVC -44%), RMAT Aug 2026, FDA open to NSVT as accelerated-approval surrogate, pivotal start 2H27; PKP2-ACM US ~50-70k pts; risk-adjusted value plausibly $0.2-0.4B",
-"why": "Second asset of comparable or larger value vs a $0.3B cap; offsets part of the LX2006 peak cut, so the correct call depends on fixing both together",
-"src": "https://finviz.com/news/422991/lexeo-therapeutics-announces-positive-interim-phase-iii-data-and-regulatory-update-for-lx2020-in-pkp2-arrhythmogenic-cardiomyopathy-and-reports-third-quarter-2026-financial-results"
-}
-],
-"material": [],
-"minor": [
-{
-"field": "cash",
-"ours": "$194.8M",
-"correct": "$219.1M cash, equivalents and investments at 9/30/26",
-"why": "11% low; likely excludes investments",
-"src": "https://finviz.com/news/422991/lexeo-therapeutics-announces-positive-interim-phase-iii-data-and-regulatory-update-for-lx2020-in-pkp2-arrhythmogenic-cardiomyopathy-and-reports-third-quarter-2026-financial-results"
-},
-{
-"field": "net_price",
-"ours": "$1.2M",
-"correct": "one-time cardiac AAV likely $2-3M (Zolgensma/Elevidys/Skysona precedent)",
-"why": "judgement; partially offsets peak cut"
-},
-{
-"field": "cat_sched",
-"ours": "SUNRISE-FA updated LVMI/frataxin 2H26 'no update'",
-"correct": "Q3 release gives no FA data; still unreported",
-"why": "note"
-}
-],
-"verdict": "call_changing"
-},
-"MDGL": {
-"call_changing": [],
-"material": [],
-"minor": [
-{
-"field": "call_reason",
-"ours": "'+127% YoY to $311.3M/qtr with 42,250+ patients'",
-"correct": "Q3 2026 net sales $431.3M (+50% y/y), >55,850 patients, Q3 net income $55.4M",
-"why": "stale narrative (rev_q field is current)",
-"src": "https://www.sec.gov/Archives/edgar/data/0001157601/000162828026069093/exhibit991-93026earningspr.htm"
-},
-{
-"field": "cat_sched",
-"ours": "4Q26 'Rezdiffra F4c OUTCOMES + ex-US launch'",
-"correct": "OUTCOMES data late 2027 (already a separate YE27 item); EU approved 2025",
-"why": "misdated duplicate"
-}
-],
-"verdict": "ok"
-},
-"ENTX": {
-"call_changing": [],
-"material": [],
-"minor": [
-{
-"field": "stage",
-"ours": "Phase 2",
-"correct": "Phase 3 (protocol agreed, first site activation late 2026)",
-"why": "label",
-"src": "https://www.sec.gov/Archives/edgar/data/0001638097/000117891326005056/exhibit_99-1.htm"
-},
-{
-"field": "call_reason trial size",
-"ours": "~750 pts",
-"correct": "~900 pts (2:1 EB613:placebo)",
-"src": "https://www.sec.gov/Archives/edgar/data/0001638097/000117891326005056/exhibit_99-1.htm"
-},
-{
-"field": "peak_sales",
-"ours": "$800M",
-"correct": "$0.8-1.2B is a defensible range",
-"why": "judgement"
-},
-{
-"field": "programs",
-"ours": "none",
-"correct": "EB612 hypopara (w/ OPKO, Ph1 2027), oral GLP-2/oxyntomodulin w/ OPKO",
-"why": "early, small value"
-}
-],
-"verdict": "ok"
-},
-"MDWD": {
-"call_changing": [],
-"material": [
-{
-"field": "programs (NexoBrid base business)",
-"ours": "pipeline $0M; NexoBrid only a catalyst line",
-"correct": "Add NexoBrid marketed business: FY2025 revenue $17.0M, 2026 guide $24-26M (now at risk), 2027 guide $32-35M; Vericel US partner growing, BARDA procurement; low GM (19%) so value ~$25-50M",
-"why": "Approved revenue-generating product omitted; ~15-30 pts of a $0.16B cap",
-"src": "https://ir.mediwound.com/node/12186"
-},
-{
-"field": "cash / shares",
-"ours": "cash $27.9M; mc at ~12.97M shares",
-"correct": "Pro forma ~$44M after $17.25M gross bought deal at $12.50 (1.38M shares) closed Nov 2026; shares ~14.3M",
-"why": "Cash +~57% (>30%); share count also up ~11%",
-"src": "https://finviz.com/news/417727/mediwound-announces-closing-of-1725-million-bought-deal-offering-of-ordinary-shares"
-},
-{
-"field": "pos",
-"ours": "0.30",
-"correct": "~0.5: Ph3 VALUE uses complete-debridement endpoint that EscharEx met vs gel vehicle in Ph2 ChronEx; same enzyme already approved (NexoBrid); DSMB continue-unchanged",
-"why": "Commercial doubt is already in the peak; 0.30 double-penalises. Combined with the NexoBrid omission this could flip -24% toward positive, so treat as borderline call-changing",
-"src": "https://biospace.com/press-releases/mediwound-reports-third-quarter-2026-financial-results-and-provides-corporate-update"
-}
-],
-"minor": [
-{
-"field": "net_price",
-"ours": "$50,000 (peak_basis 10K pts x $50K)",
-"correct": "val_note says ~40K courses x ~$12K; pick one (latter is realistic)",
-"why": "internal inconsistency; same $500M peak"
-}
-],
-"verdict": "material"
-},
-"LKFT": {
-"call_changing": [
-{
-"field": "pos / call_reason / val_note",
-"ours": "pos 0.08; 'Ph1/2 still has zero disclosed efficacy data'",
-"correct": "~0.35-0.40. ASH Dec 13 2026 data are out: ITP 96% CR (84% durable at wk24), wAIHA 100% response / 55% CR, only G1 CRS, no ICANS; registrational studies 2027 with Gilead leading",
-"why": "Stale input after a readout; odds off by >25 pts with concrete evidence; ASH entry is marked 'done' in cat_sched but pos/call_reason were not updated",
-"src": "https://www.rttnews.com/3722958/lakefront-lkft-presents-phase-1-2-data-showing-good-response-for-gamgertamig-in-itp-and-aiha.aspx"
-}
-],
-"material": [
-{
-"field": "peak_sales / economics",
-"ours": "$0.8B peak modeled as if LKFT books sales (value if works $870M)",
-"correct": "Gilead books worldwide sales (ex-Greater China/Keymed); LKFT gets tiered 20-23% royalty. Gross peak more like ~$1.5-2.5B (ITP+wAIHA orphan pricing well above $50K/course) -> ~$300-500M/yr royalty to LKFT with no commercial cost",
-"why": "Wrong partner economics; the two errors partly offset in value-if-works, but the model should be a royalty asset",
-"src": "https://www.gilead.com/news/news-details/2026/gilead-sciences-and-lakefront-complete-acquisition-of-ouro-medicines-to-further-expand-inflammation-pipeline"
-},
-{
-"field": "cash",
-"ours": "$2.479B",
-"correct": "EUR2.18B at 9/30/26; YE26 guidance EUR2.0-2.05B (~$2.35-2.4B) after the second EUR50M buyback",
-"why": "~5% high; direction matters because the call leans on net cash",
-"src": "https://www.panabee.com/news/lakefront-biotherapeutics-earnings-q3-2026"
-}
-],
-"minor": [
-{
-"field": "stage",
-"ours": "Phase 1b",
-"correct": "Phase 1/2 (registrational 2027)"
-},
-{
-"field": "ta",
-"ours": "Immuno organ",
-"correct": "Blood (ITP/AIHA autoimmune cytopenias)"
-}
-],
-"verdict": "call_changing"
-},
-"SYRE": {
-"call_changing": [],
-"material": [
-{
-"field": "cash",
-"ours": "$1.072B (9/30/26)",
-"correct": "~$1.468B pro forma ($378M net October follow-on + $18M ATM); market cap already uses post-offering ~95M shares",
-"why": "Cash is 37% low while the share count includes the new shares. That crosses the 30% threshold, but the effect on upside is only ~+4 pts on a $10B cap, so it does not change STRONG SHORT",
-"src": "https://www.sec.gov/Archives/edgar/data/0001636282/000163628226000132/spyre-20260930xexx991pd.htm"
-}
-],
-"minor": [
-{
-"field": "economics",
-"ours": "not noted",
-"correct": "Paragon milestones + low-to-mid single-digit royalties",
-"src": "https://www.sec.gov/Archives/edgar/data/0001636282/000163628226000131/syre-20260930.htm"
-},
-{
-"field": "cat_sched",
-"ours": "Part B 'monotherapy and combination arms'",
-"correct": "Part B is the randomized placebo-controlled combination induction readout (Q3 2027)"
-}
-],
-"verdict": "material"
-},
-"TRXB": {
-"call_changing": [],
-"material": [],
-"minor": [
-{
-"field": "prevalence",
-"ours": "6,000,000",
-"correct": "Fine as total AD; peak basis (75K x $20K) is defensible"
-},
-{
-"field": "programs",
-"ours": "Lilly-partnered TRB-051 only mentioned in val_note",
-"correct": "Could be a small pipeline line (Lilly Ph2a lupus planned)"
-}
-],
-"verdict": "ok"
-},
-"CTY": {
-"call_changing": [],
-"material": [],
-"minor": [
-{
-"field": "cash",
-"ours": "$323.4M ($142M + $181.5M IPO net)",
-"correct": "Q3 PR cites ~$230M gross IPO (incl. overallotment) -> net ~$210M -> ~$350M; within 10%",
-"src": "https://finviz.com/news/426056/city-therapeutics-reports-third-quarter-2026-financial-results-and-business-highlights"
-},
-{
-"field": "debt",
-"ours": "0",
-"correct": "$33.8M convertible notes at 9/30/26, presumably converted at the Oct IPO. 0 is likely right; confirm in the 10-K"
-}
-],
-"verdict": "ok"
-},
-"IRD": {
-"call_changing": [
-{
-"field": "prevalence / peak_sales (OPGx-LCA5)",
-"ours": "1,300 US addressable pts; peak $420M",
-"correct": "Company states LCA5 affects ~170 people in the US (~400 US+EU). A one-time therapy at ~$1M treats ~40-80 pts/yr at peak -> ~$50-100M/yr, plus a possible PRV (~$150M one-off)",
-"why": "Peak is overstated about 5x. Value if works (~$408M) drops to ~$150M, which alone moves upside more than 20 pts lower",
-"src": "https://opusgtx.com/pipeline/opgx-lca5/"
-},
-{
-"field": "base business / partner economics",
-"ours": "Phentolamine (RYZUMVI) is absent; lead is gene therapy only; rev_q $0.76M",
-"correct": "Phentolamine is FDA-approved for mydriasis reversal and, since Oct 16 2026, for presbyopia 0.75% (milestone triggered). Viatris books sales; Opus gets tiered double-digit royalties through 2040 plus sales milestones (up to $130M total milestones)",
-"why": "Missing approved royalty asset/milestones worth roughly $100-200M. That offsets much of the LCA5 overstatement, so the net call may stay Short, but both inputs are wrong",
-"src": "https://eyewire.news/news/ocuphire-enters-into-a-global-license-agreement-for-development-and-commercialization-of-nyxol-eye-drops"
-}
-],
-"material": [
-{
-"field": "modality",
-"ours": "Gene therapy & editing (cellgene DCF)",
-"correct": "Hybrid: an approved small-molecule eye drop royalty plus gene therapy pipeline",
-"why": "Cost/DCF category assumes a pure gene therapy company",
-"src": "https://finviz.com/news/419839/opus-genetics-announces-financial-results-for-third-quarter-2026-and-provides-corporate-update"
-}
-],
-"minor": [
-{
-"field": "call_reason",
-"ours": "'the balance is fair'",
-"correct": "This contradicts the SHORT call"
-}
-],
-"verdict": "call_changing"
-},
-"RLAY": {
-"call_changing": [],
-"material": [
-{
-"field": "programs (vascular anomalies)",
-"ours": "pipeline $0; VA described only as a catalyst",
-"correct": "ReInspire Ph1/2 shows 75% lesion response (ASH Dec 14 2026); FDA-aligned expansion for accelerated approval, topline end-2027. Worth ~$300-500M peak, ~50% PoS",
-"why": "Unvalued late-stage indication; about +5-8 pts on a $5.2B cap",
-"src": "https://www.statnews.com/2026/12/14/vascular-anomalies-blood-vessels-relay-therapeutics-zovegalisib-ash/"
-},
-{
-"field": "lirafugratinib royalties",
-"ours": "Context says 'licensed RLY-4008 to Elevar', not valued",
-"correct": "Lirafugratinib has full FDA approval (FGFR2-fusion cholangiocarcinoma); Relay receives milestones/royalties from Elevar",
-"src": "https://biospace.com/press-releases/relay-therapeutics-reports-third-quarter-2026-financial-results-and-corporate-updates"
-}
-],
-"minor": [
-{
-"field": "cat_sched context",
-"ours": "'paused NRAS/Fabry - now single-asset'",
-"correct": "Q3 PR still lists NRAS and Fabry and adds a new mutant-selective TIE2 program"
-},
-{
-"field": "ta",
-"ours": "Cancer GYN",
-"correct": "Breast cancer (+ vascular anomalies)"
-}
-],
-"verdict": "material"
-},
-"KNSA": {
-"call_changing": [
-{
-"field": "valuation / programs / pos_comm",
-"ours": "value if works = if fails = $2.86B; pipeline $None (KPL-387 listed, $0.8B x 0.45, but not counted); pos_comm 0.7; upside -61%",
-"correct": "ARCALYST is already at ~$1.14B run-rate (Q3 $286M, +58% y/y; FY26 guide $1.045-1.05B), net income $47M/qtr, no debt, $569M cash. Kiniksa's ~50% share of collaboration profit is ~$400M+/yr and growing. KPL-387 is in pivotal Ph3 PASTORALE (data 2H27) and should be counted. $2.86B is ~2.7x current sales for a profitable growth franchise",
-"why": "The pipeline is dropped and the commercial haircut is applied to a product already >60% of modeled peak. Fixing these plausibly moves upside more than 20 pts and could move WATCH toward Long",
-"src": "https://www.sec.gov/Archives/edgar/data/0001730430/000173043026000037/knsa-ex99d1.htm"
-}
-],
-"material": [
-{
-"field": "call_reason",
-"ours": "'2026 guidance raised to $930-945M off Q1 $214M; KPL-387 Ph2/3 (n=165) data 2H 2026'",
-"correct": "Guidance $1.045-1.050B (Oct 27 2026); KPL-387 in pivotal Ph3 PASTORALE, data 2H 2027",
-"why": "Stale text after two guidance raises",
-"src": "https://www.sec.gov/Archives/edgar/data/0001730430/000173043026000037/knsa-ex99d1.htm"
-}
-],
-"minor": [
-{
-"field": "cat_sched",
-"ours": "'ARCALYST 2026 revenue vs guidance + KPL-387' 2H26",
-"correct": "FY26 revenue is reported ~Feb 2027"
-}
-],
-"verdict": "call_changing"
-},
-"TRVI": {
-"call_changing": [],
-"material": [
-{
-"field": "net_price",
-"ours": "$50,000/yr",
-"correct": "An oral nalbuphine antitussive in IPF/RCC is more plausibly priced at ~$15-30K net. The $1.5B peak is defensible only with RCC success (LAKE is still Ph2b)",
-"why": "Peak may be ~40% high, but it is a judgement call, and RCC upside was opened up by camlipixant's failure",
-"src": "https://www.globenewswire.com/news-release/2026/11/09/3398979/0/en/index.html"
-}
-],
-"minor": [
-{
-"field": "call_reason",
-"ours": "'first pivotal trial initiating on schedule Q2 2026; not prurigo nodularis'",
-"correct": "OCEAN-1 (Q2) and OCEAN-2 (Q3) both started; OCEAN-2 topline 2H27, OCEAN-1 1H28; non-IPF ILD reverted to a Ph2 (Q1 2027)"
-},
-{
-"field": "DCF category",
-"ours": "orphan",
-"correct": "IPF cough is orphan-ish, RCC is not"
-}
-],
-"verdict": "material"
-},
-"MNOV": {
-"call_changing": [
-{
-"field": "prevalence-implied patients / peak_sales",
-"ours": "~480 pts x $150K = $72M",
-"correct": "US+EU ALS ~60K prevalent. An effective add-on oral would reach 10-15% -> ~6-9K pts; at ~$40-100K net -> ~$300-600M. Comparator: Relyvrio reached ~$380M sales in its first full year, and Radicava is several hundred $M",
-"why": "Peak is ~5-8x too low with a clear basis. Value if works rises from $67M to ~$400M+. Even at a lower 8-10% PoS, upside moves from -65% to roughly flat or positive, so AVOID becomes binary/WATCH",
-"src": "https://quartr.com/events/medicinova-inc-mnov-q3-2026_FTqMzm1F"
-}
-],
-"material": [],
-"minor": [
-{
-"field": "stage",
-"ours": "Phase 2",
-"correct": "Phase 2b/3 (COMBAT-ALS, n=234; double-blind LPLV Sep 2026)"
-},
-{
-"field": "call_reason",
-"ours": "'Short: ...'",
-"correct": "Model call is AVOID"
-},
-{
-"field": "pos",
-"ours": "0.189",
-"correct": "Defensible range 0.08-0.15 given weak prior ALS data. Lowering it partly offsets the peak fix"
-}
-],
-"verdict": "call_changing"
-},
-"GUTS": {
-"call_changing": [
-{
-"field": "mc (share count)",
-"ours": "$107.9M at $0.678 (implies ~159M shares)",
-"correct": "~13.3M shares after the Oct 2 2026 1-for-12 reverse split -> ~$9-12M market cap",
-"why": "Pre-split share count is still in use, so market cap is ~10x too high. Expected value (~0.3 x $212M + net cash) is several times the true cap, so the -57% AVOID flips to large nominal upside, dominated by financing/dilution risk",
-"src": "https://biospace.com/press-releases/fractyl-health-reports-third-quarter-2026-financial-results-and-business-updates"
-}
-],
-"material": [
-{
-"field": "debt",
-"ours": "$59.5M",
-"correct": "Q3 balance sheet shows notes payable, long-term $29.2M (credit agreement with min-liquidity covenant). Verify whether there is a current portion; otherwise debt is ~2x overstated",
-"why": "Affects net cash on a micro-cap",
-"src": "https://finviz.com/news/422367/fractyl-health-beats-on-a-smaller-loss-as-revita-clears-its-pivotal-hurdle-but-a-shrinking-balance-sheet-leaves-little-room-for-error"
-},
-{
-"field": "call_reason/thesis",
-"ours": "'Long: Revita met its Ph3 co-primary...'",
-"correct": "Model call is AVOID. Runway only into Q2 2027, $13M stockholders' deficit, and management says more capital is needed. Going-concern/dilution should drive the call",
-"src": "https://biospace.com/press-releases/fractyl-health-reports-third-quarter-2026-financial-results-and-business-updates"
-}
-],
-"minor": [
-{
-"field": "moa",
-"ours": "'...; local gene therapy'",
-"correct": "Rejuva gene therapy was discontinued Oct 2026; Revita is an endoscopic device"
-},
-{
-"field": "catalyst",
-"ours": "Submission described as De Novo",
-"correct": "Correct (not PMA); 12-month co-primary Q1 2027"
-},
-{
-"field": "cat_sched",
-"ours": "'REMAIN-1 pivotal topline' still 'up' 4Q26",
-"correct": "6-month co-primary reported Oct 16 2026 (p=0.0023)"
-}
-],
-"verdict": "call_changing"
-},
-"RCUS": {
-"call_changing": [],
-"material": [
-{
-"field": "cash",
-"ours": "$694M",
-"correct": "~$960M pro forma ($694M at 9/30/26 + ~$270M net from the $288M gross Oct-2026 raise)",
-"why": "mc ($2.35B = 144M sh x $16.30) already uses the post-raise share count, but cash leaves out the raise, so EV is overstated by ~$270M (~11 pts of upside, in the Long's favour). Not call-changing.",
-"src": "https://biospace.com/press-releases/arcus-biosciences-reports-third-quarter-2026-financial-results-and-provides-a-pipeline-update"
-},
-{
-"field": "cat_sched",
-"ours": "'Quemliclustat Ph3 PRISM-1 (1L PDAC) topline 1H27' still listed as upcoming",
-"correct": "Remove: PRISM-1 was discontinued for futility on Nov 23 2026 (val_note already says so)",
-"why": "Stale catalyst contradicts val_note; it inflates the catalyst count and timeline",
-"src": "https://pharmaphorum.com/news/arcus-strikes-out-pancreatic-cancer-drug-trial"
-}
-],
-"minor": [
-{
-"field": "cat_sched",
-"ours": "'AstraZeneca / BMS / Summit partner milestones'",
-"correct": "No current AZ/Summit casdatifan economics; Gilead opted out of casdatifan (Feb 2025), so Arcus holds 100% (Taiho has Japan/Asia rights)",
-"why": "Wording/stale partner list",
-"src": "https://www.fiercebiotech.com/biotech/gilead-loses-interest-arcus-kidney-cancer-rival-mercks-welireg"
-},
-{
-"field": "call_reason",
-"ours": "2L mPFS 14.5 mo (n=43)",
-"correct": "n=30 in the cas+cabo 2L cohort (ARC-20, Oct 2026)",
-"why": "Cohort size",
-"src": "https://www.onclive.com/view/casdatifan-demonstrates-activity-in-advanced-clear-cell-rcc"
-},
-{
-"field": "cat_sched",
-"ours": "PEAK-1 enrollment complete 4Q26 and Jan-Feb 2027 (duplicate)",
-"correct": "Q3 PR guides enrollment completion in ~2-3 months from early Nov (Jan-Feb 2027); drop the 4Q26 entry",
-"why": "Duplicate",
-"src": "https://biospace.com/press-releases/arcus-biosciences-reports-third-quarter-2026-financial-results-and-provides-a-pipeline-update"
-}
-],
-"verdict": "material"
-},
-"VNDA": {
-"call_changing": [],
-"material": [
-{
-"field": "catalyst / cat_sched / call_reason",
-"ours": "'Quimilza PDUFA Dec 12 2026' still pending (st=late); call_reason hinges on it",
-"correct": "FDA issued a CRL for Quimilza (imsidolimab, GPP) around Dec 12-14 2026. It cites only third-party fill-finish (capping/crimping container-closure validation); label was agreed and there are no efficacy or safety issues. Jefferies expects a several-month slip, so the next catalyst is resubmission and approval ~mid-2027.",
-"why": "Stale input after a regulatory event. GPP is a small market (<$100M) and the Long rests on the ~$240M+ base business, so the call should hold.",
-"src": "https://www.fiercepharma.com/pharma/vandas-rare-psoriasis-approval-bid-fda-tripped-3rd-party-manufacturing-issues"
-},
-{
-"field": "thesis/context (missing)",
-"ours": "No mention of a takeover bid",
-"correct": "Vanda rejected a ~$455M takeover proposal from Bausch Health (~$7.5-7.7/sh vs dashboard $5.07, mc $307M)",
-"why": "A strategic bid ~48% above the current cap is a material valuation reference and downside support for the Long",
-"src": "https://www.fiercepharma.com/pharma/vandas-rare-psoriasis-approval-bid-fda-tripped-3rd-party-manufacturing-issues"
-}
-],
-"minor": [
-{
-"field": "cat_sched",
-"ours": "'BYSANTI launch + tradipitant (schizophrenia / bipolar)' 3Q26 late",
-"correct": "Tradipitant (Nereus) is an NK1 antagonist approved for motion-sickness vomiting (end-2025), not schizophrenia/bipolar. Bysanti (approved Feb 2026) launches Q4 2026.",
-"why": "Mislabelled indication",
-"src": "https://www.biopharmawatch.com/news/VNDA/vanda-pharmaceuticals-q3-2026-results"
-},
-{
-"field": "cat_sched (missing)",
-"ours": "-",
-"correct": "Add Bysanti MDD Ph3 (1H27) and Nereus GLP-1-induced vomiting sNDA",
-"why": "Upcoming catalysts missing",
-"src": "https://www.biopharmawatch.com/news/VNDA/vanda-pharmaceuticals-q3-2026-results"
-}
-],
-"verdict": "material"
-},
-"RZLT": {
-"call_changing": [
-{
-"field": "peak_sales / peak_basis vs pos",
-"ours": "Peak $150M (tumor HI only, ~150 pts/yr x $350k) while pos 0.65 explicitly blends in congenital HI at ~40%",
-"correct": "Either include congenital HI in the peak (~$150-250M more: FDA recommended a CHI BLA after the pre-BLA meeting; ~2,000+ diazoxide-unresponsive/refractory CHI patients US+EU x ~25-30% x ~$300k) for a combined peak of ~$300-400M, or price CHI separately. Using CHI odds without CHI revenue is internally inconsistent.",
-"why": "Fixing it roughly doubles value-if-works ($142M to ~$300M). At 0.65 odds that adds ~+20 pts to the -67% expected upside, which plausibly moves SHORT to AVOID. The dashboard's own thesis line already reads 'avoid rather than short'.",
-"src": "https://finviz.com/news/417713/rezolute-reports-first-quarter-fiscal-2027-financial-results-and-provides-business-update"
-}
-],
-"material": [
-{
-"field": "call vs call_reason",
-"ours": "MODEL call SHORT; call_reason/th_view 'Agree: at a $490M stub, avoid rather than short.'",
-"correct": "Make them consistent (AVOID, given full upLIFT topline 14/16, 88%, p<0.0001 on Dec 16 2026 and ~$185M pro forma cash with no debt)",
-"why": "The displayed call contradicts its own rationale",
-"src": "https://www.biopharmawatch.com/news/RZLT/rezolute-phase-3-uplift-study-ersodetug-results"
-}
-],
-"minor": [
-{
-"field": "cat_sched",
-"ours": "'FDA meeting before the congenital-HI BLA (Q1 2027)'; garbled duplicate 'congenital HI) 2027'; three duplicate done upLIFT entries",
-"correct": "Dec 16 topline PR: tumor-HI pre-BLA meeting Q2 2027, BLA 2H 2027; clean up duplicates",
-"why": "Dates/wording",
-"src": "https://www.biopharmawatch.com/news/RZLT/rezolute-phase-3-uplift-study-ersodetug-results"
-}
-],
-"verdict": "call_changing"
-},
-"GERN": {
-"call_changing": [
-{
-"field": "debt / partner economics (royalty)",
-"ours": "debt $122.1M (Pharmakon only); no royalty modelled (PARTNER null)",
-"correct": "Add the Royalty Pharma synthetic royalty: $125M funded Nov 2024 for 7.75% of US RYTELO net sales up to $500M/yr (3% from $500M-1B, 1% above), until 1.65x ($206M) by mid-2031 or else 2.0x ($250M). Treat it as ~$200-250M of debt-like obligation, or as a ~7.75% royalty haircut on US sales. Total debt-like obligations are ~$330-370M, not $122M.",
-"why": "Debt is understated by >2x. Against a $652M cap, the missing ~$200M+ obligation cuts expected upside by ~25-30 pts (43% to ~15%), which plausibly moves STRONG BUY down to LONG.",
-"src": "https://www.businesswire.com/news/home/20241107070171/en/Geron-Corporation-Announces-Up-to-375-Million-in-Funding-with-Royalty-Pharma-and-Pharmakon-Advisors"
-}
-],
-"material": [
-{
-"field": "cat_sched",
-"ours": "'IMpactMF myelofibrosis OS data 2H26' still upcoming",
-"correct": "Remove: IMpactMF was discontinued after a DMC futility finding on OS (Oct 2026); Geron will not pursue MF",
-"why": "Stale catalyst (val_note already reflects it)",
-"src": "https://biospace.com/press-releases/geron-corporation-reports-third-quarter-2026-financial-results-and-recent-business-highlights"
-}
-],
-"minor": [
-{
-"field": "pos",
-"ours": "0.38 on an approved, profitable product",
-"correct": "This is really an odds-of-commercial-upside parameter; label it pos_comm",
-"why": "Semantics",
-"src": "https://biospace.com/press-releases/geron-corporation-reports-third-quarter-2026-financial-results-and-recent-business-highlights"
-}
-],
-"verdict": "call_changing"
-},
-"ACHV": {
-"call_changing": [],
-"material": [
-{
-"field": "ticker / price feed",
-"ours": "ACHV, price $5.15",
-"correct": "Renamed AchieveRx, The Quit Company; trades as Nasdaq: QUIT since Nov 10 2026. Check that the price/mc feed is not stale since that date.",
-"why": "A stale price feed would silently misstate mc and expected upside",
-"src": "https://finviz.com/news/419026/achieve-life-sciences-becomes-achieverx-the-quit-company-and-will-trade-under-the-ticker-quit"
-}
-],
-"minor": [
-{
-"field": "debt",
-"ours": "$0",
-"correct": "~$13.0M convertible debt ($7.45M current + $5.6M non-current) at 9/30/26",
-"why": "Small vs $566M cap",
-"src": "https://biospace.com/press-releases/achieverx-reports-third-quarter-2026-financial-results-and-provides-business-updates"
-},
-{
-"field": "peak_sales",
-"ours": "$1.04B (28.8M smokers x $1,200)",
-"correct": "Judgement. I'd use ~$0.5-0.8B given generic varenicline (branded Chantix's US peak was ~$1B with no generics). Defensible, so not flagged as an error.",
-"why": "Judgement difference",
-"src": "https://biospace.com/press-releases/achieverx-reports-third-quarter-2026-financial-results-and-provides-business-updates"
-}
-],
-"verdict": "material"
-},
-"CRSP": {
-"call_changing": [
-{
-"field": "base business (Casgevy) missing from valuation",
-"ours": "Lead modelled as CTX310 (Ph1b, 15% odds, $3B peak); value if fails $0M, pipeline $0M, so Casgevy carries no value. Stage shown as 'Phase 1b'.",
-"correct": "Value Casgevy (approved in 39 countries; Q3-26 revenue $99M, +30% q/q, ~6x y/y; >750 patients initiated) at CRISPR's 40% share of program profit/loss under the Vertex JDA. Today it runs at a net collaboration expense of ~$41M/qtr, but at a ~$2B global peak the 40% share is worth roughly $1-2B NPV. That value belongs in the base/'if fails' leg, not $0.",
-"why": "Missing approved base business plus partner economics. Adding even ~$1B to value at a $3.79B cap moves expected upside by ~+25 pts (-25% to ~0%), which could change the WATCH call.",
-"src": "https://biospace.com/press-releases/crispr-therapeutics-provides-business-update-and-reports-third-quarter-2026-financial-results"
-}
-],
-"material": [
-{
-"field": "cat_sched",
-"ours": "'CTX310 (ANGPTL3) in vivo Ph1b lipid data 2H26' still upcoming alongside the done AHA Nov 9 entry",
-"correct": "Mark done (AHA Nov 9 2026). Also add zugo-cel SSc ACR data (Nov 8 2026, done) and CTX611 Ph2 TKA update (2H26, pending)",
-"why": "Stale/duplicate catalyst",
-"src": "https://biospace.com/press-releases/crispr-therapeutics-provides-business-update-and-reports-third-quarter-2026-financial-results"
-}
-],
-"minor": [
-{
-"field": "debt",
-"ours": "$600M",
-"correct": "Correct: $600M 2031 convertible notes (carrying $586.9M), per the Q3-26 10-Q",
-"why": "Verified, no change",
-"src": "https://www.sec.gov/Archives/edgar/data/0001674416/000119312526443665/crsp-20260930.htm"
-}
-],
-"verdict": "call_changing"
-},
-"CTOR": {
-"call_changing": [
-{
-"field": "debt",
-"ours": "$10.2M (notes payable $6.4M + related-party note $3.8M)",
-"correct": "Debt-like obligations of ~$45-50M: $10.2M notes + $10.0M due to related party (Citius Pharma, current) + $15.65M license payable (current) + a $10M senior secured term-loan tranche funded after 6/30. Current liabilities were $58.8M vs $16.6M cash at 6/30/26, with a going-concern risk factor.",
-"why": "Debt is understated by >3x. On a $69M cap, the extra ~$35M of obligations cuts expected upside by ~50 pts (-12% to roughly -60%), so WATCH plausibly becomes AVOID/SHORT.",
-"src": "https://finviz.com/news/382526/citius-oncology-inc-reports-fiscal-third-quarter-2026-financial-results-and-provides-business-update"
-}
-],
-"material": [
-{
-"field": "peak_sales",
-"ours": "$245M (20k prevalence x $175k)",
-"correct": "~$70-120M. Launch run-rate is ~$6M/yr (fQ3 revenue $1.49M; 9-month $7.1M including stocking), in r/r CTCL where mogamulizumab is entrenched.",
-"why": "Peak is >2x my estimate. The 10% odds partly offset it, so on its own this is not call-changing, but together with the debt fix it reinforces the downgrade.",
-"src": "https://finviz.com/news/382526/citius-oncology-inc-reports-fiscal-third-quarter-2026-financial-results-and-provides-business-update"
-},
-{
-"field": "cash",
-"ours": "$16.6M (6/30/26)",
-"correct": "Add ~$9.7M warrant proceeds, the $10M loan tranche and the Dec-2026 ~$7M registered direct (pro forma cash ~$30-40M, less burn); FY26 10-K due Dec 2026",
-"why": "Stale balance sheet",
-"src": "https://finviz.com/news/407946/citius-oncology-reports-continued-institutional-demand-and-120-growth-in-shipments-of-lymphir-units-to-us-wholesalers-during-the-fiscal-fourth-quarter-of-2026"
-}
-],
-"minor": [],
-"verdict": "call_changing"
-},
-"ANRO": {
-"call_changing": [],
-"material": [
-{
-"field": "call_reason",
-"ours": "'...sponsor eligibility review delays to two other pipeline assets... despite $264M cash runway to 2029'",
-"correct": "Cash $319.8M (9/30/26; after the $100M Jul-2026 raise at $26.48) with runway through 2030. On Dec 10 2026 Alto announced FDA alignment on Phase 3 PACE-2 (start early 2027) and two positive Ph1 studies.",
-"why": "Stale cash/runway and catalyst framing",
-"src": "https://finviz.com/news/432165/alto-neuroscience-announces-alignment-with-fda-on-planned-initiation-of-alto-207-phase-3-trial-pace-2-reports-positive-results-from-two-phase-1-studies-and-a-blinded-safety-data-review-from-ongoing-pace-1-trial"
-},
-{
-"field": "drug",
-"ours": "'ALTO-207 (pramipexole/ondansetron) — biomarker-selected'",
-"correct": "ALTO-207 is NOT biomarker-selected. PACE-1/PACE-2 enroll adjunctive TRD (MDD with >=2 failures) broadly. The evidence base is the PAX-D RCT (pramipexole, ES 0.87) plus Alto's positive Ph2a.",
-"why": "Mischaracterised risk profile: biomarker-stratified psychiatry carries different risk than replicating a validated mechanism",
-"src": "https://finviz.com/news/432165/alto-neuroscience-announces-alignment-with-fda-on-planned-initiation-of-alto-207-phase-3-trial-pace-2-reports-positive-results-from-two-phase-1-studies-and-a-blinded-safety-data-review-from-ongoing-pace-1-trial"
-},
-{
-"field": "peak_sales",
-"ours": "$2.4B (7M TRD x $16k)",
-"correct": "Judgement; I'd use ~$1.0-1.5B. ALTO-207 combines two generics, so generic pramipexole + ondansetron off-label is a real substitution and pricing risk; Auvelity, the closest generic-combo comp, is at ~$0.5B. Flagged as judgement, not as an error.",
-"why": "If cut to ~$1.2B, expected upside falls ~25 pts (WATCH toward AVOID). This sits at the call-changing threshold but rests on judgement.",
-"src": "https://biospace.com/press-releases/alto-neuroscience-reports-third-quarter-2026-financial-results-and-recent-business-highlights"
-}
-],
-"minor": [
-{
-"field": "catalyst",
-"ours": "'PACE-2 Ph3 initiation early 2027 (pending FDA alignment)'",
-"correct": "FDA alignment obtained Dec 10 2026",
-"why": "Wording",
-"src": "https://finviz.com/news/432165/alto-neuroscience-announces-alignment-with-fda-on-planned-initiation-of-alto-207-phase-3-trial-pace-2-reports-positive-results-from-two-phase-1-studies-and-a-blinded-safety-data-review-from-ongoing-pace-1-trial"
-},
-{
-"field": "cat_sched (missing)",
-"ours": "-",
-"correct": "Add ALTO-300 Ph2b MDD topline 1H27, ALTO-100 bipolar Ph2b mid-2027, PACE-3 start 2H27",
-"why": "Missing dated catalysts",
-"src": "https://biospace.com/press-releases/alto-neuroscience-reports-third-quarter-2026-financial-results-and-recent-business-highlights"
-}
-],
-"verdict": "material"
-},
-"RANI": {
-"call_changing": [],
-"material": [
-{
-"field": "val_note (runway)",
-"ours": "'cash covers well under a year, so most outcomes include heavy dilution first'",
-"correct": "Cash $45.3M at 9/30/26 with ~$9M/qtr net loss; the company guides runway through at least end-2027 (~5 quarters)",
-"why": "Overstates near-term dilution risk; AVOID still holds at 5% odds",
-"src": "https://biospace.com/press-releases/rani-therapeutics-reports-third-quarter-2026-financial-results-provides-corporate-update"
-}
-],
-"minor": [
-{
-"field": "pipeline/partner",
-"ours": "pipeline $0M; no partner record",
-"correct": "Chugai collaboration (announced Oct 2025, up to $1.085B in milestones; $1.7M Q3-26 contract revenue); PG-102 in-licensed from ProGen",
-"why": "Optionality not captured; small",
-"src": "https://biospace.com/press-releases/rani-therapeutics-reports-third-quarter-2026-financial-results-provides-corporate-update"
-},
-{
-"field": "ta",
-"ours": "Metabolic lipid",
-"correct": "Metabolic / obesity",
-"why": "Wording",
-"src": "https://biospace.com/press-releases/rani-therapeutics-reports-third-quarter-2026-financial-results-provides-corporate-update"
-}
-],
-"verdict": "material"
-},
-"PGEN": {
-"call_changing": [],
-"material": [],
-"minor": [
-{
-"field": "cat_sched",
-"ours": "'Papzimeos cash-flow breakeven 4Q26' upcoming; R&D Day 'undated'",
-"correct": "Positive cash flow was already reached in Q3 2026 (op CF +$11.9M; net income $35.8M). R&D Day is dated Jan 6 2027.",
-"why": "Stale/undated catalyst",
-"src": "https://finviz.com/news/415812/precigen-reports-third-quarter-2026-results-highlighted-by-strong-sequential-papzimeos-revenue-growth-and-positive-cash-flow-ahead-of-guidance"
-},
-{
-"field": "prevalence vs val_note",
-"ours": "prevalence 27,000 but val_note says '~15-20K US adults'",
-"correct": "Make them consistent (company cites ~27K US adults)",
-"why": "Internal inconsistency",
-"src": "https://finviz.com/news/415812/precigen-reports-third-quarter-2026-results-highlighted-by-strong-sequential-papzimeos-revenue-growth-and-positive-cash-flow-ahead-of-guidance"
-},
-{
-"field": "peak_sales",
-"ours": "$1.2B",
-"correct": "Judgement; I'd use $0.6-1.0B, but a $292M run-rate after 2 quarters at +37% q/q makes $1.2B defensible",
-"why": "Not an error",
-"src": "https://finviz.com/news/415812/precigen-reports-third-quarter-2026-results-highlighted-by-strong-sequential-papzimeos-revenue-growth-and-positive-cash-flow-ahead-of-guidance"
-}
-],
-"verdict": "ok"
-}
-}
+]
 }
