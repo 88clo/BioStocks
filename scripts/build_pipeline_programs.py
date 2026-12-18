@@ -28,6 +28,8 @@ def key(s):
 
 def main():
     A = json.load(open(ROOT / "data" / "pipeline_assets.json")).get("assets", [])
+    global ALIAS
+    ALIAS = {k: v for k, v in json.load(open(ROOT / "data" / "drug-aliases.json")).items() if isinstance(v, list)}
     D = {r["ticker"]: r for r in json.load(open(ROOT / "data" / "data.json"))}
     out = {}
     for a in A:
@@ -39,6 +41,9 @@ def main():
             continue  # registry-only with no active trial: the stage is the highest phase ever reached, not current work
         lead = key((r.get("drug") or "").split(" — ")[0])
         if lead and key(a.get("asset")) == lead:
+            continue
+        # Dec 18 2026: names in data/drug-aliases.json are the lead under another name (EIKN: BDB001 = EIK1001), not a second program
+        if key(a.get("asset")) in {key(x) for x in ALIAS.get(t, [])}:
             continue
         judged = {key(p.get("name")) for p in (r.get("programs") or [])}
         if key(a.get("asset")) in judged:
