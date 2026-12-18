@@ -3051,6 +3051,99 @@ function discFactor(r){ const y=yrsToApproval(r); return y==null?null:1/Math.pow
 const DEV_COST={10:280e6,8:250e6,7:220e6,6:200e6,5:180e6,4:160e6,3:120e6,1:50e6,0:0};
 function commMed(){return 0.5;} // our peak is a central estimate: as likely to be missed as beaten, until the launch odds are judged
 function devCost(y){if(DEV_COST[y]!=null)return DEV_COST[y];const k=Object.keys(DEV_COST).map(Number).sort((a,b)=>a-b);let lo=0,hi=10;k.forEach(x=>{if(x<=y)lo=x;if(x>=y&&hi===10&&x!==10)hi=x;});if(y>=10)return DEV_COST[10];const a=DEV_COST[lo],b=DEV_COST[hi];return hi===lo?a:a+(b-a)*(y-lo)/(hi-lo);}
+// ===================== DCF engine (Dec 18 2026, PM review: one first-principles valuation for every view) =====================
+// Value if it works = DCF of the lead's own cash flows ASSUMING approval (no PoS inside), at the cost of capital (10%): clinical
+// risk lives only in the odds (the old 15% rate on top of PoS double-counted it). Assumptions come from data/dcf-assumptions.json
+// by category (orphan, specialty, primary care, oncology, cell/gene, vaccine), each with a rationale. The lead's dev spend to
+// approval is inside the works case in full; launch SG&A has a fixed floor; post-launch R&D tail; tax with NOLs from the
+// model's own losses; sales ramp (S-curve) to our judged peak, plateau to loss of exclusivity, then erosion. A later entrant
+// behind an approved drug ramps a year slower. If the cash flows need more money than the company has before they turn
+// positive, the shortfall is raised after success at a cost (fees + modest discount). Partner economics: r.econ_share (share
+// of product economics the company keeps, default 1) and r.royalty_rate (company receives a royalty instead) when judged.
+const DCF_A=(function(){try{return {{DATA:dcf-assumptions}};}catch(e){return null;}})();window.DCF_A=DCF_A;
+function dcfCat(r){if(!DCF_A)return null;const C=DCF_A.categories,m=String(r.modality||''),ta=String(r.ta||'')+' '+String(r.indgroup||''),pv=r.prevalence,np=r.net_price;
+  // oncology is checked before vaccine (an oncolytic virus such as REPL's is filed under "Vaccine & microbiome" but sells like a
+  // cancer drug); word-bounded so "Bronchiectasis" does not read as oncology
+  let k;if(/Cell therapy|Gene therapy/i.test(m))k='cellgene';else if(/\bCancer|Oncolog|\bHeme\b|Blood cancer|tumou?r|lymphoma|leukemi|myeloma|melanoma|carcinoma/i.test(ta))k='oncology';else if(/Vaccine|microbiome/i.test(m))k='vaccine';
+  else if((pv>0&&pv<2e5)||np>=1e5)k='orphan';else if(pv>2e6||(np>0&&np<15e3))k='primary';else k='specialty';
+  const bio=/Antibody|protein|Bispecific|ADC|Peptide|RNA|Cell|Gene|Vaccine/i.test(m);const c=C[k];
+  return Object.assign({k:k,bio:bio,cogs:bio?c.cogs_bio:c.cogs_sm},c);}
+function dcfRun(r,o){ // o: {peak, yrs (to approval), start (current annual sales for approved), lateEntrant, ramp+}
+  const A=DCF_A,c=dcfCat(r);if(!A||!c)return null;const rate=A.discount_rate.value,peak=o.peak;if(!(peak>0))return null;
+  const L=Math.max(0,o.yrs||0),ramp=c.ramp+(o.late?A.competition.later_entrant_ramp_years:0)+(o.rampAdd||0),life=c.life,ero=c.erosion;
+  const PT=(A.partner_terms||{})[r.ticker]||{},keep=(typeof r.econ_share==='number')?r.econ_share:(typeof PT.econ_share==='number'?PT.econ_share:1),roy=(typeof r.royalty_rate==='number')?r.royalty_rate:(typeof PT.royalty_rate==='number'?PT.royalty_rate:null);
+  const stg=String(r.stage||'').split(/[ (]/)[0]==='Phase'?String(r.stage).match(/Phase [0-9/]+/)?.[0]:String(r.stage||'').split(' ')[0];
+  const devY=(A.dev_cost_per_year[stg]!=null)?A.dev_cost_per_year[stg]:(L>0?70e6:0);
+  const start=o.start||0,end=L+life+ero+1;let npv=0,npvPre=0,nol=0,cum=0,minCum=0;const rows=[];
+  for(let t=1;t<=end;t++){const since=t-L;let sales;
+    if(since<=0)sales=start;else if(since<=ramp){const x=since/ramp,k=8,lo=1/(1+Math.exp(k/2)),hi=1/(1+Math.exp(-k/2)),f=(1/(1+Math.exp(-k*(x-0.5)))-lo)/(hi-lo);sales=start+(peak-start)*f;}
+    else if(since<=life)sales=peak;else sales=peak*Math.exp(-3*(since-life)/Math.max(1,ero));
+    let net,cogs,sg,rd,ebit;
+    if(roy!=null){net=sales*roy;cogs=0;sg=0;rd=t<=L?(o.dev&&o.dev[t]!=null?o.dev[t]:devY)*0.3:0;ebit=net-rd;}
+    else{const ns=sales*keep*(o.floor===false?1:1);net=ns;cogs=ns*c.cogs;const fl=o.floor===false?0:c.sgna_floor*keep;sg=(since>0||start>0)?Math.max(ns*c.sgna,fl):(t===L?devY*0.25+fl*0.5:devY*0.25); // launch prep in the approval year
+      rd=t<=L?(o.dev&&o.dev[t]!=null?o.dev[t]:devY):ns*A.rd_tail.value;ebit=ns-cogs-sg-rd;}
+    let tax=0;if(ebit<0)nol+=-ebit;else{const u=Math.min(nol,ebit);nol-=u;tax=(ebit-u)*A.tax.value;}
+    const cf=ebit-tax;cum+=cf;minCum=Math.min(minCum,cum);const pv=cf/Math.pow(1+rate,t);npv+=pv;if(t<=L&&!start)npvPre+=pv;rows.push({t:t,dev:t<=L&&!start,sales:sales,net:net,costs:net-ebit,ni:cf,pv:pv});}
+  return {npv:npv,npvPre:npvPre,minCum:minCum,cat:c,rate:rate,ramp:ramp,rows:rows};}
+// Timing from the catalyst (Dec 18 2026): the stage table says a Phase 2 is ~6 years from approval, but a registrational Phase 2
+// whose catalyst is an NDA/BLA submission on a known date is ~1 year from filing to approval. Used only when no judged yrs_appr.
+function dcfFilingYrs(r){if(typeof r.yrs_appr==='number')return null;const c=String(r.catalyst||'');if(!/\b(NDA|BLA|MAA|sNDA|sBLA)\b[^.;]{0,40}(submi|fil)|(submi|fil)[^.;]{0,30}\b(NDA|BLA|MAA)\b/i.test(c))return null;
+  const d=Date.parse(r.cat_date||'');if(!isFinite(d))return null;const t=(d-Date.now())/3.156e10;if(t<-0.25||t>2)return null;return Math.max(1,Math.ceil(Math.max(0,t)+0.9));}
+// Development spend in the works case, year by year: the remaining stages' costs (STAGE_COST, not probability-weighted: in this
+// case every stage happens), stretched or squeezed to the years to approval. With a dated filing: the current stage's cost
+// until the filing, then the filing-stage cost.
+function dcfDev(r,L){const out={};if(!(L>0))return out;const fy=dcfFilingYrs(r);if(fy!=null){const cur=(typeof STAGE_COST!=='undefined'&&STAGE_COST[r.stage])||{annual:60e6};
+    for(let t=1;t<=L;t++)out[t]=t<L?cur.annual:STAGE_COST.Filed.annual;return out;}
+  try{return stageCostStream(r,L,false);}catch(e){return out;}}
+// Best owner (Dec 18 2026): a small product cannot carry its own launch sales force (the SG&A floor), so on its own it can be
+// worth nothing; an established company selling it through an existing sales force has no floor. The product's value is the
+// better of (a) launching it alone and (b) a sale/partnership at DCF_A.acquirer_capture of the no-floor DCF (the seller's share
+// of the deal value; a 50/50 split of the surplus as a neutral bargaining assumption).
+function dcfBest(r,o){const a=dcfRun(r,o);if(!a)return null;const b=dcfRun(r,Object.assign({},o,{floor:false}));const cap=(DCF_A.acquirer_capture||{}).value||0.5;
+  if(b){const pv=b.npvPre+cap*(b.npv-b.npvPre);/* development is still paid in full; only the commercial value is shared */ if(pv>a.npv){b.npv=pv;b.via='partner';return b;}}a.via='alone';return a;}
+// Partner economics (Dec 18 2026): we have no structured partner fields. A judged share sits in dcf-assumptions partner_terms;
+// otherwise, when our notes say the lead is partnered, licensed or earns royalties, the card flags that the DCF assumes the
+// company keeps 100% of the economics.
+function partnerFlag(r){const PT=DCF_A&&(DCF_A.partner_terms||{})[r.ticker];if(PT)return {judged:true,why:PT.why};if(typeof r.econ_share==='number'||typeof r.royalty_rate==='number')return {judged:true,why:'judged in inputs'};
+  const tx=['drug','value_driver','pitch_concise','deal','pipeline_note','notes','val_note','stage_full','diff_detail'].map(k=>String(r[k]||'')).join(' ');
+  const m=tx.match(/[^.;]{0,40}(partner(ed|ship)? with|collaborat\w* with|co-?commerciali\w*|licensed (to|from)|out-?licens\w*|royalt\w*|profit[- ]shar\w*|50\/50)[^.;]{0,40}/i);return m?{judged:false,why:m[0].trim()}:null;}
+window.partnerFlag=partnerFlag;
+function dcfLate(r){return /approved|launched|marketed/i.test(String(r.threat||''))&&!/first[- ]in[- ]class/i.test(String(r.diff_detail||''));}
+window.dcfCat=dcfCat;window.dcfRun=dcfRun;window.dcfBest=dcfBest;
+// Error band (Dec 18 2026): is the edge bigger than our model error? Expected return across a grid: peak ±30%, approval/peak
+// a year later, our odds ±10 pts (launch odds for approved products). Returns the share of the 18 cases on the call's side.
+function edgeBand(r){if(r._eb!==undefined)return r._eb;r._eb=null;const v0=valParts(r);if(!v0)return null;const appr=v0.y0===0,out=[];
+  const p0=appr?(typeof r.pos_comm==='number'?r.pos_comm:v0.pc):r.pos;if(typeof p0!=='number')return null;
+  [0.7,1,1.3].forEach(function(km){[0,1].forEach(function(dy){[-0.1,0,0.1].forEach(function(dp){const x=Object.assign({},r,{_sc:undefined,_eb:undefined,peak_sales:(r.peak_sales||0)*km});
+    const pp=Math.max(0.01,Math.min(0.99,p0+dp));if(appr){x.pos_comm=pp;x.yrs_peak=((typeof r.yrs_peak==='number')?r.yrs_peak:4)+dy;}else{x.pos=pp;x._dy=dy;} // _dy: a year later, keeping how the timing and spend were set
+    let o=null;try{o=scen(x);}catch(e){}if(o&&o.ER!=null&&isFinite(o.ER))out.push(o.ER);});});});
+  if(!out.length)return null;const up=out.filter(function(e){return e>0;}).length,dn=out.filter(function(e){return e<0;}).length;
+  r._eb={n:out.length,up:up,dn:dn,lo:Math.min.apply(null,out),hi:Math.max.apply(null,out)};return r._eb;}
+window.edgeBand=edgeBand;
+// Evidence quality (Dec 18 2026): how much the data behind our odds can be trusted. A: approved, or a randomized / placebo-
+// controlled result (or a positive Phase 3); B: a single-arm trial with n>=50 past Phase 1, or a filing the FDA accepted;
+// C: anything weaker (small open-label, Phase 1, no human efficacy yet). Read from our own efficacy and stage text, so a
+// wrongly worded note can misgrade a name; the grade and its reason show on the card for that reason.
+function evidenceGrade(r){if(r._eg!==undefined)return r._eg;const st=String(r.stage||''),tx=[r.efficacy,r.eff_short,r.stage_full].map(x=>String(x||'')).join(' ');
+  const ns=(tx.match(/\bn\s*=\s*(\d{2,5})/gi)||[]).map(x=>+x.replace(/\D/g,'')),n=ns.length?Math.max.apply(null,ns):null;
+  const rct=/random|placebo|\bpbo\b|double[- ]blind|sham|vs\.? (control|SoC|standard)|controlled|Ph(ase)? ?3[^.;]{0,60}(met|positive|hit|success)|(met|positive|hit)[^.;]{0,40}Ph(ase)? ?3|pivotal[^.;]{0,30}(met|positive)/i.test(tx);
+  const neg=/did not meet|failed|missed|not met|futility/i.test(tx)&&!/\bpositive\b|met (its |the |both )?(primary|co-primary)/i.test(tx); // a miss elsewhere (another indication) does not cancel a positive pivotal
+  let g,why;if(/^Approved/.test(st)){g='A';why='approved';}
+  else if(rct&&!neg){g='A';why='randomized/controlled data';}
+  else if(/^Filed/.test(st)&&/accept|PDUFA/i.test(tx)){g='B';why='filing accepted';}
+  else if(n!=null&&n>=50&&/registrational|pivotal|accelerated/i.test(tx)&&!/^(Phase 1|Preclinical)/.test(st)){g='B';why='registrational single-arm, n='+n;}
+  else if(n!=null&&n>=50&&!/^(Phase 1|Preclinical)/.test(st)){g='B';why='single-arm, n='+n;} // Phase 1 expansion data is a dose-finding signal, not B
+  else{g='C';why=n!=null?'small open-label, n='+n:(/Phase 1|Preclinical/.test(st)?'early-stage, no controlled data':'no controlled data found');}
+  r._eg={g:g,why:why,n:n};return r._eg;}
+window.evidenceGrade=evidenceGrade;
+// Book tests for one name (Dec 18 2026), for the cards: in the book, or the first test it fails (TOP20 in synth2 sets
+// TOP20_WHY). short = a few words for a chip; long = the full reason.
+function bookTests(r){if(!/LONG|SHORT|BUY/.test(r.call||''))return null;const W=(window.TOP20_WHY||{})[r.ticker],eg=window.evidenceGrade?evidenceGrade(r):null,eb=window.edgeBand?edgeBand(r):null;
+  const side=/SHORT/.test(r.call)?-1:1,on=eb&&eb.n?(side>0?eb.up:eb.dn)+'/'+eb.n+' cases '+(side>0?'up':'down'):'';
+  if(!W){const fl=(window.TOP20_FLAG||{})[r.ticker];const pf=window.partnerFlag?partnerFlag(r):null;return {ok:/STRONG/.test(r.call),short:/STRONG/.test(r.call)?'all tests pass':'',long:[side>0&&eg?'evidence '+eg.g+' ('+eg.why+')':'',on,fl||'',pf&&!pf.judged?'partner terms not modeled':''].filter(Boolean).join(' · ')};}
+  const f=W.split('; ')[0],sh=/error band/.test(f)?'edge inside error band':/dated/.test(f)?'no dated test ≤18 mo':/evidence/.test(f)?'evidence too thin':/small/.test(f)?'too small to hold':f;
+  return {ok:false,short:sh,long:W+(on&&!/error band/.test(W)?' · '+on:'')};}
+window.bookTests=bookTests;
 function valParts(r){
   // r.ps_mult: a judged sales multiple for businesses the standard takeout multiple does not fit (mature, declining or
   // indebted commercial products are worth less per $ of sales than a growing launch)
@@ -3067,6 +3160,13 @@ function valParts(r){
   // into the data as explicit inputs (patch 2026-11-27_bake_rule_values.py) and flagged for review (r.inp_review).
   let y=(typeof r.yrs_appr==='number')?r.yrs_appr:y0; if(y!==y0)N.push('approval in ~'+y+' yrs (judged; typical for the stage '+y0+')');
   const df=1/Math.pow(1+state.discRate,y); let lead=PM*pk*pos*df, book=0, Lu=PM*pk*df, Lf=0, pc=pos;
+  // DCF engine (Dec 18 2026): every name without a judged sales multiple (r.ps_mult = mature / declining franchises) is valued
+  // by the DCF. Works = the lead's DCF assuming approval; the lead's spend to approval is inside it, so it is not subtracted
+  // again below; a post-success funding shortfall is (see fundCost).
+  const useDCF=!!DCF_A&&typeof r.ps_mult!=='number'&&pk>0;let D=null,fundCost=0,lpk=PM*df;
+  if(useDCF&&y0>0){const fy=dcfFilingYrs(r);if(fy!=null&&fy<y){N.push('approval in ~'+fy+' yr'+(fy>1?'s':'')+' (filing dated in the catalyst; the stage table says '+y+')');y=fy;}const dev=dcfDev(r,y);if(r._dy){y+=r._dy;dev[y]=dev[y-1]||0;}D=dcfBest(r,{peak:pk,yrs:y,late:dcfLate(r),dev:dev});if(D){Lu=Math.max(0,D.npv);lead=pos*Lu;lpk=pk>0?Lu/pk:lpk;
+    const need=Math.max(0,-D.minCum-Math.max(0,netCash(r)));fundCost=need*DCF_A.post_success_funding_cost.value;
+    N.push('works: DCF at '+Math.round(D.rate*100)+'% ('+D.cat.label+(D.via==='partner'?', sold/partnered: too small to carry its own sales force':'')+': SG&A '+Math.round(D.cat.sgna*100)+'% (min '+fmtB(D.cat.sgna_floor)+'/yr), '+D.ramp+'-yr ramp) = '+fmtB(Lu)+(need>0?'; needs '+fmtB(need)+' more cash before profit (cost '+fmtB(fundCost)+')':''));}}
   const rq=r.rev_q, run=(typeof rq==='number'&&rq>0)?4*rq:0;
   // Approved products (Nov 27 2026): a launch is a bet too. If it reaches our peak, the product is worth peak x the multiple,
   // discounted to the peak year (r.yrs_peak, else ~4 years); if it stalls it is worth today's sales run-rate x the multiple.
@@ -3076,7 +3176,9 @@ function valParts(r){
     pc=(typeof r.pos_comm==='number')?r.pos_comm:(run>=.7*pk?pos:Math.min(pos,commMed())); // Dec 1 2026: an approval PoS is not launch odds; an unjudged launch still short of 70% of our peak gets even odds at bestif(typeof r.pos_comm!=='number'&&!(pos<1))N.push('launch odds not judged yet: even odds on reaching our peak (a central estimate)');
     // if the launch stalls at today's sales and the company is losing money at that scale, the product does not cover its
     // costs: worth about a year of sales, not the multiple a profitable product earns
-    const lossy=typeof r.net_income==='number'&&r.net_income<0;Lf=run*(lossy?Math.min(PM,1):PM);Lu=Math.max(Lf,PM*pk*dfp);lead=Lf+pc*(Lu-Lf);
+    const lossy=typeof r.net_income==='number'&&r.net_income<0;Lf=run*(lossy?Math.min(PM,1):PM);Lu=Math.max(Lf,PM*pk*dfp);
+    if(useDCF){const Dw=dcfBest(r,{peak:Math.max(pk,run),yrs:0,start:run}),Ds=dcfBest(r,{peak:Math.max(run,1e6),yrs:0,start:run,rampAdd:0});if(Dw&&Ds){Lf=Math.max(0,Ds.npv);Lu=Math.max(Lf,Dw.npv);D=Dw;lpk=pk>0?Lu/pk:lpk;N.push('launch DCF at '+Math.round(Dw.rate*100)+'% ('+Dw.cat.label+'): reaches our peak '+fmtB(Lu)+', stalls at today\u2019s sales '+fmtB(Lf));}}
+    lead=Lf+pc*(Lu-Lf);
     if(lossy&&run)N.push('stall case: today\u2019s sales at 1x (loss-making at this scale)');
     N.push(pk>run?'launch: '+fmtB(run)+'/yr now, '+fmtB(pk)+' peak in ~'+yp+' yrs at '+Math.round(pc*100)+'% odds':'current sales '+fmtB(run)+'/yr at or above our peak');}
   // Nov 28 2026: debt is already netted from cash in netCash(), so it is not subtracted here again (it was counted twice)
@@ -3090,13 +3192,13 @@ function valParts(r){
   const VALUED={marketed:1,contributor:1};
   const skipped=(r.programs||[]).filter(p=>!VALUED[p.kind]&&p.peak>0&&p.pos>0);
   if(skipped.length)N.push('not valued (lead-only): '+skipped.map(p=>p.name).join('; '));
-  let other=0;(r.programs||[]).forEach(p=>{if(!(p.peak>0&&p.pos>0)||!VALUED[p.kind])return;const yy=p.y||6,v2=PM*p.peak*p.pos/Math.pow(1+state.discRate,yy)-0.6*devCost(yy)*.5;other+=Math.max(0,v2);N.push('+ '+p.name+' '+fmtB(p.peak)+' peak × '+Math.round(p.pos*100)+'% PoS, '+yy+' yrs');});
+  let other=0;(r.programs||[]).forEach(p=>{if(!(p.peak>0&&p.pos>0)||!VALUED[p.kind])return;const yy=p.y||6;let v2=PM*p.peak*p.pos/Math.pow(1+state.discRate,yy)-0.6*devCost(yy)*.5;if(useDCF){const Dp=dcfRun(r,{peak:p.peak,yrs:yy,late:false});if(Dp)v2=p.pos*Dp.npv;}other+=Math.max(0,v2);N.push('+ '+p.name+' '+fmtB(p.peak)+' peak × '+Math.round(p.pos*100)+'% PoS, '+yy+' yrs');});
   book+=other;
   if(r._fin)N.push('Financing: '+(Math.round(r._fin.rw*10)/10)+' quarters of cash; raising '+fmtB(r._fin.R)+' to reach 8 quarters at ~15% below today\u2019s price would hand new holders '+Math.round(r._fin.dil*100)+'% of the company (≈ '+fmtB(r._fin.cost)+' of our value). Not in the call; see the financing check');
   const prev=r.prevalence, sf=(typeof prev==='number'&&prev>0&&prev<50000)?.6:(typeof prev==='number'&&prev>2e6)?1.5:1;
-  const cost=(typeof r.dev_cost==='number')?r.dev_cost:0.6*devCost(y)*sf; if(cost)N.push('− '+fmtB(cost)+' expected spend to approval');
+  const cost=(D&&y0>0)?fundCost:(typeof r.dev_cost==='number')?r.dev_cost:0.6*devCost(y)*sf; if(cost&&!(D&&y0>0))N.push('− '+fmtB(cost)+' expected spend to approval');
   if(r.val_note)N.unshift(r.val_note);
-  return {lead:lead,book:book,cost:cost,npv:lead+book-cost,notes:N,pk:pk,pos:pos,df:df,y:y,y0:y0,run:run,Lu:Lu,Lf:Lf,pc:pc,pcj:typeof r.pos_comm==='number'};
+  return {dcf:D,lpk:lpk,lead:lead,book:book,cost:cost,npv:lead+book-cost,notes:N,pk:pk,pos:pos,df:df,y:y,y0:y0,run:run,Lu:Lu,Lf:Lf,pc:pc,pcj:typeof r.pos_comm==='number'};
 }
 
 // ---- Scenarios (Nov 27 2026, PM review: first principles, no point scores). Each company is two outcomes for its lead:
@@ -3167,9 +3269,9 @@ function scen(r){
   o.side=o.gL>o.gS?'l':o.gS>o.gL?'s':'n';o.g=Math.max(o.gL,o.gS);o.kL=KELLY_FRAC*o.fL;o.kS=KELLY_FRAC*o.fS;
   r._sc=o;return o;}
 window.scen=scen;window.KELLY_FRAC=KELLY_FRAC;
-function impliedOdds(r){const v=valParts(r);if(!v||typeof r.mc!=='number')return null;const cash=netCash(r),mkt=r.mc-cash-v.book+v.cost,M=state.psMult;
-  if(v.y0===0)return {approved:true,mktSales:mkt/M,ourSales:Math.max(v.pk*v.pos,v.run||0),run:v.run,y:0};
-  const den=M*v.pk*v.df;return den>0?{approved:false,imp:mkt/den,ours:v.pos,pk:v.pk,y:v.y,y0:v.y0,cost:v.cost,mktSales:(v.pos>0&&M*v.df>0)?mkt/(M*v.df*v.pos):null,ourSales:v.pk}:null;}
+function impliedOdds(r){const v=valParts(r);if(!v||typeof r.mc!=='number')return null;const cash=netCash(r),mkt=r.mc-cash-v.book+v.cost,M=state.psMult,LP=v.lpk||M*v.df;
+  if(v.y0===0)return {approved:true,mktSales:mkt/LP,ourSales:Math.max(v.pk*v.pos,v.run||0),run:v.run,y:0};
+  const den=LP*v.pk;return den>0?{approved:false,imp:mkt/den,ours:v.pos,pk:v.pk,y:v.y,y0:v.y0,cost:v.cost,mktSales:(v.pos>0&&LP>0)?mkt/(LP*v.pos):null,ourSales:v.pk}:null;}
 window.impliedOdds=impliedOdds;
 // Variant view: what the current price implies about the lead program vs what we assume, in one sentence.
 function variantView(r){
@@ -3665,11 +3767,11 @@ function scenHtml(r){r._sc=undefined;const o=scen(r);if(!o)return '';const P=v=>
        `<circle cx="${op}" cy="70" r="5" fill="var(--text)"/><text x="${op}" y="60" text-anchor="middle" fill="var(--text)" font-weight="600">our odds ${P(o.p)}</text></svg>`;}
     // Nov 28 2026: the numbers behind the picture, one line each
     const PM0=(r.ps_mult||state.psMult),kv=(k,x)=>`<div class="sc-k">${k}</div><div class="sc-v">${x}</div>`;
-    h+=`<div class="sc-kv">`+kv(appr?'Reaches our peak':'If it works',`<b>${fmtB(o.Vs)}</b> (${X(o.Vs/o.mc)} today) · ${fmtB(v.pk)} peak${appr?'':', approval in ~'+v.y+' yrs'} at ${PM0}x${v.cost>0?', less '+fmtB(v.cost)+' spend':''}${v.book>0?', plus '+fmtB(v.book)+' other programs':''}, plus net cash`)+
+    h+=`<div class="sc-kv">`+kv(appr?'Reaches our peak':'If it works',`<b>${fmtB(o.Vs)}</b> (${X(o.Vs/o.mc)} today) · ${fmtB(v.pk)} peak${appr?'':', approval in ~'+v.y+' yrs'} ${v.dcf?' · DCF at '+Math.round(v.dcf.rate*100)+'% ('+v.dcf.cat.label+')':' at '+PM0+'x'}${v.cost>0?', less '+fmtB(v.cost)+(v.dcf?' post-success funding':' spend'):''}${v.book>0?', plus '+fmtB(v.book)+' other programs':''}, plus net cash`)+
       kv(appr?'If it stalls':'If it fails',`<b>${fmtB(o.Vf)}</b> (${o.Vf>=o.mc?'+':'−'}${Math.round(Math.abs(o.Vf/o.mc-1)*100)}%) · ${appr?'today\u2019s sales value':'the lead is worth nothing'}, plus cash left after the readout${v.book>0?' and the other programs':''}`)+
       kv('Odds',`ours <b>${P(o.p)}</b> · the price\u2019s ${o.pImp==null?'more than our best case':P(Math.max(0,o.pImp))} · we bet on ${P(o.pu)} (${P(o.W)} weight on our view, set by our track record)`)+
       kv('Expected',`<b>${o.ER>=0?'+':''}${Math.round(o.ER*100)}%</b>${o.ERo!=null&&Math.abs(o.ERo-o.ER)>.005?' (on our view alone '+(o.ERo>=0?'+':'')+Math.round(o.ERo*100)+'%)':''}`)+`</div>`;
-    if(!appr&&o.p>0&&v.df>0){const PMx=(r.ps_mult||state.psMult),pki=((o.mc-(1-o.p)*o.Vf)/o.p-v.book+v.cost-o.cash)/(PMx*v.df);h+=row('What the price pays for',pki>0?`at our ${P(o.p)} PoS, today\u2019s price pays for about ${fmtB(pki)} of peak sales; we estimate ${fmtB(v.pk)}${pki<v.pk*.5?' (the market sees a much smaller drug, or doubts the odds: which is it?)':pki>v.pk*1.5?' (the market sees a bigger drug than we do)':''}.`:'at our PoS the price pays for nothing beyond the cash left if it fails.');}
+    if(!appr&&o.p>0&&v.df>0){const PMx=(r.ps_mult||state.psMult),pki=((o.mc-(1-o.p)*o.Vf)/o.p-v.book+v.cost-o.cash)/(v.lpk||PMx*v.df);h+=row('What the price pays for',pki>0?`at our ${P(o.p)} PoS, today\u2019s price pays for about ${fmtB(pki)} of peak sales; we estimate ${fmtB(v.pk)}${pki<v.pk*.5?' (the market sees a much smaller drug, or doubts the odds: which is it?)':pki>v.pk*1.5?' (the market sees a bigger drug than we do)':''}.`:'at our PoS the price pays for nothing beyond the cash left if it fails.');}
   }
   else h+=row(o.shell?'Cash shell':'No binary event ahead',`${o.shell?'worth its cash after burn and wind-down':'our base case'} ${fmtB(o.EVo)} vs ${fmtB(o.mc)}; the stock moves about ${P(o.sigma)} a year, which sets the bet size.`);
   if(!o.binary)h+=row('Expected',`${o.ER>=0?'+':''}${Math.round(o.ER*100)}%${o.ERo!=null&&Math.abs(o.ERo-o.ER)>.005?' (on our view alone '+(o.ERo>=0?'+':'')+Math.round(o.ERo*100)+'%)':''}.`);

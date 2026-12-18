@@ -1,0 +1,1313 @@
+{
+ "asof": "2026-12-18",
+ "before": "origin/main bd0106f (3x peak multiple at 15%)",
+ "after": "framework-v2 (DCF engine + book tests)",
+ "call_changes": [
+  {
+   "t": "AUTL",
+   "from": "WATCH",
+   "to": "SHORT",
+   "er_from": 16,
+   "er_to": -21
+  },
+  {
+   "t": "ALLO",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 40,
+   "er_to": 1
+  },
+  {
+   "t": "LYEL",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 56,
+   "er_to": -7
+  },
+  {
+   "t": "IPHA",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": -11,
+   "er_to": -47
+  },
+  {
+   "t": "CTOR",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": -14,
+   "er_to": -26
+  },
+  {
+   "t": "SNDX",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_from": 43,
+   "er_to": 112
+  },
+  {
+   "t": "DMRA",
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "er_from": -36,
+   "er_to": -35
+  },
+  {
+   "t": "IMMX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 48,
+   "er_to": 7
+  },
+  {
+   "t": "BCYC",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 20,
+   "er_to": 11
+  },
+  {
+   "t": "CMPX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 31,
+   "er_to": -5
+  },
+  {
+   "t": "ZYME",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -26,
+   "er_to": 34
+  },
+  {
+   "t": "AGEN",
+   "from": "WATCH",
+   "to": "SHORT",
+   "er_from": -4,
+   "er_to": -24
+  },
+  {
+   "t": "CRDF",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 105,
+   "er_to": -10
+  },
+  {
+   "t": "TLX",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -10,
+   "er_to": 19
+  },
+  {
+   "t": "ORIC",
+   "from": "WATCH",
+   "to": "SHORT",
+   "er_from": 7,
+   "er_to": -19
+  },
+  {
+   "t": "CELC",
+   "from": "WATCH",
+   "to": "STRONG BUY",
+   "er_from": 11,
+   "er_to": 35
+  },
+  {
+   "t": "VSTM",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 4,
+   "er_to": 37
+  },
+  {
+   "t": "GNLX",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": -9,
+   "er_to": -42
+  },
+  {
+   "t": "PMVP",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 42,
+   "er_to": 25
+  },
+  {
+   "t": "FTH",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 16,
+   "er_to": 10
+  },
+  {
+   "t": "AVBP",
+   "from": "WATCH",
+   "to": "SHORT",
+   "er_from": -7,
+   "er_to": -19
+  },
+  {
+   "t": "BBOT",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 17,
+   "er_to": 12
+  },
+  {
+   "t": "NVCT",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_from": 16,
+   "er_to": 47
+  },
+  {
+   "t": "BDTX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 15,
+   "er_to": 6
+  },
+  {
+   "t": "MOLN",
+   "from": "AVOID",
+   "to": "WATCH",
+   "er_from": -17,
+   "er_to": -15
+  },
+  {
+   "t": "LXEO",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 63,
+   "er_to": 9
+  },
+  {
+   "t": "TNYA",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 19,
+   "er_to": -4
+  },
+  {
+   "t": "MLYS",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "er_from": 88,
+   "er_to": 13
+  },
+  {
+   "t": "TENX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 16,
+   "er_to": -9
+  },
+  {
+   "t": "SGMT",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 27,
+   "er_to": -12
+  },
+  {
+   "t": "VRCA",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": 6,
+   "er_to": -45
+  },
+  {
+   "t": "MDWD",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 38,
+   "er_to": -39
+  },
+  {
+   "t": "FDMT",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_from": 101,
+   "er_to": 45
+  },
+  {
+   "t": "OCGN",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 53,
+   "er_to": -13
+  },
+  {
+   "t": "TARS",
+   "from": "WATCH",
+   "to": "STRONG BUY",
+   "er_from": 13,
+   "er_to": 23
+  },
+  {
+   "t": "PHAT",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_from": 98,
+   "er_to": 100
+  },
+  {
+   "t": "PHVS",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 21,
+   "er_to": 13
+  },
+  {
+   "t": "BCRX",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": -16,
+   "er_to": 15
+  },
+  {
+   "t": "CLDX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 22,
+   "er_to": -7
+  },
+  {
+   "t": "AGMB",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_from": 70,
+   "er_to": 68
+  },
+  {
+   "t": "ABVX",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 46,
+   "er_to": 25
+  },
+  {
+   "t": "SYRE",
+   "from": "STRONG SHORT",
+   "to": "SHORT",
+   "er_from": -31,
+   "er_to": -30
+  },
+  {
+   "t": "VTVT",
+   "from": "LONG",
+   "to": "AVOID",
+   "er_from": 24,
+   "er_to": -34
+  },
+  {
+   "t": "NKTX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 30,
+   "er_to": -4
+  },
+  {
+   "t": "UPB",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 369,
+   "er_to": 169
+  },
+  {
+   "t": "ANNX",
+   "from": "LONG",
+   "to": "STRONG BUY",
+   "er_from": 227,
+   "er_to": 256
+  },
+  {
+   "t": "ELDN",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 34,
+   "er_to": -3
+  },
+  {
+   "t": "QTTB",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 19,
+   "er_to": -8
+  },
+  {
+   "t": "NKTR",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 35,
+   "er_to": 5
+  },
+  {
+   "t": "TTRX",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": 0,
+   "er_to": -46
+  },
+  {
+   "t": "AVTX",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "er_from": 54,
+   "er_to": 14
+  },
+  {
+   "t": "ALMS",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 162,
+   "er_to": 38
+  },
+  {
+   "t": "XBIT",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 14,
+   "er_to": 27
+  },
+  {
+   "t": "FATE",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 43,
+   "er_to": 3
+  },
+  {
+   "t": "ANAB",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 1,
+   "er_to": 19
+  },
+  {
+   "t": "VIR",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 27,
+   "er_to": 12
+  },
+  {
+   "t": "PCVX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 27,
+   "er_to": 10
+  },
+  {
+   "t": "PROK",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 26,
+   "er_to": -13
+  },
+  {
+   "t": "AKBA",
+   "from": "STRONG BUY",
+   "to": "LONG",
+   "er_from": 90,
+   "er_to": 90
+  },
+  {
+   "t": "UNCY",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 50,
+   "er_to": -7
+  },
+  {
+   "t": "GYRE",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 10,
+   "er_to": 18
+  },
+  {
+   "t": "PLX",
+   "from": "WATCH",
+   "to": "SHORT",
+   "er_from": -7,
+   "er_to": -17
+  },
+  {
+   "t": "ZVRA",
+   "from": "WATCH",
+   "to": "LONG",
+   "er_from": 7,
+   "er_to": 29
+  },
+  {
+   "t": "ALT",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 69,
+   "er_to": 1
+  },
+  {
+   "t": "VANI",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": -7,
+   "er_to": -34
+  },
+  {
+   "t": "GUTS",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": 12,
+   "er_to": -47
+  },
+  {
+   "t": "RANI",
+   "from": "WATCH",
+   "to": "AVOID",
+   "er_from": 5,
+   "er_to": -24
+  },
+  {
+   "t": "DYN",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 15,
+   "er_to": 4
+  },
+  {
+   "t": "SLDB",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 38,
+   "er_to": 3
+  },
+  {
+   "t": "CPIX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 48,
+   "er_to": -16
+  },
+  {
+   "t": "PRTA",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 15,
+   "er_to": -16
+  },
+  {
+   "t": "QURE",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 22,
+   "er_to": -3
+  },
+  {
+   "t": "ACIU",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 32,
+   "er_to": 11
+  },
+  {
+   "t": "CING",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 40,
+   "er_to": -13
+  },
+  {
+   "t": "DFTX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 16,
+   "er_to": -12
+  },
+  {
+   "t": "GHRS",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 63,
+   "er_to": 13
+  },
+  {
+   "t": "HELP",
+   "from": "LONG",
+   "to": "SHORT",
+   "er_from": 34,
+   "er_to": -26
+  },
+  {
+   "t": "NERV",
+   "from": "LONG",
+   "to": "AVOID",
+   "er_from": 77,
+   "er_to": -42
+  },
+  {
+   "t": "APMD",
+   "from": "STRONG BUY",
+   "to": "WATCH",
+   "er_from": 36,
+   "er_to": -8
+  },
+  {
+   "t": "SCTX",
+   "from": "LONG",
+   "to": "WATCH",
+   "er_from": 44,
+   "er_to": 29
+  },
+  {
+   "t": "ALNY",
+   "from": "SHORT",
+   "to": "WATCH",
+   "er_from": -17,
+   "er_to": 0
+  },
+  {
+   "t": "KRSA",
+   "from": "SHORT",
+   "to": "STRONG SHORT",
+   "er_from": -37,
+   "er_to": -38
+  },
+  {
+   "t": "CTY",
+   "from": "SHORT",
+   "to": "STRONG SHORT",
+   "er_from": -35,
+   "er_to": -40
+  }
+ ],
+ "book_before": {
+  "L": [
+   {
+    "t": "ALMS",
+    "er": 162,
+    "size_pct": 2.4,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "ACHV",
+    "er": 165,
+    "size_pct": 2.8,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "MLYS",
+    "er": 88,
+    "size_pct": 5.6,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "NTLA",
+    "er": 100,
+    "size_pct": 6.3,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "UPB",
+    "er": 369,
+    "size_pct": 0.4,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "RGNX",
+    "er": 127,
+    "size_pct": 2.1,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "LEGN",
+    "er": 55,
+    "size_pct": 8.0,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "AGIO",
+    "er": 59,
+    "size_pct": 8.0,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "GPCR",
+    "er": 76,
+    "size_pct": 7.5,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "OCUL",
+    "er": 106,
+    "size_pct": 6.1,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "AKBA",
+    "er": 90,
+    "size_pct": 0.2,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "APMD",
+    "er": 36,
+    "size_pct": 3.6,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "ABVX",
+    "er": 46,
+    "size_pct": 8.0,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "AVTX",
+    "er": 54,
+    "size_pct": 2.0,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "PMVP",
+    "er": 42,
+    "size_pct": 0.3,
+    "evidence": null,
+    "band": null
+   }
+  ],
+  "S": [
+   {
+    "t": "LYCA",
+    "er": -39,
+    "size_pct": 3.0,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "SEPN",
+    "er": -36,
+    "size_pct": 3.0,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "NBTX",
+    "er": -34,
+    "size_pct": 3.0,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "SYRE",
+    "er": -31,
+    "size_pct": 5.0,
+    "evidence": null,
+    "band": null
+   },
+   {
+    "t": "DMRA",
+    "er": -36,
+    "size_pct": 3.0,
+    "evidence": null,
+    "band": null
+   }
+  ]
+ },
+ "book_after": {
+  "L": [
+   {
+    "t": "ANNX",
+    "er": 256,
+    "size_pct": 1.7,
+    "evidence": "B",
+    "band": 18
+   },
+   {
+    "t": "AGIO",
+    "er": 55,
+    "size_pct": 8.0,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "SNDX",
+    "er": 112,
+    "size_pct": 3.5,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "OCUL",
+    "er": 66,
+    "size_pct": 6.1,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "NTLA",
+    "er": 49,
+    "size_pct": 6.3,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "GPCR",
+    "er": 34,
+    "size_pct": 7.5,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "PHAT",
+    "er": 100,
+    "size_pct": 2.2,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "CELC",
+    "er": 35,
+    "size_pct": 6.2,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "LEGN",
+    "er": 25,
+    "size_pct": 8.0,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "TARS",
+    "er": 23,
+    "size_pct": 7.8,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "FDMT",
+    "er": 45,
+    "size_pct": 3.7,
+    "evidence": "B",
+    "band": 18
+   },
+   {
+    "t": "NVCT",
+    "er": 47,
+    "size_pct": 3.3,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "RGNX",
+    "er": 66,
+    "size_pct": 2.1,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "ACHV",
+    "er": 40,
+    "size_pct": 2.8,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "AGMB",
+    "er": 68,
+    "size_pct": 1.4,
+    "evidence": "B",
+    "band": 18
+   }
+  ],
+  "S": [
+   {
+    "t": "NBTX",
+    "er": -39,
+    "size_pct": 3.0,
+    "evidence": "C",
+    "band": 18
+   },
+   {
+    "t": "CTY",
+    "er": -40,
+    "size_pct": 3.0,
+    "evidence": "C",
+    "band": 18
+   },
+   {
+    "t": "LYCA",
+    "er": -39,
+    "size_pct": 3.0,
+    "evidence": "A",
+    "band": 18
+   },
+   {
+    "t": "KRSA",
+    "er": -38,
+    "size_pct": 3.0,
+    "evidence": "C",
+    "band": 18
+   },
+   {
+    "t": "SEPN",
+    "er": -35,
+    "size_pct": 3.0,
+    "evidence": "C",
+    "band": 18
+   }
+  ]
+ },
+ "exits": {
+  "ABVX": "edge inside our error band: 15 of 18 cases up, worst -6%",
+  "AKBA": "too small to hold: max 0.2% of NAV (liquidity (10 days of 20% ADV))",
+  "ALMS": "outranked or call changed to LONG",
+  "APMD": "outranked or call changed to WATCH",
+  "AVTX": "outranked or call changed to WATCH",
+  "DMRA": "outranked or call changed to SHORT",
+  "MLYS": "outranked or call changed to WATCH",
+  "PMVP": "too small to hold: max 0.3% of NAV (liquidity (10 days of 20% ADV))",
+  "SYRE": "outranked or call changed to SHORT",
+  "UPB": "too small to hold: max 0.4% of NAV (4.9% of the company)"
+ },
+ "entries": [
+  "AGMB",
+  "ANNX",
+  "CELC",
+  "CTY",
+  "FDMT",
+  "KRSA",
+  "NVCT",
+  "PHAT",
+  "SNDX",
+  "TARS"
+ ],
+ "blocked_by": {
+  "evidence too thin": 14,
+  "edge inside our error band": 37,
+  "no dated test within 18 months": 8,
+  "too small to hold": 14
+ },
+ "n_blocked": 50,
+ "er_distribution": {
+  "before": {
+   "n": 396,
+   "median": -3.1,
+   "share_over_50": 0.131,
+   "share_under_minus20": 0.265
+  },
+  "after": {
+   "n": 396,
+   "median": -12.6,
+   "share_over_50": 0.051,
+   "share_under_minus20": 0.351
+  }
+ },
+ "median_er_by_stage": {
+  "Filed": {
+   "n": 32,
+   "before": 15,
+   "after": 0
+  },
+  "Phase 1/2": {
+   "n": 26,
+   "before": -16,
+   "after": -23
+  },
+  "Phase 3": {
+   "n": 92,
+   "before": 6,
+   "after": -14
+  },
+  "Phase 2": {
+   "n": 79,
+   "before": 4,
+   "after": -11
+  },
+  "Preclinical": {
+   "n": 11,
+   "before": -31,
+   "after": -34
+  },
+  "Phase 2/3": {
+   "n": 17,
+   "before": 21,
+   "after": -12
+  },
+  "Approved": {
+   "n": 88,
+   "before": -14,
+   "after": -8
+  },
+  "Commercial": {
+   "n": 5,
+   "before": -1,
+   "after": 2
+  },
+  "Phase 1": {
+   "n": 33,
+   "before": -22,
+   "after": -24
+  }
+ },
+ "calls_count": {
+  "before": {
+   "WATCH": 238,
+   "STRONG BUY": 15,
+   "SHORT": 22,
+   "LONG": 90,
+   "AVOID": 26,
+   "STRONG SHORT": 5,
+   "HOLD": 3
+  },
+  "after": {
+   "WATCH": 257,
+   "STRONG BUY": 15,
+   "SHORT": 27,
+   "LONG": 57,
+   "AVOID": 35,
+   "HOLD": 3,
+   "STRONG SHORT": 5
+  }
+ },
+ "named": {
+  "PMVP": {
+   "call": [
+    "STRONG BUY",
+    "LONG"
+   ],
+   "er": [
+    42,
+    25
+   ],
+   "works_dcf_lead_M": 43,
+   "category": "oncology",
+   "via": "partner",
+   "evidence": "B",
+   "band_up": 18,
+   "not_in_book": "too small to hold: max 0.3% of NAV (liquidity (10 days of 20% ADV))"
+  },
+  "REPL": {
+   "call": [
+    "WATCH",
+    "WATCH"
+   ],
+   "er": [
+    -30,
+    -25
+   ],
+   "works_dcf_lead_M": 1695,
+   "category": "oncology",
+   "via": "alone",
+   "evidence": "A",
+   "band_up": 0,
+   "not_in_book": null
+  },
+  "MLYS": {
+   "call": [
+    "STRONG BUY",
+    "WATCH"
+   ],
+   "er": [
+    88,
+    13
+   ],
+   "works_dcf_lead_M": 1062,
+   "category": "primary",
+   "via": "alone",
+   "evidence": "A",
+   "band_up": 12,
+   "not_in_book": null
+  },
+  "NTLA": {
+   "call": [
+    "STRONG BUY",
+    "STRONG BUY"
+   ],
+   "er": [
+    100,
+    49
+   ],
+   "works_dcf_lead_M": 2332,
+   "category": "cellgene",
+   "via": "alone",
+   "evidence": "A",
+   "band_up": 18,
+   "not_in_book": null
+  },
+  "XENE": {
+   "call": [
+    "LONG",
+    "LONG"
+   ],
+   "er": [
+    35,
+    16
+   ],
+   "works_dcf_lead_M": 5552,
+   "category": "specialty",
+   "via": "alone",
+   "evidence": "A",
+   "band_up": 15,
+   "not_in_book": "edge inside our error band: 15 of 18 cases up, worst -5%"
+  },
+  "ANNX": {
+   "call": [
+    "LONG",
+    "STRONG BUY"
+   ],
+   "er": [
+    227,
+    256
+   ],
+   "works_dcf_lead_M": 3907,
+   "category": "orphan",
+   "via": "alone",
+   "evidence": "B",
+   "band_up": 18,
+   "not_in_book": null
+  },
+  "TARA": {
+   "call": [
+    "LONG",
+    "LONG"
+   ],
+   "er": [
+    147,
+    114
+   ],
+   "works_dcf_lead_M": 1300,
+   "category": "oncology",
+   "via": "alone",
+   "evidence": "B",
+   "band_up": 18,
+   "not_in_book": null
+  },
+  "ALMS": {
+   "call": [
+    "STRONG BUY",
+    "LONG"
+   ],
+   "er": [
+    162,
+    38
+   ],
+   "works_dcf_lead_M": 556,
+   "category": "primary",
+   "via": "partner",
+   "evidence": "A",
+   "band_up": 18,
+   "not_in_book": null
+  },
+  "ACHV": {
+   "call": [
+    "STRONG BUY",
+    "STRONG BUY"
+   ],
+   "er": [
+    165,
+    40
+   ],
+   "works_dcf_lead_M": 981,
+   "category": "primary",
+   "via": "alone",
+   "evidence": "A",
+   "band_up": 18,
+   "not_in_book": null
+  },
+  "LEGN": {
+   "call": [
+    "STRONG BUY",
+    "STRONG BUY"
+   ],
+   "er": [
+    55,
+    25
+   ],
+   "works_dcf_lead_M": 5219,
+   "category": "cellgene",
+   "via": "alone",
+   "evidence": "A",
+   "band_up": 18,
+   "not_in_book": null
+  },
+  "UPB": {
+   "call": [
+    "STRONG BUY",
+    "LONG"
+   ],
+   "er": [
+    369,
+    169
+   ],
+   "works_dcf_lead_M": 770,
+   "category": "specialty",
+   "via": "alone",
+   "evidence": "A",
+   "band_up": 18,
+   "not_in_book": "too small to hold: max 0.4% of NAV (4.9% of the company)"
+  },
+  "AKBA": {
+   "call": [
+    "STRONG BUY",
+    "LONG"
+   ],
+   "er": [
+    90,
+    90
+   ],
+   "works_dcf_lead_M": 139,
+   "category": null,
+   "via": null,
+   "evidence": "A",
+   "band_up": 18,
+   "not_in_book": "too small to hold: max 0.2% of NAV (liquidity (10 days of 20% ADV))"
+  }
+ },
+ "large_cap_check": {
+  "ALNY": {
+   "mc_B": 22.9,
+   "lead_dcf_B": 33.4,
+   "other_B": 1.6,
+   "cash_B": 3.6,
+   "er": 0
+  },
+  "UTHR": {
+   "mc_B": 23.8,
+   "lead_dcf_B": 10.5,
+   "other_B": 10.0,
+   "cash_B": 3.5,
+   "er": -1
+  },
+  "BMRN": {
+   "mc_B": 12.7,
+   "lead_dcf_B": 15.4,
+   "other_B": 0.0,
+   "cash_B": 0.7,
+   "er": -5
+  },
+  "NBIX": {
+   "mc_B": 16.4,
+   "lead_dcf_B": 12.0,
+   "other_B": 0.6,
+   "cash_B": 0.8,
+   "er": -9
+  },
+  "JAZZ": {
+   "mc_B": 15.4,
+   "lead_dcf_B": 16.0,
+   "other_B": 3.6,
+   "cash_B": 2.9,
+   "er": -14
+  },
+  "INCY": {
+   "mc_B": 24.1,
+   "lead_dcf_B": 2.7,
+   "other_B": 18.7,
+   "cash_B": 3.9,
+   "er": -5
+  },
+  "EXEL": {
+   "mc_B": 16.6,
+   "lead_dcf_B": 12.8,
+   "other_B": 7.3,
+   "cash_B": 1.4,
+   "er": 1
+  },
+  "MDGL": {
+   "mc_B": 10.7,
+   "lead_dcf_B": 12.5,
+   "other_B": 0.0,
+   "cash_B": 1.0,
+   "er": -6
+  },
+  "BBIO": {
+   "mc_B": 17.9,
+   "lead_dcf_B": 18.5,
+   "other_B": 0.0,
+   "cash_B": 1.5,
+   "er": -21
+  }
+ },
+ "snapshot_flavors": {
+  "before": {
+   "L": [
+    [
+     "Readouts within 9 months priced below our odds",
+     47
+    ],
+    [
+     "Cash-backed: cap near or below net cash",
+     22
+    ],
+    [
+     "Approved launches the market discounts",
+     17
+    ]
+   ],
+   "S": [
+    [
+     "Market odds above ours into a readout",
+     7
+    ],
+    [
+     "Priced above our best case",
+     6
+    ],
+    [
+     "Crowded after a run-up (12m return > +100%)",
+     5
+    ]
+   ]
+  },
+  "after": {
+   "L": [
+    [
+     "Readouts within 9 months priced below our odds",
+     27
+    ],
+    [
+     "Approved launches the market discounts",
+     26
+    ],
+    [
+     "Cash-backed: cap near or below net cash",
+     11
+    ]
+   ],
+   "S": [
+    [
+     "Market odds above ours into a readout",
+     13
+    ],
+    [
+     "Priced above our best case",
+     9
+    ],
+    [
+     "Crowded after a run-up (12m return > +100%)",
+     7
+    ]
+   ]
+  }
+ }
+}

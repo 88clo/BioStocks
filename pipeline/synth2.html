@@ -206,7 +206,7 @@
       +(window.cardTop&&cardTop(r)?'<div class="op-one"><span class="op-k">The one thing to know</span>'+cardTop(r)+'</div>':'')
       +'<h2>Our suggestion</h2>'+(OPM.sug?L(OPM.sug.label,b.E(OPM.sug.text))+L('Why',OPM.sug.why?b.E(OPM.sug.why):''):L('Disclose','—'))
       +'<h2>What the data shows</h2>'+OPM.data.map(function(z){return L(z[0],z[1]);}).join('')
-      +'<h2>How the market values it</h2><table><tr><th>Market cap</th><th>If it works</th><th>Expected</th><th>DCF, lead only</th><th>Street target</th><th>Peak / odds</th></tr><tr><td>'+b.M(mc)+'</td><td>'+(Vs!=null?b.M(Vs)+PC(Vs/mc-1):'—')+'</td><td>'+(ER!=null?b.M(mc*(1+ER))+'<span class="'+(ER>=0?'v3-pos':'v3-neg')+'">'+PC(ER)+'</span>':EVv!=null?b.M(EVv)+PC(EVv/mc-1):'—')+'</td><td>'+(dc&&dc.equity!=null?b.M(dc.equity)+PC(dc.upside):'—')+'</td><td>'+(PT&&PT.target&&r.price?'$'+(PT.target>=10?Math.round(PT.target):PT.target.toFixed(1))+PC(PT.target/r.price-1)+', '+(PT.analysts||'?')+' analysts':'—')+'</td><td>'+(r.peak_sales?b.M(r.peak_sales):'—')+' / '+(function(){var pP=CV?CV.p:sc&&sc.binary?sc.p:null,ln=CV?CV.ln:'';return pP!=null?Math.round(pP*100)+'%'+(ln?' launch odds ('+ln+')':''):'—';})()+'</td></tr></table>'
+      +'<h2>How the market values it</h2><table><tr><th>Market cap</th><th>If it works</th><th>Expected</th><th>If it fails</th><th>Street target</th><th>Peak / odds</th></tr><tr><td>'+b.M(mc)+'</td><td>'+(Vs!=null?b.M(Vs)+PC(Vs/mc-1):'—')+'</td><td>'+(ER!=null?b.M(mc*(1+ER))+'<span class="'+(ER>=0?'v3-pos':'v3-neg')+'">'+PC(ER)+'</span>':EVv!=null?b.M(EVv)+PC(EVv/mc-1):'—')+'</td><td>'+(Vf!=null?b.M(Vf)+PC(Vf/mc-1):'—')+'</td><td>'+(PT&&PT.target&&r.price?'$'+(PT.target>=10?Math.round(PT.target):PT.target.toFixed(1))+PC(PT.target/r.price-1)+', '+(PT.analysts||'?')+' analysts':'—')+'</td><td>'+(r.peak_sales?b.M(r.peak_sales):'—')+' / '+(function(){var pP=CV?CV.p:sc&&sc.binary?sc.p:null,ln=CV?CV.ln:'';if(pP==null&&sc&&sc.v&&sc.v.y0===0&&typeof sc.v.pc==='number'){pP=sc.v.pc;ln=ln||'reaching our peak';} /* Dec 18 2026: approved name with no launch bet shows the same launch odds as the phone */ return pP!=null?Math.round(pP*100)+'%'+(ln?' launch odds ('+ln+')':''):'—';})()+'</td></tr></table>'
       +(Vf!=null?'<div class="op-note">If it fails: '+b.M(Vf)+PC(Vf/mc-1)+'. Expected blends our odds with the price’s, as on the dashboard.</div>':'')
       +'<h2>Peers</h2><table><tr><th>Company</th><th>Drug · stage</th><th>Latest data</th><th>Cap</th></tr>'+P.rows.filter(function(y){return y.t!==r.ticker;}).slice(0,5).map(function(y){return '<tr><td><b>'+b.E(y.t)+'</b></td><td>'+b.E(C(String(y.r.drug||'').split(/ — | - /)[0],30))+' · '+b.E(String(y.r.stage||'').replace(/\s*[+(].*$/,''))+'</td><td>'+b.E(W(y.r.eff_short||y.r.efficacy||'',10))+'</td><td>'+b.M(y.r.mc)+'</td></tr>';}).join('')+'</table>'
       +'<h2>Next six months</h2>'+(ev.length?'<table>'+ev.slice(0,4).map(function(e){return '<tr><td style="width:90px">'+s.fdate(e.d)+'</td><td>'+b.E(C(e.txt,100))+'</td></tr>';}).join('')+'</table>':'<p>No dated events on file.</p>')+(x.rad?L('Financing','runway ~'+Math.round(x.rad.runway_q||0)+' qtrs; a raise of ~'+b.M(x.rad.size)+' looks likely ('+b.E(String(x.rad.timing||'').toLowerCase())+')'):'')
@@ -957,8 +957,28 @@
         // whose stock would not at least double if we are right, is a small story however cheap it is (a mature franchise at a
         // discount, a stockpile contract); it is tagged and ranked at a quarter of its score.
         if(p.side>0){var pkq=typeof p.x.r.peak_sales==='number'?p.x.r.peak_sales:(p.x.r.probadj_sales||0),upq=o.binary?(o.b||0):(o.ERo||0);p.small=!(pkq>=5e8&&upq>=1);if(p.small)p.gq*=.25;}});
-      CL.sort(function(a,c){return c.gq-a.gq;});CS.sort(function(a,c){return c.gq-a.gq;});
-      var keep=function(L,k){return {out:L.slice(0,k),skip:[]};};
+      // Dec 18 2026 (PM review, DCF framework): the DCF gives a value; these criteria decide whether we ACT on it (Strong buy /
+      // Strong short = the book). A price moves to our value only when an event forces re-pricing, and an edge only counts if it
+      // is bigger than our own model error. So a name enters the book only if all hold:
+      //  1. edge beyond the error band: every one of the 18 cases in edgeBand() (peak +/-30%, a year later, our odds +/-10 pts)
+      //     still gives an expected return on the call's side, i.e. the worst case inside the band is still a win. (A 2-of-3
+      //     majority was tried first and blocked nothing: every long/short already clears the 15% call bar.);
+      //  2. a dated event that tests the thesis within 18 months;
+      //  3. longs: evidence grade A or B (a single small open-label study caps the call at Long; evidenceGrade());
+      //  4. a holdable size of at least 0.5% of NAV at the fund settings.
+      // Shorts also need borrow; we have no borrow quotes, so crowded names (>15% of float short) are flagged, not excluded.
+      // Within eligible names the order is Kelly growth per year at the size we can hold (p.gy), not at any fund size.
+      var WHY={};window.TOP20_WHY=WHY;var FLAG={};window.TOP20_FLAG=FLAG;
+      var elig=function(p){var r=p.x.r,o=p.o,why=[];var mos=(typeof r.cat_mos==='number'&&r.cat_mos>=0)?r.cat_mos:null;
+        if(mos==null&&o&&o.d){var dd=(new Date(o.d+'T00:00:00Z')-new Date())/2.63e9;if(isFinite(dd)&&dd>=0)mos=dd;}
+        var eb=window.edgeBand?edgeBand(r):null;if(eb&&eb.n){var on=p.side>0?eb.up:eb.dn;if(on<eb.n)why.push('edge inside our error band: '+on+' of '+eb.n+' cases '+(p.side>0?'up':'down')+', worst '+(p.side>0?Math.round(eb.lo*100):'+'+Math.round(eb.hi*100))+'%');}
+        if(mos==null||mos>18)why.push('no dated test within 18 months');
+        if(p.side>0&&window.evidenceGrade){var eg=evidenceGrade(r);if(eg.g==='C')why.push('evidence too thin ('+eg.why+')');}
+        if(!(p.w>=0.005))why.push('too small to hold: max '+(Math.round((p.w||0)*1000)/10)+'% of NAV ('+p.bind+')');
+        if(p.side<0){if(!window._SI){try{window._SI=JSON.parse(document.getElementById('shortint-data').textContent||'{}');}catch(e){window._SI={};}}var si=window._SI[p.x.t],pf=si&&si.pct_float;FLAG[p.x.t]=pf>15?'crowded: '+Math.round(pf)+'% of float short; check borrow':'borrow not checked';}
+        if(why.length)WHY[p.x.t]=why.join('; ');return !why.length;};
+      CL.sort(function(a,c){return c.gy-a.gy;});CS.sort(function(a,c){return c.gy-a.gy;});
+      var keep=function(L,k){var E=L.filter(elig);return {out:E.slice(0,k),skip:L.filter(function(p){return WHY[p.x.t];})};};
       var KL=keep(CL,15),KS=keep(CS,5);P=KL.out.concat(KS.out);var SKIP=[];
       var gl=P.filter(function(p){return p.side>0;}).reduce(function(a,p){return a+p.w;},0),gs=P.filter(function(p){return p.side<0;}).reduce(function(a,p){return a+p.w;},0);
       var er=P.reduce(function(a,p){return a+(p.o?p.o.ev*p.side*p.w:0);},0);

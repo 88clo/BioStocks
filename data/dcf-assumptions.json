@@ -1,0 +1,130 @@
+{
+ "about": "Category-based DCF assumptions (Dec 18 2026). Value if it works = DCF of the lead's cash flows assuming approval (no PoS inside), at the cost of capital; clinical risk lives only in the odds. Each value carries a one-line rationale. Benchmarks are industry ranges (IQVIA/Evaluate gross-to-net studies, sell-side launch models, company 10-K cost structures), rounded; they are starting points, not facts.",
+ "discount_rate": {
+  "value": 0.1,
+  "why": "Cost of capital for a commercial-stage biotech (equity beta ~1.1-1.3 x ~6% ERP + ~4.3% risk-free = ~10-12%). Clinical risk is carried by the odds, so the old 15% rate on top of PoS double-counted it."
+ },
+ "post_success_funding_cost": {
+  "value": 0.08,
+  "why": "If the DCF needs more cash than the company has before cash flow turns positive, it raises after success at a fair price; the cost to holders is fees and a modest discount (~5-10% of the amount raised). Pre-event raises at today's price are handled separately by the financing cost in the model."
+ },
+ "rd_tail": {
+  "value": 0.05,
+  "why": "Post-launch R&D the peak needs (Phase 4 commitments, medical affairs, label maintenance) at ~5% of net sales. New indications are not in our peak sales, so their R&D is not charged either (charging 10% for lifecycle work while crediting none of its revenue would be one-sided)."
+ },
+ "tax": {
+  "value": 0.21,
+  "why": "US federal rate; losses carried forward as NOLs (only losses inside the model; existing NOL balances are not in our data, which understates value slightly)."
+ },
+ "years_to_approval": {
+  "Filed": 1,
+  "Phase 3": 3,
+  "Phase 2/3": 4,
+  "Phase 2": 6,
+  "Phase 1/2": 7,
+  "Phase 1": 8,
+  "Preclinical": 10,
+  "why": "Same as the model's existing stage table; a judged yrs_appr overrides."
+ },
+ "dev_cost_per_year": {
+  "Preclinical": 25000000.0,
+  "Phase 1": 35000000.0,
+  "Phase 1/2": 45000000.0,
+  "Phase 2": 70000000.0,
+  "Phase 2/3": 110000000.0,
+  "Phase 3": 180000000.0,
+  "Filed": 15000000.0,
+  "why": "Existing stage cost table (single lead program); in the works case these are spent in full (no PoS weighting)."
+ },
+ "categories": {
+  "orphan": {
+   "label": "Orphan / rare",
+   "gtn": 0.15,
+   "cogs_sm": 0.08,
+   "cogs_bio": 0.15,
+   "sgna": 0.22,
+   "sgna_floor": 60000000.0,
+   "ramp": 5,
+   "life": 12,
+   "erosion": 4,
+   "why": "Small specialist sales force and patient services (floor ~$60M/yr), low rebates (15% GTN), price holds; uptake 4-6 years; orphan exclusivity plus patents ~12 years after launch, slower generic erosion."
+  },
+  "specialty": {
+   "label": "Specialty",
+   "gtn": 0.3,
+   "cogs_sm": 0.1,
+   "cogs_bio": 0.15,
+   "sgna": 0.3,
+   "sgna_floor": 120000000.0,
+   "ramp": 6,
+   "life": 12,
+   "erosion": 3,
+   "why": "Specialist prescribers (derm, GI, neuro, ophthalmology): ~30% GTN, sales force floor ~$120M/yr, 5-7 year ramp."
+  },
+  "primary": {
+   "label": "Primary care",
+   "gtn": 0.5,
+   "cogs_sm": 0.08,
+   "cogs_bio": 0.15,
+   "sgna": 0.35,
+   "sgna_floor": 250000000.0,
+   "ramp": 7,
+   "life": 11,
+   "erosion": 2,
+   "why": "Large patient pools, PBM rebates ~45-55% GTN, broad sales force and DTC (floor ~$250M/yr), slow 6-8 year ramp, fast small-molecule generic erosion."
+  },
+  "oncology": {
+   "label": "Oncology",
+   "gtn": 0.2,
+   "cogs_sm": 0.06,
+   "cogs_bio": 0.12,
+   "sgna": 0.22,
+   "sgna_floor": 80000000.0,
+   "ramp": 4,
+   "life": 11,
+   "erosion": 3,
+   "why": "Concentrated oncologist base, buy-and-bill, ~20% GTN; faster 3-5 year uptake; label expansions extend life."
+  },
+  "cellgene": {
+   "label": "Cell / gene therapy",
+   "gtn": 0.15,
+   "cogs_sm": 0.25,
+   "cogs_bio": 0.25,
+   "sgna": 0.25,
+   "sgna_floor": 80000000.0,
+   "ramp": 6,
+   "life": 12,
+   "erosion": 5,
+   "why": "Manufacturing heavy (COGS ~20-30%), treatment-center rollout slows uptake, one-time pricing; biosimilar-type erosion is slow."
+  },
+  "vaccine": {
+   "label": "Vaccine / anti-infective",
+   "gtn": 0.25,
+   "cogs_sm": 0.2,
+   "cogs_bio": 0.2,
+   "sgna": 0.25,
+   "sgna_floor": 120000000.0,
+   "ramp": 5,
+   "life": 12,
+   "erosion": 3,
+   "why": "Tender and channel discounts, higher COGS, ACIP/recommendation-gated uptake."
+  }
+ },
+ "mapping": "Cell/gene modality -> cellgene; oncology areas -> oncology (before vaccine: oncolytic viruses sell like cancer drugs); vaccine/microbiome -> vaccine; else by patients: prevalence < 200K or net price >= $100K -> orphan; prevalence > 2M or net price < $15K -> primary; else specialty. Biologic COGS for antibodies, bispecifics, ADCs, peptides, RNA; small-molecule COGS otherwise.",
+ "competition": {
+  "later_entrant_ramp_years": 1,
+  "why": "A later entrant in a class with an approved drug (threat text names an approved competitor) ramps about a year slower."
+ },
+ "acquirer_capture": {
+  "value": 0.5,
+  "why": "A product too small to carry its own sales force is worth more to an established seller. The owner gets half of that no-floor DCF (a neutral split of the deal surplus); real deals range ~30-70%."
+ },
+ "peak_is_net": "Peak sales are net revenue (patients x net price), so no gross-to-net is applied in the DCF. The category gtn values are kept only as context for the price inputs.",
+ "partner_terms": {
+  "about": "Judged partner economics where we know the terms well; everything else is either modeled as 100% owned or flagged by partnerFlag() when our notes mention a partner/royalty.",
+  "LEGN": {
+   "econ_share": 0.5,
+   "why": "Carvykti: Legend and J&J split profits and costs 50/50 worldwide outside Greater China (70/30 in Greater China); the US/EU majority dominates, so 50%."
+  }
+ }
+}
