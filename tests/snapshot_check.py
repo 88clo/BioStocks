@@ -4,9 +4,19 @@ desktop and in iPhone 15 emulation with no page errors. Optional screenshot path
 Run from the repo root after a build: python3 tests/snapshot_check.py"""
 import asyncio, json, os, sys, importlib.util, pathlib
 root = pathlib.Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("snapshot", root / "scripts/snapshot.py"); S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
+# independent recount from data/data.json (calls synced by a full build) and data/book.json
+def recount(D, BK):
+    A = [r for r in D if r.get("ta") and "Acquired" not in str(r["ta"])]; LONG, SHORT = {"STRONG BUY", "LONG"}, {"STRONG SHORT", "SHORT"}
+    book = {q["t"]: q.get("side") or ("s" if q.get("w", 0) < 0 else "l") for q in BK.get("positions", [])}
+    srt = lambda X, st: sorted(X, key=lambda r: (r.get("call") != st, r["ticker"]))
+    L = srt([r for r in A if r.get("call") in LONG], "STRONG BUY"); Sh = srt([r for r in A if r.get("call") in SHORT], "STRONG SHORT")
+    mc = lambda R: sum(r.get("mc") or 0 for r in R); caps = sorted(r["mc"] for r in A if r.get("mc")); m = len(caps)
+    return {"n": {"long": len(L), "short": len(Sh), "total": len(A)}, "book": {"long": sum(v == "l" for v in book.values()), "short": sum(v == "s" for v in book.values())},
+            "cap": {"total": mc(A), "long": mc(L), "short": mc(Sh), "median": (caps[m // 2] if m % 2 else (caps[m // 2 - 1] + caps[m // 2]) / 2)},
+            "longs": [{"t": r["ticker"], "book": r["ticker"] in book} for r in L], "shorts": [{"t": r["ticker"], "book": r["ticker"] in book} for r in Sh]}
 from playwright.async_api import async_playwright
-want = S.snap(json.load(open(root / "data/data.json")), json.load(open(root / "data/book.json")), "")
+want = recount(json.load(open(root / "data/data.json")), json.load(open(root / "data/book.json")))
+STORED = json.load(open(root / "data/snapshot-latest.json"))
 shots = sys.argv[sys.argv.index("--shots") + 1:] if "--shots" in sys.argv else []
 URL = "file://" + str(root / "index.html")
 async def main():
@@ -16,8 +26,15 @@ async def main():
         pg = await b.new_page(viewport={"width": 1440, "height": 1000}); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
         await pg.goto(URL); await pg.wait_for_timeout(6000)
         got = await pg.evaluate("window.SNAP()")
-        for k in ("n", "book"):
-            if got[k] != want[k]: bad.append((k, got[k], want[k]))
+        if {k: got["n"][k] for k in want["n"]} != want["n"]: bad.append(("n", got["n"], want["n"]))
+        if got["book"] != want["book"]: bad.append(("book", got["book"], want["book"]))
+        # the stored snapshot (scripts/snapshot.py, from the same page code) must match the live page: flavors and causes
+        if STORED.get("n") != got["n"]: bad.append(("stored n", STORED.get("n"), got["n"]))
+        for sd in ("long", "short"):
+            a_ = [(f["k"], f["n"], f["ex"]) for f in got["flav"][sd]["top"]]; b_ = [(f["k"], f["n"], f["ex"]) for f in STORED["flav"][sd]["top"]]
+            if a_ != b_: bad.append(("flavors " + sd, a_, b_))
+        dd = await pg.evaluate("window.SNAP_DIFF()")
+        if STORED.get("diff") and dd and [(c["k"], c["n"]) for c in dd["causes"]] != [(c["k"], c["n"]) for c in STORED["diff"]["causes"]]: bad.append(("causes", dd["causes"], STORED["diff"]["causes"]))
         if any(abs(got["cap"][k] - want["cap"][k]) > 1e6 for k in want["cap"]): bad.append(("cap", got["cap"], want["cap"]))  # within $1M (float sum order)
         for k in ("longs", "shorts"):
             if [x["t"] for x in got[k]] != [x["t"] for x in want[k]] or [x["book"] for x in got[k]] != [x["book"] for x in want[k]]: bad.append((k, "lists differ"))
@@ -37,7 +54,7 @@ async def main():
         t = (await ph.query_selector("#snapOv [data-snapt]"))
         if t: await t.click(); await ph.wait_for_timeout(1000)
         await b.close()
-    print("snapshot:", json.dumps({"n": want["n"], "book": want["book"], "cap": want["cap"]}))
+    print("snapshot:", json.dumps({"n": want["n"], "book": want["book"]}), "flavor coverage", STORED["flav"]["long"]["coverage"], STORED["flav"]["short"]["coverage"])
     print("mismatches", len(bad), bad, "page errors", len(errs), errs[:3])
     sys.exit(1 if bad or errs else 0)
 asyncio.run(main())

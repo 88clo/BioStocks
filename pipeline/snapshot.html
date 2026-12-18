@@ -20,6 +20,7 @@
 #snapOv .lab{font-size:12px;color:var(--dim,#6b7280);margin-right:4px}
 #snapOv .pos{color:var(--long,#15803d)}#snapOv .neg{color:var(--short,#dc2626)}
 #snapOv details summary{cursor:pointer;color:var(--dim,#6b7280);font-size:12.5px}
+#snapOv ol.fl{margin:2px 0 0;padding-left:18px}#snapOv ol.fl li{border:0;padding:3px 0}#snapOv ol.fl .tk{font-size:11px;padding:0 5px}
 #snapOv .key{font-size:11.5px;color:var(--dim,#6b7280);margin-top:8px}
 @media (max-width:600px){#snapOv{padding:0;align-items:flex-end}#snapOv .sc{border-radius:16px 16px 0 0;max-height:92vh;overflow:auto;font-size:15px;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}#snapOv .tk{font-size:13px;padding:3px 7px}}
 </style>
@@ -31,27 +32,71 @@
   function active(r){return !!(r&&r.ta)&&!/Acquired/.test(String(r.ta));}
   function side(c){return LONG[c]?'l':SHORT[c]?'s':'o';}
   function med(a){a=a.slice().sort(function(x,y){return x-y;});var n=a.length;if(!n)return 0;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2;}
-  // the same numbers scripts/snapshot.py stores (keep the two in step)
-  function SNAP(){var A=rowsAll().filter(active),BK=J('book-data')||{},book={};(BK.positions||[]).forEach(function(p){book[p.t]=p.side||((p.w||0)<0?'s':'l');});
+  // ---- flavors (Dec 17 2026): why we hold each side, as thesis archetypes, labelled with the areas that dominate them.
+  // First matching rule wins (order matters); computed from the model (scen) and stored inputs, no hand labels.
+  var CLU=[['Oncology',/^Cancer /],['Immunology',/^Immuno /],['Cardiometabolic',/^(Cardio|Metabolic|Kidney|Liver)/],['Neuroscience',/^(Neuro|Psych|Pain|Muscle)/],['Respiratory',/^Lung$/],['Infectious disease',/^Infectious/],['Eye, skin, blood & GI',/^(Eye|Derm|Blood|GI)$/],['Platforms',/^Platform/]];
+  function clu(ta){for(var i=0;i<CLU.length;i++)if(CLU[i][1].test(ta||''))return CLU[i][0];return 'Other';}
+  var FL={launch:'Approved launches the market discounts',near:'Readouts within 9 months priced below our odds',cash:'Cash-backed: cap near or below net cash',ff:'Fast followers on proven mechanisms',later:'Later readouts priced below our odds',gap:'Value gaps without a near-term test',
+    above:'Priced above our best case',runup:'Crowded after a run-up (12m return > +100%)',launchS:'Approved drugs losing ground to competition',early:'Early single-asset stories at big caps',odds:'Market odds above ours into a readout',fin:'Financing overhang (runway < 6 quarters)',thin:'Thin evidence for the valuation'};
+  window.SNAP_FL=FL;
+  function sc(r){try{r._sc=undefined;return (typeof scen==='function')?scen(r):null;}catch(e){return null;}}
+  function nc(r){try{return typeof netCash==='function'?netCash(r):(r.cash||0);}catch(e){return r.cash||0;}}
+  function flavor(r,sd){var o=sc(r),mc=r.mc||0,st=String(r.stage||''),apv=/Approved|Commercial|Marketed/i.test(st),bi=!!(o&&o.binary),p=o&&o.p,pi=o&&o.pImp!=null?Math.max(0,Math.min(1,o.pImp)):null,cm=typeof r.cat_mos==='number'?r.cat_mos:99;
+    if(sd==='l'){if(apv)return 'launch';if(bi&&pi!=null&&pi<.99&&cm<=9&&p-pi>=.2)return 'near';if(mc>0&&nc(r)>=.7*mc)return 'cash';if(/validated/i.test(r.novelty||''))return 'ff';if(bi&&pi!=null&&p-pi>=.2)return 'later';return 'gap';}
+    if(sd==='s'){if(!o||(bi&&pi!=null&&pi>=.99)||(!bi&&!o.shell))return (typeof r.r12m==='number'&&r.r12m>1)?'runup':'above';if(typeof r.r12m==='number'&&r.r12m>1)return 'runup';if(apv)return 'launchS';
+      if(/Preclinical|Phase 1|Phase 2(?!\/3)/i.test(st)&&!/Phase 3/i.test(st)&&mc>=1e9)return 'early';if(bi&&pi!=null&&pi-p>=.2)return 'odds';if(typeof r.runway_q==='number'&&r.runway_q<6)return 'fin';return 'thin';}
+    return '';}
+  function flavors(A,sd,book){var G={};A.forEach(function(r){var k=r._fl;(G[k]=G[k]||[]).push(r);});
+    var out=Object.keys(G).map(function(k){var R=G[k],ar={};R.forEach(function(r){var a=clu(r.ta);ar[a]=(ar[a]||0)+1;});var AR=Object.keys(ar).sort(function(a,b){return ar[b]-ar[a]||(a<b?-1:1);}),mostly=[];
+      AR.slice(0,3).forEach(function(a){if(ar[a]>=2||R.length<=3)mostly.push([a,ar[a]]);});
+      var ex=R.slice().sort(function(a,b){return ((!book[b.ticker])-(!book[a.ticker]))*-1||((b.call==='STRONG BUY'||b.call==='STRONG SHORT')-(a.call==='STRONG BUY'||a.call==='STRONG SHORT'))||((b.mc||0)-(a.mc||0));}).slice(0,4).map(function(r){return r.ticker;});
+      var w=0;R.forEach(function(r){if(book[r.ticker])w+=Math.abs(book[r.ticker].w||0);});
+      return {k:k,label:FL[k],n:R.length,areas:mostly,ex:ex,bookw:Math.round(w*1000)/1000};}).sort(function(a,b){return b.n-a.n||b.bookw-a.bookw||(a.k<b.k?-1:1);});
+    var top=out.slice(0,3),cov=A.length?top.reduce(function(a,f){return a+f.n;},0)/A.length:0;return {top:top,all:out,coverage:Math.round(cov*1000)/1000};}
+  // the same numbers scripts/snapshot.py stores (the script reads them from this function, so the two always match)
+  function SNAP(){var A=rowsAll().filter(active),BK=J('book-data')||{},book={};(BK.positions||[]).forEach(function(p){book[p.t]={side:p.side||((p.w||0)<0?'s':'l'),w:p.w||0};});
     var by=function(sd,strong){return A.filter(function(r){return side(r.call)===sd;}).sort(function(a,b){return ((a.call!==strong)-(b.call!==strong))||(a.ticker<b.ticker?-1:a.ticker>b.ticker?1:0);});};
     var L=by('l','STRONG BUY'),S=by('s','STRONG SHORT'),O=A.filter(function(r){return side(r.call)==='o';});
+    A.forEach(function(r){r._fl=flavor(r,side(r.call));});
     var cnt=function(c){return A.filter(function(r){return r.call===c;}).length;},mc=function(R){return Math.round(R.reduce(function(a,r){return a+(r.mc||0);},0));};
-    var item=function(r){return {t:r.ticker,call:r.call,book:!!book[r.ticker]};},calls={};A.forEach(function(r){calls[r.ticker]=r.call;});
-    var bv=Object.keys(book).map(function(k){return book[k];});
+    var item=function(r){return {t:r.ticker,call:r.call,book:!!book[r.ticker]};},calls={},per={};
+    A.forEach(function(r){calls[r.ticker]=r.call;per[r.ticker]={c:r.call,f:r._fl||'',pos:typeof r.pos==='number'?r.pos:null,pc:typeof r.pos_comm==='number'?r.pos_comm:null,pk:r.peak_sales||null,px:r.price||null,st:r.stage||''};});
+    var bv=Object.keys(book).map(function(k){return book[k].side;});
     return {n:{long:L.length,strong_buy:cnt('STRONG BUY'),short:S.length,strong_short:cnt('STRONG SHORT'),watch:cnt('WATCH'),hold:cnt('HOLD'),avoid:cnt('AVOID'),other:O.length,total:A.length},
       book:{long:bv.filter(function(v){return v==='l';}).length,short:bv.filter(function(v){return v==='s';}).length},
       cap:{total:mc(A),long:mc(L),short:mc(S),median:Math.round(med(A.filter(function(r){return r.mc;}).map(function(r){return r.mc;})))},
-      longs:L.map(item),shorts:S.map(item),calls:calls};}
+      flav:{long:flavors(L,'l',book),short:flavors(S,'s',book)},W:(typeof calW==='function'?calW():null),
+      longs:L.map(item),shorts:S.map(item),calls:calls,per:per};}
   window.SNAP=SNAP;
   function asofNow(){var A=J('asof-baked')||{};return (A.snapshot&&A.snapshot.asof)||'';}
   // "since last": against the previous stored snapshot (or the latest one if the weekly run hasn't stored today's yet)
   function base(){var SL=J('snapshot-latest');if(!SL||!SL.asof)return null;var now=asofNow();
-    if(now&&SL.asof<now)return {asof:SL.asof,calls:SL.calls,cap:SL.cap,n:SL.n};return SL.prev||null;}
+    if(now&&SL.asof<now)return {asof:SL.asof,calls:SL.calls,cap:SL.cap,n:SL.n,per:SL.per,W:SL.W};return SL.prev||null;}
+  var CS={data:'New data or FDA action',inputs:'Our inputs re-judged',price:'Price moves re-priced the odds',cal:'Model recalibration',rank:'Small moves across a threshold'};
+  window.SNAP_CAUSES=CS;
+  function short(c){return {'STRONG BUY':'s.buy','STRONG SHORT':'s.short'}[c]||String(c||'').toLowerCase();}
+  // why a name's call changed, first match wins: a dated event or a stage change in the window; then our own inputs
+  // (odds, launch odds, peak); then a 15%+ price move; then a change in the calibration weight; else small moves near a threshold
+  function cause(t,r,pv,b,s,today){if(!r)return 'rank';var P=pv||{};
+    // a catalyst marked done in the window: its done date (dd) when stored, else its window overlapping the window
+    var ev=(r.cat_sched||[]).filter(function(e){if(!/done/i.test(e.st||''))return false;if(e.dd)return e.dd>b.asof&&e.dd<=today;return String(e.s||'')<=today&&String(e.d||'')>b.asof&&!!(e.out||e.outcome);})[0];
+    if(ev||(P.st&&r.stage&&P.st!==r.stage))return 'data';
+    var dif=function(a,c){return a!=null&&c!=null&&Math.abs(a-c)>=.02;};
+    if(dif(P.pos,r.pos)||dif(P.pc,r.pos_comm)||(P.pk&&r.peak_sales&&Math.abs(r.peak_sales/P.pk-1)>.05)||(P.pc==null&&typeof r.pos_comm==='number'))return 'inputs';
+    if(P.px&&r.price&&Math.abs(r.price/P.px-1)>=.15)return 'price';
+    if(b.W!=null&&s.W!=null&&Math.abs(b.W-s.W)>=.01)return 'cal';return 'rank';}
   function DIFF(s,b){if(!b)return null;var lb={},sb={};Object.keys(b.calls).forEach(function(t){var sd=side(b.calls[t]);if(sd==='l')lb[t]=1;if(sd==='s')sb[t]=1;});
     var la={},sa={};s.longs.forEach(function(x){la[x.t]=1;});s.shorts.forEach(function(x){sa[x.t]=1;});
     var minus=function(a,c){return Object.keys(a).filter(function(t){return !c[t];}).sort();};
     var flips=Object.keys(s.calls).filter(function(t){return b.calls[t]&&b.calls[t]!==s.calls[t];}).sort().map(function(t){return [t,b.calls[t],s.calls[t]];});
-    return {prev:b.asof,added_long:minus(la,lb),removed_long:minus(lb,la),added_short:minus(sa,sb),removed_short:minus(sb,sa),flips:flips,
+    var D=rowsAll(),IX={};D.forEach(function(r){IX[r.ticker]=r;});var today=new Date().toISOString().slice(0,10),C={};
+    flips.forEach(function(f){var k=cause(f[0],IX[f[0]],(b.per||{})[f[0]],b,s,today);(C[k]=C[k]||[]).push(f[0]+' '+short(f[1])+'→'+short(f[2]));});
+    var causes=Object.keys(C).map(function(k){return {k:k,label:CS[k],n:C[k].length,ex:C[k].slice(0,4)};}).sort(function(a,c){return c.n-a.n||(a.k<c.k?-1:1);});
+    var shift={};['l','s'].forEach(function(sd){var cur={},prv={};Object.keys(s.per).forEach(function(t){if(side(s.per[t].c)===sd&&s.per[t].f)cur[s.per[t].f]=(cur[s.per[t].f]||0)+1;});
+      Object.keys(b.per||{}).forEach(function(t){var q=b.per[t];if(side(q.c)===sd&&q.f)prv[q.f]=(prv[q.f]||0)+1;});
+      var ks={};Object.keys(cur).concat(Object.keys(prv)).forEach(function(k){ks[k]=1;});
+      shift[sd]=b.per?Object.keys(ks).map(function(k){return {k:k,label:FL[k],d:(cur[k]||0)-(prv[k]||0)};}).filter(function(x){return x.d;}).sort(function(a,c){return Math.abs(c.d)-Math.abs(a.d)||(a.k<c.k?-1:1);}).slice(0,3):[];});
+    return {prev:b.asof,added_long:minus(la,lb),removed_long:minus(lb,la),added_short:minus(sa,sb),removed_short:minus(sb,sa),flips:flips,causes:causes,shift:shift,
       n_chg:{long:s.n.long-(b.n?b.n.long:0),short:s.n.short-(b.n?b.n.short:0)},cap_chg:b.cap&&b.cap.total?s.cap.total/b.cap.total-1:null};}
   window.SNAP_DIFF=function(){return DIFF(SNAP(),base());};
   function B(v){return v>=1e9?'$'+(v/1e9).toFixed(1)+'B':'$'+Math.round(v/1e6)+'M';}
@@ -59,15 +104,21 @@
   function sg(v){return (v>0?'+':v<0?'−':'±')+Math.abs(v);}
   function chips(X,sd){return '<div class="tks">'+X.map(function(x){var st=x.call==='STRONG BUY'||x.call==='STRONG SHORT';return '<button class="tk '+sd+(st?' st':'')+(x.book?' bk':'')+'" data-snapt="'+E(x.t)+'" title="'+E(x.call)+(x.book?' · in the Top-20 book':'')+'">'+E(x.t)+'</button>';}).join('')+'</div>';}
   function tl(A,sd){return A.length?A.map(function(t){return '<button class="tk '+sd+'" data-snapt="'+E(t)+'">'+E(t)+'</button>';}).join(' '):'';}
+  function flv(F,sd,word){return '<ol class="fl">'+F.top.map(function(f){return '<li><b>'+E(f.label)+'</b> <span class="n">'+f.n+'</span> '+word+(f.areas.length?' — '+f.areas.map(function(x){return E(x[0].toLowerCase())+' '+x[1];}).join(' · '):'')+(f.bookw?' · '+Math.round(f.bookw*100)+'% of book':'')+' '+f.ex.map(function(t){return '<button class="tk '+sd+'" data-snapt="'+E(t)+'">'+E(t)+'</button>';}).join(' ')+'</li>';}).join('')+'</ol><div class="key">Top 3 cover '+Math.round(F.coverage*100)+'% of '+word+'</div>';}
   function html(){var s=SNAP(),d=DIFF(s,base()),n=s.n,c=s.cap,k=s.book,now=asofNow();
-    var h='<div class="sc" role="dialog" aria-label="Dashboard snapshot"><div class="hd"><div><b>Snapshot</b> <span>prices as of '+E(now)+' · same three lines every time</span></div><button class="x" data-snapx aria-label="Close">✕</button></div><ul>';
+    var h='<div class="sc" role="dialog" aria-label="Dashboard snapshot"><div class="hd"><div><b>Snapshot</b> <span>prices as of '+E(now)+' · same lines every time</span></div><button class="x" data-snapx aria-label="Close">✕</button></div><ul>';
     h+='<li><i>Calls</i><span class="n pos">'+n.long+'</span> longs ('+n.strong_buy+' strong buy) · <span class="n neg">'+n.short+'</span> shorts ('+n.strong_short+' strong short) · <span class="n">'+n.other+'</span> watch/hold/avoid = <span class="n">'+n.total+'</span> covered · Top-20 book <span class="n">'+k.long+'</span> L / <span class="n">'+k.short+'</span> S</li>';
     h+='<li><i>Market cap</i>universe <span class="n">'+B(c.total)+'</span> · longs <span class="n">'+B(c.long)+'</span> · shorts <span class="n">'+B(c.short)+'</span> · median <span class="n">'+B(c.median)+'</span></li>';
-    h+='<li><i>Names</i><span class="lab">Longs</span>'+chips(s.longs,'l')+'<span class="lab">Shorts</span>'+chips(s.shorts,'s')+'<div class="key">Shaded = strong buy / strong short · ● = in the Top-20 book · tap a ticker for its card</div></li>';
-    if(d){var ch=[];if(d.added_long.length)ch.push('<span class="lab">+L</span>'+tl(d.added_long,'l'));if(d.removed_long.length)ch.push('<span class="lab">−L</span>'+tl(d.removed_long,'l'));
+    h+='<li><i>Where we are long</i>'+flv(s.flav.long,'l','longs')+'</li>';
+    h+='<li><i>Where we are short</i>'+flv(s.flav.short,'s','shorts')+'</li>';
+    if(d){var cc=d.cap_chg,sh=function(A){return A.map(function(x){return (x.d>0?'+':'−')+Math.abs(x.d)+' '+E(x.label.toLowerCase());}).join(', ');};
+      h+='<li><i>Since '+E(d.prev)+': why it changed</i>longs <span class="n">'+sg(d.n_chg.long)+'</span> · shorts <span class="n">'+sg(d.n_chg.short)+'</span>'+(cc!=null?' · universe cap <span class="n '+(cc>=0?'pos':'neg')+'">'+(cc>=0?'+':'−')+Math.abs(cc*100).toFixed(1)+'%</span>':'')
+        +(d.causes.length?'<ol class="fl">'+d.causes.slice(0,3).map(function(x){return '<li><b>'+E(x.label)+'</b> <span class="n">'+x.n+'</span>: '+E(x.ex.join(', '))+(x.n>x.ex.length?' +'+(x.n-x.ex.length)+' more':'')+'</li>';}).join('')+'</ol>':' · no call changes')
+        +((d.shift.l&&d.shift.l.length)||(d.shift.s&&d.shift.s.length)?'<div class="key">Flavor shift: '+[d.shift.l.length?'longs '+sh(d.shift.l):'',d.shift.s.length?'shorts '+sh(d.shift.s):''].filter(Boolean).join(' · ')+'</div>':'');
+      var ch=[];if(d.added_long.length)ch.push('<span class="lab">+L</span>'+tl(d.added_long,'l'));if(d.removed_long.length)ch.push('<span class="lab">−L</span>'+tl(d.removed_long,'l'));
       if(d.added_short.length)ch.push('<span class="lab">+S</span>'+tl(d.added_short,'s'));if(d.removed_short.length)ch.push('<span class="lab">−S</span>'+tl(d.removed_short,'s'));
-      var cc=d.cap_chg;h+='<li><i>Since '+E(d.prev)+'</i>longs <span class="n">'+sg(d.n_chg.long)+'</span> · shorts <span class="n">'+sg(d.n_chg.short)+'</span>'+(cc!=null?' · universe cap <span class="n '+(cc>=0?'pos':'neg')+'">'+(cc>=0?'+':'−')+Math.abs(cc*100).toFixed(1)+'%</span>':'')+(ch.length?'<div class="tks" style="align-items:center">'+ch.join(' ')+'</div>':' · no long/short changes')
-        +(d.flips.length?'<details><summary>'+d.flips.length+' call changes</summary><div style="font-size:12.5px;margin-top:4px">'+d.flips.map(function(f){return '<b>'+E(f[0])+'</b> '+E(f[1].toLowerCase())+' → '+E(f[2].toLowerCase());}).join(' · ')+'</div></details>':'')+'</li>';}
+      h+=(ch.length||d.flips.length?'<details><summary>Names in and out, and all '+d.flips.length+' call changes</summary>'+(ch.length?'<div class="tks" style="align-items:center">'+ch.join(' ')+'</div>':'')+'<div style="font-size:12.5px;margin-top:4px">'+d.flips.map(function(f){return '<b>'+E(f[0])+'</b> '+E(short(f[1]))+' → '+E(short(f[2]));}).join(' · ')+'</div></details>':'')+'</li>';}
+    h+='<li><details><summary>All '+n.long+' longs and '+n.short+' shorts</summary><span class="lab">Longs</span>'+chips(s.longs,'l')+'<span class="lab">Shorts</span>'+chips(s.shorts,'s')+'<div class="key">Shaded = strong buy / strong short · ● = in the Top-20 book · tap a ticker for its card</div></details></li>';
     return h+'</ul></div>';}
   function close(){var o=document.getElementById('snapOv');if(o)o.remove();}
   function open(){close();var o=document.createElement('div');o.id='snapOv';o.innerHTML=html();document.body.appendChild(o);

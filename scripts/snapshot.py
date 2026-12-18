@@ -1,78 +1,67 @@
 """Dashboard snapshot (Dec 17 2026): an invariant, at-a-glance check of the dashboard over time.
 
-Three bullets, always the same shape, plus what changed since the last snapshot:
+Same lines every time, plus what changed and why since the last snapshot:
   - Calls: longs (incl. strong buys) · shorts (incl. strong shorts) · watch/hold/avoid = total covered; Top-20 book L / S
   - Market cap: covered universe total · longs · shorts · median
-  - Names: every long and every short (strong first, book names marked)
-Reads the calls stored in data/data.json (a full build syncs them from the page) and market caps, and the book from
-data/book.json. Writes data/snapshots/<asof>.json (asof = the price snapshot date) and data/snapshot-latest.json (this
-snapshot + the diff vs the previous file). The page's Snapshot button (shortcut S) computes the same numbers live.
-Run: python3 scripts/snapshot.py            (after a full build; weekly.py runs it)
-     python3 scripts/snapshot.py --backfill <git-rev> <asof>   (rebuild a past snapshot from git history)"""
-import json, sys, pathlib, statistics as st, subprocess
+  - Where we are long / short: the 3 biggest "flavors" (thesis archetypes: why we hold that side), with the areas behind
+    each and example tickers, and how much of each side the top 3 cover
+  - Since last: the top 3 causes of the call changes (new data or FDA action, our inputs re-judged, price moves,
+    recalibration, small moves across a threshold), the flavor shift, and (folded) every name in/out and every flip
+The numbers come from the built page itself (window.SNAP / window.SNAP_DIFF in pipeline/snapshot.html, the same code the
+Snapshot overlay runs), so the stored file and the overlay always agree. Writes data/snapshots/<asof>.json (asof = the
+price snapshot date, with per-name call, flavor, odds, launch odds, peak, price and stage, and the calibration weight)
+and data/snapshot-latest.json (this snapshot + the diff + the previous snapshot's per-name data, for the page's live diff).
+Run: python3 scripts/snapshot.py                         (after a full build; weekly.py runs it)
+     python3 scripts/snapshot.py --backfill <rev> <asof>  (a past snapshot from that commit's built index.html)"""
+import json, sys, pathlib, subprocess, tempfile
 root = pathlib.Path(__file__).resolve().parents[1]
 SD = root / "data/snapshots"; SD.mkdir(parents=True, exist_ok=True)
-LONG, SHORT = {"STRONG BUY", "LONG"}, {"STRONG SHORT", "SHORT"}
-def active(r): return bool(r.get("ta")) and "Acquired" not in str(r.get("ta"))
-def snap(D, BK, asof):
-    A = [r for r in D if active(r)]
-    book = {p["t"]: (p.get("side") or ("s" if p.get("w", 0) < 0 else "l")) for p in BK.get("positions", [])}
-    def side(c): return "l" if c in LONG else "s" if c in SHORT else "o"
-    L = sorted([r for r in A if side(r.get("call")) == "l"], key=lambda r: (r.get("call") != "STRONG BUY", r["ticker"]))
-    S = sorted([r for r in A if side(r.get("call")) == "s"], key=lambda r: (r.get("call") != "STRONG SHORT", r["ticker"]))
-    O = [r for r in A if side(r.get("call")) == "o"]
-    cnt = lambda c: sum(1 for r in A if r.get("call") == c)
-    mc = lambda R: round(sum(r.get("mc") or 0 for r in R))
-    caps = [r["mc"] for r in A if r.get("mc")]
-    item = lambda r: {"t": r["ticker"], "call": r.get("call"), "book": r["ticker"] in book}
-    return {"asof": asof,
-            "n": {"long": len(L), "strong_buy": cnt("STRONG BUY"), "short": len(S), "strong_short": cnt("STRONG SHORT"),
-                  "watch": cnt("WATCH"), "hold": cnt("HOLD"), "avoid": cnt("AVOID"), "other": len(O), "total": len(A)},
-            "book": {"long": sum(1 for v in book.values() if v == "l"), "short": sum(1 for v in book.values() if v == "s")},
-            "cap": {"total": mc(A), "long": mc(L), "short": mc(S), "median": round(st.median(caps)) if caps else 0},
-            "longs": [item(r) for r in L], "shorts": [item(r) for r in S],
-            "calls": {r["ticker"]: r.get("call") for r in A}}
-def diff(a, b):
-    if not b: return None
-    la, lb = {x["t"] for x in a["longs"]}, {x["t"] for x in b["longs"]}
-    sa, sb = {x["t"] for x in a["shorts"]}, {x["t"] for x in b["shorts"]}
-    flips = sorted([t, b["calls"][t], c] for t, c in a["calls"].items() if t in b["calls"] and b["calls"][t] != c)
-    return {"prev": b["asof"], "added_long": sorted(la - lb), "removed_long": sorted(lb - la), "added_short": sorted(sa - sb),
-            "removed_short": sorted(sb - sa), "flips": flips, "new_names": sorted(set(a["calls"]) - set(b["calls"])),
-            "dropped_names": sorted(set(b["calls"]) - set(a["calls"])),
-            "n_chg": {k: a["n"][k] - b["n"].get(k, 0) for k in ("long", "short", "other", "total")},
-            "cap_chg": (a["cap"]["total"] / b["cap"]["total"] - 1) if b["cap"]["total"] else None}
+def page_snap(html):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"]); pg = b.new_page()
+        pg.goto(pathlib.Path(html).resolve().as_uri(), wait_until="load", timeout=120000); pg.wait_for_timeout(3000)
+        r = pg.evaluate("({s: window.SNAP(), d: window.SNAP_DIFF ? window.SNAP_DIFF() : null})"); b.close()
+    return r["s"], r["d"]
 def B(v): return f"${v/1e9:.1f}B" if v >= 1e9 else f"${v/1e6:.0f}M"
-def bullets(s, d=None):
+def sh(c): return {"STRONG BUY": "s.buy", "STRONG SHORT": "s.short"}.get(c, str(c or "").lower())
+def bullets(s, d=None, names=True):
     n, c, k = s["n"], s["cap"], s["book"]
-    nm = lambda X: ", ".join(("**" + x["t"] + "**" if x["call"] in ("STRONG BUY", "STRONG SHORT") else x["t"]) + ("●" if x["book"] else "") for x in X)
+    def fl(F, word):
+        out = []
+        for i, f in enumerate(F["top"], 1):
+            ar = " · ".join(f"{a.lower()} {m}" for a, m in f["areas"])
+            out.append(f"  {i}. {f['label']} — {f['n']} {word}" + (f" ({ar})" if ar else "") + (f", {round(f['bookw']*100)}% of book" if f["bookw"] else "") + f"; e.g. {', '.join(f['ex'])}")
+        return out + [f"  (top 3 cover {round(F['coverage']*100)}% of {word})"]
     out = [f"- **Calls:** {n['long']} longs ({n['strong_buy']} strong buy) · {n['short']} shorts ({n['strong_short']} strong short) · "
            f"{n['other']} watch/hold/avoid = {n['total']} covered; Top-20 book {k['long']} L / {k['short']} S",
            f"- **Market cap:** universe {B(c['total'])} · longs {B(c['long'])} · shorts {B(c['short'])} · median {B(c['median'])}",
-           f"- **Names:** longs {nm(s['longs'])} · shorts {nm(s['shorts'])} (bold = strong, ● = in the book)"]
+           "- **Where we are long:**"] + fl(s["flav"]["long"], "longs") + ["- **Where we are short:**"] + fl(s["flav"]["short"], "shorts")
     if d:
-        ch = []
-        for lab, key in (("+L", "added_long"), ("−L", "removed_long"), ("+S", "added_short"), ("−S", "removed_short")):
-            if d[key]: ch.append(f"{lab} {', '.join(d[key])}")
-        if d["flips"]: ch.append("flips " + ", ".join(f"{t} {o}→{nw}" for t, o, nw in d["flips"]))
         cc = d["cap_chg"]
-        out.append(f"- *Since {d['prev']}:* longs {d['n_chg']['long']:+d}, shorts {d['n_chg']['short']:+d}"
-                   + (f", universe cap {cc*100:+.1f}%" if cc is not None else "") + ("; " + "; ".join(ch) if ch else "; no call changes"))
+        out.append(f"- **Since {d['prev']}, why it changed:** longs {d['n_chg']['long']:+d}, shorts {d['n_chg']['short']:+d}" + (f", universe cap {cc*100:+.1f}%" if cc is not None else ""))
+        for i, x in enumerate(d["causes"][:3], 1): out.append(f"  {i}. {x['label']} ({x['n']}): {', '.join(x['ex'])}" + (f" +{x['n'] - len(x['ex'])} more" if x["n"] > len(x["ex"]) else ""))
+        shf = [("longs", d["shift"].get("l") or []), ("shorts", d["shift"].get("s") or [])]
+        if any(v for _, v in shf): out.append("  Flavor shift: " + "; ".join(w + " " + ", ".join(f"{x['d']:+d} {x['label'].lower()}" for x in v) for w, v in shf if v))
+    if names:
+        nm = lambda X: ", ".join(("**" + x["t"] + "**" if x["call"] in ("STRONG BUY", "STRONG SHORT") else x["t"]) + ("●" if x["book"] else "") for x in X)
+        out.append(f"- *Names:* longs {nm(s['longs'])} · shorts {nm(s['shorts'])} (bold = strong, ● = in the book)")
+        if d and d["flips"]: out.append("- *All call changes:* " + ", ".join(f"{t} {sh(o)}→{sh(nw)}" for t, o, nw in d["flips"]))
     return out
 def main():
     if len(sys.argv) >= 4 and sys.argv[1] == "--backfill":
         rev, asof = sys.argv[2], sys.argv[3]
-        g = lambda p: json.loads(subprocess.check_output(["git", "show", f"{rev}:{p}"], cwd=root))
-        s = snap(g("data/data.json"), g("data/book.json"), asof)
+        old = subprocess.check_output(["git", "show", f"{rev}:index.html"], cwd=root).decode("utf-8")
+        inj = (root / "pipeline/snapshot.html").read_text(encoding="utf-8").replace("{{DATA:snapshot-latest}}", "{}")
+        i = old.rfind("</body>"); tmp = pathlib.Path(tempfile.mkdtemp()) / "old.html"; tmp.write_text(old[:i] + inj + old[i:], encoding="utf-8")
+        s, _ = page_snap(tmp); s["asof"] = asof
         json.dump(s, open(SD / f"{asof}.json", "w"), ensure_ascii=False, separators=(",", ":")); print("backfilled", asof, s["n"]); return
     asof = json.load(open(root / "data/asof-baked.json"))["snapshot"]["asof"]
-    s = snap(json.load(open(root / "data/data.json")), json.load(open(root / "data/book.json")), asof)
+    s, d = page_snap(root / "index.html"); s["asof"] = asof
     json.dump(s, open(SD / f"{asof}.json", "w"), ensure_ascii=False, separators=(",", ":"))
     prev = sorted(p for p in SD.glob("*.json") if p.stem < asof)
     P = json.load(open(prev[-1])) if prev else None
-    d = diff(s, P)
-    # the page recomputes "since last" live against the previous snapshot, so it carries that snapshot's calls and totals
-    pv = {"asof": P["asof"], "calls": P["calls"], "n": P["n"], "cap": P["cap"]} if P else None
+    pv = {k: P.get(k) for k in ("asof", "calls", "n", "cap", "per", "W")} if P else None
     json.dump(dict(s, diff=d, prev=pv), open(root / "data/snapshot-latest.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    print("\n".join(bullets(s, d)))
+    print("\n".join(bullets(s, d, names=False)))
 if __name__ == "__main__": main()
