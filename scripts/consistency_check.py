@@ -110,7 +110,10 @@ for r in D:
 import importlib.util as _ilu
 _sp = _ilu.spec_from_file_location("peak_check", root / "scripts/peak_check.py"); _pc = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_pc)
 for _t, _f in _pc.run()["flags"].items():
-    add(_t, "peak", "med" if _f.get("call") in LONGC + SHORTC else "low", _f["detail"], ["peak_sales", "treated", "net_price"])
+    # pool_missing (Dec 18 2026): the lead indication has no entry in the shared pool table - low, its own check
+    if "pool_missing" in _f["rules"]: add(_t, "pool_missing", "low", "lead indication not in the shared pool table (data/indication-pools.json): add an entry or set pool_key_fixed", ["pool_key"])
+    _d = "; ".join(x for x in _f["detail"].split("; ") if not x.startswith("lead indication not in the shared pool table"))
+    if _d: add(_t, "peak", "med" if _f.get("call") in LONGC + SHORTC else "low", _d, ["peak_sales", "treated", "net_price"])
 # tags (Dec 18 2026, after AGEN was tagged 'Cell therapy'): modality and therapy area set the DCF cost category, so a tag that
 # contradicts the drug description is a valuation error. Medium on long/short names, low elsewhere; waive via consistency-ok.json.
 _ONC = re.compile(r"cancer|tumou?r|carcinoma|lymphoma|leuk|myeloma|melanoma|sarcoma|gliom|glioblastoma|NSCLC|\bAML\b|\bMDS\b|myelofibrosis|neoplas", re.I)

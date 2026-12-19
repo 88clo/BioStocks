@@ -1,0 +1,1686 @@
+{
+ "asof": "2026-12-18",
+ "n": 168,
+ "rows": [
+  {
+   "t": "FBIO",
+   "call": "LONG",
+   "key": "menkes",
+   "stored": 16000000,
+   "table": 600,
+   "ratio": 26666.667,
+   "label": "Menkes disease",
+   "indication": "Menkes disease (copper) + diversified subsidiaries"
+  },
+  {
+   "t": "CLLS",
+   "call": "AVOID",
+   "key": "shtg",
+   "stored": 5500,
+   "table": 6000000,
+   "ratio": 0.001,
+   "label": "Severe hypertriglyceridemia / FCS",
+   "indication": "Severe hypertriglyceridemia (APOC3 knockout)"
+  },
+  {
+   "t": "XERS",
+   "call": "WATCH",
+   "key": "cushing",
+   "stored": 20000000,
+   "table": 40000,
+   "ratio": 500.0,
+   "label": "Cushing's syndrome",
+   "indication": "Cushing's syndrome; hypothyroidism (XP-8121)"
+  },
+  {
+   "t": "SCTX",
+   "call": "WATCH",
+   "key": "ascvd",
+   "stored": 500000,
+   "table": 60000000,
+   "ratio": 0.008,
+   "label": "ASCVD / LDL-C / residual inflammatory risk",
+   "indication": "Atherosclerotic cardiovascular disease (durable lipid lowering)"
+  },
+  {
+   "t": "PTGX",
+   "call": "WATCH",
+   "key": "psoriasis",
+   "stored": 155000,
+   "table": 15600000,
+   "ratio": 0.01,
+   "label": "Moderate-to-severe plaque psoriasis",
+   "indication": "Plaque psoriasis (icotrokinra royalty); + PsA, UC"
+  },
+  {
+   "t": "RLAY",
+   "call": "WATCH",
+   "key": "hr_pik3ca",
+   "stored": 4300000,
+   "table": 45000,
+   "ratio": 95.556,
+   "label": "HR+/HER2- breast cancer, PIK3CA (post-CDK4/6)",
+   "indication": "HR+/HER2- breast cancer (PIK3CA-mutant, post-CDK4/6i)"
+  },
+  {
+   "t": "ANIK",
+   "call": "WATCH",
+   "key": "cartilage",
+   "stored": 32000000,
+   "table": 400000,
+   "ratio": 80.0,
+   "label": "Knee cartilage defects (repair procedures)",
+   "indication": "Knee cartilage defect repair (Hyalofast, US pipeline); knee osteoarthritis pain "
+  },
+  {
+   "t": "PYPD",
+   "call": "WATCH",
+   "key": "ssi",
+   "stored": 150000,
+   "table": 9000000,
+   "ratio": 0.017,
+   "label": "Surgical-site infection prevention",
+   "indication": "Surgical-site-infection (SSI) prevention (abdominal surgery)"
+  },
+  {
+   "t": "EDIT",
+   "call": "WATCH",
+   "key": "ascvd",
+   "stored": 1300000,
+   "table": 60000000,
+   "ratio": 0.022,
+   "label": "ASCVD / LDL-C / residual inflammatory risk",
+   "indication": "Hyperlipidemia / atherosclerotic cardiovascular disease (ASCVD), including heter"
+  },
+  {
+   "t": "IPHA",
+   "call": "AVOID",
+   "key": "ctcl",
+   "stored": 1100,
+   "table": 50000,
+   "ratio": 0.022,
+   "label": "Cutaneous T-cell lymphoma / Sezary",
+   "indication": "Sézary syndrome / cutaneous T-cell lymphoma (CTCL)"
+  },
+  {
+   "t": "VRCA",
+   "call": "AVOID",
+   "key": "bcc",
+   "stored": 22000000,
+   "table": 500000,
+   "ratio": 44.0,
+   "label": "Basal-cell carcinoma (non-surgical candidates)",
+   "indication": "Basal-cell carcinoma (BCC)"
+  },
+  {
+   "t": "ANAB",
+   "call": "WATCH",
+   "key": "endometrial",
+   "stored": 1300000,
+   "table": 30000,
+   "ratio": 43.333,
+   "label": "Advanced endometrial cancer, 2L",
+   "indication": "Endometrial cancer (Jemperli royalty)"
+  },
+  {
+   "t": "PLX",
+   "call": "WATCH",
+   "key": "gout_refr",
+   "stored": 9200000,
+   "table": 350000,
+   "ratio": 26.286,
+   "label": "Uncontrolled gout",
+   "indication": "Uncontrolled (refractory) gout"
+  },
+  {
+   "t": "NTRB",
+   "call": "AVOID",
+   "key": "chronic_pain",
+   "stored": 1700000,
+   "table": 40000000,
+   "ratio": 0.043,
+   "label": "Chronic pain (opioid-treated)",
+   "indication": "Chronic pain (abuse-deterrent opioid)"
+  },
+  {
+   "t": "ACRS",
+   "call": "WATCH",
+   "key": "eoe",
+   "stored": 17000000,
+   "table": 850000,
+   "ratio": 20.0,
+   "label": "Eosinophilic esophagitis",
+   "indication": "Eosinophilic esophagitis (Ph2b); atopic dermatitis and asthma under assessment"
+  },
+  {
+   "t": "SABS",
+   "call": "WATCH",
+   "key": "t1d_new",
+   "stored": 1700000,
+   "table": 114000,
+   "ratio": 14.912,
+   "label": "New-onset (stage 3) type 1 diabetes",
+   "indication": "New-onset (Stage 3) type 1 diabetes + established T1D (via new PRISE-hATG study)"
+  },
+  {
+   "t": "RLMD",
+   "call": "WATCH",
+   "key": "nmibc_bcg_unresp",
+   "stored": 744000,
+   "table": 55000,
+   "ratio": 13.527,
+   "label": "NMIBC, BCG-unresponsive",
+   "indication": "Non-muscle-invasive bladder cancer (BCG-unresponsive; intermediate-risk)"
+  },
+  {
+   "t": "CGTX",
+   "call": "AVOID",
+   "key": "dlb",
+   "stored": 150000,
+   "table": 2000000,
+   "ratio": 0.075,
+   "label": "Dementia with Lewy bodies",
+   "indication": "Dementia with Lewy bodies (DLB); Alzheimer's"
+  },
+  {
+   "t": "MDGL",
+   "call": "WATCH",
+   "key": "mash",
+   "stored": 460000,
+   "table": 6000000,
+   "ratio": 0.077,
+   "label": "MASH with fibrosis (F2-F3)",
+   "indication": "MASH with fibrosis (F2-F3); F4c cirrhosis (expansion)"
+  },
+  {
+   "t": "WVE",
+   "call": "WATCH",
+   "key": "dmd",
+   "stored": 2500,
+   "table": 32000,
+   "ratio": 0.078,
+   "label": "Duchenne muscular dystrophy",
+   "indication": "Duchenne muscular dystrophy; Huntington's; obesity"
+  },
+  {
+   "t": "MGTX",
+   "call": "WATCH",
+   "key": "xlrp",
+   "stored": 200000,
+   "table": 16000,
+   "ratio": 12.5,
+   "label": "X-linked retinitis pigmentosa",
+   "indication": "X-linked retinitis pigmentosa (XLRP)"
+  },
+  {
+   "t": "IFRX",
+   "call": "WATCH",
+   "key": "anca",
+   "stored": 1000000,
+   "table": 90000,
+   "ratio": 11.111,
+   "label": "ANCA-associated vasculitis",
+   "indication": "ANCA-associated vasculitis (renal AAV); HS partnership possible"
+  },
+  {
+   "t": "ARTV",
+   "call": "WATCH",
+   "key": "sle_refr",
+   "stored": 1300000,
+   "table": 120000,
+   "ratio": 10.833,
+   "label": "Treatment-refractory SLE / autoimmune (cell therapy)",
+   "indication": "Refractory rheumatoid arthritis; SLE, SSc, Sjögren's"
+  },
+  {
+   "t": "RTSN",
+   "call": "AVOID",
+   "key": "htn",
+   "stored": 5000000,
+   "table": 50000000,
+   "ratio": 0.1,
+   "label": "Uncontrolled / resistant hypertension",
+   "indication": "Uncontrolled / resistant hypertension"
+  },
+  {
+   "t": "HRTX",
+   "call": "WATCH",
+   "key": "postop_pain",
+   "stored": 10000000,
+   "table": 90000000,
+   "ratio": 0.111,
+   "label": "Acute post-surgical pain",
+   "indication": "Postoperative pain (non-opioid)"
+  },
+  {
+   "t": "LTGO",
+   "call": "WATCH",
+   "key": "postop_pain",
+   "stored": 10000000,
+   "table": 90000000,
+   "ratio": 0.111,
+   "label": "Acute post-surgical pain",
+   "indication": "Moderate-to-severe acute (post-surgical) pain"
+  },
+  {
+   "t": "SEPN",
+   "call": "SHORT",
+   "key": "hypopara",
+   "stored": 1500000,
+   "table": 170000,
+   "ratio": 8.824,
+   "label": "Hypoparathyroidism",
+   "indication": "Hypoparathyroidism"
+  },
+  {
+   "t": "MGNX",
+   "call": "WATCH",
+   "key": "solid_basket",
+   "stored": 25000,
+   "table": 220000,
+   "ratio": 0.114,
+   "label": "Advanced solid tumors (basket)",
+   "indication": "Advanced solid tumors - SCCHN lead expansion cohort (also endometrial, melanoma "
+  },
+  {
+   "t": "DMAC",
+   "call": "SHORT",
+   "key": "stroke",
+   "stored": 160000,
+   "table": 1300000,
+   "ratio": 0.123,
+   "label": "Acute ischemic stroke",
+   "indication": "Acute ischemic stroke"
+  },
+  {
+   "t": "FHTX",
+   "call": "WATCH",
+   "key": "mm_rr",
+   "stored": 15000,
+   "table": 120000,
+   "ratio": 0.125,
+   "label": "Multiple myeloma (relapsed / 2L+)",
+   "indication": "Hematologic malignancies: multiple myeloma, DLBCL"
+  },
+  {
+   "t": "IVVD",
+   "call": "WATCH",
+   "key": "covid_prep",
+   "stored": 250000,
+   "table": 2000000,
+   "ratio": 0.125,
+   "label": "COVID-19 pre-exposure prophylaxis (immunocompromised)",
+   "indication": "COVID-19 pre-exposure prophylaxis"
+  },
+  {
+   "t": "IVA",
+   "call": "WATCH",
+   "key": "mash",
+   "stored": 775000,
+   "table": 6000000,
+   "ratio": 0.129,
+   "label": "MASH with fibrosis (F2-F3)",
+   "indication": "MASH with fibrosis (F2-F3)"
+  },
+  {
+   "t": "KRRO",
+   "call": "WATCH",
+   "key": "ucd",
+   "stored": 30000,
+   "table": 4000,
+   "ratio": 7.5,
+   "label": "Urea cycle disorders",
+   "indication": "Urea cycle disorders (hyperammonemia)"
+  },
+  {
+   "t": "TRDA",
+   "call": "WATCH",
+   "key": "dmd_ex44",
+   "stored": 13800,
+   "table": 1900,
+   "ratio": 7.263,
+   "label": "DMD, exon-44 amenable",
+   "indication": "Duchenne muscular dystrophy (exon-44 amenable)"
+  },
+  {
+   "t": "CRMD",
+   "call": "WATCH",
+   "key": "crbsi",
+   "stored": 20000,
+   "table": 140000,
+   "ratio": 0.143,
+   "label": "CRBSI prevention in hemodialysis",
+   "indication": "Catheter bloodstream-infection (CRBSI) prevention in hemodialysis"
+  },
+  {
+   "t": "PRQR",
+   "call": "WATCH",
+   "key": "cholestatic",
+   "stored": 25000,
+   "table": 160000,
+   "ratio": 0.156,
+   "label": "Cholestatic liver disease / pruritus (PBC, PSC)",
+   "indication": "Cholestatic liver disease"
+  },
+  {
+   "t": "EVMN",
+   "call": "SHORT",
+   "key": "atopic_derm",
+   "stored": 2400000,
+   "table": 14600000,
+   "ratio": 0.164,
+   "label": "Moderate-to-severe atopic dermatitis",
+   "indication": "Atopic dermatitis (via EVO301); EVO756 now migraine-prophylaxis only"
+  },
+  {
+   "t": "KYMR",
+   "call": "WATCH",
+   "key": "atopic_derm",
+   "stored": 2400000,
+   "table": 14600000,
+   "ratio": 0.164,
+   "label": "Moderate-to-severe atopic dermatitis",
+   "indication": "Atopic dermatitis"
+  },
+  {
+   "t": "PCVX",
+   "call": "WATCH",
+   "key": "pneumococcal",
+   "stored": 35000000,
+   "table": 200000000,
+   "ratio": 0.175,
+   "label": "Adult pneumococcal vaccine",
+   "indication": "Invasive pneumococcal disease (adults)"
+  },
+  {
+   "t": "VXRT",
+   "call": "LONG",
+   "key": "norovirus",
+   "stored": 21000000,
+   "table": 120000000,
+   "ratio": 0.175,
+   "label": "Norovirus vaccine",
+   "indication": "Norovirus gastroenteritis (prevention)"
+  },
+  {
+   "t": "MAIA",
+   "call": "WATCH",
+   "key": "nsclc",
+   "stored": 50000,
+   "table": 270000,
+   "ratio": 0.185,
+   "label": "Non-small cell lung cancer",
+   "indication": "3L+ NSCLC (post-ICI, post-chemo)"
+  },
+  {
+   "t": "IMMX",
+   "call": "WATCH",
+   "key": "al_amyloid",
+   "stored": 3000,
+   "table": 16000,
+   "ratio": 0.188,
+   "label": "AL amyloidosis (relapsed/refractory)",
+   "indication": "AL amyloidosis (relapsed/refractory)"
+  },
+  {
+   "t": "BBTX",
+   "call": "SHORT",
+   "key": "atopic_derm",
+   "stored": 3000000,
+   "table": 14600000,
+   "ratio": 0.205,
+   "label": "Moderate-to-severe atopic dermatitis",
+   "indication": "Moderate-to-severe atopic dermatitis (also CSU, prurigo nodularis, others)"
+  },
+  {
+   "t": "ALXO",
+   "call": "WATCH",
+   "key": "her2_mbc",
+   "stored": 170000,
+   "table": 35000,
+   "ratio": 4.857,
+   "label": "HER2+ metastatic breast cancer",
+   "indication": "HER2+ metastatic breast & gastric cancer"
+  },
+  {
+   "t": "IMVT",
+   "call": "SHORT",
+   "key": "graves",
+   "stored": 250000,
+   "table": 1200000,
+   "ratio": 0.208,
+   "label": "Graves' disease (relapsing / failing antithyroid drugs)",
+   "indication": "Graves' disease; MG; CIDP; D2T RA (Sjogren's not advancing past Ph2; CLE dropped"
+  },
+  {
+   "t": "ARCT",
+   "call": "WATCH",
+   "key": "cf_class1",
+   "stored": 40000,
+   "table": 9000,
+   "ratio": 4.444,
+   "label": "Cystic fibrosis, non-modulator-eligible",
+   "indication": "Class I (non-Trikafta-eligible) cystic fibrosis"
+  },
+  {
+   "t": "NGEN",
+   "call": "LONG",
+   "key": "sci",
+   "stored": 149000,
+   "table": 600000,
+   "ratio": 0.248,
+   "label": "Chronic spinal cord injury",
+   "indication": "Chronic spinal cord injury (tetraplegia)"
+  },
+  {
+   "t": "DNTH",
+   "call": "WATCH",
+   "key": "gmg",
+   "stored": 40000,
+   "table": 160000,
+   "ratio": 0.25,
+   "label": "Generalized myasthenia gravis",
+   "indication": "Generalized myasthenia gravis; CIDP; MMN"
+  },
+  {
+   "t": "HRMY",
+   "call": "LONG",
+   "key": "narcolepsy",
+   "stored": 80000,
+   "table": 320000,
+   "ratio": 0.25,
+   "label": "Narcolepsy",
+   "indication": "Narcolepsy (EDS/cataplexy, approved); Prader-Willi Syndrome EDS (Ph3, TEMPO); id"
+  },
+  {
+   "t": "VRXA",
+   "call": "AVOID",
+   "key": "solid_basket",
+   "stored": 55000,
+   "table": 220000,
+   "ratio": 0.25,
+   "label": "Advanced solid tumors (basket)",
+   "indication": "EpCAM+ solid tumors (lung, colorectal, pancreatic)"
+  },
+  {
+   "t": "YARW",
+   "call": "WATCH",
+   "key": "graves",
+   "stored": 300000,
+   "table": 1200000,
+   "ratio": 0.25,
+   "label": "Graves' disease (relapsing / failing antithyroid drugs)",
+   "indication": "Graves' disease (hyperthyroidism)"
+  },
+  {
+   "t": "VCEL",
+   "call": "SHORT",
+   "key": "cartilage",
+   "stored": 1500000,
+   "table": 400000,
+   "ratio": 3.75,
+   "label": "Knee cartilage defects (repair procedures)",
+   "indication": "Knee cartilage defects; severe burns"
+  },
+  {
+   "t": "BRVE",
+   "call": "WATCH",
+   "key": "hcm",
+   "stored": 160000,
+   "table": 600000,
+   "ratio": 0.267,
+   "label": "Hypertrophic cardiomyopathy",
+   "indication": "Hypertrophic cardiomyopathy (obstructive + non-obstructive)"
+  },
+  {
+   "t": "OCUL",
+   "call": "STRONG BUY",
+   "key": "wamd",
+   "stored": 1000000,
+   "table": 3700000,
+   "ratio": 0.27,
+   "label": "Wet AMD",
+   "indication": "Wet AMD"
+  },
+  {
+   "t": "PDSB",
+   "call": "HOLD",
+   "key": "crc_met",
+   "stored": 15000,
+   "table": 55000,
+   "ratio": 0.273,
+   "label": "Metastatic colorectal cancer (MSS, 3L+)",
+   "indication": "MSS/pMMR metastatic colorectal cancer (+ liver mets)"
+  },
+  {
+   "t": "NRIX",
+   "call": "WATCH",
+   "key": "cll_rr",
+   "stored": 200000,
+   "table": 55000,
+   "ratio": 3.636,
+   "label": "Relapsed/refractory CLL",
+   "indication": "r/r chronic lymphocytic leukemia (CLL)"
+  },
+  {
+   "t": "PHVS",
+   "call": "WATCH",
+   "key": "hae",
+   "stored": 50000,
+   "table": 14000,
+   "ratio": 3.571,
+   "label": "Hereditary angioedema",
+   "indication": "Hereditary angioedema (HAE)"
+  },
+  {
+   "t": "CABA",
+   "call": "LONG",
+   "key": "myositis",
+   "stored": 40000,
+   "table": 140000,
+   "ratio": 0.286,
+   "label": "Myositis / IIM",
+   "indication": "Myositis (dermatomyositis/anti-synthetase); lupus (SLE)"
+  },
+  {
+   "t": "NMRA",
+   "call": "WATCH",
+   "key": "alz_agit",
+   "stored": 21000000,
+   "table": 6000000,
+   "ratio": 3.5,
+   "label": "Alzheimer's agitation",
+   "indication": "Alzheimer's agitation"
+  },
+  {
+   "t": "GENB",
+   "call": "WATCH",
+   "key": "asthma_sev",
+   "stored": 1300000,
+   "table": 4500000,
+   "ratio": 0.289,
+   "label": "Severe asthma",
+   "indication": "Severe asthma (+ COPD, second indication)"
+  },
+  {
+   "t": "LYEL",
+   "call": "WATCH",
+   "key": "lbcl",
+   "stored": 100000,
+   "table": 30000,
+   "ratio": 3.333,
+   "label": "Large B-cell lymphoma (2L+ / MRD+ consolidation)",
+   "indication": "2L+ large B-cell lymphoma"
+  },
+  {
+   "t": "SRZN",
+   "call": "SHORT",
+   "key": "dme",
+   "stored": 1800000,
+   "table": 6000000,
+   "ratio": 0.3,
+   "label": "Diabetic macular edema / retinopathy",
+   "indication": "Diabetic macular edema; wet AMD"
+  },
+  {
+   "t": "RZLT",
+   "call": "SHORT",
+   "key": "hi_tumor",
+   "stored": 3000,
+   "table": 10000,
+   "ratio": 0.3,
+   "label": "Tumor-induced / congenital hyperinsulinism",
+   "indication": "Tumor-induced hypoglycemia / NICTH (upLIFT Ph3, primary near-term driver); conge"
+  },
+  {
+   "t": "GERN",
+   "call": "LONG",
+   "key": "mds_lr",
+   "stored": 20000,
+   "table": 65000,
+   "ratio": 0.308,
+   "label": "Lower-risk MDS (transfusion-dependent)",
+   "indication": "Lower-risk MDS (transfusion-dependent)"
+  },
+  {
+   "t": "MIRM",
+   "call": "WATCH",
+   "key": "cholestatic",
+   "stored": 50000,
+   "table": 160000,
+   "ratio": 0.312,
+   "label": "Cholestatic liver disease / pruritus (PBC, PSC)",
+   "indication": "Cholestatic pruritus (PSC & PBC)"
+  },
+  {
+   "t": "CPIX",
+   "call": "WATCH",
+   "key": "dmd",
+   "stored": 10000,
+   "table": 32000,
+   "ratio": 0.312,
+   "label": "Duchenne muscular dystrophy",
+   "indication": "DMD cardiomyopathy (non-ambulatory)"
+  },
+  {
+   "t": "FATE",
+   "call": "WATCH",
+   "key": "sle",
+   "stored": 160000,
+   "table": 500000,
+   "ratio": 0.32,
+   "label": "Systemic lupus erythematosus",
+   "indication": "Systemic lupus erythematosus (SLE); lupus nephritis"
+  },
+  {
+   "t": "NTHI",
+   "call": "AVOID",
+   "key": "glioma_idh",
+   "stored": 14000,
+   "table": 4500,
+   "ratio": 3.111,
+   "label": "Recurrent IDH1-mutant high-grade glioma",
+   "indication": "Recurrent IDH1-mutant high-grade glioma"
+  },
+  {
+   "t": "OTLK",
+   "call": "WATCH",
+   "key": "wamd",
+   "stored": 1200000,
+   "table": 3700000,
+   "ratio": 0.324,
+   "label": "Wet AMD",
+   "indication": "Wet AMD"
+  },
+  {
+   "t": "CRSP",
+   "call": "WATCH",
+   "key": "shtg",
+   "stored": 2000000,
+   "table": 6000000,
+   "ratio": 0.333,
+   "label": "Severe hypertriglyceridemia / FCS",
+   "indication": "Hypertriglyceridemia / ASCVD risk (in vivo pipeline lead)"
+  },
+  {
+   "t": "GLSI",
+   "call": "SHORT",
+   "key": "her2_ebc",
+   "stored": 30000,
+   "table": 90000,
+   "ratio": 0.333,
+   "label": "HER2+ early breast cancer (adjuvant)",
+   "indication": "HER2+ early-stage breast cancer (adjuvant, recurrence prevention)"
+  },
+  {
+   "t": "ZNTL",
+   "call": "WATCH",
+   "key": "ovarian",
+   "stored": 9000,
+   "table": 27000,
+   "ratio": 0.333,
+   "label": "Platinum-resistant / recurrent ovarian cancer",
+   "indication": "Platinum-resistant ovarian cancer (Cyclin E1+)"
+  },
+  {
+   "t": "TECX",
+   "call": "WATCH",
+   "key": "ph_hfpef",
+   "stored": 1000000,
+   "table": 3000000,
+   "ratio": 0.333,
+   "label": "PH due to HFpEF (Group 2)",
+   "indication": "PH-HFpEF (combined pre/post-capillary PH)"
+  },
+  {
+   "t": "TENX",
+   "call": "LONG",
+   "key": "ph_hfpef",
+   "stored": 1000000,
+   "table": 3000000,
+   "ratio": 0.333,
+   "label": "PH due to HFpEF (Group 2)",
+   "indication": "PH-HFpEF (Group 2)"
+  },
+  {
+   "t": "PLYX",
+   "call": "AVOID",
+   "key": "batten",
+   "stored": 3000,
+   "table": 1000,
+   "ratio": 3.0,
+   "label": "Batten disease (CLN2/CLN3)",
+   "indication": "Batten disease (CLN2/CLN3); Krabbe"
+  },
+  {
+   "t": "SPRB",
+   "call": "WATCH",
+   "key": "mps3",
+   "stored": 1000,
+   "table": 3000,
+   "ratio": 0.333,
+   "label": "MPS III (Sanfilippo)",
+   "indication": "Sanfilippo syndrome type B (MPS IIIB)"
+  },
+  {
+   "t": "CING",
+   "call": "WATCH",
+   "key": "adhd",
+   "stored": 7700000,
+   "table": 23000000,
+   "ratio": 0.335,
+   "label": "ADHD",
+   "indication": "ADHD"
+  },
+  {
+   "t": "ENTX",
+   "call": "WATCH",
+   "key": "osteo",
+   "stored": 10200000,
+   "table": 30000000,
+   "ratio": 0.34,
+   "label": "Postmenopausal osteoporosis",
+   "indication": "Postmenopausal osteoporosis"
+  },
+  {
+   "t": "UTHR",
+   "call": "WATCH",
+   "key": "ipf",
+   "stored": 100000,
+   "table": 290000,
+   "ratio": 0.345,
+   "label": "IPF / progressive pulmonary fibrosis",
+   "indication": "Idiopathic pulmonary fibrosis (IPF); pulmonary hypertension"
+  },
+  {
+   "t": "AGEN",
+   "call": "WATCH",
+   "key": "crc_neoadj",
+   "stored": 45000,
+   "table": 130000,
+   "ratio": 0.346,
+   "label": "Resectable MSS colon cancer (neoadjuvant)",
+   "indication": "Resectable MSS/pMMR colon cancer (neoadjuvant)"
+  },
+  {
+   "t": "CUE",
+   "call": "WATCH",
+   "key": "csu",
+   "stored": 1300000,
+   "table": 3700000,
+   "ratio": 0.351,
+   "label": "Chronic spontaneous urticaria",
+   "indication": "Chronic spontaneous urticaria (CSU); food allergy"
+  },
+  {
+   "t": "ARMP",
+   "call": "AVOID",
+   "key": "sab",
+   "stored": 85000,
+   "table": 240000,
+   "ratio": 0.354,
+   "label": "S. aureus bacteremia",
+   "indication": "Complicated S. aureus bacteremia (adjunct)"
+  },
+  {
+   "t": "EXEL",
+   "call": "WATCH",
+   "key": "crc_met",
+   "stored": 154000,
+   "table": 55000,
+   "ratio": 2.8,
+   "label": "Metastatic colorectal cancer (MSS, 3L+)",
+   "indication": "Refractory metastatic colorectal cancer"
+  },
+  {
+   "t": "PRME",
+   "call": "WATCH",
+   "key": "wilson",
+   "stored": 9000,
+   "table": 25000,
+   "ratio": 0.36,
+   "label": "Wilson disease",
+   "indication": "Wilson disease (H1069Q ATP7B mutation, ~30-50% of WD patients) + prime-editing p"
+  },
+  {
+   "t": "XLO",
+   "call": "WATCH",
+   "key": "nsclc",
+   "stored": 100000,
+   "table": 270000,
+   "ratio": 0.37,
+   "label": "Non-small cell lung cancer",
+   "indication": "Metastatic NSCLC + advanced solid tumors"
+  },
+  {
+   "t": "QURE",
+   "call": "WATCH",
+   "key": "hd",
+   "stored": 30000,
+   "table": 81000,
+   "ratio": 0.37,
+   "label": "Huntington's disease",
+   "indication": "Huntington's disease"
+  },
+  {
+   "t": "NBTX",
+   "call": "SHORT",
+   "key": "hnscc_la",
+   "stored": 30000,
+   "table": 80000,
+   "ratio": 0.375,
+   "label": "Locally advanced HNSCC",
+   "indication": "Locally advanced head & neck cancer (HNSCC)"
+  },
+  {
+   "t": "VOR",
+   "call": "LONG",
+   "key": "gmg",
+   "stored": 60000,
+   "table": 160000,
+   "ratio": 0.375,
+   "label": "Generalized myasthenia gravis",
+   "indication": "Generalized myasthenia gravis (+ other autoimmune)"
+  },
+  {
+   "t": "EBS",
+   "call": "LONG",
+   "key": "overdose",
+   "stored": 3000000,
+   "table": 8000000,
+   "ratio": 0.375,
+   "label": "Opioid overdose reversal",
+   "indication": "Opioid-overdose reversal (+ biodefense)"
+  },
+  {
+   "t": "COLL",
+   "call": "WATCH",
+   "key": "adhd",
+   "stored": 8700000,
+   "table": 23000000,
+   "ratio": 0.378,
+   "label": "ADHD",
+   "indication": "ADHD (+ commercial pain portfolio)"
+  },
+  {
+   "t": "MNKD",
+   "call": "WATCH",
+   "key": "t1d",
+   "stored": 1300000,
+   "table": 3400000,
+   "ratio": 0.382,
+   "label": "Type 1 diabetes",
+   "indication": "Type 1/2 diabetes (Afrezza, incl. new pediatric label); edema in heart failure/C"
+  },
+  {
+   "t": "ORIC",
+   "call": "WATCH",
+   "key": "mcrpc",
+   "stored": 35000,
+   "table": 90000,
+   "ratio": 0.389,
+   "label": "Metastatic castration-resistant prostate cancer",
+   "indication": "Post-abiraterone metastatic castration-resistant prostate cancer"
+  },
+  {
+   "t": "ELVN",
+   "call": "WATCH",
+   "key": "cml_2l",
+   "stored": 60000,
+   "table": 24000,
+   "ratio": 2.5,
+   "label": "CML, 2L+ / TKI-resistant",
+   "indication": "chronic myeloid leukemia (CML), 2L+"
+  },
+  {
+   "t": "LQDA",
+   "call": "WATCH",
+   "key": "pah",
+   "stored": 250000,
+   "table": 100000,
+   "ratio": 2.5,
+   "label": "Pulmonary arterial hypertension",
+   "indication": "Pulmonary arterial hypertension (PAH)"
+  },
+  {
+   "t": "AMRN",
+   "call": "LONG",
+   "key": "shtg",
+   "stored": 15000000,
+   "table": 6000000,
+   "ratio": 2.5,
+   "label": "Severe hypertriglyceridemia / FCS",
+   "indication": "CV risk reduction (high-TG, on statin)"
+  },
+  {
+   "t": "AUTL",
+   "call": "LONG",
+   "key": "sle",
+   "stored": 200000,
+   "table": 500000,
+   "ratio": 0.4,
+   "label": "Systemic lupus erythematosus",
+   "indication": "Systemic lupus erythematosus (autoimmune re-rating driver, not the approved ALL "
+  },
+  {
+   "t": "CTOR",
+   "call": "AVOID",
+   "key": "ctcl",
+   "stored": 20000,
+   "table": 50000,
+   "ratio": 0.4,
+   "label": "Cutaneous T-cell lymphoma / Sezary",
+   "indication": "cutaneous T-cell lymphoma (CTCL)"
+  },
+  {
+   "t": "VERA",
+   "call": "WATCH",
+   "key": "igan",
+   "stored": 140000,
+   "table": 350000,
+   "ratio": 0.4,
+   "label": "IgA nephropathy",
+   "indication": "IgA nephropathy"
+  },
+  {
+   "t": "ALT",
+   "call": "STRONG BUY",
+   "key": "mash",
+   "stored": 2400000,
+   "table": 6000000,
+   "ratio": 0.4,
+   "label": "MASH with fibrosis (F2-F3)",
+   "indication": "MASH with fibrosis (F2-F3) [Phase 3, PERFORMA]; also Alcohol Use Disorder (Ph2, "
+  },
+  {
+   "t": "TRXB",
+   "call": "SHORT",
+   "key": "atopic_derm",
+   "stored": 6000000,
+   "table": 14600000,
+   "ratio": 0.411,
+   "label": "Moderate-to-severe atopic dermatitis",
+   "indication": "Moderate-to-severe atopic dermatitis"
+  },
+  {
+   "t": "CGON",
+   "call": "WATCH",
+   "key": "nmibc_bcg_unresp",
+   "stored": 130000,
+   "table": 55000,
+   "ratio": 2.364,
+   "label": "NMIBC, BCG-unresponsive",
+   "indication": "Non-muscle-invasive bladder cancer (BCG-unresponsive)"
+  },
+  {
+   "t": "SGP",
+   "call": "WATCH",
+   "key": "glaucoma",
+   "stored": 4500000,
+   "table": 10500000,
+   "ratio": 0.429,
+   "label": "Open-angle glaucoma / ocular hypertension",
+   "indication": "Open-angle glaucoma / ocular hypertension"
+  },
+  {
+   "t": "AGMB",
+   "call": "LONG",
+   "key": "cd_fibro",
+   "stored": 700000,
+   "table": 300000,
+   "ratio": 2.333,
+   "label": "Fibrostenosing Crohn's disease",
+   "indication": "Fibrostenosing Crohn's disease (strictures)"
+  },
+  {
+   "t": "TVTX",
+   "call": "WATCH",
+   "key": "igan",
+   "stored": 150000,
+   "table": 350000,
+   "ratio": 0.429,
+   "label": "IgA nephropathy",
+   "indication": "IgA nephropathy; FSGS"
+  },
+  {
+   "t": "PMVP",
+   "call": "LONG",
+   "key": "y220c",
+   "stored": 3500,
+   "table": 8000,
+   "ratio": 0.438,
+   "label": "TP53 Y220C solid tumors",
+   "indication": "TP53 Y220C-mutant solid tumors (ovarian lead)"
+  },
+  {
+   "t": "OLMA",
+   "call": "LONG",
+   "key": "hr_mbc",
+   "stored": 250000,
+   "table": 110000,
+   "ratio": 2.273,
+   "label": "HR+/HER2- metastatic breast cancer, 2L+",
+   "indication": "HR+/HER2- metastatic breast cancer (2/3L, ESR1-mut)"
+  },
+  {
+   "t": "JANX",
+   "call": "LONG",
+   "key": "mcrpc",
+   "stored": 40000,
+   "table": 90000,
+   "ratio": 0.444,
+   "label": "Metastatic castration-resistant prostate cancer",
+   "indication": "Metastatic castration-resistant prostate cancer (mCRPC)"
+  },
+  {
+   "t": "UPB",
+   "call": "LONG",
+   "key": "asthma_sev",
+   "stored": 2000000,
+   "table": 4500000,
+   "ratio": 0.444,
+   "label": "Severe asthma",
+   "indication": "Severe asthma (+ CRSwNP, COPD)"
+  },
+  {
+   "t": "BNTX",
+   "call": "WATCH",
+   "key": "nsclc",
+   "stored": 120000,
+   "table": 270000,
+   "ratio": 0.444,
+   "label": "Non-small cell lung cancer",
+   "indication": "1L non-small cell lung cancer (NSCLC)"
+  },
+  {
+   "t": "KRSA",
+   "call": "SHORT",
+   "key": "alz_early",
+   "stored": 2000000,
+   "table": 4500000,
+   "ratio": 0.444,
+   "label": "Early Alzheimer's disease (MCI / mild, amyloid+)",
+   "indication": "Early Alzheimer's disease (amyloid-positive)"
+  },
+  {
+   "t": "HROW",
+   "call": "STRONG SHORT",
+   "key": "dry_eye",
+   "stored": 16000000,
+   "table": 36000000,
+   "ratio": 0.444,
+   "label": "Dry eye disease",
+   "indication": "Dry eye disease"
+  },
+  {
+   "t": "SLBT",
+   "call": "AVOID",
+   "key": "gbm",
+   "stored": 60000,
+   "table": 27000,
+   "ratio": 2.222,
+   "label": "Glioblastoma",
+   "indication": "Glioblastoma (GDT cell platform, emerging focus); CD-19 Armed-T blood cancer pro"
+  },
+  {
+   "t": "TLX",
+   "call": "LONG",
+   "key": "mcrpc",
+   "stored": 200000,
+   "table": 90000,
+   "ratio": 2.222,
+   "label": "Metastatic castration-resistant prostate cancer",
+   "indication": "Metastatic castration-resistant prostate cancer (mCRPC)"
+  },
+  {
+   "t": "SYRE",
+   "call": "STRONG SHORT",
+   "key": "uc",
+   "stored": 900000,
+   "table": 2000000,
+   "ratio": 0.45,
+   "label": "Ulcerative colitis",
+   "indication": "Ulcerative colitis (& Crohn's)"
+  },
+  {
+   "t": "ODTX",
+   "call": "WATCH",
+   "key": "uc",
+   "stored": 900000,
+   "table": 2000000,
+   "ratio": 0.45,
+   "label": "Ulcerative colitis",
+   "indication": "Ulcerative colitis"
+  },
+  {
+   "t": "PALI",
+   "call": "WATCH",
+   "key": "uc",
+   "stored": 900000,
+   "table": 2000000,
+   "ratio": 0.45,
+   "label": "Ulcerative colitis",
+   "indication": "Ulcerative colitis + fibrostenotic Crohn's disease (FSCD)"
+  },
+  {
+   "t": "NKTR",
+   "call": "WATCH",
+   "key": "atopic_derm",
+   "stored": 6600000,
+   "table": 14600000,
+   "ratio": 0.452,
+   "label": "Moderate-to-severe atopic dermatitis",
+   "indication": "Atopic dermatitis; alopecia areata"
+  },
+  {
+   "t": "ACRV",
+   "call": "HOLD",
+   "key": "endometrial",
+   "stored": 66000,
+   "table": 30000,
+   "ratio": 2.2,
+   "label": "Advanced endometrial cancer, 2L",
+   "indication": "High-grade endometrial cancer (post-platinum/anti-PD1)"
+  },
+  {
+   "t": "ATRA",
+   "call": "WATCH",
+   "key": "ptld",
+   "stored": 1000,
+   "table": 2200,
+   "ratio": 0.455,
+   "label": "EBV+ PTLD",
+   "indication": "EBV+ post-transplant lymphoproliferative disease (PTLD); lupus"
+  },
+  {
+   "t": "ARVN",
+   "call": "LONG",
+   "key": "pd",
+   "stored": 1000000,
+   "table": 2200000,
+   "ratio": 0.455,
+   "label": "Parkinson's disease",
+   "indication": "Parkinson's disease (LRRK2)"
+  },
+  {
+   "t": "STRO",
+   "call": "AVOID",
+   "key": "solid_basket",
+   "stored": 100000,
+   "table": 220000,
+   "ratio": 0.455,
+   "label": "Advanced solid tumors (basket)",
+   "indication": "Advanced solid tumors, broadly (Ph1 dose escalation, no tumor-type restriction y"
+  },
+  {
+   "t": "WHWK",
+   "call": "AVOID",
+   "key": "solid_basket",
+   "stored": 100000,
+   "table": 220000,
+   "ratio": 0.455,
+   "label": "Advanced solid tumors (basket)",
+   "indication": "PTK7+ solid tumors (NSCLC, ovarian, endometrial)"
+  },
+  {
+   "t": "REPL",
+   "call": "WATCH",
+   "key": "melanoma_adv",
+   "stored": 10000,
+   "table": 22000,
+   "ratio": 0.455,
+   "label": "Advanced cutaneous melanoma, 2L+",
+   "indication": "2L+ advanced melanoma (post-PD-1)"
+  },
+  {
+   "t": "MANE",
+   "call": "WATCH",
+   "key": "aga",
+   "stored": 50000000,
+   "table": 110000000,
+   "ratio": 0.455,
+   "label": "Androgenetic alopecia",
+   "indication": "Male pattern hair loss (androgenetic alopecia)"
+  },
+  {
+   "t": "OCGN",
+   "call": "WATCH",
+   "key": "rp",
+   "stored": 100000,
+   "table": 220000,
+   "ratio": 0.455,
+   "label": "Retinitis pigmentosa",
+   "indication": "Retinitis pigmentosa (genotype-independent)"
+  },
+  {
+   "t": "TLSA",
+   "call": "WATCH",
+   "key": "ms_prog",
+   "stored": 250000,
+   "table": 550000,
+   "ratio": 0.455,
+   "label": "Progressive multiple sclerosis",
+   "indication": "Non-active secondary progressive MS"
+  },
+  {
+   "t": "MLTX",
+   "call": "WATCH",
+   "key": "hs",
+   "stored": 1000000,
+   "table": 2200000,
+   "ratio": 0.455,
+   "label": "Hidradenitis suppurativa",
+   "indication": "Hidradenitis suppurativa (+ psoriatic arthritis)"
+  },
+  {
+   "t": "AVTX",
+   "call": "WATCH",
+   "key": "hs",
+   "stored": 1000000,
+   "table": 2200000,
+   "ratio": 0.455,
+   "label": "Hidradenitis suppurativa",
+   "indication": "Hidradenitis suppurativa"
+  },
+  {
+   "t": "BEAM",
+   "call": "WATCH",
+   "key": "aatd",
+   "stored": 100000,
+   "table": 220000,
+   "ratio": 0.455,
+   "label": "Alpha-1 antitrypsin deficiency",
+   "indication": "Alpha-1 antitrypsin deficiency (AATD); sickle cell disease (risto-cel)"
+  },
+  {
+   "t": "MENS",
+   "call": "AVOID",
+   "key": "bph",
+   "stored": 10000000,
+   "table": 22000000,
+   "ratio": 0.455,
+   "label": "Benign prostatic hyperplasia",
+   "indication": "Benign prostatic hyperplasia (BPH)"
+  },
+  {
+   "t": "PRTA",
+   "call": "WATCH",
+   "key": "pd",
+   "stored": 1000000,
+   "table": 2200000,
+   "ratio": 0.455,
+   "label": "Parkinson's disease",
+   "indication": "Early Parkinson's disease"
+  },
+  {
+   "t": "ACIU",
+   "call": "WATCH",
+   "key": "pd",
+   "stored": 1000000,
+   "table": 2200000,
+   "ratio": 0.455,
+   "label": "Parkinson's disease",
+   "indication": "Early Parkinson's disease"
+  },
+  {
+   "t": "OBX",
+   "call": "WATCH",
+   "key": "melanoma_adv",
+   "stored": 10000,
+   "table": 22000,
+   "ratio": 0.455,
+   "label": "Advanced cutaneous melanoma, 2L+",
+   "indication": "Advanced melanoma (checkpoint-resistant)"
+  },
+  {
+   "t": "ASPE",
+   "call": "WATCH",
+   "key": "pd",
+   "stored": 1000000,
+   "table": 2200000,
+   "ratio": 0.455,
+   "label": "Parkinson's disease",
+   "indication": "Moderate-to-severe Parkinson's disease (levodopa-responsive)"
+  },
+  {
+   "t": "JBIO",
+   "call": "WATCH",
+   "key": "igan",
+   "stored": 160000,
+   "table": 350000,
+   "ratio": 0.457,
+   "label": "IgA nephropathy",
+   "indication": "IgA nephropathy"
+  },
+  {
+   "t": "MDWD",
+   "call": "WATCH",
+   "key": "vlu",
+   "stored": 1700000,
+   "table": 3700000,
+   "ratio": 0.459,
+   "label": "Venous leg ulcers",
+   "indication": "Venous leg ulcers (chronic wounds)"
+  },
+  {
+   "t": "FDMT",
+   "call": "STRONG BUY",
+   "key": "wamd",
+   "stored": 1700000,
+   "table": 3700000,
+   "ratio": 0.459,
+   "label": "Wet AMD",
+   "indication": "Wet AMD"
+  },
+  {
+   "t": "DFTX",
+   "call": "WATCH",
+   "key": "gad",
+   "stored": 6800000,
+   "table": 14800000,
+   "ratio": 0.459,
+   "label": "Generalized anxiety disorder",
+   "indication": "Generalized anxiety disorder (GAD); MDD"
+  },
+  {
+   "t": "COYA",
+   "call": "WATCH",
+   "key": "als",
+   "stored": 30000,
+   "table": 65000,
+   "ratio": 0.462,
+   "label": "Amyotrophic lateral sclerosis",
+   "indication": "Amyotrophic lateral sclerosis (ALS)"
+  },
+  {
+   "t": "CRDL",
+   "call": "WATCH",
+   "key": "pericarditis",
+   "stored": 37000,
+   "table": 80000,
+   "ratio": 0.463,
+   "label": "Recurrent pericarditis",
+   "indication": "Recurrent pericarditis"
+  },
+  {
+   "t": "CRVS",
+   "call": "WATCH",
+   "key": "ptcl",
+   "stored": 15000,
+   "table": 7000,
+   "ratio": 2.143,
+   "label": "Relapsed/refractory PTCL",
+   "indication": "Relapsed/refractory peripheral T-cell lymphoma (PTCL) -- lead, registrational; a"
+  },
+  {
+   "t": "FTH",
+   "call": "WATCH",
+   "key": "endometrial",
+   "stored": 14000,
+   "table": 30000,
+   "ratio": 0.467,
+   "label": "Advanced endometrial cancer, 2L",
+   "indication": "2L advanced endometrial cancer"
+  },
+  {
+   "t": "KZIA",
+   "call": "AVOID",
+   "key": "tnbc",
+   "stored": 14000,
+   "table": 30000,
+   "ratio": 0.467,
+   "label": "Metastatic triple-negative breast cancer",
+   "indication": "Metastatic breast cancer — TNBC (Ph1b, paxalisib + pembrolizumab + chemo) plus n"
+  },
+  {
+   "t": "INO",
+   "call": "WATCH",
+   "key": "rrp",
+   "stored": 14000,
+   "table": 30000,
+   "ratio": 0.467,
+   "label": "Recurrent respiratory papillomatosis",
+   "indication": "Recurrent respiratory papillomatosis (RRP)"
+  },
+  {
+   "t": "KROS",
+   "call": "WATCH",
+   "key": "dmd",
+   "stored": 15000,
+   "table": 32000,
+   "ratio": 0.469,
+   "label": "Duchenne muscular dystrophy",
+   "indication": "Duchenne muscular dystrophy (muscle/bone)"
+  },
+  {
+   "t": "SRPT",
+   "call": "LONG",
+   "key": "dmd",
+   "stored": 15000,
+   "table": 32000,
+   "ratio": 0.469,
+   "label": "Duchenne muscular dystrophy",
+   "indication": "Duchenne muscular dystrophy"
+  },
+  {
+   "t": "SLDB",
+   "call": "WATCH",
+   "key": "dmd",
+   "stored": 15000,
+   "table": 32000,
+   "ratio": 0.469,
+   "label": "Duchenne muscular dystrophy",
+   "indication": "Duchenne muscular dystrophy"
+  },
+  {
+   "t": "RGNX",
+   "call": "STRONG BUY",
+   "key": "dmd",
+   "stored": 15000,
+   "table": 32000,
+   "ratio": 0.469,
+   "label": "Duchenne muscular dystrophy",
+   "indication": "Duchenne muscular dystrophy"
+  },
+  {
+   "t": "CAPR",
+   "call": "HOLD",
+   "key": "dmd",
+   "stored": 15000,
+   "table": 32000,
+   "ratio": 0.469,
+   "label": "Duchenne muscular dystrophy",
+   "indication": "Duchenne muscular dystrophy (cardioskeletal)"
+  },
+  {
+   "t": "MSLE",
+   "call": "WATCH",
+   "key": "dmd",
+   "stored": 15000,
+   "table": 32000,
+   "ratio": 0.469,
+   "label": "Duchenne muscular dystrophy",
+   "indication": "Duchenne muscular dystrophy (muscle regeneration)"
+  },
+  {
+   "t": "ERAS",
+   "call": "WATCH",
+   "key": "ras_solid",
+   "stored": 80000,
+   "table": 170000,
+   "ratio": 0.471,
+   "label": "RAS-mutant solid tumors",
+   "indication": "RAS-mutant solid tumors (NSCLC, CRC, PDAC)"
+  },
+  {
+   "t": "ANL",
+   "call": "WATCH",
+   "key": "ras_solid",
+   "stored": 80000,
+   "table": 170000,
+   "ratio": 0.471,
+   "label": "RAS-mutant solid tumors",
+   "indication": "RAS-mutant solid tumors"
+  },
+  {
+   "t": "SANA",
+   "call": "SHORT",
+   "key": "t1d",
+   "stored": 1600000,
+   "table": 3400000,
+   "ratio": 0.471,
+   "label": "Type 1 diabetes",
+   "indication": "Type 1 diabetes (functional cure, no immunosuppression)"
+  },
+  {
+   "t": "IPSC",
+   "call": "WATCH",
+   "key": "t1d",
+   "stored": 1600000,
+   "table": 3400000,
+   "ratio": 0.471,
+   "label": "Type 1 diabetes",
+   "indication": "Type 1 diabetes (islet replacement)"
+  },
+  {
+   "t": "MBX",
+   "call": "WATCH",
+   "key": "hypopara",
+   "stored": 80000,
+   "table": 170000,
+   "ratio": 0.471,
+   "label": "Hypoparathyroidism",
+   "indication": "Hypoparathyroidism"
+  },
+  {
+   "t": "LXRX",
+   "call": "WATCH",
+   "key": "hf",
+   "stored": 6000000,
+   "table": 12700000,
+   "ratio": 0.472,
+   "label": "Heart failure",
+   "indication": "Heart failure (INPEFA, commercial) + T1D (Zynquista); obesity (LX9851, Novo-part"
+  },
+  {
+   "t": "IRWD",
+   "call": "SHORT",
+   "key": "sbs",
+   "stored": 18000,
+   "table": 38000,
+   "ratio": 0.474,
+   "label": "Short bowel syndrome (SBS-IF)",
+   "indication": "Short bowel syndrome (SBS-IF); chronic constipation/IBS-C (Linzess)"
+  },
+  {
+   "t": "SLS",
+   "call": "WATCH",
+   "key": "aml",
+   "stored": 20000,
+   "table": 42000,
+   "ratio": 0.476,
+   "label": "Acute myeloid leukemia",
+   "indication": "AML — maintenance in 2nd remission (CR2)"
+  },
+  {
+   "t": "ETRA",
+   "call": "WATCH",
+   "key": "shlh",
+   "stored": 12600,
+   "table": 6000,
+   "ratio": 2.1,
+   "label": "Secondary HLH",
+   "indication": "Secondary hemophagocytic lymphohistiocytosis (sHLH)"
+  },
+  {
+   "t": "ABEO",
+   "call": "LONG",
+   "key": "deb",
+   "stored": 12562,
+   "table": 6000,
+   "ratio": 2.094,
+   "label": "Dystrophic epidermolysis bullosa",
+   "indication": "Recessive dystrophic epidermolysis bullosa (RDEB) wounds"
+  },
+  {
+   "t": "ARDX",
+   "call": "LONG",
+   "key": "ibsc",
+   "stored": 11000000,
+   "table": 23000000,
+   "ratio": 0.478,
+   "label": "IBS with constipation",
+   "indication": "IBS with constipation (IBS-C); hyperphosphatemia in dialysis"
+  },
+  {
+   "t": "ARQT",
+   "call": "WATCH",
+   "key": "psoriasis",
+   "stored": 7500000,
+   "table": 15600000,
+   "ratio": 0.481,
+   "label": "Moderate-to-severe plaque psoriasis",
+   "indication": "Plaque psoriasis; atopic dermatitis; seborrheic dermatitis"
+  },
+  {
+   "t": "AVLN",
+   "call": "SHORT",
+   "key": "ipf",
+   "stored": 140000,
+   "table": 290000,
+   "ratio": 0.483,
+   "label": "IPF / progressive pulmonary fibrosis",
+   "indication": "Progressive pulmonary fibrosis (PPF/IPF)"
+  },
+  {
+   "t": "CTNM",
+   "call": "WATCH",
+   "key": "ipf",
+   "stored": 140000,
+   "table": 290000,
+   "ratio": 0.483,
+   "label": "IPF / progressive pulmonary fibrosis",
+   "indication": "Idiopathic pulmonary fibrosis (IPF); chronic pain"
+  },
+  {
+   "t": "NERV",
+   "call": "AVOID",
+   "key": "scz",
+   "stored": 2800000,
+   "table": 5800000,
+   "ratio": 0.483,
+   "label": "Schizophrenia",
+   "indication": "Negative symptoms of schizophrenia"
+  },
+  {
+   "t": "ALMS",
+   "call": "LONG",
+   "key": "psoriasis",
+   "stored": 7600000,
+   "table": 15600000,
+   "ratio": 0.487,
+   "label": "Moderate-to-severe plaque psoriasis",
+   "indication": "Plaque psoriasis"
+  },
+  {
+   "t": "ORKA",
+   "call": "WATCH",
+   "key": "psoriasis",
+   "stored": 7600000,
+   "table": 15600000,
+   "ratio": 0.487,
+   "label": "Moderate-to-severe plaque psoriasis",
+   "indication": "Plaque psoriasis"
+  },
+  {
+   "t": "GALT",
+   "call": "WATCH",
+   "key": "mash_cirr",
+   "stored": 245000,
+   "table": 500000,
+   "ratio": 0.49,
+   "label": "MASH cirrhosis",
+   "indication": "MASH cirrhosis with portal hypertension"
+  }
+ ]
+}

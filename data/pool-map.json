@@ -1,0 +1,2271 @@
+{
+ "n": 399,
+ "mapped": 395,
+ "unmapped": {
+  "INVA": "GSK inhaler royalties + hospital anti-infective portfolio",
+  "NVAX": "Vaccine adjuvant (licensing/royalties)",
+  "KMDA": "Plasma-derived specialty (rabies/CMV Ig, hyperimmune globulins)",
+  "HALO": "Subcutaneous drug-delivery (royalty platform)"
+ },
+ "map": {
+  "CRSP": {
+   "key": "shtg",
+   "how": "lead",
+   "text": "Hypertriglyceridemia / ASCVD risk (in vivo pipeline lead)"
+  },
+  "AGIO": {
+   "key": "scd",
+   "how": "lead",
+   "text": "Sickle cell disease (sNDA under Priority Review, PDUFA Feb 1 2027, extended)"
+  },
+  "COAG": {
+   "key": "vwd",
+   "how": "lead",
+   "text": "Von Willebrand disease (first dedicated prophylaxis in development)"
+  },
+  "XFOR": {
+   "key": "neutropenia",
+   "how": "lead",
+   "text": "Chronic neutropenia (Ph3 4WARD; the actual thesis — WHIM sales are negligible)"
+  },
+  "KROS": {
+   "key": "dmd",
+   "how": "lead",
+   "text": "Duchenne muscular dystrophy (muscle/bone)"
+  },
+  "AUTL": {
+   "key": "sle",
+   "how": "lead",
+   "text": "Systemic lupus erythematosus (autoimmune re-rating driver, not the approved ALL indication"
+  },
+  "CLLS": {
+   "key": "shtg",
+   "how": "lead",
+   "text": "Severe hypertriglyceridemia (APOC3 knockout)"
+  },
+  "NRIX": {
+   "key": "cll_rr",
+   "how": "lead",
+   "text": "r/r chronic lymphocytic leukemia (CLL)"
+  },
+  "ALLO": {
+   "key": "lbcl",
+   "how": "lead",
+   "text": "1L large B-cell lymphoma — MRD+ consolidation"
+  },
+  "ADCT": {
+   "key": "lbcl",
+   "how": "lead",
+   "text": "r/r diffuse large B-cell lymphoma (DLBCL)"
+  },
+  "LYEL": {
+   "key": "lbcl",
+   "how": "lead",
+   "text": "2L+ large B-cell lymphoma"
+  },
+  "ATRA": {
+   "key": "ptld",
+   "how": "lead",
+   "text": "EBV+ post-transplant lymphoproliferative disease (PTLD); lupus"
+  },
+  "CRVS": {
+   "key": "ptcl",
+   "how": "lead",
+   "text": "Relapsed/refractory peripheral T-cell lymphoma (PTCL) -- lead, registrational; atopic derm"
+  },
+  "IPHA": {
+   "key": "ctcl",
+   "how": "lead",
+   "text": "Sézary syndrome / cutaneous T-cell lymphoma (CTCL)"
+  },
+  "CTOR": {
+   "key": "ctcl",
+   "how": "lead",
+   "text": "cutaneous T-cell lymphoma (CTCL)"
+  },
+  "SNDX": {
+   "key": "aml_npm1",
+   "how": "lead",
+   "text": "NPM1-mutant AML; KMT2A-rearranged acute leukemia"
+  },
+  "SLS": {
+   "key": "aml",
+   "how": "lead",
+   "text": "AML — maintenance in 2nd remission (CR2)"
+  },
+  "KURA": {
+   "key": "aml_npm1",
+   "how": "lead",
+   "text": "NPM1-mutant AML"
+  },
+  "OMER": {
+   "key": "tma",
+   "how": "lead",
+   "text": "Transplant-associated thrombotic microangiopathy (HSCT-TA-TMA)"
+  },
+  "DMRA": {
+   "key": "et_mf",
+   "how": "lead",
+   "text": "CALR-mutant essential thrombocythemia & myelofibrosis"
+  },
+  "SLBT": {
+   "key": "gbm",
+   "how": "lead",
+   "text": "Glioblastoma (GDT cell platform, emerging focus); CD-19 Armed-T blood cancer program stall"
+  },
+  "IMMX": {
+   "key": "al_amyloid",
+   "how": "lead",
+   "text": "AL amyloidosis (relapsed/refractory)"
+  },
+  "LEGN": {
+   "key": "mm_rr",
+   "how": "lead",
+   "text": "Multiple myeloma (2L+)"
+  },
+  "RIGL": {
+   "key": "mds_lr",
+   "how": "lead",
+   "text": "Lower-risk MDS (transfusion-dependent)"
+  },
+  "PRLD": {
+   "key": "pv",
+   "how": "lead",
+   "text": "Polycythemia vera / myelofibrosis (JAK2V617F-mutated MPNs) — lead program; HR+/HER2- metas"
+  },
+  "ANTX": {
+   "key": "pv",
+   "how": "lead",
+   "text": "Polycythemia vera (phlebotomy-dependent)"
+  },
+  "CCCC": {
+   "key": "mm_rr",
+   "how": "lead",
+   "text": "Multiple myeloma (relapsed/refractory)"
+  },
+  "GERN": {
+   "key": "mds_lr",
+   "how": "lead",
+   "text": "Lower-risk MDS (transfusion-dependent)"
+  },
+  "ELVN": {
+   "key": "cml_2l",
+   "how": "lead",
+   "text": "chronic myeloid leukemia (CML), 2L+"
+  },
+  "AAPG": {
+   "key": "cml_2l",
+   "how": "lead",
+   "text": "TKI-resistant chronic myeloid leukemia (incl. T315I)"
+  },
+  "PTGX": {
+   "key": "psoriasis",
+   "how": "lead",
+   "text": "Plaque psoriasis (icotrokinra royalty); + PsA, UC"
+  },
+  "CTMX": {
+   "key": "crc_met",
+   "how": "lead",
+   "text": "3L+ metastatic colorectal cancer"
+  },
+  "BCYC": {
+   "key": "muc",
+   "how": "lead",
+   "text": "1L metastatic urothelial cancer (bladder)"
+  },
+  "ADAG": {
+   "key": "crc_met",
+   "how": "lead",
+   "text": "MSS metastatic colorectal cancer (no liver mets)"
+  },
+  "XLO": {
+   "key": "nsclc",
+   "how": "lead",
+   "text": "Metastatic NSCLC + advanced solid tumors"
+  },
+  "CMPX": {
+   "key": "btc",
+   "how": "lead",
+   "text": "2L biliary tract cancer (cholangiocarcinoma)"
+  },
+  "JAZZ": {
+   "key": "gea_her2",
+   "how": "lead",
+   "text": "HER2+ gastroesophageal & biliary cancer (+ diversified portfolio)"
+  },
+  "ZYME": {
+   "key": "gea_her2",
+   "how": "lead",
+   "text": "HER2+ biliary & gastric cancer (royalty)"
+  },
+  "NBP": {
+   "key": "gastric_cldn",
+   "how": "lead",
+   "text": "1L CLDN18.2+ gastric/GEJ cancer"
+  },
+  "AGEN": {
+   "key": "crc_neoadj",
+   "how": "lead",
+   "text": "Resectable MSS/pMMR colon cancer (neoadjuvant)"
+  },
+  "IMRX": {
+   "key": "pdac",
+   "how": "lead",
+   "text": "1L metastatic pancreatic cancer (PDAC)"
+  },
+  "RXRX": {
+   "key": "fap",
+   "how": "lead",
+   "text": "Familial adenomatous polyposis (hereditary precancerous condition, not cancer) (FAP)"
+  },
+  "EXEL": {
+   "key": "crc_met",
+   "how": "lead",
+   "text": "Refractory metastatic colorectal cancer"
+  },
+  "CRDF": {
+   "key": "crc_ras_1l",
+   "how": "lead",
+   "text": "1L RAS-mutant metastatic colorectal cancer"
+  },
+  "TNGX": {
+   "key": "pdac",
+   "how": "lead",
+   "text": "MTAP-deleted pancreatic & lung cancer"
+  },
+  "IBRX": {
+   "key": "nmibc_bcg_unresp",
+   "how": "lead",
+   "text": "Non-muscle-invasive bladder cancer (BCG-unresponsive & BCG-naive)"
+  },
+  "CGON": {
+   "key": "nmibc_bcg_unresp",
+   "how": "lead",
+   "text": "Non-muscle-invasive bladder cancer (BCG-unresponsive)"
+  },
+  "TYRA": {
+   "key": "muc",
+   "how": "lead",
+   "text": "FGFR3-altered bladder cancer; achondroplasia"
+  },
+  "URGN": {
+   "key": "nmibc_lgir",
+   "how": "lead",
+   "text": "Low-grade intermediate-risk non-muscle-invasive bladder cancer"
+  },
+  "AKTS": {
+   "key": "muc",
+   "how": "lead",
+   "text": "Metastatic urothelial cancer (bladder)"
+  },
+  "RLMD": {
+   "key": "nmibc_bcg_unresp",
+   "how": "lead",
+   "text": "Non-muscle-invasive bladder cancer (BCG-unresponsive; intermediate-risk)"
+  },
+  "TARA": {
+   "key": "nmibc_bcg_unresp",
+   "how": "lead",
+   "text": "Non-muscle-invasive bladder cancer (BCG-naive & BCG-unresponsive)"
+  },
+  "ENGN": {
+   "key": "nmibc_bcg_unresp",
+   "how": "lead",
+   "text": "Non-muscle-invasive bladder cancer (BCG-unresponsive CIS)"
+  },
+  "RCUS": {
+   "key": "rcc",
+   "how": "lead",
+   "text": "Clear-cell renal cell carcinoma (ccRCC)"
+  },
+  "XNCR": {
+   "key": "rcc",
+   "how": "lead",
+   "text": "Clear-cell renal cell carcinoma (mRCC)"
+  },
+  "TLX": {
+   "key": "mcrpc",
+   "how": "lead",
+   "text": "Metastatic castration-resistant prostate cancer (mCRPC)"
+  },
+  "ORIC": {
+   "key": "mcrpc",
+   "how": "lead",
+   "text": "Post-abiraterone metastatic castration-resistant prostate cancer"
+  },
+  "JANX": {
+   "key": "mcrpc",
+   "how": "lead",
+   "text": "Metastatic castration-resistant prostate cancer (mCRPC)"
+  },
+  "CADL": {
+   "key": "prostate_loc",
+   "how": "lead",
+   "text": "Localized intermediate/high-risk prostate cancer"
+  },
+  "CELC": {
+   "key": "hr_pik3ca",
+   "how": "lead",
+   "text": "HR+/HER2- breast cancer (PIK3CA wild-type & mutant)"
+  },
+  "RLAY": {
+   "key": "hr_pik3ca",
+   "how": "lead",
+   "text": "HR+/HER2- breast cancer (PIK3CA-mutant, post-CDK4/6i)"
+  },
+  "OLMA": {
+   "key": "hr_mbc",
+   "how": "lead",
+   "text": "HR+/HER2- metastatic breast cancer (2/3L, ESR1-mut)"
+  },
+  "ARVN": {
+   "key": "pd",
+   "how": "lead",
+   "text": "Parkinson's disease (LRRK2)"
+  },
+  "GLSI": {
+   "key": "her2_ebc",
+   "how": "lead",
+   "text": "HER2+ early-stage breast cancer (adjuvant, recurrence prevention)"
+  },
+  "ALXO": {
+   "key": "her2_mbc",
+   "how": "lead",
+   "text": "HER2+ metastatic breast & gastric cancer"
+  },
+  "OKUR": {
+   "key": "hr_pik3ca",
+   "how": "lead",
+   "text": "HR+/HER2- breast cancer (PIK3CA-mutant)"
+  },
+  "ACRV": {
+   "key": "endometrial",
+   "how": "lead",
+   "text": "High-grade endometrial cancer (post-platinum/anti-PD1)"
+  },
+  "CORT": {
+   "key": "ovarian",
+   "how": "lead",
+   "text": "Platinum-resistant ovarian cancer (+ Cushing's franchise)"
+  },
+  "VSTM": {
+   "key": "pdac",
+   "how": "lead",
+   "text": "KRAS G12D-mutant pancreatic cancer (2L and 1L), NSCLC, colorectal cancer; marketed: recurr"
+  },
+  "MGNX": {
+   "key": "solid_basket",
+   "how": "lead",
+   "text": "Advanced solid tumors - SCCHN lead expansion cohort (also endometrial, melanoma cohorts)"
+  },
+  "ZNTL": {
+   "key": "ovarian",
+   "how": "lead",
+   "text": "Platinum-resistant ovarian cancer (Cyclin E1+)"
+  },
+  "CGEN": {
+   "key": "ovarian",
+   "how": "lead",
+   "text": "Platinum-sensitive ovarian cancer (maintenance)"
+  },
+  "GNLX": {
+   "key": "ovarian",
+   "how": "lead",
+   "text": "Platinum-resistant/refractory ovarian cancer"
+  },
+  "ANIX": {
+   "key": "ovarian",
+   "how": "lead",
+   "text": "Recurrent ovarian cancer (CAR-T); TNBC (vaccine)"
+  },
+  "PMVP": {
+   "key": "y220c",
+   "how": "lead",
+   "text": "TP53 Y220C-mutant solid tumors (ovarian lead)"
+  },
+  "FTH": {
+   "key": "endometrial",
+   "how": "lead",
+   "text": "2L advanced endometrial cancer"
+  },
+  "NBTX": {
+   "key": "hnscc_la",
+   "how": "lead",
+   "text": "Locally advanced head & neck cancer (HNSCC)"
+  },
+  "BCAX": {
+   "key": "hnscc",
+   "how": "lead",
+   "text": "1L HPV-negative head & neck cancer (HNSCC)"
+  },
+  "CHRS": {
+   "key": "nasopharyngeal",
+   "how": "lead",
+   "text": "Nasopharyngeal carcinoma (NPC)"
+  },
+  "PYXS": {
+   "key": "hnscc",
+   "how": "lead",
+   "text": "2L+ head & neck cancer (HNSCC)"
+  },
+  "CRBP": {
+   "key": "hnscc",
+   "how": "lead",
+   "text": "Nectin-4+ head & neck & cervical cancer"
+  },
+  "PDSB": {
+   "key": "crc_met",
+   "how": "lead",
+   "text": "MSS/pMMR metastatic colorectal cancer (+ liver mets)"
+  },
+  "SMMT": {
+   "key": "nsclc_egfr",
+   "how": "lead",
+   "text": "EGFR-mutant NSCLC, post-TKI (2L+) — combo with chemo; broader 1L populations (HARMONi-3/-6"
+  },
+  "NUVB": {
+   "key": "nsclc_ros1",
+   "how": "lead",
+   "text": "ROS1+ NSCLC"
+  },
+  "AVBP": {
+   "key": "nsclc_pacc",
+   "how": "lead",
+   "text": "1L EGFR PACC-mutant NSCLC (ALPACCA); ex20ins FURVENT missed PFS"
+  },
+  "CGEM": {
+   "key": "sle_refr",
+   "how": "lead",
+   "text": "Treatment-refractory SLE, difficult-to-treat RA and Sjogren's disease"
+  },
+  "BBOT": {
+   "key": "nsclc_g12c",
+   "how": "lead",
+   "text": "KRAS G12C NSCLC"
+  },
+  "CBIO": {
+   "key": "nsclc",
+   "how": "lead",
+   "text": "NSCLC + gastrointestinal and gynecological cancers (1L and previously treated, ASCEND tria"
+  },
+  "NVCT": {
+   "key": "pnh",
+   "how": "lead",
+   "text": "Paroxysmal nocturnal hemoglobinuria (PNH)"
+  },
+  "STRO": {
+   "key": "solid_basket",
+   "how": "lead",
+   "text": "Advanced solid tumors, broadly (Ph1 dose escalation, no tumor-type restriction yet)"
+  },
+  "FHTX": {
+   "key": "mm_rr",
+   "how": "lead",
+   "text": "Hematologic malignancies: multiple myeloma, DLBCL"
+  },
+  "WHWK": {
+   "key": "solid_basket",
+   "how": "lead",
+   "text": "PTK7+ solid tumors (NSCLC, ovarian, endometrial)"
+  },
+  "BDTX": {
+   "key": "nsclc_pacc",
+   "how": "lead",
+   "text": "EGFR non-classical-mutant NSCLC (1L)"
+  },
+  "MAIA": {
+   "key": "nsclc",
+   "how": "lead",
+   "text": "3L+ NSCLC (post-ICI, post-chemo)"
+  },
+  "EIKN": {
+   "key": "nsclc",
+   "how": "lead",
+   "text": "1L non-small-cell lung cancer"
+  },
+  "ZLAB": {
+   "key": "sclc",
+   "how": "lead",
+   "text": "Small-cell lung cancer (SCLC)"
+  },
+  "PBYI": {
+   "key": "her2_ebc",
+   "how": "lead",
+   "text": "Early-stage & metastatic HER2+ breast cancer (extended adjuvant + combination)"
+  },
+  "MOLN": {
+   "key": "sclc",
+   "how": "lead",
+   "text": "DLL3+ small-cell lung cancer (SCLC)"
+  },
+  "IMTX": {
+   "key": "melanoma_adv",
+   "how": "lead",
+   "text": "2L+ metastatic cutaneous melanoma (PRAME+)"
+  },
+  "IMCR": {
+   "key": "uveal_met",
+   "how": "lead",
+   "text": "Uveal (ocular) melanoma; cutaneous melanoma (brenetafusp)"
+  },
+  "IOVA": {
+   "key": "melanoma_adv",
+   "how": "lead",
+   "text": "2L+ advanced melanoma"
+  },
+  "REPL": {
+   "key": "melanoma_adv",
+   "how": "lead",
+   "text": "2L+ advanced melanoma (post-PD-1)"
+  },
+  "SLGL": {
+   "key": "gorlin",
+   "how": "lead",
+   "text": "Gorlin syndrome (basal-cell carcinoma prevention)"
+  },
+  "HURA": {
+   "key": "merkel",
+   "how": "lead",
+   "text": "Merkel cell carcinoma (MCC)"
+  },
+  "DRTS": {
+   "key": "cscc_rec",
+   "how": "lead",
+   "text": "Recurrent cutaneous squamous-cell carcinoma (cSCC)"
+  },
+  "NTHI": {
+   "key": "glioma_idh",
+   "how": "lead",
+   "text": "Recurrent IDH1-mutant high-grade glioma"
+  },
+  "KZIA": {
+   "key": "tnbc",
+   "how": "lead",
+   "text": "Metastatic breast cancer — TNBC (Ph1b, paxalisib + pembrolizumab + chemo) plus newly added"
+  },
+  "IDYA": {
+   "key": "uveal_met",
+   "how": "lead",
+   "text": "1L metastatic uveal (ocular) melanoma"
+  },
+  "AURA": {
+   "key": "choroidal",
+   "how": "lead",
+   "text": "Early-stage choroidal (ocular) melanoma"
+  },
+  "ERAS": {
+   "key": "ras_solid",
+   "how": "lead",
+   "text": "RAS-mutant solid tumors (NSCLC, CRC, PDAC)"
+  },
+  "ANL": {
+   "key": "ras_solid",
+   "how": "lead",
+   "text": "RAS-mutant solid tumors"
+  },
+  "IMNM": {
+   "key": "desmoid",
+   "how": "lead",
+   "text": "Desmoid tumors (non-metastasizing soft-tissue tumor)"
+  },
+  "INBX": {
+   "key": "chondrosarcoma",
+   "how": "lead",
+   "text": "Conventional chondrosarcoma (rare bone cancer)"
+  },
+  "FENC": {
+   "key": "cis_hearing",
+   "how": "lead",
+   "text": "Cisplatin-induced hearing loss (pediatric) (supportive care: otoprotectant, not an antican"
+  },
+  "PBLS": {
+   "key": "desmoid",
+   "how": "lead",
+   "text": "Desmoid tumors (lead); also active in adamantinomatous craniopharyngioma, ameloblastoma, s"
+  },
+  "MIST": {
+   "key": "psvt",
+   "how": "lead",
+   "text": "Paroxysmal supraventricular tachycardia (PSVT)"
+  },
+  "KARD": {
+   "key": "dcm",
+   "how": "lead",
+   "text": "Genetic dilated cardiomyopathy (DCM)"
+  },
+  "BBIO": {
+   "key": "attr",
+   "how": "lead",
+   "text": "Transthyretin amyloid cardiomyopathy (ATTR-CM)"
+  },
+  "CYTK": {
+   "key": "hcm",
+   "how": "lead",
+   "text": "Hypertrophic cardiomyopathy (obstructive + non-obstructive)"
+  },
+  "LXEO": {
+   "key": "fa_cardiac",
+   "how": "lead",
+   "text": "Friedreich ataxia cardiomyopathy"
+  },
+  "RCKT": {
+   "key": "danon",
+   "how": "lead",
+   "text": "Danon disease (rare genetic cardiomyopathy)"
+  },
+  "LRMR": {
+   "key": "fa",
+   "how": "lead",
+   "text": "Friedreich ataxia"
+  },
+  "RNA": {
+   "key": "prkag2",
+   "how": "lead",
+   "text": "PRKAG2 syndrome (rare genetic cardiomyopathy)"
+  },
+  "TNYA": {
+   "key": "hcm_mybpc3",
+   "how": "lead",
+   "text": "MYBPC3-mutant hypertrophic cardiomyopathy"
+  },
+  "LGVN": {
+   "key": "hlhs",
+   "how": "lead",
+   "text": "Hypoplastic left heart syndrome (HLHS) — under strategic review after missed Ph2b endpoint"
+  },
+  "MLYS": {
+   "key": "htn",
+   "how": "lead",
+   "text": "Uncontrolled / resistant hypertension"
+  },
+  "DMAC": {
+   "key": "stroke",
+   "how": "lead",
+   "text": "Acute ischemic stroke"
+  },
+  "LQDA": {
+   "key": "pah",
+   "how": "lead",
+   "text": "Pulmonary arterial hypertension (PAH)"
+  },
+  "TECX": {
+   "key": "ph_hfpef",
+   "how": "lead",
+   "text": "PH-HFpEF (combined pre/post-capillary PH)"
+  },
+  "TENX": {
+   "key": "ph_hfpef",
+   "how": "lead",
+   "text": "PH-HFpEF (Group 2)"
+  },
+  "IKT": {
+   "key": "pah",
+   "how": "lead",
+   "text": "Pulmonary arterial hypertension (PAH, add-on)"
+  },
+  "GOSS": {
+   "key": "pah",
+   "how": "lead",
+   "text": "Pulmonary arterial hypertension (PAH)"
+  },
+  "HUMA": {
+   "key": "hd_access",
+   "how": "lead",
+   "text": "Hemodialysis vascular access"
+  },
+  "PVLA": {
+   "key": "lymph_malf",
+   "how": "lead",
+   "text": "Microcystic lymphatic malformations"
+  },
+  "SGMT": {
+   "key": "acne",
+   "how": "lead",
+   "text": "Acne (China Ph3 positive + US Ph3 planned; now the PRIMARY focus); MASH (deprioritized)"
+  },
+  "MANE": {
+   "key": "aga",
+   "how": "lead",
+   "text": "Male pattern hair loss (androgenetic alopecia)"
+  },
+  "ABSI": {
+   "key": "aga",
+   "how": "lead",
+   "text": "Androgenetic alopecia; endometriosis"
+  },
+  "CNXU": {
+   "key": "facial",
+   "how": "lead",
+   "text": "GLP-1-associated facial/soft-tissue volume loss"
+  },
+  "KRYS": {
+   "key": "deb",
+   "how": "lead",
+   "text": "Dystrophic epidermolysis bullosa (DEB) wounds"
+  },
+  "ABEO": {
+   "key": "deb",
+   "how": "lead",
+   "text": "Recessive dystrophic epidermolysis bullosa (RDEB) wounds"
+  },
+  "DERM": {
+   "key": "rosacea",
+   "how": "lead",
+   "text": "Papulopustular rosacea"
+  },
+  "FBIO": {
+   "key": "menkes",
+   "how": "lead",
+   "text": "Menkes disease (copper) + diversified subsidiaries"
+  },
+  "INCY": {
+   "key": "hs",
+   "how": "lead",
+   "text": "Hidradenitis suppurativa (+ vitiligo, PN)"
+  },
+  "VRCA": {
+   "key": "bcc",
+   "how": "lead",
+   "text": "Basal-cell carcinoma (BCC)"
+  },
+  "MDWD": {
+   "key": "vlu",
+   "how": "lead",
+   "text": "Venous leg ulcers (chronic wounds)"
+  },
+  "EOLS": {
+   "key": "aesthetic",
+   "how": "lead",
+   "text": "Aesthetic neurotoxin (glabellar lines) + dermal fillers"
+  },
+  "LCTX": {
+   "key": "ga",
+   "how": "lead",
+   "text": "Geographic atrophy (dry AMD)"
+  },
+  "OCUL": {
+   "key": "wamd",
+   "how": "lead",
+   "text": "Wet AMD"
+  },
+  "FDMT": {
+   "key": "wamd",
+   "how": "lead",
+   "text": "Wet AMD"
+  },
+  "OTLK": {
+   "key": "wamd",
+   "how": "lead",
+   "text": "Wet AMD"
+  },
+  "KOD": {
+   "key": "dme",
+   "how": "lead",
+   "text": "Diabetic retinopathy; wet AMD"
+  },
+  "OCS": {
+   "key": "optic",
+   "how": "lead",
+   "text": "Acute optic neuritis + optic neuropathies (NAION)"
+  },
+  "SRZN": {
+   "key": "dme",
+   "how": "lead",
+   "text": "Diabetic macular edema; wet AMD"
+  },
+  "BLTE": {
+   "key": "stargardt",
+   "how": "lead",
+   "text": "Stargardt disease type 1 (NDA, PDUFA Feb 12 2027); geographic atrophy valued as a separate"
+  },
+  "OCGN": {
+   "key": "rp",
+   "how": "lead",
+   "text": "Retinitis pigmentosa (genotype-independent)"
+  },
+  "IRD": {
+   "key": "lca5",
+   "how": "lead",
+   "text": "Leber Congenital Amaurosis 5 (LCA5-associated inherited retinal disease) — lead; OPGx-BEST"
+  },
+  "SGP": {
+   "key": "glaucoma",
+   "how": "lead",
+   "text": "Open-angle glaucoma / ocular hypertension"
+  },
+  "TARS": {
+   "key": "demodex",
+   "how": "lead",
+   "text": "Demodex blepharitis"
+  },
+  "LENZ": {
+   "key": "presbyopia",
+   "how": "lead",
+   "text": "Presbyopia"
+  },
+  "PHAT": {
+   "key": "gerd",
+   "how": "lead",
+   "text": "Erosive & non-erosive GERD; H. pylori"
+  },
+  "ARDX": {
+   "key": "ibsc",
+   "how": "lead",
+   "text": "IBS with constipation (IBS-C); hyperphosphatemia in dialysis"
+  },
+  "IRWD": {
+   "key": "sbs",
+   "how": "lead",
+   "text": "Short bowel syndrome (SBS-IF); chronic constipation/IBS-C (Linzess)"
+  },
+  "SPRY": {
+   "key": "anaphylaxis",
+   "how": "lead",
+   "text": "Anaphylaxis (emergency epinephrine)"
+  },
+  "DBVT": {
+   "key": "peanut",
+   "how": "lead",
+   "text": "Peanut allergy (children)"
+  },
+  "AQST": {
+   "key": "anaphylaxis",
+   "how": "lead",
+   "text": "Anaphylaxis (emergency epinephrine)"
+  },
+  "PHVS": {
+   "key": "hae",
+   "how": "lead",
+   "text": "Hereditary angioedema (HAE)"
+  },
+  "BCRX": {
+   "key": "hae",
+   "how": "lead",
+   "text": "Hereditary angioedema (HAE) prophylaxis"
+  },
+  "NTLA": {
+   "key": "hae",
+   "how": "lead",
+   "text": "Hereditary angioedema (HAE) prophylaxis"
+  },
+  "CLDX": {
+   "key": "csu",
+   "how": "lead",
+   "text": "Chronic spontaneous urticaria (CSU)"
+  },
+  "SEPN": {
+   "key": "hypopara",
+   "how": "lead",
+   "text": "Hypoparathyroidism"
+  },
+  "EVMN": {
+   "key": "atopic_derm",
+   "how": "lead",
+   "text": "Atopic dermatitis (via EVO301); EVO756 now migraine-prophylaxis only"
+  },
+  "TRAX": {
+   "key": "celiac",
+   "how": "lead",
+   "text": "Celiac disease; eosinophilic esophagitis"
+  },
+  "AGMB": {
+   "key": "cd_fibro",
+   "how": "lead",
+   "text": "Fibrostenosing Crohn's disease (strictures)"
+  },
+  "STTK": {
+   "key": "cd",
+   "how": "lead",
+   "text": "Crohn's disease"
+  },
+  "EPRX": {
+   "key": "eoe",
+   "how": "lead",
+   "text": "Eosinophilic esophagitis (EoE)"
+  },
+  "ABVX": {
+   "key": "uc",
+   "how": "lead",
+   "text": "Ulcerative colitis"
+  },
+  "SYRE": {
+   "key": "uc",
+   "how": "lead",
+   "text": "Ulcerative colitis (& Crohn's)"
+  },
+  "ODTX": {
+   "key": "uc",
+   "how": "lead",
+   "text": "Ulcerative colitis"
+  },
+  "PALI": {
+   "key": "uc",
+   "how": "lead",
+   "text": "Ulcerative colitis + fibrostenotic Crohn's disease (FSCD)"
+  },
+  "EQ": {
+   "key": "uc",
+   "how": "lead",
+   "text": "Ulcerative colitis"
+  },
+  "VRDN": {
+   "key": "ted",
+   "how": "lead",
+   "text": "Thyroid eye disease (TED)"
+  },
+  "MNKD": {
+   "key": "t1d",
+   "how": "lead",
+   "text": "Type 1/2 diabetes (Afrezza, incl. new pediatric label); edema in heart failure/CKD (FUROSC"
+  },
+  "SANA": {
+   "key": "t1d",
+   "how": "lead",
+   "text": "Type 1 diabetes (functional cure, no immunosuppression)"
+  },
+  "IPSC": {
+   "key": "t1d",
+   "how": "lead",
+   "text": "Type 1 diabetes (islet replacement)"
+  },
+  "VTVT": {
+   "key": "t1d",
+   "how": "lead",
+   "text": "Type 1 diabetes (oral adjunct to insulin)"
+  },
+  "SABS": {
+   "key": "t1d_new",
+   "how": "lead",
+   "text": "New-onset (Stage 3) type 1 diabetes + established T1D (via new PRISE-hATG study)"
+  },
+  "MGTX": {
+   "key": "xlrp",
+   "how": "lead",
+   "text": "X-linked retinitis pigmentosa (XLRP)"
+  },
+  "MAZE": {
+   "key": "amkd",
+   "how": "lead",
+   "text": "APOL1-mediated kidney disease (AMKD)"
+  },
+  "TVTX": {
+   "key": "igan",
+   "how": "lead",
+   "text": "IgA nephropathy; FSGS"
+  },
+  "VERA": {
+   "key": "igan",
+   "how": "lead",
+   "text": "IgA nephropathy"
+  },
+  "JBIO": {
+   "key": "igan",
+   "how": "lead",
+   "text": "IgA nephropathy"
+  },
+  "AUPH": {
+   "key": "ln",
+   "how": "lead",
+   "text": "Lupus nephritis (LUPKYNIS, approved/commercial); autoimmune hepatitis (zetomipzomib, prima"
+  },
+  "NKTX": {
+   "key": "myositis",
+   "how": "lead",
+   "text": "Idiopathic inflammatory myopathy (myositis) and systemic sclerosis (lead indications, earl"
+  },
+  "ELOX": {
+   "key": "alport",
+   "how": "lead",
+   "text": "Nonsense-mutation Alport syndrome"
+  },
+  "CLYM": {
+   "key": "pmn",
+   "how": "lead",
+   "text": "Primary membranous nephropathy (+ SLE, IgA nephropathy)"
+  },
+  "GENB": {
+   "key": "asthma_sev",
+   "how": "lead",
+   "text": "Severe asthma (+ COPD, second indication)"
+  },
+  "UPB": {
+   "key": "asthma_sev",
+   "how": "lead",
+   "text": "Severe asthma (+ CRSwNP, COPD)"
+  },
+  "ATYR": {
+   "key": "sarcoid",
+   "how": "lead",
+   "text": "Pulmonary sarcoidosis"
+  },
+  "DNTH": {
+   "key": "gmg",
+   "how": "lead",
+   "text": "Generalized myasthenia gravis; CIDP; MMN"
+  },
+  "ANNX": {
+   "key": "gbs",
+   "how": "lead",
+   "text": "Guillain-Barré syndrome (GBS)"
+  },
+  "RNAC": {
+   "key": "gmg",
+   "how": "lead",
+   "text": "Generalized myasthenia gravis"
+  },
+  "VOR": {
+   "key": "gmg",
+   "how": "lead",
+   "text": "Generalized myasthenia gravis (+ other autoimmune)"
+  },
+  "TGTX": {
+   "key": "ms",
+   "how": "lead",
+   "text": "Relapsing multiple sclerosis"
+  },
+  "IMUX": {
+   "key": "ms_prog",
+   "how": "lead",
+   "text": "Progressive MS (Ph3 PROTECT-MS under review). Relapsing MS discontinued after both Ph3s fa"
+  },
+  "TLSA": {
+   "key": "ms_prog",
+   "how": "lead",
+   "text": "Non-active secondary progressive MS"
+  },
+  "COGT": {
+   "key": "sm",
+   "how": "lead",
+   "text": "Systemic mastocytosis (non-advanced + advanced); GIST"
+  },
+  "HCM": {
+   "key": "waiha",
+   "how": "lead",
+   "text": "Warm autoimmune hemolytic anemia (wAIHA); ITP"
+  },
+  "LKFT": {
+   "key": "waiha",
+   "how": "lead",
+   "text": "Autoimmune hemolytic anemia (warm + cold); ITP"
+  },
+  "KNSA": {
+   "key": "pericarditis",
+   "how": "lead",
+   "text": "Recurrent pericarditis"
+  },
+  "CRDL": {
+   "key": "pericarditis",
+   "how": "lead",
+   "text": "Recurrent pericarditis"
+  },
+  "MIRM": {
+   "key": "cholestatic",
+   "how": "lead",
+   "text": "Cholestatic pruritus (PSC & PBC)"
+  },
+  "PRQR": {
+   "key": "cholestatic",
+   "how": "lead",
+   "text": "Cholestatic liver disease"
+  },
+  "ROIV": {
+   "key": "graves",
+   "how": "lead",
+   "text": "Graves' disease (via Immunovant) + a diversified vant portfolio"
+  },
+  "CABA": {
+   "key": "myositis",
+   "how": "lead",
+   "text": "Myositis (dermatomyositis/anti-synthetase); lupus (SLE)"
+  },
+  "ADMA": {
+   "key": "pi",
+   "how": "lead",
+   "text": "Primary immunodeficiency (PI)"
+  },
+  "PHAR": {
+   "key": "apds",
+   "how": "lead",
+   "text": "Activated PI3Kδ Syndrome (APDS)"
+  },
+  "PRME": {
+   "key": "wilson",
+   "how": "lead",
+   "text": "Wilson disease (H1069Q ATP7B mutation, ~30-50% of WD patients) + prime-editing platform"
+  },
+  "MESO": {
+   "key": "gvhd",
+   "how": "lead",
+   "text": "Steroid-refractory pediatric GVHD; heart failure"
+  },
+  "ELDN": {
+   "key": "ktx",
+   "how": "lead",
+   "text": "Kidney transplant rejection prevention"
+  },
+  "QTTB": {
+   "key": "aa",
+   "how": "lead",
+   "text": "Alopecia areata"
+  },
+  "KYMR": {
+   "key": "atopic_derm",
+   "how": "lead",
+   "text": "Atopic dermatitis"
+  },
+  "NKTR": {
+   "key": "atopic_derm",
+   "how": "lead",
+   "text": "Atopic dermatitis; alopecia areata"
+  },
+  "ACRS": {
+   "key": "eoe",
+   "how": "lead",
+   "text": "Eosinophilic esophagitis (Ph2b); atopic dermatitis and asthma under assessment"
+  },
+  "TTRX": {
+   "key": "atopic_derm",
+   "how": "lead",
+   "text": "Atopic dermatitis (moderate-to-severe), lead indication; pipeline expansion into onychomyc"
+  },
+  "MLTX": {
+   "key": "hs",
+   "how": "lead",
+   "text": "Hidradenitis suppurativa (+ psoriatic arthritis)"
+  },
+  "ZURA": {
+   "key": "ssc",
+   "how": "lead",
+   "text": "Systemic sclerosis (SSc); polymyalgia rheumatica (PMR). HS discontinued after Ph2 failure "
+  },
+  "IFRX": {
+   "key": "anca",
+   "how": "lead",
+   "text": "ANCA-associated vasculitis (renal AAV); HS partnership possible"
+  },
+  "AVTX": {
+   "key": "hs",
+   "how": "lead",
+   "text": "Hidradenitis suppurativa"
+  },
+  "ALMS": {
+   "key": "psoriasis",
+   "how": "lead",
+   "text": "Plaque psoriasis"
+  },
+  "ARQT": {
+   "key": "psoriasis",
+   "how": "lead",
+   "text": "Plaque psoriasis; atopic dermatitis; seborrheic dermatitis"
+  },
+  "ORKA": {
+   "key": "psoriasis",
+   "how": "lead",
+   "text": "Plaque psoriasis"
+  },
+  "XBIT": {
+   "key": "axspa",
+   "how": "lead",
+   "text": "Axial spondyloarthritis (axSpA)"
+  },
+  "CUE": {
+   "key": "csu",
+   "how": "lead",
+   "text": "Chronic spontaneous urticaria (CSU); food allergy"
+  },
+  "ZBIO": {
+   "key": "igg4",
+   "how": "lead",
+   "text": "IgG4-related disease (IgG4-RD); SLE"
+  },
+  "FATE": {
+   "key": "sle",
+   "how": "lead",
+   "text": "Systemic lupus erythematosus (SLE); lupus nephritis"
+  },
+  "IMVT": {
+   "key": "graves",
+   "how": "lead",
+   "text": "Graves' disease; MG; CIDP; D2T RA (Sjogren's not advancing past Ph2; CLE dropped)"
+  },
+  "ANAB": {
+   "key": "endometrial",
+   "how": "lead",
+   "text": "Endometrial cancer (Jemperli royalty)"
+  },
+  "ARTV": {
+   "key": "sle_refr",
+   "how": "lead",
+   "text": "Refractory rheumatoid arthritis; SLE, SSc, Sjögren's"
+  },
+  "KYTX": {
+   "key": "sps",
+   "how": "lead",
+   "text": "Stiff-person syndrome (SPS); also gMG, non-active secondary progressive MS"
+  },
+  "ARMP": {
+   "key": "sab",
+   "how": "lead",
+   "text": "Complicated S. aureus bacteremia (adjunct)"
+  },
+  "SPRO": {
+   "key": "igg4",
+   "how": "lead",
+   "text": "IgG4-related disease"
+  },
+  "PYPD": {
+   "key": "ssi",
+   "how": "lead",
+   "text": "Surgical-site-infection (SSI) prevention (abdominal surgery)"
+  },
+  "CRMD": {
+   "key": "crbsi",
+   "how": "lead",
+   "text": "Catheter bloodstream-infection (CRBSI) prevention in hemodialysis"
+  },
+  "VALN": {
+   "key": "lyme",
+   "how": "lead",
+   "text": "Lyme disease vaccine (+ travel vaccines)"
+  },
+  "SIGA": {
+   "key": "smallpox",
+   "how": "lead",
+   "text": "Smallpox (stockpile); mpox"
+  },
+  "VIR": {
+   "key": "hdv",
+   "how": "lead",
+   "text": "Chronic hepatitis delta (HDV)"
+  },
+  "ABUS": {
+   "key": "hbv",
+   "how": "lead",
+   "text": "Chronic hepatitis B (functional cure)"
+  },
+  "AVIR": {
+   "key": "hcv",
+   "how": "lead",
+   "text": "Chronic hepatitis C"
+  },
+  "DTIL": {
+   "key": "hbv",
+   "how": "lead",
+   "text": "Chronic hepatitis B (functional cure)"
+  },
+  "PCVX": {
+   "key": "pneumococcal",
+   "how": "lead",
+   "text": "Invasive pneumococcal disease (adults)"
+  },
+  "ENTA": {
+   "key": "rsv",
+   "how": "lead",
+   "text": "RSV (high-risk adults)"
+  },
+  "IVVD": {
+   "key": "covid_prep",
+   "how": "lead",
+   "text": "COVID-19 pre-exposure prophylaxis"
+  },
+  "PGEN": {
+   "key": "rrp",
+   "how": "lead",
+   "text": "Recurrent respiratory papillomatosis (RRP)"
+  },
+  "ASMB": {
+   "key": "hsv2",
+   "how": "lead",
+   "text": "Recurrent genital herpes (HSV-2)"
+  },
+  "INO": {
+   "key": "rrp",
+   "how": "lead",
+   "text": "Recurrent respiratory papillomatosis (RRP)"
+  },
+  "VXRT": {
+   "key": "norovirus",
+   "how": "lead",
+   "text": "Norovirus gastroenteritis (prevention)"
+  },
+  "PROK": {
+   "key": "dkd",
+   "how": "lead",
+   "text": "Stage 3b/4 diabetic chronic kidney disease"
+  },
+  "AKBA": {
+   "key": "ckd_anemia",
+   "how": "lead",
+   "text": "Anemia in dialysis-dependent CKD"
+  },
+  "UNCY": {
+   "key": "hyperphos",
+   "how": "lead",
+   "text": "Hyperphosphatemia in dialysis CKD"
+  },
+  "BHC": {
+   "key": "alc_hep",
+   "how": "lead",
+   "text": "Alcohol-associated hepatitis (larsucosterol); diversified pharma (Xifaxan)"
+  },
+  "GYRE": {
+   "key": "liver_fib_cn",
+   "how": "lead",
+   "text": "Liver fibrosis (chronic hepatitis B, China); MASH"
+  },
+  "BEAM": {
+   "key": "aatd",
+   "how": "lead",
+   "text": "Alpha-1 antitrypsin deficiency (AATD); sickle cell disease (risto-cel)"
+  },
+  "VCRE": {
+   "key": "ipf",
+   "how": "lead",
+   "text": "Idiopathic pulmonary fibrosis (IPF); SSc-ILD"
+  },
+  "SION": {
+   "key": "cf",
+   "how": "lead",
+   "text": "Cystic fibrosis (F508del)"
+  },
+  "TRVI": {
+   "key": "cough",
+   "how": "lead",
+   "text": "Chronic cough in IPF; refractory chronic cough"
+  },
+  "UTHR": {
+   "key": "ipf",
+   "how": "lead",
+   "text": "Idiopathic pulmonary fibrosis (IPF); pulmonary hypertension"
+  },
+  "AVLN": {
+   "key": "ipf",
+   "how": "lead",
+   "text": "Progressive pulmonary fibrosis (PPF/IPF)"
+  },
+  "CTNM": {
+   "key": "ipf",
+   "how": "lead",
+   "text": "Idiopathic pulmonary fibrosis (IPF); chronic pain"
+  },
+  "SVRA": {
+   "key": "apap",
+   "how": "lead",
+   "text": "Autoimmune pulmonary alveolar proteinosis (aPAP)"
+  },
+  "KRRO": {
+   "key": "ucd",
+   "how": "lead",
+   "text": "Urea cycle disorders (hyperammonemia)"
+  },
+  "PLX": {
+   "key": "gout_refr",
+   "how": "lead",
+   "text": "Uncontrolled (refractory) gout"
+  },
+  "ENTX": {
+   "key": "osteo",
+   "how": "lead",
+   "text": "Postmenopausal osteoporosis"
+  },
+  "AMPH": {
+   "key": "hypo_rescue",
+   "how": "lead",
+   "text": "Severe hypoglycemia rescue"
+  },
+  "IONS": {
+   "key": "shtg",
+   "how": "lead",
+   "text": "Severe hypertriglyceridemia (sHTG); FCS"
+  },
+  "ARWR": {
+   "key": "shtg",
+   "how": "lead",
+   "text": "Severe hypertriglyceridemia (sHTG); FCS"
+  },
+  "EDIT": {
+   "key": "ascvd",
+   "how": "lead",
+   "text": "Hyperlipidemia / atherosclerotic cardiovascular disease (ASCVD), including heterozygous fa"
+  },
+  "PTCT": {
+   "key": "hd",
+   "how": "lead",
+   "text": "Huntington's disease (votoplam); PKU (Sephience, approved); Friedreich ataxia (vatiquinone"
+  },
+  "ASND": {
+   "key": "hypopara",
+   "how": "lead",
+   "text": "Hypoparathyroidism; achondroplasia; growth hormone deficiency"
+  },
+  "BMRN": {
+   "key": "achon",
+   "how": "lead",
+   "text": "Achondroplasia; MPS; other rare metabolic"
+  },
+  "IRON": {
+   "key": "epp",
+   "how": "lead",
+   "text": "Erythropoietic protoporphyria (EPP); anemia"
+  },
+  "DNLI": {
+   "key": "mps2",
+   "how": "lead",
+   "text": "Hunter syndrome (MPS II); Parkinson's (LRRK2)"
+  },
+  "RARE": {
+   "key": "xlh",
+   "how": "lead",
+   "text": "XLH/TIO; MPS IIIA; GSDIa"
+  },
+  "ZVRA": {
+   "key": "niemann_pick_c",
+   "how": "lead",
+   "text": "Niemann-Pick disease type C (NPC)"
+  },
+  "PLYX": {
+   "key": "batten",
+   "how": "lead",
+   "text": "Batten disease (CLN2/CLN3); Krabbe"
+  },
+  "SPRB": {
+   "key": "mps3",
+   "how": "lead",
+   "text": "Sanfilippo syndrome type B (MPS IIIB)"
+  },
+  "MNPR": {
+   "key": "wilson",
+   "how": "lead",
+   "text": "Wilson disease (neurological)"
+  },
+  "AMLX": {
+   "key": "pbh",
+   "how": "lead",
+   "text": "Post-bariatric hypoglycemia (PBH)"
+  },
+  "RZLT": {
+   "key": "hi_tumor",
+   "how": "lead",
+   "text": "Tumor-induced hypoglycemia / NICTH (upLIFT Ph3, primary near-term driver); congenital HI p"
+  },
+  "XERS": {
+   "key": "cushing",
+   "how": "lead",
+   "text": "Cushing's syndrome; hypothyroidism (XP-8121)"
+  },
+  "MBX": {
+   "key": "hypopara",
+   "how": "lead",
+   "text": "Hypoparathyroidism"
+  },
+  "ARCT": {
+   "key": "cf_class1",
+   "how": "lead",
+   "text": "Class I (non-Trikafta-eligible) cystic fibrosis"
+  },
+  "NAMS": {
+   "key": "ascvd",
+   "how": "lead",
+   "text": "ASCVD / HeFH (LDL-C lowering)"
+  },
+  "GLUE": {
+   "key": "ascvd",
+   "how": "lead",
+   "text": "ASCVD residual inflammatory risk"
+  },
+  "AMRN": {
+   "key": "shtg",
+   "how": "lead",
+   "text": "CV risk reduction (high-TG, on statin)"
+  },
+  "MDGL": {
+   "key": "mash",
+   "how": "lead",
+   "text": "MASH with fibrosis (F2-F3); F4c cirrhosis (expansion)"
+  },
+  "IVA": {
+   "key": "mash",
+   "how": "lead",
+   "text": "MASH with fibrosis (F2-F3)"
+  },
+  "ALT": {
+   "key": "mash",
+   "how": "lead",
+   "text": "MASH with fibrosis (F2-F3) [Phase 3, PERFORMA]; also Alcohol Use Disorder (Ph2, positive t"
+  },
+  "GALT": {
+   "key": "mash_cirr",
+   "how": "lead",
+   "text": "MASH cirrhosis with portal hypertension"
+  },
+  "RYTM": {
+   "key": "obesity_gen",
+   "how": "lead",
+   "text": "Genetic (POMC/LEPR/BBS) + acquired hypothalamic obesity"
+  },
+  "VKTX": {
+   "key": "obesity",
+   "how": "lead",
+   "text": "Obesity"
+  },
+  "KLRA": {
+   "key": "obesity",
+   "how": "lead",
+   "text": "Obesity"
+  },
+  "GPCR": {
+   "key": "obesity",
+   "how": "lead",
+   "text": "Obesity"
+  },
+  "WVE": {
+   "key": "dmd",
+   "how": "lead",
+   "text": "Duchenne muscular dystrophy; Huntington's; obesity"
+  },
+  "BIOA": {
+   "key": "ascvd",
+   "how": "lead",
+   "text": "Cardiovascular residual inflammatory risk (ASCVD, hsCRP-driven) + diabetic macular edema/r"
+  },
+  "VANI": {
+   "key": "obesity",
+   "how": "lead",
+   "text": "Obesity / T2D (sustained GLP-1 implant)"
+  },
+  "GUTS": {
+   "key": "obesity",
+   "how": "lead",
+   "text": "Weight maintenance after stopping GLP-1s"
+  },
+  "RANI": {
+   "key": "obesity",
+   "how": "lead",
+   "text": "Obesity (oral biologic delivery)"
+  },
+  "VCEL": {
+   "key": "cartilage",
+   "how": "lead",
+   "text": "Knee cartilage defects; severe burns"
+  },
+  "EWTX": {
+   "key": "hcm",
+   "how": "lead",
+   "text": "Hypertrophic cardiomyopathy (obstructive + non-obstructive)"
+  },
+  "DYN": {
+   "key": "dmd",
+   "how": "lead",
+   "text": "Duchenne muscular dystrophy (exon-skipping)"
+  },
+  "SRPT": {
+   "key": "dmd",
+   "how": "lead",
+   "text": "Duchenne muscular dystrophy"
+  },
+  "SLDB": {
+   "key": "dmd",
+   "how": "lead",
+   "text": "Duchenne muscular dystrophy"
+  },
+  "RGNX": {
+   "key": "dmd",
+   "how": "lead",
+   "text": "Duchenne muscular dystrophy"
+  },
+  "TRDA": {
+   "key": "dmd_ex44",
+   "how": "lead",
+   "text": "Duchenne muscular dystrophy (exon-44 amenable)"
+  },
+  "CAPR": {
+   "key": "dmd",
+   "how": "lead",
+   "text": "Duchenne muscular dystrophy (cardioskeletal)"
+  },
+  "CPIX": {
+   "key": "dmd",
+   "how": "lead",
+   "text": "DMD cardiomyopathy (non-ambulatory)"
+  },
+  "BNTC": {
+   "key": "opmd",
+   "how": "lead",
+   "text": "Oculopharyngeal muscular dystrophy (OPMD)"
+  },
+  "PEPG": {
+   "key": "dm1",
+   "how": "lead",
+   "text": "Myotonic dystrophy type 1 (DM1)"
+  },
+  "SRRK": {
+   "key": "sma",
+   "how": "lead",
+   "text": "Spinal muscular atrophy (SMA, on background SMN therapy)"
+  },
+  "MENS": {
+   "key": "bph",
+   "how": "lead",
+   "text": "Benign prostatic hyperplasia (BPH)"
+  },
+  "XENE": {
+   "key": "epilepsy_focal",
+   "how": "lead",
+   "text": "Focal-onset epilepsy"
+  },
+  "RAPP": {
+   "key": "epilepsy_focal",
+   "how": "lead",
+   "text": "Drug-resistant focal (onset) epilepsy (lead, Ph3); bipolar mania (Ph2, secondary indicatio"
+  },
+  "BHVN": {
+   "key": "graves",
+   "how": "lead",
+   "text": "Graves' disease (BHV-1300, Phase 3); IgA nephropathy (BHV-1400, Phase 1b); spinocerebellar"
+  },
+  "DRUG": {
+   "key": "dee",
+   "how": "lead",
+   "text": "Drug-resistant absence seizures / DEE"
+  },
+  "OVID": {
+   "key": "epilepsy_focal",
+   "how": "lead",
+   "text": "Focal / developmental epilepsy"
+  },
+  "STOK": {
+   "key": "dravet",
+   "how": "lead",
+   "text": "Dravet syndrome (SCN1A)"
+  },
+  "CAMP": {
+   "key": "syngap1",
+   "how": "lead",
+   "text": "SYNGAP1-related disorder"
+  },
+  "ABCL": {
+   "key": "vms",
+   "how": "lead",
+   "text": "Menopausal vasomotor symptoms (VMS); + platform"
+  },
+  "PRAX": {
+   "key": "et",
+   "how": "lead",
+   "text": "Essential tremor"
+  },
+  "PRTA": {
+   "key": "pd",
+   "how": "lead",
+   "text": "Early Parkinson's disease"
+  },
+  "DSGN": {
+   "key": "fa",
+   "how": "lead",
+   "text": "Friedreich ataxia"
+  },
+  "NGEN": {
+   "key": "sci",
+   "how": "lead",
+   "text": "Chronic spinal cord injury (tetraplegia)"
+  },
+  "ALKS": {
+   "key": "narcolepsy",
+   "how": "lead",
+   "text": "Narcolepsy (type 1 & 2)"
+  },
+  "HRMY": {
+   "key": "narcolepsy",
+   "how": "lead",
+   "text": "Narcolepsy (EDS/cataplexy, approved); Prader-Willi Syndrome EDS (Ph3, TEMPO); idiopathic h"
+  },
+  "AXSM": {
+   "key": "alz_agit",
+   "how": "lead",
+   "text": "Alzheimer's agitation; major depression (MDD)"
+  },
+  "AVXL": {
+   "key": "alz_early",
+   "how": "lead",
+   "text": "Early Alzheimer's disease"
+  },
+  "VYGR": {
+   "key": "alz_early",
+   "how": "lead",
+   "text": "Early Alzheimer's disease (tau)"
+  },
+  "ACOG": {
+   "key": "alz",
+   "how": "lead",
+   "text": "Mild-to-moderate Alzheimer's (symptomatic)"
+  },
+  "COYA": {
+   "key": "als",
+   "how": "lead",
+   "text": "Amyotrophic lateral sclerosis (ALS)"
+  },
+  "MNOV": {
+   "key": "als",
+   "how": "lead",
+   "text": "Amyotrophic lateral sclerosis (ALS)"
+  },
+  "CGTX": {
+   "key": "dlb",
+   "how": "lead",
+   "text": "Dementia with Lewy bodies (DLB); Alzheimer's"
+  },
+  "ALEC": {
+   "key": "alz",
+   "how": "lead",
+   "text": "Alzheimer's disease; Parkinson's (ABC platform)"
+  },
+  "QURE": {
+   "key": "hd",
+   "how": "lead",
+   "text": "Huntington's disease"
+  },
+  "ATHE": {
+   "key": "msa",
+   "how": "lead",
+   "text": "Multiple system atrophy (MSA)"
+  },
+  "ACIU": {
+   "key": "pd",
+   "how": "lead",
+   "text": "Early Parkinson's disease"
+  },
+  "TSHA": {
+   "key": "rett",
+   "how": "lead",
+   "text": "Rett syndrome"
+  },
+  "NGNE": {
+   "key": "rett",
+   "how": "lead",
+   "text": "Rett syndrome"
+  },
+  "ACAD": {
+   "key": "dem_psych",
+   "how": "lead",
+   "text": "Alzheimer's psychosis; Parkinson's psychosis; Rett"
+  },
+  "LXRX": {
+   "key": "hf",
+   "how": "lead",
+   "text": "Heart failure (INPEFA, commercial) + T1D (Zynquista); obesity (LX9851, Novo-partnered); pi"
+  },
+  "OKYO": {
+   "key": "corneal_pain",
+   "how": "lead",
+   "text": "Neuropathic corneal pain"
+  },
+  "ANIK": {
+   "key": "cartilage",
+   "how": "lead",
+   "text": "Knee cartilage defect repair (Hyalofast, US pipeline); knee osteoarthritis pain (Cingal — "
+  },
+  "NTRB": {
+   "key": "chronic_pain",
+   "how": "lead",
+   "text": "Chronic pain (abuse-deterrent opioid)"
+  },
+  "HRTX": {
+   "key": "postop_pain",
+   "how": "lead",
+   "text": "Postoperative pain (non-opioid)"
+  },
+  "COLL": {
+   "key": "adhd",
+   "how": "lead",
+   "text": "ADHD (+ commercial pain portfolio)"
+  },
+  "CING": {
+   "key": "adhd",
+   "how": "lead",
+   "text": "ADHD"
+  },
+  "NMRA": {
+   "key": "alz_agit",
+   "how": "lead",
+   "text": "Alzheimer's agitation"
+  },
+  "DFTX": {
+   "key": "gad",
+   "how": "lead",
+   "text": "Generalized anxiety disorder (GAD); MDD"
+  },
+  "NBIX": {
+   "key": "mdd",
+   "how": "lead",
+   "text": "Adjunctive major depression (MDD)"
+  },
+  "GHRS": {
+   "key": "trd",
+   "how": "lead",
+   "text": "Treatment-resistant depression (TRD)"
+  },
+  "SPTX": {
+   "key": "mdd",
+   "how": "lead",
+   "text": "Major depressive disorder (MDD); anxiety"
+  },
+  "ANRO": {
+   "key": "trd",
+   "how": "lead",
+   "text": "Treatment-resistant depression (TRD)"
+  },
+  "HELP": {
+   "key": "mdd",
+   "how": "lead",
+   "text": "Adjunctive major depression (MDD)"
+  },
+  "NRXP": {
+   "key": "trd",
+   "how": "lead",
+   "text": "Treatment-resistant depression / suicidality"
+  },
+  "LBRX": {
+   "key": "scz",
+   "how": "lead",
+   "text": "Acute schizophrenia; bipolar"
+  },
+  "VNDA": {
+   "key": "scz",
+   "how": "lead",
+   "text": "Schizophrenia; bipolar mania"
+  },
+  "NERV": {
+   "key": "scz",
+   "how": "lead",
+   "text": "Negative symptoms of schizophrenia"
+  },
+  "MPLT": {
+   "key": "scz",
+   "how": "lead",
+   "text": "Schizophrenia"
+  },
+  "EBS": {
+   "key": "overdose",
+   "how": "lead",
+   "text": "Opioid-overdose reversal (+ biodefense)"
+  },
+  "ACHV": {
+   "key": "smoking",
+   "how": "lead",
+   "text": "Smoking cessation (nicotine dependence)"
+  },
+  "BRVE": {
+   "key": "hcm",
+   "how": "lead",
+   "text": "Hypertrophic cardiomyopathy (obstructive + non-obstructive)"
+  },
+  "APMD": {
+   "key": "osa",
+   "how": "lead",
+   "text": "Obstructive sleep apnea (OSA)"
+  },
+  "LTGO": {
+   "key": "postop_pain",
+   "how": "lead",
+   "text": "Moderate-to-severe acute (post-surgical) pain"
+  },
+  "OBX": {
+   "key": "melanoma_adv",
+   "how": "lead",
+   "text": "Advanced melanoma (checkpoint-resistant)"
+  },
+  "ATTO": {
+   "key": "cpuo",
+   "how": "lead",
+   "text": "Chronic pruritus of unknown origin (CPUO); high-itch atopic dermatitis"
+  },
+  "BLSM": {
+   "key": "nsclc_egfr",
+   "how": "lead",
+   "text": "EGFR-mutant NSCLC (incl. C797S resistance)"
+  },
+  "SCTX": {
+   "key": "ascvd",
+   "how": "lead",
+   "text": "Atherosclerotic cardiovascular disease (durable lipid lowering)"
+  },
+  "VOGX": {
+   "key": "pbh",
+   "how": "lead",
+   "text": "Post-bariatric hypoglycemia (PBH); gastroparesis; GIP-dependent Cushing's syndrome"
+  },
+  "CUVL": {
+   "key": "epp",
+   "how": "lead",
+   "text": "Erythropoietic protoporphyria (EPP) — severe light sensitivity"
+  },
+  "VRXA": {
+   "key": "solid_basket",
+   "how": "lead",
+   "text": "EpCAM+ solid tumors (lung, colorectal, pancreatic)"
+  },
+  "MSLE": {
+   "key": "dmd",
+   "how": "lead",
+   "text": "Duchenne muscular dystrophy (muscle regeneration)"
+  },
+  "YARW": {
+   "key": "graves",
+   "how": "lead",
+   "text": "Graves' disease (hyperthyroidism)"
+  },
+  "ALNY": {
+   "key": "attr",
+   "how": "lead",
+   "text": "ATTR amyloid cardiomyopathy (ATTR-CM) and hATTR polyneuropathy"
+  },
+  "BNTX": {
+   "key": "nsclc",
+   "how": "lead",
+   "text": "1L non-small cell lung cancer (NSCLC)"
+  },
+  "ADRX": {
+   "key": "hae",
+   "how": "lead",
+   "text": "Hereditary angioedema (HAE) prophylaxis"
+  },
+  "KRSA": {
+   "key": "alz_early",
+   "how": "lead",
+   "text": "Early Alzheimer's disease (amyloid-positive)"
+  },
+  "HROW": {
+   "key": "dry_eye",
+   "how": "lead",
+   "text": "Dry eye disease"
+  },
+  "ETRA": {
+   "key": "shlh",
+   "how": "lead",
+   "text": "Secondary hemophagocytic lymphohistiocytosis (sHLH)"
+  },
+  "TRXB": {
+   "key": "atopic_derm",
+   "how": "lead",
+   "text": "Moderate-to-severe atopic dermatitis"
+  },
+  "IAM": {
+   "key": "solid_basket",
+   "how": "lead",
+   "text": "HER2-altered advanced solid tumors (basket Ph1/1b; amplified, mutant and overexpressing)"
+  },
+  "LYCA": {
+   "key": "food_allergy",
+   "how": "lead",
+   "text": "Food allergy (lead); also allergic asthma, allergic rhinitis, CSU, CRSwNP"
+  },
+  "CTY": {
+   "key": "vte_tka",
+   "how": "lead",
+   "text": "Thromboembolic disease (VTE prophylaxis, first Phase 2 in total knee arthroplasty)"
+  },
+  "WWB": {
+   "key": "asthma_sev",
+   "how": "lead",
+   "text": "Severe uncontrolled asthma (POLARIS-1/-2); COPD (SIRIUS Phase 2)"
+  },
+  "ASPE": {
+   "key": "pd",
+   "how": "lead",
+   "text": "Moderate-to-severe Parkinson's disease (levodopa-responsive)"
+  },
+  "BBTX": {
+   "key": "atopic_derm",
+   "how": "lead",
+   "text": "Moderate-to-severe atopic dermatitis (also CSU, prurigo nodularis, others)"
+  },
+  "RTSN": {
+   "key": "htn",
+   "how": "lead",
+   "text": "Uncontrolled / resistant hypertension"
+  }
+ },
+ "programs": {
+  "CRVS": {
+   "0": {
+    "name": "Soquelitinib in atopic dermatitis (Ph2, 200 pts)",
+    "key": "atopic_derm"
+   }
+  },
+  "AKTS": {
+   "0": {
+    "name": "AKY-2519 (Ac-225 B7-H3) — Ph1b in mCRPC and NSCLC, data 2027",
+    "key": "mcrpc"
+   }
+  },
+  "XNCR": {
+   "0": {
+    "name": "XmAb942 anti-TL1A (ulcerative colitis)",
+    "key": "uc"
+   }
+  },
+  "CELC": {
+   "0": {
+    "name": "gedatolisib, PIK3CA-mutant cohort (VIKTORIA-1)",
+    "key": "hr_pik3ca"
+   }
+  },
+  "RLAY": {
+   "0": {
+    "name": "Zovegalisib in PIK3CA vascular anomalies — 75% lesion respon",
+    "key": "pros"
+   },
+   "1": {
+    "name": "Lirafugratinib royalties (Elevar) — approved FGFR2-fusion ch",
+    "key": "btc"
+   }
+  },
+  "ARVN": {
+   "0": {
+    "name": "ARV-393 (BCL6 PROTAC; nTFHL-AI / DLBCL)",
+    "key": "lbcl"
+   }
+  },
+  "CORT": {
+   "1": {
+    "name": "relacorilant in Cushing's (NDA resubmitted; PDUFA Mar 17 202",
+    "key": "cushing"
+   }
+  },
+  "CRBP": {
+   "0": {
+    "name": "CRB-913 (peripheral CB1 inverse agonist, obesity; Ph1b -5% a",
+    "key": "obesity"
+   }
+  },
+  "CGEM": {
+   "0": {
+    "name": "Zipalertinib (Taiho; Cullinan 50% of US profit) 2L + 1L EGFR",
+    "key": "nsclc_egfr"
+   }
+  },
+  "IMCR": {
+   "0": {
+    "name": "Brenetafusp PRISM-MEL-301 Ph3 (1L cutaneous melanoma + nivol",
+    "key": "melanoma_adv"
+   },
+   "1": {
+    "name": "Tebentafusp TEBE-AM Ph3 (2L+ cutaneous melanoma, OS topline ",
+    "key": "melanoma_adv"
+   }
+  },
+  "REPL": {
+   "0": {
+    "name": "RP2 (metastatic uveal melanoma, REVEAL Ph2/3)",
+    "key": "uveal_met"
+   }
+  },
+  "INBX": {
+   "0": {
+    "name": "INBRX-106 (OX40) + pembro, 1L head and neck (cORR 48% vs 27%",
+    "key": "hnscc"
+   }
+  },
+  "BBIO": {
+   "0": {
+    "name": "infigratinib (achondroplasia; PROPEL 3 positive Feb 2026, ND",
+    "key": "achon"
+   }
+  },
+  "KRYS": {
+   "0": {
+    "name": "ophthalmic B-VEC (DEB eye lesions)",
+    "key": "deb"
+   },
+   "1": {
+    "name": "KB707 inhaled IL-2/IL-12 (NSCLC)",
+    "key": "nsclc"
+   }
+  },
+  "ABEO": {
+   "0": {
+    "name": "FAYUVI royalties (Ultragenyx, Sanfilippo A)",
+    "key": "mps3"
+   },
+   "1": {
+    "name": "ABO-801 (fluticasone ODT, eosinophilic esophagitis)",
+    "key": "eoe"
+   }
+  },
+  "BLTE": {
+   "0": {
+    "name": "Tinlarebant in geographic atrophy (PHOENIX Ph3, n=530, reado",
+    "key": "ga"
+   }
+  },
+  "IRD": {
+   "1": {
+    "name": "Phentolamine (RYZUMVI) royalties from Viatris — approved for",
+    "key": "presbyopia"
+   }
+  },
+  "NTLA": {
+   "0": {
+    "name": "Nex-z (NTLA-2001; ATTR, Intellia ~75% with Regeneron)",
+    "key": "attr"
+   }
+  },
+  "SEPN": {
+   "1": {
+    "name": "SEP-204 (oral TSHR NAM, Graves/TED; Ph1 start 1Q27)",
+    "key": "graves"
+   }
+  },
+  "ABVX": {
+   "0": {
+    "name": "Obefazimod Crohn's disease (ENHANCE-CD Ph2b, topline mid-202",
+    "key": "cd"
+   }
+  },
+  "HCM": {
+   "0": {
+    "name": "ORPATHYS (savolitinib) + Tagrisso, MET-driven EGFRm NSCLC (S",
+    "key": "nsclc_egfr"
+   }
+  },
+  "KNSA": {
+   "0": {
+    "name": "KPL-387 (subcutaneous IL-1R antibody, recurrent pericarditis",
+    "key": "pericarditis"
+   }
+  },
+  "KYMR": {
+   "0": {
+    "name": "KT-579 oral IRF5 degrader (lupus)",
+    "key": "sle"
+   }
+  },
+  "ZBIO": {
+   "0": {
+    "name": "Obexelimab in SLE (Ph2)",
+    "key": "sle"
+   }
+  },
+  "KYTX": {
+   "0": {
+    "name": "Miv-cel in myasthenia gravis and lupus nephritis",
+    "key": "ln"
+   }
+  },
+  "VIR": {
+   "0": {
+    "name": "VIR-5500 (PSMA masked TCE, mCRPC) — proof of concept and Fas",
+    "key": "mcrpc"
+   }
+  },
+  "IVVD": {
+   "0": {
+    "name": "PEMGARDA (COVID pre-exposure, immunocompromised)",
+    "key": "covid_prep"
+   }
+  },
+  "VXRT": {
+   "0": {
+    "name": "Oral COVID vaccine licensed to Dynavax (opt-in $50M, milesto",
+    "key": "covid_prep"
+   }
+  },
+  "IONS": {
+   "0": {
+    "name": "DAWNZERA (donidalorsen, HAE prophylaxis)",
+    "key": "hae"
+   }
+  },
+  "DNLI": {
+   "0": {
+    "name": "Zafinofusp alfa, Sanfilippo A (pivotal Ph1/2 met primary Dec",
+    "key": "mps3"
+   }
+  },
+  "WVE": {
+   "0": {
+    "name": "WVE-006 (AATD RNA editing; GSK-licensed, royalty-equivalent)",
+    "key": "aatd"
+   },
+   "1": {
+    "name": "WVE-007 (INHBE siRNA, obesity)",
+    "key": "obesity"
+   }
+  },
+  "RGNX": {
+   "0": {
+    "name": "sura-vec (ABBV-RGX-314) wet AMD, AbbVie partnership (RGNX sh",
+    "key": "wamd"
+   }
+  },
+  "XENE": {
+   "0": {
+    "name": "Azetukalner in MDD",
+    "key": "mdd"
+   }
+  },
+  "BHVN": {
+   "0": {
+    "name": "BHV-1400 in IgA nephropathy (Phase 1b)",
+    "key": "igan"
+   }
+  },
+  "PRAX": {
+   "0": {
+    "name": "relutrigine (SCN2A/SCN8A DEE; CRL Dec 15, resubmission on EM",
+    "key": "dee"
+   },
+   "1": {
+    "name": "vormatrigine (focal epilepsy)",
+    "key": "epilepsy_focal"
+   }
+  },
+  "AXSM": {
+   "0": {
+    "name": "AXS-12 reboxetine (narcolepsy)",
+    "key": "narcolepsy"
+   }
+  },
+  "ACAD": {
+   "0": {
+    "name": "Nuplazid (Parkinson's psychosis) — 2026 guide $760-775M; 85%",
+    "key": "dem_psych"
+   },
+   "1": {
+    "name": "Daybue (Rett syndrome) — 2026 guide $505-520M, +39% y/y, EU ",
+    "key": "rett"
+   }
+  },
+  "NBIX": {
+   "1": {
+    "name": "osavampator (MDD adjunct; Ph3)",
+    "key": "mdd"
+   },
+   "2": {
+    "name": "direclidine (M4 agonist, schizophrenia; Ph3)",
+    "key": "scz"
+   }
+  },
+  "MPLT": {
+   "0": {
+    "name": "ML-007C-MA in Alzheimer's disease psychosis (VISTA Ph2, n~30",
+    "key": "dem_psych"
+   }
+  },
+  "ALNY": {
+   "0": {
+    "name": "Onpattro, Givlaari, Oxlumo and Leqvio royalties",
+    "key": "attr"
+   },
+   "2": {
+    "name": "mivelsiran (CAA / Alzheimer’s)",
+    "key": "alz"
+   }
+  },
+  "BNTX": {
+   "0": {
+    "name": "COVID vaccine franchise (declining)",
+    "key": "covid_prep"
+   }
+  }
+ }
+}
