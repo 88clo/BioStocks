@@ -1,0 +1,100 @@
+"""Dec 19 2026 peak arithmetic (group pk-g7): r.peak_build = pool x elig x share x net price [x compliance] for the lead program,
+each number with its source. Where the sourced arithmetic disagreed with the stored peak by >15%, peak_sales/net_price/peak_basis
+follow the arithmetic (AVTX, CGEM, CUE, ERAS, IVA). HRTX is skipped (no dominant product; asset sale to CorMedix pending).
+Fetched this session: biopharmadive (Rezdiffra price, 315K US F2-F3), Vertex PR + ICER RAAG (Journavx WAC, 80M US acute pain),
+drugs.com top-10 gene-therapy prices (Elevidys $3.2M, Kebilidi $3.95M), sec.gov filings (NBP 6-K, OTLK 10-K, TRDA 10-Q, HRTX Q3),
+PubMed abstracts (Ropacki 2005, Garg 2017, Izmirly 2021, Fricke 2020, Pringsheim 2012, Crisafulli 2020, Aartsma-Rus 2009).
+Unfetched list prices (Nuplazid, Cosentyx, CAR-T, KRAS inhibitors, Xolair, Leqembi, Vyloy) are marked 'judged'."""
+import json, pathlib
+p = pathlib.Path(__file__).resolve().parents[2] / "data/data.json"; D = json.load(open(p))
+PM = lambda i: f"https://pubmed.ncbi.nlm.nih.gov/{i}/"
+B = {
+  "ACAD": {"pool": 7200000, "pool_what": "Americans 65+ living with Alzheimer's dementia (prevalence)", "pool_src": "https://www.alz.org/alzheimers-dementia/facts-figures",
+           "elig": 0.41, "elig_what": "with psychosis (delusions/hallucinations)", "elig_src": PM(16263838) + " (Ropacki & Jeste 2005: 41% of AD patients)",
+           "share": 0.035, "share_why": "remlifanserin vs off-label antipsychotics; RADIANT 60 mg missed narrowly (p=0.06)",
+           "price": 15000, "per": "year", "price_what": "judged below Nuplazid (~$4K/month list) for a mass elderly market; ~$15K net",
+           "price_src": "judged: comparator Nuplazid (pimavanserin) lists ~$4K per 30 days (ACADIA); broad AD pool priced lower",
+           "region": "US", "note": "Chronic; Nuplazid and Daybue are valued as separate marketed programs"},
+  "ANIX": {"pool": 12730, "pool_what": "US ovarian cancer deaths a year (proxy for recurrent, late-line patients)", "pool_src": "https://seer.cancer.gov/statfacts/html/ovary.html",
+           "elig": 0.5, "elig_what": "FSHR-positive tumour and fit for CAR-T", "elig_src": "judged: FSHR expressed in roughly half to two-thirds of ovarian tumours",
+           "share": 0.03, "share_why": "late-line autologous CAR-T in a solid tumour; centre capacity, ADCs (Elahere) ahead",
+           "price": 420000, "per": "course", "price_what": "one infusion; CAR-T WACs ~$450-520K (Carvykti, Amtagvi), ~10% net discount",
+           "price_src": "judged: comparator CAR-T/TIL list prices ~$465K (Carvykti) to ~$515K (Amtagvi)", "region": "US"},
+  "AVTX": {"pool": 650000, "pool_what": "people with diagnosed HS, US+EU5 (prevalence 0.098% applied to ~665M)", "pool_src": PM(28492923) + " (Garg 2017: 98 per 100,000 in the US; EU5 assumed similar)",
+           "elig": 0.4, "elig_what": "moderate-to-severe (Hurley II/III), biologic candidates", "elig_src": "judged: ~35-45% of HS is Hurley II/III",
+           "share": 0.06, "share_why": "6th+ biologic: Humira, Cosentyx, Bimzelx, sonelokimab, povorcitinib; IL-1b differentiation",
+           "price": 40000, "per": "year", "price_what": "US net ~$50K (IL-17 biologics list ~$75K+), EU5 at ~55%: blended ~$40K",
+           "price_src": "judged: comparator Cosentyx/Bimzelx HS list ~$75K+/yr, ~35% net discount", "region": "US+EU5"},
+  "CGEM": {"pool": 204000, "pool_what": "Americans living with SLE (prevalence)", "pool_src": PM(33474834) + " (CDC National Lupus Registries: 72.8 per 100,000)",
+           "elig": 0.3, "elig_what": "refractory/severe SLE despite SOC incl. belimumab/anifrolumab", "elig_src": "judged: ~25-35% refractory or organ-threatening",
+           "share": 0.1, "share_why": "off-the-shelf SC TCE vs CD19 CAR-T and other TCEs; RA/Sjogren's upside not counted",
+           "price": 200000, "per": "course", "price_what": "one immune-reset course; half a CAR-T ($400K+), 4 years of Benlysta",
+           "price_src": "judged: comparator CD19 CAR-T lists ~$400K+; Benlysta ~$50K/yr", "region": "US",
+           "note": "RA and Sjogren's indications are upside not in this build"},
+  "CUE": {"pool": 1970000, "pool_what": "chronic urticaria prevalence, US (0.1%) + EU5 (0.5%)", "pool_src": PM(31494963) + " (Fricke 2020: point prevalence N America 0.1%, Europe 0.5%)",
+          "elig": 0.33, "elig_what": "CSU (~2/3 of CU) and antihistamine-refractory (~50%)", "elig_src": "judged: CSU ~two-thirds of chronic urticaria; ~half refractory to H1 antihistamines",
+          "share": 0.05, "share_why": "q12w anti-IgE vs Xolair (+biosimilar), Dupixent, remibrutinib",
+          "price": 18000, "per": "year", "price_what": "US ~$28K net (Xolair-like), EU ~$15K; pool ~80% EU: blended ~$18K",
+          "price_src": "judged: comparator Xolair 300 mg q4w lists ~$3K+/month US; omalizumab biosimilar pressure", "region": "US+EU5",
+          "note": "CSU only; food allergy (earlier stage) excluded from the peak, was $0.6B of the old $1.6B"},
+  "ERAS": {"pool": 170000, "pool_what": "2L metastatic RAS-mutant PDAC+NSCLC+CRC patients a year, US+EU5", "pool_src": "https://seer.cancer.gov/statfacts/ (US incidence: pancreas ~67K, lung ~227K, CRC ~154K; RAS freq x 2L fraction, EU5 ~US judged)",
+           "share": 0.1, "share_why": "behind daraxonrasib/zoldonrasib (RevMed) in RAS(ON); other pan-RAS entrants",
+           "price": 120000, "per": "course", "price_what": "~8-month 2L course; US ~$170K net (~$25K/mo WAC), EU5 ~55%: blended",
+           "price_src": "judged: comparator KRAS G12C inhibitors (Lumakras, Krazati) list ~$20K per month", "region": "US+EU5",
+           "note": "1L expansion is upside not in this build"},
+  "HRTX": {"skip": "Four-product base business (ZYNRELEF $10.6M, APONVIE $4.5M, oncology care ~$20M in Q3 2026); no product dominates, and an asset sale to CorMedix is pending (Q3 2026 release, https://www.sec.gov/Archives/edgar/data/818033/000119312526452721/)"},
+  "IVA": {"pool": 315000, "pool_what": "US MASH patients with moderate-to-advanced fibrosis (F2-F3) seen by specialists", "pool_src": "https://www.biopharmadive.com/news/madrigal-rezdiffra-mash-drug-price-launch-plans/710404/",
+          "share": 0.12, "share_why": "3rd-4th to market after Rezdiffra, Wegovy; FGF21s (efruxifermin, pegozafermin) coming",
+          "price": 40000, "per": "year", "price_what": "Rezdiffra list $47,400/yr; ~15% net discount", "price_src": "https://www.biopharmadive.com/news/madrigal-rezdiffra-mash-drug-price-launch-plans/710404/",
+          "compliance": 0.8, "region": "US", "note": "EU5 is upside not in this build"},
+  "LTGO": {"pool": 80000000, "pool_what": "Americans prescribed medicine for moderate-to-severe acute pain a year", "pool_src": "https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-fda-approval-journavxtm-suzetrigine-first-class",
+           "share": 0.025, "share_why": "#2 Nav1.8 after Journavx; generic opioids/NSAIDs dominate volume",
+           "price": 200, "per": "course", "price_what": "Journavx WAC $232.50 per one-week course; ~15% net discount",
+           "price_src": "https://icer.org/wp-content/uploads/2025/03/Acute-Pain_RAAG_March-2025.pdf", "region": "US"},
+  "NBP": {"pool": 105000, "pool_what": "1L HER2-neg CLDN18.2+ gastric/GEJ patients a year, US+EU4+UK+JP", "pool_src": "https://www.sec.gov/Archives/edgar/data/1778016/000119312526357819/nbp-ex99_1.htm",
+          "share": 0.12, "share_why": "add-on to zolbetuximab-era 1L; CLDN18.2 ADCs and CAR-Ts competing",
+          "price": 95000, "per": "course", "price_what": "~8-month course; US ~$150K net, EU/JP ~40-55%: blended realized ~$95K",
+          "price_src": "judged: comparator Vyloy (zolbetuximab) and Keytruda 1L GEA list ~$15-20K per month US", "region": "US+EU5+JP",
+          "note": "Product sales; NBP owns 50%"},
+  "OTLK": {"pool": 2200000, "pool_what": "US off-label repackaged bevacizumab injections a year (anti-VEGF retina)", "pool_src": "https://www.sec.gov/Archives/edgar/data/1649989/000110465926139146/otlk-20260930x10k.htm",
+           "share": 0.12, "share_why": "on-label bevacizumab converting compounded Avastin; biosimilars, slow launch",
+           "price": 550, "per": "course", "price_what": "per injection: between compounded Avastin (~$70-100) and ranibizumab biosimilars (~$1K)",
+           "price_src": "judged: no published Lytenava WAC; comparators compounded bevacizumab ~$70-100, Byooviz ~$1.1K per injection",
+           "region": "US", "note": "Course = one injection; FDA approved July 2026 (10-K); EU (2.8M off-label injections) upside"},
+  "QURE": {"pool": 38000, "pool_what": "people with manifest HD, US+EU5 (5.7 per 100,000 in Western populations x ~665M)", "pool_src": PM(22692795) + " (Pringsheim 2012 meta-analysis)",
+           "elig": 0.35, "elig_what": "early manifest HD with adequate striatal volume for neurosurgery", "elig_src": "judged: stage 1-2 roughly a third of manifest HD",
+           "share": 0.06, "share_why": "one-time neurosurgical AAV: backlog treated ~6%/yr, capacity-limited; first DMT",
+           "price": 2500000, "per": "course", "price_what": "one-time; US ~$3.5M (Kebilidi neurosurgical AAV $3.95M), EU5 ~60%: blended",
+           "price_src": "judged: comparator Kebilidi $3.95M list (https://Drugs.com/article/top-10-most-expensive-drugs.html)",
+           "region": "US+EU5", "note": "One-time therapy: prevalent backlog drives peak; yearly incidence ~0.38/100K (~2.5K US+EU5) sustains it"},
+  "SLDB": {"pool": 23000, "pool_what": "living DMD patients, US+EU5 (7.1 per 100,000 males x ~327M males)", "pool_src": PM(32503598) + " (Crisafulli 2020 meta-analysis)",
+           "elig": 0.45, "elig_what": "ambulatory, age ~4+, AAV-seronegative", "elig_src": "judged: about half ambulatory; ~15% AAV-seropositive",
+           "share": 0.06, "share_why": "one-time AAV, 3rd to market (Elevidys, RGX-202); backlog treated per year",
+           "price": 2200000, "per": "course", "price_what": "one-time; Elevidys $3.2M list; US ~$2.8M net, EU5 ~60%: blended",
+           "price_src": "https://Drugs.com/article/top-10-most-expensive-drugs.html", "region": "US+EU5"},
+  "TRDA": {"pool": 11500, "pool_what": "DMD patients amenable to exon 44/45/50/51 skipping, US+Europe (company)", "pool_src": "https://www.sec.gov/Archives/edgar/data/1689375/000168937526000064/trda-20260930.htm",
+           "elig": 0.2, "elig_what": "exon 44 amenable (6.2% of DMD vs ~31% for 44+45+50+51)", "elig_src": PM(19156838) + " (Aartsma-Rus 2009 applicability table)",
+           "share": 0.35, "share_why": "del-zota (Avidity/Novartis, exon 44) ahead; EEV dystrophin edge",
+           "price": 600000, "per": "year", "price_what": "US exon skippers ~$750K+/yr weight-based; EU lower: blended ~$600K",
+           "price_src": "judged: comparator Amondys 45/Vyondys 53/Viltepso list ~$300K-1M/yr by weight", "region": "US+EU"},
+  "VYGR": {"pool": 7200000, "pool_what": "Americans 65+ living with Alzheimer's dementia (prevalence)", "pool_src": "https://www.alz.org/alzheimers-dementia/facts-figures",
+           "elig": 0.3, "elig_what": "early (mild) stage, tau-positive", "elig_src": "judged: mild stage ~30% of AD dementia",
+           "share": 0.003, "share_why": "one-time IV AAV treats ~0.3% of eligible backlog a year; anti-amyloid mAbs, infusion capacity",
+           "price": 300000, "per": "course", "price_what": "one-time; ~10 years of Leqembi ($26.5K/yr list)",
+           "price_src": "judged: comparator Leqembi WAC $26,500/yr (Eisai)", "region": "US"},
+}
+FIX = {  # sourced arithmetic differs from the old stored peak by >15%
+  "AVTX": (6.3e8, 40000, "~650K HS US+EU5 x 40% mod-severe x 6% x ~$40K blended net = $630M; crowded biologics"),
+  "CGEM": (1.2e9, 200000, "~204K US SLE x 30% refractory x 10% x ~$200K per course = $1.2B; RA/Sjogren's upside"),
+  "CUE": (6.0e8, 18000, "CSU: 2M CU US+EU5 x 33% refractory CSU x 5% x $18K blended = $0.6B; food allergy excluded"),
+  "ERAS": (2.0e9, 120000, "~170K 2L RAS-mut PDAC/NSCLC/CRC US+EU5 x 10% x ~$120K/course = $2.0B; behind daraxonrasib"),
+  "IVA": (1.2e9, 40000, "315K US F2-F3 MASH x 12% x $40K net x 80% compliance = $1.2B; behind Rezdiffra, Wegovy"),
+}
+n = 0
+for r in D:
+    t = r.get("ticker")
+    if t not in B: continue
+    r["peak_build"] = B[t]
+    if t in FIX: r["peak_sales"], r["net_price"], r["peak_basis"] = FIX[t]
+    r["inputs_reviewed"] = "2026-12-19"; n += 1
+json.dump(D, open(p, "w"), ensure_ascii=False); print("pk-g7 peak builds: %d names" % n)
