@@ -1,15 +1,26 @@
 {
- "run_at": "2026-12-18T13:05:44+00:00",
+ "run_at": "2026-12-19T15:00:42+00:00",
  "restored": 132,
- "blocked": "Yahoo refused us at 2026-12-18T13:05:36+00:00 (HTTP 429); cooling down 12h (YAHOO_FORCE=1 overrides)",
- "target": null,
- "fetched": 0,
- "updated": [],
+ "blocked": "Yahoo refused (HTTP 429)",
+ "target": "2026-12-18",
+ "fetched": 10,
+ "updated": [
+  "XBI",
+  "AAPG",
+  "AARD",
+  "ABCL",
+  "ABEO",
+  "ABOS",
+  "ABSI",
+  "ABUS",
+  "ABVX",
+  "ACAD"
+ ],
  "rebased": [],
  "problems": {},
- "fresh": 0,
+ "fresh": 10,
  "of": 501,
- "xbi_ok": false,
+ "xbi_ok": true,
  "derived_ok": false,
- "new_data": false
+ "new_data": true
 }
