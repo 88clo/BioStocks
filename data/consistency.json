@@ -1,19 +1,19 @@
 {
 "built": "2026-12-18",
 "summary": {
-"issues": 170,
+"issues": 175,
 "waived": 46,
 "high": 0,
-"names": 148,
+"names": 149,
 "by_check": {
 "alias_dup": 1,
 "balance": 12,
-"odds": 7,
-"peak": 25,
-"peak_build": 88,
-"pool_missing": 4,
+"odds": 8,
+"peak": 27,
+"peak_build": 91,
 "tag_modality": 2,
 "text_cash": 29,
+"text_peak": 3,
 "wholeco": 2
 }
 },
@@ -118,6 +118,17 @@
 "check": "peak_build",
 "severity": "low",
 "detail": "2,000 x $200,000 = $400M vs peak $2,000M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "NBP",
+"check": "peak_build",
+"severity": "low",
+"detail": "4,500 x $150,000 = $675M vs peak $1,200M",
 "fields": [
 "treated",
 "net_price",
@@ -374,6 +385,26 @@
 "check": "peak_build",
 "severity": "low",
 "detail": "1,300 x $2,000,000 = $2,600M vs peak $600M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "RNA",
+"check": "text_peak",
+"severity": "med",
+"detail": "val_note says 'Peak $147M'; live peak $405M",
+"fields": [
+"val_note"
+]
+},
+{
+"t": "RNA",
+"check": "peak_build",
+"severity": "low",
+"detail": "490 x $300,000 = $147M vs peak $405M",
 "fields": [
 "treated",
 "net_price",
@@ -996,6 +1027,35 @@
 ]
 },
 {
+"t": "VKTX",
+"check": "text_peak",
+"severity": "med",
+"detail": "val_note says 'peak $1.2B'; live peak $2,500M",
+"fields": [
+"val_note"
+]
+},
+{
+"t": "VKTX",
+"check": "text_peak",
+"severity": "med",
+"detail": "call_reason says 'peak is ~$1.2B'; live peak $2,500M",
+"fields": [
+"call_reason"
+]
+},
+{
+"t": "VKTX",
+"check": "peak_build",
+"severity": "low",
+"detail": "120,000 x $5,000 = $600M vs peak $2,500M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "KLRA",
 "check": "peak_build",
 "severity": "low",
@@ -1356,6 +1416,17 @@
 ]
 },
 {
+"t": "RNA",
+"check": "peak",
+"severity": "med",
+"detail": "1K treated = 68% of a 2K pool (prkag2) x $300,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
 "t": "LGVN",
 "check": "peak",
 "severity": "low",
@@ -1411,15 +1482,6 @@
 ]
 },
 {
-"t": "INVA",
-"check": "pool_missing",
-"severity": "low",
-"detail": "lead indication not in the shared pool table (data/indication-pools.json): add an entry or set pool_key_fixed",
-"fields": [
-"pool_key"
-]
-},
-{
 "t": "SIGA",
 "check": "peak",
 "severity": "low",
@@ -1432,20 +1494,13 @@
 },
 {
 "t": "NVAX",
-"check": "pool_missing",
-"severity": "low",
-"detail": "lead indication not in the shared pool table (data/indication-pools.json): add an entry or set pool_key_fixed",
+"check": "peak",
+"severity": "med",
+"detail": "net price $30 outside the oncology/bio range $10,000-$500,000; 15.0M treated = 14286% of a 105K yearly pool (gastric_cldn_1l_all) x $30",
 "fields": [
-"pool_key"
-]
-},
-{
-"t": "KMDA",
-"check": "pool_missing",
-"severity": "low",
-"detail": "lead indication not in the shared pool table (data/indication-pools.json): add an entry or set pool_key_fixed",
-"fields": [
-"pool_key"
+"peak_sales",
+"treated",
+"net_price"
 ]
 },
 {
@@ -1534,15 +1589,6 @@
 "peak_sales",
 "treated",
 "net_price"
-]
-},
-{
-"t": "HALO",
-"check": "pool_missing",
-"severity": "low",
-"detail": "lead indication not in the shared pool table (data/indication-pools.json): add an entry or set pool_key_fixed",
-"fields": [
-"pool_key"
 ]
 },
 {
@@ -1742,7 +1788,7 @@
 "t": "PVLA",
 "check": "odds",
 "severity": "low",
-"detail": "no odds evidence recorded (framework base 90% vs our 90%)",
+"detail": "no odds evidence recorded (framework base 88% vs our 90%)",
 "fields": [
 "odds_ev"
 ]
@@ -1751,7 +1797,7 @@
 "t": "ARTV",
 "check": "odds",
 "severity": "low",
-"detail": "no odds evidence recorded (framework base 18% vs our 0%)",
+"detail": "no odds evidence recorded (framework base 14% vs our 0%)",
 "fields": [
 "odds_ev"
 ]
@@ -1760,7 +1806,7 @@
 "t": "CAMP",
 "check": "odds",
 "severity": "low",
-"detail": "no odds evidence recorded (framework base 9% vs our 9%)",
+"detail": "no odds evidence recorded (framework base 7% vs our 9%)",
 "fields": [
 "odds_ev"
 ]
@@ -1769,7 +1815,16 @@
 "t": "MNOV",
 "check": "odds",
 "severity": "low",
-"detail": "no odds evidence recorded (framework base 16% vs our 16%)",
+"detail": "no odds evidence recorded (framework base 12% vs our 16%)",
+"fields": [
+"odds_ev"
+]
+},
+{
+"t": "YARW",
+"check": "odds",
+"severity": "low",
+"detail": "no odds evidence recorded (framework base 23% vs our 23%)",
 "fields": [
 "odds_ev"
 ]

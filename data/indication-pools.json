@@ -3060,6 +3060,18 @@
    "class": "primary",
    "src": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hypothyroidism (prevalence ~5% of US adults; ~20-30% not at TSH goal per literature) — judged",
    "date": "2026-12-18"
+  },
+  "gastric_cldn_1l_all": {
+   "label": "1L HER2-negative CLDN18.2-positive gastric/GEJ (incl. low expressers)",
+   "aliases": "",
+   "us_prevalence": 105000,
+   "eu5_prevalence": 0,
+   "us_incidence": 105000,
+   "treated_share_default": 0.12,
+   "kind": "yearly",
+   "class": "oncology",
+   "src": "https://www.sec.gov/Archives/edgar/data/1778016/000119312526357819/nbp-ex99_1.htm (US, EU4+UK, Japan combined)",
+   "date": "2026-12-18"
   }
  },
  "tickers": {

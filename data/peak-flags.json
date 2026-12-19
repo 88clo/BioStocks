@@ -112,6 +112,18 @@
    ],
    "detail": "peak $3.4B with no recorded basis"
   },
+  "RNA": {
+   "call": "LONG",
+   "peak": 405000000.0,
+   "net_price": 300000,
+   "pool_key": "prkag2",
+   "pool": 2000,
+   "category": "orphan",
+   "rules": [
+    "pool_share"
+   ],
+   "detail": "1K treated = 68% of a 2K pool (prkag2) x $300,000"
+  },
   "LGVN": {
    "call": "AVOID",
    "peak": 105000000,
@@ -214,14 +226,13 @@
    "call": "STRONG BUY",
    "peak": 350000000.0,
    "net_price": null,
-   "pool_key": null,
-   "pool": null,
+   "pool_key": "gastric_cldn_1l_all",
+   "pool": 105000,
    "category": "orphan",
    "rules": [
-    "pool_missing",
     "no_price"
    ],
-   "detail": "lead indication not in the shared pool table (data/indication-pools.json); peak $350M with no net price"
+   "detail": "peak $350M with no net price"
   },
   "SIGA": {
    "call": "WATCH",
@@ -239,25 +250,14 @@
    "call": "SHORT",
    "peak": 450000000.0,
    "net_price": 30,
-   "pool_key": null,
-   "pool": null,
+   "pool_key": "gastric_cldn_1l_all",
+   "pool": 105000,
    "category": "vaccine",
    "rules": [
-    "pool_missing"
+    "price_range",
+    "pool_share"
    ],
-   "detail": "lead indication not in the shared pool table (data/indication-pools.json)"
-  },
-  "KMDA": {
-   "call": "WATCH",
-   "peak": 350000000.0,
-   "net_price": 100000,
-   "pool_key": null,
-   "pool": null,
-   "category": "orphan",
-   "rules": [
-    "pool_missing"
-   ],
-   "detail": "lead indication not in the shared pool table (data/indication-pools.json)"
+   "detail": "net price $30 outside the oncology/bio range $10,000-$500,000; 15.0M treated = 14286% of a 105K yearly pool (gastric_cldn_1l_all) x $30"
   },
   "UTHR": {
    "call": "WATCH",
@@ -359,14 +359,13 @@
    "call": "WATCH",
    "peak": 2600000000.0,
    "net_price": null,
-   "pool_key": null,
-   "pool": null,
+   "pool_key": "gastric_cldn_1l_all",
+   "pool": 105000,
    "category": "orphan",
    "rules": [
-    "pool_missing",
     "no_price"
    ],
-   "detail": "lead indication not in the shared pool table (data/indication-pools.json); peak $2.6B with no net price"
+   "detail": "peak $2.6B with no net price"
   },
   "NBIX": {
    "call": "WATCH",

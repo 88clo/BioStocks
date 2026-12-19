@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-18",
- "n": 162,
+ "n": 165,
  "rows": [
   {
    "t": "FBIO",
@@ -11,6 +11,16 @@
    "ratio": 26666.667,
    "label": "Menkes disease",
    "indication": "Menkes disease (copper) + diversified subsidiaries"
+  },
+  {
+   "t": "NVAX",
+   "call": "SHORT",
+   "key": "gastric_cldn_1l_all",
+   "stored": 82000000,
+   "table": 105000,
+   "ratio": 780.952,
+   "label": "1L HER2-negative CLDN18.2-positive gastric/GEJ (incl. low expressers)",
+   "indication": "Vaccine adjuvant (licensing/royalties)"
   },
   {
    "t": "SCTX",
@@ -403,6 +413,16 @@
    "indication": "Class I (non-Trikafta-eligible) cystic fibrosis"
   },
   {
+   "t": "INVA",
+   "call": "STRONG BUY",
+   "key": "gastric_cldn_1l_all",
+   "stored": 25000,
+   "table": 105000,
+   "ratio": 0.238,
+   "label": "1L HER2-negative CLDN18.2-positive gastric/GEJ (incl. low expressers)",
+   "indication": "GSK inhaler royalties + hospital anti-infective portfolio"
+  },
+  {
    "t": "NGEN",
    "call": "LONG",
    "key": "sci",
@@ -701,6 +721,16 @@
    "ratio": 0.333,
    "label": "MPS III (Sanfilippo)",
    "indication": "Sanfilippo syndrome type B (MPS IIIB)"
+  },
+  {
+   "t": "HALO",
+   "call": "WATCH",
+   "key": "gastric_cldn_1l_all",
+   "stored": 35000,
+   "table": 105000,
+   "ratio": 0.333,
+   "label": "1L HER2-negative CLDN18.2-positive gastric/GEJ (incl. low expressers)",
+   "indication": "Subcutaneous drug-delivery (royalty platform)"
   },
   {
    "t": "CING",
