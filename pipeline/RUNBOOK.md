@@ -349,3 +349,17 @@ Probability of approval for every not-yet-approved lead and judged program comes
   - VOR: Ph3 autoimmune base 61% · mAb ×1.30 · rare ×1.09 · same_molecule_ph3_elsewhere ×2 (China gMG Ph3, approved in China) = 82%.
   - AGEN: Ph3 oncology base 44% · mAb ×1.30 · single_arm_only ×0.8 · class_failure ×0.5 (CTLA-4 combos in MSS mCRC) = 29%.
 - `python3 scripts/odds_framework.py --dry T1 T2` prints chains without writing.
+
+### Odds framework refinements (Dec 18 2026, blind-audit round 5)
+- **Cell therapy uplift** (BIO's only cell row is CAR-T): applied only to CAR-T / TCR / TIL programs in oncology (drug text:
+  CAR-T, TCR, TIL, -leucel, -cabtagene). Other cell therapies (MSC, autologous regenerative, EBV-specific T cells, CAR-T in
+  autoimmunity) are neutral.
+- **Antibody vs protein**: 'Antibody & protein' uses the mAb row only when the drug text reads as an antibody (-mab and the
+  2022+ stems -bart/-tug/-mig/-bant/-ment, mAb, antibody, bispecific, nanobody, IgG, anti-TARGET); fusion proteins,
+  enzymes, -cept/-ase drugs, cytokines and peptides use the protein row.
+- **Rare-disease uplift**: only when the lead's pool-table entry (data/indication-pools.json) is class rare/ultra, chronic,
+  US prevalence < 200K and not a refractory/later-line subset. Acute yearly pools (bacteremia, transplant) never qualify.
+  Programs without a pool key fall back to their own prevalence field.
+- **Small-sample cells** (data/odds-framework.json `small_sample`): Filed-stage allergy (100% in the report on very few
+  filings), urology and respiratory are shrunk toward the all-area rate, p = (n·p_area + k·p_all)/(n + k), k = 20; the n
+  values are approximate and documented as an assumption.
