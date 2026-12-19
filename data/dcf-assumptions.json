@@ -152,7 +152,11 @@
  "commercial_costs": {
   "sga_fade_yrs": 4,
   "rd_unattributed_yrs": 3,
-  "why": "Commercial companies (approved lead). The product DCF already carries selling cost at the category % of sales (with its launch floor) and a 5% post-launch R&D tail. data/opex.json (SEC 10-K/10-Q, trailing 12 months) adds only what that misses: (a) SG&A above the product SG&A at today's sales, faded linearly to zero over 4 years as sales grow into the infrastructure (launch-stage companies spend ahead of sales); (b) R&D above the 5% tail and the valued programs' own development spend, i.e. research we do not value (discovery, platform, preclinical), charged for 3 years and faded (after that it is either cut or has produced programs we then value). Both after tax at 21% and discounted. This avoids double counting: selling cost at scale stays in the product P&L, program trials stay in the program rNPVs."
+  "why": "Commercial companies (approved lead). The product DCF already carries selling cost at the category % of sales (with its launch floor) and a 5% post-launch R&D tail. data/opex.json (SEC 10-K/10-Q, trailing 12 months) adds only what that misses: (a) SG&A above the product SG&A at today's sales, faded linearly to zero over 4 years as sales grow into the infrastructure (launch-stage companies spend ahead of sales); (b) R&D above the 5% tail and the valued programs' own development spend, i.e. research we do not value (discovery, platform, preclinical), charged for 3 years and faded (after that it is either cut or has produced programs we then value). Both after tax at 21% and discounted. This avoids double counting: selling cost at scale stays in the product P&L, program trials stay in the program rNPVs.",
+  "wind_down_yrs": {
+   "value": 1.5,
+   "why": "Dec 18 2026 (engine gaps, LENZ/CHRS): a launch too small to carry its own sales force is valued as sold or partnered (no SG&A floor), but the company is paying for its own commercial organisation until it cuts it or closes a deal. Charged: the product-level SG&A the partner route drops (today's sales x the category rate, at least the launch floor, capped at the company's real SG&A from data/opex.json) less the product's gross profit, for a full year and half of the next (cutting a sales force, severance and contract exits take 12-18 months; a partnering deal takes about as long). Applied in the stall case when the stall DCF is 'partner', and in the works case when the works DCF is 'partner' and sales do not cover it. SG&A above that and unattributed R&D stay with the corporate-cost step (dcfCorp), so nothing is counted twice; R&D is not a launch cost and is not in the wind-down."
+  }
  },
  "early_stage_note": "Dec 18 2026 diagnosis of the low Phase 1/preclinical medians in framework v3: not a cost-timing error (remaining development is already survival-weighted and the stop option caps losses), but lead-only valuation: the price of an early company pays for its whole pipeline/platform, and v3 valued only the lead. Engine v4 values the rest.",
  "net_price_range": {
@@ -185,5 +189,19 @@
  "nol_382_haircut": {
   "value": 0.5,
   "why": "When a 10-K says a Sec. 382 ownership change has occurred, pre-change NOLs can only be used up to an annual limit (equity value at the change x the long-term tax-exempt rate, ~3-4%), so for a cash-burning biotech much of the balance is used late or expires. With no disclosed limit we count half; a disclosed limit caps yearly use instead, and no haircut applies when the filing says the NOLs that will expire unused were already removed."
+ },
+ "one_time": {
+  "backlog_share": {
+   "value": 0.6,
+   "why": "Share of the prevalent (and later the incident) eligible pool that is ever treated with a one-time therapy: eligibility, age, antibodies, fitness and patient choice leave a large share untreated (Zolgensma, Casgevy and Elevidys uptake to date)."
+  },
+  "incident_frac": {
+   "value": 0.03,
+   "why": "When neither the pool table nor the inputs give a yearly flow of new patients, it is taken as 3% of the prevalent pool (a lifelong genetic disease with ~30-40 years of life after diagnosis)."
+  },
+  "why": "Dec 18 2026 (engine gaps): a one-time therapy cannot keep selling at peak: once the backlog of existing patients is treated, sales fall to the flow of new patients. dcfRun tracks patients treated (sales / net price) against backlog_share x pool and then caps sales at backlog_share x yearly new patients x net price. Applies to gene therapy / editing and non-oncology cell therapy (oneTimeOf in the template); r.one_time overrides."
+ },
+ "franchise": {
+  "why": "Dec 18 2026 (engine gaps): established businesses that were on a judged sales multiple (r.ps_mult) are valued by the same DCF with their own economics: r.franchise = {margin: cash operating margin before R&D = (operating income + D&A + R&D) / revenue, trailing 12 months from SEC XBRL; life_left: years to loss of exclusivity; erosion_yrs: how fast sales fall after it; src}. The product runs at that margin (no category COGS/SG&A, no launch floor), keeps the 5% maintenance R&D tail, and research beyond that is charged by the corporate-cost step. A multiple stays only where ps_mult_why says why the DCF inputs are not usable yet."
  }
 }

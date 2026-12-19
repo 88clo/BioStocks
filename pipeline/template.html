@@ -3075,7 +3075,24 @@ function dcfCat(r){if(!DCF_A)return null;const C=DCF_A.categories,m=String(r.mod
   else if((pv>0&&pv<2e5)||np>=1e5)k='orphan';else if(pv>2e6||(np>0&&np<15e3))k='primary';else k='specialty';
   if(r._catk&&C[r._catk]&&k!=='cellgene')k=r._catk; // a pipeline program's category from its therapy area (dcfProg)
   const bio=/Antibody|protein|Bispecific|ADC|Peptide|RNA|Cell|Gene|Vaccine/i.test(m);const c=C[k];
-  return Object.assign({k:k,bio:bio,cogs:bio?c.cogs_bio:c.cogs_sm},c);}
+  const out=Object.assign({k:k,bio:bio,cogs:bio?c.cogs_bio:c.cogs_sm},c);
+  // Dec 18 2026 (engine gaps): an established business (r.franchise, from its 10-K/10-Q) runs at its own cash operating margin
+  // before R&D, not the category's: COGS + SG&A = 1 - margin, no launch floor (the sales force exists), erosion after loss of
+  // exclusivity over r.franchise.erosion_yrs. The post-launch R&D tail (rd_tail) still applies as maintenance R&D.
+  const F=r.franchise;if(F&&typeof F.margin==='number'){out.cogs=Math.max(0,1-F.margin);out.sgna=0;out.sgna_floor=0;if(F.erosion_yrs>0)out.erosion=F.erosion_yrs;out.label=c.label+', own margin '+Math.round(F.margin*100)+'%';out.franchise=true;}
+  return out;}
+// One-time therapies (Dec 18 2026, engine gaps): gene therapy / editing and non-oncology cell therapy treat a patient once, so a
+// product can only sell through the prevalent pool (times the share ever treated) and then the yearly flow of new patients.
+// Pool and flow from data/indication-pools.json (per ticker) when reviewed, else r.prevalence and r.incidence, else the
+// prevalence x one_time.incident_frac. r.one_time true/false overrides the modality test. Parameters in dcf-assumptions one_time.
+const POOLS_D=(function(){try{return {{DATA:indication-pools}};}catch(e){return {};}})();
+function oneTimeOf(r){const A=DCF_A&&DCF_A.one_time;if(!A||!r||!r.ticker)return null;const m=String(r.modality||''),ta=String(r.ta||'')+' '+String(r.indgroup||'');
+  let ot=r.one_time;if(typeof ot!=='boolean')ot=/Gene therapy/i.test(m)||(/one-time|single[- ]dose|single infusion/i.test(String(r.peak_basis||''))&&!/\bCancer|Oncolog/i.test(ta)); /* cell therapy only when the basis says one-time: many treat an acute or incident population (MESO's aGVHD), which is a yearly flow, not a backlog */
+  if(!ot)return null;const PO=(POOLS_D&&(POOLS_D.pools||POOLS_D)[r.ticker])||{};if(PO.kind==='incidence')return null;
+  const pool=PO.pool||r.prevalence||0,price=r.net_price||0;if(!(pool>0&&price>0))return null;
+  const flow=PO.incidence||r.incidence||pool*A.incident_frac.value;
+  return {backlog:pool*A.backlog_share.value,flow:flow*A.backlog_share.value,price:price,done:r.treated_to_date||0};}
+window.oneTimeOf=oneTimeOf;
 function dcfRun(r,o){ // COMMERCIAL cash flows of one product if approved (no odds, no development spend: that is charged,
   // risk-weighted, by dcfDevRisk). o: {peak, yrs (to approval), start (sales now, approved), late (approved rival: +1 yr ramp),
   // rampYrs (override), lifeLeft (years of exclusivity left, approved), floor:false (no launch sales-force floor), nol
@@ -3085,9 +3102,12 @@ function dcfRun(r,o){ // COMMERCIAL cash flows of one product if approved (no od
   const L=Math.max(0,o.yrs||0),ramp=o.rampYrs||(c.ramp+(o.late?A.competition.later_entrant_ramp_years:0)+(o.rampAdd||0)),life=o.lifeLeft||c.life,ero=c.erosion;
   const P=partnerOf(r),terr=P.terr,keep=terr*P.split,pkx=P.pkx,peakS=peak*pkx; // product sales; the company books terr x split of them
   const start=(o.start>0&&P.product_now)?P.product_now:(o.start||0)*pkx,end=L+life+ero+1;let npv=0,nolPre=o.nol||0,nolNew=0,cum=0,minCum=0;const nolCap=o.nolCap>0?o.nolCap:Infinity,rows=[];
+  const OT=oneTimeOf(r);let treated=OT?(OT.done||0):0; // one-time therapy: patients already treated count against the backlog
   for(let t=1;t<=end;t++){const since=t-L;let sales;
     if(since<=0)sales=start;else if(since<=ramp){const x=since/ramp,k=8,lo=1/(1+Math.exp(k/2)),hi=1/(1+Math.exp(-k/2)),f=(1/(1+Math.exp(-k*(x-0.5)))-lo)/(hi-lo);sales=start+(peak-start)*f;}
     else if(since<=life)sales=peakS;else sales=peakS*Math.exp(-3*(since-life)/Math.max(1,ero));
+    // Dec 18 2026: a one-time therapy treats the prevalent backlog once; after that, sales fall to the yearly flow of new patients
+    if(OT&&OT.price>0&&sales>0){const pts=sales/OT.price,room=Math.max(0,OT.backlog-treated);if(pts>room){const flow=OT.flow*OT.price;sales=Math.max(room*OT.price,Math.min(sales,flow));}treated+=sales/OT.price;}
     let net,cogs=0,sg=0,rd=0,ebit;
     const ns=sales*keep,ri=P.royIn(sales*(1-terr)),ro=ns*P.roy_out;net=ns+ri; // booked sales, royalties received on the partner's sales, royalties paid to a licensor
     if(keep>0){cogs=ns*c.cogs;const fl=o.floor===false?0:c.sgna_floor*keep;sg=(since>0||start>0)?Math.max(ns*c.sgna,fl):(t===L?fl*0.5:0); // launch prep in the approval year
@@ -3145,13 +3165,13 @@ function dcfBest(r,o){const a=dcfRun(r,o);if(!a)return null;if(PARTNERS[r.ticker
 // and out, development cost share, milestones). Precedence: judged fields in the inputs (econ_share / royalty_rate) > partners.json
 // > dcf-assumptions partner_terms > 100% owned.
 const PARTNERS=(function(){try{return {{DATA:partners}};}catch(e){return {};}})();window.PARTNERS=PARTNERS;
-function partnerOf(r){const E=PARTNERS[r.ticker]||(DCF_A&&(DCF_A.partner_terms||{})[r.ticker])||{};const P={terr:1,split:1,roy_out:0,dev_share:1,milestones:0,pkx:1,product_now:null,src:E.src||null,why:E.why||null,known:!!PARTNERS[r.ticker]};
+function partnerOf(r){const E=r._partner||PARTNERS[r.ticker]||(DCF_A&&(DCF_A.partner_terms||{})[r.ticker])||{};const P={terr:1,split:1,roy_out:0,dev_share:1,milestones:0,pkx:1,product_now:null,src:E.src||null,why:E.why||null,known:!!(r._partner||PARTNERS[r.ticker])};
   if(typeof E.terr==='number')P.terr=E.terr;if(typeof E.split==='number')P.split=E.split;else if(typeof E.econ_share==='number')P.split=E.econ_share;
   if(typeof E.roy_out==='number')P.roy_out=E.roy_out;if(typeof E.dev_share==='number')P.dev_share=E.dev_share;if(E.milestones>0)P.milestones=E.milestones;
   if(E.product_peak>0&&r.peak_sales>0)P.pkx=E.product_peak/r.peak_sales;if(E.product_now>0)P.product_now=E.product_now;
   let rin=typeof E.roy_in==='number'?E.roy_in:(typeof E.royalty_rate==='number'?E.royalty_rate:0),tiers=Array.isArray(E.roy_tiers)?E.roy_tiers:null;
   if(typeof r.econ_share==='number')P.split=r.econ_share;if(typeof r.royalty_rate==='number'){P.terr=0;rin=r.royalty_rate;tiers=null;}
-  if(!PARTNERS[r.ticker]&&typeof E.royalty_rate==='number')P.terr=0;
+  if(!PARTNERS[r.ticker]&&!r._partner&&typeof E.royalty_rate==='number')P.terr=0;
   P.royIn=tiers?function(x){let v=0;for(let i=0;i<tiers.length;i++){const lo=tiers[i][0],hi=i+1<tiers.length?tiers[i+1][0]:Infinity;if(x>lo)v+=(Math.min(x,hi)-lo)*tiers[i][1];}return v;}:function(x){return x*rin;};
   P.partnered=P.terr<1||P.split<1||rin>0||!!tiers;return P;}
 window.partnerOf=partnerOf;
@@ -3182,9 +3202,14 @@ const OPEX_D=(function(){try{return {{DATA:opex}};}catch(e){return {};}})();
 function dcfProg(r,p,rate){const A=DCF_A,P=A&&A.pipeline;if(!P)return null;const st=p.st;const L=(typeof p.y==='number')?p.y:A.years_to_approval[st];if(!(L>0)||!(p.pk>0)||!(p.pos>0))return null;
   const peak=p.pk*(p.judged?1:P.default_peak_factor),cell=/cell|gene|CAR|AAV|lentivir/i.test(p.mod||'');
   const row={ticker:'',_catk:cell?null:(P.ta_category[p.ta]||'specialty'),modality:cell?'Cell therapy':(p.mod||''),ta:'',indgroup:'',prevalence:null,net_price:null,stage:st};
-  const o={peak:peak,yrs:L,late:false,rate:rate};const a=dcfRun(row,o),b=dcfRun(row,Object.assign({},o,{floor:false}));if(!a)return null;
-  const dv=STAGE_SEQ.indexOf(st)>=0?dcfDevRisk(row,L,rate).dev:0,alone=p.pos*Math.max(0,a.npv)-dv,part=.5*(p.pos*Math.max(0,b?b.npv:0)-dv),v=Math.max(alone,part,0);
-  return {name:p.n,stage:st,peak:peak,pos:p.pos,y:L,v:v,via:v<=0?'stop':alone>=part?'alone':'partner',dev:dv,Lc:a.npv,judged:!!p.judged,basis:p.basis||'',annual:v>0&&alone>=part?((STAGE_COST[st]||{}).annual||0):0};}
+  // Dec 18 2026 (engine gaps): a partnered program (r.programs[].partner = {terr, split, roy_in | roy_tiers, roy_out, milestones,
+  // dev_share, books_sales}) uses the same economics code as a partnered lead (partnerOf); milestones are paid on approval at the
+  // program's odds; the partner's share of development is not charged; no hypothetical 50/50 deal on top of a real one.
+  const PT=p.partner||null;if(PT)row._partner=PT;
+  const o={peak:peak,yrs:L,late:false,rate:rate};const a=dcfRun(row,o),b=PT?null:dcfRun(row,Object.assign({},o,{floor:false}));if(!a)return null;
+  const PP=PT?partnerOf(row):null,ds=PP?PP.dev_share:1,ms=PP&&PP.milestones>0?PP.milestones/Math.pow(1+rate,L):0;
+  const dv=(STAGE_SEQ.indexOf(st)>=0?dcfDevRisk(row,L,rate).dev:0)*ds,alone=p.pos*(Math.max(0,a.npv)+ms)-dv,part=PT?-Infinity:.5*(p.pos*Math.max(0,b?b.npv:0)-dv),v=Math.max(alone,part,0);
+  return {name:p.n,stage:st,peak:peak,pos:p.pos,y:L,v:v,via:v<=0?'stop':PT?'terms':alone>=part?'alone':'partner',dev:dv,Lc:a.npv,ms:ms,judged:!!p.judged,basis:p.basis||'',annual:v>0&&alone>=part&&!PT?((STAGE_COST[st]||{}).annual||0):0};}
 function dcfPipe(r,rate,leadWorks){const k=rate+'|'+Math.round(leadWorks/1e6);r._pp=r._pp||{};if(r._pp[k])return r._pp[k];const P=DCF_A&&DCF_A.pipeline;const out={v:0,rows:[],cut:0,annual:0};
   if(!P){r._pp[k]=out;return out;}
   const rows=(PIPE_D[r.ticker]||[]).map(p=>dcfProg(r,p,rate)).filter(Boolean).sort((a,b)=>b.v-a.v);
@@ -3192,9 +3217,18 @@ function dcfPipe(r,rate,leadWorks){const k=rate+'|'+Math.round(leadWorks/1e6);r.
   if(tot>cap){out.cut=tot-cap;used.forEach(x=>{x.v*=cap/tot;});tot=cap;}
   out.v=tot;out.rows=used;out.n=rows.length;out.annual=used.reduce((a,x)=>a+x.annual,0);r._pp[k]=out;return out;}
 function dcfCorp(r,run,c,rate,progAnnual){const A=DCF_A,CC=A&&A.commercial_costs,x=OPEX_D[r.ticker];if(!CC||!x||!c)return null;const tax=A.tax.value;
-  const prodSGA=Math.max(run*c.sgna,c.sgna_floor),exS=Math.max(0,(x.sga||0)-prodSGA),exR=Math.max(0,(x.rd||0)-A.rd_tail.value*run-(progAnnual||0));
+  const prodSGA=Math.max(run*c.sgna,c.sgna_floor),exS=c.franchise?0:Math.max(0,(x.sga||0)-prodSGA) /* an established business's SG&A is inside its own margin */,exR=Math.max(0,(x.rd||0)-A.rd_tail.value*run-(progAnnual||0));
   let pv=0;const F=CC.sga_fade_yrs,G=CC.rd_unattributed_yrs;for(let t=1;t<=Math.max(F,G);t++){const s=t<=F?exS*(1-(t-1)/F):0,d=t<=G?exR*(1-(t-1)/G):0;pv+=(s+d)*(1-tax)/Math.pow(1+rate,t-.5);}
   return {pv:pv,exS:exS,exR:exR,sga:x.sga,rd:x.rd,prodSGA:prodSGA,end:x.end};}
+function windDown(r,Dw,Ds,c,rate,progAnnual,run){const A=DCF_A,CC=A&&A.commercial_costs,x=OPEX_D[r.ticker];if(!CC||!CC.wind_down_yrs||!x||!c||r.franchise||!(x.sga>0))return null;
+  // Only the selling cost the partner route drops: the product SG&A the company would carry itself (today's sales x the category
+  // rate, at least the launch floor), capped at its real SG&A, less the product's gross profit. SG&A above that and unattributed
+  // R&D are already charged by dcfCorp in both cases, and R&D is not a launch cost, so neither is counted here.
+  const yrs=CC.wind_down_yrs.value,gm=1-c.cogs;
+  const pv=function(sales){let v=0;for(let t=1;t<=Math.ceil(yrs);t++){const w=Math.min(1,yrs-(t-1)),st=sales(t),own=Math.min(x.sga,Math.max(st*c.sgna,c.sgna_floor));v+=w*Math.max(0,own-st*gm)/Math.pow(1+rate,t-.5);}return v;};
+  const sS=Ds&&Ds.via==='partner'?pv(()=>run):0,sW=Dw&&Dw.via==='partner'?pv(t=>(Dw.rows[t-1]||{}).sales||run):0;if(!(sS>0||sW>0))return null;
+  return {s:sS,w:sW,replaceCorp:false,note:'SG&A '+fmtB(x.sga)+' a year to '+x.end+', '+yrs+' yrs tapering'};}
+window.windDown=windDown;
 window.dcfProg=dcfProg;window.dcfPipe=dcfPipe;window.dcfCorp=dcfCorp;
 // Sensitivity grid (Dec 18 2026): is the edge bigger than our model error? The expected return across 54 cases: peak x0.7 / x1
 // / x1.3, approval (or peak, for an approved product) on time or a year later, our odds -10 / 0 / +10 pts (launch odds for
@@ -3275,20 +3309,27 @@ function valParts(r){
   // kind 'marketed' (IONS: DAWNZERA sits in the same product line as TRYNGOLZA). They are taken out of the lead's run-rate so
   // they are not counted twice; corporate costs still use the full run-rate.
   const runO=(typeof r.rev_other_q==='number'&&r.rev_other_q>0)?Math.max(0,run-4*r.rev_other_q):run;
-  const runL=(pk>0&&runO>1.25*pk)?1.25*pk:runO;
+  const runL=(pk>0&&runO>1.25*pk&&!r.franchise)?1.25*pk:runO; /* an established business's revenue is not lumpy milestone income */
   // Approved products: a launch is still a bet. Two DCFs from today's sales: one ramping to our peak over the years left to peak
   // (r.yrs_peak, else ~4), one stalling at today's sales. The launch odds (r.pos_comm when judged, else PoS when below 100%, else
   // the median judged launch odds) weight them in scen(). Exclusivity left = the category life less years since approval.
-  let Ls=null,Lw=null;
+  let Ls=null,Lw=null,wdW=0,wdS=0;
   if(y0===0){const yp=(typeof r.yrs_peak==='number')?r.yrs_peak:4,dfp=1/Math.pow(1+state.discRate,yp);
     pc=(typeof r.pos_comm==='number')?r.pos_comm:(runO>=.7*pk?pos:Math.min(pos,commMed()));
     const lossy=typeof r.net_income==='number'&&r.net_income<0;Lf=runO*(lossy?Math.min(PM,1):PM);Lu=Math.max(Lf,PM*pk*dfp);
-    if(useDCF){const yrsOn=r.approved_on?Math.max(0,(Date.now()-Date.parse(r.approved_on))/3.156e10):0,c0=dcfCat(r),lifeLeft=c0?Math.max(5,Math.round(c0.life-yrsOn)):null;
+    if(useDCF){const yrsOn=r.approved_on?Math.max(0,(Date.now()-Date.parse(r.approved_on))/3.156e10):0,c0=dcfCat(r),lifeLeft=(r.franchise&&r.franchise.life_left>0)?r.franchise.life_left:(c0?Math.max(5,Math.round(c0.life-yrsOn)):null);
       const ow={peak:Math.max(pk,runL),yrs:0,start:runL,rampYrs:Math.max(1,yp+(r._dy||0)),lifeLeft:lifeLeft,nol:nl?nl.v:0,nolCap:nl&&nl.cap||0},os=Object.assign({},ow,{peak:Math.max(runL,1e6)});
       const Dw=dcfBest(r,ow),Ds=dcfBest(r,os);
       if(Dw&&Ds){Lf=Math.max(0,Ds.npv);Lu=Math.max(Lf,Dw.npv);if(nl){const Dw0=dcfBest(r,Object.assign({},ow,{nol:0}));nolV=Math.max(0,Lu-Math.max(0,Dw0.npv));}
         if(life){const add=life.k*Lu;Lu+=add;life=Object.assign({add:add},life);}
         pipe=dcfPipe(r,rate,pc*Lu+(1-pc)*Lf);corp=dcfCorp(r,run,c0,rate,pipe.annual);
+        // Dec 18 2026 (engine gaps: LENZ, CHRS): when a product is too small to carry its own sales force, the DCF prices it as sold
+        // or partnered (no launch floor), but the company is still paying its real SG&A and R&D today. Charge that real cost base
+        // (data/opex.json) less the product's gross profit for the wind-down period (commercial_costs.wind_down_yrs, tapering), in
+        // the stall case when the stall DCF is 'partner', and in the works case when the works DCF is 'partner' (only the years
+        // sales do not cover it). Only the product-level selling cost the partner route drops is charged; the corporate-cost step keeps
+        // SG&A above it and unattributed R&D, so nothing is counted twice.
+        const WD=windDown(r,Dw,Ds,c0,rate,pipe.annual,runL);if(WD){wdW=WD.w;wdS=WD.s;Lu-=wdW;Lf-=wdS;if(WD.replaceCorp)corp=null;N.push('− company overhead while the launch is wound down or handed to a partner: '+fmtB(wdS)+' if it stalls, '+fmtB(wdW)+' if it reaches peak ('+WD.note+')');}
         D=Dw;lpk=pk>0?Lu/pk:lpk;N.push('launch DCF at '+Math.round(Dw.rate*100)+'% ('+Dw.cat.label+'): reaches our peak '+fmtB(Lu)+', stalls at today\u2019s sales '+fmtB(Lf));}}
     Ls=Lf;Lw=Lu;lead=Lf+pc*(Lu-Lf);
     if(lossy&&run&&!useDCF)N.push('stall case: today\u2019s sales at 1x (loss-making at this scale)');
@@ -3308,7 +3349,7 @@ function valParts(r){
   // engine v4: judged programs that are not contributors/marketed are valued too, by the same rNPV as the lead
   // Dec 18 2026 (audit round 2, KRYS): judged programs count for judged-multiple names too (r.ps_mult), via the same rNPV.
   if(DCF_A)(r.programs||[]).forEach(p=>{if(VALUED[p.kind]||!(p.peak>0&&p.pos>0))return;const yy=p.y||6,st=STAGE_SEQ.indexOf(p.stage)>=0?p.stage:yy<=1?'Filed':yy<=3?'Phase 3':yy<=6?'Phase 2':yy<=8?'Phase 1':'Preclinical';
-    const q=dcfProg(r,{n:p.name,st:st,pk:p.peak,pos:p.pos,y:yy,judged:true},rate);if(!q)return;other+=q.v;progs.push({name:p.name,stage:st,peak:p.peak,pos:p.pos,v:q.v,via:q.via,judged:true});});
+    const q=dcfProg(r,{n:p.name,st:st,pk:p.peak,pos:p.pos,y:yy,judged:true,partner:p.partner||null},rate);if(!q)return;other+=q.v;progs.push({name:p.name,stage:st,peak:p.peak,pos:p.pos,v:q.v,via:q.via,judged:true});});
   if(pipe){other+=pipe.v;pipe.rows.forEach(x=>progs.push({name:x.name,stage:x.stage,peak:x.peak,pos:x.pos,v:x.v,via:x.via,dflt:true}));
     if(pipe.v>0)N.push('+ '+pipe.rows.length+' other program'+(pipe.rows.length>1?'s':'')+' at stage base-rate odds and indication-default peaks: '+fmtB(pipe.v)+(pipe.cut>0?' (capped at '+Math.round(DCF_A.pipeline.cap_vs_lead*100)+'% of the lead\u2019s risk-adjusted value)':''));}
   if(corp&&corp.pv>0)N.push('− '+fmtB(corp.pv)+' company costs beyond the product P&L (SG&A '+fmtB(corp.sga)+' and R&D '+fmtB(corp.rd)+' a year, trailing 12 months to '+corp.end+'; after tax)');
@@ -3319,7 +3360,7 @@ function valParts(r){
   if(r.val_note)N.unshift(r.val_note);
   if(devR&&y0>0)lead+=cost; /* lead is pos x Lc here; costs are carried in cost */
   return {dcf:D,lpk:lpk,lead:lead,book:book,cost:cost,npv:lead+book-cost,notes:N,pk:pk,pos:pos,df:df,y:y,y0:y0,run:run,Lu:Lu,Lf:Lf,pc:pc,pcj:typeof r.pos_comm==='number',
-    Lc:Lc,LcNF:(typeof LcNF!=='undefined'?LcNF:null),devR:devR,fin:fin,fundS:fundS,nolV:nolV,nol:nl,life:life,progs:progs,Ls:Ls,Lw:Lw,useDCF:useDCF,pipe:pipe,corp:corp,corpPV:corp?corp.pv:0};
+    wdW:wdW,wdS:wdS,Lc:Lc,LcNF:(typeof LcNF!=='undefined'?LcNF:null),devR:devR,fin:fin,fundS:fundS,nolV:nolV,nol:nl,life:life,progs:progs,Ls:Ls,Lw:Lw,useDCF:useDCF,pipe:pipe,corp:corp,corpPV:corp?corp.pv:0};
 }
 
 // ---- Scenarios (Nov 27 2026, PM review: first principles, no point scores). Each company is two outcomes for its lead:
