@@ -1,48 +1,48 @@
 {
 "asof": "2026-12-18",
-"round": 4,
+"round": 5,
 "n": 30,
 "errors": 5,
-"material": 10,
-"seed": 20261221,
+"material": 9,
+"seed": 20261222,
 "sample": [
-"ALNY",
-"ARVN",
-"SION",
-"AMRN",
-"FDMT",
-"GLSI",
-"XBIT",
-"OKUR",
-"ALEC",
-"SRZN",
-"AVLN",
-"CABA",
-"MPLT",
-"NGEN",
-"IAM",
-"MAIA",
-"SLDB",
-"CLDX",
-"OBX",
-"ARWR",
-"AXSM",
-"TECX",
-"LQDA",
-"IMUX",
-"ACIU",
-"ODTX",
-"VOR",
-"HROW",
-"DFTX",
-"CAMP"
+"NGNE",
+"CUVL",
+"ATHE",
+"NMRA",
+"DNTH",
+"NBP",
+"OCGN",
+"CLYM",
+"RNA",
+"KROS",
+"ATYR",
+"SEPN",
+"CTMX",
+"INVA",
+"PROK",
+"CGEM",
+"VKTX",
+"PCVX",
+"DYN",
+"YARW",
+"ATRA",
+"AMLX",
+"NRIX",
+"AUPH",
+"DTIL",
+"TRDA",
+"CGTX",
+"BBIO",
+"CELC",
+"VERA"
 ],
 "call_changing": [
-"SLDB",
-"OBX",
-"VOR",
-"SION",
-"HROW"
+"VERA",
+"NBP",
+"VKTX",
+"TRDA",
+"ATRA"
 ],
 "by_stratum": {
 "long_short": {
@@ -54,413 +54,414 @@
 "errors": 4
 }
 },
-"method": "Blind: 3 independent reviewers built each name from Q3 2026 filings and later releases before seeing the dashboard, then compared; all 30 verified against 2026 sources. Stratified random sample: 15 long/short + 15 other names (seed 20261221), excluding every name sampled in rounds 1-3. Run after the full long/short review.",
+"method": "Blind: 3 independent reviewers built each name from 2026 SEC filings before seeing the dashboard, then compared; all 30 verified. Stratified random sample (seed 20261222) excluding every name sampled in rounds 1-4. Run after the full universe review and the odds framework.",
 "details": {
-"MPLT": {
+"AMLX": {
 "call_changing": [],
 "material": [],
 "minor": [
-"p=0.015 for the -4.5 PANSS BID result could not be confirmed in fetched sources (Fierce/Q3 release give no p-value); keep but source it",
-"Next catalyst should list the EOP2 meeting (1H27, per Q3 release) as the nearest item"
+"cat_sched has a stale duplicate 'Avexitide NDA submission (PBH)' labelled 3Q26 / st:'late'. Company guidance was always 'by year-end 2026' and was reaffirmed 'on track' on Nov 5. Fix: label YE2026, status 'up'. https://www.sec.gov/Archives/edgar/data/1658551/000119312526448525/amlx-ex99_1.htm",
+"The 1H27 entry 'Avexitide PBH NDA + Wolfram data' mixes the NDA with Wolfram. The NDA is a YE26 event; FDA acceptance is ~Feb 2027."
 ],
 "judgement": [
-"Odds 35% vs auditor 25%: BID arm hit the primary, QD arm missed, effect ~half of Cobenfy's",
-"Peak $1.2B vs auditor ~$0.9B"
+"Peak $1.68B (160k prevalence x $120k net, ~14k patients) vs my ~$0.9B (~20k treated US+EU at ~$45k net). Amylyx has not disclosed a price, so I can't source $120k vs $45k. This is the biggest sensitivity in the name, though: at ~$0.9B, value-if-works roughly halves and the WATCH (-1%) would become a short. It is worth a documented price comparison (orphan GLP-1 antagonist, chronic SC).",
+"Odds 91% vs my 85%: within range (positive Ph3 on an FDA-agreed endpoint plus BTD)."
 ],
 "verified": true,
 "verdict": "ok"
 },
-"ALEC": {
+"DNTH": {
 "call_changing": [],
 "material": [
-"Genentech AL050 license ($100M upfront received; up to $1.17B milestones + tiered royalties) has no entry under programs. Even a small risk-adjusted value (~$50-100M) is 10-20% of the $454M cap and would narrow the -42% short. https://finviz.com/news/417692/alector-reports-third-quarter-2026-financial-results-and-provides-business-update"
+"One 83% odds figure is applied to a $5.1B peak spread across gMG, CIDP and MMN. The gMG Ph3 (EMERGE) only started Jun-2026, CIDP Part A reads YE27, and the MMN Ph3 has not started (2027). The chain's 'rct_replicated x1.7' counts the MMN Ph2 as replication for gMG even though its own note says 'different diseases'. Separate odds per indication, or a lower blended odds (~65-70%), would cut expected upside materially (I estimate LONG +23% -> roughly 0 to +5%). https://www.sec.gov/Archives/edgar/data/1690585/000169058526000039/dnth-ex99_1.htm"
 ],
-"minor": [
-"Cash $293.9M subtracts the $15M Spur option payment; the Q3 release wording doesn't say which way the payment went. Check the 10-Q (could be ~$324M)"
-],
+"minor": [],
 "judgement": [
-"Odds 8% (auditor 6%) and peak $2B for a pre-FIH shuttle anti-amyloid"
+"Peak $5.1B (17k patients x $300k) vs my ~$3B. The basis is defensible, but competition goes unmentioned: Sanofi riliprubart (C1s, CIDP/MMN Ph3) and argenx empasiprubart (MMN).",
+"Cash $1,621.8M vs my ~$1,580M ($1.2B plus $376.2M net per the 8-K); shares consistent (~61-62M incl. Dec offering)."
 ],
 "verified": true,
 "verdict": "material"
 },
-"IMUX": {
+"BBIO": {
 "call_changing": [],
 "material": [],
 "minor": [
-"Stage shows 'Phase 2' but the relevant asset is a Ph3-planned PPMS program under review; cosmetic"
+"Encaleret ADH1 program shows odds_note 'framework base rate ... no further evidence', but CALIBRATE Ph3 was positive and an NDA is under Priority Review (PDUFA 2027-05-08). Add pivotal_positive. The value impact is small (0.89 -> ~0.95). https://www.sec.gov/Archives/edgar/data/1743881/000174388126000033/bbio-20260930xex991.htm"
 ],
 "judgement": [
-"4% progressive-MS odds; AVOID call pending strategic review is reasonable. FD share count ~42.5M (via pre-funded warrants) is consistent with the cap"
+"Attruby peak $6.4B x 55% launch odds (~$3.5B effective) vs my ~$3B US + Bayer royalties. Effective values are close.",
+"Debt $4.30B matches my build: converts ~$2.51B face + deferred royalty obligation $884M + Series A preferred ($942M carrying vs dashboard $934M)."
 ],
 "verified": true,
 "verdict": "ok"
 },
-"CABA": {
+"OCGN": {
 "call_changing": [],
 "material": [],
 "minor": [
-"call_reason ('83% drug-free responses ... below cash') omits the Dec 14 2026 Grade 5 ICANS death, program-wide pause and withdrawn guidance, which val_note does reflect. https://finviz.com/news/433054/cabaletta-bio-announces-voluntary-pause-across-the-reset-clinical-trial-program",
-"cat_sched still lists the old 2H27 topline / 1Q28 BLA dates as live although guidance was withdrawn"
+"call_reason and THESIS th_view contain an unrendered template placeholder: 'against a {cap} cap.'",
+"Shareholder dilution capacity: the Dec 14 8-K cancelled a +250M authorized-share vote and plans a +199M vote in Q1 2027. Worth noting alongside the going-concern flag. https://www.sec.gov/Archives/edgar/data/1372299/000162828026079322/ocgn-20261214.htm"
 ],
 "judgement": [
-"Odds 12% after the death vs auditor ~20%; the pause and an unknown root cause justify a deep cut"
+"OCU400 odds 36% vs my 25%, and peak $1.0B vs my ~$0.7B. The framework already applies single-arm, novel-modality and financing-risk haircuts. Cash $84.3M, $130M 2034 convertibles and 339.3M shares all match."
 ],
 "verified": true,
 "verdict": "ok"
 },
-"IAM": {
+"VERA": {
+"call_changing": [
+"The commercial haircut is counted twice. The peak was already trimmed from $1.7B to $1.25B (~12.5k patients x $100k) for the 'weekly SC vs oral/monthly rivals' penalty, and then pos_comm 0.55 is applied citing the same reason ('weekly SC vs oral and monthly rivals'). Effective peak ~$0.69B is ~6% of the dashboard's own ~$11.8B IgAN market. Meanwhile the drug has the strongest outcome data in the class (ORIGIN 3 final: eGFR slope -0.6 vs -5.6 mL/min/yr, 76% reduction in progression, NEJM), ~700 patient start forms within ~4 months of the Jul-7 approval, and ~160k diagnosed US IgAN patients. Corrected: apply the convenience penalty once, either peak ~$1.7-2.5B with pos_comm 0.55 or $1.25B with pos_comm ~0.8. I estimate expected upside moves from -12% to roughly +15-25%, so WATCH -> LONG. https://www.sec.gov/Archives/edgar/data/1831828/000119312526449780/vera-ex99_1.htm"
+],
+"material": [],
+"minor": [
+"eff_short still describes the ORIGIN 3 interim (proteinuria) only. It should cite the final eGFR/composite results (HR ~0.24) and the sBLA submitted Nov 3 2026."
+],
+"judgement": [
+"Cash $459M pro forma, debt $150M and shares 72.3M all match."
+],
+"verified": true,
+"verdict": "call_changing"
+},
+"NBP": {
+"call_changing": [
+"Patient pool understated. Prevalence is 15,000 (peak 4,500 pts x $150k = $675M), but NovaBridge's 6-K puts the targeted population at ~105,000 1L HER2-negative, CLDN18.2-positive GEA patients across the US, EU4+UK and Japan (out of ~180k 1L GEA). ESMO 2026 shows activity at CLDN18.2 1-74% expression (ORR 75%), so the drug is not limited to the zolbetuximab-eligible >=75% subset. Even 10-15% share at ~$110-150k/yr gives ~$1.2-1.8B gross (NBP keeps 50% via the ABL split already in partners.json). Raising the peak to >=$1.2B moves upside well above the current +78% (call stays LONG, magnitude >20 pts). https://www.sec.gov/Archives/edgar/data/1778016/000119312526357819/nbp-ex99_1.htm ; https://www.sec.gov/Archives/edgar/data/1778016/000119312526430974/nbp-ex99_1.htm"
+],
+"material": [],
+"minor": [
+"Cash $190.8M vs reported $215.9M at Jun 30 2026, which includes an equity investment at fair value. If $190.8M is a deliberate post-burn estimate, document it in cash_note."
+],
+"judgement": [
+"Odds 18% vs my 22%: single-arm data, and the 4-1BB class carries toxicity history.",
+"ADS handling verified: 10 ADS = 23 ordinary shares, 266.8M ordinary = ~116M ADS, consistent with mc $98.6M at $0.85."
+],
+"verified": true,
+"verdict": "call_changing"
+},
+"NRIX": {
 "call_changing": [],
 "material": [
-"Platform/partner economics missing: AbbVie ($47M upfront Sept 2026), Bayer, Takeda (milestones received), plus IAM217 (KIF18A, IND cleared) and IAM-C1 (CDK2/4) have no programs entries. The short call (-25%) rests on IAM1363 alone. https://biospace.com/press-releases/iambic-provides-business-updates-and-third-quarter-2026-financial-results"
+"The odds chain (Ph2/3 oncology base 22% x mechanism 1.8 x single-arm 0.8 = 29%) omits the regulator/pivotal factor. DAYBreak CLL-201 is described by the company as a pivotal single-arm Ph2 designed to support Accelerated Approval in post-cBTKi/BCL2i CLL, the same path pirtobrutinib took. Adding regulator_agreed (~x1.2-1.3) gives ~35-37%. https://www.sec.gov/Archives/edgar/data/1549595/000154959526000048/nrix-20261013xexx991.htm"
 ],
 "minor": [
-"TA 'Cancer GYN' is wrong for a HER2 basket (breast/NSCLC/gastric)"
+"Sanofi terminated STAT6 as a collaboration target (8-K Dec 2026): NX-3911 and other STAT6 programs revert to Nurix. This is upside optionality not reflected. https://www.sec.gov/Archives/edgar/data/1549595/000154959526000058/nrix-20261202.htm"
 ],
 "judgement": [
-"Odds 7% vs auditor 15% for a Ph1 TKI (36% systemic / 41% intracranial ORR) with a registrational start planned for 2027",
-"Peak $1.2B vs auditor ~$1.0B"
+"My odds are ~55% vs 29% (heme validated target, 142-patient Ph1 with 18-mo PFS 54%, Roche diligence and a $700M upfront). The gap beyond the missing factor is judgement.",
+"Peak $2.2B vs my ~$3B; Roche terms (50/50 US, 40% cost share, ex-US royalties) are modelled correctly."
 ],
 "verified": true,
 "verdict": "material"
 },
-"LQDA": {
-"call_changing": [],
-"material": [
-"rev_q $170.4M is Q2 2026; Q3 2026 YUTREPIA net sales were $222.7M (total revenue $225.3M). https://www.sec.gov/Archives/edgar/data/0001819576/000110465926124770/tm2629427d1_ex99-1.htm"
+"CLYM": {
+"call_changing": [
+"CLYM116 contributes $0. live2 shows pipe=$0 and pn=0 even though data.json has a judged CLYM116 program (peak $700M, framework odds 45%, Ph2 dosing, Ph3 start guided 2027). At ~45% odds and ~$0.7-1.0B peak, a rough rNPV is ~$150-250M, i.e. 15-25% of the ~$1.0B market cap. That would move the SHORT (-25%, price-implied odds 0.93) toward WATCH. Either the engine dropped the program or it picked 'stop'; verify. The company now leads with CLYM116 and arguably it is the main asset. https://www.sec.gov/Archives/edgar/data/1768446/000119312526448556/clym-ex99_1.htm"
 ],
+"material": [],
 "minor": [
-"Indication field still says 'PAH; PH-ILD' (PH-ILD was dropped in the settlement)",
-"cat_sched still has a 2027 'PH-ILD expansion' row"
+"Budoprutug licence restated Dec 14 2026 (CRT milestones cut from GBP106.8M to GBP53.6M, plus royalty-reduction provisions): small positive. https://www.sec.gov/Archives/edgar/data/1768446/000119312526500304/clym-20261214.htm"
 ],
 "judgement": [
-"PAH-only peak $1.0B vs auditor ~$0.7B",
-"Settlement payables are treated as debt while cash is pre-payment ($396.1M), which is internally consistent"
+"CLYM116 peak $700M ('~2% share') vs my ~$1B, and budoprutug odds 33% vs my ~30%.",
+"Shares 81.3M fully diluted (58.7M + 22.5M pre-funded warrants) and cash $227.6M both match."
+],
+"verified": true,
+"verdict": "call_changing"
+},
+"CTMX": {
+"call_changing": [],
+"material": [],
+"minor": [
+"Stale cat_sched entry 'CX-2051 dose optimization 2H26, no update': the company moved this update to Jan 2027 (Q3 release). Drop the duplicate. https://www.sec.gov/Archives/edgar/data/1501989/000119312526449787/ctmx-ex99_1.htm",
+"Royalty/milestone obligations to ImmunoGen (AbbVie), which co-discovered Varseta-M, are not modelled. Terms are not verified."
+],
+"judgement": [
+"Peak $3B includes ~$0.8B of 2L expansion that has no data yet (the 2L chemo combo is only starting); my number is ~$1.5-2.2B for 3L+ only. Cutting to $2.2B would reduce upside a lot (+49% -> roughly +10%). It is the key sensitivity, but $3B vs $2.2B is <40% apart.",
+"Odds 15% (override above the framework's 6%, documented) vs my 20%."
+],
+"verified": true,
+"verdict": "ok"
+},
+"PROK": {
+"call_changing": [],
+"material": [
+"The odds chain applies 'cell therapy x1.33' to an autologous regenerative kidney cell product. That uplift comes from approved cell therapies (CAR-T in heme oncology), and there is no approved precedent in nephrology or regenerative cell therapy. Without it the chain gives ~30% vs 40% (mine 25%). Upside sensitivity is large: about -30 pts, which would move LONG +30% toward WATCH. https://www.sec.gov/Archives/edgar/data/1850270/000119312526458470/prok-ex99_1.htm"
+],
+"minor": [],
+"judgement": [
+"Peak $1.2B matches mine. Cash $245.5M (incl. Dec raise) and shares ~391M (Class A+B plus 88.96M new) match the Q3 release and the Dec 8-K."
 ],
 "verified": true,
 "verdict": "material"
 },
-"XBIT": {
+"SEPN": {
+"call_changing": [],
+"material": [
+"Programs SEP-631 ($800M, 6%) and SEP-204 ($1.0B, 9%) are listed but live model shows pipe=0/pn=0, and the Novo collaboration (future milestones/royalties beyond the $195M upfront; $13M research milestones achieved, Novo started IND-enabling tox on a Septerna DC) carries no value. Risk-adjusted add is plausibly ~$100-250M on a $2.48B cap, i.e. ~5-10 pts of upside; SHORT call unchanged. https://www.sec.gov/Archives/edgar/data/1984086/000119312526453547/"
+],
+"minor": [
+"Shares implied 46.9M vs 47,549,223 on 10-Q cover (Nov 4 2026); ~1.3%."
+],
+"judgement": [
+"PoS 15% vs mine ~10% (predecessor SEP-786 failed on bilirubin); peak $1.5B vs mine ~$1.8B — both defensible."
+],
+"verified": true,
+"verdict": "material"
+},
+"INVA": {
 "call_changing": [],
 "material": [],
 "minor": [
-"val_note '11% odds, no efficacy data yet' contradicts pos 0.05 and ignores TASKIN; the mCRC program (pos 10%) is the asset with randomized data and the stated registrational focus, so it is arguably the lead rather than axSpA. https://www.onclive.com/view/vilamakitug-meets-os-threshold-in-phase-1-2-refractory-mcrc-trial"
+"Debt shown as carrying value $258.8M; principal is $261M (2.125% 2028 converts, conversion ~$26.22, out of the money at $18). https://www.sec.gov/Archives/edgar/data/1080014/000119312526447366/",
+"Shares implied 72.2M vs 71,081,477 at Oct 31 2026 (buybacks). ",
+"Catalyst 'XACDURO ex-US licensing H2 2026' is generic; more relevant dated items are FY26 results/2027 IST guidance and Nuzolvence launch."
 ],
 "judgement": [
-"LONG rests on cash ($105M) > cap (~$66M); pipeline odds are low either way"
+"IST peak $350M vs mine $400-500M; strategic investments ($535.5M incl. Armata $323.7M at a volatile mark) treatment could not be fully traced in the live fields (book $689M) — not flagged as error."
 ],
 "verified": true,
 "verdict": "ok"
 },
-"ACIU": {
+"KROS": {
 "call_changing": [],
 "material": [],
 "minor": [
-"call_reason says runway 'into Q4 2027'; the Q3 2026 release says into Q1 2028. https://finviz.com/news/415211/ac-immune-third-quarter-2026-financial-and-corporate-update",
-"Could note that posdinemab (J&J) was discontinued after the AuTonomy Ph2b failure (2026), so those partner economics are ~0"
+"Shares implied 19.83M vs 19,624,374 at Oct 30 2026; new $5M buyback (Nov 16 2026). https://www.sec.gov/Archives/edgar/data/1664710/000166471026000072/"
 ],
 "judgement": [
-"8% odds for ACI-7104"
+"Elritercept Ph3 odds 86% looks high to me (I'd use ~60-65%: Ph2 was single-arm; Ph3 RENEW still running) but luspatercept precedent supports the 'mechanism validated' factor; call (LONG, cash > cap) unaffected.",
+"Rinvatercept DMD peak $420M vs mine ~$0.9B; odds 11% vs mine 12%."
 ],
 "verified": true,
 "verdict": "ok"
 },
-"AMRN": {
+"VKTX": {
+"call_changing": [
+"Peak sales $1.2B (300K pts x $4K) is off by >40% with a clear basis: tirzepatide alone sold $16.1B in Q3 2026 (Mounjaro $10.7B + Zepbound $5.35B; ~$64B annualized) even after a 15% realized-price decline, so the incretin market is already ~$90-100B/yr. A once-weekly SC + oral GLP-1/GIP with monthly maintenance data (VK2735 maintenance study: 82-97% weight-loss retention) at even 2-4% share is $2-4B; I'd use ~$3-4B. That moves value-if-works from ~$0.7B to ~$2-2.5B and expected upside from -78% to roughly -40%/-50% (>20 pts). Source: https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/ and https://www.sec.gov/Archives/edgar/data/1607678/000119312526397219/"
+],
+"material": [],
+"minor": [
+"Debt $258.8M correct (2.00% 2032 converts, conversion $50.75). Shares 127,522,189 (Oct 15 2026) matches implied 127.5M."
+],
+"judgement": [
+"PoS 87% vs mine 70% — framework chain (Ph3 + replicated RCTs + validated mechanism) is defensible."
+],
+"verified": true,
+"verdict": "call_changing"
+},
+"TRDA": {
+"call_changing": [
+"Missing partner economics: Vertex VX-670 (DM1) — Entrada licensed VX-670 worldwide to Vertex (Feb 2023) and is eligible for up to ~$485M development/regulatory/commercial milestones plus tiered royalties; GALILEO Ph1/2 MAD fully dosed with interim guided 2H 2026. No program/partner entry exists (pn=1, only ENTR-601-45). Even at ~15-20% odds this is plausibly ~$75-150M risk-adjusted against a $192M cap (≈ cash), i.e. >20 pts of upside. Agreement: https://www.sec.gov/Archives/edgar/data/1689375/000168937526000064/trda-20260930.htm (Note 12). Milestone/royalty sizes from the 2022 deal announcement (not re-fetched this pass)."
+],
+"material": [
+"Q3 2026 10-Q carries a going-concern 'substantial doubt' disclosure (runway only into Q4 2027) — stronger than the 0.85 'financing risk' factor wording suggests; dilution risk should be explicit in the thesis. https://www.sec.gov/Archives/edgar/data/1689375/000168937526000064/trda-20260930.htm"
+],
+"minor": [
+"odds_ev 'small_effect' cites the Oct 14 2026 8-K for '+2.36% dystrophin (ENTR-601-44 Cohort 1, 6 mg/kg)', but that 8-K is the ELEVATE-45 release (+0.10% dystrophin at 5 mg/kg); the 2.36% figure is from the earlier ELEVATE-44 Cohort 1 release — fix the source link.",
+"Shares: 39,150,334 common + PFWs (Q3 weighted 42.37M) — implied 42.5M OK."
+],
+"judgement": [
+"Exon 44 peak $480M vs mine ~$400M; odds 6% vs mine 8%."
+],
+"verified": true,
+"verdict": "call_changing"
+},
+"PCVX": {
+"call_changing": [],
+"material": [],
+"minor": [
+"Shares implied 160.2M vs 158.3M common (Nov 2 2026) + remaining pre-funded warrants — consistent.",
+"Cash $3.364B vs company 'approximately $3.4B pro forma' — fine. Converts $575M 1.50% 2032, conversion $89.60 — matches."
+],
+"judgement": [
+"Adult PoS 85% vs mine ~80% (serotypes 3/12F missed the 0.667 NI bound vs PCV21 in individual comparisons; FDA focus flagged by company); infant 38% vs mine ~45%."
+],
+"verified": true,
+"verdict": "ok"
+},
+"CUVL": {
+"call_changing": [],
+"material": [
+"Profitable approved base business valued with pos_comm 0.5 on a $90M peak: SCENESSE has been marketed in the US/EU for years and FY26 (Jun) delivered US$64.3M revenue, $27.9M operating income and $23.2M net income with no debt. A 50% 'commercial odds' haircut on an established product understates value (Lf $117M ≈ 5x earnings); a cash-flow multiple would put the business at ~$200M+. Raises upside but the call is already LONG. https://www.sec.gov/Archives/edgar/data/1290877/000149315226049364/",
+"Pending 1-for-10 share exchange into BVI HoldCo (vote Apr 2 2027, implementation Apr 20 2027) plus A$0.50/sh special dividend (~US$16M cash out): share count and price will reset 10x in April 2027 — needs a guard so shares/price don't mismatch. https://www.sec.gov/Archives/edgar/data/1290877/000149315226055542/"
+],
+"minor": [
+"Primary 'catalyst' string is stale ('CUV105 topline Dec 2026; CUV107 pivotal start Nov 2026'); CUV105 already missed (Dec 16 2026) — next is the mid-Jan 2027 vitiligo decision. cat_sched has a duplicated 'Board decision' row (one marked done Dec 16). https://www.sec.gov/Archives/edgar/data/1290877/000149315226056944/",
+"live 'via' = 'partner' for a wholly owned product looks like a mislabel."
+],
+"judgement": [
+"Ticker CUVL correctly mapped to Clinuvel (Nasdaq ADS 1:1), not Cullinan (CGEM)."
+],
+"verified": true,
+"verdict": "material"
+},
+"YARW": {
+"call_changing": [],
+"material": [
+"PoS 25% uses 'regulator_agreed' x1.1 for Fast Track designation — Fast Track is not agreement on a registrational design; and the base is Ph2 although the Ph2a has no readout yet and there is no Western efficacy data. I'd use ~10-15%. Correcting moves expected upside down (~-10% to roughly -40/-50%) but call stays WATCH/avoid — borderline; https://www.sec.gov/Archives/edgar/data/1566044/000156604426000017/"
+],
+"minor": [
+"peak_basis text still says 'PoS 0.15 (Ph1)' while pos is 0.249 — internal inconsistency.",
+"Shares implied 35.2M = 11.5M common + 23.7M PFW (Sep 30); 15.23M common by Nov 3 after PFW exercises — FD unchanged."
+],
+"judgement": [
+"Peak $1.5B matches mine."
+],
+"verified": true,
+"verdict": "material"
+},
+"DYN": {
+"call_changing": [],
+"material": [],
+"minor": [
+"Debt $214.2M (carrying incl. fees) vs $200M principal Hercules term loans drawn ($100M+$50M+$50M; facility up to $400M, matures Jul 2030). Shares 187,386,963 (Oct 30 2026) vs implied 186.7M. https://www.sec.gov/Archives/edgar/data/1818794/000181879426000013/"
+],
+"judgement": [
+"Lead AA odds 93% vs mine ~75% (FDA accelerated-approval posture risk) — framework chain sourced; DM1 z-basivarsen peak $1.5B/27% vs mine ~$3B/40-50% (first disease-modifying DM1 therapy; Novartis paid ~$12B for Avidity in 2025) — would add ~$0.4-0.6B of pipeline value (~+15 pts), below the call_changing bar."
+],
+"verified": true,
+"verdict": "ok"
+},
+"NGNE": {
+"call_changing": [],
+"material": [],
+"minor": [
+"Shares implied 27.47M vs 28.15M FD (20,693,618 common + 7,459,225 PFW at Sep 30 2026), ~2.5%. https://www.sec.gov/Archives/edgar/data/1404644/000140464426000069/"
+],
+"judgement": [
+"Peak $1.5B vs mine ~$0.8B (bolus size of prevalent Rett pool); PoS 44% vs mine 45%."
+],
+"verified": true,
+"verdict": "ok"
+},
+"CELC": {
 "call_changing": [],
 "material": [],
 "minor": [],
 "judgement": [
-"1x sales for a declining, roughly break-even genericized business; cash $323.4M, no debt, ~21M ADS all match"
+"WT lead peak $1.5B (US+EU5 66k x25% x0.8y x$120k) vs my ~$1.1B; mutant program $1.1B @94% — total ~$2.6B in line with mgmt $2.5-3B; not an error",
+"Debt $754M = book value of all converts; the $575M 0.25% 2032 notes convert at $124.53 (out of the money at $62.59), so treating them as debt is right; legacy converts' conversion price not checked"
 ],
 "verified": true,
-"verdict": "ok"
+"verdict": "ok",
+"notes": "Cash $642.7M, FD ~55.3M shares (incl. pre-funded), approval 14-Jul-26, launch 30-Sep-26, Pfizer ~13% royalty all match https://www.sec.gov/Archives/edgar/data/1603454/000119312526449757/"
 },
-"ARVN": {
+"ATHE": {
+"call_changing": [],
+"material": [],
+"minor": [],
+"judgement": [
+"Odds 20% vs my 25%; peak $960M vs my ~$0.9B — both within range"
+],
+"verified": true,
+"verdict": "ok",
+"notes": "Cash A$41.3M (~US$27M), ~230M ordinary after the 1:50 consolidation, ADS=12 ordinary (20-F https://www.sec.gov/Archives/edgar/data/1131343/000143774926029135/athe20260630_20f.htm), market cap $28.9M all match"
+},
+"NMRA": {
 "call_changing": [],
 "material": [
-"ARV-393 (zaloblideg) at 12% understates the Dec 14 ASH data (nTFHL-AI ORR 53%, CR 33%, n=15; Fast Track Dec 3) relative to the 'lead' ARV-102 at 7%, whose US IND remains on hold. Auditor ~20%; the call (LONG, cash-backed) does not change. https://finviz.com/news/433191/arvinas-announces-initial-data-from-phase-1-trial-of-arv-393-zaloblideg-showing-53-orr-and-33-cr-rate-in-patients-with-nodal-t-follicular-helper-cell-lymphoma-of-angioimmunoblastic-type-ntfhl-ai",
-"Vepdegestrant economics: terms ARE disclosed. Rigel pays mid-teens to mid-20s% tiered royalties + up to $320M milestones, shared by Arvinas and Pfizer (split undisclosed). Milestones are not modeled. https://www.pharmexec.com/view/rigel-enters-85-million-agreement-exclusive-global-rights-veppanu"
-],
-"minor": [
-"drug field says vepdegestrant is 'being re-out-licensed'; the Rigel deal closed in May 2026",
-"Catalyst field still lists ASH (done) as next; next is mid-2027 mono + glofitamab combo data",
-"Thesis leads with ARV-102 and doesn't mention the US IND hold"
-],
-"judgement": [
-"ARV-102 PD peak $1.8B at 7%"
-],
-"verified": true,
-"verdict": "material"
-},
-"DFTX": {
-"call_changing": [],
-"material": [],
-"minor": [
-"Implied share count 134.4M (mc/price) vs 136.9M outstanding at 9/30/26 (https://investor.wedbush.com/wedbush/article/bizwire-2026-11-9-definium-therapeutics-reports-third-quarter-2026-financial-results-and-recent-highlights); also 2022 warrants (liability $21.3M) outstanding."
-],
-"judgement": [
-"pos 0.70 vs my 0.80 (two positive GAD Ph3s d=0.64-0.81 + positive MDD Ph3); peak $3.0B vs my $2-3B. Defensible."
-],
-"verified": true,
-"verdict": "ok"
-},
-"AVLN": {
-"call_changing": [],
-"material": [],
-"minor": [
-"debt 17.1M vs $15.0M drawn on Banc of California facility per IPO prospectus (https://www.sec.gov/Archives/edgar/data/1540171/000119312526197686/424b4.htm); may include accrued/lease — immaterial."
-],
-"judgement": [
-"pos 0.245 vs my 0.15 (only open-label Ph1b ATLAS; MIST Ph2b 2H27). Peak $1.05B matches my $0.8-1.2B. PARI nebulizer royalty + undisclosed settlement royalty not modeled (small)."
-],
-"verified": true,
-"verdict": "ok"
-},
-"ARWR": {
-"call_changing": [],
-"material": [
-"cat_sched still shows 'sHTG sNDA submission 4Q26 — guided, no update' and call_reason says 'sNDA planned by YE2026'; FY2026 release (Nov 12) states the sNDA HAS BEEN SUBMITTED with STAR 6-month review, launch prep for Q2 2027 (https://biospace.com/press-releases/arrowhead-pharmaceuticals-reports-2026-fiscal-year-end-results). Mark done; does not change call."
-],
-"minor": [
-"Cash $1.40B = $1,193M at 9/30 + $210M PRV sale (Dec 14, HSR pending) — PRV sale not independently verified by me; Q4 burn not deducted."
-],
-"judgement": [
-"Peak $3.5B vs my $1.5-2.5B for sHTG vs Ionis olezarsen; pos 0.85 vs my 0.90; pos_comm 0.55. Debt $1,278M matches (credit 195.4 + converts 683.5 + royalty liability 400.4)."
-],
-"verified": true,
-"verdict": "material"
-},
-"MAIA": {
-"call_changing": [],
-"material": [],
-"minor": [
-"Shares 60.8M is the Aug 10 2026 cover count (https://ir.maiabiotech.com/sec-filings/all-sec-filings/content/0001493152-26-036764/0001493152-26-036764.pdf); 13.1M warrants (WAEP $1.92) outstanding; H.C. Wainwright litigation ($2.3M + 1.5M warrants, hearing Feb 11 2027) not noted."
-],
-"judgement": [
-"pos 0.10 vs my 0.07 (single-arm DCR, ORR undisclosed, Ph3 only 65/300 enrolled with $21M cash). Model output -91% upside yet call is WATCH — check call-label logic for micro-caps (not an input error)."
-],
-"verified": true,
-"verdict": "ok"
-},
-"SRZN": {
-"call_changing": [],
-"material": [
-"Missing Boehringer Ingelheim SZN-413 partner economics (milestones/royalties) and the Oct 2026 ICC arbitration in which BI seeks a 50% cut to royalty/milestone obligations and repayment of a $5.0M milestone (https://www.panabee.com/news/surrozen-earnings-q3-2026). Small vs $646M cap; short call unchanged.",
-"Dilution overhang: Oct financing added 5.7M common + 2.5M pre-funded + 4.1M Series E warrants + 1.2M ATM shares; Q3 balance sheet carried $157.1M warrant liability (https://biospace.com/press-releases/surrozen-reports-third-quarter-2026-financial-results-and-provides-business-update). Confirm market cap uses fully diluted count incl. PFWs/warrants."
-],
-"minor": [
-"drug field says '(pre-IND)' while stage is Phase 1b (first DUET patient dosed, Nov 2026)."
-],
-"judgement": [
-"pos 0.08 and $1.0B peak match my view."
-],
-"verified": true,
-"verdict": "material"
-},
-"ALNY": {
-"call_changing": [],
-"material": [],
-"minor": [
-"call_reason should note the ~26% drop on Oct 29 was driven by UnitedHealth MA first-line restriction on Amvuttra (eff. Oct 1) and proposed CMS 2027 payment cut, with TTR guide to low end of $4.2-4.5B (https://stocktwits.com/news-articles/markets/equity/alny-stock-hits-fresh-52-week-low-on-medicare-access-worries-and-pipeline-delays/cZUQHVwR9R7)."
-],
-"judgement": [
-"Peak $12B (40K pts x $300K) vs my $7-9B — aggressive given access headwinds, tafamidis generics, Attruby; but defensible with nucresiran franchise. Cash $3,587M, debt $2,747.5M (converts $1,012.6M + royalty/dev funding $1,734.8M) and 133.9M shares all match Q3 8-K (https://www.sec.gov/Archives/edgar/data/0001178670/000117867026000074/alny2026q3earningsrelease.htm)."
-],
-"verified": true,
-"verdict": "ok"
-},
-"CLDX": {
-"call_changing": [],
-"material": [
-"Stale after news: barzolvolimab Phase 2 in atopic dermatitis FAILED primary/key secondaries and AD development was discontinued (Nov 19 2026, https://biospace.com/press-releases/celldex-reports-results-from-phase-2-study-of-barzolvolimab-in-atopic-dermatitis) — not reflected anywhere; cat_sched still lists 'Prurigo nodularis data 2027' though PN was discontinued Jul 2026 (https://www.biospace.com/press-releases/celldex-reports-third-quarter-financial-results-and-provides-corporate-update). Remove both; pipeline value ~$10M so call unchanged."
-],
-"minor": [
-"peak_basis text says '~40,000 x $150K = $6.0B' but peak_sales field is $1.8B — rewrite text to match.",
-"Cash $886M = $650M (9/30) + Dec raise net; ignores ~$65M/qtr Q4 burn (~$820M at YE)."
-],
-"judgement": [
-"pos 0.85 vs my 0.80 (CR 42-46% vs 9-13% pbo in both Ph3s; KIT-related safety risk). Peak $1.8B vs my $1.3-1.8B incl. ColdU/SD."
-],
-"verified": true,
-"verdict": "material"
-},
-"OKUR": {
-"call_changing": [],
-"material": [
-"call_reason text ('...1.2x cash cover does not make this a buy') contradicts the model call LONG (+28%); reconcile the narrative with the call."
-],
-"minor": [
-"peak_basis still describes OKI-219 although lead is OKI-345; PIKture-01 OKI-219 data 'by end of 2026' (https://www.biospace.com/press-releases/onkure-therapeutics-reports-first-quarter-2026-financial-results) not in cat_sched."
-],
-"judgement": [
-"LONG rests on mc $124M < cash $163M; burn ~$18M/qtr and preclinical assets — cash-floor long is defensible but thin. pos 0.06 and $0.6B peak reasonable."
-],
-"verified": true,
-"verdict": "material"
-},
-"AXSM": {
-"call_changing": [],
-"material": [],
-"minor": [
-"val_note says the peak 'needs new labels (Alzheimer's agitation)' but AD agitation was approved Apr 2026 and is launched (https://247wallst.com/cards/axsome-therapeutics-q3-2026-earnings-axsm-01m6e2kjw1axkt3bc5yqd7g9c4).",
-"drug field lists 'Sunosi, Sunosi' twice.",
-"call_reason cites 'Auvelity peak guidance $8B' — not found in Q3 8-K; source or drop."
-],
-"judgement": [
-"Peak $4B vs my $2.5-3.5B total; pos_comm 0.45. Cash $313.9M, debt $188.1M, shares 52.6M, Q3 rev $259.7M all match Q3 8-K (https://www.sec.gov/Archives/edgar/data/0001579428/000119312526442628/axsm-ex99_1.htm). Solriamfetol new-indication readouts (BED 1Q27, ADHD/SWD 2H27) not separately valued."
-],
-"verified": true,
-"verdict": "ok"
-},
-"FDMT": {
-"call_changing": [],
-"material": [],
-"minor": [
-"debt $19.7M: Q3 release shows no borrowings (likely lease liabilities) (https://biospace.com/press-releases/4dmt-reports-third-quarter-2026-financial-results-operational-highlights-and-expected-upcoming-milestones).",
-"4SIGHT DME Ph3 (514 randomized vs aflibercept) and 4D-710 YE2026 update not in cat_sched."
-],
-"judgement": [
-"pos 0.548 vs my 0.40 and peak $2.0B vs my $1.0-1.5B — both above mine but no concrete contrary evidence; STRONG BUY is sensitive to these. Otsuka APAC ($85M upfront, up to ~$336M milestones + royalties; https://www.fiercebiotech.com/biotech/4dmt-eyes-385m-deal-otsuka-cash-aimed-retinal-gene-therapys-phase-3-plans) presumably in $170M pipeline."
-],
-"verified": true,
-"verdict": "ok"
-},
-"SLDB": {
-"call_changing": [
-"Peak $2.52B (15k prevalence x $2.1M) looks too high by ~40-70% for a one-time DMD gene therapy: Elevidys, first-mover at $3.2M with a broad label, peaked at ~$375M/quarter (~$1.5B run-rate) in Q1 2025 before safety restrictions. SGT-003's Ph3 targets ambulant boys aged 7 to <12. Corrected peak ~$1.5-1.8B. At odds 0.35, expected upside moves from +3% to roughly -25 to -35%. BORDERLINE: this is a peak-sales judgement with a clear comparator basis. Source for SGT-003 status: https://biospace.com/press-releases/solid-biosciences-reports-third-quarter-2026-financial-results-and-provides-business-updates"
-],
-"material": [],
-"minor": [
-"The 2H26 'IMPACT Ph3 enrollment + longer-term data' entry is not a guided Q4 2026 event. The Q3 release guides only to the Type C meeting (late Q4), SGT-212 data (Q1 2027) and SGT-501 first dosing (YE26)."
-],
-"judgement": [
-"Odds 0.35 match mine. Shares: the $1.05B market cap implies ~161M shares, consistent with 111.6M common plus pre-funded warrants (Q3 weighted 151M). OK."
-],
-"verified": true,
-"verdict": "call_changing"
-},
-"ODTX": {
-"call_changing": [],
-"material": [
-"DCF category 'orphan' is wrong for ulcerative colitis (900k prevalence, a primary-care/GI mass market). If the category drives launch curve, margin or price assumptions, value-if-works ($4.7B on a $3B peak) is likely overstated. Should be a non-orphan or specialty category."
-],
-"minor": [
-"The 2H26 cat_sched entries ('randomized Ph2b', 'vedolizumab-combo start') are trial starts, not data. Data is 2H 2027 per the Q3 release: https://biospace.com/press-releases/odyssey-therapeutics-reports-third-quarter-2026-financial-results-and-provides-corporate-update"
-],
-"judgement": [
-"Peak $3B vs my $2B and odds 0.15 vs my 0.13: both defensible for an open-label Ph2a. Shares not verifiable from the release (the $815M market cap implies ~48M)."
-],
-"verified": true,
-"verdict": "material"
-},
-"OBX": {
-"call_changing": [
-"Cash $214.9M is stale. Q3 2026 (Sep 30) cash, equivalents and marketable securities were $324.4M after the $350M PIPE with the Aug 2026 Galera reverse merger, with runway into 2H 2028. Cash is understated by ~$110M (34%), which is ~11% of the $1.0B market cap and lifts expected upside by roughly 10-20 points. The source is an AI-written aggregator, so confirm against the 10-Q: https://www.panabee.com/news/obsidian-therapeutics-earnings-q3-2026"
-],
-"material": [],
-"minor": [
-"call_reason starts with a stray ', upgrade:'.",
-"The 4Q26 SITC update entry is still 'guided, no update'. It should be checked or closed."
-],
-"judgement": [
-"Peak $0.9B vs my $0.8B and odds 0.38 vs my 0.35: fine. Shares (implied 61.8M) match."
-],
-"verified": true,
-"verdict": "call_changing"
-},
-"CAMP": {
-"call_changing": [],
-"material": [],
-"minor": [
-"Two duplicate 4Q26 catalyst entries for the same first-patient-dosed event."
-],
-"judgement": [
-"Peak $612M vs my ~$800M and odds 0.10 vs my 0.08: defensible. Cash $124.5M matches. The implied ~91M shares are consistent with 79M weighted basic plus the Aug 2026 second PIPE closing. https://www.sec.gov/Archives/edgar/data/0001736730/000162828026071050/camp4reportsthirdquarter20.htm"
-],
-"verified": true,
-"verdict": "ok"
-},
-"VOR": {
-"call_changing": [
-"Odds 0.373 (own odds roughly 0.35-0.40) look too low for a replication Ph3. The same molecule in the same indication already succeeded in a placebo-controlled Ph3 in China and is APPROVED there for gMG, plus SLE, RA, IgAN and SjD. Vor's global UPSTREAM MG Ph3 is fully enrolled, with topline in 1H 2027. Replication-of-positive-Ph3 base rates support ~0.55-0.65. At 0.6 x $4.09B value-if-works, expected upside moves from -5% to about +20%. Source: https://biospace.com/press-releases/vor-bio-reports-third-quarter-2026-financial-results-and-provides-corporate-update"
-],
-"material": [],
-"minor": [
-"call_reason is an internal maintenance note ('Baseline row is stale: VCAR33ALLO...'), not an investment thesis. It should be rewritten around telitacicept."
-],
-"judgement": [
-"Peak $3B vs my $2.5B: defensible, since SjD and oMG add optionality and gMG is crowded with FcRn and complement drugs. The 12% royalty to RemeGen is not independently verified. Shares: ~93M implied matches 61.4M common + 31.2M penny warrants (10-Q https://www.sec.gov/Archives/edgar/data/0001817229/000119312526439905/vor-20260930.htm). Cash $481.6M matches."
-],
-"verified": true,
-"verdict": "call_changing"
-},
-"NGEN": {
-"call_changing": [],
-"material": [],
-"minor": [
-"'Type B FDA meeting request' is dated 4Q26, but the Q3 release gives no date."
-],
-"judgement": [
-"Odds 0.30 vs my 0.22 (BTD supports the higher end). Peak $1.0B vs my $1.2B. Cash US$56.5M and implied ~107.5M shares match. https://biospace.com/press-releases/nervgen-reports-third-quarter-2026-financial-results-and-provides-business-updates"
-],
-"verified": true,
-"verdict": "ok"
-},
-"GLSI": {
-"call_changing": [],
-"material": [],
-"minor": [
-"The interim is event-driven and undated, but the cat_sched window is 2H26 and has effectively lapsed. It should be marked undated or 2027.",
-"TA 'Cancer GYN' for breast cancer is a labeling choice."
-],
-"judgement": [
-"Odds 0.25 vs my 0.12: a defensible difference, and both support SHORT. Cash $5.9M, 14.68M shares and the going-concern flag all match the Q3 10-Q: https://www.sec.gov/Archives/edgar/data/0001799788/000149315226052438/form10-q.htm"
-],
-"verified": true,
-"verdict": "ok"
-},
-"SION": {
-"call_changing": [
-"Peak $224M is built on a $40K net price, which is wrong for a CFTR modulator. Trikafta and Alyftrek list at ~$300K+/yr US, with net ~$250K US and ~$150-200K EU. A modulator that works would price at parity. Even ~5.6K patients at ~$200K blended gives ~$1.1B, and a credible switch-share case gives $1-3B. Value-if-works ($201M, below cash) is understated by ~5x or more. The call stays LONG, but expected upside rises well over 20 points (at 0.08 odds x ~$1.5B extra value, roughly +90 points on a $131M market cap). Basis: CF modulator pricing. Status source: https://biospace.com/press-releases/sionna-therapeutics-reports-third-quarter-2026-financial-results"
-],
-"material": [
-"The drug/moa field calls SION-2222 an 'NBD2' stabilizer. SION-2222 is galicaftor (ex-AbbVie ABBV-2222), a TMD1/type-I corrector. Sionna frames the combo as an NBD1 stabilizer plus a complementary corrector."
+"peak_basis is out of date: it says 'Navacaprant MDD FAILED (KOASTAL-1) ... + a de-risked KOASTAL-2/3 shot: ~$2B', but KOASTAL-2/-3 also missed and navacaprant was discontinued on 15-Jun-2026 (https://www.sec.gov/Archives/edgar/data/1885522/000119312526270328/). The basis should value NMRA-511 alone. Remove any navacaprant value from the $1.5B lead peak and rewrite the text."
 ],
 "minor": [],
 "judgement": [
-"Odds 0.08 vs my 0.07: fine. Cash $249.8M, ~45M shares and the SION-719 failure plus 46% layoff are all captured."
+"Lead is still NMRA-511 although it was paused on 10-Dec-26 and the company now prioritizes NMRA-215 (SAD data 1Q27). Making NMRA-215 the lead would be defensible. Either way the value is small.",
+"A LONG call driven by cash about equal to market cap is fragile: runway only reaches 2Q27, so the cash will be spent."
 ],
 "verified": true,
-"verdict": "call_changing"
+"verdict": "material",
+"notes": "My Phase A had the K2 debt still outstanding. The dashboard is right: the loan was repaid on 4-Dec-26 ($58.3M), leaving cash of ~$57.4M (8-K https://www.sec.gov/Archives/edgar/data/1885522/000119312526492673/d156605d8k.htm)."
 },
-"HROW": {
-"call_changing": [
-"Base business missing: the model values only VEVYE (peak $300M), so value is $511M against a $1.4B market cap, giving -81%. Harrow's FY2026 revenue guidance is $350-365M, reaffirmed, with Q3 revenue of $99.3M: VEVYE $39.7M, IHEEZO $25.3M, TRIESENCE $10.7M, other branded ~$7.8M, plus non-branded. The whole portfolio needs to be valued (e.g., FY27E revenue ~$430-450M at 3-4x, or a portfolio DCF), net of debt. Expected upside would move from -81% to roughly -20% to +10%. Source: https://www.sec.gov/Archives/edgar/data/0001360214/000162828026072195/hrow-20261109xpressrelease.htm"
-],
+"RNA": {
+"call_changing": [],
 "material": [
-"Stale catalyst: IHEEZO QUELL Ph4 is listed as upcoming 4Q26 topline and Jan 2027 full data, but the Nov 9 release reports it MISSED its primary non-inferiority endpoint.",
-"The adj. EBITDA guidance cut (>$40M from $80-100M) should be reflected in the leverage and thesis text. Debt $292.7M net and cash $75.3M are correct."
+"Peak $147M uses prevalence 1,000 and ~490 treated, but the company cites 'at least 1,000–2,000 people with PRKAG2 syndrome in the US' alone (https://www.sec.gov/Archives/edgar/data/2093101/000119312526458459/). Including the EU gives ~2.5-4k patients. At ~50% treated and $300k net, peak is ~$400-500M (~3x). That adds only ~+13 pts of upside at 10% odds, and the call (LONG on cash) is unchanged."
 ],
 "minor": [
-"VEVYE peak $300M against a current ~$159M run-rate (Q3 $39.7M) may be conservative. Judgement-adjacent."
+"Market cap uses 21.57M shares and leaves out 1.13M pre-funded warrants from the Oct-2026 PIPE (~5%) (https://www.sec.gov/Archives/edgar/data/2093101/000119312526417402/)."
+],
+"judgement": [
+"Odds 9.6% vs my 12%."
+],
+"verified": true,
+"verdict": "material"
+},
+"ATYR": {
+"call_changing": [],
+"material": [
+"Modality is tagged 'Small molecule', but efzofitimod is a biologic: an Fc-fusion protein that the company itself calls a 'novel biologic immunomodulator' in its Q3-26 release (https://www.sec.gov/Archives/edgar/data/1339970/000133997026000076/). This is the same kind of glaring mis-tag the user flagged for Agenus.",
+"Peak $210M (2.1k patients = 1% of the 200k prevalence) looks too low for the FDA-aligned target population (symptomatic restrictive pulmonary sarcoidosis, Ph3 n~372). ~20k US addressable x 20-25% x $100k is ~$0.4-0.5B US, plus EU. The call is already LONG, so it is unchanged."
+],
+"minor": [
+"Debt $10.9M is entirely operating and finance lease liabilities ($1.0M+$0.4M+$9.5M+$0.02M), not financial debt (https://www.sec.gov/Archives/edgar/data/1339970/000133997026000076/).",
+"The pos used (0.10) does not match the documented framework pos_fw (0.303). 10% is closer to my view; the framework's 30% (base 61% for a Ph3 that has not started) would overstate it. The two fields should be reconciled."
 ],
 "judgement": [],
 "verified": true,
-"verdict": "call_changing"
+"verdict": "material"
 },
-"TECX": {
+"AUPH": {
 "call_changing": [],
-"material": [
-"Pipeline shows $0. TX2100 (HHT; Fast Track Sep 2026, Ph1a clean, Ph1b TERRA YE26, Ph2 TIDAL early 2027) and TX45 PH-ILD (ALPINE) are not visibly valued. If they are absent from 'programs', add TX2100 as a separate program. Source: https://finviz.com/news/417570/tectonic-therapeutic-announces-third-quarter-2026-financial-results-and-recent-business-highlights"
-],
-"minor": [
-"Duplicate APEX catalysts (Jan '27 and 1Q27)."
-],
+"material": [],
+"minor": [],
 "judgement": [
-"Odds 0.15 vs my ~0.30 (to approval): defensible either way. The levosimendan failure and sotatercept CADENCE competition cut against TX45, while the Ph1b hemodynamics support it. APEX reads by end of Jan 2027, so update right after. Peak $1.5B vs my $2.5B: judgement."
+"pos 0.82 / pos_comm 0.8 on an approved, profitable drug acts as sales-trajectory risk toward a $500M peak. The value (~11x earnings, generics barred until Dec-2036) supports WATCH.",
+"Debt $55.2M is finance leases (manufacturing capacity), as documented."
 ],
 "verified": true,
-"verdict": "material"
+"verdict": "ok",
+"notes": "Q3 sales $79.4M, FY guide $310-315M, cash $486.9M, 134.0M shares, Teva settlement Dec-2036 all match https://www.sec.gov/Archives/edgar/data/1600620/000160062026000074/exhibit991_q32026earningsr.htm"
+},
+"CGTX": {
+"call_changing": [],
+"material": [],
+"minor": [
+"Prevalence uses 1M; the company cites ~1.4M Americans with DLB (https://www.sec.gov/Archives/edgar/data/1455365/000110465926122952/). It does not matter given the treated-patient basis."
+],
+"judgement": [
+"Odds 15.5% vs my 12%. Crediting SHIMMER (primary endpoint safety, n=130, exploratory) as 'rct_ph2_positive' x1.3 is generous but defensible."
+],
+"verified": true,
+"verdict": "ok"
+},
+"CGEM": {
+"call_changing": [],
+"material": [],
+"minor": [],
+"judgement": [
+"Zipalertinib peak $350M US vs my $400-600M. The 50/50 US profit split, $130M milestones and 93% odds are all captured correctly.",
+"CLN-978 lead peak $1.5B and odds 21% are judgement for Ph1 open-label data."
+],
+"verified": true,
+"verdict": "ok",
+"notes": "PDUFA 27-Feb-2027, $30M/$100M milestones, 50/50 US profit share, cash $313.8M all match https://www.sec.gov/Archives/edgar/data/1789972/000119312526454408/"
+},
+"ATRA": {
+"call_changing": [
+"Share count is too low by ~50%. The market cap uses 10.19M shares (mc $88.1M at $8.65), but Q3-26 weighted-average BASIC shares were 15.33M while 10.19M were outstanding on 6-Nov-26. The ~5.1M gap is pre-funded/penny warrants, including the 400k HCRx $0.0001 warrant issued Feb-2026. FD ~15.3M shares means mc is ~$132M. On its own this moves expected upside from about -55% to about -70%. Sources: https://www.sec.gov/Archives/edgar/data/1604464/000110465926125171/ and https://www.sec.gov/Archives/edgar/data/1604464/000119312526062534/"
+],
+"material": [
+"Debt $40.7M is mostly the HCRx 'liability related to the sale of future revenues' ($39.6M LT). That liability is paid from the EBVALLO ex-US royalties/milestones that the dashboard already says 'go to HCRx'. Subtracting it as debt AND excluding those royalties likely double-counts. The cash obligation that is clearly Atara's is the $9.0M one-time payment, now due 1-Jan-2028 (https://www.sec.gov/Archives/edgar/data/1604464/000119312526062534/). Correcting it would add ~$31M of value, roughly offsetting the share fix. Recourse terms are not fully verified.",
+"Odds of 86% look high. The chain applies 'prior failure same drug' x0.4 once for TWO CRLs (Jan-2025 third-party GMP; Jan-2026 adequacy of ALLELE). It also gives cell therapy a x1.33 uplift on a product whose first CRL was a manufacturing CRL. My view is ~55-65%. The call stays bearish either way."
+],
+"minor": [],
+"judgement": [
+"Peak $54M (180 pts x $300k) vs my $100-150M. This is ultra-rare and the drug is sold by the partner."
+],
+"verified": true,
+"verdict": "call_changing"
+},
+"DTIL": {
+"call_changing": [],
+"material": [],
+"minor": [
+"The thesis th_view starts with 'Short:' but the model call is WATCH. The labels are inconsistent."
+],
+"judgement": [
+"Peak $720M vs my ~$3B (my figure is hand-wavy). Odds 16% vs my 8% for a Ph1 with surrogate-only (pgRNA/cccDNA) evidence and no HBsAg loss. Both are within reasonable judgement."
+],
+"verified": true,
+"verdict": "ok",
+"notes": "Cash $225.4M (incl. $117M net from the Nov offering), loan $22.4M and FD ~44.1M shares all match https://www.sec.gov/Archives/edgar/data/1357874/000162828026071867/"
 }
 },
 "history": [
@@ -603,6 +604,56 @@
 "DERM"
 ],
 "note": "Not counted in the score: the reviewers ran out of web-search capacity, so 20 of 30 names were checked only for internal contradictions. Among the 10 names checked against current filings, 2 had call-changing errors (RTSN, DERM; fixed). Re-run when search capacity is back."
+},
+{
+"asof": "2026-12-18",
+"n": 30,
+"errors": 5,
+"material": 10,
+"seed": 20261221,
+"sample": [
+"ALNY",
+"ARVN",
+"SION",
+"AMRN",
+"FDMT",
+"GLSI",
+"XBIT",
+"OKUR",
+"ALEC",
+"SRZN",
+"AVLN",
+"CABA",
+"MPLT",
+"NGEN",
+"IAM",
+"MAIA",
+"SLDB",
+"CLDX",
+"OBX",
+"ARWR",
+"AXSM",
+"TECX",
+"LQDA",
+"IMUX",
+"ACIU",
+"ODTX",
+"VOR",
+"HROW",
+"DFTX",
+"CAMP"
+],
+"call_changing": [
+"SLDB",
+"OBX",
+"VOR",
+"SION",
+"HROW"
+],
+"round": 4
 }
-]
+],
+"reviewer_errors": {
+"CLYM": "Reviewer read the default-pipeline figure ($0) in the audit tool; the judged CLYM116 program is valued at $187M in the model (checked in the page). Not counted. The audit tool now prints judged program values."
+}
 }
