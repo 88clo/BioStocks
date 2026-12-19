@@ -13,7 +13,7 @@ import json, pathlib, datetime as dt, collections
 root = pathlib.Path(__file__).resolve().parents[1]
 PRIOR = 20
 pm_ = json.load(open(root / 'data/postmortems.json'))
-ev = [e for e in pm_.get('events', []) if e.get('outcome') in ('good', 'bad')]
+ev = [e for e in pm_.get('events', []) if e.get('outcome') in ('good', 'bad') and not e.get('dup')]
 rows = []
 for e in ev:
     x = e.get('expected') or e
@@ -22,7 +22,8 @@ for e in ev:
     pmk = x.get('pm')
     if pmk is None and up and dn and up > 0 and dn < 0: pmk = -dn / (up - dn)
     y = 1.0 if e['outcome'] == 'good' else 0.0
-    rows.append({'t': e.get('t'), 'ty': x.get('ty') or e.get('ty') or 'other', 'stage': e.get('stage') or '', 'pe': pe, 'pm': pmk, 'y': y})
+    rows.append({'t': e.get('t'), 'ty': x.get('ty') or e.get('ty') or 'other', 'stage': e.get('stage') or '', 'pe': pe, 'pm': pmk, 'fw': x.get('fw'), 'y': y,
+                 'src': e.get('src') or 'weekly', 'osrc': e.get('outcome_src') or 'price'})
 def brier(L, k): 
     v = [(r[k] - r['y']) ** 2 for r in L if r.get(k) is not None]
     return (sum(v) / len(v), len(v)) if v else (None, 0)
@@ -42,9 +43,31 @@ for ty, L in sorted(by.items(), key=lambda kv: -len(kv[1])):
     if len(L) >= 5 and abs(mp - hit) >= 0.15:
         lessons.append('%s: we gave %d%% on average and %d%% came good (%d events): we were %s; shade new %s odds %s.' % (
             ty, round(mp * 100), round(hit * 100), len(L), 'over-confident' if mp > hit else 'under-confident', ty, 'down' if mp > hit else 'up'))
+# Dec 18 2026: Brier by forecaster - ours (pe), the price's (pm) and the odds framework's (fw, event-level, frozen before the
+# event once r.pos_fw exists) - each on every event it has, and on the events all of them have (the fair head-to-head).
+def bs(L, k):
+    v = [(r[k] - r['y']) ** 2 for r in L if r.get(k) is not None]
+    return {'brier': round(sum(v) / len(v), 4) if v else None, 'n': len(v)}
+both = [r for r in rows if r.get('pm') is not None]; allx = [r for r in both if r.get('fw') is not None]
+by_source = {'ours': bs(rows, 'pe'), 'market': bs(rows, 'pm'), 'framework': bs(rows, 'fw'),
+             'head_to_head_ours_market': {'n': len(both), 'ours': bs(both, 'pe')['brier'], 'market': bs(both, 'pm')['brier']},
+             'head_to_head_all_three': {'n': len(allx), 'ours': bs(allx, 'pe')['brier'], 'market': bs(allx, 'pm')['brier'], 'framework': bs(allx, 'fw')['brier']},
+             'by_event_source': {k: sum(1 for r in rows if r['src'] == k) for k in ('weekly', 'precat', 'backfill')},
+             'by_outcome_source': {k: sum(1 for r in rows if r['osrc'] == k) for k in ('manual', 'text', 'price')}}
 out = {'w': round(w, 3), 'n': n, 'brier_ours': bo and round(bo, 4), 'brier_market': bm and round(bm, 4), 'w_raw': w_hat and round(w_hat, 3),
-       'prior_events': PRIOR, 'by_type': types, 'lessons': lessons, 'built': dt.date.today().isoformat(),
+       'prior_events': PRIOR, 'by_source': by_source, 'by_type': types, 'lessons': lessons, 'built': dt.date.today().isoformat(),
        'basis': ('%d resolved events: our Brier %.3f vs the market\'s %.3f.' % (n, bo, bm)) if n and bo is not None and bm is not None else
                 'No resolved events with a clear outcome yet: our PoS and the market\'s implied PoS are weighted equally until the record builds.'}
 json.dump(out, open(root / 'data/calibration.json', 'w'), indent=1)
 print('calibration: w=%.2f from %d resolved events' % (w, n))
+# how many gradeable events the schedule holds by the end of Q1 2027 (binary, about the lead, one per name per 10 days)
+import sys; sys.path.insert(0, str(root / 'scripts')); from catalyst_rules import binary, about_lead
+today = dt.date.today().isoformat(); up = {}
+for r in json.load(open(root / 'data/data.json')):
+    for x in r.get('cat_sched') or []:
+        d = str(x.get('d') or '')[:10]
+        if 'done' in str(x.get('st') or '') or not d or not (today <= d <= '2027-03-31') or not binary(x) or not about_lead(r, x.get('e')): continue
+        if any(abs((dt.date.fromisoformat(d) - dt.date.fromisoformat(o)).days) <= 10 for o in up.get(r['ticker'], [])): continue
+        up.setdefault(r['ticker'], []).append(d)
+k = sum(len(v) for v in up.values())
+print('scheduled binary lead events to Mar 31 2027: %d across %d names -> about %d gradeable events by then if most resolve clearly (now %d)' % (k, len(up), n + int(k * 0.7), n))

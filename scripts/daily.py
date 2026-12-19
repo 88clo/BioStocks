@@ -101,6 +101,13 @@ T1S = sorted(((t, x) for t, xs in ST.items() for x in xs if str(x.get("what", ""
 if T1S:
     L += [f"**Inputs to update ({len({t for t, _ in T1S})} names; tier-1 news newer than our last sign-off):**",
           *[f"- {t} {((D.get(t) or {}).get('call') or '').lower()} · {x['date']} · {x['what'][7:]}: {x['headline'][:120]}" + (f" [filing]({x['url']})" if x.get("url") else "") for t, x in T1S[:20]], ""]
+IDR = J("data/input-drafts.json", {}) or {}
+if IDR.get("n"):
+    L += [f"**Input drafts:** {IDR['n']} draft update(s) for {len({d['t'] for d in IDR.get('drafts', [])})} name(s) in data/input-drafts.json: verify each against its filing, then apply as a dated patch.", ""]
+PCF = J("data/expect/precat.json", {}) or {}
+if PCF.get("events"):
+    soon = [v for v in PCF["events"].values() if v.get("lead") and v.get("d", "") <= (dt.date.today() + dt.timedelta(days=14)).isoformat()]
+    L += [f"**Odds frozen before catalysts:** {len(PCF['events'])} events ({len(soon)} lead events due within 2 weeks).", ""]
 L += [f"**Routine filings skipped:** {c3} · **Inputs to review:** {len(ST)} · **Consistency:** {CS.get('issues', '?')} issues ({CS.get('high', 0)} high)", ""]
 ch = [(t, D_before.get(t), r.get("call")) for t, r in D.items() if D_before.get(t) and r.get("call") and D_before.get(t) != r.get("call")]
 L += ["**Call changes today:** " + ("; ".join(f"{t} {a.lower()}→{b.lower()}" for t, a, b in ch) if ch else "none"), ""]

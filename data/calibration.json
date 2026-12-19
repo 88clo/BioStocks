@@ -1,18 +1,61 @@
 {
- "w": 0.472,
- "n": 9,
- "brier_ours": 0.3114,
- "brier_market": 0.2172,
- "w_raw": 0.411,
+ "w": 0.5,
+ "n": 13,
+ "brier_ours": 0.2231,
+ "brier_market": 0.2231,
+ "w_raw": 0.5,
  "prior_events": 20,
+ "by_source": {
+  "ours": {
+   "brier": 0.2231,
+   "n": 13
+  },
+  "market": {
+   "brier": 0.2231,
+   "n": 10
+  },
+  "framework": {
+   "brier": null,
+   "n": 0
+  },
+  "head_to_head_ours_market": {
+   "n": 10,
+   "ours": 0.1917,
+   "market": 0.2231
+  },
+  "head_to_head_all_three": {
+   "n": 0,
+   "ours": null,
+   "market": null,
+   "framework": null
+  },
+  "by_event_source": {
+   "weekly": 12,
+   "precat": 0,
+   "backfill": 1
+  },
+  "by_outcome_source": {
+   "manual": 0,
+   "text": 5,
+   "price": 8
+  }
+ },
  "by_type": [
+  {
+   "type": "Ph2 readout",
+   "n": 4,
+   "our_avg_p": 0.507,
+   "came_good": 0.75,
+   "brier_ours": 0.2159,
+   "brier_market": 0.2845
+  },
   {
    "type": "Ph3 readout",
    "n": 4,
    "our_avg_p": 0.607,
-   "came_good": 0.25,
-   "brier_ours": 0.337,
-   "brier_market": 0.1424
+   "came_good": 0.5,
+   "brier_ours": 0.1609,
+   "brier_market": 0.0996
   },
   {
    "type": "Ph1 readout",
@@ -23,23 +66,23 @@
    "brier_market": null
   },
   {
-   "type": "Ph2 readout",
+   "type": "Filing / acceptance",
    "n": 2,
-   "our_avg_p": 0.514,
-   "came_good": 0.5,
-   "brier_ours": 0.1718,
-   "brier_market": 0.253
+   "our_avg_p": 0.55,
+   "came_good": 1.0,
+   "brier_ours": 0.205,
+   "brier_market": 0.3472
   },
   {
-   "type": "Filing / acceptance",
+   "type": "readout",
    "n": 1,
-   "our_avg_p": 0.5,
+   "our_avg_p": 0.65,
    "came_good": 1.0,
-   "brier_ours": 0.25,
-   "brier_market": 0.4444
+   "brier_ours": 0.1225,
+   "brier_market": null
   }
  ],
  "lessons": [],
- "built": "2026-12-15",
- "basis": "9 resolved events: our Brier 0.311 vs the market's 0.217."
+ "built": "2026-12-18",
+ "basis": "13 resolved events: our Brier 0.223 vs the market's 0.223."
 }

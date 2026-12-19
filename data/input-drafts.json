@@ -1,0 +1,7 @@
+{
+ "built": "2026-12-18",
+ "n": 0,
+ "applied": false,
+ "how": "Never applied automatically. The daily run verifies each draft against its source, applies verified ones as a dated patch and sets inputs_reviewed.",
+ "drafts": []
+}

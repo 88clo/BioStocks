@@ -61,7 +61,7 @@ def headline(f, lead=False):
     if old is not None: title = old
     title = re.sub(r"^(?:(?:EX-?99\.?\d*|EXHIBIT\s?99\.?\d*|\d{1,2}|[\w.-]+\.(?:htm|html|txt)|Document|PRESS RELEASE)\s+)+", "", title, flags=re.I)
     json.dump({"title": title, "lead": body, "date": f["date"], "url": base, "v2": 2, "v3": 1}, open(cf, "w")); return (title, body) if lead else title
-snaps = sorted(glob.glob(str(root / "data/expect/*.json")))
+snaps = sorted(f for f in glob.glob(str(root / "data/expect/*.json")) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", pathlib.Path(f).stem))  # weekly snapshots only (precat.json is read below)
 seen, out = {}, []
 for fn in snaps:
     S = json.load(open(fn))
@@ -108,13 +108,104 @@ for (t, _), (asof, r) in seen.items():
                 "pe": e.get("pe"), "pm": e.get("pm"), "up": e.get("up"), "dn": e.get("dn"), "ev": e.get("ev"), "sc": r.get("sc"), "big_day": bd.isoformat(), "big": round(br, 4), "move": round(tot, 4), "from": win[0][0].isoformat(), "to": win[-1][0].isoformat(),
                 "xbi": round(xr, 4), "headline": hl[:200], "outcome": outcome, "right": right, "exp_abs": round(exp_abs, 4) if exp_abs is not None else None,
                 "news": bool(hl) or abs(br) >= 0.10, "early": early})
+# ---- every resolved binary event (Dec 18 2026) -----------------------------------------------------------------------------
+# Beyond each name's next event in the weekly snapshots, grade every dated binary catalyst we froze odds for: the pre-catalyst
+# freeze (data/expect/precat.json, scripts/snapshot_expect.py) and, for events that resolved since Oct 1 2026 before the freeze
+# existed, the latest stored snapshot before the event (data/expect/<date>.json rows; data/snapshots/<date>.json per-name odds).
+# Only events about the LEAD are graded against lead odds. The outcome comes from what happened, not the price: a manual
+# cat_sched 'outcome' ('good'/'bad') wins; else the recorded result text ('out') is classified (met / approved / positive vs
+# missed / CRL / failed / discontinued; both or neither = unclear and not graded). A text outcome also replaces the price-move
+# outcome of a weekly-snapshot event when the two describe the same catalyst.
+import sys; sys.path.insert(0, str(root / "scripts")); from catalyst_rules import BIN, NOT, DECIDE, BAD, GOOD, DRUG, text_outcome, lead_tokens, about_lead, binary
+DD = {r["ticker"]: r for r in json.load(open(root / "data/data.json"))}
+def done_entries(t):
+    return [x for x in (DD.get(t, {}).get("cat_sched") or []) if re.search("done", str(x.get("st") or ""), re.I)]
+def match_entry(t, etext):
+    a = str(etext or "")[:40].lower()
+    for x in done_entries(t):
+        b = str(x.get("e") or "")[:40].lower()
+        if a and b and (a == b or a[:25] == b[:25]): return x
+    return None
+WK = {}
+for fn in snaps:
+    S = json.load(open(fn)); WK[S["asof"]] = {r["t"]: r for r in S["rows"]}
+SN = {}
+for fn in sorted(glob.glob(str(root / "data/snapshots/*.json"))):
+    try: S = json.load(open(fn)); SN[S.get("asof") or pathlib.Path(fn).stem] = S.get("per") or {}
+    except Exception: pass
+graded = {}
+# 1. weekly-snapshot events: a text outcome for the same catalyst replaces the price-move outcome
+for o in out:
+    x = match_entry(o["t"], o["event"])
+    if not x: continue
+    oc, src = text_outcome(x)
+    o["ck"] = o["t"] + "|" + str(x.get("e") or "")[:60]
+    if oc: o["outcome_price"] = o["outcome"]; o["outcome"] = oc; o["outcome_src"] = src
+    graded[o["ck"]] = o
+# 2. pre-catalyst freezes
+PF = root / "data/expect/precat.json"
+for k, v in ((json.load(open(PF)).get("events") or {}).items() if PF.exists() else []):
+    if not (v.get("lead") or v.get("pe") is not None): continue
+    x = match_entry(v["t"], v["e"])
+    if not x: continue
+    oc, src = text_outcome(x)
+    ck = v["t"] + "|" + str(x.get("e") or "")[:60]
+    pe = v.get("pe") if v.get("pe") is not None else v.get("pos"); pm = v.get("pm") if v.get("pm") is not None else v.get("mkt")
+    fw = v.get("fw")
+    if fw is not None and v.get("pe") is not None and v.get("pos"): fw = max(0.01, min(0.99, v["pe"] * fw / v["pos"]))   # event-level framework odds
+    if ck in graded:
+        g = graded[ck]; g.setdefault("fw", fw); g["src"] = g.get("src") or "weekly"; continue
+    if not oc: continue
+    graded[ck] = {"t": v["t"], "asof": v.get("frozen"), "event": v["e"], "d": str(x.get("dd") or v["d"])[:10], "call": v.get("call"), "stage": v.get("stage"),
+                  "pe": pe, "pm": pm, "fw": fw, "pos": v.get("pos"), "mkt": v.get("mkt"), "outcome": oc, "outcome_src": src, "src": "precat", "ck": ck,
+                  "headline": str(x.get("out") or "")[:200], "ty": v.get("ty") or ("PDUFA" if re.search("PDUFA|approval|decision|CHMP", v["e"], re.I) else "readout")}
+# 3. backfill: events resolved since Oct 1 2026 before the freeze existed, from the latest stored odds before the event
+for t, r in DD.items():
+    tok = lead_tokens(r)
+    for x in done_entries(t):
+        dd = str(x.get("dd") or "")[:10]
+        if not dd or dd < "2026-10-01" or not binary(x): continue
+        ck = t + "|" + str(x.get("e") or "")[:60]
+        if ck in graded: continue
+        ex = str(x.get("e") or "").lower()
+        if not about_lead(r, x.get("e")): continue                         # not about the lead: lead odds do not apply
+        if re.search(r";| \+ ", str(x.get("e") or "")): continue            # a compound row (two events in one): no single outcome to grade
+        oc, src = text_outcome(x)
+        if not oc: continue
+        wk = max((a for a in WK if a < dd and t in WK[a]), default=None); sn = max((a for a in SN if a < dd and t in SN[a]), default=None)
+        if not wk and not sn: continue                                      # no odds stored before the event
+        row = WK.get(wk, {}).get(t) if wk else None; ev = (row or {}).get("ev") or {}; sc = (row or {}).get("sc") or {}
+        same = bool(ev.get("e")) and str(ev["e"])[:25].lower() == ex[:25]
+        per = SN.get(sn, {}).get(t, {}) if sn else {}
+        pos = per.get("pos") if isinstance(per.get("pos"), (int, float)) else per.get("p") if isinstance(per.get("p"), (int, float)) else None
+        pe = ev.get("pe") if same and ev.get("pe") is not None else pos if pos is not None else sc.get("p")
+        pm = ev.get("pm") if same and ev.get("pm") is not None else sc.get("pImp")
+        if pe is None: continue
+        graded[ck] = {"t": t, "asof": wk or sn, "event": x.get("e"), "d": dd, "call": (row or {}).get("call"), "stage": r.get("stage"), "pe": pe, "pm": pm, "fw": None,
+                      "outcome": oc, "outcome_src": src, "src": "backfill", "ck": ck, "headline": str(x.get("out") or "")[:200],
+                      "ty": ev.get("ty") if same else ("PDUFA" if re.search("PDUFA|approval|decision|CHMP", ex, re.I) else "readout")}
+have = {(o["t"], o["event"][:60]) for o in out}
+out += [g for g in graded.values() if (g["t"], str(g["event"])[:60]) not in have]
+# one catalyst, one grade: the same name resolving within 10 days is the same event seen twice (two weekly snapshots with
+# differently worded windows, or duplicate schedule rows). Keep the best-documented copy (a weekly snapshot with the price's
+# odds, then a pre-catalyst freeze, then a backfill); the others are marked dup and calibrate.py skips them.
+def rdate(o): return str(o.get("big_day") or o.get("d") or "")[:10]
+rank = lambda o: (0 if o.get("src", "weekly") == "weekly" and o.get("pm") is not None else 1 if o.get("src", "weekly") == "weekly" else 2 if o.get("src") == "precat" else 3)
+keep = []
+for o in sorted([o for o in out if o.get("outcome") in ("good", "bad")], key=rank):
+    try: d0 = dt.date.fromisoformat(rdate(o))
+    except Exception: keep.append(o); continue
+    if any(k["t"] == o["t"] and abs((dt.date.fromisoformat(rdate(k)) - d0).days) <= 10 for k in keep if rdate(k)): o["dup"] = True
+    else: o.pop("dup", None); keep.append(o)
+print("all binary events graded by what happened:", sum(1 for g in graded.values() if g.get("outcome") in ("good", "bad")),
+      {s: sum(1 for g in graded.values() if g.get("src", "weekly") == s and g.get("outcome") in ("good", "bad")) for s in ("weekly", "precat", "backfill")})
 cal = {}
-for ty in sorted({o["ty"] for o in out if o["ty"]}):
-    L = [o for o in out if o["ty"] == ty and o["outcome"] != "unclear" and o["pe"] is not None]
+for ty in sorted({o.get("ty") for o in out if o.get("ty")}):
+    L = [o for o in out if o.get("ty") == ty and o["outcome"] in ("good", "bad") and o.get("pe") is not None]
     if not L: continue
     cal[ty] = {"n": len(L), "pe": round(st.mean(o["pe"] for o in L), 3), "good": round(sum(o["outcome"] == "good" for o in L) / len(L), 3),
-               "exp_abs": round(st.mean(o["exp_abs"] for o in L if o["exp_abs"] is not None), 3) if any(o["exp_abs"] is not None for o in L) else None,
-               "act_abs": round(st.mean(abs(o["big"]) for o in L), 3), "right": round(sum(1 for o in L if o["right"]) / max(1, sum(1 for o in L if o["right"] is not None)), 3)}
+               "exp_abs": round(st.mean(o["exp_abs"] for o in L if o.get("exp_abs") is not None), 3) if any(o.get("exp_abs") is not None for o in L) else None,
+               "act_abs": round(st.mean(abs(o["big"]) for o in L if o.get("big") is not None), 3) if any(o.get("big") is not None for o in L) else None, "right": round(sum(1 for o in L if o.get("right")) / max(1, sum(1 for o in L if o.get("right") is not None)), 3)}
 # Dec 15 2026: once graded, an event stays graded (a later run with a shorter price history must not drop it)
 try:
     have = {(o["t"], o["event"][:60]) for o in out}
@@ -123,4 +214,4 @@ except Exception: pass
 out.sort(key=lambda o: o["d"], reverse=True)
 json.dump({"built": dt.date.today().isoformat(), "snapshots": [pathlib.Path(s).stem for s in snaps], "events": out, "calibration": cal},
           open(root / "data/postmortems.json", "w"), separators=(",", ":"))
-print(len(snaps), "snapshot(s);", len(out), "events graded;", sum(1 for o in out if o["news"]), "with news;", {k: (v["n"], v["pe"], v["good"]) for k, v in cal.items()})
+print(len(snaps), "snapshot(s);", len(out), "events graded;", sum(1 for o in out if o.get("news", True)), "with news;", {k: (v["n"], v["pe"], v["good"]) for k, v in cal.items()})
