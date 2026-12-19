@@ -1,0 +1,123 @@
+"""Dec 19 2026 peak arithmetic, group pk-g11 (ACRS ANTX BBOT CHRS DERM EXEL IBRX JBIO LYEL NGNE PBYI RCKT SNDX TTRX XBIT).
+Sets r.peak_build (pool x eligible x share x net price [x compliance], each with its source) for the lead program and,
+where the sourced arithmetic disagreed materially with the stored peak, corrects peak_sales / net_price / peak_basis.
+Idempotent: assigns fixed values.
+Fetched sources: PubMed (EoE 39486752, MPN 23768070, KRAS G12C 37683526, IgAN 39559835, axSpA 23841117, NPC 31524955);
+Anktiva WAC (ImmunityBio Colorado disclosure); Jakafi AWP (Incyte Vermont long form 05.11.2026); Revuforj $39,500/month
+(FiercePharma); Lumakras $17,900/month launch (House Oversight report); CAR-T/gene-therapy list prices (Drug Discovery Trends);
+Kresladi $3.9M (Drugs.com). SEER stat-fact pages and NINDS/AAD pages are stable reference pages, not re-fetched today."""
+import json, pathlib
+p = pathlib.Path(__file__).resolve().parents[2] / "data/data.json"; D = json.load(open(p))
+PM = "https://pubmed.ncbi.nlm.nih.gov/%s/"
+DDT = "https://www.drugdiscoverytrends.com/how-price-safety-and-efficacy-shape-the-cell-and-gene-therapy-landscape/"
+B = {
+  "ACRS": dict(pool=472000, pool_what="people living with EoE, US (142.5/100K, 2022 claims)", pool_src=PM % "39486752",
+      elig=0.25, elig_what="biologic candidates: active EoE after PPI/topical-steroid failure", elig_src="judged: most EoE is managed with PPI/budesonide/diet; Dupixent use is in refractory disease",
+      share=0.12, share_why="2nd type-2 biologic after Dupixent (already labelled in EoE); bispecific, less frequent dosing",
+      price=45000, per="year", price_what="Dupixent ~$50K/yr list Q2W (~$99K at weekly EoE dosing); entrant net ~$45K",
+      price_src="judged: comparator Dupixent list ~$3.8K per 2-pen carton (Regeneron/Sanofi list price, not fetched today)",
+      region="US", note="EoE only (lead Ph2b); AD/asthma 'under assessment' are not in the lead peak"),
+  "ANTX": dict(pool=155000, pool_what="people living with PV, US (44-57/100K)", pool_src=PM % "23768070",
+      elig=0.6, elig_what="phlebotomy-dependent despite standard care", elig_src="judged: most PV patients need repeated phlebotomy for hematocrit <45%",
+      share=0.10, share_why="oral, non-myelosuppressive, but follows rusfertide (77% responders), Besremi, Jakafi",
+      price=95000, per="year", price_what="priced well below Jakafi (~$260K/yr AWP); oral PV entrant ~$95K net",
+      price_src="judged: comparator Jakafi AWP $21,828 per 60 tablets (https://cdn.incyte.com/Assets/Jakafi-Vermont-Long-Form_05.11.2026.pdf)",
+      region="US"),
+  "BBOT": dict(pool=30000, pool_what="new advanced KRAS G12C NSCLC a year, US+EU5 (~10-13% of advanced non-squamous NSCLC)", pool_src=PM % "37683526",
+      elig=0.7, elig_what="reach a G12C inhibitor (2L+, plus some 1L-combination use)", elig_src="judged: ~60-70% of advanced NSCLC reach 2L; 1L combos (Lilly, Merck) add optionality",
+      share=0.25, share_why="late entrant vs sotorasib, adagrasib, divarasib, olomorasib; dual-mechanism (ON/OFF) differentiation",
+      price=125000, per="course", price_what="Lumakras $17.9K/mo at launch; ~8 months on drug; US ~$150K net, EU ~55% -> blended",
+      price_src="judged: comparator Lumakras $17,900/month launch price (https://porter.house.gov/uploadedfiles/skyrocketing_-_how_big_pharma_exploits_launch_prices_to_cash_in_on_cancer.pdf)",
+      region="US+EU5"),
+  "CHRS": dict(pool=2000, pool_what="new nasopharyngeal carcinoma cases a year, US (SEER, ~0.5/100K)", pool_src=PM % "31524955",
+      elig=0.6, elig_what="recurrent/metastatic or locally advanced treated with chemo-IO", elig_src="judged: ~half of US NPC presents advanced or relapses after chemoradiation",
+      share=0.65, share_why="only FDA-labelled PD-1 in NPC (NCCN cat 1); off-label pembrolizumab competes",
+      price=150000, per="course", price_what="list ~$8.9K per 240 mg vial Q3W (~$150K/yr); ~1 year on drug, small net discount",
+      price_src="judged: Loqtorzi launch list ~$8,892 per vial (Coherus launch pricing, not fetched today)",
+      region="US", note="Q3 2026 sales $14.0M (+25%), ~$56M run-rate; peak needs ~2x the current run-rate"),
+  "DERM": dict(pool=16000000, pool_what="people living with rosacea, US", pool_src="https://www.aad.org/media/stats-numbers",
+      elig=0.05, elig_what="papulopustular, diagnosed and on oral Rx in a year", elig_src="judged: most rosacea is untreated or topical; oral Rx mostly generic doxycycline/minocycline",
+      share=0.16, share_why="beat Oracea head to head; branded oral in a genericized class, payer step edits",
+      price=3500, per="year", price_what="Oracea brand ~$13K/yr list; heavy rebates/copay cards -> ~$3.5K net per patient-year",
+      price_src="judged: comparator Oracea brand list ~$1,000+ per 30 capsules (pharmacy list prices, not fetched today)",
+      compliance=0.4, region="US", note="Emrosi only (~$180M); legacy brands ~$20M at peak, falling, make up the rest of peak_sales"),
+  "EXEL": dict(pool=340000, pool_what="new colorectal cancers a year, US (~154K, SEER) + EU5 (~185K, GLOBOCAN)", pool_src="https://seer.cancer.gov/statfacts/html/colorect.html ; https://gco.iarc.who.int/today",
+      elig=0.16, elig_what="metastatic MSS disease reaching 3L+ (~55K/yr)", elig_src="judged: ~half of CRC becomes metastatic; ~1/3 of those reach 3L (pool table crc_met)",
+      share=0.24, share_why="OS HR 0.80 vs regorafenib/Lonsurf-bev in 3L+; oral, filed (PDUFA Mar 3 2027)",
+      price=53000, per="course", price_what="Cabometyx-like ~$27K/mo list; ~4.5 months; US ~$75K net, EU ~$35K -> blended",
+      price_src="judged: comparator Cabometyx list ~$27K per month (Exelixis WAC, not fetched today)",
+      region="US+EU5"),
+  "IBRX": dict(pool=84000, pool_what="new bladder cancers a year, US", pool_src="https://seer.cancer.gov/statfacts/html/urinb.html",
+      elig=0.30, elig_what="high-risk NMIBC: BCG-unresponsive CIS/papillary + BCG-naive (sBLA)", elig_src="judged: ~75% of bladder cancer is NMIBC, ~40% of that high-risk (pool table nmibc)",
+      share=0.28, share_why="add-on to BCG; competes with TAR-200 (Inlexzo), cretostimogene, Adstiladrin",
+      price=180000, per="course", price_what="WAC $35,800 per dose; induction + maintenance; ~$180K net per treated patient-year",
+      price_src="https://immunitybio.com/wp-content/uploads/2025/06/Anktiva-Colorado-Disclosure-FINAL.pdf",
+      region="US", note="Q3 2026 sales $48.7M (+53%), ~$195M run-rate"),
+  "JBIO": dict(pool=280000, pool_what="people living with IgAN: US ~200K (60/100K) + EU5 ~80K", pool_src=PM % "39559835",
+      elig=0.4, elig_what="proteinuria >=0.5-1 g/d despite RASi (at risk of progression)", elig_src="judged: KDIGO 2025 treat-to-proteinuria target; EU5 at ~2.5/10K judged",
+      share=0.12, share_why="4th-5th APRIL-class entrant; quarterly SC dosing is the edge vs Q4W/weekly",
+      price=105000, per="year", price_what="APRIL class ~$120-150K US list (Filspari/Tarpeyo range); US ~$125K net, EU ~55%",
+      price_src="judged: comparators Filspari/Tarpeyo US list ~$120-150K a year (company WACs, not fetched today)",
+      region="US+EU5"),
+  "LYEL": dict(pool=24000, pool_what="new DLBCL/LBCL cases a year, US (~7/100K)", pool_src="https://seer.cancer.gov/statfacts/html/dlbcl.html",
+      elig=0.4, elig_what="relapsed/refractory, CAR-T candidates 2L+", elig_src="judged: ~35-40% relapse or are refractory after R-CHOP (pool table lbcl)",
+      share=0.17, share_why="vs Yescarta/Breyanzi and bispecifics; 92% ORR/79% CR, outpatient-friendly profile",
+      price=450000, per="course", price_what="one infusion; Yescarta/Breyanzi $373K/$410K at launch, ~$460-490K list now; small net discount",
+      price_src="judged: comparators Yescarta $373K, Breyanzi $410.3K launch (" + DDT + ")",
+      region="US"),
+  "NGNE": dict(pool=15000, pool_what="people living with Rett, US ~7K + EU5 ~8K (1 in 10,000 female births)", pool_src="https://www.ninds.nih.gov/health-information/disorders/rett-syndrome",
+      elig=0.6, elig_what="MECP2-confirmed females in the labelled age/severity range", elig_src="judged: pivotal enrols pediatric and adult females; some too frail or seropositive",
+      share=0.09, share_why="one-time AAV; peak year draws on the prevalent backlog; Daybue is symptomatic",
+      price=1800000, per="course", price_what="one-time; Zolgensma $2.125M; US ~$2.2M net, EU ~$1.3M -> blended",
+      price_src="judged: comparator Zolgensma $2,125,000 (" + DDT + ")",
+      region="US+EU5", note="one-time therapy: ~9% of eligible prevalent patients treated in the peak year; incidence ~350 births/yr US+EU5 thereafter"),
+  "PBYI": dict(skip="peak = NERLYNX run-rate (~$215M, sales-based) + unbuilt alisertib Ph2 upside; split alisertib into a program to build each"),
+  "RCKT": dict(pool=4000, pool_what="males living with Danon disease, US ~2K + EU5 ~2K (estimated; ~900 identified US)", pool_src="https://rarediseases.org/rare-diseases/",
+      elig=0.5, elig_what="LAMP2 males with cardiomyopathy, pre-transplant, AAV9-seronegative", elig_src="judged: late-stage heart failure and anti-AAV9 antibodies exclude ~half",
+      share=0.10, share_why="only disease-modifying option; one-time dosing, peak year draws on backlog",
+      price=2000000, per="course", price_what="one-time; Rocket's Kresladi lists $3.9M, Zolgensma $2.125M; blended US+EU net ~$2M",
+      price_src="judged: comparators Kresladi $3.9M (https://Drugs.com/article/top-10-most-expensive-drugs.html), Zolgensma $2.125M (" + DDT + ")",
+      region="US+EU5", note="prevalence not well established (Orphanet: unknown); pool depletes after the backlog is treated"),
+  "SNDX": dict(pool=42000, pool_what="new AML cases a year, US ~22K (SEER) + EU5 ~20K", pool_src="https://seer.cancer.gov/statfacts/html/amyl.html",
+      elig=0.35, elig_what="NPM1-mutant (~30%) + KMT2A-rearranged (~5%)", elig_src="judged: ELN 2022 mutation frequencies (pool table aml_npm1)",
+      share=0.40, share_why="R/R today; frontline combos (aza/ven, 7+3) at peak; ziftomenib competes in NPM1m",
+      price=220000, per="course", price_what="list $39,500/month ($474K/yr); ~8 months incl. maintenance; US ~$280K net, EU ~55%",
+      price_src="https://www.fiercepharma.com/pharma/syndax-scores-fda-approval-acute-leukemia-drug-after-it-disappoints-another-indication",
+      region="US+EU5", note="Revuforj ~$240M/yr run-rate in relapsed disease today"),
+  "TTRX": dict(pool=16500000, pool_what="adults living with atopic dermatitis, US", pool_src="https://www.aad.org/media/stats-numbers",
+      elig=0.4, elig_what="moderate-to-severe", elig_src="judged: ~40% of adult AD is moderate-to-severe (pool table atopic_derm)",
+      share=0.03, share_why="4th-5th non-steroidal topical after Opzelura, Zoryve, Vtama; Rx topicals step behind generics",
+      price=2500, per="year", price_what="Opzelura/Zoryve ~$1.5-2.3K list per tube, intermittent use, rebates -> ~$2.5K net/pt-yr",
+      price_src="judged: comparators Opzelura/Zoryve list per tube (Incyte/Arcutis WACs, not fetched today)",
+      region="US"),
+  "XBIT": dict(pool=2600000, pool_what="adults living with axSpA, US (1.0-1.4% in NHANES 2009-10)", pool_src=PM % "23841117",
+      elig=0.15, elig_what="diagnosed and biologic-treated/eligible (NSAID-inadequate)", elig_src="judged: most axSpA is undiagnosed or NSAID-managed",
+      share=0.03, share_why="crowded: TNFs, IL-17s (Cosentyx, Taltz, Bimzelx), JAKs; new MoA in later lines",
+      price=50000, per="year", price_what="Cosentyx/Taltz ~$80K+/yr list, ~40% net discount",
+      price_src="judged: comparators Cosentyx/Taltz US list (Novartis/Lilly WACs, not fetched today)",
+      region="US"),
+}
+FIX = {  # corrected peaks where the sourced arithmetic disagreed (see report)
+  "ACRS": dict(peak_sales=6.4e8, net_price=45000, peak_basis="472K US EoE x 25% biologic-eligible x 12% x $45K net = ~$640M (EoE only)"),
+  "ANTX": dict(net_price=95000, peak_basis="155K US PV x 60% phlebotomy-dependent x 10% x $95K net = ~$880M"),
+  "BBOT": dict(peak_sales=6.6e8, net_price=125000, peak_basis="30K adv. G12C NSCLC US+EU5 x 70% 2L+ x 25% x $125K/course = ~$660M"),
+  "CHRS": dict(peak_basis="2K US NPC/yr x 60% advanced x 65% x $150K/course = ~$117M"),
+  "DERM": dict(peak_sales=2.0e8, net_price=3500, peak_basis="Emrosi ~$180M (16M rosacea x 5% oral Rx x 16% x $3.5K x 40%) + legacy ~$20M"),
+  "EXEL": dict(net_price=53000, peak_basis="340K CRC/yr US+EU5 x 16% 3L+ x 24% x $53K blended course = ~$690M"),
+  "IBRX": dict(peak_basis="84K US bladder ca/yr x 30% high-risk NMIBC x 28% x $180K = ~$1.27B"),
+  "JBIO": dict(peak_sales=1.4e9, net_price=105000, peak_basis="280K IgAN US+EU5 x 40% at-risk x 12% x $105K blended = ~$1.4B"),
+  "LYEL": dict(peak_basis="24K US LBCL/yr x 40% r/r x 17% x $450K = ~$730M"),
+  "NGNE": dict(net_price=1800000, peak_basis="15K Rett US+EU5 x 60% eligible x 9% in peak yr x $1.8M blended = ~$1.46B"),
+  "RCKT": dict(peak_basis="4K Danon males US+EU5 x 50% eligible x 10% in peak yr x $2M = $400M"),
+  "SNDX": dict(net_price=220000, peak_basis="42K AML/yr US+EU5 x 35% NPM1m/KMT2Ar x 40% x $220K/course = ~$1.29B"),
+  "TTRX": dict(peak_sales=5.0e8, peak_basis="16.5M US adult AD x 40% mod-severe x 3% x $2.5K net = ~$500M (topical)"),
+  "XBIT": dict(peak_basis="2.6M US axSpA x 15% biologic-treated x 3% x $50K net = ~$585M"),
+}
+n = 0
+for r in D:
+    t = r.get("ticker")
+    if t not in B: continue
+    r["peak_build"] = B[t]
+    for k, v in FIX.get(t, {}).items(): r[k] = v
+    r["inputs_reviewed"] = "2026-12-19"; n += 1
+json.dump(D, open(p, "w"), ensure_ascii=False); print("pk-g11 peak builds: %d names" % n)

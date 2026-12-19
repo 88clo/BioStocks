@@ -38,7 +38,7 @@ if "--digest" not in sys.argv:
     run("scripts/scan_8k.py", "--since", (dt.date.today() - dt.timedelta(days=5)).isoformat(), t=1800); run("scripts/k8_headlines.py"); run("scripts/latest_filings.py")
     run("scripts/triage.py", t=1800)
     run("scripts/balance_refresh.py", "--recent", "3", t=900)  # Dec 18 2026: shares/cash/debt for companies that filed an 8-K (offerings, splits)
-    run("scripts/stale_scan.py", t=1800); run("scripts/consistency_check.py"); run("scripts/benchmark_check.py")
+    run("scripts/peak_build.py"); run("scripts/stale_scan.py", t=1800); run("scripts/consistency_check.py"); run("scripts/benchmark_check.py")
     if PRICES: run("scripts/mark_book.py")
     run("scripts/odds_framework.py")
     run("scripts/text_tokens.py")  # Dec 18 2026: stale caps/odds in prose -> live tokens  # Dec 18 2026: odds from base rates + recorded evidence

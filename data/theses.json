@@ -248,7 +248,7 @@
    ]
   },
   "SLS": {
-   "th_view": "Short on valuation: REGAL hit overall survival (24.0 vs 14.7 months, HR 0.59, p=0.035, n=126), but the company is worth {cap} for a drug we see peaking at ~$500M.",
+   "th_view": "Short on valuation: REGAL hit overall survival (24.0 vs 14.7 months, HR 0.59, p=0.035, n=126), but the company is worth {cap} for a drug we see peaking at ~$165M.",
    "th_miss": "At {cap} the price exceeds what certain approval of GPS would be worth; we use {ours} odds. A single 126-patient trial with p=0.035 in a small AML maintenance niche leaves room for FDA questions, and the cap prices a much larger market.",
    "th_cat": "FDA meeting on the filing strategy (1H 2027). We would cover if FDA agrees REGAL alone supports a BLA and the company shows a path to larger AML settings.",
    "ceo_notes": [

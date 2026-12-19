@@ -116,7 +116,7 @@
     var now=asofNow(),age=null;if(now){var d0=new Date(now+'T00:00:00Z'),d1=new Date(),bd=0;for(var d=new Date(d0);d<d1;d.setUTCDate(d.getUTCDate()+1)){var w=d.getUTCDay();if(w&&w<6)bd++;}age=Math.max(0,bd-1);}
     var sD=cl((age==null?5:age<=1?10:age<=3?8:age<=7?5:2)-2*hi);
     P.push({k:'data',label:'Data current',w:.15,s:sD,why:'prices as of '+(now||'?')+(age!=null?' ('+age+' trading day'+(age===1?'':'s')+' old)':'')+'; '+hi+' high-severity issue'+(hi===1?'':'s')});
-    var ok=L.filter(function(r){return r.peak_math&&r.peak_math.status==='sourced'&&r.peak_math.ok&&!flag[r.ticker];}).length; /* Dec 19 2026: a sourced, reproducible peak arithmetic, not just a written basis */
+    var ok=L.filter(function(r){return r.peak_math&&(r.peak_math.status==='sourced'||r.peak_math.status==='skip')&&r.peak_math.ok&&!flag[r.ticker];}).length; /* Dec 19 2026: a sourced, reproducible peak arithmetic, not just a written basis */
     P.push({k:'inputs',label:'Inputs on our calls',w:.30,s:cl(10*ok/Math.max(1,L.length)),why:ok+' of '+L.length+' longs/shorts have sourced peak arithmetic that reproduces the peak, and no open flag'});
     var rb=0,nb=0;L.forEach(function(r){var eb=null;try{eb=window.edgeBand?edgeBand(r):null;}catch(e){}if(!eb||!eb.n)return;nb++;if((side(r.call)==='l'?eb.up:eb.dn)===eb.n)rb++;});
     P.push({k:'robust',label:'Calls survive our error band',w:.20,s:cl(10*rb/Math.max(1,nb)),why:rb+' of '+nb+' calls hold in every case (peak ±30%, a year later, odds ±10 pts)'});

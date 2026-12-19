@@ -67,10 +67,10 @@
   "terr": 0,
   "roy_in": 0.1,
   "dev_share": 0,
-  "product_peak": 1500000000,
+  "product_peak": 830000000,
   "src": "20-F FY2025 (Mar 31 2026); amendment Mar 17 2025",
   "date": "2026-03-31",
-  "why": "Janssen holds global rights and funds NANORAY-312 after the 2025 amendment; tiered double-digit royalties, ~10% net to Nanobiotix after the HCRx royalty financing, on a ~$1.5B product (our stored $600M peak is a sales-equivalent of that royalty). Milestones: ~$1.77B dev/regulatory/sales milestones for H&N + stage 3 NSCLC (plus ~$650M optional); counted at half (~$885M) since most are sales-based and long-dated (Dec 18 2026 audit).",
+  "why": "Janssen holds global rights and funds NANORAY-312 after the 2025 amendment; tiered double-digit royalties, ~10% net to Nanobiotix after the HCRx royalty financing, on a ~$1.5B product (our stored $600M peak is a sales-equivalent of that royalty). Milestones: ~$1.77B dev/regulatory/sales milestones for H&N + stage 3 NSCLC (plus ~$650M optional); counted at half (~$885M) since most are sales-based and long-dated (Dec 18 2026 audit). Dec 19 2026: product peak rebuilt from epidemiology x price: ~$830M (was $1.5B); peak_sales now = product.",
   "milestones": 885000000.0
  },
  "ANAB": {

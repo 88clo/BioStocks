@@ -1209,15 +1209,16 @@
   "gbs": {
    "label": "Guillain-Barre syndrome",
    "aliases": "Guillain",
-   "us_prevalence": 8000,
-   "eu5_prevalence": 6000,
-   "us_incidence": 8000,
+   "us_prevalence": 4500,
+   "eu5_prevalence": 4400,
+   "us_incidence": 4500,
    "treated_share_default": 0.4,
    "kind": "yearly",
    "class": "rare",
-   "src": "https://www.cdc.gov/",
-   "date": "2026-12-18",
-   "eligible_note": "~2/100K a year; one treatment course per episode"
+   "src": "https://www.cdc.gov/vaccine-safety/about/guillain-barre.html",
+   "date": "2026-12-19",
+   "eligible_note": "Yearly incidence, not prevalence. CDC: 3,000-6,000 US cases/yr (midpoint 4.5K); EU5 ~4.4K at ~1.35/100K (Sejvar 2011 meta-analysis, 1.1-1.8/100K). ~60% classic GBS-DS>=3 (Annexon Ph3 population). One course per episode.",
+   "src2": "https://doi.org/10.1159/000324710"
   },
   "ted": {
    "label": "Thyroid eye disease",

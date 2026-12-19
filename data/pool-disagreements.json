@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-18",
+ "asof": "2026-12-19",
  "n": 165,
  "rows": [
   {
@@ -64,7 +64,7 @@
   },
   {
    "t": "PYPD",
-   "call": "WATCH",
+   "call": "AVOID",
    "key": "ssi",
    "stored": 150000,
    "table": 9000000,
@@ -144,7 +144,7 @@
   },
   {
    "t": "DYN",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "dmd",
    "stored": 2000,
    "table": 32000,
@@ -284,7 +284,7 @@
   },
   {
    "t": "TRDA",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "dmd_ex44",
    "stored": 13800,
    "table": 1900,
@@ -334,7 +334,7 @@
   },
   {
    "t": "PCVX",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "pneumococcal",
    "stored": 35000000,
    "table": 200000000,
@@ -374,7 +374,7 @@
   },
   {
    "t": "FATE",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "sle",
    "stored": 100000,
    "table": 500000,
@@ -384,7 +384,7 @@
   },
   {
    "t": "BBTX",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "atopic_derm",
    "stored": 3000000,
    "table": 14600000,
@@ -434,7 +434,7 @@
   },
   {
    "t": "DNTH",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "gmg",
    "stored": 40000,
    "table": 160000,
@@ -464,7 +464,7 @@
   },
   {
    "t": "YARW",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "graves",
    "stored": 300000,
    "table": 1200000,
@@ -764,7 +764,7 @@
   },
   {
    "t": "AGEN",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "crc_neoadj",
    "stored": 45000,
    "table": 130000,
@@ -774,7 +774,7 @@
   },
   {
    "t": "CUE",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "csu",
    "stored": 1300000,
    "table": 3700000,
@@ -844,7 +844,7 @@
   },
   {
    "t": "VOR",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "gmg",
    "stored": 60000,
    "table": 160000,
@@ -944,7 +944,7 @@
   },
   {
    "t": "VERA",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "igan",
    "stored": 140000,
    "table": 350000,
@@ -1134,7 +1134,7 @@
   },
   {
    "t": "ODTX",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "uc",
    "stored": 900000,
    "table": 2000000,
@@ -1604,7 +1604,7 @@
   },
   {
    "t": "CTNM",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "ipf",
    "stored": 140000,
    "table": 290000,
@@ -1614,7 +1614,7 @@
   },
   {
    "t": "NERV",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "scz",
    "stored": 2800000,
    "table": 5800000,

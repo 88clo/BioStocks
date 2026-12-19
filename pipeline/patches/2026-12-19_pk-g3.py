@@ -1,0 +1,162 @@
+"""Dec 19 2026, peak arithmetic group pk-g3: ABEO AMPH AUTL CAPR CTMX ENTX HCM IPSC LKFT MPLT OLMA PVLA SGP TLX VRXA.
+Writes r.peak_build (pool x eligible x share x net price [x compliance], each number with its source) for the lead program,
+so scripts/peak_build.py can show the arithmetic on the card. Idempotent.
+Peak changes where our sourced arithmetic disagreed with the stored peak (also OLMA $1.0B -> $850M, VRXA $180M -> $172M):
+  ABEO $250M -> $185M: Q3 2026 net revenue $13.5M on 6 treatments = ~$2.3M net per treatment (not $3.1M WAC); ~80 a year.
+  CTMX $3.0B -> $2.2B: the lead is 3L+ mCRC; the old $3B added an unproven 2L expansion.
+  PVLA $1.0B -> $640M: Palvella's own 10-K puts the annual TAM at '>$1B' for >30K diagnosed US patients (~$35K a
+    patient-year at 100% use); $1B peak needed 100% of that TAM. Built at $50K net and 50% treated.
+AMPH (whole-company run-rate) and TLX (imaging run-rate + TLX591 combined) are skipped: no single lead line dominates."""
+import json, pathlib
+root = pathlib.Path(__file__).resolve().parents[2]
+p = root / "data/data.json"; D = json.load(open(p)); R = {r["ticker"]: r for r in D}
+REV = "2026-12-19"
+
+S = {
+ "ABEO_10K": "https://www.sec.gov/Archives/edgar/data/318306/000149315226010413/form10-k.htm",
+ "ABEO_Q3": "https://www.sec.gov/Archives/edgar/data/318306/000149315226050609/ex99-1.htm",
+ "AUTL_10K": "https://www.sec.gov/Archives/edgar/data/1730463/000173046326000038/autl-20251231.htm",
+ "AUCATZYL_US": "https://www.biopharmadive.com/news/autolus-fda-approval-aucatzyl-obe-cel-car-t/732543/",
+ "AUCATZYL_UK": "https://www.nice.org.uk/guidance/TA1116/chapter/2-information-about-obecabtagene-autoleucel",
+ "CAPR_10K": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926029580/capr-20251231x10k.htm",
+ "ACS2025": "https://doi.org/10.3322/caac.21871",
+ "ENTX_10K": "https://www.sec.gov/Archives/edgar/data/1638097/000117891326001797/zk2634461.htm",
+ "HCM_20F": "https://www.sec.gov/Archives/edgar/data/1648257/000110465926023822/hcm-20251231x20f.htm",
+ "ITP_OK": "https://doi.org/10.1002/ajh.23262",
+ "IPSC_10K": "https://www.sec.gov/Archives/edgar/data/1850119/000110465926026759/ipsc-20251231x10k.htm",
+ "COBENFY": "https://www.nbcnewyork.com/news/business/money-report/fda-approves-bristol-myers-squibbs-schizophrenia-drug-the-first-new-type-of-treatment-in-decades/5833563/",
+ "OLMA_10K": "https://www.sec.gov/Archives/edgar/data/1750284/000119312526107169/olma-20251231.htm",
+ "ORSERDU": "https://ago.vermont.gov/sites/ago/files/2023-11/VT-high-cost-prescription-drug-reporting%20Orserdu.pdf",
+ "PVLA_10K": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526133372/pvla-20251231.htm",
+ "SGP_10K": "https://www.sec.gov/Archives/edgar/data/1778922/000177892226000020/sgp-20251231.htm",
+}
+
+B = {
+ "ABEO": {"pool": 750, "pool_what": "moderate-severe RDEB patients eligible for ZEVASKYN, US, living",
+          "pool_src": S["ABEO_10K"],
+          "share": 0.107, "share_why": "~80 treatments a year at peak incl. retreatment of new wounds; 24/yr run-rate in Q3",
+          "price": 2300000, "per": "course",
+          "price_what": "Q3 2026 net revenue $13.5M on 6 treatments = ~$2.3M net each ($3.1M WAC)",
+          "price_src": S["ABEO_Q3"], "region": "US",
+          "note": "One-time per wound set; 10-K: up to 3,850 US RDEB by genetic modelling, ~750 eligible by claims."},
+ "AUTL": {"pool": 550000, "pool_what": "SLE patients living, US+EU5+UK+JP (Autolus 10-K)", "pool_src": S["AUTL_10K"],
+          "elig": 0.09, "elig_what": "moderate-severe (60%) and refractory to standard therapy (~15%)", "elig_src": S["AUTL_10K"],
+          "share": 0.058, "share_why": "~2.9K CAR-T courses a year; crowded by CD19 CAR-Ts and CD19xCD3 engagers",
+          "price": 350000, "per": "course",
+          "price_what": "US list $525K, ~$450K net; UK list GBP372K; ex-US ~55-60% of US; blended",
+          "price_src": S["AUCATZYL_US"] + " ; " + S["AUCATZYL_UK"], "region": "US+EU5+JP",
+          "note": "One-time course drawn from a refractory pool of ~50K; ALL business valued separately."},
+ "CAPR": {"pool": 15000, "pool_what": "DMD patients living, US (Capricor 10-K)", "pool_src": S["CAPR_10K"],
+          "elig": 0.7, "elig_what": "with or developing DMD cardiomyopathy (older boys and adults)",
+          "elig_src": "judged: cardiomyopathy appears in most DMD patients by their late teens",
+          "share": 0.3, "share_why": "add-on infusion every 3 months to any DMD regimen; if a new trial succeeds",
+          "price": 300000, "per": "year",
+          "price_what": "judged: rare pediatric chronic biologic; DMD therapies sell at $300K-$1M+ a year",
+          "price_src": "judged: no approved comparator for DMD cardiomyopathy; DMD exon-skippers and givinostat price higher",
+          "region": "US", "note": "Japan via Nippon Shinyaku is upside not counted."},
+ "CTMX": {"pool": 55000, "pool_what": "3L+ metastatic CRC patients treated a year, US+EU5",
+          "pool_src": "judged from ACS 2025 (52,900 US CRC deaths a year, about half reach 3L; EU5 similar size) " + S["ACS2025"],
+          "share": 0.35, "share_why": "32% ORR vs 1-6% for Lonsurf/fruquintinib; best-in-class 3L if confirmed",
+          "price": 190000, "per": "year", "compliance": 0.6,
+          "price_what": "judged: US ADC ~$300K/yr WAC, ~$250K net; EU5 ~55% of US; blended",
+          "price_src": "judged: comparator Fruzaqla/Enhertu-class pricing ~$25K a month US WAC",
+          "region": "US+EU5", "note": "Compliance = ~7 months on drug (mPFS 7.1 mo). 2L expansion not counted."},
+ "ENTX": {"pool": 10000000, "pool_what": "Americans with osteoporosis (BHOF, cited in Entera 10-K), living", "pool_src": S["ENTX_10K"],
+          "elig": 0.2, "elig_what": "postmenopausal women at high/very high fracture risk (anabolic candidates)",
+          "elig_src": "judged: ~80% of cases are women; about a quarter of those are high-risk per AACE",
+          "share": 0.033, "share_why": "first oral anabolic; 10-K: <15% of treated accept injectable anabolics",
+          "price": 12000, "per": "year",
+          "price_what": "judged: below injectable anabolics (Forteo/Tymlos) net; generic teriparatide caps it",
+          "price_src": "judged: comparator Forteo/Tymlos branded injectables, generic teriparatide available (ENTX 10-K)",
+          "region": "US", "note": "~66K patients on drug at peak (18-24 month courses)."},
+ "HCM":  {"pool": 320000, "pool_what": "China ITP (adult) + wAIHA patients, living",
+          "pool_src": "AIHA 17/100K, wAIHA 70-80% (HUTCHMED 20-F " + S["HCM_20F"] + "); ITP 12.1/100K adults " + S["ITP_OK"],
+          "elig": 0.5, "elig_what": "relapsed after >=1 prior line (label: 2L ITP and wAIHA)",
+          "elig_src": "judged: about half of chronic ITP/wAIHA patients need a second-line therapy",
+          "share": 0.15, "share_why": "first SYK inhibitor in China vs TPO-RAs, rituximab, avatrombopag/hetrombopag",
+          "price": 8000, "per": "year", "price_what": "judged: China NRDL-level pricing for an oral rare-disease drug",
+          "price_src": "judged: NRDL negotiated prices for TPO-RAs in China run a few thousand USD a year",
+          "region": "China", "note": "US orphan designations only; ex-China not counted."},
+ "IPSC": {"pool": 2000000, "pool_what": "Americans with type 1 diabetes, living (Century 10-K)", "pool_src": S["IPSC_10K"],
+          "elig": 0.05, "elig_what": "severe hypoglycemia/unawareness or unable to reach targets",
+          "elig_src": "judged: immune-evasive islets (no immunosuppression) widen use beyond the brittle-T1D niche",
+          "share": 0.016, "share_why": "~1.6K one-time treatments a year; Vertex zimislecel first to market",
+          "price": 500000, "per": "course",
+          "price_what": "judged: one-time cell therapy at CAR-T-level pricing (AUCATZYL list $525K)",
+          "price_src": "judged: comparator AUCATZYL list $525K " + S["AUCATZYL_US"],
+          "region": "US", "note": "One-time therapy drawn from a ~100K eligible pool; preclinical (IND Dec 2026)."},
+ "LKFT": {"pool": 150000, "pool_what": "adult ITP + wAIHA patients, US+EU5, living (product sales; Gilead books)",
+          "pool_src": "ITP 12.1/100K adults " + S["ITP_OK"] + "; AIHA 17/100K, wAIHA 70-80% " + S["HCM_20F"],
+          "elig": 0.3, "elig_what": "refractory after >=2 lines (TPO-RA/rituximab for ITP; steroids/rituximab for wAIHA)",
+          "elig_src": "judged: roughly a third of chronic ITP/wAIHA patients cycle through 2+ lines",
+          "share": 0.25, "share_why": "96% CR ITP / 100% AIHA response with short course; vs FcRn, BTK, TPO-RA",
+          "price": 140000, "per": "course",
+          "price_what": "judged: US ~$180K net per short course vs chronic TPO-RA spend; EU5 ~55%; blended",
+          "price_src": "judged: comparator romiplostim/rilzabrutinib chronic spend ~$100-150K a year US",
+          "region": "US+EU5", "note": "Product sales; Lakefront receives 20-23% royalties (applied elsewhere)."},
+ "MPLT": {"pool": 2800000, "pool_what": "US adults living with schizophrenia", "pool_src": S["COBENFY"],
+          "elig": 0.57, "elig_what": "treated for schizophrenia (1.6M of ~2.8M)", "elig_src": S["COBENFY"],
+          "share": 0.05, "share_why": "second M1/M4 agonist after Cobenfy; better tolerability pitch, smaller effect",
+          "price": 15000, "per": "year", "price_what": "Cobenfy WAC $22,500/yr; ~33% net discount (Medicaid-heavy)",
+          "price_src": S["COBENFY"], "region": "US", "note": "~80K patients on drug at peak."},
+ "OLMA": {"pool": 100000, "pool_what": "HR+/HER2- metastatic breast cancer patients reaching 2L a year, US+EU5",
+          "pool_src": "judged from Olema 10-K (321,910 US cases, 70% HR+/HER2-, ~20% become metastatic; EU5 similar) " + S["OLMA_10K"],
+          "elig": 0.45, "elig_what": "ESR1-mutant (up to 50% after AI+CDK4/6; 48% at baseline in Ph1)", "elig_src": S["OLMA_10K"],
+          "share": 0.2, "share_why": "one of 4-5 oral SERDs (elacestrant, imlunestrant, camizestrant, vepdegestrant)",
+          "price": 158000, "per": "year", "compliance": 0.6,
+          "price_what": "Orserdu WAC $21,369/month (~$256K/yr); US net ~$210K; EU5 ~55%; blended",
+          "price_src": S["ORSERDU"], "region": "US+EU5",
+          "note": "Compliance = ~7 months on drug (2/3L mPFS 7.2 mo in Ph1)."},
+ "PVLA": {"pool": 30000, "pool_what": "diagnosed microcystic LM patients, US, living (Palvella 10-K)", "pool_src": S["PVLA_10K"],
+          "share": 0.5, "share_why": "first and only approved therapy; topical, chronic; milder cases stay untreated",
+          "price": 50000, "per": "year", "compliance": 0.85,
+          "price_what": "judged: company TAM '>$1B' on 30K patients implies ~$35K+/patient-year",
+          "price_src": "judged: Palvella 10-K annualized TAM >$1B for >30K diagnosed US patients " + S["PVLA_10K"],
+          "region": "US", "note": "Peak cut from $1B: the old figure needed 100% of the company's own TAM."},
+ "SGP":  {"pool": 1000000, "pool_what": "US cataract surgeries a year in glaucoma/OHT patients (MarketScope, SpyGlass 10-K)",
+          "pool_src": S["SGP_10K"],
+          "elig": 0.9, "elig_what": "open-angle glaucoma or OHT (OAG ~90% of glaucoma, NEI)", "elig_src": S["SGP_10K"],
+          "share": 0.14, "share_why": "drop-free at no extra procedure; vs iDose TR, Durysta, SLT, drops",
+          "price": 8000, "per": "course",
+          "price_what": "judged: well below iDose TR WAC (~$14K implied by SGP $13B TAM/0.9M eyes)",
+          "price_src": "judged: comparator iDose TR WAC, per SpyGlass 10-K TAM method " + S["SGP_10K"],
+          "region": "US", "note": "One implant lasts ~3 years; ring for non-cataract eyes is upside not counted."},
+ "VRXA": {"pool": 230000, "pool_what": "US deaths a year from lung, colorectal and pancreatic cancer (proxy for advanced pts)",
+          "pool_src": S["ACS2025"],
+          "elig": 0.3, "elig_what": "EpCAM+ with the second antigen, fit for 2L+ T-cell engager",
+          "elig_src": "judged: AND-gated engager needs co-expression; fit late-line patients only",
+          "share": 0.02, "share_why": "preclinical tri-specific; late entrant behind ADCs and other engagers",
+          "price": 250000, "per": "year", "compliance": 0.5,
+          "price_what": "judged: US T-cell engager pricing (~$300K/yr list), modest discount",
+          "price_src": "judged: comparator tarlatamab/tebentafusp-class US list prices",
+          "region": "US", "note": "Compliance = ~6 months on drug. ACS 2025: lung 124,730, CRC 52,900, pancreas 51,980 deaths."},
+ "AMPH": {"skip": "whole-company run-rate (injectable generics + BAQSIMI + Primatene); BAQSIMI ~20% of revenue, no lead line dominates"},
+ "TLX":  {"skip": "peak combines imaging run-rate (~$1.0B Illuccix/Gozellix) with TLX591 mCRPC (~$1.5B); split into programs to build each"},
+}
+
+CHG = {
+ "ABEO": {"peak_sales": 185e6, "net_price": 2300000, "treated": 80,
+          "peak_basis": "~80 treatments/yr (of ~750 eligible US) x ~$2.3M net per treatment = $185M"},
+ "CTMX": {"peak_sales": 2.2e9, "net_price": 190000,
+          "peak_basis": "3L+ mCRC ~55K/yr US+EU5 x 35% x 0.6 yr x $190K blended net = $2.2B"},
+ "PVLA": {"peak_sales": 640e6, "net_price": 50000,
+          "peak_basis": "30K diagnosed US microcystic LM x 50% treated x 85% on drug x $50K net = $640M"},
+ "AUTL": {"peak_basis": "550K SLE (US+EU5+JP) x 9% refractory x 5.8%/yr x $350K blended = $1.0B"},
+ "ENTX": {"peak_basis": "10M US osteoporosis x 20% high-risk PMO x 3.3% share x $12K net = $790M"},
+ "OLMA": {"peak_sales": 850e6, "peak_basis": "100K 2L HR+/HER2- mBC x 45% ESR1m x 20% x 0.6 yr x $158K blended = $850M"},
+ "VRXA": {"peak_sales": 172e6, "peak_basis": "230K US lung/CRC/panc x 30% EpCAM+ 2L+ x 2% x 0.5 yr x $250K = $172M"},
+ "CAPR": {"peak_basis": "15K US DMD x 70% with cardiomyopathy x 30% x $300K net = $945M"},
+ "LKFT": {"peak_basis": "150K ITP+wAIHA US+EU5 x 30% refractory x 25% x $140K/course = $1.6B (product)"},
+ "SGP":  {"peak_basis": "1.0M US cataract surgeries in glaucoma/OHT x 90% OAG x 14% x $8K net = $1.0B"},
+ "MPLT": {"peak_basis": "2.8M US schizophrenia x 57% treated x 5% x $15K net (Cobenfy WAC $22.5K) = $1.2B"},
+}
+
+for t, b in B.items():
+    r = R[t]; r["peak_build"] = b; r["inputs_reviewed"] = REV
+    if "skip" in b: continue
+    # treated (patient-years or courses a year) x net_price reproduces the build, so the consistency check agrees
+    r["treated"] = round(b["pool"] * (b.get("elig") or 1) * b["share"] * (b.get("compliance") or 1))
+    r["net_price"] = b["price"]
+    for k, v in CHG.get(t, {}).items(): r[k] = v
+json.dump(D, open(p, "w"), ensure_ascii=False)
+print("peak_build set:", len(B))

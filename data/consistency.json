@@ -1,56 +1,22 @@
 {
-"built": "2026-12-18",
+"built": "2026-12-19",
 "summary": {
-"issues": 175,
-"waived": 46,
+"issues": 90,
+"waived": 43,
 "high": 0,
-"names": 149,
+"names": 74,
 "by_check": {
 "alias_dup": 1,
 "balance": 12,
 "odds": 8,
-"peak": 27,
-"peak_build": 91,
+"peak_math": 22,
 "tag_modality": 2,
 "text_cash": 29,
-"text_peak": 3,
+"text_peak": 14,
 "wholeco": 2
 }
 },
 "rows": [
-{
-"t": "CLLS",
-"check": "peak_build",
-"severity": "low",
-"detail": "275 x $200,000 = $55M vs peak $400M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "NRIX",
-"check": "peak_build",
-"severity": "low",
-"detail": "19,000 x $185,000 = $3,515M vs peak $2,200M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "CRVS",
-"check": "peak_build",
-"severity": "low",
-"detail": "2,800 x $220,000 = $616M vs peak $300M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
 {
 "t": "IPHA",
 "check": "text_cash",
@@ -61,47 +27,12 @@
 ]
 },
 {
-"t": "CTOR",
-"check": "peak_build",
-"severity": "low",
-"detail": "1,400 x $175,000 = $245M vs peak $100M",
+"t": "CTMX",
+"check": "text_peak",
+"severity": "med",
+"detail": "val_note says 'peak $3B'; live peak $2,200M",
 "fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "KURA",
-"check": "peak_build",
-"severity": "low",
-"detail": "4,700 x $190,000 = $893M vs peak $450M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "CCCC",
-"check": "peak_build",
-"severity": "low",
-"detail": "12,000 x $200,000 = $2,400M vs peak $1,200M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "ELVN",
-"check": "peak_build",
-"severity": "low",
-"detail": "23,000 x $150,000 = $3,450M vs peak $1,900M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
+"val_note"
 ]
 },
 {
@@ -114,146 +45,12 @@
 ]
 },
 {
-"t": "ZYME",
-"check": "peak_build",
-"severity": "low",
-"detail": "2,000 x $200,000 = $400M vs peak $2,000M",
+"t": "RLMD",
+"check": "text_peak",
+"severity": "med",
+"detail": "val_note says 'Peak $650M'; live peak $324M",
 "fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "NBP",
-"check": "peak_build",
-"severity": "low",
-"detail": "4,500 x $150,000 = $675M vs peak $1,200M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "EXEL",
-"check": "peak_build",
-"severity": "low",
-"detail": "25,000 x $200,000 = $5,000M vs peak $700M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "TYRA",
-"check": "peak_build",
-"severity": "low",
-"detail": "8,500 x $200,000 = $1,700M vs peak $900M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "ENGN",
-"check": "peak_build",
-"severity": "low",
-"detail": "860 x $140,000 = $120M vs peak $180M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "CELC",
-"check": "peak_build",
-"severity": "low",
-"detail": "25,000 x $120,000 = $3,000M vs peak $1,500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "RLAY",
-"check": "peak_build",
-"severity": "low",
-"detail": "12,500 x $200,000 = $2,500M vs peak $1,700M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "GLSI",
-"check": "peak_build",
-"severity": "low",
-"detail": "3,500 x $60,000 = $210M vs peak $400M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "ALXO",
-"check": "peak_build",
-"severity": "low",
-"detail": "5,100 x $150,000 = $765M vs peak $400M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "CORT",
-"check": "peak_build",
-"severity": "low",
-"detail": "15,000 x $200,000 = $3,000M vs peak $1,200M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "MGNX",
-"check": "peak_build",
-"severity": "low",
-"detail": "700 x $190,000 = $133M vs peak $300M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "PMVP",
-"check": "peak_build",
-"severity": "low",
-"detail": "600 x $200,000 = $120M vs peak $200M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "BCAX",
-"check": "peak_build",
-"severity": "low",
-"detail": "4,400 x $180,000 = $792M vs peak $1,100M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
+"val_note"
 ]
 },
 {
@@ -275,14 +72,12 @@
 ]
 },
 {
-"t": "SMMT",
-"check": "peak_build",
-"severity": "low",
-"detail": "26,000 x $150,000 = $3,900M vs peak $2,000M",
+"t": "BBOT",
+"check": "text_peak",
+"severity": "med",
+"detail": "val_note says 'Peak $1.0B'; live peak $660M",
 "fields": [
-"treated",
-"net_price",
-"peak_sales"
+"val_note"
 ]
 },
 {
@@ -295,72 +90,6 @@
 ]
 },
 {
-"t": "STRO",
-"check": "peak_build",
-"severity": "low",
-"detail": "30,000 x $150,000 = $4,500M vs peak $600M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "WHWK",
-"check": "peak_build",
-"severity": "low",
-"detail": "21,000 x $120,000 = $2,520M vs peak $600M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "MOLN",
-"check": "peak_build",
-"severity": "low",
-"detail": "5,000 x $150,000 = $750M vs peak $450M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "IOVA",
-"check": "peak_build",
-"severity": "low",
-"detail": "5,000 x $450,000 = $2,250M vs peak $1,300M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "DRTS",
-"check": "peak_build",
-"severity": "low",
-"detail": "15,000 x $40,000 = $600M vs peak $350M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "NTHI",
-"check": "peak_build",
-"severity": "low",
-"detail": "2,000 x $20,000 = $40M vs peak $80M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
 "t": "KZIA",
 "check": "text_cash",
 "severity": "low",
@@ -370,45 +99,12 @@
 ]
 },
 {
-"t": "PBLS",
-"check": "peak_build",
-"severity": "low",
-"detail": "7,400 x $320,000 = $2,368M vs peak $700M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "LXEO",
-"check": "peak_build",
-"severity": "low",
-"detail": "1,300 x $2,000,000 = $2,600M vs peak $600M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "RNA",
+"t": "DMAC",
 "check": "text_peak",
 "severity": "med",
-"detail": "val_note says 'Peak $147M'; live peak $405M",
+"detail": "val_note says 'Peak $900M'; live peak $621M",
 "fields": [
 "val_note"
-]
-},
-{
-"t": "RNA",
-"check": "peak_build",
-"severity": "low",
-"detail": "490 x $300,000 = $147M vs peak $405M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
 ]
 },
 {
@@ -418,28 +114,6 @@
 "detail": "pitch says '$35M cash'; live cash $115M",
 "fields": [
 "pitch"
-]
-},
-{
-"t": "SGMT",
-"check": "peak_build",
-"severity": "low",
-"detail": "80,000 x $6,000 = $480M vs peak $1,500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "ABSI",
-"check": "peak_build",
-"severity": "low",
-"detail": "50,000 x $8,000 = $400M vs peak $1,200M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
 ]
 },
 {
@@ -461,14 +135,30 @@
 ]
 },
 {
-"t": "CNXU",
-"check": "peak_build",
-"severity": "low",
-"detail": "71,429 x $2,000 = $143M vs peak $100M",
+"t": "ABEO",
+"check": "text_peak",
+"severity": "med",
+"detail": "val_note says 'Peak $250M'; live peak $185M",
 "fields": [
-"treated",
-"net_price",
-"peak_sales"
+"val_note"
+]
+},
+{
+"t": "DERM",
+"check": "text_peak",
+"severity": "med",
+"detail": "pitch says '$300M peak'; live peak $200M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "DERM",
+"check": "text_peak",
+"severity": "med",
+"detail": "ol_sum says '$300M peak'; live peak $200M",
+"fields": [
+"ol_sum"
 ]
 },
 {
@@ -478,6 +168,15 @@
 "detail": "peak_basis says '$196M cash'; live cash $114M",
 "fields": [
 "peak_basis"
+]
+},
+{
+"t": "MDWD",
+"check": "text_peak",
+"severity": "med",
+"detail": "val_note says 'Peak $500M'; live peak $306M",
+"fields": [
+"val_note"
 ]
 },
 {
@@ -499,17 +198,6 @@
 ]
 },
 {
-"t": "MDWD",
-"check": "peak_build",
-"severity": "low",
-"detail": "10,000 x $12,000 = $120M vs peak $500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
 "t": "OTLK",
 "check": "text_cash",
 "severity": "low",
@@ -528,17 +216,6 @@
 ]
 },
 {
-"t": "KOD",
-"check": "peak_build",
-"severity": "low",
-"detail": "35,000 x $10,000 = $350M vs peak $3,500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
 "t": "SRZN",
 "check": "text_cash",
 "severity": "low",
@@ -548,69 +225,12 @@
 ]
 },
 {
-"t": "SRZN",
-"check": "peak_build",
-"severity": "low",
-"detail": "10,000 x $15,000 = $150M vs peak $1,000M",
+"t": "AQST",
+"check": "text_peak",
+"severity": "med",
+"detail": "val_note says 'peak $140M'; live peak $102M",
 "fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "BLTE",
-"check": "peak_build",
-"severity": "low",
-"detail": "50,000 x $120,000 = $6,000M vs peak $1,400M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "IRD",
-"check": "peak_build",
-"severity": "low",
-"detail": "700 x $1,000,000 = $700M vs peak $60M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "IRWD",
-"check": "peak_build",
-"severity": "low",
-"detail": "3,000 x $300,000 = $900M vs peak $600M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "SPRY",
-"check": "peak_build",
-"severity": "low",
-"detail": "660,000 x $710 = $469M vs peak $300M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "PHVS",
-"check": "peak_build",
-"severity": "low",
-"detail": "6,000 x $300,000 = $1,800M vs peak $1,200M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
+"val_note"
 ]
 },
 {
@@ -632,58 +252,12 @@
 ]
 },
 {
-"t": "AGMB",
-"check": "peak_build",
-"severity": "low",
-"detail": "14,000 x $60,000 = $840M vs peak $2,000M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "EPRX",
-"check": "peak_build",
-"severity": "low",
-"detail": "4,200 x $25,000 = $105M vs peak $500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "ABVX",
-"check": "peak_build",
-"severity": "low",
-"detail": "86,400 x $55,000 = $4,752M vs peak $3,000M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
 "t": "ODTX",
-"check": "peak_build",
-"severity": "low",
-"detail": "25,000 x $40,000 = $1,000M vs peak $3,000M",
+"check": "text_peak",
+"severity": "med",
+"detail": "val_note says 'Peak $3B'; live peak $1,400M",
 "fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "VRDN",
-"check": "peak_build",
-"severity": "low",
-"detail": "6,000 x $350,000 = $2,100M vs peak $1,500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
+"val_note"
 ]
 },
 {
@@ -696,100 +270,12 @@
 ]
 },
 {
-"t": "MGTX",
-"check": "peak_build",
-"severity": "low",
-"detail": "8,000 x $750,000 = $6,000M vs peak $450M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "TVTX",
-"check": "peak_build",
-"severity": "low",
-"detail": "13,000 x $115,000 = $1,495M vs peak $2,200M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "AUPH",
-"check": "peak_build",
-"severity": "low",
-"detail": "10,000 x $65,000 = $650M vs peak $500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "TGTX",
-"check": "peak_build",
-"severity": "low",
-"detail": "20,000 x $70,000 = $1,400M vs peak $2,000M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "KNSA",
-"check": "peak_build",
-"severity": "low",
-"detail": "9,000 x $350,000 = $3,150M vs peak $1,800M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "MIRM",
-"check": "peak_build",
-"severity": "low",
-"detail": "12,000 x $120,000 = $1,440M vs peak $600M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
 "t": "PRME",
 "check": "text_cash",
 "severity": "low",
 "detail": "ol_sum says '$61M of cash'; live cash $196M",
 "fields": [
 "ol_sum"
-]
-},
-{
-"t": "PRME",
-"check": "peak_build",
-"severity": "low",
-"detail": "2,000 x $1,500,000 = $3,000M vs peak $750M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "MESO",
-"check": "peak_build",
-"severity": "low",
-"detail": "3,000 x $300,000 = $900M vs peak $200M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
 ]
 },
 {
@@ -802,43 +288,19 @@
 ]
 },
 {
-"t": "IFRX",
-"check": "peak_build",
-"severity": "low",
-"detail": "40,000 x $80,000 = $3,200M vs peak $1,500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "ORKA",
-"check": "peak_build",
-"severity": "low",
-"detail": "120,000 x $50,000 = $6,000M vs peak $4,000M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "ANAB",
-"check": "peak_build",
-"severity": "low",
-"detail": "20,000 x $75,000 = $1,500M vs peak $2,700M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
 "t": "PYPD",
 "check": "text_cash",
 "severity": "low",
 "detail": "pitch says '$16M cash'; live cash $30M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "PYPD",
+"check": "text_peak",
+"severity": "med",
+"detail": "pitch says '$120M peak'; live peak $46M",
 "fields": [
 "pitch"
 ]
@@ -853,177 +315,12 @@
 ]
 },
 {
-"t": "VALN",
-"check": "peak_build",
-"severity": "low",
-"detail": "3,000,000 x $120 = $360M vs peak $1,500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "AVIR",
-"check": "peak_build",
-"severity": "low",
-"detail": "6,000 x $20,000 = $120M vs peak $300M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
 "t": "DTIL",
 "check": "text_cash",
 "severity": "low",
 "detail": "pitch says '$82M cash'; live cash $225M",
 "fields": [
 "pitch"
-]
-},
-{
-"t": "PCVX",
-"check": "peak_build",
-"severity": "low",
-"detail": "25,000,000 x $250 = $6,250M vs peak $3,500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "ASMB",
-"check": "peak_build",
-"severity": "low",
-"detail": "4,800 x $6,000 = $29M vs peak $400M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "GYRE",
-"check": "peak_build",
-"severity": "low",
-"detail": "12,000 x $3,000 = $36M vs peak $500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "KRRO",
-"check": "peak_build",
-"severity": "low",
-"detail": "6,000 x $150,000 = $900M vs peak $200M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "AMPH",
-"check": "peak_build",
-"severity": "low",
-"detail": "130,000 x $450 = $58M vs peak $830M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "ASND",
-"check": "peak_build",
-"severity": "low",
-"detail": "20,000 x $150,000 = $3,000M vs peak $5,500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "IRON",
-"check": "peak_build",
-"severity": "low",
-"detail": "40,000 x $220,000 = $8,800M vs peak $800M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "ZVRA",
-"check": "peak_build",
-"severity": "low",
-"detail": "1,750 x $300,000 = $525M vs peak $300M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "MNPR",
-"check": "peak_build",
-"severity": "low",
-"detail": "8,000 x $100,000 = $800M vs peak $350M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "RZLT",
-"check": "peak_build",
-"severity": "low",
-"detail": "600 x $350,000 = $210M vs peak $150M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "XERS",
-"check": "peak_build",
-"severity": "low",
-"detail": "300,000 x $8,000 = $2,400M vs peak $1,200M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "MBX",
-"check": "peak_build",
-"severity": "low",
-"detail": "13,000 x $160,000 = $2,080M vs peak $1,600M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "GALT",
-"check": "peak_build",
-"severity": "low",
-"detail": "60,000 x $35,000 = $2,100M vs peak $900M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
 ]
 },
 {
@@ -1045,69 +342,12 @@
 ]
 },
 {
-"t": "VKTX",
-"check": "peak_build",
-"severity": "low",
-"detail": "120,000 x $5,000 = $600M vs peak $2,500M",
+"t": "CPIX",
+"check": "text_peak",
+"severity": "med",
+"detail": "val_note says 'Peak $360M'; live peak $260M",
 "fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "KLRA",
-"check": "peak_build",
-"severity": "low",
-"detail": "300,000 x $6,000 = $1,800M vs peak $3,000M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "WVE",
-"check": "peak_build",
-"severity": "low",
-"detail": "10,000 x $800,000 = $8,000M vs peak $600M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "VCEL",
-"check": "peak_build",
-"severity": "low",
-"detail": "12,000 x $40,000 = $480M vs peak $850M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "SLDB",
-"check": "peak_build",
-"severity": "low",
-"detail": "1,200 x $2,100,000 = $2,520M vs peak $1,400M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "SRRK",
-"check": "peak_build",
-"severity": "low",
-"detail": "8,000 x $450,000 = $3,600M vs peak $1,600M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
+"val_note"
 ]
 },
 {
@@ -1129,28 +369,6 @@
 ]
 },
 {
-"t": "OVID",
-"check": "peak_build",
-"severity": "low",
-"detail": "15,000 x $40,000 = $600M vs peak $1,000M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "STOK",
-"check": "peak_build",
-"severity": "low",
-"detail": "6,000 x $300,000 = $1,800M vs peak $1,000M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
 "t": "NGEN",
 "check": "text_cash",
 "severity": "low",
@@ -1160,122 +378,12 @@
 ]
 },
 {
-"t": "VYGR",
-"check": "peak_build",
-"severity": "low",
-"detail": "67,000 x $300,000 = $20,100M vs peak $2,000M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "MNOV",
-"check": "peak_build",
-"severity": "low",
-"detail": "480 x $60,000 = $29M vs peak $350M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "CGTX",
-"check": "peak_build",
-"severity": "low",
-"detail": "5,200 x $18,000 = $94M vs peak $700M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
 "t": "ATHE",
 "check": "text_cash",
 "severity": "low",
 "detail": "call_reason says '$41.3M of cash'; live cash $27M",
 "fields": [
 "call_reason"
-]
-},
-{
-"t": "ACAD",
-"check": "peak_build",
-"severity": "low",
-"detail": "38,000 x $15,000 = $570M vs peak $1,500M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "LXRX",
-"check": "peak_build",
-"severity": "low",
-"detail": "24,000 x $25,000 = $600M vs peak $20M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "ANIK",
-"check": "peak_build",
-"severity": "low",
-"detail": "40,000 x $1,500 = $60M vs peak $150M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "HELP",
-"check": "peak_build",
-"severity": "low",
-"detail": "14,000 x $10,000 = $140M vs peak $1,000M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "LTGO",
-"check": "peak_build",
-"severity": "low",
-"detail": "560,000 x $330 = $185M vs peak $400M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "BLSM",
-"check": "peak_build",
-"severity": "low",
-"detail": "8,000 x $180,000 = $1,440M vs peak $800M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
-"t": "CUVL",
-"check": "peak_build",
-"severity": "low",
-"detail": "1,500 x $130,000 = $195M vs peak $90M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
 ]
 },
 {
@@ -1297,320 +405,12 @@
 ]
 },
 {
-"t": "ADRX",
-"check": "peak_build",
-"severity": "low",
-"detail": "2,800 x $400,000 = $1,120M vs peak $800M",
-"fields": [
-"treated",
-"net_price",
-"peak_sales"
-]
-},
-{
 "t": "RTSN",
 "check": "text_cash",
 "severity": "low",
 "detail": "ol_sum says '$13M of cash'; live cash $54M",
 "fields": [
 "ol_sum"
-]
-},
-{
-"t": "JAZZ",
-"check": "peak",
-"severity": "low",
-"detail": "25K treated = 179% of a 14K yearly pool (gea_her2) x $200,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "ZYME",
-"check": "peak",
-"severity": "low",
-"detail": "10K treated = 71% of a 14K yearly pool (gea_her2) x $200,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "ANIX",
-"check": "peak",
-"severity": "low",
-"detail": "net price $40,000 outside the oncology/cg range $100,000-$700,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "NUVB",
-"check": "peak",
-"severity": "low",
-"detail": "5K treated = 114% of a 4K yearly pool (nsclc_ros1) x $175,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "NTHI",
-"check": "peak",
-"severity": "low",
-"detail": "4K treated = 89% of a 4K yearly pool (glioma_idh) x $20,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "IDYA",
-"check": "peak",
-"severity": "low",
-"detail": "2K treated = 71% of a 4K yearly pool (uveal_met) x $200,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "FENC",
-"check": "peak",
-"severity": "low",
-"detail": "10K treated = 91% of a 11K yearly pool (cis_hearing) x $20,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "BBIO",
-"check": "peak",
-"severity": "low",
-"detail": "peak $6.4B with no recorded basis",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "CYTK",
-"check": "peak",
-"severity": "low",
-"detail": "peak $3.4B with no recorded basis",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "RNA",
-"check": "peak",
-"severity": "med",
-"detail": "1K treated = 68% of a 2K pool (prkag2) x $300,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "LGVN",
-"check": "peak",
-"severity": "low",
-"detail": "net price $250,000 outside the ultra/cg range $300,000-$4,500,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "EOLS",
-"check": "peak",
-"severity": "low",
-"detail": "net price $600 outside the specialty/bio range $3,000-$250,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "IRD",
-"check": "peak",
-"severity": "med",
-"detail": "60 one-time treatments a year from a 370 pool (~6 yrs to use it up); 60 one-time treatments a year > 11 new patients a year",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "ARTV",
-"check": "peak",
-"severity": "low",
-"detail": "21K one-time treatments a year from a 120K pool (~6 yrs to use it up)",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "KYTX",
-"check": "peak",
-"severity": "med",
-"detail": "667 one-time treatments a year > 600 new patients a year",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "SIGA",
-"check": "peak",
-"severity": "low",
-"detail": "peak $200M with no net price",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "NVAX",
-"check": "peak",
-"severity": "med",
-"detail": "net price $30 outside the oncology/bio range $10,000-$500,000; 15.0M treated = 14286% of a 105K yearly pool (gastric_cldn_1l_all) x $30",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "UTHR",
-"check": "peak",
-"severity": "low",
-"detail": "peak $4.2B with no recorded basis",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "BMRN",
-"check": "peak",
-"severity": "low",
-"detail": "25K treated = 114% of a 22K pool (achon) x $200,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "DNLI",
-"check": "peak",
-"severity": "med",
-"detail": "1K treated = 108% of a 1K pool (mps2) x $500,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "RARE",
-"check": "peak",
-"severity": "low",
-"detail": "15K treated = 62% of a 24K pool (xlh) x $100,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "PLYX",
-"check": "peak",
-"severity": "low",
-"detail": "2K treated = 150% of a 1K pool (batten) x $80,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "SRPT",
-"check": "peak",
-"severity": "med",
-"detail": "2K one-time treatments a year > 960 new patients a year",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "CAPR",
-"check": "peak",
-"severity": "med",
-"detail": "3K one-time treatments a year > 960 new patients a year",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "AXSM",
-"check": "peak",
-"severity": "low",
-"detail": "peak $4.0B with no recorded basis",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "HALO",
-"check": "peak",
-"severity": "low",
-"detail": "peak $2.6B with no net price",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "NBIX",
-"check": "peak",
-"severity": "low",
-"detail": "peak $4.5B with no recorded basis",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
 ]
 },
 {
@@ -1733,7 +533,7 @@
 {
 "t": "YARW",
 "check": "balance",
-"severity": "low",
+"severity": "med",
 "detail": "market cap $503M vs price x SEC shares $218M",
 "fields": [
 "mc"
@@ -1787,7 +587,7 @@
 {
 "t": "PVLA",
 "check": "odds",
-"severity": "low",
+"severity": "med",
 "detail": "no odds evidence recorded (framework base 88% vs our 90%)",
 "fields": [
 "odds_ev"
@@ -1823,10 +623,208 @@
 {
 "t": "YARW",
 "check": "odds",
-"severity": "low",
+"severity": "med",
 "detail": "no odds evidence recorded (framework base 23% vs our 23%)",
 "fields": [
 "odds_ev"
+]
+},
+{
+"t": "CRSP",
+"check": "peak_math",
+"severity": "low",
+"detail": "peak arithmetic not sourced: 6.0M adults with severe hypertriglyceridemia, US ~3M + EU5… × 5% refractory: TG>=880 or pa",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "COAG",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 67K symptomatic VWD, US+EU5 × 25% type 3 + severe type 1/2 + heavy… × 35% share × $200K/yr",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "XFOR",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 50K people with chronic neutropenia, US × 50% ANC <1,000 with infections, 4WARD-like × 24%",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "CTMX",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 55K 3L+ metastatic CRC patients treated a year, US+EU5 × 35% share × $190K/yr net × 60% co",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "URGN",
+"check": "peak_math",
+"severity": "low",
+"detail": "peak arithmetic not sourced: 59K recurrent LG-IR-NMIBC patients a year, US × 17% share × $80K/course net = $802M",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "OLMA",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 100K HR+/HER2- metastatic breast cancer patients reaching 2L… × 45% ESR1-mutant × 20% shar",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "RNA",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 3.0K diagnosed PRKAG2 syndrome, US+EU5 × 45% share × $300K/yr net = $405M",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "KOD",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 3.0M patients on intravitreal anti-VEGF, US+EU5 × 10% share × $10K/yr net = $3.0B",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "SRZN",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 1.8M nAMD + DME patients on anti-VEGF, US+EU5 × 5.0% share × $10K/yr net = $927M",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "LENZ",
+"check": "peak_math",
+"severity": "low",
+"detail": "peak arithmetic not sourced: 128.0M US adults with presbyopia × 0.2% share × $400/yr net = $102M",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "MAZE",
+"check": "peak_math",
+"severity": "low",
+"detail": "peak arithmetic not sourced: 250K people with APOL1-mediated kidney disease, US+Europe × 50% proteinuric, progressing ×",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "PHAR",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 1.4K living APDS patients, US+EU+JP × 60% share × $380K/yr net = $319M",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "MESO",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 400 pediatric steroid-refractory aGvHD cases a year, US × 45% share × $1M/course net = $20",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "VXRT",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 60.0M US adults aged 65+ × 3.5% share × $120/course net = $252M",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "GYRE",
+"check": "peak_math",
+"severity": "low",
+"detail": "peak arithmetic not sourced: 2.6M China chronic hepatitis B patients with diagnosed liver… × 6.5% share × $3K/yr net = ",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "MDGL",
+"check": "peak_math",
+"severity": "low",
+"detail": "peak arithmetic not sourced: 530K diagnosed MASH F2-F3 patients, US × 25% share × $40K/yr net × 90% compliance = $4.8B",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "GALT",
+"check": "peak_math",
+"severity": "low",
+"detail": "peak arithmetic not sourced: 245K diagnosed compensated MASH cirrhosis with portal… × 10% share × $35K/yr net = $858M",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "WVE",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 25K living DMD patients, US+EU5 × 8% exon-53 skip amenable × 40% share × $650K/yr net = $5",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "CAMP",
+"check": "peak_math",
+"severity": "low",
+"detail": "peak arithmetic not sourced: 20K living SYNGAP1-related disorder patients, US+EU5 × 35% genetically diagnosed and treat",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "OKYO",
+"check": "peak_math",
+"severity": "low",
+"detail": "peak arithmetic not sourced: 250K US neuropathic corneal pain patients × 6.0% share × $12K/yr net × 75% compliance = $1",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "NTRB",
+"check": "peak_math",
+"severity": "low",
+"detail": "peak arithmetic not sourced: 310K US patients on transdermal fentanyl × 15% share × $3K/yr net = $153M",
+"fields": [
+"peak_build"
+]
+},
+{
+"t": "CTY",
+"check": "peak_math",
+"severity": "med",
+"detail": "peak arithmetic not sourced: 6.0M US adults on long-term oral anticoagulation, living × 10% share × $5K/yr net = $3.0B",
+"fields": [
+"peak_build"
 ]
 }
 ]

@@ -1,7 +1,7 @@
 {
- "asof": "2026-12-18",
+ "asof": "2026-12-19",
  "n_checked": 399,
- "n_flags": 31,
+ "n_flags": 25,
  "n_accepted": 3,
  "flags": {
   "JAZZ": {
@@ -19,86 +19,38 @@
   "ZYME": {
    "call": "WATCH",
    "peak": 2000000000.0,
-   "net_price": 200000,
+   "net_price": 140000,
    "pool_key": "gea_her2",
    "pool": 14000,
    "category": "oncology",
    "rules": [
     "pool_share"
    ],
-   "detail": "10K treated = 71% of a 14K yearly pool (gea_her2) x $200,000"
-  },
-  "ANIX": {
-   "call": "AVOID",
-   "peak": 80000000.0,
-   "net_price": 40000,
-   "pool_key": "ovarian",
-   "pool": 27000,
-   "category": "cellgene",
-   "rules": [
-    "price_range"
-   ],
-   "detail": "net price $40,000 outside the oncology/cg range $100,000-$700,000"
+   "detail": "14K treated = 102% of a 14K yearly pool (gea_her2) x $140,000"
   },
   "NUVB": {
    "call": "WATCH",
    "peak": 800000000.0,
-   "net_price": 175000,
+   "net_price": 260000,
    "pool_key": "nsclc_ros1",
    "pool": 4000,
    "category": "oncology",
    "rules": [
     "pool_share"
    ],
-   "detail": "5K treated = 114% of a 4K yearly pool (nsclc_ros1) x $175,000"
-  },
-  "NTHI": {
-   "call": "AVOID",
-   "peak": 80000000.0,
-   "net_price": 20000,
-   "pool_key": "glioma_idh",
-   "pool": 4500,
-   "category": "oncology",
-   "rules": [
-    "pool_share"
-   ],
-   "detail": "4K treated = 89% of a 4K yearly pool (glioma_idh) x $20,000"
-  },
-  "IDYA": {
-   "call": "WATCH",
-   "peak": 500000000.0,
-   "net_price": 200000,
-   "pool_key": "uveal_met",
-   "pool": 3500,
-   "category": "oncology",
-   "rules": [
-    "pool_share"
-   ],
-   "detail": "2K treated = 71% of a 4K yearly pool (uveal_met) x $200,000"
+   "detail": "3K treated = 77% of a 4K yearly pool (nsclc_ros1) x $260,000"
   },
   "FENC": {
    "call": "WATCH",
    "peak": 200000000.0,
-   "net_price": 20000,
+   "net_price": 25000,
    "pool_key": "cis_hearing",
    "pool": 11000,
    "category": "oncology",
    "rules": [
     "pool_share"
    ],
-   "detail": "10K treated = 91% of a 11K yearly pool (cis_hearing) x $20,000"
-  },
-  "BBIO": {
-   "call": "WATCH",
-   "peak": 6400000000.0,
-   "net_price": 200000,
-   "pool_key": "attr",
-   "pool": 300000,
-   "category": "orphan",
-   "rules": [
-    "no_basis"
-   ],
-   "detail": "peak $6.4B with no recorded basis"
+   "detail": "8K treated = 73% of a 11K yearly pool (cis_hearing) x $25,000"
   },
   "CYTK": {
    "call": "WATCH",
@@ -139,7 +91,7 @@
   "KRYS": {
    "call": "WATCH",
    "peak": 1260000000.0,
-   "net_price": 700000,
+   "net_price": 1135000,
    "pool_key": "deb",
    "pool": 6000,
    "category": "cellgene",
@@ -147,24 +99,36 @@
     "one_time",
     "one_time"
    ],
-   "detail": "2K one-time treatments a year from a 6K pool (~3 yrs to use it up); 2K one-time treatments a year > 200 new patients a year"
+   "detail": "1K one-time treatments a year from a 6K pool (~5 yrs to use it up); 1K one-time treatments a year > 200 new patients a year"
   },
   "EOLS": {
    "call": "WATCH",
    "peak": 475000000.0,
-   "net_price": 600,
+   "net_price": 305,
    "pool_key": "aesthetic",
    "pool": 20000000,
    "category": "primary",
    "rules": [
     "price_range"
    ],
-   "detail": "net price $600 outside the specialty/bio range $3,000-$250,000"
+   "detail": "net price $305 outside the specialty/bio range $3,000-$250,000"
+  },
+  "OTLK": {
+   "call": "WATCH",
+   "peak": 150000000.0,
+   "net_price": 550,
+   "pool_key": "wamd",
+   "pool": 3700000,
+   "category": "primary",
+   "rules": [
+    "price_range"
+   ],
+   "detail": "net price $550 outside the specialty/bio range $3,000-$250,000"
   },
   "IRD": {
    "call": "SHORT",
-   "peak": 60000000.0,
-   "net_price": 1000000,
+   "peak": 40000000.0,
+   "net_price": 650000,
    "pool_key": "lca5",
    "pool": 370,
    "category": "cellgene",
@@ -172,31 +136,19 @@
     "one_time",
     "one_time"
    ],
-   "detail": "60 one-time treatments a year from a 370 pool (~6 yrs to use it up); 60 one-time treatments a year > 11 new patients a year"
+   "detail": "62 one-time treatments a year from a 370 pool (~6 yrs to use it up); 62 one-time treatments a year > 11 new patients a year"
   },
   "VRDN": {
    "call": "SHORT",
    "peak": 1500000000.0,
-   "net_price": 350000,
+   "net_price": 360000,
    "pool_key": "ted",
    "pool": 400000,
    "category": "orphan",
    "rules": [
     "price_range"
    ],
-   "detail": "net price $350,000 outside the specialty/bio range $3,000-$250,000"
-  },
-  "ANAB": {
-   "call": "SHORT",
-   "peak": 2700000000.0,
-   "net_price": 75000,
-   "pool_key": "endometrial",
-   "pool": 30000,
-   "category": "oncology",
-   "rules": [
-    "pool_share"
-   ],
-   "detail": "36K treated = 120% of a 30K yearly pool (endometrial) x $75,000"
+   "detail": "net price $360,000 outside the specialty/bio range $3,000-$250,000"
   },
   "ARTV": {
    "call": "WATCH",
@@ -234,18 +186,6 @@
    ],
    "detail": "peak $350M with no net price"
   },
-  "SIGA": {
-   "call": "WATCH",
-   "peak": 200000000.0,
-   "net_price": null,
-   "pool_key": "smallpox",
-   "pool": 0,
-   "category": "primary",
-   "rules": [
-    "no_price"
-   ],
-   "detail": "peak $200M with no net price"
-  },
   "NVAX": {
    "call": "SHORT",
    "peak": 450000000.0,
@@ -258,18 +198,6 @@
     "pool_share"
    ],
    "detail": "net price $30 outside the oncology/bio range $10,000-$500,000; 15.0M treated = 14286% of a 105K yearly pool (gastric_cldn_1l_all) x $30"
-  },
-  "UTHR": {
-   "call": "WATCH",
-   "peak": 4200000000.0,
-   "net_price": 120000,
-   "pool_key": "ipf",
-   "pool": 290000,
-   "category": "orphan",
-   "rules": [
-    "no_basis"
-   ],
-   "detail": "peak $4.2B with no recorded basis"
   },
   "BMRN": {
    "call": "WATCH",
@@ -286,14 +214,14 @@
   "DNLI": {
    "call": "STRONG SHORT",
    "peak": 700000000.0,
-   "net_price": 500000,
+   "net_price": 540000,
    "pool_key": "mps2",
    "pool": 1300,
    "category": "orphan",
    "rules": [
     "pool_share"
    ],
-   "detail": "1K treated = 108% of a 1K pool (mps2) x $500,000"
+   "detail": "1K treated = 100% of a 1K pool (mps2) x $540,000"
   },
   "RARE": {
    "call": "WATCH",
@@ -307,22 +235,10 @@
    ],
    "detail": "15K treated = 62% of a 24K pool (xlh) x $100,000"
   },
-  "PLYX": {
-   "call": "AVOID",
-   "peak": 120000000.0,
-   "net_price": 80000,
-   "pool_key": "batten",
-   "pool": 1000,
-   "category": "orphan",
-   "rules": [
-    "pool_share"
-   ],
-   "detail": "2K treated = 150% of a 1K pool (batten) x $80,000"
-  },
   "SRPT": {
    "call": "LONG",
    "peak": 1000000000.0,
-   "net_price": 600000,
+   "net_price": 400000,
    "pool_key": "dmd",
    "pool": 32000,
    "category": "cellgene",
@@ -355,6 +271,18 @@
    ],
    "detail": "peak $4.0B with no recorded basis"
   },
+  "NGNE": {
+   "call": "LONG",
+   "peak": 1500000000.0,
+   "net_price": 1800000,
+   "pool_key": "rett",
+   "pool": 15000,
+   "category": "cellgene",
+   "rules": [
+    "one_time"
+   ],
+   "detail": "833 one-time treatments a year > 429 new patients a year"
+  },
   "HALO": {
    "call": "WATCH",
    "peak": 2600000000.0,
@@ -384,14 +312,14 @@
   "IMCR": {
    "call": "STRONG BUY",
    "peak": 500000000.0,
-   "net_price": 300000,
+   "net_price": 1000000,
    "pool_key": "uveal_met",
    "pool": 2500,
    "category": "oncology",
    "rules": [
-    "pool_share"
+    "price_range"
    ],
-   "detail": "2K treated = 67% of a 2K pool (uveal_met) x $300,000",
+   "detail": "net price $1,000,000 outside the oncology/bio range $10,000-$500,000",
    "ok": "Approved and the only therapy for HLA-A*02:01+ metastatic uveal melanoma: run-rate ~$430M (9M26 $325M) already treats most eligible patients, so a high share is fact, not an input error"
   },
   "FBIO": {

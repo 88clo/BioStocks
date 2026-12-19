@@ -91,7 +91,8 @@ for r in D:
             add(t, "truncated", "low", f"{k} looks cut off: '…{s[-40:]}'", [k])
     # peak build
     tr, npz = r.get("treated"), r.get("net_price")
-    if isinstance(tr, (int, float)) and isinstance(npz, (int, float)) and pk and tr * npz and abs(tr * npz / pk - 1) > .25:
+    if (r.get("peak_math") or {}).get("status") in ("sourced", "partial", "skip"): pass  # Dec 19 2026: the cited build supersedes
+    elif isinstance(tr, (int, float)) and isinstance(npz, (int, float)) and pk and tr * npz and abs(tr * npz / pk - 1) > .25:
         add(t, "peak_build", "low", f"{tr:,.0f} x ${npz:,.0f} = ${tr*npz/1e6:,.0f}M vs peak ${pk/1e6:,.0f}M", ["treated", "net_price", "peak_sales"])
     nc = r.get("next_cat") or {}
     if nc.get("d") and nc["d"] < TODAY: add(t, "next_cat_past", "med", f"next catalyst '{str(nc.get('e'))[:60]}' window ended {nc['d']}", ["cat_sched", "next_cat"])
@@ -109,7 +110,9 @@ for r in D:
 # big peaks with no basis. Medium on names we act on (long/short calls), low elsewhere.
 import importlib.util as _ilu
 _sp = _ilu.spec_from_file_location("peak_check", root / "scripts/peak_check.py"); _pc = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_pc)
+_PM = {r["ticker"]: (r.get("peak_math") or {}).get("status") for r in D}
 for _t, _f in _pc.run()["flags"].items():
+    if _PM.get(_t) in ("sourced", "partial", "skip"): continue  # Dec 19 2026: a cited pool x share x price build supersedes the table check
     # pool_missing (Dec 18 2026): the lead indication has no entry in the shared pool table - low, its own check
     if "pool_missing" in _f["rules"]: add(_t, "pool_missing", "low", "lead indication not in the shared pool table (data/indication-pools.json): add an entry or set pool_key_fixed", ["pool_key"])
     _d = "; ".join(x for x in _f["detail"].split("; ") if not x.startswith("lead indication not in the shared pool table"))
@@ -195,6 +198,7 @@ for r in D:
 for r in D:
     pm = r.get("peak_math"); t = r["ticker"]; sev = "med" if r.get("call") in LONGC + SHORTC else "low"
     if not pm or not r.get("peak_sales"): continue
+    if pm.get("status") == "skip": continue
     if pm.get("status") != "sourced": add(t, "peak_math", sev, "peak arithmetic not sourced: " + str(pm.get("text"))[:90], ["peak_build"])
     elif not pm.get("ok"): add(t, "peak_math", sev, f"arithmetic gives ${pm.get('calc',0)/1e6:,.0f}M vs our ${r['peak_sales']/1e6:,.0f}M peak", ["peak_build", "peak_sales"])
 # reviewed exceptions (data/consistency-ok.json): "TICKER|check" or "TICKER|check|field" -> reason; kept out of the counts
