@@ -20,6 +20,25 @@
   "date": "2026-11-10",
   "why": "Kura books US sales and splits US profit/loss 50/50 with Kyowa Kirin; tiered double-digit royalties ex-US (~15% assumed); $570M of $1.49B received, about half of the remaining ~$0.92B is tied to the relapsed/KMT2A labels in our peak."
  },
+ "KLRA": {
+  "program": "Ribupatide (KAI-9531, from Hengrui)",
+  "books_sales": "Kailera (ex-Greater China)",
+  "roy_out": 0.08,
+  "src": "10-Q Q3 2026 (Nov 4 2026)",
+  "date": "2026-11-04",
+  "why": "Kailera pays Hengrui tiered royalties from mid-single digits to low-tens of net sales (~8% assumed) plus up to $200M clinical/regulatory and $5.7B commercial milestones (not charged); Hengrui keeps Greater China."
+ },
+ "VALN": {
+  "program": "LB6V / VLA15 Lyme vaccine (Pfizer)",
+  "books_sales": "Pfizer",
+  "terr": 0,
+  "roy_in": 0.18,
+  "dev_share": 0,
+  "milestones": 143000000,
+  "src": "FY2025 results 6-K (Mar 18 2026); 9M 2026 results 6-K (Nov 25 2026)",
+  "date": "2026-11-25",
+  "why": "Pfizer manufactures and sells worldwide; Valneva receives tiered royalties of 14-22% (18% midpoint) plus $143M of initial milestones on approval/commercialization; up to $100M of cumulative sales milestones not credited. Valneva's development co-funding is complete."
+ },
  "NRIX": {
   "program": "Bexobrutideg (NX-5948)",
   "books_sales": "Roche (ex-US); shared US",
