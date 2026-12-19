@@ -42,6 +42,7 @@ if "--digest" not in sys.argv:
     if PRICES: run("scripts/mark_book.py")
     run("scripts/odds_framework.py")
     run("scripts/text_tokens.py")  # Dec 18 2026: stale caps/odds in prose -> live tokens  # Dec 18 2026: odds from base rates + recorded evidence
+    run("scripts/peak_build.py")  # Dec 19 2026: peak arithmetic shown on every card
     run("scripts/build.py", t=1800)
 # ---- digest
 def pc(v): return ("+" if v >= 0 else "−") + f"{abs(v) * 100:.1f}%"

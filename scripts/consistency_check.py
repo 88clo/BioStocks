@@ -190,6 +190,13 @@ for r in D:
     if c["errors"]: add(t, "odds", sev, "odds evidence: " + "; ".join(c["errors"]), ["odds_ev"])
     if isinstance(r.get("pos"), (int, float)) and abs(r["pos"] - c["pos_fw"]) > _TOL and not r.get("pos_override_why"):
         add(t, "odds", sev, f"our odds {r['pos']*100:.0f}% vs framework {c['pos_fw']*100:.0f}% with no written override reason", ["pos"])
+# peak arithmetic (Dec 19 2026, scripts/peak_build.py): every lead's peak must be reproducible as pool x eligible x share x net
+# price, with a source for the pool and for the price; medium on long/short names, low elsewhere
+for r in D:
+    pm = r.get("peak_math"); t = r["ticker"]; sev = "med" if r.get("call") in LONGC + SHORTC else "low"
+    if not pm or not r.get("peak_sales"): continue
+    if pm.get("status") != "sourced": add(t, "peak_math", sev, "peak arithmetic not sourced: " + str(pm.get("text"))[:90], ["peak_build"])
+    elif not pm.get("ok"): add(t, "peak_math", sev, f"arithmetic gives ${pm.get('calc',0)/1e6:,.0f}M vs our ${r['peak_sales']/1e6:,.0f}M peak", ["peak_build", "peak_sales"])
 # reviewed exceptions (data/consistency-ok.json): "TICKER|check" or "TICKER|check|field" -> reason; kept out of the counts
 OK = json.load(open(root / "data/consistency-ok.json")).get("ok", {}) if (root / "data/consistency-ok.json").exists() else {}
 waived = [o for o in out if f"{o['t']}|{o['check']}" in OK or f"{o['t']}|{o['check']}|{o['fields'][0]}" in OK]
