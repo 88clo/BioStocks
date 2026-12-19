@@ -316,3 +316,31 @@ open medium/high consistency flag), calls surviving the ±30% peak / +1 yr / ±1
 25% (Brier from `data/calibration.json`, shrunk to 5 below 30 events), blind audit 10% (`data/audit.json` = {asof, n, errors};
 absent = provisional). Bands: 8+ reliable, 6-8 usable with checks, 4-6 screening only, <4 do not rely. Stored with each weekly
 snapshot so the Snapshot shows the change since last week.
+
+## Odds framework (Dec 18 2026)
+Probability of approval for every not-yet-approved lead and judged program comes from `data/odds-framework.json` via
+`scripts/odds_framework.py` (run in weekly.py and daily.py before the build):
+`pos = odds⁻¹( base odds × structural × Π evidence LR )`, clamped to 1-97%, LR product clamped to [0.1, 20].
+- **Base:** transitions still ahead from the CURRENT stage for the therapy area (BIO/Informa/QLS 2011-2020, Fig. 2).
+  Stages: preclinical (×0.6 assumed), p1, p12 (half of Ph1→2), p2, p23 (half of Ph2→3), p3, filed. Approved leads are
+  outside it: launch odds (pos_comm) stay judged with `pos_comm_why`.
+- **Structural (automatic):** modality (Fig. 10b) and rare disease <200K prevalence, non-oncology (Fig. 8b), each
+  (odds ratio)^0.5, clamped (modality 0.75-1.33, rare 1.0-1.5).
+- **Evidence (per program, closed catalog in the file):** pivotal_positive 6, rct_replicated 2.5, same_molecule_ph3_elsewhere 2,
+  mechanism_validated 1.8, rct_ph2_positive 1.7, biomarker_selected 1.6, regulator_agreed 1.3, single_arm_only 0.8,
+  small_effect 0.7, high_placebo 0.8, prior_failure_same_drug 0.5, class_failure 0.5, safety_signal 0.6, surrogate_risk 0.8,
+  novel_modality 0.8, cmc_risk 0.8, financing_risk 0.9. Each factor once; an `lr` override must stay in the factor's
+  [lo, hi] and carry a `why`.
+- **Shape:** `r.odds_ev = [{"f": "<factor>", "lr": <optional number>, "why": "<≤100 chars>", "src": "<URL>"}]`;
+  optional `r.odds_stage_override` (preclinical|p1|p12|p2|p23|p3|filed) when the stage text is wrong or lagging;
+  optional `r.pos_override_why` to keep a judged pos that differs from the framework (otherwise pos := pos_fw).
+  Programs: the same keys on each `r.programs[]` entry (`p.odds_ev`, `p.stage`, `p.pos_override_why`).
+  Outputs written: `r.pos_base` (all unapproved leads), `r.pos_fw`, `r.pos_chain`, `r.odds_errors`.
+- **Check:** consistency 'odds' (medium on longs/shorts): no odds_ev, invalid evidence, or |pos − pos_fw| > 10 pts without
+  `pos_override_why`. Calibration: `data/calibration.json` → `by_source` compares framework, judged pos, our event p and the
+  market on the same registrational/regulatory events as they resolve (snapshot_expect freezes pf/pj).
+- **Worked examples** (`pipeline/patches/2026-12-18_odds_examples.py`):
+  - ANRO: Ph2 psychiatry base 14% · small molecule ×0.97 · rct_replicated ×2.5 (PAX-D + ALTO-207 Ph2a) · regulator_agreed ×1.3 · high_placebo ×0.9 = 31%.
+  - VOR: Ph3 autoimmune base 61% · mAb ×1.30 · rare ×1.09 · same_molecule_ph3_elsewhere ×2 (China gMG Ph3, approved in China) = 82%.
+  - AGEN: Ph3 oncology base 44% · mAb ×1.30 · single_arm_only ×0.8 · class_failure ×0.5 (CTLA-4 combos in MSS mCRC) = 29%.
+- `python3 scripts/odds_framework.py --dry T1 T2` prints chains without writing.

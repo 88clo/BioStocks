@@ -22,7 +22,7 @@ for e in ev:
     pmk = x.get('pm')
     if pmk is None and up and dn and up > 0 and dn < 0: pmk = -dn / (up - dn)
     y = 1.0 if e['outcome'] == 'good' else 0.0
-    rows.append({'t': e.get('t'), 'ty': x.get('ty') or e.get('ty') or 'other', 'stage': e.get('stage') or '', 'pe': pe, 'pm': pmk, 'y': y})
+    rows.append({'t': e.get('t'), 'ty': x.get('ty') or e.get('ty') or 'other', 'stage': e.get('stage') or '', 'pe': pe, 'pm': pmk, 'y': y, 'pf': x.get('pf'), 'pj': x.get('pj')})
 def brier(L, k): 
     v = [(r[k] - r['y']) ** 2 for r in L if r.get(k) is not None]
     return (sum(v) / len(v), len(v)) if v else (None, 0)
@@ -42,8 +42,18 @@ for ty, L in sorted(by.items(), key=lambda kv: -len(kv[1])):
     if len(L) >= 5 and abs(mp - hit) >= 0.15:
         lessons.append('%s: we gave %d%% on average and %d%% came good (%d events): we were %s; shade new %s odds %s.' % (
             ty, round(mp * 100), round(hit * 100), len(L), 'over-confident' if mp > hit else 'under-confident', ty, 'down' if mp > hit else 'up'))
+# Dec 18 2026: by source - the event probability we used (pe), the market's (pm), and for events on a lead's registrational
+# readout or regulatory decision, the framework's probability of approval (pf, data/odds-framework.json) vs our judged pos (pj)
+# frozen at the time. pf/pj answer a slightly different question (approval, not this event), so they are compared only on
+# events of a registrational or regulatory type and only on the same events for all sources.
+REG = {'pdufa', 'fda', 'regulatory', 'approval', 'ph3', 'phase 3', 'pivotal', 'topline', 'readout', 'data'}
+def _reg(r): return any(k in str(r.get('ty') or '').lower() for k in REG)
+_S = [r for r in rows if _reg(r) and r.get('pf') is not None and r.get('pj') is not None and r.get('pm') is not None]
+by_source = {'n_common': len(_S), 'note': 'Brier on the same registrational/regulatory events; lower is better'}
+for k, lab in (('pf', 'framework'), ('pj', 'judged_pos'), ('pe', 'our_event_p'), ('pm', 'market')):
+    b, m = brier(_S, k); by_source[lab] = b and round(b, 4)
 out = {'w': round(w, 3), 'n': n, 'brier_ours': bo and round(bo, 4), 'brier_market': bm and round(bm, 4), 'w_raw': w_hat and round(w_hat, 3),
-       'prior_events': PRIOR, 'by_type': types, 'lessons': lessons, 'built': dt.date.today().isoformat(),
+       'prior_events': PRIOR, 'by_type': types, 'by_source': by_source, 'lessons': lessons, 'built': dt.date.today().isoformat(),
        'basis': ('%d resolved events: our Brier %.3f vs the market\'s %.3f.' % (n, bo, bm)) if n and bo is not None and bm is not None else
                 'No resolved events with a clear outcome yet: our PoS and the market\'s implied PoS are weighted equally until the record builds.'}
 json.dump(out, open(root / 'data/calibration.json', 'w'), indent=1)
