@@ -168,6 +168,21 @@ for r in D:
     pc = r.get("pos_comm")
     if appr and pk and run >= 0.4 * pk and run < 0.7 * pk and (pc is None or (isinstance(pc, (int, float)) and pc < 0.6 and not r.get("pos_comm_why"))):
         add(t, "wholeco", sev, f"established product (run-rate ${run/1e6:,.0f}M vs ${pk/1e6:,.0f}M peak) on {'default' if pc is None else f'{pc:.0%}'} launch odds: judge pos_comm against the launch so far", ["pos_comm"])
+# odds framework (Dec 18 2026; data/odds-framework.json, scripts/odds_framework.py): every not-yet-approved lead needs its
+# evidence recorded (r.odds_ev), and a judged pos that differs from the framework by more than the tolerance needs a
+# written r.pos_override_why. Medium on long/short names, low elsewhere.
+import importlib.util as _ilu2
+_so = _ilu2.spec_from_file_location("odds_framework", root / "scripts/odds_framework.py"); _of = _ilu2.module_from_spec(_so); _so.loader.exec_module(_of)
+_TOL = _of.FW["limits"]["override_tolerance"]
+for r in D:
+    t = r["ticker"]; sev = "med" if r.get("call") in LONGC + SHORTC else "low"
+    c = _of.compute(r.get("stage"), r.get("ta"), r.get("modality"), r.get("drug"), r.get("prevalence"), r.get("odds_ev"), r.get("odds_stage_override"))
+    if not c: continue
+    if not r.get("odds_ev"):
+        add(t, "odds", sev, f"no odds evidence recorded (framework base {c['pos_base']*100:.0f}% vs our {round((r.get('pos') or 0)*100)}%)", ["odds_ev"]); continue
+    if c["errors"]: add(t, "odds", sev, "odds evidence: " + "; ".join(c["errors"]), ["odds_ev"])
+    if isinstance(r.get("pos"), (int, float)) and abs(r["pos"] - c["pos_fw"]) > _TOL and not r.get("pos_override_why"):
+        add(t, "odds", sev, f"our odds {r['pos']*100:.0f}% vs framework {c['pos_fw']*100:.0f}% with no written override reason", ["pos"])
 # reviewed exceptions (data/consistency-ok.json): "TICKER|check" or "TICKER|check|field" -> reason; kept out of the counts
 OK = json.load(open(root / "data/consistency-ok.json")).get("ok", {}) if (root / "data/consistency-ok.json").exists() else {}
 waived = [o for o in out if f"{o['t']}|{o['check']}" in OK or f"{o['t']}|{o['check']}|{o['fields'][0]}" in OK]

@@ -1,0 +1,105 @@
+{
+ "_about": "Odds framework (Dec 18 2026). Probability of approval (PoA) for a program = the base rate for its CURRENT stage and therapy area, times small structural adjustments (modality, rare disease), times evidence likelihood ratios (LRs) recorded per program in odds_ev. LRs multiply the ODDS (p/(1-p)), not the probability, so evidence cannot push a probability past 1 and the same evidence moves a 10% program and a 60% program by a consistent amount of information. Computed by scripts/odds_framework.py; a judged value that differs needs a written pos_override_why.",
+ "source": {
+  "title": "BIO, Informa Pharma Intelligence, QLS Advisors: Clinical Development Success Rates 2011-2020 (Feb 2021)",
+  "url": "https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020",
+  "pdf": "https://www.cphi-online.com/46/resourcefile/11/36/30/2021 Clinical Development Success Rates 2011-2020 v17.pdf",
+  "tables": "Fig. 1/5b overall phase transitions; Fig. 2 by disease area; Fig. 8b rare vs chronic high-prevalence (non-oncology); Fig. 10b by modality; Fig. 11 biomarker preselection. 12,728 transitions, 2011-2020."
+ },
+ "overall": {"p12": 0.520, "p23": 0.289, "p3n": 0.578, "pna": 0.906},
+ "by_area": {
+  "Hematology":        {"p12": 0.696, "p23": 0.481, "p3n": 0.768, "pna": 0.931},
+  "Metabolic":         {"p12": 0.618, "p23": 0.450, "p3n": 0.636, "pna": 0.875},
+  "Infectious disease":{"p12": 0.578, "p23": 0.384, "p3n": 0.640, "pna": 0.929},
+  "Others":            {"p12": 0.636, "p23": 0.386, "p3n": 0.600, "pna": 0.884},
+  "Ophthalmology":     {"p12": 0.716, "p23": 0.355, "p3n": 0.512, "pna": 0.911},
+  "Autoimmune":        {"p12": 0.552, "p23": 0.314, "p3n": 0.653, "pna": 0.941},
+  "Allergy":           {"p12": 0.564, "p23": 0.283, "p3n": 0.647, "pna": 1.000},
+  "Gastroenterology":  {"p12": 0.467, "p23": 0.342, "p3n": 0.571, "pna": 0.909},
+  "Respiratory":       {"p12": 0.559, "p23": 0.219, "p3n": 0.645, "pna": 0.956},
+  "Psychiatry":        {"p12": 0.527, "p23": 0.268, "p3n": 0.563, "pna": 0.912},
+  "Endocrine":         {"p12": 0.433, "p23": 0.266, "p3n": 0.662, "pna": 0.863},
+  "Neurology":         {"p12": 0.477, "p23": 0.268, "p3n": 0.531, "pna": 0.867},
+  "Oncology":          {"p12": 0.488, "p23": 0.246, "p3n": 0.477, "pna": 0.920},
+  "Cardiovascular":    {"p12": 0.500, "p23": 0.210, "p3n": 0.552, "pna": 0.825},
+  "Urology":           {"p12": 0.409, "p23": 0.150, "p3n": 0.692, "pna": 0.846}
+ },
+ "area_map": {
+  "_why": "Our therapy-area tag (r.ta) -> the report's disease area. Blood cancers are Oncology in the report; Hematology is non-malignant. Regex, first match wins.",
+  "rules": [
+   ["^Cancer", "Oncology"],
+   ["^Blood", "Hematology"],
+   ["^Metabolic", "Metabolic"],
+   ["^Infectious", "Infectious disease"],
+   ["^Eye", "Ophthalmology"],
+   ["allergy", "Allergy"],
+   ["^Immuno", "Autoimmune"],
+   ["^(GI|Liver)", "Gastroenterology"],
+   ["^Lung", "Respiratory"],
+   ["^Psych", "Psychiatry"],
+   ["^(Neuro|Neurodegeneration|Pain|Muscle)", "Neurology"],
+   ["^Cardio", "Cardiovascular"],
+   ["^Kidney", "Others"],
+   ["^Derm", "Others"]
+  ],
+  "default": "Others"
+ },
+ "by_modality": {
+  "_why": "Fig. 10b. Applied as a structural odds adjustment: (odds of the modality's remaining-stage product / odds of the overall remaining-stage product)^0.5, clamped to [0.75, 1.33]. The square root and clamp guard against double counting with the area base and against tiny late-stage samples (gene therapy n=10 at Ph3, 2 at filing).",
+  "small_molecule": {"p12": 0.526, "p23": 0.280, "p3n": 0.569, "pna": 0.895},
+  "mab":            {"p12": 0.547, "p23": 0.341, "p3n": 0.681, "pna": 0.954},
+  "adc":            {"p12": 0.417, "p23": 0.415, "p3n": 0.625, "pna": 1.000},
+  "protein":        {"p12": 0.516, "p23": 0.330, "p3n": 0.617, "pna": 0.897},
+  "vaccine":        {"p12": 0.527, "p23": 0.316, "p3n": 0.581, "pna": 1.000},
+  "gene_therapy":   {"p12": 0.519, "p23": 0.386, "p3n": 0.500, "pna": 1.000},
+  "cell_therapy":   {"p12": 0.442, "p23": 0.588, "p3n": 0.667, "pna": 1.000, "_note": "CAR-T is the only cell-therapy row in the report"},
+  "sirna":          {"p12": 0.700, "p23": 0.289, "p3n": 0.667, "pna": 1.000},
+  "antisense":      {"p12": 0.609, "p23": 0.200, "p3n": 0.643, "pna": 0.667}
+ },
+ "modality_map": [
+  ["Small molecule", "small_molecule"],
+  ["Antibody|Bispecific", "mab"],
+  ["ADC", "adc"],
+  ["Vaccine", "vaccine"],
+  ["Gene therapy", "gene_therapy"],
+  ["Cell therapy", "cell_therapy"],
+  ["RNA", "sirna|antisense"],
+  ["Peptide", "protein"]
+ ],
+ "rare": {
+  "_why": "Fig. 8b (non-oncology): rare-disease programs 67.4/44.6/60.4/93.6 vs overall. Applied as a structural adjustment (odds ratio)^0.5, clamped [1.0, 1.5], to non-oncology programs whose prevalence field is under 200,000.",
+  "p12": 0.674, "p23": 0.446, "p3n": 0.604, "pna": 0.936,
+  "prevalence_below": 200000
+ },
+ "stages": {
+  "_why": "Stage -> the transitions still ahead. Combined stages count half of the first transition (geometric). Preclinical has no row in the report: IND-enabling to first-in-human is assumed 60% (an assumption, not sourced). Approved leads are outside the framework: launch odds (pos_comm) stay judged with a written reason, because no published base rate for 'reaching the judged peak' exists.",
+  "preclinical": [["pre", 0.6], ["p12", 1], ["p23", 1], ["p3n", 1], ["pna", 1]],
+  "p1":   [["p12", 1], ["p23", 1], ["p3n", 1], ["pna", 1]],
+  "p12":  [["p12", 0.5], ["p23", 1], ["p3n", 1], ["pna", 1]],
+  "p2":   [["p23", 1], ["p3n", 1], ["pna", 1]],
+  "p23":  [["p23", 0.5], ["p3n", 1], ["pna", 1]],
+  "p3":   [["p3n", 1], ["pna", 1]],
+  "filed":[["pna", 1]]
+ },
+ "factors": {
+  "_why": "Closed catalog. Each factor at most once per program. lr = default likelihood ratio on the odds; a program may set its own lr only within [lo, hi] and must say why. Factors describe EVIDENCE about this program, not opinions about the market. Do not use a factor whose effect the stage already contains (e.g. do not add pivotal_positive to a Filed program: filing already assumes the pivotal data).",
+  "pivotal_positive":       {"lr": 6.0, "lo": 3.0, "hi": 10.0, "def": "Registrational trial(s) met the primary endpoint; stage label has not yet moved to Filed", "why": "Ph3->approval vs Ph3 base: 57.8%x90.6% (odds 1.1) rises to ~85-90% once pivotal data are positive (odds ~6-9)"},
+  "rct_ph2_positive":       {"lr": 1.7, "lo": 1.2, "hi": 2.5, "def": "A randomized, controlled Ph2 of this program met its primary endpoint on the registrational (or an accepted surrogate) endpoint", "why": "Ph3 success after a positive randomized Ph2 runs ~65-70% vs the 58% average"},
+  "rct_replicated":         {"lr": 2.5, "lo": 1.7, "hi": 3.5, "def": "Two or more independent positive randomized trials of the same molecule in this indication (any phase, incl. academic); use instead of rct_ph2_positive", "why": "Replication is the strongest predictor short of a pivotal win"},
+  "same_molecule_ph3_elsewhere": {"lr": 2.0, "lo": 1.4, "hi": 3.0, "def": "The same molecule had a positive randomized Ph3 or approval in this indication in another region (e.g. China) or a closely related indication with the same biology", "why": "Same drug and endpoint; residual risk is population, placebo and regulator differences"},
+  "mechanism_validated":    {"lr": 1.8, "lo": 1.3, "hi": 2.5, "def": "The mechanism/target is already approved in this indication (fast follower) and our program's data are in line with the approved drug", "why": "Removes biological risk; leaves execution and differentiation"},
+  "biomarker_selected":     {"lr": 1.6, "lo": 1.2, "hi": 2.0, "def": "Patients are preselected by a biomarker tied to the mechanism", "why": "Report Fig. 11: LOA 15.9% with preselection vs 7.6% without"},
+  "regulator_agreed":       {"lr": 1.3, "lo": 1.1, "hi": 1.6, "def": "FDA/EMA agreed the registrational design or endpoint (SPA, documented EOP2 agreement), or Breakthrough designation", "why": "Removes design/endpoint risk, not efficacy risk"},
+  "single_arm_only":        {"lr": 0.8, "lo": 0.6, "hi": 1.0, "def": "All efficacy evidence is uncontrolled where approval will need a randomized trial", "why": "Single-arm effects shrink in randomized trials"},
+  "small_effect":           {"lr": 0.7, "lo": 0.5, "hi": 0.9, "def": "Controlled effect is small vs standard of care or near the clinically meaningful threshold", "why": "Small effects often fail to replicate at Ph3 scale"},
+  "high_placebo":           {"lr": 0.8, "lo": 0.6, "hi": 0.9, "def": "Indication with high/variable placebo response (depression, pain, IBS, some neurology) and no prior controlled win for this program", "why": "Placebo variance is the main cause of Ph3 failure in these areas beyond the area base"},
+  "prior_failure_same_drug":{"lr": 0.5, "lo": 0.3, "hi": 0.7, "def": "This drug missed a primary endpoint in a prior Ph2/Ph3 in this or a closely related indication", "why": "Missed trials predict further misses even after redesign"},
+  "class_failure":          {"lr": 0.5, "lo": 0.3, "hi": 0.8, "def": "Same mechanism/class failed a Ph3 (or several Ph2s) in this indication", "why": "Biology risk shown by others"},
+  "safety_signal":          {"lr": 0.6, "lo": 0.3, "hi": 0.85, "def": "Clinically meaningful safety signal: treatment-related deaths, clinical hold, or a likely boxed warning that may block approval", "why": "Safety is a leading cause of late failure and CRLs"},
+  "surrogate_risk":         {"lr": 0.8, "lo": 0.6, "hi": 0.95, "def": "Approval rests on a surrogate or accelerated pathway the regulator has not clearly accepted for this disease", "why": "Surrogate-based filings draw CRLs and confirmatory demands"},
+  "novel_modality":         {"lr": 0.8, "lo": 0.6, "hi": 0.95, "def": "First-in-class modality with no approved precedent in any indication", "why": "Platform, CMC and regulatory novelty add risk"},
+  "cmc_risk":               {"lr": 0.8, "lo": 0.5, "hi": 0.95, "def": "Manufacturing/CMC risk: a prior CRL for CMC, an inspection finding, or an unproven commercial process", "why": "CMC is a common cause of CRLs for filed products"},
+  "financing_risk":         {"lr": 0.9, "lo": 0.7, "hi": 1.0, "def": "Cash does not reach the readout and the program could be cut or delayed for lack of funds", "why": "Underfunded programs stall; use sparingly (the valuation already charges financing cost)"}
+ },
+ "limits": {"lr_product_min": 0.1, "lr_product_max": 20, "pos_min": 0.01, "pos_max": 0.97, "override_tolerance": 0.10}
+}
