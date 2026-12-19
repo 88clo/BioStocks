@@ -1,0 +1,66 @@
+# Nightly closes for the dashboard (Dec 19 2026). Runs on GitHub's servers, after Massive publishes the day (8:15 PM ET):
+# 1) scripts/fetch_massive.py: 2 requests (all US stocks' daily bars + that day's splits) -> data/px
+# 2) scripts/fetch_prices.py: Yahoo, only for tickers with no stored history yet (polite; stops at the first refusal)
+# The morning Claude runs then use data/px and make no Yahoo request when it is current.
+# Secret: MASSIVE_API_KEY (repo Settings > Secrets and variables > Actions). Never echo it.
+# Manual run: Actions tab > Nightly prices > Run workflow (optional seed_days: fill tickers with no history from Massive,
+# up to ~500 sessions = 2 years; ~13 s per session).
+name: Nightly prices
+
+on:
+  schedule:
+    - cron: "45 1 * * 2-6"   # 01:45 UTC Tue-Sat = 8:45 PM ET Mon-Fri (9:45 PM in summer)
+  workflow_dispatch:
+    inputs:
+      seed_days:
+        description: "Seed tickers with no history from Massive: number of past sessions (0 = off, max ~500)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Seed missing tickers from Massive (manual runs only)
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.seed_days != '0' }}
+        env:
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          SEED_DAYS: ${{ github.event.inputs.seed_days }}
+        run: python3 scripts/fetch_massive.py --seed "$SEED_DAYS"
+
+      - name: Closes from Massive
+        env:
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+        run: python3 scripts/fetch_massive.py || echo "MASSIVE_FAILED=1" >> "$GITHUB_ENV"
+
+      - name: Seed missing history from Yahoo (polite; stops at the first refusal)
+        timeout-minutes: 40
+        run: python3 scripts/fetch_prices.py || true
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/px data/prices-status.json data/yahoo-status.json data/massive-status.json
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+          git commit -q -m "Prices: nightly closes ($(date -u +%F), Massive + Yahoo seed)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 15; done
+          fi
+
+      - name: Fail the run if Massive failed (GitHub then emails the owner)
+        if: ${{ env.MASSIVE_FAILED == '1' }}
+        run: cat data/massive-status.json; exit 1

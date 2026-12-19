@@ -5,7 +5,8 @@ Store (committed): data/px/<TICKER>.csv  (date,close,adjclose,volume; adjclose b
 Working cache (git-ignored, what ~30 scripts read): cache/prices/<TICKER>.json in Yahoo's chart format, rebuilt from the
 store on every run, so a fresh checkout has full history without touching the network.
 
-Each run: restore the cache from the store -> probe XBI (one request) to learn the latest session -> fetch only tickers
+Each run: restore the cache from the store -> probe XBI (one request; none if the store already has the latest
+session, e.g. from fetch_massive.py) to learn the latest session -> fetch only tickers
 whose stored history ends before that session (or whose last bar was stored before the close), asking Yahoo for just the
 gap (5d / 1mo / 3mo / 6mo; 5y only for a ticker with no history). A split in the fetched window, or an older close that no
 longer matches, means Yahoo re-based the history: that ticker alone is refetched in full. Tickers that return 404/empty
@@ -138,8 +139,12 @@ if __name__ == "__main__":
         record(tk, s, b, sp)
     if "--restore" not in sys.argv:
         try:
-            # probe: XBI tells us the latest session Yahoo has
-            one("XBI", (dt.date.today()).isoformat())
+            # probe: XBI tells us the latest session Yahoo has. Skipped (no request) when the store already holds the
+            # latest completed weekday session, e.g. filled overnight by fetch_massive.py (Dec 19 2026)
+            xb0 = load("XBI"); exp = now.date()
+            while exp.weekday() >= 5 or now < dt.datetime.combine(exp, CLOSE_UTC, dt.timezone.utc): exp -= dt.timedelta(days=1)
+            if not (xb0 and max(xb0) >= exp.isoformat() and final((META.get("XBI") or {}).get("at"), max(xb0))):
+                one("XBI", (dt.date.today()).isoformat())
             xb = load("XBI"); target = max(xb) if xb else None; st["target"] = target
             for tk in ts:
                 if tk == "XBI" or not target: continue
