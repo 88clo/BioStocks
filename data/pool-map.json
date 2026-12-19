@@ -1,11 +1,12 @@
 {
  "n": 399,
- "mapped": 395,
+ "mapped": 394,
  "unmapped": {
   "INVA": "GSK inhaler royalties + hospital anti-infective portfolio",
   "NVAX": "Vaccine adjuvant (licensing/royalties)",
   "KMDA": "Plasma-derived specialty (rabies/CMV Ig, hyperimmune globulins)",
-  "HALO": "Subcutaneous drug-delivery (royalty platform)"
+  "HALO": "Subcutaneous drug-delivery (royalty platform)",
+  "NRXP": "Hospital anesthesia/pain (generic ketamine, ANDA approved Oct 30 2026); NRX-100 for suicid"
  },
  "map": {
   "CRSP": {
@@ -66,7 +67,7 @@
   "ATRA": {
    "key": "ptld",
    "how": "lead",
-   "text": "EBV+ post-transplant lymphoproliferative disease (PTLD); lupus"
+   "text": "EBV+ post-transplant lymphoproliferative disease (PTLD)"
   },
   "CRVS": {
    "key": "ptcl",
@@ -244,9 +245,9 @@
    "text": "Non-muscle-invasive bladder cancer (BCG-unresponsive)"
   },
   "TYRA": {
-   "key": "muc",
-   "how": "lead",
-   "text": "FGFR3-altered bladder cancer; achondroplasia"
+   "key": "nmibc",
+   "how": "fixed",
+   "text": "FGFR3-altered low-grade intermediate-risk NMIBC (+ achondroplasia, LG-UTUC as programs)"
   },
   "URGN": {
    "key": "nmibc_lgir",
@@ -354,8 +355,8 @@
    "text": "KRAS G12D-mutant pancreatic cancer (2L and 1L), NSCLC, colorectal cancer; marketed: recurr"
   },
   "MGNX": {
-   "key": "solid_basket",
-   "how": "lead",
+   "key": "hnscc",
+   "how": "fixed",
    "text": "Advanced solid tumors - SCCHN lead expansion cohort (also endometrial, melanoma cohorts)"
   },
   "ZNTL": {
@@ -419,9 +420,9 @@
    "text": "MSS/pMMR metastatic colorectal cancer (+ liver mets)"
   },
   "SMMT": {
-   "key": "nsclc_egfr",
-   "how": "lead",
-   "text": "EGFR-mutant NSCLC, post-TKI (2L+) — combo with chemo; broader 1L populations (HARMONi-3/-6"
+   "key": "nsclc",
+   "how": "fixed",
+   "text": "1L metastatic squamous NSCLC (HARMONi-3 squamous cohort: PFS HR 0.70 vs pembrolizumab+chem"
   },
   "NUVB": {
    "key": "nsclc_ros1",
@@ -694,9 +695,9 @@
    "text": "Androgenetic alopecia; endometriosis"
   },
   "CNXU": {
-   "key": "facial",
-   "how": "lead",
-   "text": "GLP-1-associated facial/soft-tissue volume loss"
+   "key": "vlu",
+   "how": "fixed",
+   "text": "Wound care first (CXU collagen scaffold, 510(k) planned 1Q27); aesthetic soft-tissue uses "
   },
   "KRYS": {
    "key": "deb",
@@ -966,7 +967,7 @@
   "AUPH": {
    "key": "ln",
    "how": "lead",
-   "text": "Lupus nephritis (LUPKYNIS, approved/commercial); autoimmune hepatitis (zetomipzomib, prima"
+   "text": "Lupus nephritis (LUPKYNIS, commercial, US); pipeline: aritinercept (BAFF/APRIL) Ph1 in fou"
   },
   "NKTX": {
    "key": "myositis",
@@ -1066,12 +1067,12 @@
   "PRQR": {
    "key": "cholestatic",
    "how": "lead",
-   "text": "Cholestatic liver disease"
+   "text": "Cholestatic liver disease (biliary atresia first; NTCP RNA editing)"
   },
   "ROIV": {
-   "key": "graves",
-   "how": "lead",
-   "text": "Graves' disease (via Immunovant) + a diversified vant portfolio"
+   "key": "myositis",
+   "how": "fixed",
+   "text": "Dermatomyositis (adults); NIU sNDA 1H27; sum of vant stakes"
   },
   "CABA": {
    "key": "myositis",
@@ -1096,7 +1097,7 @@
   "MESO": {
    "key": "gvhd",
    "how": "lead",
-   "text": "Steroid-refractory pediatric GVHD; heart failure"
+   "text": "Steroid-refractory acute GvHD (pediatric; adult label trial ongoing)"
   },
   "ELDN": {
    "key": "ktx",
@@ -1176,12 +1177,12 @@
   "ZBIO": {
    "key": "igg4",
    "how": "lead",
-   "text": "IgG4-related disease (IgG4-RD); SLE"
+   "text": "IgG4-related disease (IgG4-RD); SLE valued as a separate program"
   },
   "FATE": {
-   "key": "sle",
-   "how": "lead",
-   "text": "Systemic lupus erythematosus (SLE); lupus nephritis"
+   "key": "ln",
+   "how": "fixed",
+   "text": "Lupus nephritis (RECLAIM-LN, registrational Ph2); SLE and systemic sclerosis (Ph1)"
   },
   "IMVT": {
    "key": "graves",
@@ -1329,9 +1330,9 @@
    "text": "Cystic fibrosis (F508del)"
   },
   "TRVI": {
-   "key": "cough",
-   "how": "lead",
-   "text": "Chronic cough in IPF; refractory chronic cough"
+   "key": "ipf",
+   "how": "fixed",
+   "text": "Chronic cough in IPF (Ph3 OCEAN-1/2) and non-IPF ILD (Ph2 1Q27); refractory chronic cough "
   },
   "UTHR": {
    "key": "ipf",
@@ -1389,9 +1390,9 @@
    "text": "Hyperlipidemia / atherosclerotic cardiovascular disease (ASCVD), including heterozygous fa"
   },
   "PTCT": {
-   "key": "hd",
-   "how": "lead",
-   "text": "Huntington's disease (votoplam); PKU (Sephience, approved); Friedreich ataxia (vatiquinone"
+   "key": "fa",
+   "how": "indication",
+   "text": "Phenylketonuria (Sephience); Huntington's (votoplam), Fabry (ST-920), Friedreich ataxia (v"
   },
   "ASND": {
    "key": "hypopara",
@@ -1446,11 +1447,11 @@
   "RZLT": {
    "key": "hi_tumor",
    "how": "lead",
-   "text": "Tumor-induced hypoglycemia / NICTH (upLIFT Ph3, primary near-term driver); congenital HI p"
+   "text": "Tumor hyperinsulinism (upLIFT Ph3 positive); congenital HI valued as a separate program"
   },
   "XERS": {
-   "key": "cushing",
-   "how": "lead",
+   "key": "hypothyroid_uncontrolled",
+   "how": "fixed",
    "text": "Cushing's syndrome; hypothyroidism (XP-8121)"
   },
   "MBX": {
@@ -1556,7 +1557,7 @@
   "DYN": {
    "key": "dmd",
    "how": "lead",
-   "text": "Duchenne muscular dystrophy (exon-skipping)"
+   "text": "Duchenne muscular dystrophy amenable to exon 51 skipping"
   },
   "SRPT": {
    "key": "dmd",
@@ -1709,13 +1710,13 @@
    "text": "Amyotrophic lateral sclerosis (ALS)"
   },
   "CGTX": {
-   "key": "dlb",
+   "key": "dem_psych",
    "how": "lead",
-   "text": "Dementia with Lewy bodies (DLB); Alzheimer's"
+   "text": "Dementia with Lewy bodies psychosis (Ph3 FDA-aligned, not started); early Alzheimer's (STA"
   },
   "ALEC": {
-   "key": "alz",
-   "how": "lead",
+   "key": "alz_early",
+   "how": "fixed",
    "text": "Alzheimer's disease; Parkinson's (ABC platform)"
   },
   "QURE": {
@@ -1751,7 +1752,7 @@
   "LXRX": {
    "key": "hf",
    "how": "lead",
-   "text": "Heart failure (INPEFA, commercial) + T1D (Zynquista); obesity (LX9851, Novo-partnered); pi"
+   "text": "Heart failure (INPEFA, commercial); HCM (SONATA Ph3) and T1D (ZYNQUISTA) as programs; LX98"
   },
   "OKYO": {
    "key": "corneal_pain",
@@ -1759,9 +1760,9 @@
    "text": "Neuropathic corneal pain"
   },
   "ANIK": {
-   "key": "cartilage",
-   "how": "lead",
-   "text": "Knee cartilage defect repair (Hyalofast, US pipeline); knee osteoarthritis pain (Cingal — "
+   "key": "knee_oa",
+   "how": "fixed",
+   "text": "Knee osteoarthritis pain (Cingal, US NDA)"
   },
   "NTRB": {
    "key": "chronic_pain",
@@ -1817,11 +1818,6 @@
    "key": "mdd",
    "how": "lead",
    "text": "Adjunctive major depression (MDD)"
-  },
-  "NRXP": {
-   "key": "trd",
-   "how": "lead",
-   "text": "Treatment-resistant depression / suicidality"
   },
   "LBRX": {
    "key": "scz",
@@ -1985,10 +1981,40 @@
   }
  },
  "programs": {
+  "KROS": {
+   "0": {
+    "name": "Elritercept (Takeda; MDS and myelofibrosis anemia, three Ph3",
+    "key": "mds_lr"
+   }
+  },
   "CRVS": {
    "0": {
     "name": "Soquelitinib in atopic dermatitis (Ph2, 200 pts)",
     "key": "atopic_derm"
+   }
+  },
+  "IPHA": {
+   "0": {
+    "name": "Monalizumab (AstraZeneca, PACIFIC-9 stage III NSCLC)",
+    "key": "nsclc"
+   }
+  },
+  "AAPG": {
+   "2": {
+    "name": "Lisaftoclax (APG-2575) Bcl-2: GLORA-4 HR-MDS, GLORA-3 AML, G",
+    "key": "aml"
+   }
+  },
+  "ZYME": {
+   "2": {
+    "name": "ZW191 (FRα ADC, platinum-resistant ovarian; Ph1 ORR 64.5% at",
+    "key": "ovarian"
+   }
+  },
+  "TYRA": {
+   "0": {
+    "name": "Dabogratinib achondroplasia (BEACH301 Ph2; initial data 2027",
+    "key": "achon"
    }
   },
   "AKTS": {
@@ -1997,10 +2023,40 @@
     "key": "mcrpc"
    }
   },
-  "XNCR": {
+  "TARA": {
    "0": {
+    "name": "TARA-002, macrocystic lymphatic malformations (STARBORN-1 re",
+    "key": "lymph_malf"
+   }
+  },
+  "XNCR": {
+   "1": {
     "name": "XmAb942 anti-TL1A (ulcerative colitis)",
     "key": "uc"
+   },
+   "2": {
+    "name": "Obexelimab royalties (Zenas/BMS, IgG4-RD)",
+    "key": "igg4"
+   },
+   "3": {
+    "name": "Xaluritamig royalties (Amgen, mCRPC)",
+    "key": "mcrpc"
+   },
+   "4": {
+    "name": "ASP2138 royalties (Astellas, 1L CLDN18.2 gastric)",
+    "key": "gastric_cldn"
+   }
+  },
+  "ORIC": {
+   "0": {
+    "name": "ORIC-114 (enozertinib) 1L EGFR atypical NSCLC",
+    "key": "nsclc_egfr"
+   }
+  },
+  "CADL": {
+   "0": {
+    "name": "Aglatimagene + pembrolizumab in post-IO non-squamous NSCLC (",
+    "key": "nsclc"
    }
   },
   "CELC": {
@@ -2011,18 +2067,34 @@
   },
   "RLAY": {
    "0": {
-    "name": "Zovegalisib in PIK3CA vascular anomalies — 75% lesion respon",
+    "name": "Zovegalisib in PIK3CA vascular anomalies (PROS + LM): VRR 75",
     "key": "pros"
    },
    "1": {
     "name": "Lirafugratinib royalties (Elevar) — approved FGFR2-fusion ch",
     "key": "btc"
+   },
+   "2": {
+    "name": "Zovegalisib + atirmociclib (Pfizer, investigational) + ET in",
+    "key": "hr_pik3ca"
    }
   },
   "ARVN": {
    "0": {
     "name": "ARV-393 (BCL6 PROTAC; nTFHL-AI / DLBCL)",
     "key": "lbcl"
+   }
+  },
+  "ALXO": {
+   "0": {
+    "name": "ALX2004 (EGFR ADC)",
+    "key": "nsclc_egfr"
+   }
+  },
+  "ACRV": {
+   "1": {
+    "name": "ACR-525 (oral JAK1, eosinophilic esophagitis)",
+    "key": "eoe"
    }
   },
   "CORT": {
@@ -2037,10 +2109,54 @@
     "key": "obesity"
    }
   },
+  "SMMT": {
+   "0": {
+    "name": "Ivonescimab 1L non-squamous NSCLC (HARMONi-3 nsq cohort; HAR",
+    "key": "nsclc"
+   },
+   "1": {
+    "name": "Ivonescimab EGFRm post-TKI NSCLC (HARMONi; CRL Nov 2026, OS ",
+    "key": "nsclc_egfr"
+   },
+   "2": {
+    "name": "Ivonescimab non-lung Ph3s (CRC HARMONi-GI3, bladder GU1, HNS",
+    "key": "hnscc"
+   }
+  },
   "CGEM": {
    "0": {
-    "name": "Zipalertinib (Taiho; Cullinan 50% of US profit) 2L + 1L EGFR",
+    "name": "Zipalertinib (Taiho; 50/50 US profit share) 2L + 1L EGFR ex2",
     "key": "nsclc_egfr"
+   },
+   "1": {
+    "name": "CLN-049 (FLT3xCD3 TCE, R/R AML; potentially registrational P",
+    "key": "aml"
+   }
+  },
+  "WHWK": {
+   "0": {
+    "name": "HWK-016 (MUC16 ADC, ovarian; Ph1)",
+    "key": "ovarian"
+   },
+   "1": {
+    "name": "HWK-206 (biparatopic SEZ6 ADC, SCLC; Ph1, Fast Track)",
+    "key": "sclc"
+   }
+  },
+  "MOLN": {
+   "0": {
+    "name": "MP0533 (CD33/CD123/CD70 T-cell engager, AML; Pentrix Bio 65%",
+    "key": "aml"
+   }
+  },
+  "IMTX": {
+   "0": {
+    "name": "IMA402 (PRAME TCR bispecific, Ph1b)",
+    "key": "melanoma_adv"
+   },
+   "1": {
+    "name": "IMA203CD8 (PRAME TCR-T, all PRAME+ tumors)",
+    "key": "melanoma_adv"
    }
   },
   "IMCR": {
@@ -2053,10 +2169,48 @@
     "key": "melanoma_adv"
    }
   },
+  "IOVA": {
+   "0": {
+    "name": "Lifileucel 2L non-squamous NSCLC (IOV-LUN-202)",
+    "key": "nsclc"
+   }
+  },
   "REPL": {
    "0": {
     "name": "RP2 (metastatic uveal melanoma, REVEAL Ph2/3)",
     "key": "uveal_met"
+   }
+  },
+  "DRTS": {
+   "0": {
+    "name": "Alpha DaRT recurrent glioblastoma (REGAIN)",
+    "key": "gbm"
+   },
+   "1": {
+    "name": "Alpha DaRT pancreatic cancer add-on (IMPACT)",
+    "key": "pdac"
+   }
+  },
+  "KZIA": {
+   "0": {
+    "name": "Paxalisib in glioblastoma (newly diagnosed unmethylated; Ph3",
+    "key": "gbm"
+   }
+  },
+  "IDYA": {
+   "0": {
+    "name": "IDE849 (DLL3 TOP1 ADC, Hengrui-licensed) 2L+ ES-SCLC / NEC",
+    "key": "sclc"
+   },
+   "1": {
+    "name": "Darovasertib + crizotinib adjuvant primary uveal melanoma (O",
+    "key": "uveal_met"
+   }
+  },
+  "IMNM": {
+   "0": {
+    "name": "IM-1021 (ROR1 ADC) in B-cell lymphoma: ORR 64% (7/11) in DLB",
+    "key": "lbcl"
    }
   },
   "INBX": {
@@ -2067,18 +2221,22 @@
   },
   "BBIO": {
    "0": {
-    "name": "infigratinib (achondroplasia; PROPEL 3 positive Feb 2026, ND",
+    "name": "infigratinib (achondroplasia; PROPEL 3 positive, NEJM; PDUFA",
     "key": "achon"
+   },
+   "2": {
+    "name": "encaleret (chronic hypoparathyroidism; RECLAIM-HP Ph3, topli",
+    "key": "hypopara"
    }
   },
   "KRYS": {
    "0": {
-    "name": "ophthalmic B-VEC (DEB eye lesions)",
-    "key": "deb"
-   },
-   "1": {
     "name": "KB707 inhaled IL-2/IL-12 (NSCLC)",
     "key": "nsclc"
+   },
+   "1": {
+    "name": "ophthalmic B-VEC (KB803, DEB corneal abrasions)",
+    "key": "deb"
    }
   },
   "ABEO": {
@@ -2091,9 +2249,35 @@
     "key": "eoe"
    }
   },
+  "INCY": {
+   "1": {
+    "name": "INCA033989 (mutCALR mAb; Ph3 ET, MF Ph3 starting)",
+    "key": "et_mf"
+   },
+   "5": {
+    "name": "Monjuvi 1L DLBCL (filed; US approval expected 1Q27)",
+    "key": "lbcl"
+   }
+  },
+  "LCTX": {
+   "0": {
+    "name": "HUNT1 (hNSC-01, Huntington's disease; Ph1b/2a REGEN4HD)",
+    "key": "hd"
+   }
+  },
   "BLTE": {
    "0": {
-    "name": "Tinlarebant in geographic atrophy (PHOENIX Ph3, n=530, reado",
+    "name": "Tinlarebant in geographic atrophy (PHOENIX Ph3, n=530, inter",
+    "key": "ga"
+   }
+  },
+  "OCGN": {
+   "0": {
+    "name": "OCU410ST in Stargardt disease (Ph2/3 GARDian3, n=63; topline",
+    "key": "stargardt"
+   },
+   "1": {
+    "name": "OCU410 in geographic atrophy (Ph3 ArMaDa3, n=240, first pati",
     "key": "ga"
    }
   },
@@ -2101,6 +2285,18 @@
    "1": {
     "name": "Phentolamine (RYZUMVI) royalties from Viatris — approved for",
     "key": "presbyopia"
+   }
+  },
+  "TARS": {
+   "0": {
+    "name": "Gildeuretinol (Stargardt disease; Northstar Ph3, ex-Alkeus)",
+    "key": "stargardt"
+   }
+  },
+  "SPRY": {
+   "0": {
+    "name": "ARS-2 (needle-free epinephrine) CSU breakthrough flares",
+    "key": "csu"
    }
   },
   "NTLA": {
@@ -2121,6 +2317,12 @@
     "key": "cd"
    }
   },
+  "MGTX": {
+   "1": {
+    "name": "AAV-GAD Low Dose (Parkinson's; Reogen JV, MeiraGTx 30%)",
+    "key": "pd"
+   }
+  },
   "HCM": {
    "0": {
     "name": "ORPATHYS (savolitinib) + Tagrisso, MET-driven EGFRm NSCLC (S",
@@ -2131,6 +2333,40 @@
    "0": {
     "name": "KPL-387 (subcutaneous IL-1R antibody, recurrent pericarditis",
     "key": "pericarditis"
+   }
+  },
+  "MIRM": {
+   "3": {
+    "name": "BJT-778 (brelovitug, chronic HDV)",
+    "key": "hdv"
+   }
+  },
+  "ROIV": {
+   "1": {
+    "name": "Brepocitinib cutaneous sarcoidosis + lichen planopilaris (po",
+    "key": "sarcoid"
+   },
+   "2": {
+    "name": "IMVT-1402 (Immunovant; Graves', MG, CIDP, D2T RA)",
+    "key": "graves"
+   }
+  },
+  "ADMA": {
+   "0": {
+    "name": "SG-001 (pneumococcal hyperimmune globulin; pre-IND)",
+    "key": "pneumococcal"
+   }
+  },
+  "PRME": {
+   "0": {
+    "name": "PM647 (in vivo prime editor, AATD PiZZ; IND cleared Sep 2026",
+    "key": "aatd"
+   }
+  },
+  "MESO": {
+   "0": {
+    "name": "Ryoncil adult SR-aGvHD (2L with ruxolitinib)",
+    "key": "gvhd"
    }
   },
   "KYMR": {
@@ -2145,12 +2381,6 @@
     "key": "sle"
    }
   },
-  "KYTX": {
-   "0": {
-    "name": "Miv-cel in myasthenia gravis and lupus nephritis",
-    "key": "ln"
-   }
-  },
   "VIR": {
    "0": {
     "name": "VIR-5500 (PSMA masked TCE, mCRPC) — proof of concept and Fas",
@@ -2163,16 +2393,74 @@
     "key": "covid_prep"
    }
   },
+  "ASMB": {
+   "0": {
+    "name": "ABI-6250 in chronic hepatitis delta (oral NTCP entry inhibit",
+    "key": "hdv"
+   },
+   "1": {
+    "name": "ABI-6250 in PBC/PSC (Ph2 start 1Q27; FDA Study May Proceed)",
+    "key": "cholestatic"
+   }
+  },
   "VXRT": {
    "0": {
     "name": "Oral COVID vaccine licensed to Dynavax (opt-in $50M, milesto",
     "key": "covid_prep"
    }
   },
+  "BEAM": {
+   "0": {
+    "name": "Risto-cel (BEAM-101, sickle cell disease)",
+    "key": "scd"
+   }
+  },
+  "TRVI": {
+   "0": {
+    "name": "Haduvio refractory chronic cough (LAKE Ph2b)",
+    "key": "cough"
+   }
+  },
+  "UTHR": {
+   "1": {
+    "name": "APD811 (ralinepag, PAH)",
+    "key": "pah"
+   }
+  },
+  "KRRO": {
+   "1": {
+    "name": "KRRO-111 (AATD, SERPINA1 RNA editing)",
+    "key": "aatd"
+   }
+  },
   "IONS": {
    "0": {
     "name": "DAWNZERA (donidalorsen, HAE prophylaxis)",
     "key": "hae"
+   },
+   "7": {
+    "name": "Ulefnersen (FUS antisense, FUS-ALS)",
+    "key": "als"
+   },
+   "8": {
+    "name": "Tominersen (Huntington's; Roche collaboration ended)",
+    "key": "hd"
+   }
+  },
+  "ARWR": {
+   "1": {
+    "name": "Fazirsiran (AATD liver disease; Takeda Ph3)",
+    "key": "aatd"
+   }
+  },
+  "PTCT": {
+   "1": {
+    "name": "Votoplam (Huntington's, Novartis)",
+    "key": "hd"
+   },
+   "3": {
+    "name": "Vatiquinone (Friedreich ataxia)",
+    "key": "fa"
    }
   },
   "DNLI": {
@@ -2181,9 +2469,37 @@
     "key": "mps3"
    }
   },
+  "AMLX": {
+   "0": {
+    "name": "AMX0114 (calpain-2 ASO, ALS; Ph1 LUMINA cohort 4)",
+    "key": "als"
+   }
+  },
+  "MBX": {
+   "0": {
+    "name": "MBX 4291 (monthly GLP-1/GIP prodrug, obesity; Ph2b start 2H2",
+    "key": "obesity"
+   }
+  },
+  "ARCT": {
+   "0": {
+    "name": "ARCT-021 (first-gen COVID vaccine, discontinued)",
+    "key": "covid_prep"
+   },
+   "2": {
+    "name": "ARCT-2303 (KOSTAIVE sa-mRNA COVID vaccine: EU/UK rights rega",
+    "key": "covid_prep"
+   }
+  },
+  "GLUE": {
+   "1": {
+    "name": "MRT-8102 gout flare prevention",
+    "key": "gout_refr"
+   }
+  },
   "WVE": {
    "0": {
-    "name": "WVE-006 (AATD RNA editing; GSK-licensed, royalty-equivalent)",
+    "name": "WVE-006 (AATD RNA editing; wholly owned since Feb 2026)",
     "key": "aatd"
    },
    "1": {
@@ -2191,10 +2507,28 @@
     "key": "obesity"
    }
   },
+  "DYN": {
+   "1": {
+    "name": "DYNE-244/245/253/255 (DMD exons 44/45/53/55; ASO)",
+    "key": "dmd"
+   }
+  },
   "RGNX": {
    "0": {
     "name": "sura-vec (ABBV-RGX-314) wet AMD, AbbVie partnership (RGNX sh",
     "key": "wamd"
+   }
+  },
+  "TRDA": {
+   "0": {
+    "name": "ENTR-601-45 (EEV-oligonucleotide, DMD exon 45)",
+    "key": "dmd"
+   }
+  },
+  "PEPG": {
+   "0": {
+    "name": "EDO51 (DMD; not in Nov 2026 pipeline)",
+    "key": "dmd"
    }
   },
   "XENE": {
@@ -2209,6 +2543,12 @@
     "key": "igan"
    }
   },
+  "CAMP": {
+   "1": {
+    "name": "CMP-001 (urea cycle disorders; partner sought, no active tri",
+    "key": "ucd"
+   }
+  },
   "PRAX": {
    "0": {
     "name": "relutrigine (SCN2A/SCN8A DEE; CRL Dec 15, resubmission on EM",
@@ -2217,12 +2557,36 @@
    "1": {
     "name": "vormatrigine (focal epilepsy)",
     "key": "epilepsy_focal"
+   },
+   "2": {
+    "name": "elsunersen (PRAX-222, SCN2A GoF DEE ASO)",
+    "key": "dee"
+   }
+  },
+  "PRTA": {
+   "1": {
+    "name": "Coramitug (ATTR-CM, Novo Nordisk)",
+    "key": "attr"
    }
   },
   "AXSM": {
    "0": {
     "name": "AXS-12 reboxetine (narcolepsy)",
     "key": "narcolepsy"
+   },
+   "2": {
+    "name": "Solriamfetol ADHD (adult FOCUS Ph3 positive Mar 2025; FOCUS-",
+    "key": "adhd"
+   },
+   "3": {
+    "name": "Solriamfetol BED / shift-work / MDD-EDS (ENGAGE BED 1Q27; SU",
+    "key": "mdd"
+   }
+  },
+  "VYGR": {
+   "0": {
+    "name": "NBIB-'223 (Friedreich ataxia AAV, Neurocrine) - Ph1 start ex",
+    "key": "fa"
    }
   },
   "ACAD": {
@@ -2233,6 +2597,32 @@
    "1": {
     "name": "Daybue (Rett syndrome) — 2026 guide $505-520M, +39% y/y, EU ",
     "key": "rett"
+   }
+  },
+  "LXRX": {
+   "1": {
+    "name": "ZYNQUISTA (sotagliflozin) in type 1 diabetes",
+    "key": "t1d"
+   },
+   "2": {
+    "name": "LX9851 (Novo Nordisk, oral ACSL5 inhibitor, obesity)",
+    "key": "obesity"
+   }
+  },
+  "ANIK": {
+   "1": {
+    "name": "Hyalofast (HA cartilage scaffold, US PMA)",
+    "key": "cartilage"
+   }
+  },
+  "NMRA": {
+   "0": {
+    "name": "NMRA-215 (brain-penetrant NLRP3 inhibitor, obesity)",
+    "key": "obesity"
+   },
+   "2": {
+    "name": "NMRA-898 (M4 PAM, schizophrenia)",
+    "key": "scz"
    }
   },
   "NBIX": {
@@ -2251,6 +2641,12 @@
     "key": "dem_psych"
    }
   },
+  "YARW": {
+   "0": {
+    "name": "YB-101 thyroid eye disease",
+    "key": "ted"
+   }
+  },
   "ALNY": {
    "0": {
     "name": "Onpattro, Givlaari, Oxlumo and Leqvio royalties",
@@ -2265,6 +2661,12 @@
    "0": {
     "name": "COVID vaccine franchise (declining)",
     "key": "covid_prep"
+   }
+  },
+  "ADRX": {
+   "0": {
+    "name": "Agazisiran (CFB siRNA) IgAN / C3G / PNH",
+    "key": "pnh"
    }
   }
  }

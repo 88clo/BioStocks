@@ -2366,6 +2366,10 @@ const DATA = JSON.parse(document.getElementById('data').textContent);
     const L=later(e);if(L&&c.d&&L>c.d&&(new Date(L)-new Date(c.d))/864e5>45&&!/\b(1Q|Q1|early)\b/i.test(e)){c.d_orig=c.d;c.d=L;}
   });});})();
 try{const TH=JSON.parse(document.getElementById('theses-data').textContent||'{}').theses||{};const _fb=v=>typeof v!=='number'?'—':(Math.abs(v)>=1e9?'$'+(v/1e9).toFixed(v>=1e10?0:1)+'B':'$'+Math.round(v/1e6)+'M');DATA.forEach(r=>{const h=TH[r.ticker];if(h){Object.assign(r,h);if(h.th_view){r.call_reason_orig=r.call_reason;r.call_reason=h.th_view.replace(/\{cap\}/g,_fb(r.mc)).replace(/\{cash\}/g,_fb(r.cash));}}});}catch(e){}
+/* Dec 18 2026: tokens in every hand-written text field, so numbers quoted in prose never go stale ({cap} {cash} {peak} {ours});
+   scripts/text_tokens.py converts stale literal caps and 'our N%' odds into tokens each weekly run */
+try{const _fb2=v=>typeof v!=='number'?'—':(Math.abs(v)>=1e9?'$'+(v/1e9).toFixed(v>=1e10?0:1)+'B':'$'+Math.round(v/1e6)+'M');const TF=['call_reason','pitch','pitch_concise','ol_sum','val_note','val_risk','efficacy','stage_full','value_driver'];
+DATA.forEach(r=>{TF.forEach(k=>{const v=r[k];if(typeof v!=='string'||v.indexOf('{')<0)return;r[k]=v.replace(/\{cap\}/g,_fb2(r.mc)).replace(/\{cash\}/g,_fb2(r.cash)).replace(/\{peak\}/g,_fb2(r.peak_sales)).replace(/\{ours\}/g,typeof r.pos==='number'?Math.round(r.pos*100)+'%':'—');});});}catch(e){}
 let PRICEQ_RAW={quarters:[],prices:{}}; try{ PRICEQ_RAW=JSON.parse(document.getElementById('priceq-baked').textContent||'{}'); }catch(e){}
 const QTRS = PRICEQ_RAW.quarters||[];
 const PRICEQ = PRICEQ_RAW.prices||{};

@@ -40,7 +40,8 @@ if "--digest" not in sys.argv:
     run("scripts/balance_refresh.py", "--recent", "3", t=900)  # Dec 18 2026: shares/cash/debt for companies that filed an 8-K (offerings, splits)
     run("scripts/stale_scan.py", t=1800); run("scripts/consistency_check.py"); run("scripts/benchmark_check.py")
     if PRICES: run("scripts/mark_book.py")
-    run("scripts/odds_framework.py")  # Dec 18 2026: odds from base rates + recorded evidence
+    run("scripts/odds_framework.py")
+    run("scripts/text_tokens.py")  # Dec 18 2026: stale caps/odds in prose -> live tokens  # Dec 18 2026: odds from base rates + recorded evidence
     run("scripts/build.py", t=1800)
 # ---- digest
 def pc(v): return ("+" if v >= 0 else "−") + f"{abs(v) * 100:.1f}%"

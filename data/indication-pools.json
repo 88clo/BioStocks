@@ -3048,6 +3048,18 @@
    "src": "company 10-K / annual report market-opportunity section (SEC EDGAR)",
    "date": "2026-12-18",
    "eligible_note": "government procurement, not patients: no pool check"
+  },
+  "hypothyroid_uncontrolled": {
+   "label": "Hypothyroidism not at TSH goal on oral levothyroxine",
+   "aliases": "hypothyroidism; hypothyroid",
+   "us_prevalence": 3000000,
+   "eu5_prevalence": 3000000,
+   "us_incidence": null,
+   "treated_share_default": 0.05,
+   "kind": "chronic",
+   "class": "primary",
+   "src": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hypothyroidism (prevalence ~5% of US adults; ~20-30% not at TSH goal per literature) — judged",
+   "date": "2026-12-18"
   }
  },
  "tickers": {

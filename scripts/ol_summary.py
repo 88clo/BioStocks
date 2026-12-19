@@ -34,3 +34,7 @@ for r in D:
     r["ol_sum"] = (s + ".") if s else ""
 json.dump(D, open(root / "data/data.json", "w"), separators=(",", ":"), ensure_ascii=False)
 print("ol_sum written for", sum(1 for r in D if r.get("ol_sum")))
+# Dec 18 2026: odds quoted as "our N%" become a live token (rendered from r.pos), so the one-liner never goes stale
+for r in D:
+    if isinstance(r.get("ol_sum"), str): r["ol_sum"] = re.sub(r"\bour\s+~?\d{1,2}%", "our {ours}", r["ol_sum"])
+json.dump(D, open(root / "data/data.json", "w"), ensure_ascii=False)

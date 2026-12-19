@@ -240,5 +240,222 @@
   "src": "Nuvectis license announcement with Haisco (biospace)",
   "date": "2026-12-18",
   "why": "Nuvectis owes Haisco tiered royalties on ex-China net sales (rate undisclosed; 10% assumed) plus up to $1.421B development/regulatory/commercial milestones (not charged)."
+ },
+ "VOGX": {
+  "program": "Mizagliflozin",
+  "books_sales": "Vogenx (ex-Japan/Korea/Taiwan)",
+  "roy_out": 0.08,
+  "src": "424B4 IPO prospectus (Aug 12 2026)",
+  "date": "2026-08-12",
+  "why": "Vogenx owes Kissei a high-single-digit royalty on net sales (8% assumed) plus ~$27M of development/regulatory milestones (not charged)."
+ },
+ "IDYA": {
+  "program": "Darovasertib + crizotinib",
+  "books_sales": "IDEAYA (US); Servier (ex-US)",
+  "terr": 0.6,
+  "split": 1,
+  "roy_in": 0.18,
+  "milestones": 320000000,
+  "src": "10-Q Q3 2026 (Nov 3 2026)",
+  "date": "2026-11-03",
+  "why": "Servier licensed all non-US rights (Aug 2025, $210M upfront): royalties mid-teens to low-twenties ex-US, up to $100M development/regulatory and $220M commercial milestones; costs shared. US ~60% of the worldwide peak."
+ },
+ "STOK": {
+  "program": "Zorevunersen",
+  "books_sales": "Stoke (US, Canada, Mexico); Biogen (rest of world)",
+  "terr": 0.7,
+  "split": 1,
+  "roy_in": 0.15,
+  "dev_share": 0.7,
+  "milestones": 385000000,
+  "src": "10-Q Q3 2026 (Nov 3 2026)",
+  "date": "2026-11-03",
+  "why": "Biogen deal (Feb 2025, $165M upfront): tiered royalties low double digits to high teens ex-North America; development costs 70% Stoke / 30% Biogen; up to $50M development and $335M commercial milestones."
+ },
+ "RANI": {
+  "program": "RT-114 (RaniPill PG-102)",
+  "books_sales": "Rani (US, Europe incl. UK, Australia); ProGen (rest)",
+  "terr": 1,
+  "split": 0.5,
+  "dev_share": 0.5,
+  "src": "10-Q Q3 2026 (Nov 9 2026)",
+  "date": "2026-11-09",
+  "why": "ProGen collaboration (Jun 2024): development costs and operating profit or loss shared equally worldwide."
+ },
+ "BRVE": {
+  "program": "BHB-1893 (from Hengrui)",
+  "books_sales": "Braveheart (ex-Greater China)",
+  "roy_out": 0.075,
+  "src": "10-Q Q3 2026 (Nov 10 2026)",
+  "date": "2026-11-10",
+  "why": "Braveheart pays Hengrui tiered 5-10% royalties (7.5% midpoint) plus up to $1.0B of sales milestones (not charged); Hengrui keeps Greater China."
+ },
+ "ERAS": {
+  "program": "ERAS-0015 (from Joyo)",
+  "books_sales": "Erasca (ex-mainland China/HK/Macau)",
+  "roy_out": 0.04,
+  "src": "10-Q Q3 2026 (Nov 12 2026)",
+  "date": "2026-11-12",
+  "why": "Erasca pays Joyo low- to mid-single-digit tiered royalties (~4%) plus up to $57.5M development/regulatory and $125M sales milestones (not charged)."
+ },
+ "ORKA": {
+  "program": "ORKA-001 (from Paragon)",
+  "books_sales": "Oruka",
+  "roy_out": 0.02,
+  "src": "10-Q Q3 2026 (Nov 9 2026)",
+  "date": "2026-11-09",
+  "why": "Oruka pays Paragon a low single-digit royalty (~2%) on ORKA-001 net sales."
+ },
+ "LCTX": {
+  "program": "OpRegen (RG6501)",
+  "books_sales": "Roche/Genentech",
+  "terr": 0,
+  "roy_in": 0.12,
+  "dev_share": 0,
+  "milestones": 615000000,
+  "src": "https://www.sec.gov/Archives/edgar/data/876343/000119312526458487/lctx-20260930.htm",
+  "date": "2026-11-12",
+  "why": "Roche has worldwide rights and funds development; Lineage gets up to $615M milestones and tiered double-digit royalties (12% assumed; Hadasit/IIA pass-through and competitor offsets not modelled)."
+ },
+ "PDSB": {
+  "program": "PDS0301 (NHS-IL12, M9241)",
+  "books_sales": "PDS",
+  "roy_out": 0.1,
+  "src": "https://www.sec.gov/Archives/edgar/data/1472091/000114036126043844/ef20080570_10q.htm",
+  "date": "2026-11-16",
+  "why": "Merck KGaA license (Dec 2022): 10% royalty on net sales plus up to $11M milestones."
+ },
+ "ROIV": {
+  "program": "LISRAYA (brepocitinib)",
+  "books_sales": "Priovant (Roivant 65% FD)",
+  "terr": 1,
+  "split": 0.65,
+  "roy_out": 0.11,
+  "src": "https://www.sec.gov/Archives/edgar/data/1635088/000163508826000132/roiv-20260930.htm",
+  "date": "2026-11-09",
+  "why": "Roivant owns 71% basic / 65% fully diluted of Priovant; Pfizer gets tiered sub-teens royalties (~11%)"
+ },
+ "RTSN": {
+  "program": "RTN-001",
+  "books_sales": "Retension",
+  "terr": 1,
+  "split": 1,
+  "roy_out": 0.12,
+  "src": "https://www.sec.gov/Archives/edgar/data/2002988/000110465926129357/rtsn-20260930x10q.htm",
+  "date": "2026-11-18",
+  "why": "Low-teens royalty on net sales (and on sublicense revenue) owed to Kadmon/Sanofi under the Redux sublicense."
+ },
+ "WWB": {
+  "program": "WIN378",
+  "books_sales": "Windward Bio",
+  "terr": 1,
+  "split": 1,
+  "roy_out": 0.09,
+  "src": "https://www.sec.gov/Archives/edgar/data/2145089/000119312526461203/d111653d424b4.htm",
+  "date": "2026-11-12",
+  "why": "Kelun/HBM license (ex-Greater China): tiered low-single to low-double-digit royalties (~9%), up to $320M dev and $600M sales milestones (not modeled)."
+ },
+ "ATRA": {
+  "program": "Tab-cel (Ebvallo)",
+  "books_sales": "Pierre Fabre",
+  "terr": 0,
+  "roy_in": 0.2,
+  "dev_share": 0,
+  "milestones": 31000000,
+  "src": "10-Q Q3 2026 (Nov 10 2026)",
+  "date": "2026-11-10",
+  "why": "Pierre Fabre holds worldwide rights and the BLA and pays all costs; Atara gets 'significant double-digit' tiered US royalties (~25% judged, ~20% net of mid-single-digit MSK royalties) and $31M on approval; EU royalties go to HCRx (debt)."
+ },
+ "NBP": {
+  "program": "Givastomig (ABL Bio)",
+  "books_sales": "NovaBridge (lead party)",
+  "terr": 1,
+  "split": 0.5,
+  "dev_share": 0.5,
+  "src": "https://www.sec.gov/Archives/edgar/data/1778016/000119312526357819/nbp-ex99_1.htm",
+  "date": "2026-08-20",
+  "why": "NovaBridge and ABL Bio share worldwide rights (ex Greater China and South Korea) equally; costs assumed shared equally"
+ },
+ "IPHA": {
+  "program": "Lacutamab (Sobi)",
+  "books_sales": "Sobi",
+  "terr": 0,
+  "roy_in": 0.15,
+  "dev_share": 1,
+  "milestones": 40000000,
+  "src": "Innate/Sobi release Aug 10 2026 (6-K); Q3 2026 release",
+  "date": "2026-11-05",
+  "why": "Sobi holds global commercial rights; tiered double-digit royalties (~15% midpoint); Innate runs TELLOMAK-3; $40M near-term Sezary development milestones credited, the $465M option/regulatory/commercial pool not (split undisclosed)."
+ },
+ "AVBP": {
+  "program": "Firmonertinib",
+  "books_sales": "ArriVent (ex-Greater China)",
+  "roy_out": 0.12,
+  "src": "10-Q Q3 2026 (Nov 9 2026)",
+  "date": "2026-11-09",
+  "why": "ArriVent pays Allist royalties from high single digits to low-mid teens (~12%) plus up to $110M clinical/regulatory milestones (not charged)."
+ },
+ "YARW": {
+  "program": "YB-101 (GenSci098)",
+  "books_sales": "Yarrow (ex-Greater China)",
+  "roy_out": 0.13,
+  "src": "10-Q Q3 2026 (Nov 13 2026)",
+  "date": "2026-11-13",
+  "why": "Yarrow pays GenSci tiered royalties from the low teens to the low-mid teens (~13%) plus up to $150M of regulatory milestones."
+ },
+ "PRLD": {
+  "program": "PRT12396 (JAK2V617F)",
+  "books_sales": "Incyte (if option exercised)",
+  "terr": 0,
+  "split": 0,
+  "roy_in": 0.05,
+  "dev_share": 0,
+  "milestones": 875000000,
+  "src": "10-Q Q3 2026 (Nov 16 2026), Note 9",
+  "date": "2026-11-16",
+  "why": "Incyte option (expires Feb 2027, +3 mo) to acquire the program for $100M + up to $775M dev/reg milestones + single-digit royalties (5% midpoint); if declined Prelude keeps it"
+ },
+ "ZYME": {
+  "program": "Ziihera (zanidatamab)",
+  "books_sales": "Jazz (US/EU/Japan); BeOne (Asia ex-Japan)",
+  "terr": 0,
+  "roy_in": 0.15,
+  "milestones": 190000000,
+  "src": "Q3 2026 release (Nov 9 2026)",
+  "date": "2026-11-09",
+  "why": "Jazz pays tiered 10-20% royalties (midpoint 15%), BeOne up to 19.5%; up to $190M of ex-US GEA regulatory milestones remain. The Royalty Pharma note is in debt."
+ },
+ "COYA": {
+  "program": "COYA 302 (ALS) - Dr. Reddy's",
+  "books_sales": "Dr. Reddy's (US, Canada, EU, UK and most other markets)",
+  "terr": 0,
+  "roy_in": 0.13,
+  "dev_share": 1,
+  "milestones": 40000000,
+  "src": "10-Q Q3 2026 (Nov 10 2026), Note 9",
+  "date": "2026-11-10",
+  "why": "Dr. Reddy's holds COYA 302 commercial rights in ALS (US/CA/EU/UK; other countries via the 2023 DRL Agreement); Coya runs development and receives low-to-mid-teens royalties (~13%), first $6M waived, up to ~$40M development milestones (credited) and ~$677M sales milestones (not credited)."
+ },
+ "PYPD": {
+  "program": "BACFENSSI (D-PLEX100) - Azurity",
+  "books_sales": "Azurity (US, Canada)",
+  "terr": 0,
+  "roy_in": 0.2,
+  "dev_share": 0,
+  "src": "Q3 2026 6-K (Nov 11 2026)",
+  "date": "2026-11-11",
+  "why": "Azurity sells BACFENSSI in the US/Canada; PolyPid receives tiered mid-teen to mid-twenties royalties (~20%) plus a transfer price on supply (margin not modeled) and is eligible for >$290M regulatory/launch/sales milestones (not credited). EU rights returned from ADVANZ (Oct 2026); EU MAA decision 2H 2027 is outside our US peak."
+ },
+ "VIR": {
+  "program": "Tobevibart + elebsiran (HDV)",
+  "books_sales": "Vir (US, ROW ex-China); Norgine (Europe, AU, NZ)",
+  "terr": 0.6,
+  "split": 1,
+  "roy_in": 0.21,
+  "dev_share": 0.75,
+  "milestones": 285000000,
+  "src": "Vir 8-K Dec 16 2025 (Norgine license)",
+  "date": "2025-12-16",
+  "why": "Norgine licensed Europe/AU/NZ (~40% of our HDV pool): mid-teen to high-twenties royalties (~21% mid), pays ~25% of ECLIPSE external costs; half of EUR 495M (~$570M) milestones credited"
  }
 }

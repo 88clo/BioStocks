@@ -1,37 +1,63 @@
 {
 "built": "2026-12-18",
 "summary": {
-"issues": 187,
-"waived": 56,
+"issues": 170,
+"waived": 46,
 "high": 0,
-"names": 135,
+"names": 148,
 "by_check": {
-"balance": 79,
-"launch_odds": 23,
-"peak": 23,
-"peak_build": 39,
-"text_cash": 13,
-"text_odds": 1,
-"wholeco": 9
+"alias_dup": 1,
+"balance": 12,
+"odds": 7,
+"peak": 25,
+"peak_build": 88,
+"pool_missing": 4,
+"tag_modality": 2,
+"text_cash": 29,
+"wholeco": 2
 }
 },
 "rows": [
 {
-"t": "ADCT",
-"check": "launch_odds",
+"t": "CLLS",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $84M vs peak $381M",
+"detail": "275 x $200,000 = $55M vs peak $400M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
-"t": "CTOR",
-"check": "launch_odds",
+"t": "NRIX",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $6M vs peak $100M",
+"detail": "19,000 x $185,000 = $3,515M vs peak $2,200M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "CRVS",
+"check": "peak_build",
+"severity": "low",
+"detail": "2,800 x $220,000 = $616M vs peak $300M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "IPHA",
+"check": "text_cash",
+"severity": "low",
+"detail": "ol_sum says '$11M of cash'; live cash $104M",
+"fields": [
+"ol_sum"
 ]
 },
 {
@@ -57,15 +83,6 @@
 ]
 },
 {
-"t": "OMER",
-"check": "launch_odds",
-"severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $144M vs peak $375M",
-"fields": [
-"pos_comm"
-]
-},
-{
 "t": "CCCC",
 "check": "peak_build",
 "severity": "low",
@@ -77,30 +94,56 @@
 ]
 },
 {
-"t": "AAPG",
-"check": "launch_odds",
+"t": "ELVN",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $0M vs peak $700M",
+"detail": "23,000 x $150,000 = $3,450M vs peak $1,900M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
-"t": "IBRX",
-"check": "launch_odds",
+"t": "BCYC",
+"check": "alias_dup",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $195M vs peak $1296M",
+"detail": "program 'Zelenectide pevedotin' is the lead under another name but listed separately",
 "fields": [
-"pos_comm"
+"drug"
 ]
 },
 {
-"t": "URGN",
-"check": "launch_odds",
+"t": "ZYME",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $356M vs peak $800M",
+"detail": "2,000 x $200,000 = $400M vs peak $2,000M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "EXEL",
+"check": "peak_build",
+"severity": "low",
+"detail": "25,000 x $200,000 = $5,000M vs peak $700M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "TYRA",
+"check": "peak_build",
+"severity": "low",
+"detail": "8,500 x $200,000 = $1,700M vs peak $900M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
@@ -126,6 +169,17 @@
 ]
 },
 {
+"t": "RLAY",
+"check": "peak_build",
+"severity": "low",
+"detail": "12,500 x $200,000 = $2,500M vs peak $1,700M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "GLSI",
 "check": "peak_build",
 "severity": "low",
@@ -137,10 +191,32 @@
 ]
 },
 {
+"t": "ALXO",
+"check": "peak_build",
+"severity": "low",
+"detail": "5,100 x $150,000 = $765M vs peak $400M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "CORT",
 "check": "peak_build",
 "severity": "low",
 "detail": "15,000 x $200,000 = $3,000M vs peak $1,200M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "MGNX",
+"check": "peak_build",
+"severity": "low",
+"detail": "700 x $190,000 = $133M vs peak $300M",
 "fields": [
 "treated",
 "net_price",
@@ -182,36 +258,115 @@
 "t": "PDSB",
 "check": "text_cash",
 "severity": "low",
-"detail": "ol_sum says '$15M of cash'; live cash $26M",
+"detail": "ol_sum says '$15M of cash'; live cash $30M",
 "fields": [
 "ol_sum"
 ]
 },
 {
-"t": "NUVB",
-"check": "launch_odds",
+"t": "SMMT",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $110M vs peak $800M",
+"detail": "26,000 x $150,000 = $3,900M vs peak $2,000M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "CBIO",
+"check": "text_cash",
+"severity": "low",
+"detail": "pitch says '$289M cash'; live cash $524M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "STRO",
+"check": "peak_build",
+"severity": "low",
+"detail": "30,000 x $150,000 = $4,500M vs peak $600M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "WHWK",
+"check": "peak_build",
+"severity": "low",
+"detail": "21,000 x $120,000 = $2,520M vs peak $600M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "MOLN",
+"check": "peak_build",
+"severity": "low",
+"detail": "5,000 x $150,000 = $750M vs peak $450M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
 "t": "IOVA",
-"check": "launch_odds",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $486M vs peak $2250M",
+"detail": "5,000 x $450,000 = $2,250M vs peak $1,300M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
-"t": "FENC",
-"check": "launch_odds",
+"t": "DRTS",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $78M vs peak $150M",
+"detail": "15,000 x $40,000 = $600M vs peak $350M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "NTHI",
+"check": "peak_build",
+"severity": "low",
+"detail": "2,000 x $20,000 = $40M vs peak $80M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "KZIA",
+"check": "text_cash",
+"severity": "low",
+"detail": "pitch says '$40M cash'; live cash $79M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "PBLS",
+"check": "peak_build",
+"severity": "low",
+"detail": "7,400 x $320,000 = $2,368M vs peak $700M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
@@ -226,10 +381,19 @@
 ]
 },
 {
-"t": "LQDA",
+"t": "DMAC",
+"check": "text_cash",
+"severity": "low",
+"detail": "pitch says '$35M cash'; live cash $115M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "SGMT",
 "check": "peak_build",
 "severity": "low",
-"detail": "17,500 x $120,000 = $2,100M vs peak $1,000M",
+"detail": "80,000 x $6,000 = $480M vs peak $1,500M",
 "fields": [
 "treated",
 "net_price",
@@ -248,6 +412,35 @@
 ]
 },
 {
+"t": "CNXU",
+"check": "text_cash",
+"severity": "low",
+"detail": "pitch says '$2M of cash'; live cash $8M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "CNXU",
+"check": "text_cash",
+"severity": "low",
+"detail": "ol_sum says '$2M of cash'; live cash $8M",
+"fields": [
+"ol_sum"
+]
+},
+{
+"t": "CNXU",
+"check": "peak_build",
+"severity": "low",
+"detail": "71,429 x $2,000 = $143M vs peak $100M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "FBIO",
 "check": "text_cash",
 "severity": "low",
@@ -257,12 +450,41 @@
 ]
 },
 {
-"t": "OTLK",
-"check": "launch_odds",
+"t": "MDWD",
+"check": "text_cash",
 "severity": "low",
-"detail": "Approved / Launching: launch odds not judged (model uses 50%); run-rate $0M vs peak $150M",
+"detail": "pitch says 'cash is $28M'; live cash $63M",
 "fields": [
-"pos_comm"
+"pitch"
+]
+},
+{
+"t": "MDWD",
+"check": "text_cash",
+"severity": "low",
+"detail": "ol_sum says '$28M of cash'; live cash $63M",
+"fields": [
+"ol_sum"
+]
+},
+{
+"t": "MDWD",
+"check": "peak_build",
+"severity": "low",
+"detail": "10,000 x $12,000 = $120M vs peak $500M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "OTLK",
+"check": "text_cash",
+"severity": "low",
+"detail": "ol_sum says '$11M of cash'; live cash $41M",
+"fields": [
+"ol_sum"
 ]
 },
 {
@@ -328,15 +550,6 @@
 ]
 },
 {
-"t": "TARS",
-"check": "launch_odds",
-"severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $778M vs peak $2000M",
-"fields": [
-"pos_comm"
-]
-},
-{
 "t": "IRWD",
 "check": "peak_build",
 "severity": "low",
@@ -349,11 +562,24 @@
 },
 {
 "t": "SPRY",
-"check": "launch_odds",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $134M vs peak $469M",
+"detail": "660,000 x $710 = $469M vs peak $300M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "PHVS",
+"check": "peak_build",
+"severity": "low",
+"detail": "6,000 x $300,000 = $1,800M vs peak $1,200M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
@@ -386,6 +612,17 @@
 ]
 },
 {
+"t": "EPRX",
+"check": "peak_build",
+"severity": "low",
+"detail": "4,200 x $25,000 = $105M vs peak $500M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "ABVX",
 "check": "peak_build",
 "severity": "low",
@@ -409,18 +646,9 @@
 },
 {
 "t": "VRDN",
-"check": "launch_odds",
-"severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $99M vs peak $2100M",
-"fields": [
-"pos_comm"
-]
-},
-{
-"t": "TVTX",
 "check": "peak_build",
 "severity": "low",
-"detail": "13,000 x $100,000 = $1,300M vs peak $2,200M",
+"detail": "6,000 x $350,000 = $2,100M vs peak $1,500M",
 "fields": [
 "treated",
 "net_price",
@@ -428,48 +656,109 @@
 ]
 },
 {
-"t": "VERA",
-"check": "launch_odds",
+"t": "SABS",
+"check": "text_cash",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $0M vs peak $1250M",
+"detail": "pitch says '$205M cash'; live cash $472M",
 "fields": [
-"pos_comm"
+"pitch"
+]
+},
+{
+"t": "MGTX",
+"check": "peak_build",
+"severity": "low",
+"detail": "8,000 x $750,000 = $6,000M vs peak $450M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "TVTX",
+"check": "peak_build",
+"severity": "low",
+"detail": "13,000 x $115,000 = $1,495M vs peak $2,200M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
 "t": "AUPH",
-"check": "launch_odds",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $318M vs peak $650M",
+"detail": "10,000 x $65,000 = $650M vs peak $500M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
-"t": "ADMA",
-"check": "launch_odds",
+"t": "TGTX",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $564M vs peak $1200M",
+"detail": "20,000 x $70,000 = $1,400M vs peak $2,000M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "KNSA",
+"check": "peak_build",
+"severity": "low",
+"detail": "9,000 x $350,000 = $3,150M vs peak $1,800M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "MIRM",
+"check": "peak_build",
+"severity": "low",
+"detail": "12,000 x $120,000 = $1,440M vs peak $600M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
 "t": "PRME",
 "check": "text_cash",
 "severity": "low",
-"detail": "ol_sum says '$61M of cash'; live cash $178M",
+"detail": "ol_sum says '$61M of cash'; live cash $196M",
 "fields": [
 "ol_sum"
 ]
 },
 {
-"t": "MESO",
-"check": "launch_odds",
+"t": "PRME",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $112M vs peak $900M",
+"detail": "2,000 x $1,500,000 = $3,000M vs peak $750M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "MESO",
+"check": "peak_build",
+"severity": "low",
+"detail": "3,000 x $300,000 = $900M vs peak $200M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
@@ -482,12 +771,25 @@
 ]
 },
 {
-"t": "ARQT",
-"check": "launch_odds",
+"t": "IFRX",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $576M vs peak $1125M",
+"detail": "40,000 x $80,000 = $3,200M vs peak $1,500M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "ORKA",
+"check": "peak_build",
+"severity": "low",
+"detail": "120,000 x $50,000 = $6,000M vs peak $4,000M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
@@ -502,30 +804,74 @@
 ]
 },
 {
-"t": "SIGA",
-"check": "launch_odds",
+"t": "PYPD",
+"check": "text_cash",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $5M vs peak $200M",
+"detail": "pitch says '$16M cash'; live cash $30M",
 "fields": [
-"pos_comm"
+"pitch"
+]
+},
+{
+"t": "PYPD",
+"check": "text_cash",
+"severity": "low",
+"detail": "ol_sum says '$16M of cash'; live cash $30M",
+"fields": [
+"ol_sum"
+]
+},
+{
+"t": "VALN",
+"check": "peak_build",
+"severity": "low",
+"detail": "3,000,000 x $120 = $360M vs peak $1,500M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "AVIR",
+"check": "peak_build",
+"severity": "low",
+"detail": "6,000 x $20,000 = $120M vs peak $300M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
 "t": "DTIL",
 "check": "text_cash",
 "severity": "low",
-"detail": "pitch says '$82M cash'; live cash $156M",
+"detail": "pitch says '$82M cash'; live cash $225M",
 "fields": [
 "pitch"
 ]
 },
 {
-"t": "INO",
-"check": "launch_odds",
+"t": "PCVX",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $1M vs peak $202M",
+"detail": "25,000,000 x $250 = $6,250M vs peak $3,500M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "ASMB",
+"check": "peak_build",
+"severity": "low",
+"detail": "4,800 x $6,000 = $29M vs peak $400M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
@@ -540,19 +886,21 @@
 ]
 },
 {
-"t": "KMDA",
-"check": "launch_odds",
+"t": "KRRO",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $208M vs peak $350M",
+"detail": "6,000 x $150,000 = $900M vs peak $200M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
-"t": "TRVI",
+"t": "AMPH",
 "check": "peak_build",
 "severity": "low",
-"detail": "30,000 x $25,000 = $750M vs peak $1,500M",
+"detail": "130,000 x $450 = $58M vs peak $830M",
 "fields": [
 "treated",
 "net_price",
@@ -582,15 +930,6 @@
 ]
 },
 {
-"t": "RARE",
-"check": "launch_odds",
-"severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $692M vs peak $1500M",
-"fields": [
-"pos_comm"
-]
-},
-{
 "t": "ZVRA",
 "check": "peak_build",
 "severity": "low",
@@ -616,7 +955,29 @@
 "t": "RZLT",
 "check": "peak_build",
 "severity": "low",
-"detail": "600 x $300,000 = $180M vs peak $300M",
+"detail": "600 x $350,000 = $210M vs peak $150M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "XERS",
+"check": "peak_build",
+"severity": "low",
+"detail": "300,000 x $8,000 = $2,400M vs peak $1,200M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "MBX",
+"check": "peak_build",
+"severity": "low",
+"detail": "13,000 x $160,000 = $2,080M vs peak $1,600M",
 "fields": [
 "treated",
 "net_price",
@@ -628,6 +989,17 @@
 "check": "peak_build",
 "severity": "low",
 "detail": "60,000 x $35,000 = $2,100M vs peak $900M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "KLRA",
+"check": "peak_build",
+"severity": "low",
+"detail": "300,000 x $6,000 = $1,800M vs peak $3,000M",
 "fields": [
 "treated",
 "net_price",
@@ -679,6 +1051,15 @@
 ]
 },
 {
+"t": "MENS",
+"check": "text_cash",
+"severity": "low",
+"detail": "pitch says '$1M cash'; live cash $0M",
+"fields": [
+"pitch"
+]
+},
+{
 "t": "BHVN",
 "check": "text_cash",
 "severity": "low",
@@ -699,6 +1080,17 @@
 ]
 },
 {
+"t": "STOK",
+"check": "peak_build",
+"severity": "low",
+"detail": "6,000 x $300,000 = $1,800M vs peak $1,000M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
 "t": "NGEN",
 "check": "text_cash",
 "severity": "low",
@@ -708,12 +1100,14 @@
 ]
 },
 {
-"t": "ACOG",
-"check": "launch_odds",
+"t": "VYGR",
+"check": "peak_build",
 "severity": "low",
-"detail": "Approved: launch odds not judged (model uses 50%); run-rate $31M vs peak $150M",
+"detail": "67,000 x $300,000 = $20,100M vs peak $2,000M",
 "fields": [
-"pos_comm"
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
@@ -728,6 +1122,26 @@
 ]
 },
 {
+"t": "CGTX",
+"check": "peak_build",
+"severity": "low",
+"detail": "5,200 x $18,000 = $94M vs peak $700M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "ATHE",
+"check": "text_cash",
+"severity": "low",
+"detail": "call_reason says '$41.3M of cash'; live cash $27M",
+"fields": [
+"call_reason"
+]
+},
+{
 "t": "ACAD",
 "check": "peak_build",
 "severity": "low",
@@ -739,12 +1153,47 @@
 ]
 },
 {
-"t": "GHRS",
-"check": "text_odds",
-"severity": "med",
-"detail": "ol_sum says our 57%; live odds 45%",
+"t": "LXRX",
+"check": "peak_build",
+"severity": "low",
+"detail": "24,000 x $25,000 = $600M vs peak $20M",
 "fields": [
-"ol_sum"
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "ANIK",
+"check": "peak_build",
+"severity": "low",
+"detail": "40,000 x $1,500 = $60M vs peak $150M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "HELP",
+"check": "peak_build",
+"severity": "low",
+"detail": "14,000 x $10,000 = $140M vs peak $1,000M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "LTGO",
+"check": "peak_build",
+"severity": "low",
+"detail": "560,000 x $330 = $185M vs peak $400M",
+"fields": [
+"treated",
+"net_price",
+"peak_sales"
 ]
 },
 {
@@ -770,30 +1219,48 @@
 ]
 },
 {
-"t": "RTSN",
+"t": "VRXA",
 "check": "text_cash",
 "severity": "low",
-"detail": "ol_sum says '$13M of cash'; live cash $48M",
+"detail": "pitch says '$2M of cash'; live cash $20M",
+"fields": [
+"pitch"
+]
+},
+{
+"t": "VRXA",
+"check": "text_cash",
+"severity": "low",
+"detail": "ol_sum says '$2M of cash'; live cash $20M",
 "fields": [
 "ol_sum"
 ]
 },
 {
-"t": "IPHA",
-"check": "peak",
+"t": "ADRX",
+"check": "peak_build",
 "severity": "low",
-"detail": "833 treated = 76% of a 1K pool x $180,000",
+"detail": "2,800 x $400,000 = $1,120M vs peak $800M",
 "fields": [
-"peak_sales",
 "treated",
-"net_price"
+"net_price",
+"peak_sales"
+]
+},
+{
+"t": "RTSN",
+"check": "text_cash",
+"severity": "low",
+"detail": "ol_sum says '$13M of cash'; live cash $54M",
+"fields": [
+"ol_sum"
 ]
 },
 {
 "t": "JAZZ",
 "check": "peak",
 "severity": "low",
-"detail": "25K treated = 100% of a 25K pool x $200,000",
+"detail": "25K treated = 179% of a 14K yearly pool (gea_her2) x $200,000",
 "fields": [
 "peak_sales",
 "treated",
@@ -801,10 +1268,10 @@
 ]
 },
 {
-"t": "EXEL",
+"t": "ZYME",
 "check": "peak",
 "severity": "low",
-"detail": "peak $5.0B with no recorded basis",
+"detail": "10K treated = 71% of a 14K yearly pool (gea_her2) x $200,000",
 "fields": [
 "peak_sales",
 "treated",
@@ -812,10 +1279,32 @@
 ]
 },
 {
-"t": "PDSB",
+"t": "ANIX",
 "check": "peak",
 "severity": "low",
-"detail": "10K treated = 67% of a 15K pool x $120,000",
+"detail": "net price $40,000 outside the oncology/cg range $100,000-$700,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "NUVB",
+"check": "peak",
+"severity": "low",
+"detail": "5K treated = 114% of a 4K yearly pool (nsclc_ros1) x $175,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "NTHI",
+"check": "peak",
+"severity": "low",
+"detail": "4K treated = 89% of a 4K yearly pool (glioma_idh) x $20,000",
 "fields": [
 "peak_sales",
 "treated",
@@ -826,29 +1315,7 @@
 "t": "IDYA",
 "check": "peak",
 "severity": "low",
-"detail": "2K treated = 62% of a 4K pool x $200,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "AURA",
-"check": "peak",
-"severity": "low",
-"detail": "2K treated = 71% of a 4K pool x $120,000",
-"fields": [
-"peak_sales",
-"treated",
-"net_price"
-]
-},
-{
-"t": "ERAS",
-"check": "peak",
-"severity": "low",
-"detail": "peak $3.6B with no recorded basis",
+"detail": "2K treated = 71% of a 4K yearly pool (uveal_met) x $200,000",
 "fields": [
 "peak_sales",
 "treated",
@@ -859,7 +1326,7 @@
 "t": "FENC",
 "check": "peak",
 "severity": "low",
-"detail": "8K treated = 75% of a 10K pool x $20,000",
+"detail": "10K treated = 91% of a 11K yearly pool (cis_hearing) x $20,000",
 "fields": [
 "peak_sales",
 "treated",
@@ -892,7 +1359,7 @@
 "t": "LGVN",
 "check": "peak",
 "severity": "low",
-"detail": "420 one-time treatments a year from a 2K pool (~5 yrs to use it up)",
+"detail": "net price $250,000 outside the ultra/cg range $300,000-$4,500,000",
 "fields": [
 "peak_sales",
 "treated",
@@ -900,10 +1367,10 @@
 ]
 },
 {
-"t": "PRME",
+"t": "EOLS",
 "check": "peak",
 "severity": "low",
-"detail": "2K one-time treatments a year from a 9K pool (~4 yrs to use it up)",
+"detail": "net price $600 outside the specialty/bio range $3,000-$250,000",
 "fields": [
 "peak_sales",
 "treated",
@@ -911,10 +1378,10 @@
 ]
 },
 {
-"t": "MESO",
+"t": "IRD",
 "check": "peak",
-"severity": "low",
-"detail": "3K one-time treatments a year from a 15K pool (~5 yrs to use it up)",
+"severity": "med",
+"detail": "60 one-time treatments a year from a 370 pool (~6 yrs to use it up); 60 one-time treatments a year > 11 new patients a year",
 "fields": [
 "peak_sales",
 "treated",
@@ -922,14 +1389,34 @@
 ]
 },
 {
-"t": "PYPD",
+"t": "ARTV",
 "check": "peak",
 "severity": "low",
-"detail": "net price $2,000 outside the orphan range $10,000-$3,000,000",
+"detail": "21K one-time treatments a year from a 120K pool (~6 yrs to use it up)",
 "fields": [
 "peak_sales",
 "treated",
 "net_price"
+]
+},
+{
+"t": "KYTX",
+"check": "peak",
+"severity": "med",
+"detail": "667 one-time treatments a year > 600 new patients a year",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "INVA",
+"check": "pool_missing",
+"severity": "low",
+"detail": "lead indication not in the shared pool table (data/indication-pools.json): add an entry or set pool_key_fixed",
+"fields": [
+"pool_key"
 ]
 },
 {
@@ -944,14 +1431,21 @@
 ]
 },
 {
-"t": "PCVX",
-"check": "peak",
+"t": "NVAX",
+"check": "pool_missing",
 "severity": "low",
-"detail": "25.0M treated = 71% of a 35.0M pool x $250",
+"detail": "lead indication not in the shared pool table (data/indication-pools.json): add an entry or set pool_key_fixed",
 "fields": [
-"peak_sales",
-"treated",
-"net_price"
+"pool_key"
+]
+},
+{
+"t": "KMDA",
+"check": "pool_missing",
+"severity": "low",
+"detail": "lead indication not in the shared pool table (data/indication-pools.json): add an entry or set pool_key_fixed",
+"fields": [
+"pool_key"
 ]
 },
 {
@@ -969,7 +1463,7 @@
 "t": "BMRN",
 "check": "peak",
 "severity": "low",
-"detail": "25K treated = 62% of a 40K pool x $200,000; peak $5.0B with no recorded basis",
+"detail": "25K treated = 114% of a 22K pool (achon) x $200,000",
 "fields": [
 "peak_sales",
 "treated",
@@ -977,10 +1471,43 @@
 ]
 },
 {
-"t": "MDGL",
+"t": "DNLI",
+"check": "peak",
+"severity": "med",
+"detail": "1K treated = 108% of a 1K pool (mps2) x $500,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "RARE",
 "check": "peak",
 "severity": "low",
-"detail": "peak $5.2B with no recorded basis",
+"detail": "15K treated = 62% of a 24K pool (xlh) x $100,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "PLYX",
+"check": "peak",
+"severity": "low",
+"detail": "2K treated = 150% of a 1K pool (batten) x $80,000",
+"fields": [
+"peak_sales",
+"treated",
+"net_price"
+]
+},
+{
+"t": "SRPT",
+"check": "peak",
+"severity": "med",
+"detail": "2K one-time treatments a year > 960 new patients a year",
 "fields": [
 "peak_sales",
 "treated",
@@ -990,8 +1517,8 @@
 {
 "t": "CAPR",
 "check": "peak",
-"severity": "low",
-"detail": "3K one-time treatments a year from a 15K pool (~5 yrs to use it up)",
+"severity": "med",
+"detail": "3K one-time treatments a year > 960 new patients a year",
 "fields": [
 "peak_sales",
 "treated",
@@ -1007,6 +1534,15 @@
 "peak_sales",
 "treated",
 "net_price"
+]
+},
+{
+"t": "HALO",
+"check": "pool_missing",
+"severity": "low",
+"detail": "lead indication not in the shared pool table (data/indication-pools.json): add an entry or set pool_key_fixed",
+"fields": [
+"pool_key"
 ]
 },
 {
@@ -1032,111 +1568,21 @@
 ]
 },
 {
-"t": "AGIO",
-"check": "balance",
+"t": "GNLX",
+"check": "tag_modality",
 "severity": "low",
-"detail": "cash: our cash $907M vs SEC $1184M at 2026-09-30; our inputs may include a pro forma raise",
+"detail": "tagged 'Gene therapy & editing' but the drug reads: Olvi-Vec — oncolytic vaccinia virus Oncolytic vaccinia virus — intrape",
 "fields": [
-"cash"
+"modality"
 ]
 },
 {
-"t": "ADCT",
-"check": "balance",
+"t": "OCS",
+"check": "tag_modality",
 "severity": "low",
-"detail": "shares: our fully-diluted count 216.4M is 1.7x the SEC basic count 127.7M (2026-08-03); possible unapplied split or stale count",
+"detail": "tagged 'Small molecule' but the drug reads: Privosegtor (OCS-05) — neuroprotective peptoid Privosegtor: platform f",
 "fields": [
-"inputs"
-]
-},
-{
-"t": "ADCT",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $350M vs SEC-tagged $116M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "SLS",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $276M vs SEC $135M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "CCCC",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $275M vs SEC $344M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "XLO",
-"check": "balance",
-"severity": "low",
-"detail": "shares: our fully-diluted count 19.7M is 2.8x the SEC basic count 7.1M (2026-11-06); possible unapplied split or stale count",
-"fields": [
-"inputs"
-]
-},
-{
-"t": "ZYME",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $350M vs SEC $100M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "ZYME",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $600M vs SEC-tagged $339M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "AGEN",
-"check": "balance",
-"severity": "low",
-"detail": "shares: our fully-diluted count 78.6M is 1.7x the SEC basic count 45.2M (2026-11-03); possible unapplied split or stale count",
-"fields": [
-"inputs"
-]
-},
-{
-"t": "AGEN",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $239M vs SEC-tagged $30M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "RXRX",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $562M vs SEC $550M at 2026-09-30 + $187M from offerings after it",
-"fields": [
-"cash"
-]
-},
-{
-"t": "TYRA",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $700M vs SEC $456M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
+"modality"
 ]
 },
 {
@@ -1149,363 +1595,12 @@
 ]
 },
 {
-"t": "RCUS",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $694M vs SEC $694M at 2026-09-30 + $234M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "XNCR",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $556M vs SEC $60M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "XNCR",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $95M vs SEC-tagged $72M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "RLAY",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $849M vs SEC $124M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "MGNX",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $288M vs SEC $49M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "PYXS",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $57M vs SEC $56M at 2026-09-30 + $103M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "PDSB",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $26M vs SEC $15M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "SMMT",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $2630M vs SEC $630M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "NUVB",
 "check": "balance",
 "severity": "low",
 "detail": "debt: our debt $454M vs SEC-tagged $279M at 2026-09-30; check the 10-Q",
 "fields": [
 "debt"
-]
-},
-{
-"t": "BBOT",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $315M vs SEC $437M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "FHTX",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $156M vs SEC $80M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "MAIA",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $21M vs SEC $0M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "AURA",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $297M vs SEC $42M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "BBIO",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $3365M vs SEC-tagged $2630M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "CYTK",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $1584M vs SEC $2054M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "CYTK",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $1152M vs SEC-tagged $419M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "MLYS",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $625M vs SEC $101M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "MLYS",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $98M vs SEC-tagged $25M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "SGMT",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $236M vs SEC $315M at 2026-09-30 + $108M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "ABSI",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $174M vs SEC $218M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "FBIO",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $26M vs SEC-tagged $18M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "OTLK",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $11M vs SEC $11M at 2026-06-30 + $30M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "SRZN",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $100M vs SEC $100M at 2026-09-30 + $56M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "OCGN",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $132M vs SEC-tagged $2M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "SPRY",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $197M vs SEC-tagged $122M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "DBVT",
-"check": "balance",
-"severity": "low",
-"detail": "shares: SEC basic count 314.4M is 5.0x our 62.9M (2026-10-26); ADS ratio or a large issuance - check",
-"fields": [
-"inputs"
-]
-},
-{
-"t": "CLDX",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $886M vs SEC $650M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "SYRE",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $1072M vs SEC $1100M at 2026-09-30 + $329M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "VRDN",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $364M vs SEC-tagged $242M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "MNKD",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $567M vs SEC-tagged $319M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "SABS",
-"check": "balance",
-"severity": "low",
-"detail": "shares: our fully-diluted count 207.5M is 2.3x the SEC basic count 90.1M (2026-11-02); possible unapplied split or stale count",
-"fields": [
-"inputs"
-]
-},
-{
-"t": "AUPH",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $487M vs SEC $46M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "ELOX",
-"check": "balance",
-"severity": "low",
-"detail": "shares: our fully-diluted count 11.5M is 2.8x the SEC basic count 4.1M (2026-11-09); possible unapplied split or stale count",
-"fields": [
-"inputs"
-]
-},
-{
-"t": "DNTH",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $1622M vs SEC $460M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "IMUX",
-"check": "balance",
-"severity": "low",
-"detail": "shares: our fully-diluted count 42.5M is 2.7x the SEC basic count 15.9M (2026-11-06); possible unapplied split or stale count",
-"fields": [
-"inputs"
-]
-},
-{
-"t": "PRME",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $61M vs SEC $61M at 2026-09-30 + $117M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "ACRS",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $205M vs SEC $295M at 2026-09-30 + $25M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "ARMP",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $222M vs SEC-tagged $94M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "ABUS",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $108M vs SEC $337M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "INO",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $48M vs SEC $48M at 2026-09-30 + $70M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
 ]
 },
 {
@@ -1518,129 +1613,12 @@
 ]
 },
 {
-"t": "IONS",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $1884M vs SEC $2445M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "PTCT",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $2842M vs SEC-tagged $536M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "IRON",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $683M vs SEC $683M at 2026-09-30 + $422M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "GUTS",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $60M vs SEC-tagged $30M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "RANI",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $45M vs SEC $4M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "EWTX",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $1744M vs SEC $69M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "PEPG",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $105M vs SEC $105M at 2026-09-30 + $117M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "SRRK",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $619M vs SEC $414M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "PRAX",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $1286M vs SEC $2224M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "AXSM",
 "check": "balance",
 "severity": "low",
 "detail": "debt: our debt $188M vs SEC-tagged $120M at 2026-09-30; check the 10-Q",
 "fields": [
 "debt"
-]
-},
-{
-"t": "QURE",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $768M vs SEC $98M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "QURE",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $548M vs SEC-tagged $50M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "HRTX",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $126M vs SEC-tagged $34M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
-"t": "BRVE",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $504M vs SEC $658M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
 ]
 },
 {
@@ -1653,42 +1631,6 @@
 ]
 },
 {
-"t": "OBX",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $215M vs SEC $434M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "YARW",
-"check": "balance",
-"severity": "low",
-"detail": "shares: our fully-diluted count 35.2M is 2.3x the SEC basic count 15.2M (2026-11-03); possible unapplied split or stale count",
-"fields": [
-"inputs"
-]
-},
-{
-"t": "ASPE",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $72M vs SEC $48M at 2026-09-30 + $126M from offerings after it; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "RTSN",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $9M vs SEC $9M at 2026-09-30 + $39M from offerings after it",
-"fields": [
-"cash"
-]
-},
-{
 "t": "XLO",
 "check": "balance",
 "severity": "low",
@@ -1698,10 +1640,19 @@
 ]
 },
 {
+"t": "GOSS",
+"check": "balance",
+"severity": "med",
+"detail": "market cap $179M vs price x SEC shares $53M",
+"fields": [
+"mc"
+]
+},
+{
 "t": "DBVT",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $550M vs price x SEC shares $2,748M",
+"detail": "market cap $799M vs price x SEC shares $2,748M",
 "fields": [
 "mc"
 ]
@@ -1710,7 +1661,7 @@
 "t": "SABS",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $676M vs price x SEC shares $294M",
+"detail": "market cap $948M vs price x SEC shares $294M",
 "fields": [
 "mc"
 ]
@@ -1728,7 +1679,7 @@
 "t": "IMUX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $37M vs price x SEC shares $14M",
+"detail": "market cap $38M vs price x SEC shares $14M",
 "fields": [
 "mc"
 ]
@@ -1740,15 +1691,6 @@
 "detail": "market cap $503M vs price x SEC shares $218M",
 "fields": [
 "mc"
-]
-},
-{
-"t": "URGN",
-"check": "wholeco",
-"severity": "low",
-"detail": "established product (run-rate $356M vs $800M peak) on default launch odds: judge pos_comm against the launch so far",
-"fields": [
-"pos_comm"
 ]
 },
 {
@@ -1770,57 +1712,66 @@
 ]
 },
 {
-"t": "FENC",
-"check": "wholeco",
+"t": "ANTX",
+"check": "odds",
 "severity": "low",
-"detail": "established product (run-rate $78M vs $150M peak) on default launch odds: judge pos_comm against the launch so far",
+"detail": "no odds evidence recorded (framework base 10% vs our 10%)",
 "fields": [
-"pos_comm"
+"odds_ev"
 ]
 },
 {
-"t": "AUPH",
-"check": "wholeco",
+"t": "FHTX",
+"check": "odds",
 "severity": "low",
-"detail": "established product (run-rate $318M vs $650M peak) on default launch odds: judge pos_comm against the launch so far",
+"detail": "no odds evidence recorded (framework base 3% vs our 3%)",
 "fields": [
-"pos_comm"
+"odds_ev"
 ]
 },
 {
-"t": "ADMA",
-"check": "wholeco",
+"t": "WHWK",
+"check": "odds",
 "severity": "low",
-"detail": "established product (run-rate $564M vs $1,200M peak) on default launch odds: judge pos_comm against the launch so far",
+"detail": "no odds evidence recorded (framework base 6% vs our 6%)",
 "fields": [
-"pos_comm"
+"odds_ev"
 ]
 },
 {
-"t": "ARQT",
-"check": "wholeco",
+"t": "PVLA",
+"check": "odds",
 "severity": "low",
-"detail": "established product (run-rate $576M vs $1,125M peak) on default launch odds: judge pos_comm against the launch so far",
+"detail": "no odds evidence recorded (framework base 90% vs our 90%)",
 "fields": [
-"pos_comm"
+"odds_ev"
 ]
 },
 {
-"t": "KMDA",
-"check": "wholeco",
+"t": "ARTV",
+"check": "odds",
 "severity": "low",
-"detail": "established product (run-rate $208M vs $350M peak) on default launch odds: judge pos_comm against the launch so far",
+"detail": "no odds evidence recorded (framework base 18% vs our 0%)",
 "fields": [
-"pos_comm"
+"odds_ev"
 ]
 },
 {
-"t": "RARE",
-"check": "wholeco",
+"t": "CAMP",
+"check": "odds",
 "severity": "low",
-"detail": "established product (run-rate $692M vs $1,500M peak) on default launch odds: judge pos_comm against the launch so far",
+"detail": "no odds evidence recorded (framework base 9% vs our 9%)",
 "fields": [
-"pos_comm"
+"odds_ev"
+]
+},
+{
+"t": "MNOV",
+"check": "odds",
+"severity": "low",
+"detail": "no odds evidence recorded (framework base 16% vs our 16%)",
+"fields": [
+"odds_ev"
 ]
 }
 ]

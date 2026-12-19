@@ -65,6 +65,15 @@
   "RCUS|wholeco": "Revenue is Gilead collaboration and licence revenue (cost sharing, milestones), not a product business to value (Dec 18 2026)",
   "HCM|peak": "China-only launch at NRDL reimbursement prices (~$8K a year); the orphan price range assumes US pricing (Dec 18 2026)",
   "INVA|balance|cash": "Cash $581.4M matches the 10-Q; the SEC-tag figure adds $404.8M of equity/long-term investments (strategic stakes), which are not cash. Those stakes and $122M of equity-method investments are NOT valued in the model (conservative) (Dec 18 2026)",
-  "INVA|peak": "Portfolio of hospital anti-infectives priced per course (Giapreza, Xacduro, Xerava, Zevtera): no single net price per patient-year (Dec 18 2026)"
+  "INVA|peak": "Portfolio of hospital anti-infectives priced per course (Giapreza, Xacduro, Xerava, Zevtera): no single net price per patient-year (Dec 18 2026)",
+  "JAZZ|text_peak": "val_note quotes the zanidatamab program's peak, not the lead's (Dec 18 2026)",
+  "VSTM|text_peak": "val_note quotes AVMAPKI (marketed program) peak, not the VS-7375 lead (Dec 18 2026)",
+  "VRCA|text_peak": "val_note quotes YCANTH (marketed program) peak, not the VP-315 lead (Dec 18 2026)",
+  "INCY|pdufa_vs_stage": "the done row is the EU approval (Nov 2026); the US decision is 1Q27, so Filed is right (Dec 18 2026)",
+  "MLYS|balance": "our cash includes marketable securities and the 2026 raises; the SEC tag is cash and equivalents only (Dec 18 2026)",
+  "SEPN|odds": "no catalog factor applies; judged 15% with pos_override_why (two prior oral PTH1R agonists stopped in Ph1) (Dec 18 2026)",
+  "TRXB|odds": "no catalog factor applies; odds set to the framework base rate (Dec 18 2026)",
+  "ANAB|peak": "ANAB earns a royalty on Jemperli, whose peak spans endometrial plus rectal and other tumours; the endometrial yearly pool alone understates it (Dec 18 2026)",
+  "VRDN|peak": "TED therapy is priced per course (Tepezza ~$350K+ a course), not per patient-year; the range check assumes yearly pricing (Dec 18 2026)"
  }
 }

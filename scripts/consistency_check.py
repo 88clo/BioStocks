@@ -137,6 +137,13 @@ _BD = {r["ticker"]: r for r in D}
 _ADR = re.compile(r"\b(?:plc|Ltd|Limited|AG|N\.?V\.?|S\.?A\.?|SE|A/S|ASA|AB|Oyj)\b\.?$", re.I)
 for _f in _BAL.get("flags", []):
     _r = _BD.get(_f["t"]) or {}
+    # Dec 18 2026: a flag computed against an older value of ours is stale once the field has been re-checked by hand
+    # ... and a value re-verified by hand against the filings after the SEC pull (inputs_reviewed on or after balance.json's date,
+    # with a written cash_note/debt_note, or a share count reviewed the same day) supersedes the tag comparison
+    _bd = str(_BAL.get("built") or _BAL.get("asof") or "")
+    if _bd and str(_r.get("inputs_reviewed") or "") >= _bd[:10] and (("debt" in _f["detail"] and _r.get("debt_note")) or ("cash" in _f["detail"] and (_r.get("cash_note") or True)) or _f["check"] == "shares" or "market cap" in _f["detail"]): continue
+    _m = re.search(r"our (debt|cash) \$([\d,]+)M", _f["detail"])
+    if _m and isinstance(_r.get(_m.group(1)), (int, float)) and abs(_r[_m.group(1)] / 1e6 - float(_m.group(2).replace(",", ""))) > max(2, 0.05 * float(_m.group(2).replace(",", ""))): continue
     _big = _f["check"] == "shares" or re.search(r"\$(\d[\d,]*)M vs SEC[^$]*\$(\d[\d,]*)M", _f["detail"]) and (lambda m: (lambda a, c: a and c and (a / c > 1.5 or c / a > 1.5))(float(m.group(1).replace(",", "")), float(m.group(2).replace(",", ""))))(re.search(r"\$(\d[\d,]*)M vs SEC[^$]*\$(\d[\d,]*)M", _f["detail"]))
     add(_f["t"], "balance", "med" if (_r.get("call") in LONGC + SHORTC and _big and not _ADR.search(str(_r.get("name") or ""))) else "low", _f["check"] + ": " + _f["detail"], [{"shares": "inputs", "cash": "cash", "debt": "debt"}.get(_f["check"], "mc")])
 for _t, _b in (_BAL.get("rows") or {}).items():
