@@ -58,51 +58,79 @@ for k, sg in enumerate(BK["segments"]):
     for mo in months:
         if sg["start"][:7] <= mo <= end[:7]:
             for p in sg["positions"]: held[mo].add((p["t"], "long" if p["w"] > 0 else "short"))
-out_m = []
-for i, mo in enumerate(months):
-    prev = f"{int(mo[:4]) - (1 if mo[5:] == '01' else 0):04d}-{(int(mo[5:]) - 2) % 12 + 1:02d}"
+def shift(mo, k):  # the month k months before mo
+    yy, mm = int(mo[:4]), int(mo[5:]) - k
+    while mm <= 0: mm += 12; yy -= 1
+    return f"{yy:04d}-{mm:02d}"
+PRI = {"M&A": 0, "FDA": 1, "Data": 2, "Deal": 3, "Financing": 4, "Other news": 5}
+def explain(x):  # the filing on or near the biggest day in the window
+    S = PX[x["t"]]; ds = sorted(d for d in S if x["d0"] <= d <= x["d1"])
+    big = max(((ds[j], S[ds[j]] / S[ds[j - 1]] - 1) for j in range(1, len(ds))), key=lambda z: abs(z[1]), default=(None, 0))
+    hl = ""
+    if big[0]:
+        bd = dt.date.fromisoformat(big[0]); cands = []
+        for f in ns["filings"](x["t"]):
+            if -1 <= (dt.date.fromisoformat(f["date"]) - bd).days <= 2:
+                h, body = ns["headline"](f, lead=True); h = h or ""
+                if not h and body:   # 6-K main documents: take the release's own headline sentence
+                    mm = re.search(r"[A-Z][\w.,&’'()\- ]{2,60}? (?:Announces|Reports|Receives|Provides|Presents|Completes|Enters)\b[^.]{5,140}", body)
+                    h = mm.group(0) if mm else ""
+                if h: cands.append(h)
+        if cands: hl = min(cands, key=lambda h: PRI.get(kind(h), 9))
+    return big, hl
+def window(mo, L):
+    """Returns over the L months ending at mo's last close (from the close L months earlier), for every covered name with a
+    close at both ends; market caps at both ends are today's cap scaled by price (share count changes are not modelled)."""
+    prev = shift(mo, L)
     xd0, x0 = endc(XB, prev); xd1, x1 = endc(XB, mo)
-    if not x0 or not x1: continue
+    if not x0 or not x1: return None
     R = []
     for r in D:
         S = PX[r["ticker"]]; d0, p0 = endc(S, prev); d1, p1 = endc(S, mo)
-        if not p0 or not p1 or d0 < xd0 or d1[:7] != mo: continue   # needs a close at both month ends (no new listings)
+        if not p0 or not p1 or d0 < xd0 or d1[:7] != mo: continue   # needs a close at both ends (no new listings)
         pnow = S[max(S)] if S else None
         mc0 = r["mc"] * p0 / pnow if r.get("mc") and pnow else None
-        R.append({"t": r["ticker"], "ret": p1 / p0 - 1, "ta": r.get("ta"), "clu": clu(r.get("ta")), "stage": stage(r.get("stage")), "size": size(mc0), "mc0": mc0, "d0": d0, "d1": d1})
-    if len(R) < 30: continue
-    med = st.median(x["ret"] for x in R)
+        mc1 = r["mc"] * p1 / pnow if r.get("mc") and pnow else None
+        R.append({"t": r["ticker"], "ret": p1 / p0 - 1, "ta": r.get("ta"), "clu": clu(r.get("ta")), "stage": stage(r.get("stage")), "size": size(mc0), "mc0": mc0, "mc1": mc1, "d0": d0, "d1": d1})
+    if len(R) < 30: return None
+    R.sort(key=lambda x: -x["ret"])
+    return {"prev": prev, "xd0": xd0, "xd1": xd1, "xbi": x1 / x0 - 1, "R": R}
+def held_in(mo, L):
+    H = set()
+    for k in range(L): H |= held.get(shift(mo, k), set())
+    return H
+def tidy(x): return {k: (round(v, 4) if isinstance(v, float) and k not in ("mc0", "mc1") else (round(v) if isinstance(v, float) else v)) for k, v in x.items() if k not in ("d0", "d1", "ta")}
+def dress(xs, H):
+    for x in xs:
+        big, hl = explain(x)
+        x.update({"big_d": big[0], "big": round(big[1], 4), "news": hl[:160], "kind": kind(hl) or ("no company filing" if abs(big[1]) >= .1 else "steady move"),
+                  "call": callat(x["t"], x["d0"]), "held": next((s for t, s in H if t == x["t"]), None)})
+    return xs
+LOOKBACKS = [3, 6, 12, 24]   # Dec 20 2026: the page toggles 1/3/6/12/24-month windows ending at each month
+out_m = []
+for i, mo in enumerate(months):
+    W = window(mo, 1)
+    if not W: continue
+    R = W["R"]; med = st.median(x["ret"] for x in R)
     def grp(key):
         g = collections.defaultdict(list)
         for x in R:
             if x[key]: g[x[key]].append(x["ret"])
         return sorted([{"k": k, "n": len(v), "med": round(st.median(v), 4), "up50": sum(1 for z in v if z >= .5)} for k, v in g.items() if len(v) >= 5], key=lambda z: -z["med"])
-    R.sort(key=lambda x: -x["ret"]); top = R[:5]; bot = R[-3:][::-1]
     H = held.get(mo, set())
-    for x in top + bot:
-        S = PX[x["t"]]; ds = sorted(d for d in S if x["d0"] <= d <= x["d1"])
-        big = max(((ds[j], S[ds[j]] / S[ds[j - 1]] - 1) for j in range(1, len(ds))), key=lambda z: abs(z[1]), default=(None, 0))
-        hl = ""
-        if big[0]:
-            bd = dt.date.fromisoformat(big[0]); cands = []
-            for f in ns["filings"](x["t"]):
-                if -1 <= (dt.date.fromisoformat(f["date"]) - bd).days <= 2:
-                    h, body = ns["headline"](f, lead=True); h = h or ""
-                    if not h and body:   # 6-K main documents: take the release's own headline sentence
-                        mm = re.search(r"[A-Z][\w.,&’'()\- ]{2,60}? (?:Announces|Reports|Receives|Provides|Presents|Completes|Enters)\b[^.]{5,140}", body)
-                        h = mm.group(0) if mm else ""
-                    if h: cands.append(h)
-            PRI = {"M&A": 0, "FDA": 1, "Data": 2, "Deal": 3, "Financing": 4, "Other news": 5}
-            if cands: hl = min(cands, key=lambda h: PRI.get(kind(h), 9))
-        x.update({"big_d": big[0], "big": round(big[1], 4), "news": hl[:160], "kind": kind(hl) or ("no company filing" if abs(big[1]) >= .1 else "steady move"),
-                  "call": callat(x["t"], x["d0"]), "held": next((s for t, s in H if t == x["t"]), None)})
+    top = dress(R[:10], H); bot = dress(R[-3:][::-1], H)
     top10 = R[:max(10, len(R) // 10)]; base = collections.Counter(x["clu"] for x in R); tc = collections.Counter(x["clu"] for x in top10)
     over = sorted(((k, tc[k] / len(top10) - base[k] / len(R)) for k in tc), key=lambda z: -z[1])[0]
-    out_m.append({"m": mo, "mtd": mo == LAST[:7], "to": xd1, "n": len(R), "xbi": round(x1 / x0 - 1, 4), "median": round(med, 4),
+    lb = {}
+    for L in LOOKBACKS:
+        V = window(mo, L)
+        if not V: continue
+        lb[str(L)] = {"from": V["xd0"], "to": V["xd1"], "n": len(V["R"]), "xbi": round(V["xbi"], 4), "median": round(st.median(x["ret"] for x in V["R"]), 4),
+                      "top": [tidy(x) for x in dress(V["R"][:10], held_in(mo, L))]}
+    out_m.append({"m": mo, "mtd": mo == LAST[:7], "from": W["xd0"], "to": W["xd1"], "n": len(R), "xbi": round(W["xbi"], 4), "median": round(med, 4),
                   "up50": sum(1 for x in R if x["ret"] >= .5), "down30": sum(1 for x in R if x["ret"] <= -.3),
-                  "top": [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in x.items() if k not in ("d0", "d1", "ta")} for x in top],
-                  "bottom": [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in x.items() if k not in ("d0", "d1", "ta")} for x in bot],
-                  "by_size": grp("size"), "by_stage": grp("stage"), "by_area": grp("clu"), "top_area": {"k": over[0], "share": round(tc[over[0]] / len(top10), 3), "base": round(base[over[0]] / len(R), 3), "n": len(top10)}})
+                  "top": [tidy(x) for x in top], "bottom": [tidy(x) for x in bot],
+                  "by_size": grp("size"), "by_stage": grp("stage"), "by_area": grp("clu"), "top_area": {"k": over[0], "share": round(tc[over[0]] / len(top10), 3), "base": round(base[over[0]] / len(R), 3), "n": len(top10)}, "lb": lb})
 # ---- the paper book, replicating mark_book.py, with P&L per position
 # Dec 15 2026: the book's totals (NAV, return, XBI, longs / shorts, monthly returns) come from data/book-marks.json, the same
 # marks the Book page shows; per-position P&L is replayed from prices on the marks' days and reconciled to the marks total.
@@ -141,7 +169,8 @@ if nav and MKS:
     def exit_d(t):
         if t in cur_t or not held_in.get(t): return None
         k = max(held_in[t]); return SEG[k + 1]["start"] if k + 1 < len(SEG) else None
-    P = sorted(({"t": t, "side": side[t], "pnl": round(v), "ta": meta.get(t), "clu": clu(meta.get(t)), "exit": exit_d(t)} for t, v in pnl.items()), key=lambda z: z["pnl"])
+    MC = {r["ticker"]: r.get("mc") for r in json.load(open(root / "data/data.json"))}
+    P = sorted(({"t": t, "side": side[t], "pnl": round(v), "ta": meta.get(t), "clu": clu(meta.get(t)), "exit": exit_d(t), "mc": round(MC[t]) if MC.get(t) else None} for t, v in pnl.items()), key=lambda z: z["pnl"])
     area = collections.defaultdict(float)
     for z in P: area[z["clu"]] += z["pnl"]
     other = round((last["long"] + last["short"] + last.get("hedge", 0)) - sum(z["pnl"] for z in P))

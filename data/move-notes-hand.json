@@ -160,5 +160,251 @@
   "kind": "no news",
   "src": "https://finviz.com/news/418388/minerva-neurosciences-provides-third-quarter-2026-financial-results-and-business-updates",
   "asof": "2026-12-15"
+ },
+ "IMUX": {
+  "why": "Dec 8: ENSURE-1 and ENSURE-2 Ph3s in relapsing MS both missed the primary endpoint; no NDA",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1280776/000119380526001583/",
+  "asof": "2026-12-20"
+ },
+ "NMRA": {
+  "why": "Dec 9-10: $30M ARCH PIPE at $0.34 (~88M new shares); other programs paused, cash only into 2Q27",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1885522/000119312526492673/",
+  "asof": "2026-12-20"
+ },
+ "ARMP": {
+  "why": "No news: no SEC filing since the Nov 12 10-Q, no PR or deal found; YTD −46% (tax-loss selling possible)",
+  "kind": "no news",
+  "src": "SEC EDGAR filing index (ARMP, none Nov 13-Dec 18); web search Dec 20",
+  "asof": "2026-12-20"
+ },
+ "MBX": {
+  "why": "Dec 9: MBX 4291 monthly obesity Ph1 up to 10.6% weight loss at 12 wks (+64%); Dec 10 $400M raise at $76",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1776111/000119312526491549/",
+  "asof": "2026-12-20"
+ },
+ "ATYR": {
+  "why": "gave back a Dec 1-2 +42% spike (no news); YTD −82%, December tax-loss selling, Nov 6 ATM to sell into",
+  "kind": "flow",
+  "src": "data/overhang.json (ATM filed 2026-11-06); EDGAR: no 8-K Dec 1-15",
+  "asof": "2026-12-20"
+ },
+ "AVXL": {
+  "why": "gave back a Nov 24-30 +70% spike (no news, 15% short); YTD −76%, tax-loss; no filing since Nov 6",
+  "kind": "flow",
+  "src": "EDGAR filing index (AVXL, none Nov 7-Dec 18); data/short-interest.json",
+  "asof": "2026-12-20"
+ },
+ "IRD": {
+  "why": "Dec 14: +14% with no news (run-up into BIRD-1 Q1 topline); ~Dec 15 first LCA5 Ph3 patient dosed, as guided",
+  "kind": "flow",
+  "src": "https://kalkine.com/news/healthcare/why-did-opus-genetics-rank-among-mondays-biggest-gainers-rising-14-to-about-579-without-fresh-news-and-what-does-it-mean-for-opus-genetics-nasdaqird",
+  "asof": "2026-12-20"
+ },
+ "NKTX": {
+  "why": "No news: Dec 10-11 −27%, no filing or PR since Nov 9; peers +3%; Dec 14 −8% as CABA paused CAR-T trials",
+  "kind": "no news",
+  "src": "EDGAR filing index (NKTX); web search Dec 20; CABA 8-K Dec 14",
+  "asof": "2026-12-20"
+ },
+ "ALT": {
+  "why": "No news: only a Dec 7 board add; AUD End-of-Phase 2 outcome (guided Dec) not out; YTD −50%, 25% of float short",
+  "kind": "no news",
+  "src": "https://www.sec.gov/Archives/edgar/data/1326190/000132619026000075/",
+  "asof": "2026-12-20"
+ },
+ "XENE": {
+  "why": "Dec 16: X-NOVA2 Ph3 in MDD positive (HAMD-17 −3.94 vs placebo, p=5e-7), a quarter early",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1582313/000119312526498652/",
+  "asof": "2026-12-20"
+ },
+ "VRXA": {
+  "why": "No news: Dec 14-15 +33% with no release (6-Ks: auditor vote Dec 10, H1 accounts Dec 16; resale 424B3s only)",
+  "kind": "no news",
+  "src": "EDGAR filing index (VRXA 6-K/424B3, Dec 1-16)",
+  "asof": "2026-12-20"
+ },
+ "CUVL": {
+  "why": "Dec 16: CUV105 vitiligo Ph3 failed (no significant repigmentation benefit over NB-UVB alone)",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1290877/000149315226056944/",
+  "asof": "2026-12-20"
+ },
+ "EIKN": {
+  "why": "No news: no filing since the Nov 12 10-Q; Dec 7 −14%, Dec 15 −10% with no PR; lung peers −8%, 16% short",
+  "kind": "no news",
+  "src": "EDGAR filing index (EIKN, none Nov 13-Dec 18); web",
+  "asof": "2026-12-20"
+ },
+ "TRDA": {
+  "why": "No news: no filing since Nov 5; Dec 8 −17% ahead of ELEVATE-44 Cohort 1 data due by YE2026; muscle peers −11%",
+  "kind": "no news",
+  "src": "EDGAR filing index (TRDA, none Nov 6-Dec 18)",
+  "asof": "2026-12-20"
+ },
+ "RNAC": {
+  "why": "No news: Dec 7-8 −26% with no PR (only Dec 1-3 insider filings); AURORA gMG Ph3 topline pending",
+  "kind": "no news",
+  "src": "EDGAR filing index (RNAC: 13D/A, Form 4s Dec 2-3)",
+  "asof": "2026-12-20"
+ },
+ "CHRS": {
+  "why": "gave back the Dec 2 +22% Intas settlement pop; sub-$1 (Nasdaq bid notice Dec 11), YTD −64%, tax-loss",
+  "kind": "flow",
+  "src": "https://www.sec.gov/Archives/edgar/data/1512762/000110465926137651/",
+  "asof": "2026-12-20"
+ },
+ "CGTX": {
+  "why": "Dec 4: CFO John Doyle out (CEO now acting CFO); also gave back a Nov 24-30 +70% spike; no single big day",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1455365/000110465926136050/",
+  "asof": "2026-12-20"
+ },
+ "BDTX": {
+  "why": "No news: Dec 10-11 −16% with no PR (only routine director stock-for-fees Form 4s); lung peers −8%",
+  "kind": "no news",
+  "src": "EDGAR filing index (BDTX: Form 4 Dec 14 only)",
+  "asof": "2026-12-20"
+ },
+ "OKUR": {
+  "why": "No news: no filing since the Nov 4 10-Q; steady slide (Dec 7 −9%, Dec 11 −9%); GYN cancer peers −11%",
+  "kind": "no news",
+  "src": "EDGAR filing index (OKUR, none Nov 21-Dec 18)",
+  "asof": "2026-12-20"
+ },
+ "SCTX": {
+  "why": "No news: no filing since Nov 16; gave back a Nov 30-Dec 3 +30% run; Dec 7 −15%; lock-up ends ~Jan 23",
+  "kind": "no news",
+  "src": "EDGAR filing index (SCTX); IPO Jul 27 2026",
+  "asof": "2026-12-20"
+ },
+ "LXEO": {
+  "why": "No news: no 8-K (only a Dec 1 13G/A); gave back the Nov 23-24 +27% spike; cardio peers −9%, 40% of float short",
+  "kind": "no news",
+  "src": "EDGAR filing index (LXEO)",
+  "asof": "2026-12-20"
+ },
+ "VNDA": {
+  "why": "Dec 10: rejected Bausch's $7.00/sh bid, adopted a pill (+32%); Dec 14 Quimilza CRL (fill-finish) −11%",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1347178/000119312526493922/",
+  "asof": "2026-12-20"
+ },
+ "CAPR": {
+  "why": "Dec 9: 45% layoff after the 2nd CRL; Dec 11 CEO Marbán resigned, interim CEO Elliott; Dec 15 −18%",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926136787/",
+  "asof": "2026-12-20"
+ },
+ "ALMS": {
+  "why": "Dec 9: psoriasis NDA filed, but 1/3 layoff and CLE/Sjögren's paused; −21% then +27% the next day",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926135956/",
+  "asof": "2026-12-20"
+ },
+ "SANA": {
+  "why": "No news: only a Dec 1 deck; gave back a Nov 21-Dec 2 +58% run; SC451 IND (guided 2026) not out, 23% short",
+  "kind": "no news",
+  "src": "EDGAR filing index (SANA, 8-K Dec 1 only)",
+  "asof": "2026-12-20"
+ },
+ "OCGN": {
+  "why": "Dec 14: pulled the vote on 250M more authorized shares, will re-ask for 199M in Q1 (dilution overhang); −17%",
+  "kind": "flow",
+  "src": "https://www.sec.gov/Archives/edgar/data/1372299/000162828026079322/",
+  "asof": "2026-12-20"
+ },
+ "ALLO": {
+  "why": "No news: Dec 14 +22% at ASH with no new cema-cel data; only filings a Dec 15 bylaw update and an S-8",
+  "kind": "no news",
+  "src": "pipeline/logs/events_2026-12-14.md; EDGAR (ALLO 8-K Dec 17)",
+  "asof": "2026-12-20"
+ },
+ "RANI": {
+  "why": "Dec 10: $35M offering at $0.571 (61M shares, −8% to close) and Innovent oral IL-23 license",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1856725/000119312526493690/",
+  "asof": "2026-12-20"
+ },
+ "SRRK": {
+  "why": "Dec 8: PRV sale for $205M closed (agreed Nov 9, no new info); slid with muscle peers (−11%)",
+  "kind": "noise",
+  "src": "https://www.sec.gov/Archives/edgar/data/1727196/000119312526496036/",
+  "asof": "2026-12-20"
+ },
+ "PLX": {
+  "why": "No news: no 8-K; only routine director Form 4s (Dec 4); Dec 11 +7%, Dec 17 +8%; YTD +82%",
+  "kind": "no news",
+  "src": "EDGAR filing index (PLX)",
+  "asof": "2026-12-20"
+ },
+ "NTHI": {
+  "why": "Dec 4: −41% as a pre-IPO holder dumped ~600K shares (tax-loss, per CEO letter); recovered; net in line",
+  "kind": "noise",
+  "src": "https://www.sec.gov/Archives/edgar/data/1979414/000182912626013357/",
+  "asof": "2026-12-20"
+ },
+ "ARDX": {
+  "why": "Dec 3: +10% on restructuring (20% cut, guidance kept) faded over 3 days; net in line with $300M-1B (−8%)",
+  "kind": "noise",
+  "src": "https://www.sec.gov/Archives/edgar/data/1437402/000143740226000065/",
+  "asof": "2026-12-20"
+ },
+ "VERA": {
+  "why": "No news: no filing since Nov 24; gave back the Nov 27 +16% jump (Dec 7 −9%); kidney peers +3%",
+  "kind": "no news",
+  "src": "EDGAR filing index (VERA, none Nov 25-Dec 18)",
+  "asof": "2026-12-20"
+ },
+ "CTOR": {
+  "why": "Dec 3: Nov LYMPHIR units +50% m/m; Dec 7 $7M direct offering at $0.561 plus $3M debt extends runway",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1851484/000121390026128067/",
+  "asof": "2026-12-20"
+ },
+ "CTY": {
+  "why": "Dec 12 (ASH): CITY-FXI Ph1 up to 95% FXI knockdown, ~6-month duration; +11% Dec 14",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/2143850/000110465926136757/",
+  "asof": "2026-12-20"
+ },
+ "KOD": {
+  "why": "Dec 15-16: $400M offering, upsized to 3.48M shares at $115 (13% under the close); CEO/CFO sold 500K",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526498119/",
+  "asof": "2026-12-20"
+ },
+ "ZURA": {
+  "why": "No news: only a Dec 3 deck; drifted with microcaps (under $300M −13%)",
+  "kind": "noise",
+  "src": "EDGAR filing index (ZURA)",
+  "asof": "2026-12-20"
+ },
+ "PVLA": {
+  "why": "run-up into the Feb 28 QTORIN PDUFA; Dec 15 first patient dosed in the VIRTA Ph3 (+6%)",
+  "kind": "flow",
+  "src": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526496727/",
+  "asof": "2026-12-20"
+ },
+ "XERS": {
+  "why": "No news: no 8-K in the window (Form 4s/144 Dec 1-2); Dec 14-15 +11%; XP-8121 Ph3 start due by YE",
+  "kind": "no news",
+  "src": "EDGAR filing index (XERS)",
+  "asof": "2026-12-20"
+ },
+ "MOLN": {
+  "why": "Dec 4: MP0712 (DLL3 radio-DARPin) no DLTs at dose levels 1-2, DL3 open (+12%); Dec 10 Pentrix spinout",
+  "kind": "signal",
+  "src": "https://www.sec.gov/Archives/edgar/data/1745114/000117184326007903/",
+  "asof": "2026-12-20"
+ },
+ "ACAD": {
+  "why": "No news: no 8-K (Form 3/4s only); Dec 9 +4%, Dec 14 +6% while neuro-degeneration peers fell 13%",
+  "kind": "no news",
+  "src": "EDGAR filing index (ACAD)",
+  "asof": "2026-12-20"
  }
 }

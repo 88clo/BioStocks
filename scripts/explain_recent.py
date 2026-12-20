@@ -52,16 +52,19 @@ for t, m in MV.items():
     N = news(t)
     near = [z for z in N if abs((dt.date.fromisoformat(z["d"]) - dt.date.fromisoformat(m["max_day_d"])).days) <= 2] if m.get("max_day_d") else []
     fac = [x for x in [pm, sm] if x is not None]
-    same = [x for x in fac if x * m["xs"] > 0 and abs(x) >= abs(m["xs"]) / 2]
+    # Dec 20 2026: noise = the group moved the same way and what is left after the group move is under 10 points, the bar
+    # for listing a move at all (was: the group moved at least half as much, which called a -30% name with its group at
+    # -15% noise)
+    same = [x for x in fac if x * m["xs"] > 0 and abs(m["xs"] - x) < 0.10]
     ctx = []
     if pm is not None: ctx.append(f"{r.get('ta')} {pc(pm)}")
     ctx.append(f"{BKN[bk(r.get('mc') or 0)]} {pc(sm)}")
     if near or (N and abs(m["xs"]) >= 0.25):
         z = (near or N)[-1]; kind = "signal"; why = f"{fd(z['d'])}: {z['h']}"
     elif N:
-        z = N[-1]; kind = "signal?"; why = f"{fd(z['d'])}: {z['h']}; no reaction on the day, so the drift is sentiment"
+        z = N[-1]; kind = "no news"; why = f"No news on its big days; the only filing ({fd(z['d'])}: {z['h'][:70]}) drew no reaction"
     elif same:
-        kind = "noise"; why = "No news; moved with its group (" + ", ".join(ctx) + ")"
+        g = max(same, key=abs); kind = "noise"; why = f"No company news; its group moved {pc(g)} and the rest ({pc(m['xs'] - g)}) is under 10 points (" + ", ".join(ctx) + ")"
     else:
         kind = "no news"; why = f"No news found, and its peers did not move with it ({', '.join(ctx)})"
     o = {"why": why, "kind": kind, "peers": pm, "size": sm, "auto": 1}

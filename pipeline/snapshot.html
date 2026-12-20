@@ -173,6 +173,10 @@
 function snapRank(t,call){var v=erOf(t);if(v==null)return 1e9;return /SHORT/.test(call||'')?v:-v;}
 function erOf(t){var D=rowsAll();for(var i=0;i<D.length;i++)if(D[i].ticker===t){try{var v=(typeof callUpPct==='function')?callUpPct(D[i]):null;return v==null||!isFinite(v)?null:v;}catch(e){return null;}}return null;}
   function chip(x){var v=erOf(x.t);return '<span class="tw"><button class="tk '+(CC[x.call]||'o')+(x.book?' bk':'')+'" data-snapt="'+E(x.t)+'" title="'+E(x.call||'')+(x.book?' · in the Top-20 book':'')+'">'+E(x.t)+'</button>'+(v!=null?'<span class="er '+(v>=0?'pos':'neg')+'">'+(Math.round(v)===0?'':(v>=0?'+':'−'))+Math.abs(Math.round(v))+'%</span>':'')+'</span>';}
+  // Dec 20 2026: call changes clustered by area (biggest cluster first), each cluster by expected return, highest first
+  function ccl(items,BKS){BKS=BKS||{};var IXr={};rowsAll().forEach(function(r){IXr[r.ticker]=r;});var G={};items.forEach(function(it){var a=clu((IXr[it.t]||{}).ta);(G[a]=G[a]||[]).push(it);});
+    var ev=function(t){var v=erOf(t);return v==null?-1e9:v;};
+    return Object.keys(G).sort(function(a,c){return G[c].length-G[a].length||(a<c?-1:1);}).map(function(a){return '<div class="ar"><span class="an">'+E(a)+' <b>'+G[a].length+'</b></span>'+G[a].sort(function(f,g){return ev(g.t)-ev(f.t);}).map(function(it){return '<span class="tw">'+chip({t:it.t,call:it.c,book:!!BKS[it.t]})+'<span class="ft">'+E(short(it.o))+'→'+E(short(it.c))+'</span></span>';}).join('')+'</div>';}).join('');}
   function areaLines(G){return G.map(function(g){return '<div class="ar"><span class="an">'+E(g.a)+' <b>'+g.n+'</b></span>'+g.tk.map(chip).join('')+'</div>';}).join('');}
   function chips(X,sd){return '<div class="tks">'+X.map(function(x){var st=x.call==='STRONG BUY'||x.call==='STRONG SHORT';return '<button class="tk '+sd+(st?' st':'')+(x.book?' bk':'')+'" data-snapt="'+E(x.t)+'" title="'+E(x.call)+(x.book?' · in the Top-20 book':'')+'">'+E(x.t)+'</button>';}).join('')+'</div>';}
   function tl(A,sd){return A.length?A.map(function(t){return '<button class="tk '+sd+'" data-snapt="'+E(t)+'">'+E(t)+'</button>';}).join(' '):'';}
@@ -192,7 +196,7 @@ function erOf(t){var D=rowsAll();for(var i=0;i<D.length;i++)if(D[i].ticker===t){
     h+='<li><i>Where we are short</i>'+flv(s.flav.short,'s','shorts')+'</li>';
     if(d){var cc=d.cap_chg,sh=function(A){return A.map(function(x){return (x.d>0?'+':'−')+Math.abs(x.d)+' '+E(x.label.toLowerCase());}).join(', ');};
       h+='<li><i>Since '+E(d.prev)+': why it changed</i>longs <span class="n">'+sg(d.n_chg.long)+'</span> · shorts <span class="n">'+sg(d.n_chg.short)+'</span>'+(cc!=null?' · universe cap <span class="n '+(cc>=0?'pos':'neg')+'">'+(cc>=0?'+':'−')+Math.abs(cc*100).toFixed(1)+'%</span>':'')
-        +(d.causes.length?'<ol class="fl fl2">'+d.causes.map(function(x){return '<li><b>'+E(x.label)+'</b> <span class="n">'+x.n+'</span><div class="ar">'+x.items.map(function(it){return '<span class="tw">'+chip({t:it.t,call:it.c,book:!!BKS[it.t]})+'<span class="ft">'+E(short(it.o))+'→'+E(short(it.c))+'</span></span>';}).join('')+'</div></li>';}).join('')+'</ol>':' · no call changes')
+        +(d.causes.length?'<ol class="fl fl2">'+d.causes.map(function(x){return '<li><b>'+E(x.label)+'</b> <span class="n">'+x.n+'</span>'+ccl(x.items,BKS)+'</li>';}).join('')+'</ol>':' · no call changes')
         +((d.shift.l&&d.shift.l.length)||(d.shift.s&&d.shift.s.length)?'<div class="key">Flavor shift: '+[d.shift.l.length?'longs '+sh(d.shift.l):'',d.shift.s.length?'shorts '+sh(d.shift.s):''].filter(Boolean).join(' · ')+'</div>':'');
       var ch=[];if(d.added_long.length)ch.push('<span class="lab">+L</span>'+tl(d.added_long,'l'));if(d.removed_long.length)ch.push('<span class="lab">−L</span>'+tl(d.removed_long,'l'));
       if(d.added_short.length)ch.push('<span class="lab">+S</span>'+tl(d.added_short,'s'));if(d.removed_short.length)ch.push('<span class="lab">−S</span>'+tl(d.removed_short,'s'));
