@@ -364,3 +364,12 @@ Probability of approval for every not-yet-approved lead and judged program comes
 - **Small-sample cells** (data/odds-framework.json `small_sample`): Filed-stage allergy (100% in the report on very few
   filings), urology and respiratory are shrunk toward the all-area rate, p = (n·p_area + k·p_all)/(n + k), k = 20; the n
   values are approximate and documented as an assumption.
+
+## Sizing shorts after SMMT (Dec 20 2026)
+Shorts are sized like longs, by what they lose if wrong, not by a flat haircut. In scen() (template.html) the success move b
+that a short loses when the drug works gets the same doubt the longs apply to their upside, in the other direction:
+b counts as b(1+b/4) (longs: b/(1+b/4)). In TOP20 (synth2.html) a sixth book test keeps out any short still waiting on an
+efficacy or FDA event when the lead already has replicated efficacy (odds evidence pivotal_positive, rct_replicated or
+same_molecule_ph3_elsewhere): the debate is then effect size, not whether the drug works. Valuation shorts on approved drugs
+with no binary event left are unaffected. On Dec 20 this changed no position in the book; it keeps KOD, PCVX, XENE, IRON,
+ANRO, RZLT and NBTX out of it.

@@ -950,7 +950,7 @@
         var lg=Math.log,K=.25,w0=0,gq=0,stier=.05*(mc0>=3e9?1:mc0>=1e9?.6:.3);
         if(o.binary){var Pq=o.pu,Bq=Math.max(0,o.b),Aq=Math.max(0,o.a),Bh=Bq/(1+K*Bq);
           if(p.side>0){var fk=Aq>0?Pq/Aq-(1-Pq)/(Bh||1e-9):1;w0=Math.max(0,Math.min(fk/4,1,Aq>0?.99/Aq:1));gq=w0>0?Pq*lg(1+w0*Bh)+(1-Pq)*lg(1-w0*Aq):0;}
-          else{var Ah=Aq/(1+K*Aq),fk2=Bq>0?(1-Pq)/Bq-Pq/(Ah||1e-9):1;fk2=Bq>0?(1-Pq)/Bq*0+((1-Pq)/(Bq||1e-9)-Pq/(Ah||1e-9)):1;var fsh=Bq>0?((1-Pq)*Ah-Pq*Bq)/(Ah*Bq):1;w0=Math.max(0,Math.min(fsh/4,stier));gq=w0>0?(1-Pq)*lg(1+w0*Ah)+Pq*lg(1-w0*Bq):0;gq-=p.borrow*w0*p.T;}}
+          else{var Ah=Aq/(1+K*Aq),fk2=Bq>0?(1-Pq)/Bq-Pq/(Ah||1e-9):1;fk2=Bq>0?(1-Pq)/Bq*0+((1-Pq)/(Bq||1e-9)-Pq/(Ah||1e-9)):1;var Bs=Bq*(1+K*Bq),fsh=Bs>0?((1-Pq)*Ah-Pq*Bs)/(Ah*Bs):1;w0=Math.max(0,Math.min(fsh/4,stier,Bs>0?.99/Bs:1));gq=w0>0?(1-Pq)*lg(1+w0*Ah)+Pq*lg(1-w0*Bs):0;gq-=p.borrow*w0*p.T;}}
         else{var s2=Math.pow(o.sigma||.7,2),Sv=s2+Math.pow(2*K*mu,2);w0=mu/(4*Sv);if(p.side<0)w0=Math.min(w0,stier);gq=mu*w0-Sv*w0*w0/2;if(p.side<0)gq-=p.borrow*w0*p.T;}
         p.w0=w0;p.gq=Math.max(0,gq)/p.T;
         // Dec 1 2026 (PM review): an idea worth pitching has to be able to win big. A long whose drug cannot reach $500M at peak, or
@@ -979,6 +979,13 @@
         //    the lead's run-rate has a base business we have not valued (IONS: $813M TTM vs $192M lead). Out of the book until it is
         //    entered as r.programs kind 'marketed' or r.book_add, so a model gap cannot become a position.
         if(typeof OPEX_D!=='undefined'&&OPEX_D&&/^Approved|^Commercial/.test(r.stage||'')&&!r.book_add&&typeof r.ps_mult!=='number'&&!(r.programs||[]).some(function(q){return q.kind==='marketed';})){var ox=OPEX_D[p.x.t],rl=4*(r.rev_q||0);if(ox&&ox.rev>Math.max(1.5*rl,rl+1e8))why.push('revenue not explained by the lead: $'+Math.round(ox.rev/1e6)+'M a year vs $'+Math.round(rl/1e6)+'M from the lead; base business not valued');}
+        // 6. (Dec 20 2026, PM review after SMMT) no short against replicated efficacy: when the lead already has a positive
+        //    pivotal or replicated randomized data for this drug (odds evidence pivotal_positive / rct_replicated /
+        //    same_molecule_ph3_elsewhere, or it is approved) and the short is still waiting on an efficacy or FDA event, the
+        //    debate is about effect size, not whether the drug works; that short stays out of the book. A short on an approved
+        //    drug priced above our value (no binary event left) is unaffected.
+        if(p.side<0){var EVF=(r.odds_ev||[]).filter(function(e){return /^(pivotal_positive|rct_replicated|same_molecule_ph3_elsewhere)$/.test(e.f||'');}),scx=p.sc||{};
+          if(EVF.length&&scx.binary)why.push('efficacy already replicated ('+String(EVF[0].why||EVF[0].f).slice(0,70)+'): a short into its next event bets against strong evidence');}
         if(!(p.w>=0.005))why.push('too small to hold: max '+(Math.round((p.w||0)*1000)/10)+'% of NAV ('+p.bind+')');
         if(p.side<0){if(!window._SI){try{window._SI=JSON.parse(document.getElementById('shortint-data').textContent||'{}');}catch(e){window._SI={};}}var si=window._SI[p.x.t],pf=si&&si.pct_float;FLAG[p.x.t]=pf>15?'crowded: '+Math.round(pf)+'% of float short; check borrow':'borrow not checked';}
         if(why.length)WHY[p.x.t]=why.join('; ');return !why.length;};

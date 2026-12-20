@@ -3429,9 +3429,13 @@ function scen(r){
   Object.assign(o,{A:A,B:B,p:p,pu:pu,pImp:bet?pImp:null,pImpRaw:pImpRaw,W:W,EV:EV,ER:ER,EVo:EVo,ERo:EVo/mc-1,Vf:Vf,Vw:val(1),floor:Vf/mc-1,fcost:0});
   if(bet&&pu>0&&pu<1){const Vk=(EV-(1-pu)*Vf)/pu,b=Vk/mc-1,a=1-Vf/mc,P=pu;Object.assign(o,{binary:true,Vs:val(1),Vk:Vk,b:b,a:a});
     let fL=0;if(b>0){fL=a>0?P/a-(1-P)/b:1;fL=Math.max(0,Math.min(fL,a>0?.99/a:1,1));}
-    let fS=0;if(a>0){fS=b>0?(1-P)/b-P/a:1;fS=Math.max(0,Math.min(fS,b>0?.99/b:1,1));}
+    // Dec 20 2026 (PM review after SMMT): a short loses the success move if the drug works, and that move is least certain
+    // when it is largest (SMMT modeled ~+60%, went +173%). The doubt the longs apply to their upside (b/(1+b/4)) is applied
+    // to the shorts' loss the other way: a b-sized jump counts as b(1+b/4). Same rule both sides, no flat short haircut.
+    const bS=b>0?b*(1+.25*b):b;
+    let fS=0;if(a>0){fS=bS>0?(1-P)/bS-P/a:1;fS=Math.max(0,Math.min(fS,bS>0?.99/bS:1,1));}
     const uL=Math.min(KELLY_FRAC*fL,.08),uS=Math.min(KELLY_FRAC*fS,.05);
-    const gL=uL>0?P*lg(1+uL*b)+(1-P)*lg(1-uL*Math.max(a,0)):0,gS=uS>0?(1-P)*lg(1+uS*a)+P*lg(1-uS*Math.max(b,0)):0;
+    const gL=uL>0?P*lg(1+uL*b)+(1-P)*lg(1-uL*Math.max(a,0)):0,gS=uS>0?(1-P)*lg(1+uS*a)+P*lg(1-uS*Math.max(bS,0)):0;
     Object.assign(o,{fL:fL,fS:fS,gL:gL,gS:gS});
   }else{
     if(!window._TIR||!Object.keys(window._TIR).length){try{var _te=document.getElementById('tradeinfo-data');window._TIR=_te?((JSON.parse(_te.textContent||'{}').rows)||{}):{};}catch(e){window._TIR={};}}
