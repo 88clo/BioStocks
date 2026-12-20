@@ -325,5 +325,1927 @@
    "short": "No data; rose into its Piper Sandler fireside chat (Dec 3, +18%); Ph3 NEPTUNE enrolling",
    "src": "https://finviz.com/news/427758/okyo-pharma-to-participate-in-the-piper-sandler-38th-annual-healthcare-conference"
   }
+ },
+ "windows": {
+  "3|2026-10|IOVA": {
+   "short": "Aug 6: record Q2 rev $99M (+43%); Sep 29 FY guide to $410-420M (+31%); Oct 29 lung −35%",
+   "src": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926091619/tm2622322d1_ex99-1.htm"
+  },
+  "6|2026-10|IOVA": {
+   "short": "Aug 6: record Q2 Amtagvi rev $99M (+43%); Sep 29 FY guide raised $55M (+31%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926091619/tm2622322d1_ex99-1.htm"
+  },
+  "12|2026-10|IOVA": {
+   "short": "Amtagvi beats: Feb 24 Q4 (+31%), Aug 6 Q2 $99M (+43%), Sep 29 FY guide to $410-420M",
+   "src": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926111583/tm2626507d1_ex99-1.htm"
+  },
+  "1|2026-08|IOVA": {
+   "short": "Aug 6: record Q2 revenue $99M, +66% y/y, 56% gross margin (+43% on the day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926091619/tm2622322d1_ex99-1.htm"
+  },
+  "3|2026-08|IOVA": {
+   "short": "Aug 6: record Q2 revenue $99M, +66% y/y (+43%); Jul 15 +21% with no filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926091619/tm2622322d1_ex99-1.htm"
+  },
+  "1|2026-09|IOVA": {
+   "short": "Sep 29: FY26 revenue guide raised to $410-420M from $350-370M (+31%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926111583/tm2626507d1_ex99-1.htm"
+  },
+  "3|2026-09|IOVA": {
+   "short": "Aug 6: record Q2 rev $99M (+43%); Sep 29 FY guide raised to $410-420M (+31%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926111583/tm2626507d1_ex99-1.htm"
+  },
+  "6|2026-09|IOVA": {
+   "short": "Aug 6: record Q2 rev $99M (+43%); Sep 29 FY guide raised to $410-420M (+31%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926111583/tm2626507d1_ex99-1.htm"
+  },
+  "12|2026-09|IOVA": {
+   "short": "Amtagvi ramp: Nov 6 Q3'25 (+28%), Feb 24 Q4 (+31%), Aug 6 Q2 (+43%), Sep 29 guide up",
+   "src": "https://www.sec.gov/Archives/edgar/data/1425205/000110465926111583/tm2626507d1_ex99-1.htm"
+  },
+  "6|2026-03|ALMS": {
+   "short": "Jan 6: TYK2 Ph3 ONWARD1/2 hit all endpoints, ~65% PASI 90 (+95%); Jan 7 $345M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926001073/tm262035d1_ex99-1.htm"
+  },
+  "1|2026-01|ALMS": {
+   "short": "Jan 6: TYK2 Ph3 ONWARD1/2 hit all endpoints, ~65% PASI 90 (+95%); Jan 7 $345M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926001073/tm262035d1_ex99-1.htm"
+  },
+  "3|2026-01|ALMS": {
+   "short": "Jan 6: TYK2 Ph3 psoriasis win, ~65% PASI 90 (+95%); Nov-Dec run-up on insider buying",
+   "src": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926001073/tm262035d1_ex99-1.htm"
+  },
+  "6|2026-01|ALMS": {
+   "short": "Jan 6: TYK2 Ph3 psoriasis win, ~65% PASI 90 (+95%); Nov-Dec run-up into readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926001073/tm262035d1_ex99-1.htm"
+  },
+  "3|2026-02|ALMS": {
+   "short": "Jan 6: TYK2 Ph3 psoriasis win, ~65% PASI 90 (+95%); Jan 7 $345M raise at $17",
+   "src": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926001073/tm262035d1_ex99-1.htm"
+  },
+  "6|2026-02|ALMS": {
+   "short": "Jan 6: TYK2 Ph3 psoriasis win, ~65% PASI 90 (+95%); Jan 7 $345M raise at $17",
+   "src": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926001073/tm262035d1_ex99-1.htm"
+  },
+  "12|2026-06|ALMS": {
+   "short": "Jan 6: TYK2 Ph3 psoriasis win, ~65% PASI 90 (+95%); Jun re-rated into NDA filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926001073/tm262035d1_ex99-1.htm"
+  },
+  "6|2026-04|ALMS": {
+   "short": "Jan 6: TYK2 Ph3 psoriasis win, ~65% PASI 90 (+95%); Jan 7 $345M raise at $17",
+   "src": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926001073/tm262035d1_ex99-1.htm"
+  },
+  "12|2026-07|ALMS": {
+   "short": "Jan 6: TYK2 Ph3 psoriasis win, ~65% PASI 90 (+95%); Jan 7 $345M raise at $17",
+   "src": "https://www.sec.gov/Archives/edgar/data/1847367/000110465926001073/tm262035d1_ex99-1.htm"
+  },
+  "12|2026-03|ABVX": {
+   "short": "Jul 22 2025: obefazimod Ph3 UC induction trials both positive (+586% in a day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1956827/000119312525162671/"
+  },
+  "12|2026-01|ABVX": {
+   "short": "Jul 22 2025: obefazimod Ph3 UC induction trials both positive (+586% in a day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1956827/000119312525162671/"
+  },
+  "12|2026-02|ABVX": {
+   "short": "Jul 22 2025: obefazimod Ph3 UC induction trials both positive (+586% in a day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1956827/000119312525162671/"
+  },
+  "12|2026-06|ABVX": {
+   "short": "Jul 22 2025: Ph3 UC induction win (+586%); Jun 1 Ph3 maintenance hit (~40% Δ remission)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1956827/000119312526252360/d98688dex991.htm"
+  },
+  "12|2026-04|ABVX": {
+   "short": "Jul 22 2025: obefazimod Ph3 UC induction trials both positive (+586% in a day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1956827/000119312525162671/"
+  },
+  "12|2026-05|ABVX": {
+   "short": "Jul 22 2025: Ph3 UC induction win (+586%); ran up into Jun 2026 maintenance readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1956827/000119312525162671/"
+  },
+  "12|2026-10|SYRE": {
+   "short": "Apr 13: SPY001 Ph2 UC hit, 40% remission (+23%); Jun 15 SPY002 TL1A UC data positive",
+   "src": "https://www.sec.gov/Archives/edgar/data/1636282/000162828026024831/exhibit991-8xkdatarelease.htm"
+  },
+  "12|2026-12|SYRE": {
+   "short": "Apr 13: SPY001 Ph2 UC hit, 40% remission (+23%); Jun 15 SPY002 TL1A UC data positive",
+   "src": "https://www.sec.gov/Archives/edgar/data/1636282/000162828026024831/exhibit991-8xkdatarelease.htm"
+  },
+  "3|2026-04|SYRE": {
+   "short": "Apr 13: SPY001 Ph2 SKYLINE UC met primary, 40% remission (+23%); ran into it from Feb",
+   "src": "https://www.sec.gov/Archives/edgar/data/1636282/000162828026024831/exhibit991-8xkdatarelease.htm"
+  },
+  "6|2026-07|SYRE": {
+   "short": "Apr 13: SPY001 Ph2 UC hit, 40% remission (+23%); Jun 15 SPY002 UC 33% remission",
+   "src": "https://www.sec.gov/Archives/edgar/data/1636282/000163628226000083/exhibit99120260615skyline-.htm"
+  },
+  "3|2026-10|NTRB": {
+   "short": "No material news: micro-cap ran Aug 21 (+22%) and Sep into $6.43 warrant expiry",
+   "src": "https://www.sec.gov/Archives/edgar/data/1676047/000121390026102721/ea030642401ex3-1e.htm"
+  },
+  "1|2026-09|NTRB": {
+   "short": "No material news: micro-cap ran into Sep 30 $6.43 warrant expiry (Sep 21 no-extension)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1676047/000121390026102721/ea030642401ex3-1e.htm"
+  },
+  "3|2026-09|NTRB": {
+   "short": "No material news: micro-cap ran Aug 21 (+22%) and Sep into $6.43 warrant expiry",
+   "src": "https://www.sec.gov/Archives/edgar/data/1676047/000121390026102721/ea030642401ex3-1e.htm"
+  },
+  "12|2026-01|INBX": {
+   "short": "Oct 23 2025: ozekibart registrational chondrosarcoma trial positive (+102% next day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/2007919/000200791925000089/"
+  },
+  "1|2026-04|INBX": {
+   "short": "Apr 21: ozekibart+FOLFIRI 20% ORR in late-line colorectal vs 1-6% SOC (+37%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/2007919/000200791926000010/exhibit991-pressreleaseapr.htm"
+  },
+  "12|2026-04|INBX": {
+   "short": "Oct 23 2025: chondrosarcoma registrational win (+102%); Apr 21 CRC 20% ORR (+37%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/2007919/000200791926000010/exhibit991-pressreleaseapr.htm"
+  },
+  "1|2026-12|ALKS": {
+   "short": "Dec 16: alixorexton Ph2 Vibrance-3 positive in idiopathic hypersomnia (+27%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526498464/alks-ex99_1.htm"
+  },
+  "3|2026-12|ALKS": {
+   "short": "Dec 16: alixorexton Ph2 IH win (+27%); Nov 3 Q3 rev $480M, +22% y/y, ADHD PoC data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1520262/000119312526498464/alks-ex99_1.htm"
+  },
+  "1|2026-01|CRVS": {
+   "short": "Jan 20: soquelitinib AD cohort 4, 75% EASI-75 vs placebo (+166% in a day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1626971/000110465926004795/tm263501d4_ex99-1.htm"
+  },
+  "1|2026-02|ARMP": {
+   "short": "Feb 23: FDA QIDP for phage AP-SA02 in S. aureus bacteremia (+24%); Feb 2 +16% no news",
+   "src": "https://www.sec.gov/Archives/edgar/data/921114/000110465926018333/tm267017d1_ex99-1.htm"
+  },
+  "1|2026-05|CCCC": {
+   "short": "May 29: BMS Ph3 myeloma data lifts IKZF1/3 degraders (+19%); May 12 Q1 + Roche deal",
+   "src": "https://intellectia.ai/news/stock/c4-therapeutics-shares-rise-19-on-bristol-myers-positive-data"
+  },
+  "1|2026-07|ELOX": {
+   "short": "No company news found: Jul 31 +31% on thin float after June uplist and $66M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1035354/000119312526345032/d167833dex991.htm"
+  },
+  "12|2026-10|CLYM": {
+   "short": "Dec 12–16 '25 +120%, no news (after RA float swap); May 5 SC data; Sep 3 CLYM116 Ph1",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312525315108/d48098d8k.htm"
+  },
+  "1|2026-02|CLYM": {
+   "short": "No company news: Feb 6 +17%, Feb 24–25 +20%, climb into a data-heavy 2026",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526006994/d92848dex991.htm"
+  },
+  "3|2026-02|CLYM": {
+   "short": "Dec 12–16 '25 +120%, no news (day after RA swapped 20M shs to warrants); Feb climb",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312525315108/d48098d8k.htm"
+  },
+  "12|2026-06|CLYM": {
+   "short": "Dec '25 +120% run, no news; May 5 SC budoprutug B-cell data; Jun 11 ITP platelet responses",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526205079/d127757dex991.htm"
+  },
+  "6|2026-04|CLYM": {
+   "short": "Dec '25 +120% run, no news (after RA float swap); Apr 28 $110M PIPE at $9.50",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526183711/d153155dex991.htm"
+  },
+  "6|2026-05|CLYM": {
+   "short": "Dec '25 +120% run, no news; Apr 28 $110M PIPE; May 5 SC budoprutug B-cell data (+18%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526205079/d127757dex991.htm"
+  },
+  "12|2026-05|CLYM": {
+   "short": "Dec '25 +120% run, no news; Apr 28 $110M PIPE; May 5 SC budoprutug B-cell data (+18%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526205079/d127757dex991.htm"
+  },
+  "12|2026-09|CLYM": {
+   "short": "Dec '25 +120% run, no news; May 5 SC budoprutug data; Sep 3 CLYM116 Ph1 q12w APRIL data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526381060/"
+  },
+  "12|2026-11|CLYM": {
+   "short": "Dec '25 +120% run, no news; 2026 data: SC budoprutug (May), ITP (Jun), CLYM116 Ph1 (Sep)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526205079/d127757dex991.htm"
+  },
+  "6|2026-07|CLYM": {
+   "short": "Apr 28 $110M PIPE; May 5 SC budoprutug data (+18%); Jun 11 ITP: 4/6 durable platelet resp.",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526266688/d63753d8k.htm"
+  },
+  "12|2026-07|CLYM": {
+   "short": "Dec '25 +120% run, no news; May 5 SC budoprutug data; Jun 11 ITP platelet responses",
+   "src": "https://www.sec.gov/Archives/edgar/data/1768446/000119312526266688/d63753d8k.htm"
+  },
+  "3|2026-10|CAPR": {
+   "short": "Rebound from adcom crash: Aug 24 FDA took upper-limb amendment, PDUFA moved to Nov 22",
+   "src": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926100071/capr-20260824xex99d1.htm"
+  },
+  "6|2026-03|CAPR": {
+   "short": "Dec 3 '25: HOPE-3 Ph3 met primary (+371%); Mar 10 '26 FDA lifted CRL, PDUFA Aug 22",
+   "src": "https://www.sec.gov/Archives/edgar/data/1133869/000110465925117947/"
+  },
+  "1|2026-08|CAPR": {
+   "short": "Rebound off adcom lows: Aug 13 call laid out upper-limb path; Aug 24 PDUFA reset to Nov 22",
+   "src": "https://www.sec.gov/Archives/edgar/data/1133869/000110465926100071/capr-20260824xex99d1.htm"
+  },
+  "3|2026-01|CAPR": {
+   "short": "Dec 3 '25: HOPE-3 Ph3 met upper-limb primary (+371% in a day); Dec 5 $150M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1133869/000110465925117947/"
+  },
+  "3|2026-02|CAPR": {
+   "short": "Dec 3 '25: HOPE-3 Ph3 met upper-limb primary (+371% in a day); Dec 5 $150M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1133869/000110465925117947/"
+  },
+  "6|2026-04|CAPR": {
+   "short": "Dec 3 '25: HOPE-3 Ph3 met primary (+371%); Mar 10 FDA lifted CRL, PDUFA set Aug 22",
+   "src": "https://www.sec.gov/Archives/edgar/data/1133869/000110465925117947/"
+  },
+  "6|2026-05|CAPR": {
+   "short": "Dec 3 '25: HOPE-3 Ph3 met primary (+371%); Mar 10 FDA lifted CRL, PDUFA set Aug 22",
+   "src": "https://www.sec.gov/Archives/edgar/data/1133869/000110465925117947/"
+  },
+  "6|2026-10|NVCT": {
+   "short": "Jun 23: in-licensed Haisco's oral factor-B drug ciprocopan (+39%); Jul China PNH approval",
+   "src": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926076624/tm2618439d1_ex99-1.htm"
+  },
+  "3|2026-08|NVCT": {
+   "short": "Jun 23: in-licensed Haisco's oral factor-B drug ciprocopan (+39%); Jul China PNH approval",
+   "src": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926076624/tm2618439d1_ex99-1.htm"
+  },
+  "1|2026-06|NVCT": {
+   "short": "Jun 23: in-licensed Haisco's oral factor-B ciprocopan ex-China (+39%); Jun 29 $100M at $20",
+   "src": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926076624/tm2618439d1_ex99-1.htm"
+  },
+  "3|2026-06|NVCT": {
+   "short": "Jun 23: in-licensed Haisco's oral factor-B ciprocopan ex-China (+39%); Jun 29 $100M at $20",
+   "src": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926076624/tm2618439d1_ex99-1.htm"
+  },
+  "6|2026-11|NVCT": {
+   "short": "Jun 23: in-licensed Haisco's factor-B ciprocopan (+39%); Jul China approval; $100M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926076624/tm2618439d1_ex99-1.htm"
+  },
+  "3|2026-07|NVCT": {
+   "short": "Jun 23: in-licensed Haisco's oral factor-B drug ciprocopan (+39%); Jul China PNH approval",
+   "src": "https://www.sec.gov/Archives/edgar/data/1875558/000110465926076624/tm2618439d1_ex99-1.htm"
+  },
+  "1|2026-06|OTLK": {
+   "short": "Jun 1 BLA refiled after appeal win; Jun 16 FDA accepted as Class 1, PDUFA Jul 29 (+35%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1649989/000110465926074346/tm2618010d1_ex99-1.htm"
+  },
+  "3|2026-06|OTLK": {
+   "short": "May 26: won FDA formal-dispute appeal (+47%, +26%); Jun 16 BLA accepted, PDUFA Jul 29",
+   "src": "https://www.sec.gov/Archives/edgar/data/1649989/000110465926065992/"
+  },
+  "1|2026-05|OTLK": {
+   "short": "May 26: won FDA formal-dispute appeal, efficacy deemed shown (+47%, then +26% next day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1649989/000110465926065992/"
+  },
+  "6|2026-09|OTLK": {
+   "short": "May 26 appeal win; Jul 24 FDA approved Lytenava; gave much back on Aug 12 ~$55M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1649989/000110465926086685/"
+  },
+  "3|2026-07|OTLK": {
+   "short": "May 26 appeal win (+47%); Jun 16 BLA accepted; Jul 24 FDA approval, then sold off −24%",
+   "src": "https://www.sec.gov/Archives/edgar/data/1649989/000110465926086685/"
+  },
+  "1|2026-08|AMLX": {
+   "short": "Aug 18: Ph3 LUCIDITY hit (−55% L2/3 hypos, p=0.000003), +64%; $500M raise at $35.50",
+   "src": "https://www.sec.gov/Archives/edgar/data/1658551/000119312526354716/"
+  },
+  "3|2026-08|AMLX": {
+   "short": "Ran +47% into readout; Aug 18 Ph3 LUCIDITY in PBH hit (−55% hypo events), +64%",
+   "src": "https://www.sec.gov/Archives/edgar/data/1658551/000119312526354716/"
+  },
+  "6|2026-11|AMLX": {
+   "short": "Aug 18: Ph3 LUCIDITY in PBH hit (−55% hypo events), +64%; NDA by YE26; gave some back",
+   "src": "https://www.sec.gov/Archives/edgar/data/1658551/000119312526354716/"
+  },
+  "1|2026-10|KRRO": {
+   "short": "Oct 22: KRRO-111 AATD preclinical data billed best-in-class (+30%); Oct 5 first Ph1 dosing",
+   "src": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526428306/"
+  },
+  "1|2026-01|KRRO": {
+   "short": "Jan 27: KRRO-121 ammonia (UCD/HE) investor event, filing timing set; +25% Jan 28–29",
+   "src": "https://www.sec.gov/Archives/edgar/data/1703647/000119312526023436/krro-ex99_1.htm"
+  },
+  "3|2026-08|HELP": {
+   "short": "Jul 21: Ph3 APPROACH enrolled early, topline Q4; Aug 3 ex-Intra-Cellular exec named CEO",
+   "src": "https://www.sec.gov/Archives/edgar/data/1833141/000183314126000050/final2026-07x21approachenr.htm"
+  },
+  "3|2026-09|HELP": {
+   "short": "Jul 21 APPROACH Ph3 enrolled early; Aug 3 ex-Intra-Cellular CEO hire (+30% in 2 days)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1833141/000106299326003976/exhibit99-1.htm"
+  },
+  "1|2026-10|SGP": {
+   "short": "Oct 1 bought IOL maker AVS from Santen; Oct 19 4-yr BIM-IOL data: −37% IOP, 86% drop-free",
+   "src": "https://www.sec.gov/Archives/edgar/data/1778922/000177892226000052/exhibit991-8kprx101926.htm"
+  },
+  "1|2026-12|LYCA": {
+   "short": "Dec 2: first post-IPO update (single dose cut IgE 96%, runway to 2030); +27% Dec 2–3",
+   "src": "https://www.sec.gov/Archives/edgar/data/1806540/000162828026076810/lyciaex991.htm"
+  },
+  "1|2026-04|JBIO": {
+   "short": "No Jade news: APRIL-class re-rating on Otsuka's VISIONARY eGFR data (Apr 2); +74% in April",
+   "src": "https://www.hcplive.com/view/new-visionary-analyses-reinforce-benefits-of-april-inhibition-with-sibeprenlimab-in-igan"
+  },
+  "1|2026-09|PMVP": {
+   "short": "Rebound after Aug 31 data + $50M raise; Samsara 5% stake Sep 15; Sep 30 +17%, no news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1699382/000119312526376723/"
+  },
+  "1|2026-03|RLMD": {
+   "short": "Mar 9: NDV-01 12-mo Ph2 76% CR in NMIBC, 80% in BCG-unresponsive (+61%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1553643/000121390026024918/"
+  },
+  "12|2026-03|RLMD": {
+   "short": "Pivot to NDV-01 bladder cancer: Apr '25 Ph2 90% CR; Mar 9 '26 12-mo 76% CR (+61%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1553643/000121390026024918/"
+  },
+  "6|2026-01|RLMD": {
+   "short": "NDV-01 follow-ups: Aug 7 6-mo 91% CR, Nov 13 9-mo 92%; Nov 4 $100M raise at $2.20",
+   "src": "https://www.sec.gov/Archives/edgar/data/1553643/000121390025110088/"
+  },
+  "12|2026-01|RLMD": {
+   "short": "Apr 28 '25 NDV-01 bladder Ph2 90% CR; 6- and 9-mo updates + $100M raise re-rated it",
+   "src": "https://www.sec.gov/Archives/edgar/data/1553643/000121390025035941/"
+  },
+  "12|2026-02|RLMD": {
+   "short": "Apr 28 '25 NDV-01 bladder Ph2 90% CR; 6- and 9-mo updates + $100M raise re-rated it",
+   "src": "https://www.sec.gov/Archives/edgar/data/1553643/000121390025035941/"
+  },
+  "12|2026-06|RLMD": {
+   "short": "NDV-01 6/9-mo updates (91–92% CR) + Nov $100M raise; Mar 9 12-mo 76% CR (+61%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1553643/000121390026024918/"
+  },
+  "6|2026-04|RLMD": {
+   "short": "Nov 13 9-mo NDV-01 92% CR + $100M raise; Mar 9 12-mo 76% CR (+61%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1553643/000121390026024918/"
+  },
+  "12|2026-04|RLMD": {
+   "short": "Apr 28 '25 NDV-01 Ph2 90% CR; Mar 9 '26 12-mo 76% CR (+61%) ahead of Ph3",
+   "src": "https://www.sec.gov/Archives/edgar/data/1553643/000121390026024918/"
+  },
+  "12|2026-05|RLMD": {
+   "short": "NDV-01 6/9-mo updates (91–92% CR) + Nov $100M raise; Mar 9 12-mo 76% CR (+61%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1553643/000121390026024918/"
+  },
+  "12|2026-07|RLMD": {
+   "short": "Aug 7 '25 NDV-01 6-mo 91% CR (stock tripled by Sep); Mar 9 '26 12-mo 76% CR (+61%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1553643/000121390026024918/"
+  },
+  "1|2026-10|REPL": {
+   "short": "Oct 28: first Tudriqev launch update, 15+ centers prescribing (+23%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1737953/000110465926119354/"
+  },
+  "6|2026-10|REPL": {
+   "short": "May 29 FDA path to resubmit RP1 (+86%); Jul 30 adcom 10–3 (+107%), Aug 6 approval",
+   "src": "https://www.sec.gov/Archives/edgar/data/1737953/000110465926088857/"
+  },
+  "3|2026-12|REPL": {
+   "short": "Oct 28: Tudriqev launch update, 15+ centers prescribing (+23%); Nov climb, no news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1737953/000110465926119354/"
+  },
+  "6|2026-12|REPL": {
+   "short": "Jul 30 adcom votes 10–3 for RP1 (+107%); Aug 6 accelerated approval of Tudriqev",
+   "src": "https://www.sec.gov/Archives/edgar/data/1737953/000110465926092246/"
+  },
+  "1|2026-05|REPL": {
+   "short": "May 29: FDA aligns on RP1 BLA resubmission (+86%); rebound from April CRL low",
+   "src": "https://www.sec.gov/Archives/edgar/data/1737953/000110465926068002/"
+  },
+  "3|2026-11|REPL": {
+   "short": "Oct 28: Tudriqev launch update, 15+ centers prescribing (+23%); Nov climb, no news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1737953/000110465926119354/"
+  },
+  "6|2026-11|REPL": {
+   "short": "Jul 30 adcom votes 10–3 for RP1 (+107%); Aug 6 Tudriqev approval; Oct 6 launch",
+   "src": "https://www.sec.gov/Archives/edgar/data/1737953/000110465926088857/"
+  },
+  "3|2026-07|REPL": {
+   "short": "May 29 FDA path to resubmit RP1 after CRL (+86%); Jul 30 adcom votes 10–3 (+107%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1737953/000110465926088857/"
+  },
+  "12|2026-10|ORKA": {
+   "short": "Apr 27 EVERLAST-A 63.5% PASI 100 at wk16; Oct 26 EVERLAST-B 61% confirms (+13%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/907654/000121390026047743/"
+  },
+  "6|2026-08|ORKA": {
+   "short": "Mar 13 wk16 readout pulled into Q2 (+25%); Apr 27 ORKA-001 63.5% PASI 100 at wk16",
+   "src": "https://www.sec.gov/Archives/edgar/data/907654/000121390026047743/"
+  },
+  "12|2026-12|ORKA": {
+   "short": "Apr 27 ORKA-001 63.5% PASI 100; Dec 14 wk52: 89% kept PASI 100 off-drug (+16%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/907654/000121390026129117/"
+  },
+  "1|2026-06|ORKA": {
+   "short": "May 29 IL-23 license widened to IBD; Jun 22 +18% with no company filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/907654/000121390026063481/"
+  },
+  "6|2026-07|ORKA": {
+   "short": "Mar 13 wk16 readout pulled into Q2 (+25%); Apr 27 ORKA-001 63.5% PASI 100 at wk16",
+   "src": "https://www.sec.gov/Archives/edgar/data/907654/000121390026047743/"
+  },
+  "12|2026-07|ORKA": {
+   "short": "Sep '25 $180M Viking-led PIPE; Apr 27 '26 ORKA-001 63.5% PASI 100 at wk16",
+   "src": "https://www.sec.gov/Archives/edgar/data/907654/000121390026047743/"
+  },
+  "1|2026-10|PDSB": {
+   "short": "Oct 5 +60%, no filing; Oct 6 PDS0301 mCRC KOL event set; Oct 20 board adds",
+   "src": "https://www.sec.gov/Archives/edgar/data/1472091/000114036126038728/"
+  },
+  "3|2026-10|PDSB": {
+   "short": "Sep 8 Soon-Shiong-led $22.6M PIPE (stock ~5x); net of Aug 11 refocus crash (−65%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1472091/000114036126035853/"
+  },
+  "1|2026-09|PDSB": {
+   "short": "Sep 8 Soon-Shiong-led $22.6M PIPE; Sep 14 he joins board, squeeze (+69% Sep 16)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1472091/000114036126035853/"
+  },
+  "3|2026-11|PDSB": {
+   "short": "Sep 8 Soon-Shiong-led $22.6M PIPE + board seat; Oct PDS0301 KOL spike, Nov fade",
+   "src": "https://www.sec.gov/Archives/edgar/data/1472091/000114036126035853/"
+  },
+  "3|2026-08|MBX": {
+   "short": "Jun 11 1-yr canvuparatide OLE 57% responders (+20%); Aug 27 Ph3 oPTimize dosing",
+   "src": "https://www.sec.gov/Archives/edgar/data/1776111/000119312526268477/"
+  },
+  "1|2026-12|MBX": {
+   "short": "Dec 9: MBX 4291 monthly GLP-1/GIP up to 10.6% wt loss at 12 wks, clean GI (+64%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1776111/000119312526491549/"
+  },
+  "1|2026-06|MBX": {
+   "short": "Jun 11: 1-yr canvuparatide OLE 57% responders, 90% retained (+20%); no-news climb",
+   "src": "https://www.sec.gov/Archives/edgar/data/1776111/000119312526268477/"
+  },
+  "3|2026-07|MBX": {
+   "short": "May 11 first MBX 4291 obesity data; Jun 11 1-yr canvuparatide OLE 57% resp. (+20%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1776111/000119312526268477/"
+  },
+  "1|2026-10|BHC": {
+   "short": "Oct 28: Q3 adj EPS $1.77 (+53%), guidance raised, >$500M debt paid down (+29%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/885590/000088559026000121/"
+  },
+  "1|2026-07|BHC": {
+   "short": "Jul 29: Q2 beat, revenue +13%, adj EPS $1.26 (+40%), guidance raised (+29%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/885590/000088559026000105/"
+  },
+  "1|2026-01|MSLE": {
+   "short": "No company news found: steady climb into Feb $57M raise and Mar MDA data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1421642/000110465926012228/"
+  },
+  "1|2026-07|MSLE": {
+   "short": "Jul 8: 6-mo TRAILHEAD DMD data, muscle fat −3.7 pts, CK −38%; Jul 22 +15% no news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1421642/000117184326004525/"
+  },
+  "1|2026-03|LGVN": {
+   "short": "Mar 10: $15M PIPE (Coastlands, Janus) funds past 3Q ELPIS II HLHS readout (+68%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1721484/000121390026026930/"
+  },
+  "3|2026-12|ALEC": {
+   "short": "Oct 5 Genentech licenses AL050 ($100M upfront); Oct 16 $75M raise at 7% premium",
+   "src": "https://www.sec.gov/Archives/edgar/data/1653087/000119312526413090/"
+  },
+  "3|2026-04|PRLD": {
+   "short": "Feb 3 JAK2V617F IND cleared; re-rated into Apr 20 AACR KAT6A data + $90M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1678660/000119312526034564/"
+  },
+  "1|2026-09|CTOR": {
+   "short": "No company news found: steady climb (Sep 18 +12%) after Aug Lymphir sales update",
+   "src": "https://www.sec.gov/Archives/edgar/data/1851484/000121390026085434/"
+  },
+  "6|2026-08|QTTB": {
+   "short": "Jul 13: SIGNAL-AA 36-wk data, 35% SALT cut (+91%); May 27 $55M PIPE at $8 (+81%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526301464/"
+  },
+  "12|2026-08|QTTB": {
+   "short": "Jul 13 SIGNAL-AA 36-wk win (+91%); May 27 $55M PIPE (+81%); Dec 1 ADX-097 sale (+74%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526301464/"
+  },
+  "6|2026-06|QTTB": {
+   "short": "May 27: $55M PIPE at $8, above market (+81%); ran into mid-2026 36-wk SIGNAL-AA data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526241846/"
+  },
+  "1|2026-05|QTTB": {
+   "short": "May 27: $55M PIPE at $8 vs $7.09 close (+81%), ahead of 36-wk SIGNAL-AA readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526241846/"
+  },
+  "3|2026-05|QTTB": {
+   "short": "May 27: $55M PIPE at $8, above market (+81%); Mar 10 Part B enrolled, data mid-26",
+   "src": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526241846/"
+  },
+  "6|2026-05|QTTB": {
+   "short": "May 27 $55M PIPE at $8 (+81%); Dec 1 sold ADX-097 to Akebia, $12M upfront (+74%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526241846/"
+  },
+  "12|2026-11|QTTB": {
+   "short": "Jul 13 SIGNAL-AA 36-wk: 35% SALT cut (+91%); Dec 1 '25 ADX-097 sale to Akebia (+74%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526301464/"
+  },
+  "3|2026-07|QTTB": {
+   "short": "Jul 13: SIGNAL-AA 36-wk, 35% SALT cut, 40% SALT-20 (+91%); May 27 $55M PIPE (+81%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526301464/"
+  },
+  "6|2026-07|QTTB": {
+   "short": "Jul 13: SIGNAL-AA 36-wk, 35% SALT cut (+91%); May 27 $55M PIPE at $8 (+81%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526301464/"
+  },
+  "12|2026-07|QTTB": {
+   "short": "Jul 13 SIGNAL-AA 36-wk win (+91%); May 27 $55M PIPE (+81%); Dec 1 ADX-097 sale (+74%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1661998/000119312526301464/"
+  },
+  "3|2026-10|ABCL": {
+   "short": "Aug 10: ABCL635 Ph2 cut hot flashes 83% vs 33% pbo (+35%); Aug 12 $200M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1703057/000170305726000053/"
+  },
+  "6|2026-10|ABCL": {
+   "short": "Aug 10 ABCL635 Ph2 hot-flash win, 83% vs 33% pbo (+35%); May 11 positive Ph1 interim",
+   "src": "https://www.sec.gov/Archives/edgar/data/1703057/000170305726000053/"
+  },
+  "1|2026-08|ABCL": {
+   "short": "Aug 10: ABCL635 Ph2 cut hot flashes 83% vs 33% placebo (+35%); Aug 12 $200M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1703057/000170305726000053/"
+  },
+  "6|2026-08|ABCL": {
+   "short": "Aug 10 ABCL635 Ph2 win, 83% vs 33% pbo (+35%); May 11 Ph1 data; Jun 17 Jazz $56M deal",
+   "src": "https://www.sec.gov/Archives/edgar/data/1703057/000170305726000053/"
+  },
+  "12|2026-12|ABCL": {
+   "short": "Aug 10 ABCL635 Ph2 hot-flash win, 83% vs 33% pbo (+35%); May 11 positive Ph1 interim",
+   "src": "https://www.sec.gov/Archives/edgar/data/1703057/000170305726000053/"
+  },
+  "3|2026-09|ABCL": {
+   "short": "Aug 10: ABCL635 Ph2 cut hot flashes 83% vs 33% pbo (+35%); Jul 29 Vertex TCE deal",
+   "src": "https://www.sec.gov/Archives/edgar/data/1703057/000170305726000053/"
+  },
+  "6|2026-09|ABCL": {
+   "short": "Aug 10 ABCL635 Ph2 win, 83% vs 33% pbo (+35%); May 11 Ph1 data; Jun 17 Jazz $56M deal",
+   "src": "https://www.sec.gov/Archives/edgar/data/1703057/000170305726000053/"
+  },
+  "6|2026-10|TTRX": {
+   "short": "Jun 1: GX-03 Ph2 interim, 70% EASI-75 at wk 4 (+22%); Jul 7 Ph2 expansion (+26%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/2023016/000121390026063177/"
+  },
+  "3|2026-06|TTRX": {
+   "short": "Jun 1: GX-03 Ph2 interim, 70% EASI-75 at wk 4 (+22%); May 18 ex-FDA head Hahn hired (+21%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/2023016/000121390026063177/"
+  },
+  "1|2026-09|TTRX": {
+   "short": "Sep 8: +29% with no filing that day; Sep 9 ex-CDC director Redfield named CSO",
+   "src": "https://www.sec.gov/Archives/edgar/data/2023016/000121390026098224/"
+  },
+  "3|2026-09|TTRX": {
+   "short": "Jul 7: GX-03 Ph2 expanded, Stage 2 design (+26%); Sep 8 +29% (no filing), Redfield CSO",
+   "src": "https://www.sec.gov/Archives/edgar/data/2023016/000121390026075757/"
+  },
+  "6|2026-09|TTRX": {
+   "short": "Jun 1 GX-03 Ph2 interim, 70% EASI-75 (+22%); Jul 7 Ph2 expansion (+26%); Sep 8 +29%",
+   "src": "https://www.sec.gov/Archives/edgar/data/2023016/000121390026063177/"
+  },
+  "3|2026-07|TTRX": {
+   "short": "Jul 7: GX-03 Ph2 expanded to all AD severities (+26%); Jun 1 interim 70% EASI-75 (+22%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/2023016/000121390026075757/"
+  },
+  "12|2026-03|NBTX": {
+   "short": "Sep–Oct '25 JNJ-1900 Ph1 data w/ anti-PD-1 drove ~5x; early-Mar run, takeover talk denied",
+   "src": "https://www.sec.gov/Archives/edgar/data/1760854/000117184325006152/"
+  },
+  "12|2026-01|NBTX": {
+   "short": "Sep–Oct '25: JNJ-1900 Ph1 data w/ anti-PD-1 drove ~5x run; Oct 31 $71M royalty deal",
+   "src": "https://www.sec.gov/Archives/edgar/data/1760854/000117184325006152/"
+  },
+  "12|2026-02|NBTX": {
+   "short": "Sep–Oct '25 JNJ-1900 Ph1 data w/ anti-PD-1 drove ~5x; Feb '26 +48% with no company news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1760854/000117184325006152/"
+  },
+  "12|2026-04|NBTX": {
+   "short": "Sep–Oct '25 JNJ-1900 Ph1 data w/ anti-PD-1 drove ~5x; Mar 30 first randomized lung Ph2",
+   "src": "https://www.sec.gov/Archives/edgar/data/1760854/000117184325006152/"
+  },
+  "12|2026-05|NBTX": {
+   "short": "Sep–Oct '25 JNJ-1900 Ph1 data (~5x); May 4 FDA OKs earlier Ph3 final readout (+72% in wk)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1760854/000117184326002985/"
+  },
+  "3|2026-06|IFRX": {
+   "short": "FDA moves to pull rival avacopan (Apr 27) lifts izicopan; May 6 AAV pivot (+27%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1708688/000114036126019215/"
+  },
+  "1|2026-04|IFRX": {
+   "short": "Apr 17 +32% (no filing); Apr 27 FDA proposes pulling rival avacopan, lifting izicopan",
+   "src": "https://www.fda.gov/drugs/drug-alerts-and-statements/cder-proposes-withdraw-approval-tavneos"
+  },
+  "3|2026-04|IFRX": {
+   "short": "Apr 17 +32% (no filing); Apr 27 FDA proposes pulling rival avacopan, lifting izicopan",
+   "src": "https://www.fda.gov/drugs/drug-alerts-and-statements/cder-proposes-withdraw-approval-tavneos"
+  },
+  "3|2026-05|IFRX": {
+   "short": "Apr 27 FDA moves to pull rival avacopan; May 6 izicopan AAV pivot, runway to 2029 (+27%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1708688/000114036126019215/"
+  },
+  "1|2026-03|PLYX": {
+   "short": "No company news found: Mar 10 +70% rebound after ~90% post-IPO collapse in Feb",
+   "src": "https://www.sec.gov/Archives/edgar/data/2075320/000121390026010761/"
+  },
+  "1|2026-12|PLYX": {
+   "short": "No company news found: Dec 7–15 run (+29% Dec 11) ahead of guided Q4 first SOTERIA dosing",
+   "src": "https://www.sec.gov/Archives/edgar/data/2075320/000121390026118950/"
+  },
+  "1|2026-12|BRVE": {
+   "short": "No company news found: Dec 14 +24% with no filing; follow-through from AHA 52-wk data",
+   "src": "https://www.sec.gov/Archives/edgar/data/2131524/000162828026072702/"
+  },
+  "3|2026-12|BRVE": {
+   "short": "Nov 6 AHA 52-wk OLE data + lighter-titration plan; Dec 14 +24% with no filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/2131524/000162828026071586/"
+  },
+  "1|2026-08|IVVD": {
+   "short": "Rebound into Sep VYD2311 readouts; Aug 13 Q2: data due in weeks; Aug 18 +17% (no filing)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1832038/000119312526349193/"
+  },
+  "1|2026-02|NERV": {
+   "short": "Feb 3 KOL day on roluperidone confirmatory Ph3 (start Q2); Feb 9–10 +32% with no filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/1598646/000119312526034538/"
+  },
+  "1|2026-05|FATE": {
+   "short": "May 5: FT819 lupus picked for FDA CMC readiness pilot (+31%; +89% May 1–5); May 13 Q1",
+   "src": "https://www.stocktitan.net/news/FATE/fate-therapeutics-selected-for-u-s-fda-chemistry-manufacturing-and-prnbycri9e0i.html"
+  },
+  "1|2026-07|ANIK": {
+   "short": "Jul 29: Q2 beat, record commercial rev +17%, raised FY26 guide (+12% Jul 30)",
+   "src": "https://www.sec.gov/Archives/edgar/data/898437/000117184326004977/"
+  },
+  "6|2026-03|DMRA": {
+   "short": "Oct 7 '25: +383% spike, no company news; Nov 10: Damora merger + $285M PIPE (+249%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1800315/000119312525273342/0001193125-25-273342-index.htm"
+  },
+  "12|2026-08|DMRA": {
+   "short": "Oct 7 '25: +383% spike, no company news; Nov 10: Damora merger + $285M PIPE (+249%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1800315/000119312525273342/0001193125-25-273342-index.htm"
+  },
+  "3|2026-01|DMRA": {
+   "short": "Nov 10: reverse merger with Damora (mutCALR mAbs) + $285M PIPE (+249% that day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1800315/000119312525273342/0001193125-25-273342-index.htm"
+  },
+  "6|2026-01|DMRA": {
+   "short": "Oct 7 '25: +383% spike, no company news; Nov 10: Damora merger + $285M PIPE (+249%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1800315/000119312525273342/0001193125-25-273342-index.htm"
+  },
+  "12|2026-01|DMRA": {
+   "short": "Oct 7 '25: +383% spike, no company news; Nov 10: Damora merger + $285M PIPE (+249%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1800315/000119312525273342/0001193125-25-273342-index.htm"
+  },
+  "6|2026-02|DMRA": {
+   "short": "Oct 7 '25: +383% spike (no news); Nov 10: Damora merger + $285M PIPE (+249%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1800315/000119312525273342/0001193125-25-273342-index.htm"
+  },
+  "6|2026-04|DMRA": {
+   "short": "Nov 10: reverse merger with Damora (mutCALR mAbs) + $285M PIPE (+249% that day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1800315/000119312525273342/0001193125-25-273342-index.htm"
+  },
+  "12|2026-04|DMRA": {
+   "short": "Oct 7 '25: +383% spike, no company news; Nov 10: Damora merger + $285M PIPE (+249%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1800315/000119312525273342/0001193125-25-273342-index.htm"
+  },
+  "12|2026-09|DMRA": {
+   "short": "Oct 7 '25: +383% spike, no company news; Nov 10: Damora merger + $285M PIPE (+249%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1800315/000119312525273342/0001193125-25-273342-index.htm"
+  },
+  "12|2026-07|DMRA": {
+   "short": "Oct 7 '25: +383% spike, no company news; Nov 10: Damora merger + $285M PIPE (+249%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1800315/000119312525273342/0001193125-25-273342-index.htm"
+  },
+  "3|2026-03|IPSC": {
+   "short": "Jan 7–8: $135M PIPE for T1D islet therapy CNTY-813 (+96% in 2 days); held gains",
+   "src": "https://www.sec.gov/Archives/edgar/data/1850119/000110465926001952/tm262422d2_ex99-1.htm"
+  },
+  "6|2026-03|IPSC": {
+   "short": "Dec run-up (no news); Jan 7–8: $135M PIPE for T1D islet therapy CNTY-813 (+96%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1850119/000110465926001952/tm262422d2_ex99-1.htm"
+  },
+  "1|2026-01|IPSC": {
+   "short": "Jan 7–8: $135M oversubscribed PIPE (TCGX-led) for T1D program CNTY-813 (+96%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1850119/000110465926001952/tm262422d2_ex99-1.htm"
+  },
+  "3|2026-01|IPSC": {
+   "short": "Dec run-up (no news); Jan 7–8: $135M PIPE for T1D islet therapy CNTY-813 (+96%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1850119/000110465926001952/tm262422d2_ex99-1.htm"
+  },
+  "3|2026-02|IPSC": {
+   "short": "Dec run-up (no news); Jan 7–8: $135M PIPE for T1D islet therapy CNTY-813 (+96%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1850119/000110465926001952/tm262422d2_ex99-1.htm"
+  },
+  "6|2026-02|IPSC": {
+   "short": "Dec run-up (no news); Jan 7–8: $135M PIPE for T1D islet therapy CNTY-813 (+96%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1850119/000110465926001952/tm262422d2_ex99-1.htm"
+  },
+  "6|2026-04|IPSC": {
+   "short": "Dec run-up (no news); Jan 7–8: $135M PIPE for T1D islet therapy CNTY-813 (+96%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1850119/000110465926001952/tm262422d2_ex99-1.htm"
+  },
+  "6|2026-05|IPSC": {
+   "short": "Dec run-up (no news); Jan 7–8: $135M PIPE for T1D islet therapy CNTY-813 (+96%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1850119/000110465926001952/tm262422d2_ex99-1.htm"
+  },
+  "1|2026-03|TNGX": {
+   "short": "Mar 5: Q4 update flagged encouraging vopi+RAS(ON) combo data, Erasca deal (+36%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819133/000119312526092535/tngx-ex99_1.htm"
+  },
+  "3|2026-03|TNGX": {
+   "short": "Jan: CEO change + JPM run (+31%); Mar 5: +36% on encouraging RAS(ON) combo update",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819133/000119312526092535/tngx-ex99_1.htm"
+  },
+  "12|2026-03|TNGX": {
+   "short": "May–Jun '25 run ($1.4→$5) on vopimetostat; Mar 5 '26 +36% on RAS(ON) combo update",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819133/000119312526092535/tngx-ex99_1.htm"
+  },
+  "6|2026-06|TNGX": {
+   "short": "Jun 8: vopi+daraxonrasib 92% ORR in PDAC (+53%), $600M raise at $30; Mar 5 +36%",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819133/000119312526260679/d158334dex991.htm"
+  },
+  "12|2026-04|TNGX": {
+   "short": "May–Jun '25 run ($1.4→$5) on vopimetostat; Mar 5 '26 +36% on RAS(ON) combo update",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819133/000119312526092535/tngx-ex99_1.htm"
+  },
+  "12|2026-05|TNGX": {
+   "short": "Jun '25 run ($2.2→$5.1); Mar 5 '26 +36% on RAS(ON) combo update; Jun 8 data after",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819133/000119312526092535/tngx-ex99_1.htm"
+  },
+  "3|2026-10|VSTM": {
+   "short": "Oct 14: VS-7375 50% cORR in 2L PDAC (+20%), $248M raise at $8; Aug 7 Q2 + Oberland",
+   "src": "https://www.sec.gov/Archives/edgar/data/1526119/000110465926115687/tm2627537d4_ex99-2.htm"
+  },
+  "6|2026-12|VSTM": {
+   "short": "Jul rebound (no news); Oct 14: VS-7375 50% cORR in 2L PDAC (+20%), $248M raise at $8",
+   "src": "https://www.sec.gov/Archives/edgar/data/1526119/000110465926115687/tm2627537d4_ex99-2.htm"
+  },
+  "3|2026-09|VSTM": {
+   "short": "Jul rebound (no news); Aug 7: Q2 $25M AVMAPKI sales + $75M Oberland royalty (+14%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1526119/000110465926092058/tm2622452d2_ex99-1.htm"
+  },
+  "1|2026-07|VSTM": {
+   "short": "No company news found: steady rebound $3.8→$5.8 after June 23 VS-7375 call selloff",
+   "src": "https://www.sec.gov/Archives/edgar/data/1526119/000110465926076809/tm2618546d1_ex99-1.htm"
+  },
+  "6|2026-08|QURE": {
+   "short": "Jun 17: FDA accepts 3-yr AMT-130 data for accelerated BLA (+78%); undid Mar 2 rebuff",
+   "src": "https://www.sec.gov/Archives/edgar/data/1590560/000110465926074853/tm2618105d1_ex99-1.htm"
+  },
+  "1|2026-06|QURE": {
+   "short": "Jun 17: FDA OKs 3-yr AMT-130 data as BLA basis (+78%); Jun 23 $225M raise at $45.50",
+   "src": "https://www.sec.gov/Archives/edgar/data/1590560/000110465926074853/tm2618105d1_ex99-1.htm"
+  },
+  "3|2026-06|QURE": {
+   "short": "Apr 30: UK MHRA filing path (+19%); Jun 17: FDA OKs AMT-130 accelerated BLA (+78%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1590560/000110465926074853/tm2618105d1_ex99-1.htm"
+  },
+  "3|2026-07|QURE": {
+   "short": "Jun 17: FDA accepts 3-yr AMT-130 data for accelerated BLA (+78%); BLA due Q3",
+   "src": "https://www.sec.gov/Archives/edgar/data/1590560/000110465926074853/tm2618105d1_ex99-1.htm"
+  },
+  "1|2026-10|COAG": {
+   "short": "No company news found: Oct rebound $31→$41 after Sep selloff; ASH abstracts came Nov 4",
+   "src": "https://www.sec.gov/Archives/edgar/data/2114044/000119312526454414/d22670dex991.htm"
+  },
+  "1|2026-07|COAG": {
+   "short": "Jul: ISTH data, HMB-002 lifted VWF/FVIII ≥2.4x in VWD; FDA backs sutacimig Ph3 in GT",
+   "src": "https://www.sec.gov/Archives/edgar/data/2114044/000119312526343421/d180684dex991.htm"
+  },
+  "6|2026-01|IRWD": {
+   "short": "Nov 10: Q3 LINZESS +40% y/y, guide raised (+32%); Jan 2: FY26 LINZESS guide $1.1B+ (+27%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1446847/000110465925108806/tm2530577d1_ex99-1.htm"
+  },
+  "1|2026-11|IRWD": {
+   "short": "Nov 5: Q3 beat; FY26 LINZESS guide raised to $1.20–1.25B, adj. EBITDA >$350M",
+   "src": "https://www.sec.gov/Archives/edgar/data/1446847/000110465926123029/tm2629044d1_ex99-1.htm"
+  },
+  "1|2026-03|OKUR": {
+   "short": "Mar climb into Mar 27 $150M PIPE at $4.15; pivot to pan-mutant PI3Kα (OKI-345/355)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1637715/000119312526130283/d910791d8k.htm"
+  },
+  "1|2026-02|NKTR": {
+   "short": "Feb 10: REZOLVE-AD 52-wk maintenance data in AD (+51%); upsized $400M raise Feb 11",
+   "src": "https://www.sec.gov/Archives/edgar/data/906709/000119312526043755/d103279dex991.htm"
+  },
+  "3|2026-04|ARTV": {
+   "short": "Apr 15–16: +60% with no company news ahead of AlloNK RA data; Mar 10 FY update +17%",
+   "src": "https://www.sec.gov/Archives/edgar/data/1817241/000119312526100131/artv-ex99_1.htm"
+  },
+  "1|2026-11|NGEN": {
+   "short": "Nov 12: FDA Breakthrough Therapy for NVG-291 in spinal cord injury (+21%, +39% in 2d)",
+   "src": "https://www.biopharmawatch.com/news/NGEN/nervgen-fda-breakthrough-therapy-nvg-291"
+  },
+  "6|2026-02|BIOA": {
+   "short": "Dec 4 & Jan 12: BGE-102 NLRP3 Ph1 data (deep hsCRP/IL-1β cuts); Jan 21 $115M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1709941/000119312526009911/"
+  },
+  "1|2026-03|CBIO": {
+   "short": "No company news found: steady March climb, Mar 26 +15%",
+   "src": "https://www.sec.gov/Archives/edgar/data/1253689/000162828026011988/"
+  },
+  "3|2026-04|CBIO": {
+   "short": "No company news found: rebound off $9.6 Jan low; Feb 19 +21%, Mar 26 +15%",
+   "src": "https://www.sec.gov/Archives/edgar/data/1253689/000162828026028386/"
+  },
+  "1|2026-07|ENTX": {
+   "short": "Jul 27: $275M BVF-led PIPE at $2.04 (+91%) after FDA OK'd single 12-mo EB613 Ph3",
+   "src": "https://www.sec.gov/Archives/edgar/data/1638097/000117891326003617/"
+  },
+  "3|2026-07|ENTX": {
+   "short": "Jun: FDA accepts single 12-mo EB613 Ph3 (Jun 22 +22%); Jul 27 $275M BVF PIPE (+91%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1638097/000117891326003946/"
+  },
+  "3|2026-08|ENTX": {
+   "short": "Jun: FDA OKs single 12-mo EB613 Ph3; Jul 27 $275M BVF-led PIPE (+91%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1638097/000117891326003617/"
+  },
+  "6|2026-10|ENTX": {
+   "short": "Jun: FDA OKs 12-mo EB613 Ph3; Jul 27 $275M BVF PIPE (+91%), held ~$3 since",
+   "src": "https://www.sec.gov/Archives/edgar/data/1638097/000117891326003617/"
+  },
+  "6|2026-11|ENTX": {
+   "short": "Jun: FDA OKs 12-mo EB613 Ph3; Jul 27 $275M BVF PIPE (+91%), held ~$3 since",
+   "src": "https://www.sec.gov/Archives/edgar/data/1638097/000117891326003617/"
+  },
+  "1|2026-01|ERAS": {
+   "short": "Jan 7: Merck–RevMed deal talk lifts RAS peers (+42%); Jan 13 JPM ERAS-0015 early data",
+   "src": "https://finviz.com/news/271646/merck-in-talks-to-buy-cancer-drug-maker-revolution-medicines-in-a-28-to-32-billion-deal-stock-soars-overnight"
+  },
+  "3|2026-01|ERAS": {
+   "short": "Jan 7: Merck–RevMed talk (+42%); Jan 13 JPM ERAS-0015 data + PT hikes; $243M raise",
+   "src": "https://finviz.com/news/271646/merck-in-talks-to-buy-cancer-drug-maker-revolution-medicines-in-a-28-to-32-billion-deal-stock-soars-overnight"
+  },
+  "6|2026-01|ERAS": {
+   "short": "Late-2025 pan-RAS re-rating; Jan 7 Merck–RevMed talk (+42%); Jan 13 ERAS-0015 data",
+   "src": "https://finviz.com/news/271646/merck-in-talks-to-buy-cancer-drug-maker-revolution-medicines-in-a-28-to-32-billion-deal-stock-soars-overnight"
+  },
+  "12|2026-01|ERAS": {
+   "short": "Late-2025 pan-RAS re-rating; Jan 7 Merck–RevMed talk (+42%); Jan 13 ERAS-0015 data",
+   "src": "https://finviz.com/news/271646/merck-in-talks-to-buy-cancer-drug-maker-revolution-medicines-in-a-28-to-32-billion-deal-stock-soars-overnight"
+  },
+  "3|2026-02|ERAS": {
+   "short": "Jan 7: Merck–RevMed talk (+42%); Jan 13 JPM ERAS-0015 data; kept climbing in Feb",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526009820/"
+  },
+  "6|2026-02|ERAS": {
+   "short": "Jan 7: Merck–RevMed talk (+42%); Jan 13 JPM ERAS-0015 Ph1 data + PT hikes",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526009820/"
+  },
+  "12|2026-02|ERAS": {
+   "short": "Jan 7: Merck–RevMed talk (+42%); Jan 13 JPM ERAS-0015 Ph1 data + PT hikes",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526009820/"
+  },
+  "3|2026-03|ERAS": {
+   "short": "Jan 7: Merck–RevMed talk (+42%); Jan 13 ERAS-0015 data; ran into Apr Ph1 readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526009820/"
+  },
+  "6|2026-03|ERAS": {
+   "short": "Jan 7: Merck–RevMed talk (+42%); Jan 13 ERAS-0015 data; ran into Apr Ph1 readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526009820/"
+  },
+  "12|2026-03|ERAS": {
+   "short": "Jan 7: Merck–RevMed talk (+42%); Jan 13 ERAS-0015 data; ran into Apr Ph1 readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526009820/"
+  },
+  "6|2026-04|ERAS": {
+   "short": "Jan: Merck–RevMed talk + ERAS-0015 JPM data; gave half back Apr 28 (−48%) on Ph1 data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526182137/"
+  },
+  "6|2026-05|ERAS": {
+   "short": "Jan: ERAS-0015 JPM data + RAS M&A talk; Apr 28 −48% on Ph1 data, partly recovered",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526182137/"
+  },
+  "12|2026-05|ERAS": {
+   "short": "Jan: ERAS-0015 JPM data + RAS M&A talk; Apr 28 −48% on Ph1 data, partly recovered",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526182137/"
+  },
+  "6|2026-06|ERAS": {
+   "short": "Jan: ERAS-0015 data + RAS M&A talk; Apr 28 −48% on Ph1 data, fully recovered by Jun",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526182137/"
+  },
+  "12|2026-06|ERAS": {
+   "short": "Jan: ERAS-0015 data + RAS M&A talk; Apr 28 −48% dip on Ph1 data, recovered by Jun",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526182137/"
+  },
+  "12|2026-07|ERAS": {
+   "short": "Jan ERAS-0015 data + RAS M&A talk; Jul 13: 57% ORR in 2L+ PDAC, $500M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526302045/"
+  },
+  "12|2026-08|ERAS": {
+   "short": "Jan ERAS-0015 data; Jul 13 57% ORR in 2L+ PDAC + $500M raise; Aug 24 Fast Track",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526302045/"
+  },
+  "12|2026-09|ERAS": {
+   "short": "Jan ERAS-0015 data; Jul 13 57% ORR in 2L+ PDAC + $500M raise; Sep −18% pullback",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526302045/"
+  },
+  "12|2026-10|ERAS": {
+   "short": "Jan ERAS-0015 data; Jul 13 57% ORR in 2L+ PDAC + $500M raise; Aug 24 Fast Track",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526302045/"
+  },
+  "12|2026-11|ERAS": {
+   "short": "Jan ERAS-0015 data; Jul 13 PDAC ORR 57%; Nov 20 update, 1L PDAC Ph3 pulled to 1H27",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526469283/"
+  },
+  "12|2026-12|ERAS": {
+   "short": "Jan ERAS-0015 data; Jul 13 PDAC ORR 57%; Nov 20 update, Ph3 1H27; Dec $300M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526469283/"
+  },
+  "1|2026-05|HUMA": {
+   "short": "May 13 +24% on Q1 10-Q day (sales flat $0.5M); bid up into Jun V012 dialysis readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1818382/000119312526221755/"
+  },
+  "1|2026-02|HURA": {
+   "short": "Feb 6–10: ~+200% 3-day sub-$1 squeeze, no company news; regained $1 Nasdaq bid",
+   "src": "https://briefglance.com/articles/tuhura-regains-nasdaq-listing-pivots-to-key-cancer-drug-trials"
+  },
+  "3|2026-03|HURA": {
+   "short": "Feb 6–10: ~+200% sub-$1 squeeze (no news); Mar 3 orphan drug for IFx-2.0 in melanoma",
+   "src": "https://stocktwits.com/news-articles/markets/equity/hura-stock-sparks-surge-in-retail-chatter-after-fda-orphan-drug-win-for-melanoma-therapy/cZbikDJR4lQ"
+  },
+  "3|2026-04|HURA": {
+   "short": "Feb 6–10 ~+200% squeeze (no news); Apr 1 MCC Ph3 under SPA; Apr 13 +26%",
+   "src": "https://www.sec.gov/Archives/edgar/data/1498382/000119312526135766/"
+  },
+  "6|2026-07|HURA": {
+   "short": "Feb 6–10 ~+200% squeeze (no news); Apr MCC Ph3 (SPA) + $50M Patel credit line",
+   "src": "https://www.sec.gov/Archives/edgar/data/1498382/000119312526168395/"
+  },
+  "1|2026-02|IMUX": {
+   "short": "Feb 13: up to $400M BVF-led PIPE at market ($200M upfront) to fund Ph3 ENSURE",
+   "src": "https://www.sec.gov/Archives/edgar/data/1280776/000119380526000129/"
+  },
+  "1|2026-05|IMUX": {
+   "short": "Steady climb on new CMO, chair and CEO hires (May 19–27) ahead of ENSURE Ph3 readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1280776/000119380526000696/"
+  },
+  "3|2026-01|OLMA": {
+   "short": "Nov 18: Roche's lidERA oral-SERD win lifts palazestrant (+136%); $190M raise at $19",
+   "src": "https://www.sec.gov/Archives/edgar/data/1750284/000119312525288343/"
+  },
+  "1|2026-01|ZNTL": {
+   "short": "Jan 6: 2026 azenosertib roadmap (DENALI dose pick, Ph3) sparks 4-day ~+170% run",
+   "src": "https://www.sec.gov/Archives/edgar/data/1725160/000172516026000003/"
+  },
+  "1|2026-04|ZNTL": {
+   "short": "Apr 9: DENALI interim picks 400mg pivotal dose, clearly better ORR (+60%, +50% next day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1725160/000172516026000017/"
+  },
+  "6|2026-06|ZNTL": {
+   "short": "Jan 6: 2026 roadmap (+170% in 4 days); Apr 9 DENALI 400mg pivotal-dose pick (+140%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1725160/000172516026000017/"
+  },
+  "6|2026-05|EQ": {
+   "short": "Mar 11: $35M RA Capital PIPE (+19%), runway to 2029; Dec '25 run had no company news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1746466/000119312526105083/"
+  },
+  "12|2026-06|EQ": {
+   "short": "Aug '25: crypto-treasury pivot, Aug 10 $30M PIPE (+78%); Mar 11 '26 $35M RA Capital PIPE",
+   "src": "https://www.sec.gov/Archives/edgar/data/1746466/000119312525177510/"
+  },
+  "1|2026-02|FTH": {
+   "short": "Feb 18: Sensei buys Faeth (PIKTOR) with $200M concurrent PIPE (+188%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1829802/000119312526056135/"
+  },
+  "3|2026-02|FTH": {
+   "short": "Feb 18: Sensei buys Faeth (PIKTOR) with $200M concurrent PIPE (+188%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1829802/000119312526056135/"
+  },
+  "3|2026-03|FTH": {
+   "short": "Feb 18: Sensei buys Faeth (PIKTOR) with $200M concurrent PIPE (+188%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1829802/000119312526056135/"
+  },
+  "3|2026-04|FTH": {
+   "short": "Feb 18: Sensei buys Faeth (PIKTOR) + $200M PIPE (+188%); faded from Mar highs",
+   "src": "https://www.sec.gov/Archives/edgar/data/1829802/000119312526056135/"
+  },
+  "6|2026-07|FTH": {
+   "short": "Feb 18: Faeth reverse merger + $200M PIPE (+188%); Jun rerating into H2 PIKTOR Ph2 data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1829802/000119312526056135/"
+  },
+  "3|2026-01|GLSI": {
+   "short": "Dec 15: FLAMINGO-01 open-label arm ~80% recurrence cut; Jan 22 FDA clears GP2 lot",
+   "src": "https://inshorts.com/en/news/glsi-stock-surges-after-strong-phase-iii-breast-cancer-data-1765801844069"
+  },
+  "3|2026-02|GLSI": {
+   "short": "Dec 15: FLAMINGO-01 open-label arm ~80% recurrence cut; Jan 22 FDA clears GP2 lot",
+   "src": "https://inshorts.com/en/news/glsi-stock-surges-after-strong-phase-iii-breast-cancer-data-1765801844069"
+  },
+  "3|2026-11|GLSI": {
+   "short": "Nov 17: two FLAMINGO-01 abstracts accepted at SABCS (+36%)",
+   "src": "https://www.rttnews.com/story.aspx?Id=3715567"
+  },
+  "1|2026-02|IRD": {
+   "short": "Feb: BEST1 gene-therapy sentinel data at Macula Society; Feb 13 $25M PIPE at $3.39",
+   "src": "https://www.sec.gov/Archives/edgar/data/1228627/000114036126006176/"
+  },
+  "3|2026-03|IRD": {
+   "short": "Feb: BEST1 gene-therapy sentinel data at Macula Society; Feb 13 $25M PIPE at $3.39",
+   "src": "https://www.sec.gov/Archives/edgar/data/1228627/000114036126006176/"
+  },
+  "1|2026-09|IRD": {
+   "short": "Sep 9: OPGx-BEST1 low-dose data, 5/5 improved vision; FDA aligned on Ph3 endpoint (+32%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1228627/000114036126035979/"
+  },
+  "1|2026-12|IRD": {
+   "short": "No company news found: Dec 14–15 rally (+13%, +8%) with no filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/1228627/000114036126035979/"
+  },
+  "1|2026-03|MGNX": {
+   "short": "Mar 10: FY25 results (+45%): $190M cash vs ~$127M mkt cap, ADC data due mid-2026",
+   "src": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000018/"
+  },
+  "3|2026-05|MGNX": {
+   "short": "Mar 10 FY25 cash > mkt cap (+45%); May: $60M Sagard royalty + $122.5M CDMO sale",
+   "src": "https://www.sec.gov/Archives/edgar/data/1125345/000112534526000035/"
+  },
+  "12|2026-05|OVID": {
+   "short": "Aug '25 Q2 update (+57%); Oct 3 OV329 Ph1 positive + $81M PIPE (up to $175M)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1636651/000119312525230409/"
+  },
+  "6|2026-01|PRAX": {
+   "short": "Oct 16 '25: Essential3 Ph3 ET win (+184%); Dec 4 relutrigine EMBOLD stopped for efficacy",
+   "src": "https://www.sec.gov/Archives/edgar/data/1689548/000168954825000100/"
+  },
+  "6|2026-02|PRAX": {
+   "short": "Oct 16 '25: Essential3 Ph3 ET win (+184%); Dec 4 relutrigine EMBOLD stopped for efficacy",
+   "src": "https://www.sec.gov/Archives/edgar/data/1689548/000168954825000100/"
+  },
+  "12|2026-02|PRAX": {
+   "short": "Oct 16 '25: Essential3 Ph3 ET win (+184%); Dec 4 relutrigine EMBOLD stopped for efficacy",
+   "src": "https://www.sec.gov/Archives/edgar/data/1689548/000168954825000100/"
+  },
+  "6|2026-03|PRAX": {
+   "short": "Oct 16 '25: Essential3 Ph3 ET win (+184%); Dec 4 EMBOLD win; Mar 31 elsunersen data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1689548/000168954825000100/"
+  },
+  "12|2026-03|PRAX": {
+   "short": "Oct 16 '25: Essential3 Ph3 ET win (+184%); Dec 4 EMBOLD win; Mar 31 elsunersen data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1689548/000168954825000100/"
+  },
+  "12|2026-08|PRAX": {
+   "short": "Oct 16 '25: Essential3 Ph3 ET win (+184%); Dec 4 EMBOLD win; Apr NDA accepted",
+   "src": "https://www.sec.gov/Archives/edgar/data/1689548/000168954825000100/"
+  },
+  "12|2026-09|PRAX": {
+   "short": "Oct 16 '25: Essential3 Ph3 ET win (+184%); Dec 4 EMBOLD win; Jun 1 POWER1 miss (−23%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1689548/000168954825000100/"
+  },
+  "1|2026-06|PYXS": {
+   "short": "Jun 26 +24% into Jun 30 BVF-led $50M PIPE (up to $114M), runway to 2Q27",
+   "src": "https://www.sec.gov/Archives/edgar/data/1782223/000119312526294613/"
+  },
+  "6|2026-01|SLGL": {
+   "short": "Aug '25: Gorlin Ph3 enrollment done (+40% Aug 21); re-rated into Q4'26 SGT-610 readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891325002946/"
+  },
+  "12|2026-01|SLGL": {
+   "short": "Aug '25: Gorlin Ph3 enrollment done, $16M Mayne deal; re-rated into SGT-610 readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891325002946/"
+  },
+  "12|2026-02|SLGL": {
+   "short": "Aug '25: Gorlin Ph3 enrollment done, $16M Mayne deal; re-rated into SGT-610 readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891325002946/"
+  },
+  "12|2026-03|SLGL": {
+   "short": "Aug '25: Gorlin Ph3 enrollment done; re-rated into readout; Mar 23 $33M raise at $72",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891325002946/"
+  },
+  "12|2026-04|SLGL": {
+   "short": "Aug '25: Gorlin Ph3 enrollment done; re-rated into readout; Mar 23 $33M raise at $72",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891325002946/"
+  },
+  "12|2026-05|SLGL": {
+   "short": "Aug '25: Gorlin Ph3 enrollment done (+40% Aug 21); re-rated into SGT-610 readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891325002946/"
+  },
+  "12|2026-06|SLGL": {
+   "short": "Aug '25: Gorlin Ph3 enrollment done (+40% Aug 21); re-rated into SGT-610 readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891325002946/"
+  },
+  "1|2026-11|SLGL": {
+   "short": "Nov 30: SGT-610 Ph3 in Gorlin met primary, −53% new facial BCCs (+254%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891326005420/"
+  },
+  "3|2026-11|SLGL": {
+   "short": "Nov 30: SGT-610 Ph3 in Gorlin met primary, −53% new facial BCCs (+254%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891326005420/"
+  },
+  "6|2026-11|SLGL": {
+   "short": "Nov 30: SGT-610 Ph3 in Gorlin met primary, −53% new facial BCCs (+254%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891326005420/"
+  },
+  "12|2026-11|SLGL": {
+   "short": "Nov 30: SGT-610 Ph3 in Gorlin met primary, −53% new facial BCCs (+254%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891326005420/"
+  },
+  "3|2026-12|SLGL": {
+   "short": "Nov 30: SGT-610 Ph3 in Gorlin met primary, −53% BCCs (+254%); Dec 1 +37% more",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891326005420/"
+  },
+  "6|2026-12|SLGL": {
+   "short": "Nov 30: SGT-610 Ph3 in Gorlin met primary, −53% BCCs (+254%); Dec 1 +37% more",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891326005420/"
+  },
+  "12|2026-12|SLGL": {
+   "short": "Nov 30: SGT-610 Ph3 in Gorlin met primary, −53% BCCs (+254%); Dec 1 +37% more",
+   "src": "https://www.sec.gov/Archives/edgar/data/1684693/000117891326005420/"
+  },
+  "1|2026-12|TRXB": {
+   "short": "No company news found: rebound from post-IPO low ($14 IPO, Oct); analyst targets $20–39",
+   "src": "https://www.sec.gov/Archives/edgar/data/2139097/000119312526460588/"
+  },
+  "6|2026-01|ANRO": {
+   "short": "Oct 20 '25: FDA OKs ALTO-207 TRD path + $50M PIPE (+81%); Oct 3 ALTO-101 Fast Track (+56%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1999480/000110465925100801/tm2529007d1_ex99-1.htm"
+  },
+  "6|2026-02|ANRO": {
+   "short": "Oct 20 '25: FDA OKs ALTO-207 TRD path + $50M PIPE (+81%); Oct 3 ALTO-101 Fast Track (+56%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1999480/000110465925100801/tm2529007d1_ex99-1.htm"
+  },
+  "6|2026-03|ANRO": {
+   "short": "Oct 20 '25: FDA OKs ALTO-207 path + $50M PIPE (+81%); Mar 16 $120M PIPE to fund Ph3",
+   "src": "https://www.sec.gov/Archives/edgar/data/1999480/000110465925100801/tm2529007d1_ex99-1.htm"
+  },
+  "12|2026-02|ANRO": {
+   "short": "Oct 20 '25: FDA OKs ALTO-207 TRD path + $50M PIPE (+81%); Oct 3 ALTO-101 Fast Track (+56%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1999480/000110465925100801/tm2529007d1_ex99-1.htm"
+  },
+  "12|2026-03|ANRO": {
+   "short": "Oct 20 '25: FDA OKs ALTO-207 path + $50M PIPE (+81%); Mar 16 $120M PIPE to fund Ph3",
+   "src": "https://www.sec.gov/Archives/edgar/data/1999480/000110465925100801/tm2529007d1_ex99-1.htm"
+  },
+  "12|2026-04|ANRO": {
+   "short": "Oct 20 '25: FDA OKs ALTO-207 path + $50M PIPE (+81%); Mar 16 $120M PIPE to fund Ph3",
+   "src": "https://www.sec.gov/Archives/edgar/data/1999480/000110465925100801/tm2529007d1_ex99-1.htm"
+  },
+  "12|2026-06|ANRO": {
+   "short": "Oct 20 '25: FDA OKs ALTO-207 path + $50M PIPE (+81%); Mar 16 $120M PIPE to fund Ph3",
+   "src": "https://www.sec.gov/Archives/edgar/data/1999480/000110465925100801/tm2529007d1_ex99-1.htm"
+  },
+  "12|2026-07|ANRO": {
+   "short": "Oct 20 '25: FDA OKs ALTO-207 path + $50M PIPE (+81%); Jul 13 adds mono Ph3, $94M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1999480/000110465925100801/tm2529007d1_ex99-1.htm"
+  },
+  "12|2026-08|ANRO": {
+   "short": "Oct 20 '25: FDA OKs ALTO-207 path + $50M PIPE (+81%); Jul 13 adds mono Ph3, $94M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1999480/000110465925100801/tm2529007d1_ex99-1.htm"
+  },
+  "12|2026-09|ANRO": {
+   "short": "Oct 20 '25: FDA OKs ALTO-207 TRD path + $50M PIPE (+81%); Oct 3 ALTO-101 Fast Track (+56%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1999480/000110465925100801/tm2529007d1_ex99-1.htm"
+  },
+  "1|2026-04|KRSA": {
+   "short": "Apr 1: Cyclerion reverse merger with Korsana (brain-shuttle anti-Aβ) + $380M PIPE (+312%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1755237/000119312526137909/d128275dex991.htm"
+  },
+  "3|2026-04|KRSA": {
+   "short": "Apr 1: Cyclerion reverse merger with Korsana (brain-shuttle anti-Aβ) + $380M PIPE (+312%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1755237/000119312526137909/d128275dex991.htm"
+  },
+  "3|2026-05|KRSA": {
+   "short": "Apr 1: Cyclerion reverse merger with Korsana (brain-shuttle anti-Aβ) + $380M PIPE (+312%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1755237/000119312526137909/d128275dex991.htm"
+  },
+  "6|2026-08|KRSA": {
+   "short": "Apr 1: Cyclerion reverse merger with Korsana (brain-shuttle anti-Aβ) + $380M PIPE (+312%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1755237/000119312526137909/d128275dex991.htm"
+  },
+  "6|2026-09|KRSA": {
+   "short": "Apr 1: Korsana reverse merger + $380M PIPE (+312%); Sep 8 deal closed, ~$475M cash",
+   "src": "https://www.sec.gov/Archives/edgar/data/1755237/000119312526137909/d128275dex991.htm"
+  },
+  "3|2026-11|KRSA": {
+   "short": "Sep 8: merger closed, $380M PIPE in, ~$475M cash (+30% Sep 11); Nov CTAD preclin poster",
+   "src": "https://www.sec.gov/Archives/edgar/data/1755237/000119312526389318/d178159dex991.htm"
+  },
+  "12|2026-11|KRSA": {
+   "short": "Apr 1: Korsana reverse merger + $380M PIPE (+312%); Sep 8 close, ~$475M cash (+30%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1755237/000119312526137909/d128275dex991.htm"
+  },
+  "12|2026-12|KRSA": {
+   "short": "Apr 1: Korsana reverse merger + $380M PIPE (+312%); Sep 8 close, ~$475M cash (+30%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1755237/000119312526137909/d128275dex991.htm"
+  },
+  "1|2026-03|STTK": {
+   "short": "Mar 5: Q4 update, SL-325 Ph1 SAD done, data Q2, cash into 2029 (stock +53% that week)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1680367/000162828026014987/sttk_ye2025earningsrelease.htm"
+  },
+  "6|2026-01|STTK": {
+   "short": "Aug 5 '25: $103M PIPE for DR3 Ab SL-325 (+33%); Dec 1 HCW upgrade to Buy, $6 PT (Dec +74%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1680367/000119312525173010/"
+  },
+  "6|2026-04|STTK": {
+   "short": "Dec 1 '25: HCW upgrade to Buy, $6 PT (Dec +74%); Mar 5 Q4: SL-325 Ph1 data in Q2 (+53% wk)",
+   "src": "https://www.nasdaq.com/articles/why-shattuck-labs-stock-soared-december"
+  },
+  "12|2026-06|STTK": {
+   "short": "Aug 5 '25: $103M PIPE for DR3 Ab SL-325 (+33%); Dec 1 HCW upgrade to Buy, $6 PT (Dec +74%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1680367/000119312525173010/"
+  },
+  "12|2026-07|STTK": {
+   "short": "Aug 5 '25: $103M PIPE for DR3 Ab SL-325 (+33%); Dec 1 HCW upgrade to Buy, $6 PT (Dec +74%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1680367/000119312525173010/"
+  },
+  "12|2026-08|STTK": {
+   "short": "Sep '25 run as SL-325 entered clinic (+144%, no PR); Dec 1 HCW upgrade (Dec +74%)",
+   "src": "https://www.nasdaq.com/articles/why-shattuck-labs-stock-soared-december"
+  },
+  "6|2026-10|XNCR": {
+   "short": "Oct 26 ESMO: XmAb819 ccRCC cORR 45% at RP3D (+16%); Jul 29 $105M Alexion settlement",
+   "src": "https://www.sec.gov/Archives/edgar/data/1326732/000121390026112279/ea030959601ex99-1.htm"
+  },
+  "3|2026-08|XNCR": {
+   "short": "Jul 29: $105M Alexion royalty settlement; Aug 5 XmAb819 ESMO oral; Jul 17 +17% no news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1326732/000132673226000049/xncr-20260729.htm"
+  },
+  "6|2026-11|XNCR": {
+   "short": "Oct 26 ESMO: XmAb819 ccRCC cORR 45% (+16%); Nov 4 Q3 sets Ph3 vs tivozanib plan (+14%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1326732/000121390026112279/ea030959601ex99-1.htm"
+  },
+  "6|2026-12|XNCR": {
+   "short": "Oct 26 ESMO: XmAb819 ccRCC cORR 45% (+16%); Nov 4 Q3 sets Ph3 vs tivozanib plan (+14%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1326732/000121390026112279/ea030959601ex99-1.htm"
+  },
+  "3|2026-12|VRDN": {
+   "short": "Nov 4: Lumvoa $24.7M in 1st launch quarter (+16%); Nov 9 VRDN-008 Ph1 best-in-class data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1590750/000119312526446200/"
+  },
+  "6|2026-12|VRDN": {
+   "short": "Nov 4: Lumvoa $24.7M in 1st launch quarter (+16%); Nov 9 VRDN-008 Ph1 best-in-class data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1590750/000119312526446200/"
+  },
+  "1|2026-11|VRDN": {
+   "short": "Nov 4: Lumvoa $24.7M in 1st launch quarter (+16%); Nov 9 VRDN-008 Ph1 best-in-class data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1590750/000119312526446200/"
+  },
+  "3|2026-11|VRDN": {
+   "short": "Nov 4: Lumvoa $24.7M in 1st launch quarter (+16%); Nov 9 VRDN-008 Ph1 best-in-class data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1590750/000119312526446200/"
+  },
+  "3|2026-10|HALO": {
+   "short": "Aug 6: Q2 rev +48% to $481M, guide raised (+20%); Oct 14–29 +20% climb, no filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/1159036/000115903626000103/"
+  },
+  "6|2026-10|HALO": {
+   "short": "Aug 6: Q2 rev +48% to $481M, guide raised (+20%); Jul 20 Incyte ENHANZE license",
+   "src": "https://www.sec.gov/Archives/edgar/data/1159036/000115903626000103/"
+  },
+  "12|2026-01|CTMX": {
+   "short": "May 12 '25: CX-2051 EpCAM ADC Ph1 CRC interim data (+130%); Jan 16 '26 +27%, no filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/1501989/000119312525118805/"
+  },
+  "12|2026-02|CTMX": {
+   "short": "May 12 '25: CX-2051 EpCAM ADC Ph1 CRC interim data (+130%); Jan 16 '26 +27%, no filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/1501989/000119312525118805/"
+  },
+  "1|2026-03|DNTH": {
+   "short": "Mar 9: early GO for Ph3 CAPTIVATE CIDP on Part A interim (+22%), plus follow-on offering",
+   "src": "https://www.sec.gov/Archives/edgar/data/1690585/000119312526097555/"
+  },
+  "1|2026-02|NMRA": {
+   "short": "No company news found: Feb 9–17 run (+79%) after Jan 5 NMRA-511 Ph1b agitation data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1885522/000119312526045526/"
+  },
+  "3|2026-04|STRO": {
+   "short": "No single event: Feb 10 ~$110M raise; steady run-up into mid-2026 STRO-004 Ph1 data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1382101/000119312526119844/stro-ex99_1.htm"
+  },
+  "3|2026-11|SMMT": {
+   "short": "Nov 30: HARMONi-3 squamous PFS 10.4 vs 6.4 mo (+92%); Sep 29 AstraZeneca $2B equity stake",
+   "src": "https://www.sec.gov/Archives/edgar/data/1599298/000159929826000097/a2026_prx1130xharmoni-3s.htm"
+  },
+  "3|2026-02|SLS": {
+   "short": "Dec–Jan run-up into REGAL Ph3 final readout, no news; $42.6M warrant cash by Mar",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000110465926001957/tm262494d1_8k.htm"
+  },
+  "1|2026-05|SLS": {
+   "short": "May 12: 78 of 80 REGAL events reached, final analysis imminent (+25%, +14% next day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000009/sls-202605128xkexhibit991.htm"
+  },
+  "6|2026-05|SLS": {
+   "short": "Dec run-up into REGAL readout (no news); May 12: 78/80 events, final analysis near",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000009/sls-202605128xkexhibit991.htm"
+  },
+  "3|2026-06|SLS": {
+   "short": "May 12: 78/80 REGAL events; Jun 25–29 +76% after Jun 24 exec change-of-control pacts",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000009/sls-202605128xkexhibit991.htm"
+  },
+  "6|2026-06|SLS": {
+   "short": "May 12: 78/80 REGAL events, readout near; Jun 25–29 +76% (change-of-control pacts)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000009/sls-202605128xkexhibit991.htm"
+  },
+  "6|2026-07|SLS": {
+   "short": "May 12: 78/80 REGAL events; late-Jun +76% spike; Jul 24 3D Med arbitration loss trimmed",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000009/sls-202605128xkexhibit991.htm"
+  },
+  "6|2026-08|SLS": {
+   "short": "May 12: 78/80 REGAL events; Aug 11: 'approaching 80th event', $138M cash",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000009/sls-202605128xkexhibit991.htm"
+  },
+  "12|2026-08|SLS": {
+   "short": "REGAL readout bet: Dec '25 run-up, May 12 78/80 events; warrants funded $138M cash",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000009/sls-202605128xkexhibit991.htm"
+  },
+  "6|2026-09|SLS": {
+   "short": "May 12: 78/80 REGAL events; held gains awaiting the 80th event and readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000009/sls-202605128xkexhibit991.htm"
+  },
+  "12|2026-09|SLS": {
+   "short": "REGAL readout bet: Dec '25 run-up, May 12 78/80 events, final analysis pending",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000009/sls-202605128xkexhibit991.htm"
+  },
+  "12|2026-10|SLS": {
+   "short": "REGAL readout bet: Dec '25 run-up, May 12 78/80 events; faded into Oct",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000009/sls-202605128xkexhibit991.htm"
+  },
+  "12|2026-11|SLS": {
+   "short": "Nov 17: Ph3 REGAL met OS (HR 0.59, 24.0 vs 14.7 mo) +156%; $150M raise at $13",
+   "src": "https://www.sec.gov/Archives/edgar/data/1390478/000110465926128825/tm2629947d1_ex99-1.htm"
+  },
+  "1|2026-04|ABSI": {
+   "short": "Apr 17–27 rally (+23% Apr 27) ahead of ABS-201 Ph1 data, no company news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000086/exhibit991-2026q110xqpr.htm"
+  },
+  "3|2026-05|ABSI": {
+   "short": "Late-Apr rally, no news; May 7: ABS-201 SAD cohorts done, PK backs few-shots/yr",
+   "src": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000086/exhibit991-2026q110xqpr.htm"
+  },
+  "1|2026-06|ABSI": {
+   "short": "Jun 24: ABS-201 interim Ph1, ≥65-day half-life (+36%); $100M raise incl. Lilly",
+   "src": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000118/exhibit991-26x06x23pr.htm"
+  },
+  "3|2026-06|ABSI": {
+   "short": "Jun 24: ABS-201 Ph1 ≥65-day half-life (+36%), $100M raise w/ Lilly; spring run-up",
+   "src": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000118/exhibit991-26x06x23pr.htm"
+  },
+  "6|2026-08|ABSI": {
+   "short": "Jun 24: ABS-201 Ph1 ≥65-day half-life (+36%); $100M raise with $40M from Lilly",
+   "src": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000118/exhibit991-26x06x23pr.htm"
+  },
+  "6|2026-09|ABSI": {
+   "short": "Jun 24: ABS-201 Ph1 ≥65-day half-life (+36%); $100M raise with $40M from Lilly",
+   "src": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000118/exhibit991-26x06x23pr.htm"
+  },
+  "6|2026-10|ABSI": {
+   "short": "Jun 24: ABS-201 Ph1 data + $100M Lilly-backed raise; late-Oct run into hair-loss PoC",
+   "src": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000118/exhibit991-26x06x23pr.htm"
+  },
+  "1|2026-07|CORT": {
+   "short": "Jul 29: Q2 rev $256M (+32%), Lifyorli $47.6M launch; guide up to $1.1–1.2B",
+   "src": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026050607/cort072926ex991pressrelease.htm"
+  },
+  "3|2026-07|CORT": {
+   "short": "Apr 30: guide up, Lifyorli on NCCN; Jul 29: Q2 $256M, guide $1.1–1.2B (+27%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026050607/cort072926ex991pressrelease.htm"
+  },
+  "6|2026-07|CORT": {
+   "short": "Mar 25: Lifyorli approved in PROC 3 mo early (+20%); Jul 29: Q2 beat, guide $1.1–1.2B",
+   "src": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026050607/cort072926ex991pressrelease.htm"
+  },
+  "6|2026-08|CORT": {
+   "short": "Mar 25: Lifyorli approved (+20%); Jul 29: Q2 rev $256M, guide raised to $1.1–1.2B",
+   "src": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026050607/cort072926ex991pressrelease.htm"
+  },
+  "6|2026-09|CORT": {
+   "short": "Lifyorli approval Mar 25 and fast launch; Jul 29: Q2 $256M, guide $1.1–1.2B (+27%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1088856/000162828026050607/cort072926ex991pressrelease.htm"
+  },
+  "1|2026-11|CPIX": {
+   "short": "Rebound from Oct 26 FDA-pushback drop; Nov 10 Q3/NDA plan (+15%); Nov 25 +24%, no news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1087294/000108729426000076/a2026q3-ex991er.htm"
+  },
+  "12|2026-11|CPIX": {
+   "short": "Apr 23: $100M Apotex deal for commercial arm (+28%); Nov NDA plan despite Oct 26 −49%",
+   "src": "https://www.sec.gov/Archives/edgar/data/1087294/000110465926047335/"
+  },
+  "1|2026-06|DFTX": {
+   "short": "Jun 22: Ph3 Emerge (LSD, MDD) met, −8.1 MADRS vs placebo (+50%); $700M raise at $34",
+   "src": "https://www.sec.gov/Archives/edgar/data/1813814/000110465926076091/tm2618434d1_ex99-1.htm"
+  },
+  "3|2026-06|DFTX": {
+   "short": "Jun 22: Ph3 Emerge met, −8.1 MADRS vs placebo (+50%); ran up into readout",
+   "src": "https://www.sec.gov/Archives/edgar/data/1813814/000110465926076091/tm2618434d1_ex99-1.htm"
+  },
+  "6|2026-06|DFTX": {
+   "short": "Run-up into Ph3 (Jan rebrand, Apr investor day); Jun 22 Emerge met, −8.1 MADRS",
+   "src": "https://www.sec.gov/Archives/edgar/data/1813814/000110465926076091/tm2618434d1_ex99-1.htm"
+  },
+  "1|2026-12|DRUG": {
+   "short": "Rebound from Nov 2 partial hold crash: Dec 1 +32% no news; Dec 7 AES OLE data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1827401/000106299326006421/exhibit99-1.htm"
+  },
+  "1|2026-01|ELVN": {
+   "short": "Jan 8: Ph1b CML data, 69% cum. MMR at 60/120mg in TKI-refractory pts (+50%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1672619/000119312526088195/"
+  },
+  "3|2026-03|ELVN": {
+   "short": "Jan 8: Ph1b CML data, 69% MMR (+50%); Mar 25–26 +26%, no company news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1672619/000119312526088195/"
+  },
+  "12|2026-12|ELVN": {
+   "short": "Jan 8 Ph1b CML data (+50%); Jun 11: 61% MMR, FDA aligned on Ph3, upsized raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1672619/000119312526266731/"
+  },
+  "1|2026-04|KZIA": {
+   "short": "Apr 7 +31%, no company news; Apr 13 SETDB1 epigenetics platform in-licensed",
+   "src": "https://www.sec.gov/Archives/edgar/data/1075880/000121390026043086/ea028604801ex99-1.htm"
+  },
+  "1|2026-05|LQDA": {
+   "short": "May 11: Q1 Yutrepia sales ~$130M, 3rd profitable quarter (+26%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819576/000110465926058234/tm2614109d1_ex99-1.htm"
+  },
+  "3|2026-05|LQDA": {
+   "short": "May 11: Q1 Yutrepia sales ~$130M, net income $53M (+26%); Mar rebound",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819576/000110465926058234/tm2614109d1_ex99-1.htm"
+  },
+  "3|2026-07|LQDA": {
+   "short": "May 11: Q1 Yutrepia ~$130M (+26%); Jun 8 S&P SmallCap 600 add",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819576/000110465926058234/tm2614109d1_ex99-1.htm"
+  },
+  "1|2026-10|LQDA": {
+   "short": "Oct 13: settled all UTHR suits for net $380.7M, Yutrepia stays on market (+27%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819576/000110465926115672/tm2627557d1_ex99-1.htm"
+  },
+  "3|2026-12|LQDA": {
+   "short": "Oct 13: UTHR global settlement (+27%); Nov 10: Q3 Yutrepia $222.7M, +31% q/q",
+   "src": "https://www.sec.gov/Archives/edgar/data/1819576/000110465926115672/tm2627557d1_ex99-1.htm"
+  },
+  "1|2026-09|SRZN": {
+   "short": "Sep 24 +108%, no company release; SZN-8141 DME IND pending (cleared Oct 2)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1824893/000119312526411298/srzn-20261002.htm"
+  },
+  "12|2026-01|CELC": {
+   "short": "Jul 28 '25: Ph3 VIKTORIA-1 WT cohort HR 0.24 (+167%); Oct 20 ESMO detail (+36%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1603454/000164117225021095/"
+  },
+  "12|2026-02|CELC": {
+   "short": "Jul 28 '25: Ph3 VIKTORIA-1 WT cohort HR 0.24 (+167%); Oct 20 ESMO detail (+36%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1603454/000164117225021095/"
+  },
+  "12|2026-03|CELC": {
+   "short": "Jul 28 '25: Ph3 VIKTORIA-1 WT cohort HR 0.24 (+167%); Oct 20 ESMO detail (+36%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1603454/000164117225021095/"
+  },
+  "12|2026-04|CELC": {
+   "short": "Jul 28 '25: Ph3 VIKTORIA-1 WT cohort HR 0.24 (+167%); Oct 20 ESMO detail (+36%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1603454/000164117225021095/"
+  },
+  "12|2026-05|CELC": {
+   "short": "Jul 28 '25: VIKTORIA-1 WT HR 0.24 (+167%); May 1 '26: PIK3CA-mutant cohort also hit",
+   "src": "https://www.sec.gov/Archives/edgar/data/1603454/000164117225021095/"
+  },
+  "1|2026-08|INO": {
+   "short": "Rebound off Jul 30 discounted raise ($0.66); Aug 13–14 +41% after Q2 kept Oct 30 PDUFA",
+   "src": "https://www.sec.gov/Archives/edgar/data/1055726/000105572626000024/"
+  },
+  "1|2026-11|INO": {
+   "short": "Oct 30: FDA accelerated approval of VOCERYQ for RRP (+215% Nov 2); then raised equity",
+   "src": "https://www.sec.gov/Archives/edgar/data/1055726/000119312526442648/"
+  },
+  "12|2026-03|KOD": {
+   "short": "Sep 22 '25: KSI-101 eye data (+58%); Mar 26 '26: Ph3 GLOW2 DR beat sham 62.5% vs 3% (+75%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526127041/"
+  },
+  "12|2026-04|KOD": {
+   "short": "Mar 26: Ph3 GLOW2 DR beat sham 62.5% vs 3% (+75%); Sep 22 '25 KSI-101 data (+58%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526127041/"
+  },
+  "12|2026-05|KOD": {
+   "short": "Mar 26: Ph3 GLOW2 DR beat sham 62.5% vs 3% (+75%); Sep 22 '25 KSI-101 data (+58%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526127041/"
+  },
+  "12|2026-06|KOD": {
+   "short": "Mar 26: Ph3 GLOW2 DR beat sham 62.5% vs 3% (+75%); Sep 22 '25 KSI-101 data (+58%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526127041/"
+  },
+  "12|2026-09|KOD": {
+   "short": "Sep 28: Ph3 DAYBREAK wAMD met primary, 54% on 6-mo dosing (+178%); Mar 26 GLOW2 win",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526403481/"
+  },
+  "12|2026-10|KOD": {
+   "short": "Sep 28: Ph3 DAYBREAK wAMD met primary, 54% on 6-mo dosing (+178%); Mar 26 GLOW2 win",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526403481/"
+  },
+  "12|2026-11|KOD": {
+   "short": "Sep 28: Ph3 DAYBREAK wAMD met primary (+178%); Mar 26 GLOW2 win; ran into Q4 BLA",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526403481/"
+  },
+  "12|2026-12|KOD": {
+   "short": "Sep 28: Ph3 DAYBREAK wAMD met primary (+178%); Mar 26 GLOW2 win; ran into Q4 BLA",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526403481/"
+  },
+  "6|2026-10|KOD": {
+   "short": "Sep 28: Ph3 DAYBREAK wAMD met primary, 54% on 6-mo dosing (+178% in a day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526403481/"
+  },
+  "3|2026-09|KOD": {
+   "short": "Sep 28: Ph3 DAYBREAK wAMD met primary, 54% on 6-mo dosing (+178% in a day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526403481/"
+  },
+  "3|2026-10|KOD": {
+   "short": "Sep 28: Ph3 DAYBREAK wAMD met primary, 54% on 6-mo dosing (+178% in a day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526403481/"
+  },
+  "1|2026-09|KOD": {
+   "short": "Sep 28: Ph3 DAYBREAK wAMD met primary, 54% on 6-mo dosing (+178% in a day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526403481/"
+  },
+  "6|2026-11|KOD": {
+   "short": "Sep 28: Ph3 DAYBREAK wAMD met primary (+178%); kept climbing into Q4 5-study BLA",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526403481/"
+  },
+  "6|2026-12|KOD": {
+   "short": "Sep 28: Ph3 DAYBREAK wAMD met primary (+178%); kept climbing into Q4 5-study BLA",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526403481/"
+  },
+  "3|2026-11|KOD": {
+   "short": "Sep 28: Ph3 DAYBREAK wAMD met primary (+178%); kept climbing into Q4 5-study BLA",
+   "src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526403481/"
+  },
+  "3|2026-05|MANE": {
+   "short": "Apr 27: Ph2/3 '302' hit all endpoints, +30 hairs/cm² vs +7 placebo (+48%); March run-up",
+   "src": "https://www.sec.gov/Archives/edgar/data/1827635/000162828026027354/"
+  },
+  "6|2026-02|PEPG": {
+   "short": "Sep 24 '25: DM1 data, 53.7% splicing correction at 15 mg/kg (+36%, +121% next day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1835597/000119312525215435/"
+  },
+  "3|2026-08|PEPG": {
+   "short": "Aug 6: Q2 update, DSMB cleared top dose; 10 mg/kg DM1 data set for Nov (+22%, +18%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526336767/"
+  },
+  "1|2026-08|PEPG": {
+   "short": "Aug 6: Q2 update, DSMB cleared top dose; 10 mg/kg DM1 data set for Nov (+22%, +18%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526336767/"
+  },
+  "6|2026-11|PEPG": {
+   "short": "Nov 10: 10 mg/kg FREEDOM2 data, highest DM1 splicing correction (+93%); $125M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526454469/"
+  },
+  "6|2026-12|PEPG": {
+   "short": "Nov 10: 10 mg/kg FREEDOM2 data, highest DM1 splicing correction (+93%); $125M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526454469/"
+  },
+  "3|2026-12|PEPG": {
+   "short": "Nov 10: 10 mg/kg FREEDOM2 data, highest DM1 splicing correction (+93%); $125M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526454469/"
+  },
+  "1|2026-11|PEPG": {
+   "short": "Nov 10: 10 mg/kg FREEDOM2 data, highest DM1 splicing correction (+93%); $125M raise",
+   "src": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526454469/"
+  },
+  "12|2026-01|PVLA": {
+   "short": "Re-rated all year into Ph3 SELVA readout ($13→$77); Dec 15 '25 Ph2 TOIVA data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1583648/000110465925120789/"
+  },
+  "12|2026-02|PVLA": {
+   "short": "Feb 24: Ph3 SELVA met primary, p<0.001 (+37%), capping a year-long run-up",
+   "src": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526065159/"
+  },
+  "1|2026-02|PVLA": {
+   "short": "Feb 24: Ph3 SELVA (QTORIN rapamycin, mLM) met primary, p<0.001 (+37%; +15% Feb 26)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526065159/"
+  },
+  "1|2026-06|RGNX": {
+   "short": "Jun 22: FDA OKs RGX-121 refiling w/o new study (+16%); Jun 29: $100M AbbVie milestone",
+   "src": "https://www.sec.gov/Archives/edgar/data/1590877/000119312526286825/"
+  },
+  "6|2026-02|SPRB": {
+   "short": "Oct 6 '25: FDA Breakthrough for TA-ERT in MPS IIIB (+1378%); since gave back ~half",
+   "src": "https://www.nasdaq.com/articles/spruce-biosciences-ta-ert-secures-fdas-breakthrough-therapy-designation-stock-surges"
+  },
+  "6|2026-03|SPRB": {
+   "short": "Oct 6 '25: FDA Breakthrough for TA-ERT in MPS IIIB (+1378%); since gave back ~half",
+   "src": "https://www.nasdaq.com/articles/spruce-biosciences-ta-ert-secures-fdas-breakthrough-therapy-designation-stock-surges"
+  },
+  "12|2026-08|SPRB": {
+   "short": "Oct 6 '25: FDA Breakthrough for TA-ERT (+1378%); faded ~60% since despite BLA filing",
+   "src": "https://www.nasdaq.com/articles/spruce-biosciences-ta-ert-secures-fdas-breakthrough-therapy-designation-stock-surges"
+  },
+  "12|2026-09|SPRB": {
+   "short": "Oct 6 '25: FDA Breakthrough for TA-ERT (+1378%); faded ~65% since despite BLA filing",
+   "src": "https://www.nasdaq.com/articles/spruce-biosciences-ta-ert-secures-fdas-breakthrough-therapy-designation-stock-surges"
+  },
+  "3|2026-11|VCEL": {
+   "short": "Nov 5: Q3 rev +26% to $85.4M, FY guide raised to $344–346M (+45% over Nov 4–9)",
+   "src": "https://www.sec.gov/Archives/edgar/data/887359/000162828026070622/"
+  },
+  "1|2026-11|VCEL": {
+   "short": "Nov 5: Q3 rev +26% to $85.4M, FY guide raised to $344–346M (+45% over Nov 4–9)",
+   "src": "https://www.sec.gov/Archives/edgar/data/887359/000162828026070622/"
+  },
+  "1|2026-01|ANL": {
+   "short": "No filing behind Jan 29–30 (+88%/+63%); re-rated after Dec 29 pan-RAS China deal",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390025125582/"
+  },
+  "3|2026-01|ANL": {
+   "short": "Dec 29: ASK Pharm deal for pan-RAS AN9025 (≤$230M); Jan 29–30 +88%/+63%, no news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390025125582/"
+  },
+  "6|2026-01|ANL": {
+   "short": "Dec 29: ASK Pharm deal for pan-RAS AN9025 (≤$230M); Jan 29–30 +88%/+63%, no news",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390025125582/"
+  },
+  "3|2026-02|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); Feb 3 $140M PIPE at $6.50/ADS",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026011492/"
+  },
+  "6|2026-02|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); Feb 3 $140M PIPE at $6.50/ADS",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026011492/"
+  },
+  "3|2026-03|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); Feb 3 $140M PIPE at $6.50/ADS",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026011492/"
+  },
+  "6|2026-03|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); Feb 3 $140M PIPE at $6.50/ADS",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026011492/"
+  },
+  "1|2026-04|ANL": {
+   "short": "Apr 14 +30% into Apr 16 $150M PIPE (Perceptive, Soleus, ADAR1, MPM)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026044374/"
+  },
+  "6|2026-04|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); $140M PIPE Feb 3, $150M PIPE Apr 16",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026044374/"
+  },
+  "6|2026-05|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); $140M PIPE Feb 3, $150M PIPE Apr 16",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026044374/"
+  },
+  "6|2026-06|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); $140M PIPE Feb 3, $150M PIPE Apr 16",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026044374/"
+  },
+  "12|2026-07|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); $140M PIPE Feb 3, $150M PIPE Apr 16",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026044374/"
+  },
+  "12|2026-08|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); $140M PIPE Feb 3, $150M PIPE Apr 16",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026044374/"
+  },
+  "12|2026-09|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); $140M PIPE Feb 3, $150M PIPE Apr 16",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026044374/"
+  },
+  "12|2026-10|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); $140M PIPE Feb 3, $150M PIPE Apr 16",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026044374/"
+  },
+  "12|2026-11|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); $140M PIPE Feb 3, $150M PIPE Apr 16",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026044374/"
+  },
+  "12|2026-12|ANL": {
+   "short": "Jan 29–30 jump (+88%/+63%, no filing); $140M PIPE Feb 3, $150M PIPE Apr 16",
+   "src": "https://www.sec.gov/Archives/edgar/data/1944552/000121390026044374/"
+  },
+  "1|2026-07|AGEN": {
+   "short": "Jul 13: $340M PIPE ($85M upfront) funds Ph3 ROBBIN in MSS colon cancer (+83%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1098972/000119312526301414/"
+  },
+  "3|2026-08|AGEN": {
+   "short": "Jul 13: $340M PIPE funds Ph3 ROBBIN (+83%); kept climbing to ~$8 through Aug",
+   "src": "https://www.sec.gov/Archives/edgar/data/1098972/000119312526301414/"
+  },
+  "3|2026-09|AGEN": {
+   "short": "Jul 13: $340M PIPE funds Ph3 ROBBIN (+83%); Sep 18–30 climb to $9.93, no filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/1098972/000119312526301414/"
+  },
+  "6|2026-09|AGEN": {
+   "short": "Jul 13: $340M PIPE funds Ph3 ROBBIN (+83%); Sep 18–30 climb to $9.93, no filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/1098972/000119312526301414/"
+  },
+  "6|2026-12|AGEN": {
+   "short": "Jul 13: $340M PIPE funds Ph3 ROBBIN (+83%); Nov 5: first BOT+BAL approval (Armenia)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1098972/000119312526301414/"
+  },
+  "1|2026-08|ARCT": {
+   "short": "Aug 19–21: mRNA rally on Moderna cancer-vaccine win; Aug 6 regained KOSTAIVE rights",
+   "src": "https://stocktwits.com/news-articles/markets/equity/arct-surges-over-60-toward-best-week-in-year-as-moderna-cancer-win-lifts-sector-retail-says-arcturus-getting-harder-to-dismiss/cZYfk0XRJVh"
+  },
+  "3|2026-09|ARCT": {
+   "short": "Aug 6: regained KOSTAIVE rights + $12M; Aug 19–21 mRNA rally on Moderna cancer win",
+   "src": "https://stocktwits.com/news-articles/markets/equity/arct-surges-over-60-toward-best-week-in-year-as-moderna-cancer-win-lifts-sector-retail-says-arcturus-getting-harder-to-dismiss/cZYfk0XRJVh"
+  },
+  "3|2026-10|ARCT": {
+   "short": "Aug 6: regained KOSTAIVE rights; Aug 19–21 mRNA rally; faded after Sep 23 OTC data",
+   "src": "https://stocktwits.com/news-articles/markets/equity/arct-surges-over-60-toward-best-week-in-year-as-moderna-cancer-win-lifts-sector-retail-says-arcturus-getting-harder-to-dismiss/cZYfk0XRJVh"
+  },
+  "1|2026-05|ATRA": {
+   "short": "May 7: FDA Type A OKs single-arm ALLELE data for tab-cel BLA resubmission (+93%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1604464/000119312526210413/"
+  },
+  "3|2026-06|ATRA": {
+   "short": "May 7: FDA Type A OKs path to tab-cel BLA resubmission (+93%); held ~$10–11 in June",
+   "src": "https://www.sec.gov/Archives/edgar/data/1604464/000119312526210413/"
+  },
+  "1|2026-04|CUE": {
+   "short": "Apr 7: BI $7.5M milestone; sub-$1 squeeze Apr 8–20 before Apr 23 1:30 reverse split",
+   "src": "https://www.sec.gov/Archives/edgar/data/1645460/000119312526144569/"
+  },
+  "3|2026-05|CUE": {
+   "short": "Apr 7 BI milestone squeeze; May 1: licensed anti-IgE CUE-221 + $30M PIPE (+106%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1645460/000119312526198588/"
+  },
+  "3|2026-06|CUE": {
+   "short": "Apr 7 BI milestone squeeze; May 1: licensed anti-IgE CUE-221 + $30M PIPE (+106%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1645460/000119312526198588/"
+  },
+  "6|2026-06|CUE": {
+   "short": "Apr 7 BI milestone squeeze; May 1: licensed anti-IgE CUE-221 + $30M PIPE (+106%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1645460/000119312526198588/"
+  },
+  "6|2026-07|CUE": {
+   "short": "May 1: anti-IgE CUE-221 license + $30M PIPE (+106%); Jul 9 $50M PIPE at $33.21",
+   "src": "https://www.sec.gov/Archives/edgar/data/1645460/000119312526198588/"
+  },
+  "6|2026-08|CUE": {
+   "short": "May 1: anti-IgE CUE-221 license + $30M PIPE (+106%); Jul 9 $50M PIPE at $33.21",
+   "src": "https://www.sec.gov/Archives/edgar/data/1645460/000119312526198588/"
+  },
+  "6|2026-09|CUE": {
+   "short": "Apr squeeze; May 1 anti-IgE license (+106%); Sep 21 CSU Ph2 win sold off (−24%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1645460/000119312526198588/"
+  },
+  "1|2026-06|GALT": {
+   "short": "Jun 23: FDA Type C agreed Ph3 endpoint and full-approval path for belapectin (+26%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1133416/000114036126026031/"
+  },
+  "3|2026-01|GPCR": {
+   "short": "Dec 8: aleniglipron Ph2b 11.3% pbo-adj. weight loss, up to 15.3% at 240mg (+102%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1888886/000110465925119095/"
+  },
+  "3|2026-05|NRXP": {
+   "short": "No 8-K found: Apr 20 (+25%) and May 26 (+34%) spikes; PR-only ketamine FDA updates",
+   "src": "https://www.biospace.com/press-releases/nrx-pharmaceuticals-nasdaq-nrxp-reports-first-quarter-2026-financial-results-and-provides-corporate-update"
+  },
+  "1|2026-11|VRXA": {
+   "short": "Nov 24 +28% (no filing); Nov 30 $10M High Trail note paydown, cash covenant dropped",
+   "src": "https://www.sec.gov/Archives/edgar/data/2079109/000182912626012974/"
+  },
+  "1|2026-12|VRXA": {
+   "short": "Dec 1: disclosed $10M note paydown, rest due Dec 31; Dec 14–15 +32%, no filing",
+   "src": "https://www.sec.gov/Archives/edgar/data/2079109/000182912626012974/"
+  },
+  "3|2026-12|VRXA": {
+   "short": "Rebound from ~$1 lows: Oct 15 in vivo BiTAC-ADC data; Nov 30 $10M note paydown",
+   "src": "https://www.sec.gov/Archives/edgar/data/2079109/000182912626012974/"
+  },
+  "12|2026-10|ANTX": {
+   "short": "Mar 4–9: epetraborole repurposed for polycythemia vera (~5x in 4 days); $40M PIPE",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526099169/0001193125-26-099169-index.htm"
+  },
+  "1|2026-03|ANTX": {
+   "short": "Mar 4–9: plan to take epetraborole into polycythemia vera (~5x); Mar 8 $40M PIPE",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526099169/0001193125-26-099169-index.htm"
+  },
+  "3|2026-03|ANTX": {
+   "short": "Mar 4–9: epetraborole pivot to polycythemia vera (~5x); Mar 8 $40M PIPE at $2.85",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526099169/0001193125-26-099169-index.htm"
+  },
+  "6|2026-08|ANTX": {
+   "short": "Mar 4–9: polycythemia vera pivot (~5x); Aug 11 PV Ph2 expanded to US/Australia",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526099169/0001193125-26-099169-index.htm"
+  },
+  "12|2026-12|ANTX": {
+   "short": "Mar 4–9: polycythemia vera pivot (~5x); Dec 2 +22%, $40M raise at $5.13",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526486959/0001193125-26-486959-index.htm"
+  },
+  "6|2026-06|ANTX": {
+   "short": "Mar 4–9: polycythemia vera pivot (~5x); Mar 8 $40M PIPE; Jun 4 Chagas data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526099169/0001193125-26-099169-index.htm"
+  },
+  "3|2026-04|ANTX": {
+   "short": "Mar 4–9: polycythemia vera pivot (~5x); Mar 8 $40M PIPE; April +33% follow-through",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526099169/0001193125-26-099169-index.htm"
+  },
+  "6|2026-04|ANTX": {
+   "short": "Mar 4–9: polycythemia vera pivot (~5x); Mar 8 $40M PIPE at $2.85",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526099169/0001193125-26-099169-index.htm"
+  },
+  "3|2026-05|ANTX": {
+   "short": "Mar 4–9: polycythemia vera pivot (~5x); Mar 8 $40M PIPE at $2.85",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526099169/0001193125-26-099169-index.htm"
+  },
+  "6|2026-05|ANTX": {
+   "short": "Mar 4–9: polycythemia vera pivot (~5x); Mar 8 $40M PIPE at $2.85",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526099169/0001193125-26-099169-index.htm"
+  },
+  "12|2026-11|ANTX": {
+   "short": "Mar 4–9: polycythemia vera pivot (~5x); Nov 9 PV Ph2 cleared in all regions",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526099169/0001193125-26-099169-index.htm"
+  },
+  "6|2026-07|ANTX": {
+   "short": "Mar 4–9: polycythemia vera pivot (~5x); Jun 4 Chagas data backed a Ph2",
+   "src": "https://www.sec.gov/Archives/edgar/data/1880438/000119312526099169/0001193125-26-099169-index.htm"
+  },
+  "12|2026-10|IBRX": {
+   "short": "Jan 15: 2025 Anktiva sales $113M (+700%); Feb 18 EU approval; Oct 14 papillary label",
+   "src": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000008/0001326110-26-000008-index.htm"
+  },
+  "3|2026-03|IBRX": {
+   "short": "Jan 15: 2025 Anktiva sales $113M (+700%); Feb 18 EU approval (+42%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000008/0001326110-26-000008-index.htm"
+  },
+  "1|2026-01|IBRX": {
+   "short": "Jan 14: Saudi OK in lung cancer; Jan 15 2025 Anktiva sales $113M, +700% (+40%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000008/0001326110-26-000008-index.htm"
+  },
+  "3|2026-01|IBRX": {
+   "short": "Jan 14: Saudi OK in lung cancer; Jan 15 2025 Anktiva sales $113M, +700% (+40%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000008/0001326110-26-000008-index.htm"
+  },
+  "3|2026-02|IBRX": {
+   "short": "Jan 15: 2025 Anktiva sales $113M (+700%); Feb 18 EU approval in NMIBC (+42%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000018/0001326110-26-000018-index.htm"
+  },
+  "6|2026-06|IBRX": {
+   "short": "Jan 15: 2025 Anktiva sales $113M (+700%); Feb 18 EU approval (+42%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000008/0001326110-26-000008-index.htm"
+  },
+  "6|2026-05|IBRX": {
+   "short": "Jan 15: 2025 Anktiva sales $113M (+700%); Feb 18 EU approval (+42%)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1326110/000132611026000008/0001326110-26-000008-index.htm"
+  },
+  "1|2026-10|TRAX": {
+   "short": "Oct 13: ANB033 hit in celiac gluten challenge; Oct 15 $200M PIPE, +30% after",
+   "src": "https://www.sec.gov/Archives/edgar/data/2091349/000119312526445405/0001193125-26-445405-index.htm"
+  },
+  "3|2026-08|TRAX": {
+   "short": "Jul 9: Forte's CD122 (FB102) celiac data read-through (+56%); Aug 12 Fast Track",
+   "src": "https://stocktwits.com/news-articles/markets/equity/trax-stock-hits-all-time-high-what-is-the-fbrx-connection/cZmrBF2R78O"
+  },
+  "6|2026-12|TRAX": {
+   "short": "Jul 9: Forte CD122 celiac read-through (+56%); Oct 13 own celiac win + $200M PIPE",
+   "src": "https://stocktwits.com/news-articles/markets/equity/trax-stock-hits-all-time-high-what-is-the-fbrx-connection/cZmrBF2R78O"
+  },
+  "6|2026-11|TRAX": {
+   "short": "Jul 9: Forte CD122 celiac read-through (+56%); Oct 13 own celiac win + $200M PIPE",
+   "src": "https://stocktwits.com/news-articles/markets/equity/trax-stock-hits-all-time-high-what-is-the-fbrx-connection/cZmrBF2R78O"
+  },
+  "1|2026-07|TRAX": {
+   "short": "Jul 9: Forte's CD122 (FB102) celiac data read-through (+56%); ran into own Q4 data",
+   "src": "https://stocktwits.com/news-articles/markets/equity/trax-stock-hits-all-time-high-what-is-the-fbrx-connection/cZmrBF2R78O"
+  },
+  "3|2026-12|XERS": {
+   "short": "Nov 5: Q3 rev +44%, Recorlev +93%, 2030 outlook raised to >$1B (+25%, +16% next day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000114/0001867096-26-000114-index.htm"
+  },
+  "6|2026-12|XERS": {
+   "short": "Recorlev growth (Q2 +81%); Nov 5 Q3 beat, 2030 outlook raised to >$1B (+45% in 2d)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000114/0001867096-26-000114-index.htm"
+  },
+  "1|2026-11|XERS": {
+   "short": "Nov 5: Q3 rev +44%, Recorlev +93%, 2030 outlook raised to >$1B (+25%, +16% next day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000114/0001867096-26-000114-index.htm"
+  },
+  "3|2026-11|XERS": {
+   "short": "Nov 5: Q3 beat, 2030 outlook >$1B (+45% in 2d); Oct 13 Keveyis patent suits",
+   "src": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000114/0001867096-26-000114-index.htm"
+  },
+  "6|2026-11|XERS": {
+   "short": "Recorlev growth (Q2 +81%); Nov 5 Q3 beat, 2030 outlook raised to >$1B (+45% in 2d)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000114/0001867096-26-000114-index.htm"
+  },
+  "6|2026-03|IMMX": {
+   "short": "Dec 7 ASH: NXC-201 75% CR in AL amyloidosis, BLA in 2026; ran up into it from Oct",
+   "src": "https://www.sec.gov/Archives/edgar/data/1873835/000149315225026500/0001493152-25-026500-index.htm"
+  },
+  "1|2026-08|IMMX": {
+   "short": "No company news found: steady climb after Aug 7 Q2 10-Q into Sep NEXICART-2 update",
+   "src": "https://www.sec.gov/Archives/edgar/data/1873835/000149315226036643/0001493152-26-036643-index.htm"
+  },
+  "12|2026-08|IMMX": {
+   "short": "Dec 7 ASH: NXC-201 75% CR; May 21 CR rate up to 95% (+$150M raise)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1873835/000149315226024707/0001493152-26-024707-index.htm"
+  },
+  "1|2026-10|PRME": {
+   "short": "Oct 27–28: FDA signals fast path for bespoke gene edits (+48% in 2d); Wilson Ph1 dosed",
+   "src": "https://stocktwits.com/news-articles/markets/equity/prme-beam-edit-ntla-crsp-stocks-gain-as-fda-signals-faster-route-for-patient-specific-gene-edits/cZU9Y9vR9GV"
+  },
+  "3|2026-10|PRME": {
+   "short": "Oct 27–28: FDA signals fast path for bespoke gene edits (+48%); Sep PM647 IND cleared",
+   "src": "https://stocktwits.com/news-articles/markets/equity/prme-beam-edit-ntla-crsp-stocks-gain-as-fda-signals-faster-route-for-patient-specific-gene-edits/cZU9Y9vR9GV"
+  },
+  "1|2026-08|OMER": {
+   "short": "Aug 12: Yartemlea Q2 gross sales $32M, +190% QoQ (+27% next day)",
+   "src": "https://www.sec.gov/Archives/edgar/data/1285819/000143774926027313/0001437749-26-027313-index.htm"
+  },
+  "3|2026-09|OMER": {
+   "short": "Aug 12: Yartemlea Q2 gross sales $32M, +190% QoQ (+27%); kept climbing into Sep",
+   "src": "https://www.sec.gov/Archives/edgar/data/1285819/000143774926027313/0001437749-26-027313-index.htm"
+  },
+  "1|2026-10|ADCT": {
+   "short": "Oct 8: $86.6M PIPE, debt cut to $50M, HCR change-of-control removed; runway to 2029",
+   "src": "https://www.sec.gov/Archives/edgar/data/1771910/000095010326015465/0000950103-26-015465-index.htm"
+  },
+  "1|2026-12|OKYO": {
+   "short": "No company news found: Dec 2–4 +46% off lows; Dec 16 half of Ph3 NEPTUNE US sites live",
+   "src": "https://www.sec.gov/Archives/edgar/data/1849296/000149315226056952/0001493152-26-056952-index.htm"
+  },
+  "1|2026-04|ANAB": {
+   "short": "Apr 20: TRAX spin done, now pure Jemperli royalty co; late Apr Del. court win vs Tesaro",
+   "src": "https://ir.anaptysbio.com/news-releases/news-release-details/delaware-chancery-court-rules-favor-anaptys-dismissing-tesaros"
+  },
+  "1|2026-09|EPRX": {
+   "short": "Sep 2–4: +32% with no company news before Nasdaq GS uplist; Sep 30 52-wk EoE data",
+   "src": "https://www.sec.gov/Archives/edgar/data/1581178/000117184326006307/0001171843-26-006307-index.htm"
+  }
  }
 }

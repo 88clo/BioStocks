@@ -106,7 +106,7 @@ def dress(xs, H):
         x.update({"big_d": big[0], "big": round(big[1], 4), "news": hl[:160], "kind": kind(hl) or ("no company filing" if abs(big[1]) >= .1 else "steady move"),
                   "call": callat(x["t"], x["d0"]), "held": next((s for t, s in H if t == x["t"]), None)})
     return xs
-LOOKBACKS = [3, 6, 12, 24]   # Dec 20 2026: the page toggles 1/3/6/12/24-month windows ending at each month
+LOOKBACKS = [3, 6, 12]   # Dec 20 2026: the page toggles 1/3/6/12-month windows ending at each month (24 dropped at the owner's request)
 out_m = []
 for i, mo in enumerate(months):
     W = window(mo, 1)
