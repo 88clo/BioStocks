@@ -1,6 +1,6 @@
 {
  "XENE|2026-12-16|data": {
-  "status": "updated",
+  "status": "no change",
   "note": "Positive Ph3 in depression: already valued as a $1.5B second program at 70% odds; fixed a stale 50% in our note",
   "asof": "2026-12-20"
  },
@@ -67,7 +67,9 @@
  "RYTM|2026-12-15|M&A": {
   "status": "updated",
   "note": "AstraZeneca buys at $128 cash + $14 CVR (closes 1H27): now valued as a pending takeover",
-  "asof": "2026-12-20"
+  "asof": "2026-12-20",
+  "important": false,
+  "changed": "valued as a pending takeover at $128 + $14 CVR"
  },
  "TRAX|2026-12-17|filing, no press release (items 5.02)": {
   "status": "no change",
@@ -90,7 +92,7 @@
   "asof": "2026-12-20"
  },
  "TNYA|2026-12-17|filing, no press release (items 5.02)": {
-  "status": "updated",
+  "status": "no change",
   "note": "Chief medical officer leaves Jan 1 (interim named): noted; odds 5% unchanged",
   "asof": "2026-12-20"
  },
@@ -100,7 +102,7 @@
   "asof": "2026-12-20"
  },
  "CLDX|2026-12-15|management change": {
-  "status": "updated",
+  "status": "no change",
   "note": "New CFO from Jan 4; current CFO retiring Mar 31 as planned: noted",
   "asof": "2026-12-20"
  },
@@ -205,7 +207,7 @@
   "asof": "2026-12-20"
  },
  "SLS|2026-12-15|price shock": {
-  "status": "updated",
+  "status": "no change",
   "note": "−31% on a side drug's ASH data (75% vs 63% response); marked done, not valued; lead unchanged",
   "asof": "2026-12-20"
  }
