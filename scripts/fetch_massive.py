@@ -11,11 +11,15 @@ per ticker. Appends to the committed store data/px (see fetch_prices.py), which 
 - Missed sessions are filled, up to 10 per run; free plan: <= 5 requests a minute, so requests are 13 s apart.
 - adjclose = close for Massive bars (split-adjusted, not dividend-adjusted; matters only for XBI/IBB, a few bp a year).
 - The key comes from the MASSIVE_API_KEY environment variable (a GitHub Actions secret). It is never printed.
-Seeding (manual, one-off): `--seed N` reads the last N sessions (free plan: up to ~500, 2 years; ~13 s each, so 500 takes
-~110 min) and gives every ticker with NO stored history its bars from those sessions. Use only if Yahoo cannot seed them:
-2 years of history leaves 3-year returns blank for those names.
-Writes data/massive-status.json. Run: MASSIVE_API_KEY=... python3 scripts/fetch_massive.py [YYYY-MM-DD ...] [--seed N]"""
+Backfill (automatic, `--seed-missing`, run by the workflow after the Yahoo seed step): every ticker that still has NO
+stored history gets 2 years of daily bars (the free plan's limit) from the per-ticker bars endpoint: 1 request per ticker,
+13 s apart, at most 350 a run. The first night after Dec 19 2026 that is ~370 tickers (~80 min, over two nights); after
+that only newly added tickers. 2 years of history leaves 3-year returns blank for those names. Tickers Massive has no
+data for are retried after 30 days.
+Writes data/massive-status.json. Run: MASSIVE_API_KEY=... python3 scripts/fetch_massive.py [YYYY-MM-DD ...] [--seed-missing]"""
 import json, os, sys, time, pathlib, datetime as dt, urllib.request, urllib.parse, urllib.error
+from zoneinfo import ZoneInfo
+ET = ZoneInfo("America/New_York")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import fetch_prices as fp
 root = pathlib.Path(__file__).resolve().parents[1]
@@ -66,23 +70,27 @@ def main():
             d += dt.timedelta(days=1)
         dates = dates[-10:]
     touched = set()
-    if "--seed" in sys.argv:
-        n = int(sys.argv[sys.argv.index("--seed") + 1]); seed, d = [], now.date()
-        while len(seed) < n and d > now.date() - dt.timedelta(days=740):
-            if d.weekday() < 5 and ready(d, now): seed.append(d)
-            d -= dt.timedelta(days=1)
-        missing = {t for t in ALL if not fp.load(t)}; acc = {}
-        try:
-            for d in sorted(seed):
-                for r in call(f"/v2/aggs/grouped/locale/us/market/stocks/{d.isoformat()}", adjusted="true").get("results") or []:
-                    t = sym.get(r.get("T"))
-                    if t in missing and r.get("c"):
-                        c = float(fp.fmt(r["c"])); acc.setdefault(t, {})[d.isoformat()] = (c, c, int(r["v"]) if r.get("v") else None)
-        except Fail as e:
-            st["error"] = str(e)
-        for t, bars in acc.items():   # adjusted=true: earlier bars already reflect later splits
-            fp.save(t, bars); META[t] = {"at": nowi, "src": "massive-seed"}; touched.add(t)
-        st["seeded"] = len(acc); st["seed_sessions"] = len(seed)
+    if "--seed-missing" in sys.argv:
+        frm = (now.date() - dt.timedelta(days=729)).isoformat(); to = now.date().isoformat()
+        def none_recent(t):
+            try: return (now - dt.datetime.fromisoformat((META.get(t) or {})["massive_none"])).days < 30
+            except Exception: return False
+        missing = [t for t in ALL if not fp.load(t) and not none_recent(t)]
+        st.update(seed_missing=len(missing), seeded=0, seed_none=[])
+        for t in missing[:350]:
+            try:
+                res = call(f"/v2/aggs/ticker/{urllib.parse.quote(fp.ALIAS.get(t, t))}/range/1/day/{frm}/{to}", adjusted="true", sort="asc", limit=50000).get("results") or []
+            except Fail as e:
+                if any(c in str(e) for c in ("401", "403")): st["error"] = str(e); break   # key or plan problem: stop
+                res = []
+            bars = {}
+            for r in res:   # t = start of the day in ET (ms); adjusted=true: earlier bars already reflect later splits
+                if r.get("c") and r.get("t"):
+                    c = float(fp.fmt(r["c"])); bars[dt.datetime.fromtimestamp(r["t"] / 1000, ET).date().isoformat()] = (c, c, int(r["v"]) if r.get("v") else None)
+            if bars:
+                fp.save(t, bars); META[t] = {"at": nowi, "src": "massive-seed"}; touched.add(t); st["seeded"] += 1
+            else:
+                META[t] = dict(META.get(t) or {}, massive_none=nowi); st["seed_none"].append(t)
         dates = []
     try:
         for d in dates:
@@ -113,6 +121,13 @@ def main():
     st["updated"] = len(touched)
     json.dump(SPL, open(fp.SPLITS_F, "w"), separators=(",", ":"), sort_keys=True)
     json.dump(META, open(fp.META_F, "w"), separators=(",", ":"), sort_keys=True)
+    if "--seed-missing" in sys.argv:   # keep the nightly-closes status from the earlier step; add the backfill under "seed"
+        prev = fp.J(STATUS, {}) or {}
+        prev["seed"] = {k: st.get(k) for k in ("run_at", "seed_missing", "seeded", "error")} | {"none": len(st.get("seed_none") or [])}
+        json.dump(prev, open(STATUS, "w"), indent=1)
+        print(f"massive backfill: {st.get('seeded')} of {st.get('seed_missing')} tickers without history seeded (2 years); "
+              f"{len(st.get('seed_none') or [])} with no data; error: {st['error']}")
+        return 1 if st["error"] else 0
     json.dump(st, open(STATUS, "w"), indent=1)
     print(f"massive: dates {st['dates']} holidays {st['holidays']}; {st['updated']} tickers updated; splits {st['splits']}; "
           f"{st['skipped_no_history']} symbols without stored history; error: {st['error']}")
