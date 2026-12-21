@@ -2,6 +2,5 @@
  "code": 429,
  "by": "fetch_prices.py",
  "url": "https://query1.finance.yahoo.com/v8/finance/chart/ACET",
- "cleared_at": "2026-12-19T15:00:42+00:00",
- "blocked_at": "2026-12-19T15:00:52+00:00"
+ "cleared_at": "2026-12-21T12:28:10+00:00"
 }
