@@ -14,13 +14,13 @@
 #ph .ph-s i{font-style:normal;color:var(--dim,#6b7682);font-size:11px;letter-spacing:.06em;text-transform:uppercase;flex:0 0 64px}
 #ph .ph-s span{overflow:hidden;text-overflow:ellipsis}
 #ph .ph-q{margin-top:8px;width:100%;font-size:16px;padding:9px 12px;border:1px solid var(--line,#dde3e8);border-radius:10px;background:var(--raised,#f1f4f6);color:inherit;min-height:42px}
-#ph .ph-ch{display:flex;gap:6px;margin-top:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-#ph .ph-ch::-webkit-scrollbar{display:none}
+#ph .ph-fl{display:flex;gap:6px;margin-top:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#ph .ph-fl::-webkit-scrollbar{display:none}
+#ph .ph-so{display:flex;gap:5px;margin-top:7px;align-items:center}
+#ph .ph-so i{font-style:normal;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim,#6b7682);margin-right:2px}
+#ph .ph-so .ph-c{flex:1 1 auto;padding:0 6px}
 #ph .ph-c{flex:0 0 auto;font-size:13px;padding:0 12px;min-height:34px;border-radius:17px;border:1px solid var(--line,#dde3e8);background:var(--panel,#fff);color:inherit}
 #ph .ph-c.on{background:var(--text,#1c2530);color:var(--panel,#fff);border-color:var(--text,#1c2530)}
-#ph .ph-c.so{border-style:dashed}
-#ph .ph-c.so.on{border-style:solid}
-#ph .ph-sep{flex:0 0 1px;background:var(--line,#dde3e8);margin:4px 2px}
 #ph .ph-list{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 #ph .ph-g{display:flex;align-items:center;gap:8px;width:100%;padding:0 14px;min-height:44px;background:var(--raised,#eef2f5);border:0;border-bottom:1px solid var(--line,#dde3e8);font-size:14px;color:inherit;text-align:left;position:sticky;top:0;z-index:1}
 #ph .ph-g b{flex:1 1 auto}
@@ -229,7 +229,7 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
 </style>
 <script>
 (function(){
-  var KEY='bs_phone',ST={f:'all',s:'r3',q:'',open:{}};
+  var KEY='bs_phone',ST={f:'all',s:'r3',p:'r3',q:'',open:{}};
   function narrow(){return Math.min(window.innerWidth||9999,(screen&&screen.width)||9999)<=600||/iPhone|iPod/.test(navigator.userAgent||'');}
   function pref(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
   function setPref(v){try{localStorage.setItem(KEY,v);}catch(e){}}
@@ -245,21 +245,23 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
   function days(d){return d?Math.round((Date.parse(d+'T00:00:00Z')-today())/864e5):null;}
   function side(c){c=String(c||'').toUpperCase();return /SHORT/.test(c)?'s':/LONG|BUY/.test(c)?'l':'';}
   var ORD=['Oncology','Immunology & inflammation','Cardiometabolic & renal','Neuroscience & neuromuscular','Eye, skin, blood & GI','Infectious disease','Respiratory','Rare & genetic'];
+  // Dec 21 2026: return period 1M / 3M / 12M; picking one sorts by it and switches the return column and the area medians
+  var PER={r1:'1M',r3:'3M',r12:'12M'};
   var ROWS=null,HELD={},STALE={};
   function rows(){if(ROWS)return ROWS;var b=window.BRF;HELD={};((J('book-data')||{}).positions||[]).forEach(function(p){HELD[p.t]=p.side||(p.w<0?'s':'l');});STALE=(J('stale-data')||{}).flags||{};
     ROWS=(b.DA||[]).filter(function(r){return r&&r.ticker&&r.ta&&!/Acquired/.test(r.ta);}).map(function(r){var er=null;try{var u=window.callUpPct?callUpPct(r):null;er=u==null||!isFinite(u)?null:u/100;}catch(e){}
       var o=null;try{o=window.tocOf?tocOf(r.ticker):null;}catch(e){}if(!(o&&(o.d||o.lab))&&r.next_cat)o={d:r.next_cat.d&&/^\d{4}-\d\d-\d\d$/.test(r.next_cat.d)&&r.next_cat.lab&&/^[A-Z][a-z]{2} \d/.test(r.next_cat.lab)?r.next_cat.d:null,lab:r.next_cat.lab||r.cat_lab,e:r.next_cat.e};var area=window.cluOf?cluOf(r.ta):r.ta;
-      return {r:r,t:r.ticker,nm:r.nick||r.name||'',area:area,r3:typeof r.r3m==='number'?r.r3m:null,er:er,mc:r.mc||0,ev:o&&(o.d||o.lab)?o:null,dd:o&&o.d?days(o.d):null,sd:side(r.call),held:!!HELD[r.ticker],key:(r.ticker+' '+(r.nick||'')+' '+(r.name||'')+' '+(r.drug||'')).toLowerCase()};});
+      return {r:r,t:r.ticker,nm:r.nick||r.name||'',area:area,r1:typeof r.r1m==='number'?r.r1m:null,r3:typeof r.r3m==='number'?r.r3m:null,r12:typeof r.r12m==='number'?r.r12m:null,er:er,mc:r.mc||0,ev:o&&(o.d||o.lab)?o:null,dd:o&&o.d?days(o.d):null,sd:side(r.call),held:!!HELD[r.ticker],key:(r.ticker+' '+(r.nick||'')+' '+(r.name||'')+' '+(r.drug||'')).toLowerCase()};});
     return ROWS;}
   function med(a){a=a.filter(function(x){return x!=null;}).sort(function(x,y){return x-y;});return a.length?a[Math.floor(a.length/2)]:null;}
   // Dec 17 2026 (IC flow): "Top ideas" = the Top-20 book ranking, in rank order
   var TOPI=null;function topIdx(){if(TOPI)return TOPI;TOPI={};try{var R=window.TOP20&&TOP20();((R&&R.P)||[]).forEach(function(p,i){TOPI[p.x.t]=i+1;});}catch(e){}return TOPI;}
   function pass(x){var f=ST.f;if(f==='top'&&!topIdx()[x.t])return false;if(f==='l'&&x.sd!=='l')return false;if(f==='s'&&x.sd!=='s')return false;if(f==='h'&&!x.held)return false;if(f==='c'&&!(x.dd!=null&&x.dd>=0&&x.dd<=30))return false;
     if(ST.q){var q=ST.q.toLowerCase().trim();if(q&&x.key.indexOf(q)<0)return false;}return true;}
-  function sk(x){return ST.s==='r3'?x.r3:ST.s==='er'?x.er:ST.s==='rank'?-(topIdx()[x.t]||999):x.mc;}
+  function sk(x){return PER[ST.s]?x[ST.s]:ST.s==='er'?x.er:ST.s==='rank'?-(topIdx()[x.t]||999):x.mc;}
   function srt(a){return a.sort(function(p,q){var A=sk(p),Z=sk(q);if(A==null&&Z==null)return 0;if(A==null)return 1;if(Z==null)return -1;return Z-A;});}
   function row(x){var b=window.BRF,c=b&&b.cb?b.cb(x.r.call):esc(x.r.call||'');
-    return '<button class="ph-r" data-t="'+esc(x.t)+'"><span class="ph-t"><b>'+esc(x.t)+'</b>'+(x.held?' <span class="dim" style="font-size:11px">●</span>':'')+'<small>'+esc(x.nm)+'</small></span><span>'+c+'</span><span class="cap">'+mcap(x.mc)+'</span><span '+heat(x.r3)+'>'+pct(x.r3)+'</span><span '+heat(x.er,!x.sd)+'>'+pct(x.er)+'</span><span class="d">'+(x.ev?(x.dd!=null&&x.dd>=0&&x.dd<=30?'<b style="color:var(--text)">'+fd(x.ev.d)+'</b>':x.ev.d&&x.dd!=null&&x.dd>=0?fd(x.ev.d):esc(String(x.ev.lab||'').replace(/^([A-Z][a-z]{2}) '\d\d$/,'$1').replace(/^(early|mid|late)[- ](\d\d)$/i,'$1'))):'')+'</span></button>';}
+    return '<button class="ph-r" data-t="'+esc(x.t)+'"><span class="ph-t"><b>'+esc(x.t)+'</b>'+(x.held?' <span class="dim" style="font-size:11px">●</span>':'')+'<small>'+esc(x.nm)+'</small></span><span>'+c+'</span><span class="cap">'+mcap(x.mc)+'</span><span '+heat(x[ST.p])+'>'+pct(x[ST.p])+'</span><span '+heat(x.er,!x.sd)+'>'+pct(x.er)+'</span><span class="d">'+(x.ev?(x.dd!=null&&x.dd>=0&&x.dd<=30?'<b style="color:var(--text)">'+fd(x.ev.d)+'</b>':x.ev.d&&x.dd!=null&&x.dd>=0?fd(x.ev.d):esc(String(x.ev.lab||'').replace(/^([A-Z][a-z]{2}) '\d\d$/,'$1').replace(/^(early|mid|late)[- ](\d\d)$/i,'$1'))):'')+'</span></button>';}
   function strip(){var MK=J('bookmarks-data')||{},L=(MK.marks||[]).slice(-1)[0],out=[];
     var hh=null;try{hh=window.HEALTH?window.HEALTH():null;}catch(e){}
     out.push('<button class="ph-s" data-snapopen="1"><i>Snapshot</i><span>'+(hh?'health <b>'+hh.score.toFixed(1)+'/10</b> · ':'')+'longs, shorts, caps and names at a glance</span></button>');
@@ -282,17 +284,17 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
   function seq(){var R=rows().filter(pass);if(ST.f==='top'){return srt(R);} // Dec 20 2026: Top ideas follow the sort chips (Rank = book order)
     var G={};R.forEach(function(x){(G[x.area]=G[x.area]||[]).push(x);});return Object.keys(G).sort(function(a,z){var i=ORD.indexOf(a),j=ORD.indexOf(z);return (i<0?99:i)-(j<0?99:j);}).reduce(function(o,k){return o.concat(srt(G[k]));},[]);}
   function list(){var R=rows().filter(pass),open=ST.q||ST.f!=='all';if(!R.length)return '<div class="ph-empty">No names match.</div>';
-    if(ST.f==='top'){var Q=seq();return '<div class="ph-cols"><span>Top ideas · '+Q.length+'</span><span>Call</span><span style="text-align:right">Cap</span><span style="text-align:right">3M</span><span style="text-align:right">Ours</span><span style="text-align:right">Next</span></div>'+Q.map(row).join('')+myLongs();}
+    if(ST.f==='top'){var Q=seq();return '<div class="ph-cols"><span>Top ideas · '+Q.length+'</span><span>Call</span><span style="text-align:right">Cap</span><span style="text-align:right">'+PER[ST.p]+'</span><span style="text-align:right">Ours</span><span style="text-align:right">Next</span></div>'+Q.map(row).join('')+myLongs();}
     var G={};R.forEach(function(x){(G[x.area]=G[x.area]||[]).push(x);});var keys=Object.keys(G).sort(function(a,z){var i=ORD.indexOf(a),j=ORD.indexOf(z);return (i<0?99:i)-(j<0?99:j);});
-    var lab={r3:'3M',er:'Ours',mc:'Cap'};
-    var h='<div class="ph-cols"><span>Name · '+R.length+'</span><span>Call</span><span style="text-align:right">Cap</span><span style="text-align:right">3M</span><span style="text-align:right">Ours</span><span style="text-align:right">Next</span></div>';
-    keys.forEach(function(k){var A=srt(G[k]),op=open||ST.open[k];var nL=A.filter(function(x){return x.sd==='l';}).length,nS=A.filter(function(x){return x.sd==='s';}).length,m=med(A.map(function(x){return x.r3;}));
-      h+='<button class="ph-g'+(op?' op':'')+'" data-g="'+esc(k)+'"><span class="ar">▸</span><b>'+esc(k)+'</b><span>'+A.length+' · '+nL+'L '+nS+'S · 3M <span class="'+cls(m)+'">'+pct(m)+'</span></span></button>';
+    var h='<div class="ph-cols"><span>Name · '+R.length+'</span><span>Call</span><span style="text-align:right">Cap</span><span style="text-align:right">'+PER[ST.p]+'</span><span style="text-align:right">Ours</span><span style="text-align:right">Next</span></div>';
+    keys.forEach(function(k){var A=srt(G[k]),op=open||ST.open[k];var nL=A.filter(function(x){return x.sd==='l';}).length,nS=A.filter(function(x){return x.sd==='s';}).length,m=med(A.map(function(x){return x[ST.p];}));
+      h+='<button class="ph-g'+(op?' op':'')+'" data-g="'+esc(k)+'"><span class="ar">▸</span><b>'+esc(k)+'</b><span>'+A.length+' · '+nL+'L '+nS+'S · '+PER[ST.p]+' <span class="'+cls(m)+'">'+pct(m)+'</span></span></button>';
       if(op)h+=A.map(row).join('');});
     return h;}
-  function chips(){var F=[['top','Top ideas'],['all','All'],['l','Longs'],['s','Shorts'],['h','Held'],['c','Catalyst ≤30d']],S=(ST.f==='top'?[['rank','Rank']]:[]).concat([['r3','3M return'],['er','Our upside'],['mc','Cap']]);
-    return F.map(function(f){return '<button class="ph-c'+(ST.f===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'<span class="ph-sep"></span>'+S.map(function(s){return '<button class="ph-c so'+(ST.s===s[0]?' on':'')+'" data-s="'+s[0]+'">↓ '+s[1]+'</button>';}).join('');}
-  function draw(){var el=document.getElementById('ph');if(!el)return;el.querySelector('.ph-ch').innerHTML=chips();el.querySelector('.ph-list').innerHTML=list();}
+  function chips(){var F=[['top','Top ideas'],['all','All'],['l','Longs'],['s','Shorts'],['h','Held'],['c','Catalyst ≤30d']],S=(ST.f==='top'?[['rank','Rank']]:[]).concat([['r1','1M'],['r3','3M'],['r12','12M'],['er','Upside'],['mc','Cap']]);
+    var btn=function(z,on,a,x){return '<button class="ph-c'+x+(on?' on':'')+'" data-'+a+'="'+z[0]+'">'+z[1]+'</button>';};
+    return '<div class="ph-fl">'+F.map(function(f){return btn(f,ST.f===f[0],'f','');}).join('')+'</div><div class="ph-so"><i>Sort</i>'+S.map(function(z){return btn(z,ST.s===z[0],'s',' so');}).join('')+'</div>';}
+  function draw(){var el=document.getElementById('ph');if(!el)return;var c=el.querySelector('.ph-ch'),f=c.querySelector('.ph-fl'),sl=f?f.scrollLeft:0;c.innerHTML=chips();c.querySelector('.ph-fl').scrollLeft=sl;el.querySelector('.ph-list').innerHTML=list();}
   // no ellipsis survives into the phone card: a "…" left in the source data (a truncated note) is dropped, never shown
   function noEll(root){if(!root)return;var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,L=[];while((n=tw.nextNode()))if(/…|\.\.\./.test(n.nodeValue))L.push(n);L.forEach(function(n){n.nodeValue=n.nodeValue.replace(/\s*(…|\.\.\.)\s*(?=[)\]])/g,'').replace(/\s*(…|\.\.\.)\s*$/,'').replace(/^\s*(…|\.\.\.)\s*/,'').replace(/\s*(…|\.\.\.)\s*/g,' ');});}
   // Dec 17 2026 (PM review): the whole story on one screen with no taps; the seven-section detail sits behind "Full card"
@@ -359,9 +361,9 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
     var q=el.querySelector('.ph-q'),tm;q.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){ST.q=q.value;el.querySelector('.ph-list').innerHTML=list();},120);};
     el.addEventListener('click',function(e){var x=e.target.closest('[data-f],[data-s],[data-g],[data-t],[data-go],[data-my]');if(!x)return;
       if(x.dataset.t&&!x.classList.contains('ph-s')){sheet(x.dataset.t);return;}
-      if(x.dataset.f){ST.f=x.dataset.f;if(ST.f==='top')ST.s='rank';else if(ST.s==='rank')ST.s='r3';draw();return;}
+      if(x.dataset.f){ST.f=x.dataset.f;if(ST.f==='top')ST.s='rank';else if(ST.s==='rank')ST.s=ST.p;draw();return;}
       if(x.dataset.my!=null){ST.my=!ST.my;el.querySelector('.ph-list').innerHTML=list();return;}
-      if(x.dataset.s){ST.s=x.dataset.s;draw();return;}
+      if(x.dataset.s){ST.s=x.dataset.s;if(PER[ST.s])ST.p=ST.s;draw();return;}
       if(x.dataset.g){ST.open[x.dataset.g]=!ST.open[x.dataset.g];el.querySelector('.ph-list').innerHTML=list();return;}
       if(x.dataset.go){var bt=e.target.closest('[data-t]');if(bt){sheet(bt.dataset.t);return;}
         if(x.dataset.go==='h'){ST.f='h';draw();}else if(x.dataset.go==='c'){ST.f='c';draw();}else if(x.dataset.go==='tri'){ST.tri=!ST.tri;el.querySelector('.ph-strip').innerHTML=strip();}else if(x.dataset.go==='st'){var n=Object.keys(STALE);ST.q='';ST.f='all';draw();if(n.length)sheet(n[0]);}}});}
