@@ -2,6 +2,10 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Biotech"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b1d2e"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>/* Dec 20 2026: on a phone, hide the desktop page until the phone view has drawn (pipeline/phone.html removes ph-boot) */
+(function(){try{var n=Math.min(window.innerWidth||9999,(screen&&screen.width)||9999)<=600||/iPhone|iPod/.test(navigator.userAgent||''),p=null;try{p=localStorage.getItem('bs_phone');}catch(e){}
+if(n&&p!=='0'){document.documentElement.classList.add('ph-boot');setTimeout(function(){document.documentElement.classList.remove('ph-boot');},20000);}}catch(e){}})();</script>
+<style>html.ph-boot body>*:not(#ph):not(#phS){visibility:hidden!important}html.ph-boot body{overflow:hidden;background:#f4f6f8}html.ph-boot body::before{content:'Loading…';position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:600 15px -apple-system,system-ui,sans-serif;color:#6b7280;z-index:200;background:#f4f6f8}</style>
 <title>Biotech Landscape — 07.23.26</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">

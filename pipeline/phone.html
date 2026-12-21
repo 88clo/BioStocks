@@ -354,7 +354,7 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
   function build(){if(document.getElementById('ph'))return;var el=document.createElement('div');el.id='ph';
     el.innerHTML='<div class="ph-top"><div class="ph-h"><b>BIOTECH</b><button class="ph-full">Full dashboard</button></div><div class="ph-strip">'+strip()+'</div><input class="ph-q" type="search" placeholder="Search ticker, company or drug" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="ph-ch"></div></div><div class="ph-list"></div>';
     document.body.appendChild(el);var S=document.createElement('div');S.id='phS';S.innerHTML='<div class="bg"></div><div class="sh"></div>';document.body.appendChild(S);
-    document.body.classList.add('ph-on');draw();
+    document.body.classList.add('ph-on');draw();document.documentElement.classList.remove('ph-boot');
     el.querySelector('.ph-full').onclick=function(){setPref('0');off();};
     var q=el.querySelector('.ph-q'),tm;q.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){ST.q=q.value;el.querySelector('.ph-list').innerHTML=list();},120);};
     el.addEventListener('click',function(e){var x=e.target.closest('[data-f],[data-s],[data-g],[data-t],[data-go],[data-my]');if(!x)return;
@@ -365,14 +365,15 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
       if(x.dataset.g){ST.open[x.dataset.g]=!ST.open[x.dataset.g];el.querySelector('.ph-list').innerHTML=list();return;}
       if(x.dataset.go){var bt=e.target.closest('[data-t]');if(bt){sheet(bt.dataset.t);return;}
         if(x.dataset.go==='h'){ST.f='h';draw();}else if(x.dataset.go==='c'){ST.f='c';draw();}else if(x.dataset.go==='tri'){ST.tri=!ST.tri;el.querySelector('.ph-strip').innerHTML=strip();}else if(x.dataset.go==='st'){var n=Object.keys(STALE);ST.q='';ST.f='all';draw();if(n.length)sheet(n[0]);}}});}
-  function off(){var el=document.getElementById('ph'),S=document.getElementById('phS');if(el)el.remove();if(S)S.remove();document.body.classList.remove('ph-on');addSwitch();}
+  function off(){document.documentElement.classList.remove('ph-boot');var el=document.getElementById('ph'),S=document.getElementById('phS');if(el)el.remove();if(S)S.remove();document.body.classList.remove('ph-on');addSwitch();}
   function addSwitch(){if(!narrow()||document.getElementById('phSw'))return;var a=document.createElement('button');a.id='phSw';a.textContent='Phone view';
     a.style.cssText='position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:119;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line,#dde3e8);background:var(--panel,#fff);font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12)';
     a.onclick=function(){setPref('1');a.remove();build();};document.body.appendChild(a);}
   function ready(){return window.BRF&&window.BRF.DA&&window.BRF.DA.length&&typeof window.scen==='function'&&window.cluOf;}
-  function start(){if(!narrow())return;if(pref()==='0'){addSwitch();return;}var n=0;(function wait(){if(ready()){try{build();}catch(e){console.log('phone view',e);}return;}if(++n<100)setTimeout(wait,150);})();}
+  function start(){if(window._phStarted)return;window._phStarted=1;var R=document.documentElement;if(!narrow()){R.classList.remove('ph-boot');return;}if(pref()==='0'){R.classList.remove('ph-boot');addSwitch();return;}var n=0;(function wait(){if(ready()){try{build();}catch(e){console.log('phone view',e);}R.classList.remove('ph-boot');return;}if(++n<130)setTimeout(wait,150);else R.classList.remove('ph-boot');})();}
   window.phoneView={on:function(){setPref('1');start();},off:function(){setPref('0');off();},open:function(t){sheet(t);}};
-  if(document.readyState==='complete')start();else window.addEventListener('load',start);
+  // Dec 20 2026: start as soon as the data is parsed (not on load, which waits for every image and font)
+  if(document.readyState!=='loading')start();else document.addEventListener('DOMContentLoaded',start);
 })();
 </script>
 <script type="application/json" id="owner-longs">{{DATA:owner-longs}}</script>
