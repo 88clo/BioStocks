@@ -1,18 +1,18 @@
 {
-"built": "2026-12-20",
+"built": "2026-12-21",
 "summary": {
-"issues": 90,
-"waived": 43,
+"issues": 124,
+"waived": 62,
 "high": 0,
-"names": 74,
+"names": 97,
 "by_check": {
 "alias_dup": 1,
-"balance": 12,
-"odds": 8,
-"peak_math": 22,
+"balance": 57,
+"odds": 6,
+"peak_math": 20,
 "tag_modality": 2,
 "text_cash": 29,
-"text_peak": 14,
+"text_peak": 7,
 "wholeco": 2
 }
 },
@@ -24,15 +24,6 @@
 "detail": "ol_sum says '$11M of cash'; live cash $104M",
 "fields": [
 "ol_sum"
-]
-},
-{
-"t": "CTMX",
-"check": "text_peak",
-"severity": "med",
-"detail": "val_note says 'peak $3B'; live peak $2,200M",
-"fields": [
-"val_note"
 ]
 },
 {
@@ -72,15 +63,6 @@
 ]
 },
 {
-"t": "BBOT",
-"check": "text_peak",
-"severity": "med",
-"detail": "val_note says 'Peak $1.0B'; live peak $660M",
-"fields": [
-"val_note"
-]
-},
-{
 "t": "CBIO",
 "check": "text_cash",
 "severity": "low",
@@ -96,15 +78,6 @@
 "detail": "pitch says '$40M cash'; live cash $79M",
 "fields": [
 "pitch"
-]
-},
-{
-"t": "DMAC",
-"check": "text_peak",
-"severity": "med",
-"detail": "val_note says 'Peak $900M'; live peak $621M",
-"fields": [
-"val_note"
 ]
 },
 {
@@ -130,33 +103,6 @@
 "check": "text_cash",
 "severity": "low",
 "detail": "ol_sum says '$2M of cash'; live cash $8M",
-"fields": [
-"ol_sum"
-]
-},
-{
-"t": "ABEO",
-"check": "text_peak",
-"severity": "med",
-"detail": "val_note says 'Peak $250M'; live peak $185M",
-"fields": [
-"val_note"
-]
-},
-{
-"t": "DERM",
-"check": "text_peak",
-"severity": "med",
-"detail": "pitch says '$300M peak'; live peak $200M",
-"fields": [
-"pitch"
-]
-},
-{
-"t": "DERM",
-"check": "text_peak",
-"severity": "med",
-"detail": "ol_sum says '$300M peak'; live peak $200M",
 "fields": [
 "ol_sum"
 ]
@@ -219,7 +165,7 @@
 "t": "SRZN",
 "check": "text_cash",
 "severity": "low",
-"detail": "pitch says '$100M cash'; live cash $220M",
+"detail": "pitch says '$100M cash'; live cash $276M",
 "fields": [
 "pitch"
 ]
@@ -252,15 +198,6 @@
 ]
 },
 {
-"t": "ODTX",
-"check": "text_peak",
-"severity": "med",
-"detail": "val_note says 'Peak $3B'; live peak $1,400M",
-"fields": [
-"val_note"
-]
-},
-{
 "t": "SABS",
 "check": "text_cash",
 "severity": "low",
@@ -276,6 +213,15 @@
 "detail": "ol_sum says '$61M of cash'; live cash $196M",
 "fields": [
 "ol_sum"
+]
+},
+{
+"t": "ELDN",
+"check": "text_cash",
+"severity": "low",
+"detail": "val_note says '$275M of cash'; live cash $174M",
+"fields": [
+"val_note"
 ]
 },
 {
@@ -390,16 +336,7 @@
 "t": "VRXA",
 "check": "text_cash",
 "severity": "low",
-"detail": "pitch says '$2M of cash'; live cash $20M",
-"fields": [
-"pitch"
-]
-},
-{
-"t": "VRXA",
-"check": "text_cash",
-"severity": "low",
-"detail": "ol_sum says '$2M of cash'; live cash $20M",
+"detail": "ol_sum says '$2M of cash'; live cash $55M",
 "fields": [
 "ol_sum"
 ]
@@ -432,12 +369,156 @@
 ]
 },
 {
+"t": "AGIO",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $907M vs SEC $1184M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "ADCT",
+"check": "balance",
+"severity": "low",
+"detail": "shares: our fully-diluted count 216.4M is 1.7x the SEC basic count 127.7M (2026-08-03); possible unapplied split or stale count",
+"fields": [
+"inputs"
+]
+},
+{
+"t": "LYEL",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $289M vs SEC $194M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "CTOR",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $23M vs SEC $17M at 2026-06-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "SLS",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $276M vs SEC $135M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "ANTX",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $117M vs SEC $80M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "CCCC",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $275M vs SEC $344M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "XLO",
+"check": "balance",
+"severity": "low",
+"detail": "shares: our fully-diluted count 19.7M is 2.8x the SEC basic count 7.1M (2026-11-06); possible unapplied split or stale count",
+"fields": [
+"inputs"
+]
+},
+{
+"t": "ZYME",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $350M vs SEC $100M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
 "t": "ENGN",
 "check": "balance",
 "severity": "low",
 "detail": "debt: our debt $33M vs SEC-tagged $25M at 2026-07-31; check the 10-Q",
 "fields": [
 "debt"
+]
+},
+{
+"t": "RCUS",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $694M vs SEC $694M at 2026-09-30 + $234M from offerings after it; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "XNCR",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $608M vs SEC $60M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "RLAY",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $849M vs SEC $124M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "GNLX",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $16M vs SEC $10M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "PDSB",
+"check": "balance",
+"severity": "low",
+"detail": "shares: our fully-diluted count 198.7M is 1.9x the SEC basic count 105.0M (2026-11-05); possible unapplied split or stale count",
+"fields": [
+"inputs"
+]
+},
+{
+"t": "PDSB",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $30M vs SEC $15M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "SMMT",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $2630M vs SEC $630M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
 ]
 },
 {
@@ -450,12 +531,264 @@
 ]
 },
 {
+"t": "BBOT",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $315M vs SEC $437M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "CBIO",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $524M vs SEC $289M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "FHTX",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $156M vs SEC $80M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "MAIA",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $21M vs SEC $0M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "ZLAB",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $901M vs SEC $560M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "AURA",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $297M vs SEC $42M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "ERAS",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $1277M vs SEC $1252M at 2026-09-30 + $375M from offerings after it; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "ABSI",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $174M vs SEC $218M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "CNXU",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $8M vs SEC $2M at 2026-07-31; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "FBIO",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $114M vs SEC $152M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "CLDX",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $886M vs SEC $650M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "EQ",
+"check": "balance",
+"severity": "low",
+"detail": "shares: our fully-diluted count 147.0M is 1.8x the SEC basic count 82.3M (2026-11-10); possible unapplied split or stale count",
+"fields": [
+"inputs"
+]
+},
+{
+"t": "EQ",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $72M vs SEC $53M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "SABS",
+"check": "balance",
+"severity": "low",
+"detail": "shares: our fully-diluted count 290.8M is 3.2x the SEC basic count 90.1M (2026-11-02); possible unapplied split or stale count",
+"fields": [
+"inputs"
+]
+},
+{
+"t": "SABS",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $472M vs SEC $205M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "AUPH",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $487M vs SEC $46M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "ELOX",
+"check": "balance",
+"severity": "low",
+"detail": "shares: our fully-diluted count 11.5M is 2.8x the SEC basic count 4.1M (2026-11-09); possible unapplied split or stale count",
+"fields": [
+"inputs"
+]
+},
+{
+"t": "DNTH",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $1622M vs SEC $460M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "IMUX",
+"check": "balance",
+"severity": "low",
+"detail": "shares: our fully-diluted count 43.6M is 2.7x the SEC basic count 15.9M (2026-11-06); possible unapplied split or stale count",
+"fields": [
+"inputs"
+]
+},
+{
+"t": "ACRS",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $251M vs SEC $295M at 2026-09-30 + $25M from offerings after it; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "AVIR",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $256M vs SEC $191M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "DTIL",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $225M vs SEC $82M at 2026-09-30 + $74M from offerings after it; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
 "t": "AKBA",
 "check": "balance",
 "severity": "low",
 "detail": "debt: our debt $57M vs SEC-tagged $50M at 2026-09-30; check the 10-Q",
 "fields": [
 "debt"
+]
+},
+{
+"t": "IONS",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $1884M vs SEC $2445M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "RARE",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $751M vs SEC $401M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "RANI",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $78M vs SEC $4M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "EWTX",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $1744M vs SEC $69M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "BHVN",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $560M vs SEC $161M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "PRAX",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $1286M vs SEC $2224M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
 ]
 },
 {
@@ -468,6 +801,33 @@
 ]
 },
 {
+"t": "QURE",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $768M vs SEC $98M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "NMRA",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $57M vs SEC $86M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "BRVE",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $504M vs SEC $658M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
 "t": "APMD",
 "check": "balance",
 "severity": "low",
@@ -477,28 +837,19 @@
 ]
 },
 {
+"t": "OBX",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $324M vs SEC $434M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
 "t": "XLO",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $158M vs price x SEC shares $57M",
-"fields": [
-"mc"
-]
-},
-{
-"t": "GOSS",
-"check": "balance",
-"severity": "med",
-"detail": "market cap $179M vs price x SEC shares $53M",
-"fields": [
-"mc"
-]
-},
-{
-"t": "DBVT",
-"check": "balance",
-"severity": "low",
-"detail": "market cap $799M vs price x SEC shares $2,748M",
+"detail": "market cap $164M vs price x SEC shares $59M",
 "fields": [
 "mc"
 ]
@@ -507,7 +858,7 @@
 "t": "SABS",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $948M vs price x SEC shares $294M",
+"detail": "market cap $977M vs price x SEC shares $303M",
 "fields": [
 "mc"
 ]
@@ -516,7 +867,7 @@
 "t": "ELOX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $161M vs price x SEC shares $57M",
+"detail": "market cap $156M vs price x SEC shares $56M",
 "fields": [
 "mc"
 ]
@@ -525,16 +876,7 @@
 "t": "IMUX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $38M vs price x SEC shares $14M",
-"fields": [
-"mc"
-]
-},
-{
-"t": "YARW",
-"check": "balance",
-"severity": "med",
-"detail": "market cap $503M vs price x SEC shares $218M",
+"detail": "market cap $39M vs price x SEC shares $14M",
 "fields": [
 "mc"
 ]
@@ -585,15 +927,6 @@
 ]
 },
 {
-"t": "PVLA",
-"check": "odds",
-"severity": "med",
-"detail": "no odds evidence recorded (framework base 88% vs our 90%)",
-"fields": [
-"odds_ev"
-]
-},
-{
 "t": "ARTV",
 "check": "odds",
 "severity": "low",
@@ -616,15 +949,6 @@
 "check": "odds",
 "severity": "low",
 "detail": "no odds evidence recorded (framework base 12% vs our 16%)",
-"fields": [
-"odds_ev"
-]
-},
-{
-"t": "YARW",
-"check": "odds",
-"severity": "med",
-"detail": "no odds evidence recorded (framework base 23% vs our 23%)",
 "fields": [
 "odds_ev"
 ]
@@ -747,15 +1071,6 @@
 ]
 },
 {
-"t": "VXRT",
-"check": "peak_math",
-"severity": "med",
-"detail": "peak arithmetic not sourced: 60.0M US adults aged 65+ × 3.5% share × $120/course net = $252M",
-"fields": [
-"peak_build"
-]
-},
-{
 "t": "GYRE",
 "check": "peak_math",
 "severity": "low",
@@ -778,15 +1093,6 @@
 "check": "peak_math",
 "severity": "low",
 "detail": "peak arithmetic not sourced: 245K diagnosed compensated MASH cirrhosis with portal… × 10% share × $35K/yr net = $858M",
-"fields": [
-"peak_build"
-]
-},
-{
-"t": "WVE",
-"check": "peak_math",
-"severity": "med",
-"detail": "peak arithmetic not sourced: 25K living DMD patients, US+EU5 × 8% exon-53 skip amenable × 40% share × $650K/yr net = $5",
 "fields": [
 "peak_build"
 ]

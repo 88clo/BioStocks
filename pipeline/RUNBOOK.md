@@ -373,3 +373,16 @@ efficacy or FDA event when the lead already has replicated efficacy (odds eviden
 same_molecule_ph3_elsewhere): the debate is then effect size, not whether the drug works. Valuation shorts on approved drugs
 with no binary event left are unaffected. On Dec 20 this changed no position in the book; it keeps KOD, PCVX, XENE, IRON,
 ANRO, RZLT and NBTX out of it.
+
+## Weekly run, Dec 21 2026: gaps found and fixed
+- **Prices.** Yahoo still refused this container and the nightly Massive job had not had its first scheduled run, so only 10 of 501 tickers
+  were current. The `Nightly prices` workflow was started by hand (Actions, workflow_dispatch) and filled 486 of 500. `fetch_massive.py`
+  now starts from where the store as a whole stops (5th percentile of last dates), not from XBI's last bar.
+- **weekly.py never ran triage.py**, which writes `data/tier1-log.json` for the stale scan: the Dec 21 MLYS approval was not flagged.
+  It now runs after the 8-K scan. Known gap: companies that only issue a press release (no 8-K, e.g. BCRX Dec 16) are still not caught.
+- **pool_map.py**: a pool entry with a blank alias (`gastric_cldn_1l_all`, for `pool_key_fixed` only) matched every text and was written to
+  ~200 programs, which removed their rare-disease odds uplift on the next odds run (it flipped SRRK's call). Blank aliases are skipped.
+- **data/expect/precat.json** was read as a weekly snapshot by alpha.py, ecm_ledger.py and backtest_model.py; they now take dated files only.
+- **Digest**: post-mortem rows without a label or price move no longer crash it; `--digest` compares calls with the last commit; raise sizes
+  come from the prospectus (deal-history), not the 8-K parse.
+- With an empty cache the run takes about 3 hours (NOLs, 13D/G, Form 4, overhang, deal drivers), not 25-40 minutes.

@@ -1,253 +1,29 @@
 {
-"built": "2026-12-18",
+"built": "2026-12-21",
 "changes": [
-{
-"t": "GERN",
-"field": "debt",
-"old": 122100000.0,
-"new": 294181000,
-"why": "SEC 2026-09-30: debt $165M (LongTermDebt) + royalty-financing liability $129M (AccruedRoyaltiesCurrentAndNoncurrent)",
-"src": "companyfacts CIK 886744"
-},
-{
-"t": "TARA",
-"field": "fd_shares_m",
-"old": 59.968,
-"new": 88.5728,
-"why": "SEC cover count 88.6M basic (2026-11-03) incl. 27.0M sold after it exceeds our fully-diluted count",
-"src": "https://www.sec.gov/Archives/edgar/data/1359931/000121390026130655/ea0315838-424b5_protara.htm"
-},
 {
 "t": "TARA",
 "field": "cash",
-"old": 143100000.0,
+"old": 213200000.0,
 "new": 194561214.7745,
 "why": "SEC 2026-09-30 $143M + $51M net from 1 offering(s) after it (our inputs of 2026-12-14 predate them)",
 "src": "https://www.sec.gov/Archives/edgar/data/1359931/000121390026130655/ea0315838-424b5_protara.htm"
 },
 {
-"t": "RCUS",
-"field": "debt",
-"old": 0,
-"new": 102000000,
-"why": "SEC 2026-09-30: debt $102M (LongTermDebt)",
-"src": "companyfacts CIK 1724521"
-},
-{
-"t": "PDSB",
+"t": "ELDN",
 "field": "fd_shares_m",
-"old": 72.47,
-"new": 105.0054,
-"why": "SEC cover count 105.0M basic (2026-11-05) exceeds our fully-diluted count",
-"src": "10-Q cover CIK 1472091"
+"old": 120.67,
+"new": 168.1367,
+"why": "SEC cover count 168.1M basic (2026-11-10) incl. 83.7M sold after it exceeds our fully-diluted count",
+"src": "https://www.sec.gov/Archives/edgar/data/1404281/000119312526503753/d132986d424b5.htm"
 },
 {
-"t": "ERAS",
+"t": "ELDN",
 "field": "cash",
-"old": 1323800000.0,
-"new": 1627324000.0,
-"why": "SEC 2026-09-30 $1252M + $375M net from 1 offering(s) after it (our inputs of 2026-11-17 predate them)",
-"src": "https://www.sec.gov/Archives/edgar/data/1761918/000119312526497454/d909460d424b5.htm"
-},
-{
-"t": "RCKT",
-"field": "debt",
-"old": 0,
-"new": 30428000,
-"why": "SEC 2026-09-30: debt $30M (LongTermDebt)",
-"src": "companyfacts CIK 1281895"
-},
-{
-"t": "RNA",
-"field": "fd_shares_m",
-"old": 16.4,
-"new": 21.5715,
-"why": "SEC cover count 21.6M basic (2026-11-02) exceeds our fully-diluted count",
-"src": "10-Q cover CIK 2093101"
-},
-{
-"t": "ABEO",
-"field": "debt",
-"old": 0,
-"new": 11845000,
-"why": "SEC 2026-09-30: debt $12M (LongTermDebt)",
-"src": "companyfacts CIK 318306"
-},
-{
-"t": "FDMT",
-"field": "debt",
-"old": 0,
-"new": 19679000,
-"why": "SEC 2026-09-30: debt $20M (LongTermDebt)",
-"src": "companyfacts CIK 1650648"
-},
-{
-"t": "KOD",
-"field": "fd_shares_m",
-"old": 62.96,
-"new": 71.8738,
-"why": "SEC cover count 71.9M basic (2026-11-09) incl. 6.5M sold after it exceeds our fully-diluted count",
-"src": "https://www.sec.gov/Archives/edgar/data/1468748/000119312526498119/d184221d424b5.htm"
-},
-{
-"t": "KOD",
-"field": "debt",
-"old": 0,
-"new": 100000000,
-"why": "SEC 2026-09-30: debt $0M (none tagged) + royalty-financing liability $100M (AccruedRoyaltiesCurrentAndNoncurrent)",
-"src": "companyfacts CIK 1468748"
-},
-{
-"t": "SRZN",
-"field": "fd_shares_m",
-"old": 19.06,
-"new": 20.9562,
-"why": "SEC cover count 21.0M basic (2026-11-05) incl. 1.9M sold after it exceeds our fully-diluted count",
-"src": "https://www.sec.gov/Archives/edgar/data/1824893/000119312526462212/srzn_424b5_20261116_base.htm"
-},
-{
-"t": "ATYR",
-"field": "fd_shares_m",
-"old": 100.4693,
-"new": 2.5117,
-"why": "1-for-40 reverse split (2026-10-29) not applied; SEC cover 2.5M shares (2026-11-02)",
-"src": "Yahoo split event 1:40; 10-Q cover CIK 1339970"
-},
-{
-"t": "TGTX",
-"field": "fd_shares_m",
-"old": 140.79,
-"new": 151.1478,
-"why": "SEC cover count 151.1M basic (2026-11-04) exceeds our fully-diluted count",
-"src": "10-Q cover CIK 1001316"
-},
-{
-"t": "CABA",
-"field": "fd_shares_m",
-"old": 169.55,
-"new": 215.7204,
-"why": "SEC cover count 215.7M basic (2026-10-30) exceeds our fully-diluted count",
-"src": "10-Q cover CIK 1759138"
-},
-{
-"t": "PRME",
-"field": "fd_shares_m",
-"old": 181.4,
-"new": 217.6357,
-"why": "SEC cover count 217.6M basic (2026-10-31) incl. 35.7M sold after it exceeds our fully-diluted count",
-"src": "https://www.sec.gov/Archives/edgar/data/1894562/000162828026073125/primemedicinefinal424b5nov.htm"
-},
-{
-"t": "KYMR",
-"field": "cash",
-"old": 1645900000.0,
-"new": 3320883000.0,
-"why": "SEC 2026-09-30 $1646M + $1675M net from 1 offering(s) after it (our inputs of 2026-11-05 predate them)",
-"src": "https://www.sec.gov/Archives/edgar/data/1815442/000119312526475984/d159724d424b5.htm"
-},
-{
-"t": "AVTX",
-"field": "fd_shares_m",
-"old": 53.923,
-"new": 57.8231,
-"why": "SEC cover count 57.8M basic (2026-11-02) exceeds our fully-diluted count",
-"src": "10-Q cover CIK 1534120"
-},
-{
-"t": "ORKA",
-"field": "cash",
-"old": 1206600000.0,
-"new": 1960587000.0,
-"why": "SEC 2026-09-30 $1207M + $754M net from 1 offering(s) after it (our inputs of 2026-11-17 predate them)",
-"src": "https://www.sec.gov/Archives/edgar/data/907654/000121390026130195/ea0315712-424b5_oruka.htm"
-},
-{
-"t": "DTIL",
-"field": "fd_shares_m",
-"old": 29.589,
-"new": 38.1708,
-"why": "SEC cover count 38.2M basic (2026-10-29) incl. 10.2M sold after it exceeds our fully-diluted count",
-"src": "https://www.sec.gov/Archives/edgar/data/1357874/000162828026071249/precisionbio-424b511052026.htm"
-},
-{
-"t": "DTIL",
-"field": "cash",
-"old": 81846000.0,
-"new": 155615317.47750002,
-"why": "SEC 2026-09-30 $82M + $74M net from 1 offering(s) after it (our inputs of 2026-11-05 predate them)",
-"src": "https://www.sec.gov/Archives/edgar/data/1357874/000162828026071249/precisionbio-424b511052026.htm"
-},
-{
-"t": "PROK",
-"field": "cash",
-"old": 141900000.0,
-"new": 184955000.0,
-"why": "SEC 2026-09-30 $81M + $104M net from 1 offering(s) after it (our inputs of 2026-11-17 predate them)",
-"src": "https://www.sec.gov/Archives/edgar/data/1850270/000119312526493789/d175525d424b5.htm"
-},
-{
-"t": "BEAM",
-"field": "debt",
-"old": 0,
-"new": 100364000,
-"why": "SEC 2026-09-30: debt $100M (LongTermDebt)",
-"src": "companyfacts CIK 1745999"
-},
-{
-"t": "EDIT",
-"field": "debt",
-"old": 0,
-"new": 56820000,
-"why": "SEC 2026-09-30: debt $57M (LongTermDebt)",
-"src": "companyfacts CIK 1650664"
-},
-{
-"t": "GUTS",
-"field": "fd_shares_m",
-"old": 159.18,
-"new": 13.265,
-"why": "1-for-12 reverse split (2026-10-05) not applied; SEC cover 13.3M shares (2026-11-02)",
-"src": "Yahoo split event 1:12; 10-Q cover CIK 1572616"
-},
-{
-"t": "PEPG",
-"field": "fd_shares_m",
-"old": 69.3,
-"new": 94.2613,
-"why": "SEC cover count 94.3M basic (2026-11-04) incl. 25.0M sold after it exceeds our fully-diluted count",
-"src": "https://www.sec.gov/Archives/edgar/data/1835597/000119312526458571/d548742d424b5.htm"
-},
-{
-"t": "NTRB",
-"field": "fd_shares_m",
-"old": 12.156,
-"new": 12.9595,
-"why": "SEC cover count 13.0M basic (2026-12-08) exceeds our fully-diluted count",
-"src": "10-Q cover CIK 1676047"
-},
-{
-"t": "NTRB",
-"field": "cash",
-"old": 3420000.0,
-"new": 3898996,
-"why": "SEC balance sheet 2026-10-31 (newer than our 2026-07-31)",
-"src": "companyfacts CIK 1676047"
-},
-{
-"t": "CTY",
-"field": "debt",
-"old": 0,
-"new": 33775000,
-"why": "SEC 2026-09-30: debt $34M (ConvertibleNotesPayableCurrent)",
-"src": "companyfacts CIK 2143850"
-},
-{
-"t": "RTSN",
-"field": "fd_shares_m",
-"old": 8.3316,
-"new": 8.8945,
-"why": "SEC cover count 8.9M basic (2026-11-16) exceeds our fully-diluted count",
-"src": "10-Q cover CIK 2002988"
+"old": 69700000.0,
+"new": 174100000.0,
+"why": "SEC 2026-09-30 $70M + $104M net from 1 offering(s) after it (our inputs of 2026-11-17 predate them)",
+"src": "https://www.sec.gov/Archives/edgar/data/1404281/000119312526503753/d132986d424b5.htm"
 }
 ]
 }

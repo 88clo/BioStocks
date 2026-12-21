@@ -1,27 +1,27 @@
 {
- "asof": "2026-12-17",
+ "asof": "2026-12-18",
  "about": "Hand-written each week by the weekly run (step 5b of its prompt): why the paper book returned what it did, what we still believe, and what we got wrong. Numbers from data/monthly-review.json book.",
- "headline": "Down 15.8% vs XBI +1.3% in three weeks, and 95% of the $39M loss is three positions: one short beaten by a Phase 3 win and two longs we have since cut.",
+ "headline": "Down 14.2% vs XBI flat in three weeks: three positions lost $37.6M, more than the whole $35.4M loss; the rest of the book made $2.2M.",
  "lines": [
   {
    "k": "Where it went",
-   "t": "<b>SMMT short −$21.7M</b>: ivonescimab beat Keytruda in squamous lung cancer (HARMONi-3, Nov 30) and the stock rose 173%. <b>CADL long −$10.7M</b>: FDA called the prostate data insufficient (Nov 30). <b>IMNM long −$5.2M</b>: −29% with no company news. The other 29 positions lost $1.8M together (−0.7%), roughly XBI."
+   "t": "<b>SMMT short −$21.7M</b>: ivonescimab beat Keytruda in squamous lung cancer (Nov 30) and the stock rose 173%. <b>CADL long −$10.7M</b>: FDA called the prostate data insufficient (Nov 30). <b>IMNM long −$5.2M</b>: −29% with no company news. All three were closed by Dec 14."
   },
   {
    "k": "What we got wrong",
-   "t": "SMMT was a 5% short that cost 8.7% of the book: a short into a Phase 3 readout can lose several times its weight when the trial works, and here one event outweighed every other call. On CADL (8% long) we underrated FDA risk on a single trial; on IMNM our peak was too high (since cut to $650M). We exited all three, but after the loss."
+   "t": "The SMMT short lost far more than its 5% weight because we underrated what a Phase 3 win would do. We also sold MLYS at Friday's close, a $2.1M loss, under the ranking rule; FDA approved its drug on Monday morning and the stock was up about 12% before the open. The thesis was right and the rule took us out one session too soon."
   },
   {
    "k": "What we still believe",
-   "t": "The rest of the longs drifted down with micro-caps (names under $300M fell ~13 points vs XBI in December, tax-loss season) on no company news: AGIO (FDA decision Feb 1), NTLA (Mar 10), RGNX (sura-vec topline due), MLYS (Dec 22). Those theses are intact and their tests are weeks away."
+   "t": "AGIO (−$1.9M, FDA decision in sickle cell on Feb 1), NTLA (−$1.1M, FDA decision on its one-time swelling-attack treatment on Mar 10) and RGNX (−$1.0M, wet AMD Phase 3 due any day) are down on no news against them. Their tests are still ahead."
   },
   {
    "k": "What worked",
-   "t": "XENE +$4.8M (positive Ph3 in depression; now above our value, so it leaves the book), IRWD +$2.9M, MLTX +$2.6M (BLA accepted), GPCR +$2.5M."
+   "t": "XENE +$4.5M (a Phase 3 win in depression on Dec 16; sold after it passed our value), IRWD +$2.9M, GPCR +$2.7M (still held, year-end obesity data due) and MLTX +$2.6M (FDA accepted its filing). The book gained 1.6% this week vs XBI +1.3%."
   },
   {
-   "k": "What would change it",
-   "t": "Size binary shorts smaller than binary longs (a short into a readout can lose several times its weight; a long can only go to zero) — a sizing rule for the owner to decide, not changed here."
+   "k": "One to decide",
+   "t": "Monday's rebalance swapped 13 of 20 names, about 60% of the book, mostly because our valuation method changed on Dec 18 rather than because companies did. Consider a rule that holds a name whose FDA date or readout is within five trading days. Not changed here."
   }
  ]
 }

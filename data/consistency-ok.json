@@ -74,6 +74,22 @@
   "SEPN|odds": "no catalog factor applies; judged 15% with pos_override_why (two prior oral PTH1R agonists stopped in Ph1) (Dec 18 2026)",
   "TRXB|odds": "no catalog factor applies; odds set to the framework base rate (Dec 18 2026)",
   "ANAB|peak": "ANAB earns a royalty on Jemperli, whose peak spans endometrial plus rectal and other tumours; the endometrial yearly pool alone understates it (Dec 18 2026)",
-  "VRDN|peak": "TED therapy is priced per course (Tepezza ~$350K+ a course), not per patient-year; the range check assumes yearly pricing (Dec 18 2026)"
+  "VRDN|peak": "TED therapy is priced per course (Tepezza ~$350K+ a course), not per patient-year; the range check assumes yearly pricing (Dec 18 2026)",
+  "DMRA|balance|cash": "pro forma: $528.5M at Sep 30 + $269.9M net from the Dec 16 offering (8-K Dec 18)",
+  "TYRA|balance|cash": "$700.5M cash and marketable securities at Sep 30 (10-Q text); the SEC tag leaves out part of the securities",
+  "MGNX|balance|cash": "$49.0M cash + $238.7M marketable securities at Sep 30 (10-Q balance sheet); the SEC tag is cash only",
+  "DMAC|balance|cash": "pro forma: $34.9M at Sep 30 + ~$80M net from the Nov 23 offering ($86M gross)",
+  "GOSS|balance|inputs": "count includes 14.6M pre-funded warrants issued in the 2026 exchange and financing (itemised in inputs)",
+  "GOSS|balance|cash": "pro forma for the December financing; share count includes its pre-funded warrants",
+  "GOSS|balance|mc": "same: market cap includes 14.6M pre-funded warrants",
+  "SRZN|balance|cash": "pro forma: Sep 30 + October PIPE tranche + ATM + Nov 16 offering (10-Q Note 14, 424B5)",
+  "TRAX|balance|cash": "pro forma: $155.6M at Sep 30 + the $200M October private placement (6.1M shares at $32.75, 10-Q Note 11)",
+  "ABUS|balance|cash": "pro forma: $337.5M at Sep 30 less the $230M October tender offer (46M shares at $5.00)",
+  "HRMY|balance|cash": "pro forma for the $585M Neurelis purchase (8-K Dec 16)",
+  "ALEC|balance|cash": "pro forma: $138.7M at Sep 30 + $100M Genentech upfront + ~$70M October offering, less a $15M option payment",
+  "YARW|odds": "no human efficacy data yet and nothing in the evidence catalog applies: base odds stand",
+  "YARW|balance|inputs": "count includes the ~20M pre-funded warrants still outstanding from the VYNE merger (25.6M issued; 10-Q Nov 13)",
+  "YARW|balance|mc": "count includes the ~20M pre-funded warrants still outstanding from the VYNE merger (25.6M issued; 10-Q Nov 13)",
+  "AGEN|balance|inputs": "count adds 21.4M pre-funded warrants (July 2026 placement, 10-Q Nov 5) and ~10M options to 45.2M shares; Series A/B warrants excluded"
  }
 }

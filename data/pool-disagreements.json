@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-20",
+ "asof": "2026-12-21",
  "n": 165,
  "rows": [
   {
@@ -11,16 +11,6 @@
    "ratio": 26666.667,
    "label": "Menkes disease",
    "indication": "Menkes disease (copper) + diversified subsidiaries"
-  },
-  {
-   "t": "NVAX",
-   "call": "SHORT",
-   "key": "gastric_cldn_1l_all",
-   "stored": 82000000,
-   "table": 105000,
-   "ratio": 780.952,
-   "label": "1L HER2-negative CLDN18.2-positive gastric/GEJ (incl. low expressers)",
-   "indication": "Vaccine adjuvant (licensing/royalties)"
   },
   {
    "t": "SCTX",
@@ -51,16 +41,6 @@
    "ratio": 95.556,
    "label": "HR+/HER2- breast cancer, PIK3CA (post-CDK4/6)",
    "indication": "HR+/HER2- breast cancer (PIK3CA-mutant, post-CDK4/6i)"
-  },
-  {
-   "t": "ANIK",
-   "call": "AVOID",
-   "key": "cartilage",
-   "stored": 32000000,
-   "table": 400000,
-   "ratio": 80.0,
-   "label": "Knee cartilage defects (repair procedures)",
-   "indication": "Knee osteoarthritis pain (Cingal, US NDA)"
   },
   {
    "t": "PYPD",
@@ -101,16 +81,6 @@
    "ratio": 43.333,
    "label": "Advanced endometrial cancer, 2L",
    "indication": "Endometrial cancer (Jemperli royalty)"
-  },
-  {
-   "t": "TRVI",
-   "call": "SHORT",
-   "key": "cough",
-   "stored": 140000,
-   "table": 4000000,
-   "ratio": 0.035,
-   "label": "Refractory chronic cough (incl. IPF cough)",
-   "indication": "Chronic cough in IPF (Ph3 OCEAN-1/2) and non-IPF ILD (Ph2 1Q27); refractory chro"
   },
   {
    "t": "PLX",
@@ -203,6 +173,16 @@
    "indication": "ANCA-associated vasculitis (renal AAV); HS partnership possible"
   },
   {
+   "t": "PTCT",
+   "call": "LONG",
+   "key": "fa",
+   "stored": 120000,
+   "table": 11000,
+   "ratio": 10.909,
+   "label": "Friedreich ataxia",
+   "indication": "Phenylketonuria (Sephience); Huntington's (votoplam), Fabry (ST-920), Friedreich"
+  },
+  {
    "t": "ARTV",
    "call": "WATCH",
    "key": "sle_refr",
@@ -241,16 +221,6 @@
    "ratio": 0.111,
    "label": "Acute post-surgical pain",
    "indication": "Moderate-to-severe acute (post-surgical) pain"
-  },
-  {
-   "t": "MGNX",
-   "call": "LONG",
-   "key": "solid_basket",
-   "stored": 25000,
-   "table": 220000,
-   "ratio": 0.114,
-   "label": "Advanced solid tumors (basket)",
-   "indication": "Advanced solid tumors - SCCHN lead expansion cohort (also endometrial, melanoma "
   },
   {
    "t": "FHTX",
@@ -333,6 +303,16 @@
    "indication": "Atopic dermatitis"
   },
   {
+   "t": "SMMT",
+   "call": "WATCH",
+   "key": "nsclc",
+   "stored": 45000,
+   "table": 270000,
+   "ratio": 0.167,
+   "label": "Non-small cell lung cancer",
+   "indication": "1L metastatic squamous NSCLC (HARMONi-3 squamous cohort: PFS HR 0.70 vs pembroli"
+  },
+  {
    "t": "PCVX",
    "call": "SHORT",
    "key": "pneumococcal",
@@ -373,16 +353,6 @@
    "indication": "AL amyloidosis (relapsed/refractory)"
   },
   {
-   "t": "FATE",
-   "call": "WATCH",
-   "key": "sle",
-   "stored": 100000,
-   "table": 500000,
-   "ratio": 0.2,
-   "label": "Systemic lupus erythematosus",
-   "indication": "Lupus nephritis (RECLAIM-LN, registrational Ph2); SLE and systemic sclerosis (Ph"
-  },
-  {
    "t": "BBTX",
    "call": "SHORT",
    "key": "atopic_derm",
@@ -413,16 +383,6 @@
    "indication": "Class I (non-Trikafta-eligible) cystic fibrosis"
   },
   {
-   "t": "INVA",
-   "call": "STRONG BUY",
-   "key": "gastric_cldn_1l_all",
-   "stored": 25000,
-   "table": 105000,
-   "ratio": 0.238,
-   "label": "1L HER2-negative CLDN18.2-positive gastric/GEJ (incl. low expressers)",
-   "indication": "GSK inhaler royalties + hospital anti-infective portfolio"
-  },
-  {
    "t": "NGEN",
    "call": "LONG",
    "key": "sci",
@@ -444,13 +404,23 @@
   },
   {
    "t": "HRMY",
-   "call": "STRONG BUY",
+   "call": "LONG",
    "key": "narcolepsy",
    "stored": 80000,
    "table": 320000,
    "ratio": 0.25,
    "label": "Narcolepsy",
    "indication": "Narcolepsy (EDS/cataplexy, approved); Prader-Willi Syndrome EDS (Ph3, TEMPO); id"
+  },
+  {
+   "t": "CGTX",
+   "call": "AVOID",
+   "key": "dem_psych",
+   "stored": 1000000,
+   "table": 4000000,
+   "ratio": 0.25,
+   "label": "Dementia-related psychosis",
+   "indication": "Dementia with Lewy bodies psychosis (Ph3 FDA-aligned, not started); early Alzhei"
   },
   {
    "t": "VRXA",
@@ -544,7 +514,7 @@
   },
   {
    "t": "NMRA",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "alz_agit",
    "stored": 21000000,
    "table": 6000000,
@@ -723,16 +693,6 @@
    "indication": "Sanfilippo syndrome type B (MPS IIIB)"
   },
   {
-   "t": "HALO",
-   "call": "WATCH",
-   "key": "gastric_cldn_1l_all",
-   "stored": 35000,
-   "table": 105000,
-   "ratio": 0.333,
-   "label": "1L HER2-negative CLDN18.2-positive gastric/GEJ (incl. low expressers)",
-   "indication": "Subcutaneous drug-delivery (royalty platform)"
-  },
-  {
    "t": "CING",
    "call": "WATCH",
    "key": "adhd",
@@ -764,7 +724,7 @@
   },
   {
    "t": "AGEN",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "crc_neoadj",
    "stored": 45000,
    "table": 130000,
@@ -854,7 +814,7 @@
   },
   {
    "t": "EBS",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "overdose",
    "stored": 3000000,
    "table": 8000000,
@@ -1071,6 +1031,16 @@
    "ratio": 0.444,
    "label": "Severe asthma",
    "indication": "Severe asthma (+ CRSwNP, COPD)"
+  },
+  {
+   "t": "ANIK",
+   "call": "AVOID",
+   "key": "knee_oa",
+   "stored": 32000000,
+   "table": 72000000,
+   "ratio": 0.444,
+   "label": "Knee osteoarthritis",
+   "indication": "Knee osteoarthritis pain (Cingal, US NDA)"
   },
   {
    "t": "BNTX",
@@ -1343,6 +1313,16 @@
    "indication": "IgA nephropathy"
   },
   {
+   "t": "CNXU",
+   "call": "AVOID",
+   "key": "vlu",
+   "stored": 1700000,
+   "table": 3700000,
+   "ratio": 0.459,
+   "label": "Venous leg ulcers",
+   "indication": "Wound care first (CXU collagen scaffold, 510(k) planned 1Q27); aesthetic soft-ti"
+  },
+  {
    "t": "MDWD",
    "call": "WATCH",
    "key": "vlu",
@@ -1514,7 +1494,7 @@
   },
   {
    "t": "MBX",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "hypopara",
    "stored": 80000,
    "table": 170000,
@@ -1593,6 +1573,16 @@
    "indication": "Plaque psoriasis; atopic dermatitis; seborrheic dermatitis"
   },
   {
+   "t": "TRVI",
+   "call": "SHORT",
+   "key": "ipf",
+   "stored": 140000,
+   "table": 290000,
+   "ratio": 0.483,
+   "label": "IPF / progressive pulmonary fibrosis",
+   "indication": "Chronic cough in IPF (Ph3 OCEAN-1/2) and non-IPF ILD (Ph2 1Q27); refractory chro"
+  },
+  {
    "t": "AVLN",
    "call": "SHORT",
    "key": "ipf",
@@ -1621,6 +1611,16 @@
    "ratio": 0.483,
    "label": "Schizophrenia",
    "indication": "Negative symptoms of schizophrenia"
+  },
+  {
+   "t": "TYRA",
+   "call": "SHORT",
+   "key": "nmibc",
+   "stored": 80000,
+   "table": 165000,
+   "ratio": 0.485,
+   "label": "NMIBC (BCG-naive + unresponsive)",
+   "indication": "FGFR3-altered low-grade intermediate-risk NMIBC (+ achondroplasia, LG-UTUC as pr"
   },
   {
    "t": "ALMS",

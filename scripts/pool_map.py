@@ -11,7 +11,9 @@ import json, re, sys, pathlib
 root = pathlib.Path(__file__).resolve().parents[1]
 P = json.load(open(root / "data/indication-pools.json"))
 IND = P.get("indications", {})
-RX = [(k, re.compile(v["aliases"], re.I)) for k, v in IND.items()]
+# Dec 21 2026: entries with a blank alias are only for r.pool_key_fixed; a blank pattern matches everything (it put a gastric-cancer
+# pool on ~170 programs and removed their rare-disease odds uplift)
+RX = [(k, re.compile(v["aliases"], re.I)) for k, v in IND.items() if str(v.get("aliases") or "").strip()]
 SKIP_TA = ("Acquired / Inactive", "Acquired")
 
 

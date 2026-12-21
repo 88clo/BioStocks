@@ -21,10 +21,14 @@ def set_asof():
     except Exception as e: print("   set_asof skipped:", e)
 D_before = {r["ticker"]: r.get("call") for r in json.load(open(root / "data/data.json"))}
 B_before = json.load(open(root / "data/book-marks.json")) if (root / "data/book-marks.json").exists() else {}
+if "--digest" in sys.argv:  # Dec 21 2026: compare calls with the last committed run (data.json on disk already has the new calls)
+    try: D_before = {r["ticker"]: r.get("call") for r in json.loads(subprocess.check_output(["git", "show", "HEAD:data/data.json"], cwd=root))}
+    except Exception: pass
 if "--digest" not in sys.argv:
     run("scripts/partners_watch.py")  # Dec 18 2026: 8-Ks that may change a lead's partner terms (data/partners.json)
     run("scripts/fetch_nols.py", t=3600)  # Dec 18 2026: tax losses + Sec. 382; cached per 10-K
     run("scripts/scan_8k.py"); run("scripts/k8_headlines.py"); run("scripts/latest_filings.py")
+    run("scripts/triage.py", t=1800)  # Dec 21 2026: writes data/tier1-log.json, which stale_scan reads (without it the scan missed the MLYS approval)
     # Dec 18 2026: incremental prices (data/px store, scripts/yahoo.py); moves_since now reads the cache, so it runs after the
     # fetch; caps / returns / quarter prices only from a complete, current cache (a partial one corrupted them on Dec 18)
     run("scripts/fetch_prices.py", t=3600)
@@ -71,14 +75,19 @@ tr = RB.get("trades", [])
 L += ["**Rebalance:** " + ("; ".join(f"{x['act']} {x['t']} {x['from']*100:.1f}%→{x['to']*100:.1f}% ({x['why']})" for x in tr) if tr else "no trades (every holding inside the buffer and at size)"), ""]
 fl = [o for o in TW["rows"] if o["status"] != "intact"]
 L += ["**Thesis watch:** " + ("; ".join(f"{o['t']} {o['status']}: {', '.join(o['flags'])}" for o in fl) if fl else "all 20 intact"), ""]
-new_pm = [e for e in PM.get("events", []) if e["d"] >= (dt.date.today() - dt.timedelta(days=8)).isoformat()]
-L += ["**Post-mortems graded this week:** " + ("; ".join(f"{e['t']} ({e['lab']}): {e['outcome']}, biggest day {pc(e['big'])}" + (" — we were right" if e['right'] else " — we were wrong" if e['right'] is False else "") for e in new_pm) if new_pm else "none (no event windows closed)"), ""]
+new_pm = [e for e in PM.get("events", []) if not e.get("dup") and e["d"] >= (dt.date.today() - dt.timedelta(days=8)).isoformat()]
+L += ["**Post-mortems graded this week:** " + ("; ".join(f"{e['t']} ({e.get('lab') or e.get('event') or e.get('ty')}): {e['outcome']}" + (f", biggest day {pc(e['big'])}" if e.get('big') is not None else "") + (" — we were right" if e.get('right') else " — we were wrong" if e.get('right') is False else "") for e in new_pm) if new_pm else "none (no event windows closed)"), ""]
 ch = [(t, D_before.get(t), r.get("call")) for t, r in D.items() if D_before.get(t) and r.get("call") and D_before.get(t) != r.get("call")]
 L += ["**Call changes:** " + (", ".join(f"{t} {a}→{b}" for t, a, b in ch[:25]) + (f" (+{len(ch)-25} more)" if len(ch) > 25 else "") if ch else "none"), ""]
 news = [x for x in (K8.get("rows") or K8.get("filings") or []) if isinstance(x, dict) and x.get("t") in book]
 if news: L += ["**8-Ks for book names:** " + "; ".join(f"{x.get('t')} {x.get('date','')}: {str(x.get('plain') or x.get('title') or x.get('headline') or '')[:90]}" for x in news[:10]), ""]
 OV = json.load(open(root / "data/overhang.json"))["rows"]
 raises = [(t, o["last_raise"]) for t, o in OV.items() if o.get("last_raise") and o["last_raise"]["date"] >= (dt.date.today() - dt.timedelta(days=8)).isoformat()]
+# Dec 21 2026: the prospectus-based size (deal-history) wins over the 8-K parse, which counts warrant proceeds (ELDN $275M vs $110M) and misses pre-funded
+DHR = json.load(open(root / "data/deal-history.json")).get("rows", [])
+for t, lr in raises:
+    m = [x for x in DHR if x["t"] == t and x.get("amt") and abs((dt.date.fromisoformat(x["date"]) - dt.date.fromisoformat(lr["date"])).days) <= 5]
+    if m: lr["amt"], lr["disc"] = m[-1]["amt"], m[-1].get("disc")
 if raises: L += ["**New raises this week:** " + "; ".join(f"{t} {('$%.0fM' % (lr['amt']/1e6)) if lr.get('amt') else ''} {lr['date']}" + (f" at {lr['disc']*100:+.0f}%" if lr.get('disc') is not None else "") for t, lr in raises[:15]), ""]
 ST = json.load(open(root / "data/stale-flags.json")).get("flags", {}) if (root / "data/stale-flags.json").exists() else {}
 # Dec 14 2026 (the IMUX miss): stale inputs go to the top of the digest, every event listed. A flagged name is out of the

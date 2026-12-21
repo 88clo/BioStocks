@@ -80,7 +80,7 @@ print(f"alpha: {len(names)} names, {len(xr)} weeks, IC mean {mic:+.3f} (t {out['
 # the scenario model's own forecasts (data/expect/*.json, timestamped): IC of expected return vs residual return since
 import glob
 SC = []
-for f in sorted(glob.glob(str(root / "data/expect/*.json"))):
+for f in sorted(glob.glob(str(root / "data/expect/[0-9]*.json"))):
     E = json.load(open(f)); d0 = dt.date.fromisoformat(E["asof"]); age = (xd[-1] - d0).days
     rec = {"asof": E["asof"], "age_days": age, "n": len(E["rows"])}
     if age >= 28:

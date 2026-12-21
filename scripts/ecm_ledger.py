@@ -16,9 +16,9 @@ for f in sorted(glob.glob(str(root / "ledger/2026-*_*.json"))):
         if isinstance(R, list) and R and "ticker" in R[0] and "call" in R[0]:
             sets.append((pathlib.Path(f).name[:10], {r["ticker"]: r["call"] for r in R}))
     except Exception: pass
-for f in sorted(glob.glob(str(root / "data/expect/*.json"))):
+for f in sorted(glob.glob(str(root / "data/expect/[0-9]*.json"))):
     E = json.load(open(f)); sets.append((E["asof"], {r["t"]: r["call"] for r in E["rows"]}))
-sets.sort()
+sets.sort(key=lambda z: z[0])  # by date; same-day sets keep file order
 def call_on(t, d):
     c = None
     for sd, m in sets:

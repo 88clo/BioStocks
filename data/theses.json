@@ -32,9 +32,9 @@
    ]
   },
   "MLYS": {
-   "th_view": "Long into the Dec 22 PDUFA: lorundrostat has two positive pivotals (placebo-adjusted SBP −9.1 mmHg in Launch-HTN, −7.9 mmHg in Advance-HTN) on top of background therapy.",
-   "th_miss": "At {cap} with {cash} of cash, the price implies ~{imp} odds of reaching a {oursales} peak; we use {ours}. The debate is not approval but uptake as the #2 aldosterone synthase inhibitor behind AstraZeneca's baxdrostat, and we think a large resistant-hypertension market fits two drugs.",
-   "th_cat": "FDA decision Dec 22 2026, then launch metrics and AstraZeneca's Baxfendy sales as the class read-across. We are wrong if the label restricts use for potassium, or if Baxfendy sales stay flat through mid-2027.",
+   "th_view": "Long: Lohypto (lorundrostat) was approved on Dec 21 with a broad add-on label, and {cap} against {cash} of cash gives the launch little credit.",
+   "th_miss": "At {cap} with {cash} of cash, the price implies ~{imp} odds of reaching a {oursales} peak; we use {ours}. Approval is settled. The debate is uptake as the #2 aldosterone synthase inhibitor: AstraZeneca's Baxfendy sold only $9M in its first full quarter.",
+   "th_cat": "US launch in early January 2027, first sales with 1Q27 results (~May), and Baxfendy sales as the class read-across. We are wrong if Baxfendy sales stay flat through mid-2027 or potassium monitoring keeps primary-care doctors away.",
    "ceo_notes": [
     {
      "cat": "moves",
@@ -152,7 +152,7 @@
   "SANA": {
    "th_view": "Short: the 14-month islet result that drives the stock is one patient given donor cells (UP421), not SC451, which has no human data.",
    "th_miss": "At {cap} the market implies ~{imp} odds that SC451 reaches a $2.5B peak; we use {ours}. One donor-islet patient shows hypoimmune editing can work, but says little about a stem-cell product that has not been dosed, and Vertex is years ahead.",
-   "th_cat": "SC451 IND clearance and Ph1 start (guided as early as 2026). We would turn more positive if SC451 itself shows C-peptide production without immunosuppression in its first patients.",
+   "th_cat": "First SC451 patient dosed (the FDA cleared the trial on Dec 21 2026) and first data, no date given. We would turn more positive if SC451 itself shows C-peptide production without immunosuppression in its first patients.",
    "ceo_notes": [
     {
      "cat": "money",
@@ -497,7 +497,7 @@
   },
   "NBTX": {
    "th_view": "Short: the Ph3 asset has only Ph1 survival data (23 vs ~12 months, historical), and J&J economics leave a small peak (~$150M to Nanobiotix) against a {cap} cap.",
-   "th_cat": "NANORAY-312 Ph3 progress after the protocol amendment (2027). We would cover if J&J expands NBTXR3 into lung cancer with positive CONVERGE data."
+   "th_cat": "CONVERGE randomized Phase 2 in lung cancer (1H27); NANORAY-312 Phase 3 now completes in Q4 2028. We would cover if CONVERGE is positive and J&J expands into lung cancer."
   },
   "JBIO": {
    "th_view": "JADE101 has only healthy-volunteer IgA data (patient JUNIPER interim Q2 2027) while atacicept and sibeprenlimab are already approved in IgA nephropathy; the EVERGREEN Ph3 starts in Q4 2026.",
@@ -580,7 +580,7 @@
    "th_cat": "AL137 IND and first dosing (by Apr 2027). We would cover if a partner pays meaningfully for the brain-carrier platform."
   },
   "CAMP": {
-   "th_view": "Short: CMP-002 has only mouse seizure data for SYNGAP1 and the company is worth well above its {cash} of cash.",
+   "th_view": "Avoid: CMP-002 has only mouse seizure data for SYNGAP1 and the company is worth well above its {cash} of cash.",
    "th_cat": "ASCEND Ph1/2 first patient dosed (YE2026). We would cover on early human biomarker evidence of SYNGAP1 protein increase."
   },
   "CCCC": {
@@ -600,7 +600,7 @@
    "th_cat": "Registrational breast cancer study start (2027). We would cover if brain-metastasis responses (41% so far) hold in a larger cohort, a niche the competitors serve poorly."
   },
   "SLBT": {
-   "th_view": "Strong short: the cell-therapy pipeline is preclinical with no IND, and cash is {cash}.",
+   "th_view": "Avoid: the cell-therapy pipeline is preclinical with no IND, and cash is {cash}.",
    "th_cat": "CD19 Armed-T IND (Q1 2027). We would cover on an IND clearance plus financing."
   },
   "QTTB": {
@@ -644,7 +644,7 @@
    "th_cat": "Q4 results and 2027 guidance; interim CFO from Jan 1 2027. We would exit if NARCAN declines continue and EBITDA guidance is cut."
   },
   "TTRX": {
-   "th_view": "Strong short: GX-03's topical AD trial was redesigned with four endpoints and a broader population, raising the bar, and cash is {cash}.",
+   "th_view": "Avoid: GX-03's topical AD trial was redesigned with four endpoints and a broader population, raising the bar, and cash is {cash}.",
    "th_cat": "Stage-2 topline (Q4 2026 to Q1 2027). We would cover on a clean win on vIGA and EASI-75 against vehicle."
   },
   "PLX": {
@@ -684,7 +684,7 @@
    "th_cat": "QUELL-CV Ph2 12-week hsCRP topline (Q4 2026). We would cut if the hsCRP reduction falls below ~60% in patients."
   },
   "LCTX": {
-   "th_view": "Strong short: OpRegen belongs to Roche (Lineage gets royalties and milestones), its vision gains come from small uncontrolled cohorts, Genentech's Ph2a has no data date, and cash is {cash}.",
+   "th_view": "Avoid: OpRegen belongs to Roche (Lineage gets royalties and milestones), its vision gains come from small uncontrolled cohorts, Genentech's Ph2a has no data date, and cash is {cash}.",
    "th_cat": "OpRegen Ph2 GA data from Roche. We would cover if Roche expands the program on controlled data."
   },
   "ARTV": {
@@ -713,8 +713,8 @@
    "th_cat": "Q4 sales and treatment-center growth. We would cut if quarterly revenue stalls."
   },
   "VRXA": {
-   "th_view": "Strong short: VXA-102 is preclinical (IND ~2028) and cash is {cash}.",
-   "th_cat": "Partnering of VXA-901 (2027). We would cover on a funded partnership."
+   "th_view": "Avoid: VXA-102 is preclinical (IND ~2028); J&J's $35M upfront helps fund it but covers different molecules.",
+   "th_cat": "Partnering of VXA-901 (2027) and the first J&J milestones. We would look again if a partner takes on VXA-102 itself."
   },
   "STRO": {
    "th_view": "Not a strong short: the stock trades near its $152M cash, and the $249M Blackstone royalty liability is non-recourse. STRO-004 has no disclosed response rates yet.",
@@ -741,7 +741,7 @@
    "th_cat": "Dialysis-access sBLA filing (guided Nov 2026). We would cut if Q4 Symvess sales miss the >=$2M guide or the filing slips."
   },
   "ELOX": {
-   "th_view": "Short: exaluren has biopsy data from 3 Alport patients, and the company's cash is {cash}.",
+   "th_view": "Avoid: exaluren has biopsy data from 3 Alport patients, and the company's cash is {cash}.",
    "th_cat": "EXACT Ph2b 16-week topline (mid-2027). We would cover on significant slit-density improvement versus placebo."
   },
   "EQ": {
@@ -749,7 +749,7 @@
    "th_cat": "EQ504 Ph1 proof-of-mechanism data (Q2 2027). We would change our mind on clear colonic AhR target engagement (CYP1A1) without safety issues."
   },
   "ARMP": {
-   "th_view": "Strong short: Armata carries $222M of debt against {cash} of cash, so equity has little backing even if the phage Ph3 succeeds.",
+   "th_view": "Avoid: Armata carries $222M of debt against {cash} of cash, so equity has little backing even if the phage Ph3 succeeds.",
    "th_cat": "Ph3 start (late 2026). We would cover if Innoviva converts debt to equity and funds the Ph3."
   },
   "SPRB": {
@@ -757,11 +757,11 @@
    "th_cat": "BLA submission (Dec 2026). We would cut if the BLA slips again."
   },
   "MENS": {
-   "th_view": "Strong short: the US pivotal trial of MCS-2 failed, the NDA is guided to 2029-2030, and cash is {cash}.",
+   "th_view": "Avoid: the US pivotal trial of MCS-2 failed, the NDA is guided to 2029-2030, and cash is {cash}.",
    "th_cat": "Strategy update. We would cover only on new approvable data."
   },
   "GNLX": {
-   "th_view": "Short: Olvi-Vec's Ph3 in platinum-resistant ovarian cancer is a binary readout with {cash} of cash.",
+   "th_view": "Avoid: Olvi-Vec's Ph3 in platinum-resistant ovarian cancer is a binary readout with {cash} of cash.",
    "th_cat": "OnPrime Ph3 topline (YE2026). We would cover if PFS clearly beats chemotherapy plus bevacizumab (~3.8 months)."
   },
   "VANI": {
@@ -781,15 +781,15 @@
    "th_cat": "End-of-Ph2 meetings and Ph3 starts (Q1 2027). We would cut if Ph3 cannot be funded without heavy dilution."
   },
   "RTSN": {
-   "th_view": "Strong short: RTN-001 has a 40-patient crossover study with undisclosed blood-pressure magnitudes and {cash} of cash.",
+   "th_view": "Avoid: RTN-001 has a 40-patient crossover study with undisclosed blood-pressure magnitudes and {cash} of cash.",
    "th_cat": "Ph2b dose-ranging data (1H 2027). We would cover if placebo-adjusted SBP falls 8 mmHg or more."
   },
   "NTHI": {
-   "th_view": "Strong short: NEO100 has a 24-patient single-arm glioma study and {cash} of cash.",
+   "th_view": "Avoid: NEO100 has a 24-patient single-arm glioma study and {cash} of cash.",
    "th_cat": "FDA end-of-phase meetings (Nov 2026). We would cover if FDA agrees to an accelerated-approval path on the current data."
   },
   "ANIX": {
-   "th_view": "Strong short: lira-cel has no confirmed RECIST responses after 14 patients over 4 years, and cash is {cash}.",
+   "th_view": "Avoid: lira-cel has no confirmed RECIST responses after 14 patients over 4 years, and cash is {cash}.",
    "th_cat": "Further lira-cel dose cohorts. We would cover on confirmed responses."
   },
   "HURA": {
@@ -809,7 +809,7 @@
    "th_cat": "RT-114 Ph1b repeat-dose data (2027). We would cover on weight loss near injected GLP-1s."
   },
   "PLYX": {
-   "th_view": "Strong short: PLX-200 has no clinical efficacy data and cash is {cash}.",
+   "th_view": "Avoid: PLX-200 has no clinical efficacy data and cash is {cash}.",
    "th_cat": "SOTERIA first patient dosed (Q4 2026). We would cover on funded progress to a readout."
   },
   "PMVP": {
@@ -834,7 +834,7 @@
    "th_cat": "Holding-company actions. We would exit if cash is spent on new subsidiaries."
   },
   "NTRB": {
-   "th_view": "Strong short: AVERSA has no human abuse-potential data, and cash is {cash}.",
+   "th_view": "Avoid: AVERSA has no human abuse-potential data, and cash is {cash}.",
    "th_cat": "HAP study start (2027). We would cover on funded HAP progress."
   },
   "VRCA": {
@@ -846,7 +846,7 @@
    "th_cat": "Ph3 start (no date guided) and START AD Ph2 topline (2H 2027). The financing terms for the Ph3 decide dilution."
   },
   "CNXU": {
-   "th_view": "Short: CXU is a preclinical collagen wound scaffold with no 510(k) filed yet and cash of {cash}.",
+   "th_view": "Avoid: CXU is a preclinical collagen wound scaffold with no 510(k) filed yet and cash of {cash}.",
    "th_cat": "510(k) submission (Q1 2027). We would cover on clearance."
   },
   "LGVN": {

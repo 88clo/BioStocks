@@ -1,6 +1,6 @@
 {
- "n": 399,
- "mapped": 394,
+ "n": 398,
+ "mapped": 393,
  "unmapped": {
   "INVA": "GSK inhaler royalties + hospital anti-infective portfolio",
   "NVAX": "Vaccine adjuvant (licensing/royalties)",
@@ -200,8 +200,8 @@
    "text": "HER2+ biliary & gastric cancer (royalty)"
   },
   "NBP": {
-   "key": "gastric_cldn",
-   "how": "lead",
+   "key": "gastric_cldn_1l_all",
+   "how": "fixed",
    "text": "1L CLDN18.2+ gastric/GEJ cancer"
   },
   "AGEN": {
@@ -1499,11 +1499,6 @@
    "how": "lead",
    "text": "MASH cirrhosis with portal hypertension"
   },
-  "RYTM": {
-   "key": "obesity_gen",
-   "how": "lead",
-   "text": "Genetic (POMC/LEPR/BBS) + acquired hypothalamic obesity"
-  },
   "VKTX": {
    "key": "obesity",
    "how": "lead",
@@ -2461,6 +2456,12 @@
    "3": {
     "name": "Vatiquinone (Friedreich ataxia)",
     "key": "fa"
+   }
+  },
+  "ASND": {
+   "0": {
+    "name": "YUVIWEL (navepegritide; achondroplasia)",
+    "key": "achon"
    }
   },
   "DNLI": {

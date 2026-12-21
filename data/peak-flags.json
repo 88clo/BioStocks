@@ -1,7 +1,7 @@
 {
- "asof": "2026-12-20",
+ "asof": "2026-12-21",
  "n_checked": 398,
- "n_flags": 25,
+ "n_flags": 26,
  "n_accepted": 3,
  "flags": {
   "JAZZ": {
@@ -163,7 +163,7 @@
    "detail": "21K one-time treatments a year from a 120K pool (~6 yrs to use it up)"
   },
   "KYTX": {
-   "call": "LONG",
+   "call": "WATCH",
    "peak": 300000000.0,
    "net_price": 450000,
    "pool_key": "sps",
@@ -178,26 +178,38 @@
    "call": "STRONG BUY",
    "peak": 350000000.0,
    "net_price": null,
-   "pool_key": "gastric_cldn_1l_all",
-   "pool": 105000,
+   "pool_key": null,
+   "pool": null,
    "category": "orphan",
    "rules": [
+    "pool_missing",
     "no_price"
    ],
-   "detail": "peak $350M with no net price"
+   "detail": "lead indication not in the shared pool table (data/indication-pools.json); peak $350M with no net price"
   },
   "NVAX": {
    "call": "SHORT",
    "peak": 450000000.0,
    "net_price": 30,
-   "pool_key": "gastric_cldn_1l_all",
-   "pool": 105000,
+   "pool_key": null,
+   "pool": null,
    "category": "vaccine",
    "rules": [
-    "price_range",
-    "pool_share"
+    "pool_missing"
    ],
-   "detail": "net price $30 outside the oncology/bio range $10,000-$500,000; 15.0M treated = 14286% of a 105K yearly pool (gastric_cldn_1l_all) x $30"
+   "detail": "lead indication not in the shared pool table (data/indication-pools.json)"
+  },
+  "KMDA": {
+   "call": "WATCH",
+   "peak": 350000000.0,
+   "net_price": 100000,
+   "pool_key": null,
+   "pool": null,
+   "category": "orphan",
+   "rules": [
+    "pool_missing"
+   ],
+   "detail": "lead indication not in the shared pool table (data/indication-pools.json)"
   },
   "BMRN": {
    "call": "WATCH",
@@ -287,13 +299,14 @@
    "call": "WATCH",
    "peak": 2600000000.0,
    "net_price": null,
-   "pool_key": "gastric_cldn_1l_all",
-   "pool": 105000,
+   "pool_key": null,
+   "pool": null,
    "category": "orphan",
    "rules": [
+    "pool_missing",
     "no_price"
    ],
-   "detail": "peak $2.6B with no net price"
+   "detail": "lead indication not in the shared pool table (data/indication-pools.json); peak $2.6B with no net price"
   },
   "NBIX": {
    "call": "WATCH",
@@ -336,7 +349,7 @@
    "ok": "Holding company: valued as a sum of parts (cash, Journey stake, royalties), so no per-patient price applies"
   },
   "EBS": {
-   "call": "WATCH",
+   "call": "SHORT",
    "peak": 622000000.0,
    "net_price": 40,
    "pool_key": "overdose",

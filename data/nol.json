@@ -7,6 +7,8 @@
 "tenk": "2026-02-24"
 },
 "ABEO": {
+"deficit": 784149000,
+"deficit_end": "2026-09-30",
 "end": "2026-03-17",
 "nol": 310700000.0,
 "src": "10-K text",
@@ -16,6 +18,8 @@
 "xbrl_nol": 11600000
 },
 "ABSI": {
+"deficit": 720893000,
+"deficit_end": "2026-09-30",
 "end": "2026-03-24",
 "nol": 322100000.0,
 "src": "10-K text",
@@ -68,6 +72,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1781174/000119312526115123/acrv-20251231.htm"
 },
 "ADAG": {
+"deficit": 328785000,
+"deficit_end": "2025-12-31",
 "end": "2025-12-31",
 "nol": 158248572,
 "src": "10-K XBRL",
@@ -136,11 +142,8 @@
 "ALEC": {
 "deficit": 893376000,
 "deficit_end": "2026-09-30",
-"end": "2026-02-25",
-"nol": 375600000.0,
-"src": "10-K text",
-"tenk": "2026-02-25",
-"url": "https://www.sec.gov/Archives/edgar/data/1653087/000119312526071593/alec-20251231.htm"
+"end": "2026-09-30",
+"src": "est"
 },
 "ALKS": {
 "deficit": 784486000,
@@ -209,6 +212,8 @@
 "tenk": "2026-03-02"
 },
 "ANAB": {
+"deficit": 637687000,
+"deficit_end": "2026-09-30",
 "end": "2026-09-21",
 "nol": 174200000.0,
 "src": "10-K text",
@@ -216,6 +221,13 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1370053/000119312526396696/anab-20260630.htm",
 "xbrl_end": "2025-12-31",
 "xbrl_nol": 154100000
+},
+"ANIK": {
+"end": "2026-03-03",
+"nol": 53700000.0,
+"src": "10-K text",
+"tenk": "2026-03-03",
+"url": "https://www.sec.gov/Archives/edgar/data/898437/000117184326001275/anik20251231_10k.htm"
 },
 "ANIX": {
 "deficit": 259364000,
@@ -375,6 +387,8 @@
 "why382": "We have experienced ownership changes in the past, and may experience future ownership changes, under Section 382 of the Code that could affect our ability to utilize our NOL carryforwards to offset our income."
 },
 "AUPH": {
+"deficit": 545896000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 197400000,
 "src": "10-K XBRL",
@@ -392,6 +406,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1501796/000119312526130401/aura-20251231.htm"
 },
 "AUTL": {
+"deficit": 1552552000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 953600000,
 "src": "10-K XBRL",
@@ -431,6 +447,8 @@
 "why382": "The Company has undergone an ownership change study through June 2020 and has determined that a \u201cchange in ownership\u201d as defined by IRC Section 382 of the Internal Revenue Code of 1986, as amended, and the rules and regulations promulgated thereunder, did occur in February 2012, July 2014, and April"
 },
 "AVXL": {
+"deficit": 385643000,
+"deficit_end": "2026-06-30",
 "end": "2025-11-25",
 "nol": 12100000.0,
 "src": "10-K text",
@@ -440,6 +458,8 @@
 "xbrl_nol": 12100000
 },
 "AXSM": {
+"deficit": 1434694000,
+"deficit_end": "2026-09-30",
 "end": "2026-02-23",
 "nol": 577900000.0,
 "src": "10-K text",
@@ -523,6 +543,8 @@
 "tenk": "2026-02-19"
 },
 "BHVN": {
+"deficit": 2481658000,
+"deficit_end": "2026-09-30",
 "end": "2023-09-30",
 "nol": 598679000,
 "src": "10-K XBRL",
@@ -546,6 +568,8 @@
 "src": "est"
 },
 "BLTE": {
+"deficit": 185258000,
+"deficit_end": "2025-12-31",
 "end": "2024-12-31",
 "nol": 4897000,
 "src": "10-K XBRL",
@@ -632,6 +656,8 @@
 "tenk": "2026-03-26"
 },
 "CGEM": {
+"deficit": 740872000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "limited": true,
 "nol": 312600000,
@@ -749,6 +775,8 @@
 "tenk": "2026-03-16"
 },
 "CPIX": {
+"deficit": 34370075,
+"deficit_end": "2026-06-30",
 "end": "2026-06-30",
 "nol": 44100000,
 "src": "10-K XBRL",
@@ -773,6 +801,8 @@
 "tenk": "2026-02-24"
 },
 "CRMD": {
+"deficit": 126708000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 91.5,
 "src": "10-K XBRL",
@@ -896,6 +926,8 @@
 "why382": "We have experienced ownership changes in the past, and we may also experience ownership changes in the future as a result of subsequent shifts in our stock ownership, including in connection with our October 2022 and December 2025 offerings, some of which are outside our control."
 },
 "DNTH": {
+"deficit": 474421000,
+"deficit_end": "2026-09-30",
 "end": "2026-03-09",
 "limited": true,
 "nol": 475900000.0,
@@ -907,6 +939,8 @@
 "xbrl_nol": 21700000
 },
 "DRTS": {
+"deficit": 190136000,
+"deficit_end": "2025-12-31",
 "end": "2025-12-31",
 "nol": 111356000,
 "src": "10-K XBRL",
@@ -1016,6 +1050,8 @@
 "why382": "The impact of historical ownership changes has been reflected within the Company's deferred tax assets shown in the table above."
 },
 "ENTX": {
+"deficit": 151780000,
+"deficit_end": "2026-09-30",
 "end": "2024-12-31",
 "nol": 83500000,
 "src": "10-K XBRL",
@@ -1096,6 +1132,8 @@
 "tenk": "2026-03-31"
 },
 "FDMT": {
+"deficit": 936056000,
+"deficit_end": "2026-09-30",
 "end": "2026-03-18",
 "limited": true,
 "nol": 605700000.0,
@@ -1155,6 +1193,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/886744/000088674426000008/gern-20251231.htm"
 },
 "GLSI": {
+"deficit": 102556351,
+"deficit_end": "2026-09-30",
 "end": "2026-06-01",
 "nol": 44200000.0,
 "src": "10-K text",
@@ -1227,6 +1267,8 @@
 "why382": "Based upon the analysis, we determined that ownership changes occurred in prior years; however, the annual limitations on net operating loss and research and development tax credit carryforwards will not have a material impact on the future utilization of such carryforwards."
 },
 "HCM": {
+"deficit": 378643000,
+"deficit_end": "2025-12-31",
 "end": "2025-12-31",
 "nol": 2095242000,
 "src": "10-K XBRL",
@@ -1243,6 +1285,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1802665/000110465926018859/hrmy-20251231x10k.htm"
 },
 "HROW": {
+"deficit": 191639000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 37124000,
 "src": "10-K XBRL",
@@ -1405,6 +1449,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/874015/000087401526000115/form10k.htm"
 },
 "IOVA": {
+"deficit": 2924161000,
+"deficit_end": "2026-09-30",
 "end": "2026-02-24",
 "nol": 1700000000.0,
 "src": "10-K text",
@@ -1421,6 +1467,8 @@
 "tenk": "2026-03-12"
 },
 "IRD": {
+"deficit": 308717000,
+"deficit_end": "2026-09-30",
 "end": "2026-03-12",
 "nol": 31500000.0,
 "src": "10-K text",
@@ -1547,6 +1595,8 @@
 "why382": "We have experienced an ownership change in the past and we may also experience additional ownership changes in the future as a result of subsequent shifts in our stock ownership, some of which may be outside of our control."
 },
 "KYMR": {
+"deficit": 1328405000,
+"deficit_end": "2026-09-30",
 "end": "2026-02-26",
 "nol": 571600000.0,
 "src": "10-K text",
@@ -1659,6 +1709,8 @@
 "tenk": "2026-03-23"
 },
 "MANE": {
+"deficit": 195154000,
+"deficit_end": "2026-09-30",
 "end": "2026-03-30",
 "nol": 180300000.0,
 "src": "10-K text",
@@ -1731,6 +1783,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1408443/000110465926032415/mist-20251231x10k.htm"
 },
 "MLTX": {
+"deficit": 673968000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 403500000,
 "src": "10-K XBRL",
@@ -1822,8 +1876,11 @@
 "NKTR": {
 "deficit": 3901463000,
 "deficit_end": "2026-09-30",
-"end": "2026-09-30",
-"src": "est"
+"end": "2026-03-13",
+"nol": 2900000000.0,
+"src": "10-K text",
+"tenk": "2026-03-13",
+"url": "https://www.sec.gov/Archives/edgar/data/906709/000119312526104547/nktr-20251231.htm"
 },
 "NKTX": {
 "deficit": 749834000,
@@ -1899,6 +1956,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1000694/000100069426000007/nvax-20251231.htm"
 },
 "NVCT": {
+"deficit": 142827000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 56100000,
 "src": "10-K XBRL",
@@ -1964,6 +2023,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1285819/000143774926010636/omer20251231_10k.htm"
 },
 "ORIC": {
+"deficit": 817577000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 424300000,
 "src": "10-K XBRL",
@@ -1972,6 +2033,8 @@
 "xbrl_nol": 424300000
 },
 "ORKA": {
+"deficit": 312148000,
+"deficit_end": "2026-09-30",
 "end": "2023-12-31",
 "nol": 208100000,
 "src": "10-K XBRL",
@@ -1980,11 +2043,11 @@
 "xbrl_nol": 208100000
 },
 "OTLK": {
-"deficit": 653540250,
-"deficit_end": "2026-06-30",
-"end": "2026-06-30",
+"deficit": 669927546,
+"deficit_end": "2026-09-30",
+"end": "2026-09-30",
 "src": "est",
-"tenk": "2025-12-19"
+"tenk": "2026-12-18"
 },
 "OVID": {
 "deficit": 374490000,
@@ -2059,6 +2122,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1783183/000119312526073379/phat-20251231.htm"
 },
 "PLX": {
+"deficit": 384997000,
+"deficit_end": "2025-12-31",
 "end": "2025-12-31",
 "nol": 219800000,
 "src": "10-K XBRL",
@@ -2067,6 +2132,8 @@
 "xbrl_nol": 219800000
 },
 "PLYX": {
+"deficit": 106887000,
+"deficit_end": "2026-09-30",
 "end": "2026-03-24",
 "nol": 18700000.0,
 "src": "10-K text",
@@ -2135,8 +2202,13 @@
 "PTGX": {
 "deficit": 84024000,
 "deficit_end": "2026-09-30",
-"end": "2026-09-30",
-"src": "est"
+"end": "2026-02-25",
+"limited": true,
+"nol": 238100000.0,
+"src": "10-K text",
+"tenk": "2026-02-25",
+"url": "https://www.sec.gov/Archives/edgar/data/1377121/000110465926019696/ptgx-20251231x10k.htm",
+"why382": "We have experienced ownership changes in the past, resulting in annual limitations in our ability to use our NOLs and credits."
 },
 "PVLA": {
 "deficit": 197730000,
@@ -2148,6 +2220,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1583648/000119312526133372/pvla-20251231.htm"
 },
 "PYPD": {
+"deficit": 301500000,
+"deficit_end": "2025-12-31",
 "end": "2025-12-31",
 "nol": 257690000,
 "src": "10-K XBRL",
@@ -2164,6 +2238,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1782223/000119312526118532/pyxs-20251231.htm"
 },
 "QTTB": {
+"deficit": 230470000,
+"deficit_end": "2026-09-30",
 "end": "2026-03-10",
 "nol": 423300000.0,
 "src": "10-K text",
@@ -2173,6 +2249,8 @@
 "xbrl_nol": 400000
 },
 "QURE": {
+"deficit": 1524747000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 539200000,
 "src": "10-K XBRL",
@@ -2250,6 +2328,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1812364/000119312526076739/rlay-20251231.htm"
 },
 "RLMD": {
+"deficit": 744095527,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 4765000,
 "src": "10-K XBRL",
@@ -2289,15 +2369,6 @@
 "end": "2026-09-30",
 "src": "est",
 "tenk": "2026-02-25"
-},
-"RYTM": {
-"deficit": 1498183000,
-"deficit_end": "2026-09-30",
-"end": "2026-02-26",
-"nol": 917300000.0,
-"src": "10-K text",
-"tenk": "2026-02-26",
-"url": "https://www.sec.gov/Archives/edgar/data/1649904/000162828026012399/rytm-20251231.htm"
 },
 "RZLT": {
 "deficit": 499929000,
@@ -2383,6 +2454,8 @@
 "tenk": "2026-03-19"
 },
 "SLGL": {
+"deficit": 237010000,
+"deficit_end": "2025-12-31",
 "end": "2025-12-31",
 "nol": 232200000,
 "src": "10-K XBRL",
@@ -2426,6 +2499,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1683553/000119312526097558/sprb-20251231.htm"
 },
 "SPRO": {
+"deficit": 512099000,
+"deficit_end": "2026-09-30",
 "end": "2026-03-26",
 "nol": 226100000.0,
 "src": "10-K text",
@@ -2517,6 +2592,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1160308/000119312526105076/svra-20251231.htm"
 },
 "SYRE": {
+"deficit": 1328961000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 560100000,
 "src": "10-K XBRL",
@@ -2534,6 +2611,8 @@
 "why382": "We have experienced ownership changes in the past and we may also experience additional ownership changes in the future as a result of subsequent shifts in our stock ownership, some of which may be outside of our control."
 },
 "TARS": {
+"deficit": 1120480000,
+"deficit_end": "2026-09-30",
 "end": "2026-02-23",
 "limited": true,
 "nol": 176100000.0,
@@ -2620,6 +2699,8 @@
 "src": "est"
 },
 "TSHA": {
+"deficit": 839477000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 217900000,
 "src": "10-K XBRL",
@@ -2675,6 +2756,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/2022626/000119312526126188/upb-20251231.htm"
 },
 "URGN": {
+"deficit": 999103000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 626700000,
 "src": "10-K XBRL",
@@ -2683,6 +2766,8 @@
 "xbrl_nol": 626700000
 },
 "VANI": {
+"deficit": 168933000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 65351000,
 "src": "10-K XBRL",
@@ -2806,6 +2891,8 @@
 "url": "https://www.sec.gov/Archives/edgar/data/1422142/000119312526104158/whwk-20251231.htm"
 },
 "WVE": {
+"deficit": 1483590000,
+"deficit_end": "2026-09-30",
 "end": "2026-02-26",
 "nol": 501300000.0,
 "src": "10-K text",
@@ -2822,6 +2909,8 @@
 "tenk": "2026-03-13"
 },
 "XENE": {
+"deficit": 1568853000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 932225000,
 "src": "10-K XBRL",
@@ -2884,6 +2973,8 @@
 "tenk": "2026-03-16"
 },
 "ZLAB": {
+"deficit": 2776597000,
+"deficit_end": "2026-09-30",
 "end": "2025-12-31",
 "nol": 2121678000,
 "src": "10-K XBRL",
@@ -2921,6 +3012,8 @@
 "why382": "We performed a Section 382 ownership change analysis through the period ending November 26, 2025 and determined that we experienced ownership changes in 2016, 2020, and 2021, which resulted in a portion of our net operating loss carryforwards being subject to an annual limitation under Section 382 f"
 },
 "ZYME": {
+"deficit": 1009530000,
+"deficit_end": "2026-09-30",
 "end": "2024-12-31",
 "nol": 657995000,
 "src": "10-K XBRL",

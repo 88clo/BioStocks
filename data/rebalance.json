@@ -1,38 +1,214 @@
 {
- "asof": "2026-12-14",
- "nav": 205179394,
+ "asof": "2026-12-18",
+ "nav": 214602597,
  "trades": [
   {
-   "t": "IMNM",
+   "t": "UPB",
    "act": "exit",
    "side": "l",
-   "from": 0.0649,
+   "from": 0.0216,
+   "to": 0,
+   "why": "ranked #31"
+  },
+  {
+   "t": "ACHV",
+   "act": "exit",
+   "side": "l",
+   "from": 0.028,
+   "to": 0,
+   "why": "ranked #56"
+  },
+  {
+   "t": "TRAX",
+   "act": "exit",
+   "side": "s",
+   "from": 0.0306,
+   "to": 0,
+   "why": "ranked #23"
+  },
+  {
+   "t": "KRSA",
+   "act": "exit",
+   "side": "s",
+   "from": 0.0275,
+   "to": 0,
+   "why": "ranked #22"
+  },
+  {
+   "t": "MLYS",
+   "act": "exit",
+   "side": "l",
+   "from": 0.0575,
+   "to": 0,
+   "why": "ranked #47"
+  },
+  {
+   "t": "XENE",
+   "act": "exit",
+   "side": "l",
+   "from": 0.1047,
+   "to": 0,
+   "why": "no longer a Long call"
+  },
+  {
+   "t": "ABVX",
+   "act": "exit",
+   "side": "l",
+   "from": 0.081,
+   "to": 0,
+   "why": "no longer a Long call"
+  },
+  {
+   "t": "AVTX",
+   "act": "exit",
+   "side": "l",
+   "from": 0.0209,
+   "to": 0,
+   "why": "no longer a Long call"
+  },
+  {
+   "t": "ALLO",
+   "act": "exit",
+   "side": "l",
+   "from": 0.0132,
+   "to": 0,
+   "why": "ranked #36"
+  },
+  {
+   "t": "SEPN",
+   "act": "exit",
+   "side": "s",
+   "from": 0.0341,
+   "to": 0,
+   "why": "ranked #17"
+  },
+  {
+   "t": "LYCA",
+   "act": "exit",
+   "side": "s",
+   "from": 0.0343,
+   "to": 0,
+   "why": "ranked #9"
+  },
+  {
+   "t": "ALMS",
+   "act": "exit",
+   "side": "l",
+   "from": 0.0236,
+   "to": 0,
+   "why": "ranked #34"
+  },
+  {
+   "t": "APMD",
+   "act": "exit",
+   "side": "l",
+   "from": 0.0382,
    "to": 0,
    "why": "no longer a Long call"
   },
   {
    "t": "SNDX",
-   "act": "exit",
-   "side": "l",
-   "from": 0.0395,
-   "to": 0,
-   "why": "ranked #36"
-  },
-  {
-   "t": "ALMS",
    "act": "add",
    "side": "l",
    "from": 0,
-   "to": 0.0242,
-   "why": "live rank #1, score 11.0"
+   "to": 0.0361,
+   "why": "live rank #6, score 7.6"
   },
   {
-   "t": "APMD",
+   "t": "INVA",
    "act": "add",
    "side": "l",
    "from": 0,
-   "to": 0.0365,
-   "why": "live rank #14, score 2.6"
+   "to": 0.064,
+   "why": "live rank #7, score 3.9"
+  },
+  {
+   "t": "KROS",
+   "act": "add",
+   "side": "l",
+   "from": 0,
+   "to": 0.0114,
+   "why": "live rank #8, score 6.7"
+  },
+  {
+   "t": "FDMT",
+   "act": "add",
+   "side": "l",
+   "from": 0,
+   "to": 0.0373,
+   "why": "live rank #9, score 5.4"
+  },
+  {
+   "t": "WVE",
+   "act": "add",
+   "side": "l",
+   "from": 0,
+   "to": 0.0276,
+   "why": "live rank #10, score 5.6"
+  },
+  {
+   "t": "LEGN",
+   "act": "add",
+   "side": "l",
+   "from": 0,
+   "to": 0.08,
+   "why": "live rank #11, score 2.2"
+  },
+  {
+   "t": "BCRX",
+   "act": "add",
+   "side": "l",
+   "from": 0,
+   "to": 0.08,
+   "why": "live rank #12, score 0.9"
+  },
+  {
+   "t": "ZLAB",
+   "act": "add",
+   "side": "l",
+   "from": 0,
+   "to": 0.08,
+   "why": "live rank #13, score 2.4"
+  },
+  {
+   "t": "ACAD",
+   "act": "add",
+   "side": "l",
+   "from": 0,
+   "to": 0.08,
+   "why": "live rank #14, score 4.0"
+  },
+  {
+   "t": "XERS",
+   "act": "add",
+   "side": "s",
+   "from": 0,
+   "to": 0.05,
+   "why": "live rank #1, score 0.5"
+  },
+  {
+   "t": "SRRK",
+   "act": "add",
+   "side": "s",
+   "from": 0,
+   "to": 0.05,
+   "why": "live rank #2, score 1.0"
+  },
+  {
+   "t": "INBX",
+   "act": "add",
+   "side": "s",
+   "from": 0,
+   "to": 0.03,
+   "why": "live rank #3, score 0.1"
+  },
+  {
+   "t": "DNLI",
+   "act": "add",
+   "side": "s",
+   "from": 0,
+   "to": 0.05,
+   "why": "live rank #4, score 0.3"
   }
  ],
  "rule": "- Exit a long that has fallen below #25 in the live long ranking (or lost its Long / Strong Buy call), and a short below #8\n    (or no longer a Short call). The buffer (25 vs 15, 8 vs 5) stops names flipping in and out on small score changes.\n  - Fill empty slots with the highest-ranked live names not held, at their live size.\n  - Resize a kept name when its live weight differs from its current weight by more than 2% of NAV.\n  - Otherwise leave it alone. Run weekly (Monday, before the open, on Friday's close) and after a book name's catalyst resolves."

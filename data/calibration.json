@@ -1,27 +1,27 @@
 {
- "w": 0.5,
- "n": 13,
- "brier_ours": 0.2231,
- "brier_market": 0.2231,
- "w_raw": 0.5,
+ "w": 0.516,
+ "n": 23,
+ "brier_ours": 0.1526,
+ "brier_market": 0.1717,
+ "w_raw": 0.529,
  "prior_events": 20,
  "by_source": {
   "ours": {
-   "brier": 0.2231,
-   "n": 13
+   "brier": 0.1526,
+   "n": 23
   },
   "market": {
-   "brier": 0.2231,
-   "n": 10
+   "brier": 0.1717,
+   "n": 19
   },
   "framework": {
    "brier": null,
    "n": 0
   },
   "head_to_head_ours_market": {
-   "n": 10,
-   "ours": 0.1917,
-   "market": 0.2231
+   "n": 19,
+   "ours": 0.1329,
+   "market": 0.1717
   },
   "head_to_head_all_three": {
    "n": 0,
@@ -31,16 +31,32 @@
   },
   "by_event_source": {
    "weekly": 12,
-   "precat": 0,
-   "backfill": 1
+   "precat": 9,
+   "backfill": 2
   },
   "by_outcome_source": {
    "manual": 0,
-   "text": 5,
+   "text": 15,
    "price": 8
   }
  },
  "by_type": [
+  {
+   "type": "Ph3 readout",
+   "n": 7,
+   "our_avg_p": 0.694,
+   "came_good": 0.714,
+   "brier_ours": 0.1149,
+   "brier_market": 0.0969
+  },
+  {
+   "type": "readout",
+   "n": 5,
+   "our_avg_p": 0.394,
+   "came_good": 0.6,
+   "brier_ours": 0.0746,
+   "brier_market": 0.0004
+  },
   {
    "type": "Ph2 readout",
    "n": 4,
@@ -48,14 +64,6 @@
    "came_good": 0.75,
    "brier_ours": 0.2159,
    "brier_market": 0.2845
-  },
-  {
-   "type": "Ph3 readout",
-   "n": 4,
-   "our_avg_p": 0.607,
-   "came_good": 0.5,
-   "brier_ours": 0.1609,
-   "brier_market": 0.0996
   },
   {
    "type": "Ph1 readout",
@@ -74,15 +82,25 @@
    "brier_market": 0.3472
   },
   {
-   "type": "readout",
-   "n": 1,
-   "our_avg_p": 0.65,
+   "type": "PDUFA",
+   "n": 2,
+   "our_avg_p": 0.693,
    "came_good": 1.0,
-   "brier_ours": 0.1225,
-   "brier_market": null
+   "brier_ours": 0.0973,
+   "brier_market": 0.3435
+  },
+  {
+   "type": "FDA decision",
+   "n": 1,
+   "our_avg_p": 0.95,
+   "came_good": 1.0,
+   "brier_ours": 0.0025,
+   "brier_market": 0.0625
   }
  ],
- "lessons": [],
- "built": "2026-12-18",
- "basis": "13 resolved events: our Brier 0.223 vs the market's 0.223."
+ "lessons": [
+  "readout: we gave 39% on average and 60% came good (5 events): we were under-confident; shade new readout odds up."
+ ],
+ "built": "2026-12-21",
+ "basis": "23 resolved events: our Brier 0.153 vs the market's 0.172."
 }

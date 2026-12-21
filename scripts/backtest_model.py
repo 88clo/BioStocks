@@ -11,7 +11,7 @@ Run weekly after snapshot_expect.py.
 """
 import json, glob, pathlib, datetime as dt, bisect, statistics as st
 root = pathlib.Path(__file__).resolve().parents[1]
-snaps = sorted(glob.glob(str(root / "data/expect/*.json")))
+snaps = sorted(glob.glob(str(root / "data/expect/[0-9]*.json")))
 S0 = json.load(open(snaps[-1]))
 def series(t):
     try:
