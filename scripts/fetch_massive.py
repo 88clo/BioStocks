@@ -61,6 +61,10 @@ def main():
     sym = {fp.ALIAS.get(t, t): t for t in ALL}              # Massive symbols use dots (BRK.B), like our tickers
     SPL, META = fp.J(fp.SPLITS_F, {}), fp.J(fp.META_F, {})
     xb = fp.load("XBI"); last = dt.date.fromisoformat(max(xb)) if xb else now.date() - dt.timedelta(days=7)
+    # Dec 21 2026: start from where the store as a whole stops, not just XBI (a Yahoo run cut short on Dec 19 left XBI and 9
+    # names a session ahead of 121 others, which would never have been filled). Names 30+ days behind are treated as halted.
+    ends = sorted(e for e in (max(b) for t in ALL if (b := fp.load(t))) if e >= (last - dt.timedelta(days=30)).isoformat())
+    if ends: last = min(last, dt.date.fromisoformat(ends[len(ends) // 20]))
     args = [a for a in sys.argv[1:] if len(a) == 10 and a[4] == "-" and a[7] == "-"]   # explicit YYYY-MM-DD dates
     if args: dates = [dt.date.fromisoformat(a) for a in args]
     else:

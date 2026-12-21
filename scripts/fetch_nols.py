@@ -258,7 +258,9 @@ def main():
     if "--reparse" in sys.argv:
         out = reparse(); json.dump(out, open(ROOT / "data" / "nol.json", "w"), indent=0, sort_keys=True); summary(out); return
     only = {a.upper() for a in sys.argv[1:]}
-    tick = {v["ticker"].upper(): v["cik_str"] for v in json.load(open(ROOT / "cache" / "company_tickers.json")).values()}
+    tkf = ROOT / "cache" / "company_tickers.json"  # Dec 21 2026: fetch when missing (fresh checkouts have no cache)
+    if not tkf.exists(): tkf.write_text(get("https://www.sec.gov/files/company_tickers.json", raw=True))
+    tick = {v["ticker"].upper(): v["cik_str"] for v in json.load(open(tkf)).values()}
     D = json.load(open(ROOT / "data" / "data.json"))
     todo = [(r["ticker"], f"{int(tick[r['ticker'].upper()]):010d}") for r in D
             if "Acquired" not in (r.get("ta") or "") and r["ticker"].upper() in tick and (not only or r["ticker"].upper() in only)]
