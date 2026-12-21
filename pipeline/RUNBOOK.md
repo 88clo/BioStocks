@@ -386,3 +386,8 @@ ANRO, RZLT and NBTX out of it.
 - **Digest**: post-mortem rows without a label or price move no longer crash it; `--digest` compares calls with the last commit; raise sizes
   come from the prospectus (deal-history), not the 8-K parse.
 - With an empty cache the run takes about 3 hours (NOLs, 13D/G, Form 4, overhang, deal drivers), not 25-40 minutes.
+
+## Phone app updates itself (Dec 21 2026)
+`scripts/build.py` stamps index.html and writes `version.json` (repo root). On a phone or Home Screen app the page fetches version.json on
+opening and on coming back, and reloads when the site has a newer build. Always commit `version.json` together with `index.html`; if it is
+left out nothing breaks, but phones keep the old page.

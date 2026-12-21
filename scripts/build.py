@@ -18,6 +18,9 @@ def rep(m):
     except json.JSONDecodeError: txt = raw
     return txt.replace("</", "<\\/")
 out = re.sub(r"\{\{DATA:([A-Za-z0-9_-]+)\}\}", rep, t)
+# Dec 21 2026: build stamp in the page and in version.json; the phone app compares them and reloads when the site is newer
+import datetime as _dt; _v = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+out = out.replace("{{BUILD}}", _v); (root / "version.json").write_text(json.dumps({"v": _v}) + "\n")
 (root / "index.html").write_text(out, encoding="utf-8")
 print(f"built index.html {len(out)//1024} KB")
 
