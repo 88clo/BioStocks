@@ -2,7 +2,7 @@
      3-month return, our expected return or market cap, filters for longs / shorts / held / catalysts within 30 days, a search
      box, a top strip (paper book vs XBI, the next catalysts, inputs to review) and a bottom sheet with the company card's
      verdict strip and key insights. Turns on by itself under 600px wide; "Full dashboard" switches back (remembered). -->
-<style>
+<style>.ph-my{display:inline-block;margin:12px 8px 6px;padding:5px 10px;border:1px solid var(--line,#ccc);border-radius:14px;background:var(--panel,#fff);color:inherit;font-size:12px;font-weight:600}.ph-myt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:12px 4px 4px}.ph-myr{display:block;width:100%;text-align:left;padding:8px 4px;border:0;border-bottom:1px solid var(--line,#eee);background:none;color:inherit;font-size:13px}.ph-myo{display:block;font-size:12.5px;opacity:.8;margin-top:3px;line-height:1.35;white-space:normal}
 #ph{position:fixed;inset:0;z-index:120;background:var(--bg,#f4f6f8);color:var(--text,#1c2530);display:flex;flex-direction:column;font-size:15px;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 #ph *{box-sizing:border-box}
 #ph .ph-top{flex:0 0 auto;background:var(--panel,#fff);border-bottom:1px solid var(--line,#dde3e8);padding:10px 14px 8px}
@@ -256,7 +256,7 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
   var TOPI=null;function topIdx(){if(TOPI)return TOPI;TOPI={};try{var R=window.TOP20&&TOP20();((R&&R.P)||[]).forEach(function(p,i){TOPI[p.x.t]=i+1;});}catch(e){}return TOPI;}
   function pass(x){var f=ST.f;if(f==='top'&&!topIdx()[x.t])return false;if(f==='l'&&x.sd!=='l')return false;if(f==='s'&&x.sd!=='s')return false;if(f==='h'&&!x.held)return false;if(f==='c'&&!(x.dd!=null&&x.dd>=0&&x.dd<=30))return false;
     if(ST.q){var q=ST.q.toLowerCase().trim();if(q&&x.key.indexOf(q)<0)return false;}return true;}
-  function sk(x){return ST.s==='r3'?x.r3:ST.s==='er'?x.er:x.mc;}
+  function sk(x){return ST.s==='r3'?x.r3:ST.s==='er'?x.er:ST.s==='rank'?-(topIdx()[x.t]||999):x.mc;}
   function srt(a){return a.sort(function(p,q){var A=sk(p),Z=sk(q);if(A==null&&Z==null)return 0;if(A==null)return 1;if(Z==null)return -1;return Z-A;});}
   function row(x){var b=window.BRF,c=b&&b.cb?b.cb(x.r.call):esc(x.r.call||'');
     return '<button class="ph-r" data-t="'+esc(x.t)+'"><span class="ph-t"><b>'+esc(x.t)+'</b>'+(x.held?' <span class="dim" style="font-size:11px">●</span>':'')+'<small>'+esc(x.nm)+'</small></span><span>'+c+'</span><span class="cap">'+mcap(x.mc)+'</span><span '+heat(x.r3)+'>'+pct(x.r3)+'</span><span '+heat(x.er,!x.sd)+'>'+pct(x.er)+'</span><span class="d">'+(x.ev?(x.dd!=null&&x.dd>=0&&x.dd<=30?'<b style="color:var(--text)">'+fd(x.ev.d)+'</b>':x.ev.d&&x.dd!=null&&x.dd>=0?fd(x.ev.d):esc(String(x.ev.lab||'').replace(/^([A-Z][a-z]{2}) '\d\d$/,'$1').replace(/^(early|mid|late)[- ](\d\d)$/i,'$1'))):'')+'</span></button>';}
@@ -271,11 +271,18 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
         if(ST.tri)out.push('<div class="ph-tril">'+T1o.concat(T1.filter(function(x){return !ours(x);})).map(function(x){var b=window.BRF;return '<div class="ph-tri" data-t="'+esc(x.t)+'"><b>'+esc(x.t)+'</b> '+(b&&b.cb?b.cb(x.call):'')+(x.held?' <span class="dim">●</span>':'')+' <span class="dim">'+esc(x.kind)+' · '+fd(x.d)+'</span><br>'+esc(x.h)+(function(){var o=(J('triagedone-data')||{})[x.t+'|'+x.d+'|'+x.kind];return o?'<br><b>'+esc(o.status)+':</b> '+esc(o.note||''):'';})()+(x.move!=null?' <b class="'+cls(x.move)+'">'+pct(x.move,0)+'</b>':'')+'</div>';}).join('')+'</div>');}}
     var n=Object.keys(STALE).length;if(n)out.push('<button class="ph-s" data-go="st"><i>Review</i><span><b class="neg">'+n+'</b> names with news our inputs may not reflect</span></button>');
     return out.join('');}
+  // Dec 20 2026: the owner's 37 reviewed longs (data/owner-longs.json), by the owner's tier, with our call, upside and one-liner
+  function myLongs(){var OL=J('owner-longs');if(!OL||!OL.tiers)return '';var n=OL.tiers.reduce(function(a,t){return a+t.t.length;},0);
+    var h='<button class="ph-my" data-my="1">'+(ST.my?'▾':'▸')+' My '+n+' longs: one-liners</button>';if(!ST.my)return h;
+    var R={};rows().forEach(function(x){R[x.t]=x;});var b=window.BRF;
+    OL.tiers.forEach(function(T){h+='<div class="ph-myt">'+esc(T.k)+'</div>'+T.t.map(function(t){var x=R[t],r=x?x.r:{};var ol=String(r.ol_sum||r.call_reason||'').replace(/&amp;/g,'&').replace(/<[^>]+>/g,'');
+      return '<button class="ph-myr" data-t="'+esc(t)+'"><span><b>'+esc(t)+'</b> '+(b&&b.cb?b.cb(r.call):esc(r.call||''))+(x?' <span '+heat(x.er,!x.sd)+'>'+pct(x.er)+'</span>':'')+'</span><span class="ph-myo">'+esc(ol)+'</span></button>';}).join('');});
+    return h;}
   // the order the reader sees: Top ideas by rank; otherwise area groups in order, each sorted by the active sort
-  function seq(){var R=rows().filter(pass);if(ST.f==='top'){var T=topIdx();return R.sort(function(a,z){return T[a.t]-T[z.t];});}
+  function seq(){var R=rows().filter(pass);if(ST.f==='top'){return srt(R);} // Dec 20 2026: Top ideas follow the sort chips (Rank = book order)
     var G={};R.forEach(function(x){(G[x.area]=G[x.area]||[]).push(x);});return Object.keys(G).sort(function(a,z){var i=ORD.indexOf(a),j=ORD.indexOf(z);return (i<0?99:i)-(j<0?99:j);}).reduce(function(o,k){return o.concat(srt(G[k]));},[]);}
   function list(){var R=rows().filter(pass),open=ST.q||ST.f!=='all';if(!R.length)return '<div class="ph-empty">No names match.</div>';
-    if(ST.f==='top'){var Q=seq();return '<div class="ph-cols"><span>Top ideas · '+Q.length+'</span><span>Call</span><span style="text-align:right">Cap</span><span style="text-align:right">3M</span><span style="text-align:right">Ours</span><span style="text-align:right">Next</span></div>'+Q.map(row).join('');}
+    if(ST.f==='top'){var Q=seq();return '<div class="ph-cols"><span>Top ideas · '+Q.length+'</span><span>Call</span><span style="text-align:right">Cap</span><span style="text-align:right">3M</span><span style="text-align:right">Ours</span><span style="text-align:right">Next</span></div>'+Q.map(row).join('')+myLongs();}
     var G={};R.forEach(function(x){(G[x.area]=G[x.area]||[]).push(x);});var keys=Object.keys(G).sort(function(a,z){var i=ORD.indexOf(a),j=ORD.indexOf(z);return (i<0?99:i)-(j<0?99:j);});
     var lab={r3:'3M',er:'Ours',mc:'Cap'};
     var h='<div class="ph-cols"><span>Name · '+R.length+'</span><span>Call</span><span style="text-align:right">Cap</span><span style="text-align:right">3M</span><span style="text-align:right">Ours</span><span style="text-align:right">Next</span></div>';
@@ -283,7 +290,7 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
       h+='<button class="ph-g'+(op?' op':'')+'" data-g="'+esc(k)+'"><span class="ar">▸</span><b>'+esc(k)+'</b><span>'+A.length+' · '+nL+'L '+nS+'S · 3M <span class="'+cls(m)+'">'+pct(m)+'</span></span></button>';
       if(op)h+=A.map(row).join('');});
     return h;}
-  function chips(){var F=[['top','Top ideas'],['all','All'],['l','Longs'],['s','Shorts'],['h','Held'],['c','Catalyst ≤30d']],S=[['r3','3M return'],['er','Our upside'],['mc','Cap']];
+  function chips(){var F=[['top','Top ideas'],['all','All'],['l','Longs'],['s','Shorts'],['h','Held'],['c','Catalyst ≤30d']],S=(ST.f==='top'?[['rank','Rank']]:[]).concat([['r3','3M return'],['er','Our upside'],['mc','Cap']]);
     return F.map(function(f){return '<button class="ph-c'+(ST.f===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>';}).join('')+'<span class="ph-sep"></span>'+S.map(function(s){return '<button class="ph-c so'+(ST.s===s[0]?' on':'')+'" data-s="'+s[0]+'">↓ '+s[1]+'</button>';}).join('');}
   function draw(){var el=document.getElementById('ph');if(!el)return;el.querySelector('.ph-ch').innerHTML=chips();el.querySelector('.ph-list').innerHTML=list();}
   // no ellipsis survives into the phone card: a "…" left in the source data (a truncated note) is dropped, never shown
@@ -350,9 +357,10 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
     document.body.classList.add('ph-on');draw();
     el.querySelector('.ph-full').onclick=function(){setPref('0');off();};
     var q=el.querySelector('.ph-q'),tm;q.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){ST.q=q.value;el.querySelector('.ph-list').innerHTML=list();},120);};
-    el.addEventListener('click',function(e){var x=e.target.closest('[data-f],[data-s],[data-g],[data-t],[data-go]');if(!x)return;
+    el.addEventListener('click',function(e){var x=e.target.closest('[data-f],[data-s],[data-g],[data-t],[data-go],[data-my]');if(!x)return;
       if(x.dataset.t&&!x.classList.contains('ph-s')){sheet(x.dataset.t);return;}
-      if(x.dataset.f){ST.f=x.dataset.f;draw();return;}
+      if(x.dataset.f){ST.f=x.dataset.f;if(ST.f==='top')ST.s='rank';else if(ST.s==='rank')ST.s='r3';draw();return;}
+      if(x.dataset.my!=null){ST.my=!ST.my;el.querySelector('.ph-list').innerHTML=list();return;}
       if(x.dataset.s){ST.s=x.dataset.s;draw();return;}
       if(x.dataset.g){ST.open[x.dataset.g]=!ST.open[x.dataset.g];el.querySelector('.ph-list').innerHTML=list();return;}
       if(x.dataset.go){var bt=e.target.closest('[data-t]');if(bt){sheet(bt.dataset.t);return;}
@@ -367,3 +375,4 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
   if(document.readyState==='complete')start();else window.addEventListener('load',start);
 })();
 </script>
+<script type="application/json" id="owner-longs">{{DATA:owner-longs}}</script>
