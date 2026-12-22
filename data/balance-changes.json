@@ -1,5 +1,5 @@
 {
-"built": "2026-12-21",
+"built": "2026-12-22",
 "changes": [
 {
 "t": "TARA",
@@ -24,6 +24,14 @@
 "new": 174100000.0,
 "why": "SEC 2026-09-30 $70M + $104M net from 1 offering(s) after it (our inputs of 2026-11-17 predate them)",
 "src": "https://www.sec.gov/Archives/edgar/data/1404281/000119312526503753/d132986d424b5.htm"
+},
+{
+"t": "SANA",
+"field": "fd_shares_m",
+"old": 307.0,
+"new": 329.3703,
+"why": "SEC cover count 329.4M basic (2026-10-29) incl. 29.7M sold after it exceeds our fully-diluted count",
+"src": "https://www.sec.gov/Archives/edgar/data/1770121/000119312526505312/d206605d424b5.htm"
 }
 ]
 }

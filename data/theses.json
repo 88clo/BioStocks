@@ -32,7 +32,7 @@
    ]
   },
   "MLYS": {
-   "th_view": "Long: Lohypto (lorundrostat) was approved on Dec 21 with a broad add-on label, and {cap} against {cash} of cash gives the launch little credit.",
+   "th_view": "Lohypto (lorundrostat) was approved on Dec 21 with a broad add-on label, and {cap} against {cash} of cash gives the launch little credit.",
    "th_miss": "At {cap} with {cash} of cash, the price implies ~{imp} odds of reaching a {oursales} peak; we use {ours}. Approval is settled. The debate is uptake as the #2 aldosterone synthase inhibitor: AstraZeneca's Baxfendy sold only $9M in its first full quarter.",
    "th_cat": "US launch in early January 2027, first sales with 1Q27 results (~May), and Baxfendy sales as the class read-across. We are wrong if Baxfendy sales stay flat through mid-2027 or potassium monitoring keeps primary-care doctors away.",
    "ceo_notes": [
@@ -95,7 +95,7 @@
    ]
   },
   "HRMY": {
-   "th_view": "Long: WAKIX grew to $269M in Q3 (400 net patient adds; FY guide $1.0-1.04B), and cash of {cash} covers a large part of the {cap} cap.",
+   "th_view": "WAKIX grew to $269M in Q3 (400 net patient adds; FY guide $1.0-1.04B), and cash of {cash} covers a large part of the {cap} cap.",
    "th_miss": "At {cap} the market pays for ~{mktsales}/yr of sales against a $1.1B run rate. It prices WAKIX as if orexin agonists end the franchise; we think pitolisant GR (PDUFA Apr 1 2027) and the pediatric label extend it, and TEMPO in Prader-Willi is free optionality.",
    "th_cat": "AET ANDA injunction hearing Jan 26 2027; pitolisant GR PDUFA Apr 1 2027. We are wrong if generic entry is allowed before 2030 or if orexin-agonist launch data show fast switching from WAKIX.",
    "ceo_notes": [
@@ -215,7 +215,7 @@
    ]
   },
   "TARS": {
-   "th_view": "Long: XDEMVY sold $194.6M in Q3 (+64% year on year, >$1B cumulative) as the only approved Demodex blepharitis treatment.",
+   "th_view": "XDEMVY sold $194.6M in Q3 (+64% year on year, >$1B cumulative) as the only approved Demodex blepharitis treatment.",
    "th_miss": "At {cap} the market pays for ~{mktsales}/yr of XDEMVY sales; we model {oursales}. Eye-care launches usually slow after year two, but XDEMVY is still growing over 60% with no direct competitor.",
    "th_cat": "Q4 sales (Feb 2027); TP-04 ocular rosacea and TP-05 Lyme prevention Ph2 toplines (1H 2027). We would cut if quarterly growth falls below 30% or a copay-practices inquiry hits net price.",
    "ceo_notes": [
@@ -248,7 +248,7 @@
    ]
   },
   "SLS": {
-   "th_view": "Short on valuation: REGAL hit overall survival (24.0 vs 14.7 months, HR 0.59, p=0.035, n=126), but the company is worth {cap} for a drug we see peaking at ~$165M.",
+   "th_view": "REGAL hit overall survival (24.0 vs 14.7 months, HR 0.59, p=0.035, n=126), but the company is worth {cap} for a drug we see peaking at ~$165M.",
    "th_miss": "At {cap} the price exceeds what certain approval of GPS would be worth; we use {ours} odds. A single 126-patient trial with p=0.035 in a small AML maintenance niche leaves room for FDA questions, and the cap prices a much larger market.",
    "th_cat": "FDA meeting on the filing strategy (1H 2027). We would cover if FDA agrees REGAL alone supports a BLA and the company shows a path to larger AML settings.",
    "ceo_notes": [
@@ -287,7 +287,7 @@
    ]
   },
   "PGEN": {
-   "th_view": "Short no longer: Papzimeos $72.9M in Q3 (+37% q/q), profitable; ~6.6x run-rate.",
+   "th_view": "Papzimeos $72.9M in Q3 (+37% q/q), profitable; ~6.6x run-rate.",
    "th_miss": "At {cap} the market pays for ~{mktsales}/yr of sales against a $292M run rate after two quarters. With no competitor and a +37% quarter-on-quarter ramp, we think the launch has further to go.",
    "th_cat": "Q4 sales and EMA review outcome (2027). We would cut if quarterly revenue stalls, which would suggest the prevalent patient pool is smaller than modelled.",
    "ceo_notes": [
@@ -353,7 +353,7 @@
    ]
   },
   "ANNX": {
-   "th_view": "Long: tanruprubart is the first drug to beat placebo in Guillain-Barré syndrome with one infusion (Ph3, n=241), where no drug is approved.",
+   "th_view": "At {cap} the price pays for a GBS-only drug: tanruprubart beat placebo with one infusion (Ph3, n=241), but the US filing slipped to 1Q27 because FDA wants IGOS data beside the single trial, and the peak is only {peak}.",
    "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds; we use {ours} because the EU review is under way and the effect is visible from week 1. The discount reflects the unfiled US BLA and short cash runway, not the data.",
    "th_cat": "CHMP final opinion (Jan 2027), then the US BLA (1Q27, with IGOS data). The filing already slipped from 4Q26 and we cut our odds; we would cut again on a negative CHMP opinion or a request for a second trial.",
    "ceo_notes": [
@@ -368,7 +368,7 @@
    ]
   },
   "HELP": {
-   "th_view": "Long: APPROACH (n=222) hit with MADRS −7.6 vs placebo at week 6 and remission 50.9% vs 18.2%, and the stock fell 21% on the day.",
+   "th_view": "APPROACH (n=222) hit with MADRS −7.6 vs placebo at week 6 and remission 50.9% vs 18.2%, and the stock fell 21% on the day.",
    "th_miss": "At {cap} with {cash} of cash, the market implies ~{imp} odds; we use {ours}. The sell-off priced three treatment-related serious side effects and the need for a second trial, but the effect size beats most adjunctive depression drugs.",
    "th_cat": "EMBRACE second pivotal topline (4Q 2027). We would cut if EMBRACE shows less than half APPROACH's effect or more serious psychiatric events.",
    "ceo_notes": [
@@ -394,7 +394,7 @@
    ]
   },
   "GYRE": {
-   "th_view": "Long: CONPRAY (hydronidone) won full NMPA approval for CHB liver fibrosis on Dec 16 with no approved competitor; launch 1H27, NRDL 2027. Gyre owns 69.7% of the operating company, which also sells ETUARY.",
+   "th_view": "CONPRAY (hydronidone) won full NMPA approval for CHB liver fibrosis on Dec 16 with no approved competitor; launch 1H27, NRDL 2027. Gyre owns 69.7% of the operating company, which also sells ETUARY.",
    "th_miss": "At {cap} the market discounts China-only value and the 69.7% ownership of the operating subsidiary; CONPRAY is approved, so the question is launch uptake and NRDL pricing.",
    "th_cat": "CONPRAY launch (1H27) and NRDL application (summer 2027). We would cut on slow uptake or a deep NRDL price cut.",
    "ceo_notes": [
@@ -524,7 +524,7 @@
    "th_cat": "12-week SC proof-of-concept in AD (1H 2027). We would cover if SC dosing every quarter keeps EASI-75 above 50% without conjunctivitis."
   },
   "ATTO": {
-   "th_view": "Short no longer holds: Ph1b 82% vs 22% ≥4-pt itch drop in chronic pruritus at wk 12. Competitor: Galderma's Nemluvio in Ph3 CPUO.",
+   "th_view": "Ph1b 82% vs 22% ≥4-pt itch drop in chronic pruritus at wk 12. Competitor: Galderma's Nemluvio in Ph3 CPUO.",
    "th_cat": "Ph2 starts in CPUO and high-itch AD (1H 2027). We would cover if Ph2 shows dosing every 3-6 months with itch relief beyond nemolizumab."
   },
   "CBIO": {
@@ -584,7 +584,7 @@
    "th_cat": "ASCEND Ph1/2 first patient dosed (YE2026). We would cover on early human biomarker evidence of SYNGAP1 protein increase."
   },
   "CCCC": {
-   "th_view": "Long: cemsidomide showed a 53% response rate at the Ph2 dose in heavily pretreated myeloma, and the company trades near its {cash} of cash.",
+   "th_view": "Cemsidomide showed a 53% response rate at the Ph2 dose in heavily pretreated myeloma, and the company trades near its {cash} of cash.",
    "th_cat": "Cemsidomide and elranatamab combination update. We would cut if responses fall below ~35% in larger cohorts or neutropenia limits dosing."
   },
   "TRXB": {
@@ -624,7 +624,7 @@
    "th_cat": "FDA end-of-Ph2 meeting for alcohol use disorder (Dec 2026). We would cut if FDA does not accept non-invasive fibrosis measures for Ph3."
   },
   "KYTX": {
-   "th_view": "Long: miv-cel is the first CAR-T with a significant registrational result in stiff-person syndrome (49% median walking-speed gain, 92% off immunotherapy at one year).",
+   "th_view": "Miv-cel is the first CAR-T with a significant registrational result in stiff-person syndrome (49% median walking-speed gain, 92% off immunotherapy at one year).",
    "th_cat": "PDUFA Jun 15 2027 (Priority Review). We would cut on a CRL or a request for a randomized trial."
   },
   "AGMB": {
@@ -632,7 +632,7 @@
    "th_cat": "NOV-ERA Ph2b start and STENOVA extension data (YE2026). We would cut if gut-restricted exposure fails to show fibrosis biomarker change."
   },
   "VCRE": {
-   "th_view": "Long: buloxibutid improved FVC by 23 mL vs a 115 mL decline in external controls over 36 weeks in IPF, a rare improvement signal.",
+   "th_view": "Buloxibutid improved FVC by 23 mL vs a 115 mL decline in external controls over 36 weeks in IPF, a rare improvement signal.",
    "th_cat": "ASPIRE 52-week topline (mid-2027). We would cut if placebo-controlled FVC benefit is under 50 mL."
   },
   "OCGN": {
@@ -664,7 +664,7 @@
    "th_cat": "Board decision on the vitiligo program (mid-Jan 2027). We would cut if EPP sales fall >15% as dersimelagon and bitopertin arrive."
   },
   "DTIL": {
-   "th_view": "Short: PBGENE-HBV has paired-biopsy evidence of cccDNA editing in 16 patients, but durable HBsAg loss is unproven.",
+   "th_view": "PBGENE-HBV has paired-biopsy evidence of cccDNA editing in 16 patients, but durable HBsAg loss is unproven.",
    "th_cat": "Ph2 dose selection and PBGENE-DMD safety data (YE2026). We would cover on sustained HBsAg loss off therapy in several patients."
   },
   "PYXS": {
@@ -826,7 +826,7 @@
    "th_cat": "PDUFA Mar 31 2027: approval brings the $31M milestone and royalties; a third CRL would likely end the company."
   },
   "MNOV": {
-   "th_view": "Short: ibudilast in ALS is a non-specific mechanism with a binary Ph2b topline.",
+   "th_view": "Ibudilast in ALS is a non-specific mechanism with a binary Ph2b topline.",
    "th_cat": "COMBAT-ALS topline (YE2026). We would cover on a 25%+ slowing of ALSFRS-R decline."
   },
   "FBIO": {

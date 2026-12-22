@@ -1,26 +1,30 @@
-# Daily refresh, prices as of 2026-12-17
+# Daily refresh, prices as of 2026-12-21
 
-**Book:** +0.1% on the day vs XBI +2.6%; −15.8% since 2026-11-27 vs XBI +1.3% (NAV $211M, marked 2026-12-17).
+**Book:** −1.1% on the day vs XBI −0.2%; −15.1% since 2026-11-27 vs XBI −0.2% (NAV $212M, marked 2026-12-21).
 
-**Prices:** not refreshed (Yahoo is refusing requests; standing down 12h); figures stay at the 2026-12-17 close.
+**Needs attention (2):**
+- ZLAB (held) long · 2026-12-21 · financing: Item 1.01: On December 17, 2026, Zai Lab Limited (the “Company”) entered into a new debt facility with Industrial Bank Co., Ltd.… [filing](https://www.sec.gov/Archives/edgar/data/1704292/000162828026080654/)
+- GLSI short · 2026-12-22 · financing: Greenwich LifeSciences Announces $1.0 Million Private Placement with — It has entered into a securities purchase agreement with its Chairman of the Board, Kenneth Hallock, for the purchase and sale of 62,305… [filing](https://www.sec.gov/Archives/edgar/data/1799788/000149315226057775/)
+- Already in our inputs: MLYS, NBTX
 
-**Needs attention:** nothing new that changes inputs.
-- Already in our inputs: AAPG, ABSI, ANNX, CUVL, ERAS, GYRE, HRMY, KYTX, MLTX, MSLE, PDSB, RYTM, RZLT, XENE
+**Worth a look (16, top 10):**
+- SRRK (held) strong short · 2026-12-22 · filing, no press release (items 1.01): (no headline) [filing](https://www.sec.gov/Archives/edgar/data/1727196/000119312526506112/)
+- ACIU long · 2026-12-21 · management change: AC Immune Appoints Dr. Francesca Capotosti as Chief Scientific Officer to Advance Wholly-owned Programs ​ ​ ● Highly regarded — AC Immune SA (NASDAQ: ACIU), a clinical-stage biopharma company targeting the key pathologic misfolded proteins and pathways that drive… [filing](https://www.sec.gov/Archives/edgar/data/1651625/000165162526000029/)
+- AUTL long · 2026-12-21 · guidance: autlex-991pr211226 Autolus Therapeutics Reports Anticipated Full-Year 2026 AUCATZYL® — Anticipated unaudited full-year 2026 AUCATZYL® (obecabtagene autoleucel; obe-cel) net product revenue. AUCATZYL® Full-Year 2026 Commercial… [filing](https://www.sec.gov/Archives/edgar/data/1730463/000173046326000156/)
+- CLYM short · 2026-12-21 · management change: Climb Bio Appoints Seasoned Biotech Leader Lonnel Coats to its Board of — The appointment of Lonnel Coats to the Company’s Board of Directors (the “Board”) as an independent director and that Stephen Thomas, Ph.D.… [filing](https://www.sec.gov/Archives/edgar/data/1768446/000119312526503979/)
+- CTY short · 2026-12-21 · price shock: -18% vs XBI in one day, no company filing (−18% vs XBI)
+- EBS short · 2026-12-21 · price shock: +12% vs XBI in one day, no company filing (+12% vs XBI)
+- EIKN long · 2026-12-21 · price shock: +16% vs XBI in one day, no company filing (+16% vs XBI)
+- MGNX long · 2026-12-21 · other news: Item 8.01: On December 21, 2026, MacroGenics, Inc. (the “Company”) issued a press release announcing that it plans to no longer… [filing](https://www.sec.gov/Archives/edgar/data/1125345/000112534526000083/)
+- SANA short · 2026-12-21 · conference data: Sana Biotechnology Announces Execution of $100 — It has entered into a securities purchase agreement for a registered direct offering, providing for the issuance and sale of 29,735,314… (+32% vs XBI) [filing](https://www.sec.gov/Archives/edgar/data/1770121/000119312526505350/)
+- SANA short · 2026-12-21 · other news: Item 8.01: On December 21, 2026, Sana Biotechnology, Inc. (the “Company”) announced that the U.S. (+32% vs XBI) [filing](https://www.sec.gov/Archives/edgar/data/1770121/000119312526504334/)
 
-**Worth a look (28, top 10):**
-- TRAX (held) short · 2026-12-17 · filing, no press release (items 5.02): (no headline) [filing](https://www.sec.gov/Archives/edgar/data/2091349/000119312526501348/)
-- ABVX (held) strong buy · 2026-12-15 · price shock: +9% vs XBI in one day, no company filing (+9% vs XBI)
-- ELDN long · 2026-12-18 · filing, no press release (items 1.01): (no headline) [filing](https://www.sec.gov/Archives/edgar/data/1404281/000119312526501862/)
-- ELDN long · 2026-12-17 · filing, no press release (items 1.02,8.01): (no headline) [filing](https://www.sec.gov/Archives/edgar/data/1404281/000119312526501509/)
-- TNYA long · 2026-12-17 · filing, no press release (items 5.02): (no headline) [filing](https://www.sec.gov/Archives/edgar/data/1858848/000119312526500388/)
-- CMPX long · 2026-12-16 · filing, no press release (items 5.02): (no headline) [filing](https://www.sec.gov/Archives/edgar/data/1738021/000117184326008111/)
-- CLDX long · 2026-12-15 · management change: Celldex Announces Appointment of Robert Mecca as Chief — The appointment of Robert Mecca as Senior Vice President and Chief Financial Officer, effective January 4, 2027. Mr. [filing](https://www.sec.gov/Archives/edgar/data/744218/000110465926137326/)
-- DERM long · 2026-12-15 · price shock: +13% vs XBI in one day, no company filing (+13% vs XBI)
-- FATE long · 2026-12-15 · price shock: +18% vs XBI in one day, no company filing (+18% vs XBI)
-- NRIX long · 2026-12-15 · conference data: Nurix Logo] Nurix Therapeutics Presents Updated Phase 1 Data at ASH 2026 Demonstrating Durable Responses to Bexobrutideg in… — -Naïve Patients At 600 mg once daily, bexobrutideg achieved an 83.3% objective response rate (ORR) in 66 evaluable patients previously… [filing](https://www.sec.gov/Archives/edgar/data/1549595/000154959526000061/)
+**Big moves (last day, vs XBI):** book: GPCR −6%, INBX +5%, WVE −4%, OCUL −3%, KROS +2% · others: SANA +32% (Item 8.01: On December 21, 2026, Sana Biotechnology, Inc. (the “Compan), CTY −18%, FTH +17%, ANNX +14%, YARW −14%
 
-**Routine filings skipped:** 31 · **Inputs to review:** 0 · **Consistency:** 57 issues (0 high)
+**Odds frozen before catalysts:** 180 events (66 lead events due within 2 weeks).
 
-**Call changes today:** DMRA short→strong short; ANTX watch→avoid; PMVP long→strong buy; FTH watch→long; NVCT watch→long; BDTX watch→long; KZIA watch→avoid; TNYA watch→long; HUMA watch→long; OTLK long→watch; QTTB watch→long; PROK watch→long; DYN watch→long; XENE strong buy→long; PRTA watch→long; CUVL watch→long; KRSA strong short→short
+**Routine filings skipped:** 15 · **Inputs to review:** 0 · **Consistency:** 124 issues (0 high)
 
-_Filings since 2026-12-15; run took 5 min._
+**Call changes today:** DMRA short→strong short; CELC watch→long; FTH watch→short; EIKN long→watch; MLYS long→watch; ABSI strong short→short; INCY watch→long; VRCA watch→avoid; EPRX short→watch; ANNX watch→short; ASMB short→watch; GYRE watch→avoid; BIOA long→watch; HRMY long→watch; NMRA watch→long; NERV watch→long; BLSM watch→short; ADRX watch→long
+
+_Filings since 2026-12-21; run took 3 min._

@@ -1,5 +1,5 @@
 {
-"built": "2026-12-21",
+"built": "2026-12-22",
 "summary": {
 "issues": 124,
 "waived": 62,
@@ -567,15 +567,6 @@
 ]
 },
 {
-"t": "ZLAB",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $901M vs SEC $560M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "AURA",
 "check": "balance",
 "severity": "low",
@@ -783,15 +774,6 @@
 ]
 },
 {
-"t": "PRAX",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $1286M vs SEC $2224M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "AXSM",
 "check": "balance",
 "severity": "low",
@@ -812,7 +794,7 @@
 {
 "t": "NMRA",
 "check": "balance",
-"severity": "low",
+"severity": "med",
 "detail": "cash: our cash $57M vs SEC $86M at 2026-09-30; our inputs may include a pro forma raise",
 "fields": [
 "cash"
@@ -846,10 +828,28 @@
 ]
 },
 {
+"t": "SRRK",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $619M vs SEC $414M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "PRAX",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $1286M vs SEC $2224M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
 "t": "XLO",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $164M vs price x SEC shares $59M",
+"detail": "market cap $159M vs price x SEC shares $57M",
 "fields": [
 "mc"
 ]
@@ -867,7 +867,7 @@
 "t": "ELOX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $156M vs price x SEC shares $56M",
+"detail": "market cap $154M vs price x SEC shares $55M",
 "fields": [
 "mc"
 ]
@@ -876,7 +876,7 @@
 "t": "IMUX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $39M vs price x SEC shares $14M",
+"detail": "market cap $37M vs price x SEC shares $14M",
 "fields": [
 "mc"
 ]
