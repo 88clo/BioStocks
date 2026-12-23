@@ -36,6 +36,11 @@ def tickers():
     ipo = json.load(open(root/"data/ipo-data.json"))
     t |= {r["ticker"] for r in ipo.get("recent", []) + ipo.get("upcoming", []) if r.get("ticker")}
     t |= {"XBI", "IBB"}  # benchmarks: set_asof, the book mark and every vs-XBI measure need them (Dec 15 2026)
+    try:  # Friends page (Dec 23 2026): friends' holdings we do not cover (e.g. NVO) and its comparison benchmarks (VOO)
+        fr = json.load(open(root/"data/friends.json"))
+        t |= {h for f in fr.get("friends", []) for h in f.get("holdings", [])}
+        t |= set(fr.get("external") or {}) | {b["t"] for b in fr.get("benchmarks", [])}
+    except Exception: pass
     return sorted(x for x in t if x)
 def yq(tk): return ALIAS.get(tk, tk).replace(".", "-")
 def J(p, d):

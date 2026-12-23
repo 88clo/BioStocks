@@ -65,30 +65,37 @@ def main():
     except Exception: pass
     today = dt.date.today().isoformat()
     import os
-    for t in (fr.get("external") or {}):
-        if os.environ.get("FRIENDS_NO_FETCH"):
-            old = (prev.get("ext") or {}).get(t)
-            if old: out["ext"][t] = old
-            continue
-        old = (prev.get("ext") or {}).get(t)
-        if old and old.get("fetched") == today:
-            out["ext"][t] = old; continue
+    def outside(t, old):
+        """an uncovered ticker or benchmark: data/px first (the nightly price job keeps it once listed), else Yahoo once a day"""
+        p = D / "px" / f"{t}.csv"
+        pts = from_csv(p) if p.exists() else []
+        if pts and (end - pts[-1][0]).days <= 7:
+            last = pts[-1]; ye = [c for d, c in pts if d.year == last[0].year - 1]; w = weekly(pts, end)
+            return dict(w or {}, src="px", price=r4(last[1]), price_d=last[0].isoformat(), ytd=round(last[1] / ye[-1] - 1, 4) if ye else None)
+        if old and (old.get("fetched") == today or os.environ.get("FRIENDS_NO_FETCH")): return old
+        if os.environ.get("FRIENDS_NO_FETCH"): return None
         try:
-            from yahoo import get, Blocked
+            from yahoo import get
             body = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=2y&interval=1d")
             res = json.loads(body)["chart"]["result"][0]
             ts, cl = res["timestamp"], res["indicators"]["quote"][0]["close"]
             pts = sorted((dt.datetime.utcfromtimestamp(a).date(), c) for a, c in zip(ts, cl) if c)
-            last = pts[-1]
-            ye = [c for d, c in pts if d.year == last[0].year - 1]
-            w = weekly(pts, last[0])
-            out["ext"][t] = dict(w or {}, fetched=today, price=r4(last[1]), price_d=last[0].isoformat(),
-                                 ytd=round(last[1] / ye[-1] - 1, 4) if ye else None)
+            last = pts[-1]; ye = [c for d, c in pts if d.year == last[0].year - 1]; w = weekly(pts, min(end, last[0]))
+            return dict(w or {}, fetched=today, price=r4(last[1]), price_d=last[0].isoformat(), ytd=round(last[1] / ye[-1] - 1, 4) if ye else None)
         except Exception as e:
-            if old: out["ext"][t] = old
             print(f"friends: {t} price fetch skipped ({type(e).__name__})")
+            return old
+    out["bm"] = {}
+    for t in (fr.get("external") or {}):
+        v = outside(t, (prev.get("ext") or {}).get(t))
+        if v: out["ext"][t] = v
+    for b in fr.get("benchmarks", []):
+        t = b["t"]; v = out["t"].get(t) or outside(t, (prev.get("bm") or {}).get(t))
+        if not out["t"].get(t) and (D / "px" / f"{t}.csv").exists():
+            pts = from_csv(D / "px" / f"{t}.csv"); v = weekly(pts, end) or v
+        if v: out["bm"][t] = v
     json.dump(out, open(OUT, "w"), separators=(",", ":"))
-    print(f"friends-px: {len(out['t'])} covered, {len(out['ext'])} external, as of {out['asof']}")
+    print(f"friends-px: {len(out['t'])} covered, {len(out['ext'])} external, benchmarks {sorted(out['bm'])}, as of {out['asof']}")
 
 if __name__ == "__main__":
     main()

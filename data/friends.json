@@ -111,7 +111,19 @@
    "mkt": "Expects 2026 sales to fall 5–13% on lower US prices and competition",
    "eff": "Wegovy pill passed 5 million US prescriptions by August",
    "why_s": "−21% this year: price cuts, ground lost to Eli Lilly, trial failures",
-   "next_s": "2027 forecast, early February"
+   "next_s": "2027 forecast, early February",
+   "shares": 4408355419,
+   "shares_src": "https://en.arincen.com/instruments/NVO/market-cap"
   }
- }
+ },
+ "benchmarks": [
+  {
+   "t": "XBI",
+   "name": "XBI biotech index"
+  },
+  {
+   "t": "VOO",
+   "name": "VOO S&P 500"
+  }
+ ]
 }
