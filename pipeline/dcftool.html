@@ -1,0 +1,141 @@
+<!-- DCF tool (Dec 23 2026): the dashboard's rNPV engine reduced to eight editable inputs, with every step shown.
+     Prefills come from the engine itself (dcfCat, yrsToApproval, valParts, c3vals in template.html / v3.html), so the starting point is the
+     company's own assumptions; the year-by-year sales curve, costs and tax follow dcfRun. Research › DCF tool. -->
+<style>
+.dt-wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:1000px){.dt-wrap{grid-template-columns:1fr}}
+.dt-box{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px}
+.dt-h{font-size:12.5px;font-weight:700;margin:0 0 8px}.dt-h span{font-weight:400;color:var(--dim);font-size:11.5px}
+.dt-pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.dt-pick input,.dt-pick select{font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);min-height:34px}
+.dt-btn{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:7px;padding:6px 12px;cursor:pointer;min-height:34px}
+.dt-btn:hover{background:var(--raised)}
+.dt-in{display:grid;grid-template-columns:1fr 92px;gap:2px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.dt-in:first-of-type{border-top:0}
+.dt-in label{font-size:12.5px;font-weight:600}.dt-in input[type=number]{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);width:100%;text-align:right;font-variant-numeric:tabular-nums}
+.dt-in input[type=range]{grid-column:1/-1;width:100%;margin:2px 0 0}
+.dt-in .w{grid-column:1/-1;font-size:11px;color:var(--dim);line-height:1.35}
+.dt-in.chg label::after{content:' ●';color:#f2a600;font-size:10px}
+.dt-fx{font-size:11.5px;color:var(--dim);line-height:1.5;margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.dt-fx b{color:var(--text);font-weight:600}
+.dt-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 12px}
+.dt-out div{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 12px}
+.dt-out b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.dt-out span{font-size:11.5px;color:var(--dim)}
+.dt-up{color:#15803d}.dt-dn{color:#b91c1c}
+.dt-br{font-size:12.5px;font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%}
+.dt-br td{padding:4px 6px;border-bottom:1px solid var(--line)}.dt-br td:last-child{text-align:right;white-space:nowrap}.dt-br tr.t td{font-weight:700;border-bottom:0;border-top:2px solid var(--text)}
+.dt-br .op{color:var(--dim);width:18px}
+.dt-tbl{overflow-x:auto}.dt-yr{border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dt-yr th,.dt-yr td{padding:3px 7px;text-align:right;border-bottom:1px solid var(--line)}.dt-yr th:first-child,.dt-yr td:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}
+.dt-yr th{font-weight:500;color:var(--dim)}.dt-yr tr.s td{font-weight:700}
+.dt-grid{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.dt-grid th{font-weight:500;color:var(--dim);padding:3px 6px}.dt-grid td{padding:5px 8px;text-align:right;border-radius:4px;min-width:58px}
+.dt-grid td.base{outline:2px solid var(--text);outline-offset:-2px}
+.dt-tor{display:grid;gap:5px;font-size:12px}
+.dt-tr{display:grid;grid-template-columns:190px 1fr 150px;gap:8px;align-items:center}
+.dt-tr .bar{position:relative;height:14px}.dt-tr .bar i{position:absolute;top:0;height:14px;border-radius:3px}.dt-tr .bar s{position:absolute;top:-3px;width:1px;height:20px;background:var(--text)}
+.dt-tr .v{font-variant-numeric:tabular-nums;color:var(--dim);font-size:11.5px}
+.dt-sec{margin:0 0 12px}
+.dt-note{font-size:11.5px;color:var(--dim);line-height:1.5}
+</style>
+<script>
+(function(){
+  window.BRF_PAGES=window.BRF_PAGES||{};
+  var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function M(v){if(v==null||!isFinite(v))return '—';var a=Math.abs(v),s=v<0?'−':'';return s+'$'+(a>=1e9?(a/1e9).toFixed(2)+'B':a>=1e7?Math.round(a/1e6)+'M':(a/1e6).toFixed(1)+'M');}
+  function m0(v){if(v==null||!isFinite(v))return '—';var x=Math.round(v/1e6);return (x<0?'−':'')+Math.abs(x).toLocaleString('en-US');}
+  function P(v,d){if(v==null||!isFinite(v))return '—';var x=(v*100).toFixed(d||0);return (+x>0?'+':'')+x.replace('-','−')+'%';}
+  function pc(v){return v==null||!isFinite(v)?'—':Math.round(v*100)+'%';}
+  function U(v){if(v==null||!isFinite(v))return '—';return (v<0?'−':'')+'$'+(Math.abs(v)>=100?Math.round(Math.abs(v)):Math.abs(v).toFixed(2));}
+  function rowOf(t){var ix=(window.BRF&&window.BRF.IDX||{})[t];return (ix!=null&&typeof DATA!=='undefined')?DATA[ix]:null;}
+  var S={t:'RNAC',inp:null,base:null,fx:null,eng:null,err:''};
+  var TAX=0.21,RDT=0.05;
+  // the eight inputs: key, label, unit, step, slider range (relative to the prefill), one-line meaning
+  var IN=[
+    ['peak','Peak net sales','$M',10,function(b){return [0,Math.max(200,b*3)];},'Yearly sales at peak, after rebates. The single biggest driver.'],
+    ['odds','Odds of approval','%',1,function(){return [0,100];},'Chance the lead program reaches the market. Clinical risk lives only here.'],
+    ['yrs','Years to approval','yrs',0.25,function(){return [0,10];},'From today to the approval year; sales start the year after.'],
+    ['ramp','Years from launch to peak','yrs',1,function(){return [1,12];},'Sales follow an S-curve from launch to peak.'],
+    ['life','Years of exclusivity after launch','yrs',1,function(){return [4,20];},'Peak sales hold until patents or orphan exclusivity run out; then they erode.'],
+    ['cost','Operating costs at peak','% of sales',1,function(){return [10,90];},'Manufacturing (COGS) + sales and admin (SG&A) + post-launch R&D, as a share of sales.'],
+    ['rate','Discount rate','%',0.5,function(){return [5,20];},'Cost of capital. Not a risk premium: the odds already carry the clinical risk.'],
+    ['dev','Development and overhead to launch','$M',5,function(b){return [0,Math.max(100,b*3)];},'Today’s value of the remaining trials, filing and company overhead until launch, weighted by the chance the program is still alive each year.']
+  ];
+  function prefill(r){var c=dcfCat(r),y=yrsToApproval(r),v=null,sc=null;try{v=valParts(r);}catch(e){}try{r._sc=undefined;sc=scen(r);}catch(e){}
+    var cv=sc?{p:sc.pu!=null?sc.pu:sc.p,pi:sc.pImp,ev:sc.EV}:null;
+    if(!c||y==null)return null;var sh=r.mc&&r.price?r.mc/r.price:null;
+    var odds=cv&&cv.p!=null?cv.p:r.pos;
+    var late=v&&v.dcf&&v.dcf.ramp?v.dcf.ramp:c.ramp;
+    return {inp:{peak:(r.peak_sales||0)/1e6,odds:Math.round((odds||0)*100),yrs:y,ramp:late,life:c.life,cost:Math.round((c.cogs+c.sgna+RDT)*100),rate:((window.DCF_A&&DCF_A.discount_rate.value)||0.1)*100,dev:Math.round(((v&&v.cost)||0)/1e6)},
+      fx:{cat:c,cash:r.cash||0,debt:r.debt||0,sh:sh,px:r.price,mc:r.mc,floor:c.sgna_floor||0,ero:c.erosion||5,ours:r.pos,cal:cv&&cv.p,pi:cv&&cv.pi,name:r.nick||r.name,stage:r.stage,ind:r.ind_short||r.indication,drug:r.drug},
+      eng:{ev:cv?cv.ev:null,npv:v&&v.dcf?v.dcf.npv:null,cost:v?v.cost:null}};}
+  // the model: one product's cash flows if approved (as dcfRun, 100% owned, no partner terms or one-time-therapy cap), then the rNPV
+  function model(I,F){var L=Math.max(0,I.yrs),ramp=Math.max(1,I.ramp),life=Math.max(1,I.life),ero=F.ero,peak=I.peak*1e6,rate=I.rate/100,cr=I.cost/100,end=Math.ceil(L)+life+ero+1;
+    var rows=[],npv=0,nol=0;for(var t=1;t<=end;t++){var since=t-L,sales=0;
+      if(since<=0)sales=0;else if(since<=ramp){var x=since/ramp,k=8,lo=1/(1+Math.exp(k/2)),hi=1/(1+Math.exp(-k/2));sales=peak*((1/(1+Math.exp(-k*(x-.5)))-lo)/(hi-lo));}
+      else if(since<=life)sales=peak;else sales=peak*Math.exp(-3*(since-life)/Math.max(1,ero));
+      // launch sales force (as the engine): SG&A is at least the category floor once selling, and half of it is spent in the approval year
+      var vc=sales*cr,sg=sales*(F.cat.sgna||0),floor=F.floor||0,extra=0;if(since>0){if(sg<floor)extra=floor-sg;}else if(since>-1)extra=floor*0.5;
+      var ebit=sales-vc-extra,tax=0;if(ebit<0)nol+=-ebit;else{var u=Math.min(nol,ebit);nol-=u;tax=(ebit-u)*TAX;}
+      var cf=ebit-tax,df=1/Math.pow(1+rate,t),pv=cf*df;npv+=pv;rows.push({t:t,sales:sales,costs:vc+extra,ebit:ebit,tax:tax,cf:cf,df:df,pv:pv});}
+    var nc=F.cash-F.debt,risk=I.odds/100*npv,val=risk-I.dev*1e6+nc,ps=F.sh?val/F.sh:null;
+    var implied=npv>0&&F.mc?(F.mc-nc+I.dev*1e6)/npv:null;
+    return {rows:rows,npv:npv,risk:risk,nc:nc,val:val,ps:ps,up:ps&&F.px?ps/F.px-1:null,impl:implied};}
+  function ctl(){return S.inp;}
+  function inputsHtml(){return IN.map(function(d){var k=d[0],v=S.inp[k],b=S.base[k],rg=d[4](b),chg=Math.abs(v-b)>1e-9;
+    return '<div class="dt-in'+(chg?' chg':'')+'" title="Prefill: '+b+' '+d[2]+'"><label for="dt-'+k+'">'+d[1]+' <span style="font-weight:400;color:var(--dim)">'+d[2]+'</span></label><input type="number" id="dt-'+k+'" data-k="'+k+'" step="'+d[3]+'" value="'+(+v.toFixed(2))+'">'+
+      '<input type="range" data-k="'+k+'" min="'+rg[0]+'" max="'+rg[1]+'" step="'+d[3]+'" value="'+v+'" aria-label="'+d[1]+'"><div class="w">'+d[5]+(chg?' · <b>was '+(+b.toFixed(2))+'</b>':'')+'</div></div>';}).join('');}
+  function fixedHtml(){var F=S.fx,c=F.cat;return '<div class="dt-fx">Fixed from the company and its category (<b>'+E(c.label)+'</b>): net cash <b>'+M(F.cash-F.debt)+'</b> (cash '+M(F.cash)+', debt '+M(F.debt)+'), <b>'+(F.sh?(F.sh/1e6).toFixed(1)+'M':'—')+'</b> shares, price <b>'+U(F.px)+'</b>; tax <b>21%</b> with losses carried forward; launch sales force at least <b>'+M(F.floor)+'</b> a year; after exclusivity sales fall to ~5% over <b>'+F.ero+'</b> years. Cost split for this category: COGS '+pc(c.cogs)+', SG&amp;A '+pc(c.sgna)+', R&amp;D tail 5%.</div>';}
+  function outHtml(R){var F=S.fx,up=R.up;return '<div class="dt-out"><div><b class="'+(up>=0?'dt-up':'dt-dn')+'">'+U(R.ps)+'</b><span>value per share</span></div><div><b>'+U(F.px)+'</b><span>price today</span></div><div><b class="'+(up>=0?'dt-up':'dt-dn')+'">'+P(up)+'</b><span>upside</span></div><div><b>'+pc(R.impl)+'</b><span>odds the price implies</span></div><div><b>'+M(R.npv)+'</b><span>DCF if approved</span></div></div>';}
+  function bridgeHtml(R){var F=S.fx,I=S.inp;return '<table class="dt-br"><tr><td class="op"></td><td>DCF of the product if approved (sum of the PV row below)</td><td>'+M(R.npv)+'</td></tr>'+
+    '<tr><td class="op">×</td><td>Odds of approval</td><td>'+pc(I.odds/100)+'</td></tr>'+
+    '<tr><td class="op">=</td><td>Risk-adjusted value of the lead</td><td>'+M(R.risk)+'</td></tr>'+
+    '<tr><td class="op">−</td><td>Development and overhead to launch</td><td>'+M(I.dev*1e6)+'</td></tr>'+
+    '<tr><td class="op">+</td><td>Net cash</td><td>'+M(R.nc)+'</td></tr>'+
+    '<tr class="t"><td class="op">=</td><td>Equity value · ÷ '+(F.sh?(F.sh/1e6).toFixed(1)+'M':'—')+' shares</td><td>'+M(R.val)+' · '+U(R.ps)+'</td></tr></table>';}
+  function yearsHtml(R){var rows=R.rows,yr0=(new Date()).getUTCFullYear(),cut=rows.length;while(cut>1&&Math.abs(rows[cut-1].pv)<5e5)cut--;rows=rows.slice(0,Math.min(rows.length,cut+1));
+    var hdr='<tr><th>$M</th>'+rows.map(function(x){return '<th>'+(yr0+x.t)+'</th>';}).join('')+'</tr>';
+    var line=function(l,f,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td>'+rows.map(function(x){return '<td>'+f(x)+'</td>';}).join('')+'</tr>';};
+    return '<div class="dt-tbl"><table class="dt-yr">'+hdr+line('Sales',function(x){return m0(x.sales);})+line('− Operating costs',function(x){return m0(-x.costs);})+line('= Operating profit',function(x){return m0(x.ebit);})+
+      line('− Tax',function(x){return m0(-x.tax);})+line('= Cash flow',function(x){return m0(x.cf);})+line('× Discount factor',function(x){return x.df.toFixed(2);})+line('= Present value',function(x){return m0(x.pv);},'s')+'</table></div>';}
+  function heat(ps,px){if(ps==null||!px)return '';var r=ps/px-1,a=Math.min(.55,Math.abs(r)*.35+.06);return 'background:'+(r>=0?'rgba(21,128,61,':'rgba(185,28,28,')+a.toFixed(2)+')';}
+  function gridHtml(){var I=S.inp,F=S.fx,od=[],pk=[1,.5,.75,1.25,1.5].map(function(m){return m;});var o0=I.odds;
+    for(var o=Math.max(0,o0-30);o<=Math.min(100,o0+30)+1e-9;o+=10)od.push(Math.round(o));if(od.indexOf(Math.round(o0))<0){od.push(Math.round(o0));od.sort(function(a,b){return a-b;});}
+    var mul=[.5,.75,1,1.25,1.5];
+    var h='<table class="dt-grid"><tr><th>odds ↓ · peak →</th>'+mul.map(function(m){return '<th>'+M(I.peak*1e6*m)+'</th>';}).join('')+'</tr>';
+    od.forEach(function(o){h+='<tr><th>'+o+'%</th>'+mul.map(function(m){var J=Object.assign({},I,{odds:o,peak:I.peak*m}),R=model(J,F),b=(Math.round(o0)===o&&m===1);return '<td class="'+(b?'base':'')+'" style="'+heat(R.ps,F.px)+'" title="'+o+'% odds, '+M(J.peak*1e6)+' peak: '+U(R.ps)+' ('+P(R.up)+')">'+U(R.ps)+'</td>';}).join('')+'</tr>';});
+    return h+'</table><div class="dt-note" style="margin-top:4px">Value per share; green above today’s price ('+U(F.px)+'), red below; the outlined cell is the current case.</div>';}
+  function torHtml(R0){var I=S.inp,F=S.fx,sw=[['peak','Peak sales ±30%',function(v){return v*.7;},function(v){return v*1.3;}],['odds','Odds ±15 points',function(v){return Math.max(0,v-15);},function(v){return Math.min(100,v+15);}],
+      ['yrs','Approval 1 year later / sooner',function(v){return v+1;},function(v){return Math.max(0,v-1);}],['ramp','Ramp 2 years slower / faster',function(v){return v+2;},function(v){return Math.max(1,v-2);}],
+      ['life','Exclusivity 3 years shorter / longer',function(v){return Math.max(1,v-3);},function(v){return v+3;}],['cost','Costs +10 / −10 points',function(v){return Math.min(95,v+10);},function(v){return Math.max(5,v-10);}],
+      ['rate','Discount rate +2 / −2 points',function(v){return v+2;},function(v){return Math.max(1,v-2);}],['dev','Development cost +30% / −30%',function(v){return v*1.3;},function(v){return v*.7;}]];
+    var T=sw.map(function(s){var lo=Object.assign({},I),hi=Object.assign({},I);lo[s[0]]=s[2](I[s[0]]);hi[s[0]]=s[3](I[s[0]]);var a=model(lo,F).ps,b=model(hi,F).ps;return {l:s[1],a:a,b:b,w:Math.abs(b-a)};}).sort(function(x,y){return y.w-x.w;});
+    var mn=Math.min.apply(null,T.map(function(x){return Math.min(x.a,x.b);}).concat([R0.ps,F.px])),mx=Math.max.apply(null,T.map(function(x){return Math.max(x.a,x.b);}).concat([R0.ps,F.px])),sp=(mx-mn)||1,X=function(v){return ((v-mn)/sp*100).toFixed(1)+'%';};
+    return '<div class="dt-tor">'+T.map(function(x){var l=Math.min(x.a,x.b),h=Math.max(x.a,x.b);return '<div class="dt-tr"><span>'+x.l+'</span><div class="bar"><i style="left:'+X(l)+';width:calc('+X(h)+' - '+X(l)+');background:#257de0;opacity:.75"></i><s style="left:'+X(R0.ps)+'"></s><s style="left:'+X(F.px)+';background:#f47230"></s></div><span class="v">'+U(x.a)+' to '+U(x.b)+'</span></div>';}).join('')+
+      '</div><div class="dt-note" style="margin-top:4px">Value per share when one input moves and the rest stay put, widest first. Black line: current case ('+U(R0.ps)+'); orange line: today’s price ('+U(F.px)+').</div>';}
+  function engHtml(R){var G=S.eng,F=S.fx;if(!G)return '';var d=G.ev!=null&&F.mc?G.ev/F.mc*F.px:null;
+    return '<div class="dt-note">The dashboard card values '+E(S.t)+' at <b>'+U(d)+'</b> a share; this tool at the same starting inputs gives <b>'+U(model(S.base,F).ps)+'</b>. The card also charges a financing cost on cash it needs before the outcome, can value the program as a partnership when that is worth more, credits tax losses and label expansions, and treats one-time therapies’ patient backlog, so the two differ a little. The odds start at the calibrated odds the card uses ('+pc(F.cal)+'): our '+pc(F.ours)+' blended with the price’s '+pc(F.pi)+' by our track record against the market.</div>';}
+  function pickHtml(){var D=(typeof DATA!=='undefined'?DATA:[]).filter(function(r){return r&&r.ticker&&r.peak_sales>0&&r.mc>5e7&&r.mc<5e9&&!/Approved|Marketed|Commercial/i.test(r.stage||'');}).sort(function(a,b){return a.ticker<b.ticker?-1:1;});
+    return '<div class="dt-pick"><label for="dt-t" style="font-size:12.5px;color:var(--dim)">Company</label><select id="dt-t">'+D.map(function(r){return '<option value="'+E(r.ticker)+'"'+(r.ticker===S.t?' selected':'')+'>'+E(r.ticker+' · '+(r.nick||r.name)+' · $'+(r.mc>=1e9?(r.mc/1e9).toFixed(1)+'B':Math.round(r.mc/1e6)+'M'))+'</option>';}).join('')+'</select><button type="button" class="dt-btn" id="dt-reset">Reset to the dashboard’s assumptions</button><span class="dt-note">Clinical-stage companies under $5B with a peak-sales estimate.</span></div>';}
+  function load(t){var r=rowOf(t);if(!r){S.err='No data for '+t;return;}var p=prefill(r);if(!p){S.err='Not enough inputs to value '+t;return;}S.t=t;S.err='';S.base=p.inp;S.inp=Object.assign({},p.inp);S.fx=p.fx;S.eng=p.eng;}
+  function body(){var R=model(S.inp,S.fx),F=S.fx;
+    return '<div class="dt-wrap"><div class="dt-box"><div class="dt-h">'+E(S.t)+' · '+E(F.name)+' <span>'+E(F.stage||'')+' · '+E(F.ind||'')+'</span></div>'+inputsHtml()+fixedHtml()+'</div>'+
+      '<div>'+outHtml(R)+'<div class="dt-box dt-sec"><div class="dt-h">How the value is built</div>'+bridgeHtml(R)+'</div>'+
+      '<div class="dt-box dt-sec"><div class="dt-h">Year by year if approved <span>$M; sales ramp on an S-curve from the year after approval, hold through exclusivity, then erode</span></div>'+yearsHtml(R)+'</div>'+
+      '<div class="dt-box dt-sec"><div class="dt-h">Which inputs matter most</div>'+torHtml(R)+'</div>'+
+      '<div class="dt-box dt-sec"><div class="dt-h">Odds × peak sales</div>'+gridHtml()+'</div>'+
+      '<div class="dt-box dt-sec">'+engHtml(R)+'</div></div></div>';}
+  function html(){if(!S.inp)load(S.t);return '<div class="v3 v3-wide" id="dt-root"><h2>DCF tool</h2><div class="v3-sub">The dashboard’s valuation in eight inputs. Each starts at the company’s own assumptions; change any of them and everything below recalculates. Nothing here is saved or changes the dashboard.</div>'+pickHtml()+(S.err?'<div class="dt-note">'+E(S.err)+'</div>':'<div id="dt-body">'+body()+'</div>')+'</div>';}
+  var ROOT=null;
+  function redraw(focusK){var b=ROOT&&ROOT.querySelector('#dt-body');if(!b)return;var a=document.activeElement,ak=a&&a.getAttribute&&a.getAttribute('data-k'),at=a&&a.type;b.innerHTML=body();wire();
+    if(ak){var el=b.querySelector((at==='range'?'input[type=range]':'input[type=number]')+'[data-k="'+ak+'"]');if(el){el.focus();}}}
+  function wire(){if(!ROOT)return;ROOT.querySelectorAll('#dt-body input[data-k]').forEach(function(el){var k=el.getAttribute('data-k');
+    var set=function(){var v=parseFloat(el.value);if(!isFinite(v))return;S.inp[k]=v;redraw();};
+    if(el.type==='range')el.addEventListener('input',set);else el.addEventListener('change',set);});}
+  function after(doc){ROOT=doc.querySelector('#dt-root')||document.getElementById('dt-root');if(!ROOT)return;
+    var s=ROOT.querySelector('#dt-t');if(s)s.onchange=function(){load(s.value);if(window.BRF&&BRF.rerender)BRF.rerender();};
+    var rs=ROOT.querySelector('#dt-reset');if(rs)rs.onclick=function(){load(S.t);redraw();};wire();}
+  window.BRF_PAGES.dcft={html:html,after:after};
+})();
+</script>
