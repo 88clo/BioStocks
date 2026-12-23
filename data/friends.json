@@ -26,7 +26,7 @@
    "bet": "Galinpepimut-S (GPS): WT1-targeted peptide vaccine, maintenance therapy in AML after second remission (CR2)",
    "mkt": "33K new AML cases/yr (US + EU5) × 10% reach CR2 without transplant × 50% share × $100K/yr = $165M peak",
    "eff": "Ph3 REGAL (n=126): median overall survival 24.0 vs 14.7 months on best available therapy; HR 0.59, p=0.035",
-   "why_s": "Trial win took it up ~3.5x over the year; −31% on Dec 15 on a weaker second drug",
+   "why_s": "Its leukemia vaccine won its final-stage trial; it later slipped after a weaker update on a second drug.",
    "next_s": "FDA filing, 1H 2027"
   },
   "AVTX": {
@@ -38,7 +38,7 @@
    "bet": "Abdakibart (AVTX-009): anti-IL-1β monoclonal antibody for hidradenitis suppurativa",
    "mkt": "650K HS patients (US + EU5) × 40% moderate to severe × 6% share × $40K/yr net = $630M peak",
    "eff": "Ph2 LOTUS (n=253): HiSCR75 at week 16 42.2% and 42.9% (two doses) vs 25.6% placebo (p=0.018, 0.015); bimekizumab ~49–50%",
-   "why_s": "−55% in 3 months: the win looked too small; now worth less than its cash",
+   "why_s": "Its skin-disease trial worked, but by less than investors hoped next to an approved rival.",
    "next_s": "FDA feedback on the final-trial plan, ~year-end"
   },
   "TRVI": {
@@ -50,7 +50,7 @@
    "bet": "Haduvio (oral nalbuphine ER): κ-opioid agonist / μ-opioid antagonist for chronic cough in IPF",
    "mkt": "290K IPF patients (US + EU5) × ~11% treated (~32K) × ~$25K/yr = ~$800M peak",
    "eff": "Ph2b CORAL (n=165): 24-hour cough frequency −48% to −60% vs −17% placebo at week 6; >60% of patients cut cough ≥50%",
-   "why_s": "+17% this year on good data; no big news lately",
+   "why_s": "Good mid-stage cough data lifted it; there has been no big news since, while the final-stage trials run.",
    "next_s": "Final-trial results, 2H 2027"
   },
   "CABA": {
@@ -62,7 +62,7 @@
    "bet": "Rese-cel (CABA-201): autologous CD19 CAR-T for refractory myositis and lupus",
    "mkt": "90K myositis patients (US + EU5) × 25% refractory × 7% treated/yr × $400K one-time = $630M (we use ~$700M)",
    "eff": "Ph1/2 RESET-Myositis: 5 of 6 (83%) moderate-to-major TIS response off all immunomodulators at week 16; 8 of 10 met the registrational endpoint",
-   "why_s": "−85%: all trials paused Dec 14 after a patient died",
+   "why_s": "All its trials were paused after a patient died from a brain side effect of the treatment.",
    "next_s": "Cause and FDA view, early 2027"
   },
   "LRMR": {
@@ -74,7 +74,7 @@
    "bet": "Nomlabofusp (CTI-1601): subcutaneous frataxin fusion protein that replaces missing frataxin in Friedreich's ataxia",
    "mkt": "15K FA patients (US + EU) × 12% treated (1.8K) × $250K/yr = ~$440M peak",
    "eff": "Open-label: all participants reached carrier-range frataxin at 6–18 months; mFARS trend only (Skyclarys: mFARS −2.4 vs placebo at 48 weeks)",
-   "why_s": "−30% this year: cash runs out mid-2027, so a share sale is expected",
+   "why_s": "Investors expect a share sale, because its cash runs out around the mid-2027 FDA decision.",
    "next_s": "FDA decision, targeted mid-2027"
   },
   "RNAC": {
@@ -86,7 +86,7 @@
    "bet": "Descartes-08: autologous mRNA BCMA CAR-T, no chemotherapy conditioning, for generalized myasthenia gravis",
    "mkt": "124K US MG patients × 13% refractory × 12% treated/yr (~1.9K courses) × $500K = ~$1.0B peak",
    "eff": "Retreatment cohort (n=5): MG-ADL −6.6 points (SD 4.2) at month 12, 4 of 5 sustained; Ph3 AURORA bar is ≥3 points vs placebo",
-   "why_s": "−33% in 3 months: no news, waiting on the big trial, ~5 quarters of cash",
+   "why_s": "No company news: investors are waiting for the final-stage results, and cash is limited.",
    "next_s": "Final-trial results, Q1 2027"
   }
  },
@@ -110,7 +110,7 @@
    "bet": "Semaglutide (GLP-1 receptor agonist): Ozempic, Wegovy injection and the Wegovy pill",
    "mkt": "Expects 2026 sales to fall 5–13% on lower US prices and competition",
    "eff": "Wegovy pill passed 5 million US prescriptions by August",
-   "why_s": "−21% this year: price cuts, ground lost to Eli Lilly, trial failures",
+   "why_s": "Lower US prices and Eli Lilly's stronger drugs led it to forecast falling sales.",
    "next_s": "2027 forecast, early February",
    "shares": 4408355419,
    "shares_src": "https://en.arincen.com/instruments/NVO/market-cap",
