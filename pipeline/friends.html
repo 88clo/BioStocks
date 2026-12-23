@@ -67,12 +67,9 @@
   function mv(v,l){if(v==null||!isFinite(v))return '';return '<span>'+l+' <b class="'+(v>=0?'fr-up':'fr-dn')+'">'+pct(v)+'</b></span>';}
   function capS(v){if(v==null||!isFinite(v)||v<=0)return '';return '$'+(v>=1e9?(v>=1e10?Math.round(v/1e9):(v/1e9).toFixed(1))+'B':Math.round(v/1e6)+'M');}
   function usd(x){if(x==null||!isFinite(x))return '—';return '$'+(x>=100?Math.round(x):x>=1?x.toFixed(2):x.toFixed(2));}
+  // the dashboard's own call words (LONG, STRONG BUY, WATCH, SHORT, AVOID); k picks the colour
   function callOf(r){var c=String(r&&r.call||'WATCH').toUpperCase();
-    if(/LONG|BUY/.test(c))return {k:'l',t:'We like it',s:/STRONG/.test(c)?'strong buy':'buy'};
-    if(/SHORT/.test(c))return {k:'s',t:'We expect it to fall',s:'short'};
-    if(/AVOID/.test(c))return {k:'s',t:'We would avoid it',s:'avoid'};
-    return {k:'w',t:'On the fence',s:'watch'};}
-  // the same numbers the company card shows (c3one: value per share at calibrated odds, the cash floor if the lead fails, our odds vs the price's)
+    return {k:/LONG|BUY/.test(c)?'l':/SHORT|AVOID/.test(c)?'s':'w',t:c,s:c.toLowerCase()};}
   function vals(r){try{if(!window.c3one||!r||!r.price)return null;var o=window.c3one(r),T={};(o&&o.tiles||[]).forEach(function(x){T[x[0]]=x;});
     var v=T.Value,od=T.Odds,out={t:null,f:null,p:null,pi:null},num=function(s){return parseFloat(String(s).replace(/,/g,''));};
     if(v){var m=/\$([\d.,]+)/.exec(String(v[1]));if(m)out.t=num(m[1]);var f=/fails\s*([+\u2212-])(\d+(?:\.\d+)?)%/.exec(String(v[2]).replace(/<[^>]+>/g,''));if(f)out.f=r.price*(1+(f[1]==='+'?1:-1)*num(f[2])/100);}
@@ -89,8 +86,8 @@
   function series(t,isExt){var x=PX&&(isExt?PX.ext:PX.t)||{};x=x[t];return x&&x.c&&x.c.length>3?x:null;}
   function cardData(t){var r=rowOf(t),x=ext(t),s=story(t);
     if(r){var st=s||autoStory(t,r),ser=series(t);return {t:t,r:r,mc:r.mc,nm:r.nick||r.name,px:r.price,m1:r.r1m,m3:r.r3m,m12:r.r12m,c:callOf(r),v:vals(r),st:st,ser:ser};}
-    if(x){var se=series(t,1),live=PX&&PX.ext&&PX.ext[t]||{};var pxx=live.price||x.price;return {t:t,mc:x.shares&&pxx?x.shares*pxx:null,nm:x.name,px:pxx,pxd:live.price_d||x.price_d,ytd:live.ytd!=null?live.ytd:x.ytd,c:{k:'x',t:'Outside our coverage',s:'no call'},st:x,ext:1,ser:se};}
-    return {t:t,nm:'',c:{k:'x',t:'Not in our data',s:'no call'},st:{what:'We have no data on this ticker. Check the spelling, or add a story for it to data/friends.json.'},missing:1};}
+    if(x){var se=series(t,1),live=PX&&PX.ext&&PX.ext[t]||{};var pxx=live.price||x.price;return {t:t,mc:x.shares&&pxx?x.shares*pxx:null,nm:x.name,px:pxx,pxd:live.price_d||x.price_d,ytd:live.ytd!=null?live.ytd:x.ytd,c:{k:'x',t:'NOT COVERED',s:'no call'},st:x,ext:1,ser:se};}
+    return {t:t,nm:'',c:{k:'x',t:'NO DATA',s:'no call'},st:{what:'We have no data on this ticker. Check the spelling, or add a story for it to data/friends.json.'},missing:1};}
   function mlab(d){var m=/^(\d{4})-(\d{2})/.exec(d||'');return m?MN[+m[2]-1]+" '"+m[1].slice(2):'';}
   // all holdings on one chart: each price indexed to its first weekly close, on a log scale so a halving and a doubling are the same distance;
   // ticks read as returns. Colours follow the holding's order in the portfolio (categorical slots 1-7), names sit at the line ends.
@@ -126,7 +123,7 @@
     var h='<div class="fr-card" id="fr-c-'+E(d.t)+'"><div class="fr-id"><div class="fr-l1"><span class="tk" data-tk="'+E(d.t)+'">'+E(d.t)+'</span><span class="fr-nm2">'+E(d.nm)+'</span>'+
       (ret!=null&&isFinite(ret)?'<b class="fr-r '+(ret>=0?'fr-up':'fr-dn')+'">'+pct(ret)+'</b>':'')+'</div>'+
       
-      '<div class="fr-vrow">'+(d.mc?'<span class="fr-sub"><b>'+capS(d.mc)+'</b> market cap</span>':'')+'<span class="fr-tag fr-'+d.c.k+'">'+E(d.c.t)+'</span>';
+      '<div class="fr-vrow"><span class="fr-tag fr-'+d.c.k+'">'+E(d.c.t)+'</span>'+(d.mc?'<span class="fr-sub"><b>'+capS(d.mc)+'</b> market cap</span>':'');
     h+='</div><div class="fr-pv">'+(d.px!=null?'Price <span class="fr-k">'+usd(d.px)+'</span>':'')+(d.v&&d.v.t!=null?' → value <span class="fr-k">'+usd(d.v.t)+'</span>'+(d.px?' <b class="'+(d.v.t>=d.px?'fr-up':'fr-dn')+'">'+pct(d.v.t/d.px-1)+'</b>':''):'')+'</div>'+(d.v||st.view||st.why_s?'<button type="button" class="fr-mb" data-more="'+E(d.t)+'">Our view ▸</button>':'')+'</div>';
     h+='<div class="fr-cols">'+cell('The bet',st.bet||st.what)+'</div><div class="fr-cols">'+cell('Data',st.eff)+'</div><div class="fr-cols">'+cell('Market',st.mkt)+'</div><div class="fr-cols">'+cell('Moved',st.why_s||st.why)+cell('Next',st.next_s||st.next)+'</div>';
     var more='';if(d.v&&d.v.f!=null)more+='<p>If the main drug fails: <span class="fr-k">'+usd(d.v.f)+'</span> a share.'+(d.v.p!=null?' Odds of success: <span class="fr-k">'+Math.round(d.v.p*100)+'%</span> ours'+(d.v.pi==null?'':d.v.pi<=0.01?'; the price gives it no credit':d.v.pi>=0.95?'; the price assumes success':', '+Math.round(d.v.pi*100)+'% priced in')+'.':'')+'</p>';
@@ -143,11 +140,11 @@
   function sumHtml(D){var w=D.filter(function(d){return !d.missing;}),up=0,dn=0,cl={l:0,w:0,s:0,x:0};
     w.forEach(function(d){var m=d.ext?d.ytd:(d.ser?d.ser.c[d.ser.c.length-1]/d.ser.c[0]-1:d.m12);if(m!=null&&isFinite(m)){if(m>=0)up++;else dn++;}cl[d.c.k]++;});
     return '<div class="fr-sum"><div><b>'+D.length+'</b><span>stocks</span></div>'+
-      '<div><b>'+cl.l+'</b><span>we like</span></div><div><b>'+cl.w+'</b><span>on the fence</span></div><div><b>'+cl.s+'</b><span>we expect to fall</span></div>'+(cl.x?'<div><b>'+cl.x+'</b><span>outside our coverage</span></div>':'')+'</div>';}
+      '<div><b>'+cl.l+'</b><span>long / buy</span></div><div><b>'+cl.w+'</b><span>watch</span></div><div><b>'+cl.s+'</b><span>short / avoid</span></div>'+(cl.x?'<div><b>'+cl.x+'</b><span>not covered</span></div>':'')+'</div>';}
   function message(f,D){var L=[f.name+': your biotech stocks in plain English (prices as of '+(dt(PXD)||'the latest refresh')+')',''];
     D.forEach(function(d){var st=d.st||{},line=d.t+(d.nm?' ('+d.nm+')':'')+(d.px!=null?' at '+usd(d.px):'')+(d.ext?', '+pct(d.ytd)+' this year':d.ser?', '+pct(d.ser.c[d.ser.c.length-1]/d.ser.c[0]-1)+' over the past year':d.m12!=null?', '+pct(d.m12)+' over 12 months':'');
       L.push(line);if(st.bet||st.what)L.push('The bet: '+(st.bet||st.what));if(st.why_s||st.why)L.push('Why it moved: '+(st.why_s||st.why));if(st.next_s||st.next)L.push('Next: '+(st.next_s||st.next));
-      var vw='Our take: '+d.c.t.toLowerCase()+'.';if(d.v&&d.v.t!=null)vw+=' We value it at about '+usd(d.v.t)+' a share.';L.push(vw);L.push('');});
+      var vw='Our call: '+d.c.t+'.';if(d.v&&d.v.t!=null)vw+=' We value it at about '+usd(d.v.t)+' a share.';L.push(vw);L.push('');});
     L.push('Not investment advice; this is how we see each company today.');return L.join('\n');}
   function roHtml(){if(MSG)return '<div class="fr-ro fr-err">'+E(MSG)+'</div>';if(LIVE&&CANW===false)return '<div class="fr-ro">Only editors of this dashboard can change portfolios.</div>';if(LIVE)return '';
     return '<div class="fr-ro">Showing the saved portfolios. Open the published dashboard to add friends or change holdings.</div>';}
