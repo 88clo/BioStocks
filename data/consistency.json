@@ -1,13 +1,13 @@
 {
-"built": "2026-12-22",
+"built": "2026-12-23",
 "summary": {
-"issues": 124,
-"waived": 62,
+"issues": 125,
+"waived": 63,
 "high": 0,
-"names": 97,
+"names": 98,
 "by_check": {
 "alias_dup": 1,
-"balance": 57,
+"balance": 58,
 "odds": 6,
 "peak_math": 20,
 "tag_modality": 2,
@@ -495,24 +495,6 @@
 ]
 },
 {
-"t": "PDSB",
-"check": "balance",
-"severity": "low",
-"detail": "shares: our fully-diluted count 198.7M is 1.9x the SEC basic count 105.0M (2026-11-05); possible unapplied split or stale count",
-"fields": [
-"inputs"
-]
-},
-{
-"t": "PDSB",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $30M vs SEC $15M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "SMMT",
 "check": "balance",
 "severity": "low",
@@ -562,15 +544,6 @@
 "check": "balance",
 "severity": "low",
 "detail": "cash: our cash $21M vs SEC $0M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "AURA",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $297M vs SEC $42M at 2026-09-30; our inputs may include a pro forma raise",
 "fields": [
 "cash"
 ]
@@ -828,6 +801,42 @@
 ]
 },
 {
+"t": "PDSB",
+"check": "balance",
+"severity": "low",
+"detail": "shares: our fully-diluted count 198.7M is 1.9x the SEC basic count 105.0M (2026-11-05); possible unapplied split or stale count",
+"fields": [
+"inputs"
+]
+},
+{
+"t": "PDSB",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $30M vs SEC $15M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "ZLAB",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $901M vs SEC $560M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "AURA",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $297M vs SEC $42M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
 "t": "SRRK",
 "check": "balance",
 "severity": "low",
@@ -849,7 +858,7 @@
 "t": "XLO",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $159M vs price x SEC shares $57M",
+"detail": "market cap $160M vs price x SEC shares $57M",
 "fields": [
 "mc"
 ]
@@ -858,7 +867,7 @@
 "t": "SABS",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $977M vs price x SEC shares $303M",
+"detail": "market cap $954M vs price x SEC shares $295M",
 "fields": [
 "mc"
 ]
@@ -867,7 +876,7 @@
 "t": "ELOX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $154M vs price x SEC shares $55M",
+"detail": "market cap $155M vs price x SEC shares $55M",
 "fields": [
 "mc"
 ]
@@ -876,7 +885,7 @@
 "t": "IMUX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $37M vs price x SEC shares $14M",
+"detail": "market cap $38M vs price x SEC shares $14M",
 "fields": [
 "mc"
 ]
