@@ -12,7 +12,8 @@
     "CABA",
     "LRMR",
     "RNAC",
-    "NVO"
+    "NVO",
+    "STTK"
    ]
   },
   {
@@ -167,6 +168,11 @@
    "asof": "2026-12-24",
    "bet": "Graves' and IgA nephropathy bets from one funded platform",
    "why_s": "Partner cash from SK and Ono funded it; the troriluzole FDA decision is still pending."
+  },
+  "STTK": {
+   "asof": "2026-12-24",
+   "bet": "A DR3 blocker in the hot TL1A pathway for Crohn's disease",
+   "why_s": "Rallied with the biotech sector and on a June agreement, then faded with no trial data due until 2028."
   }
  },
  "external": {
