@@ -14,6 +14,22 @@
     "RNAC",
     "NVO"
    ]
+  },
+  {
+   "id": "f2",
+   "name": "Friend 2",
+   "holdings": [
+    "NKTR",
+    "PRLD",
+    "IPSC",
+    "CCCC",
+    "OLMA",
+    "SDZNY",
+    "CBIO",
+    "DMAC",
+    "ORIC",
+    "BHVN"
+   ]
   }
  ],
  "stories": {
@@ -23,11 +39,14 @@
    "why": "Up because its big final-stage trial worked: patients on the drug lived about 24 months versus about 15 on usual care. The stock jumped 156% in a day, and the company sold $150M of new shares at $13 that night. Down about 26% in the last month, mostly on Dec 15 (-31%) after data on a second, smaller drug at a December cancer meeting disappointed.",
    "next": "The company plans to ask the FDA for approval in the first half of 2027.",
    "view": "The drug works, but at about $2.2B the company is priced far above what we think the drug will sell (about $165M a year at peak). We would not add here.",
-   "bet": "Galinpepimut-S (GPS): WT1-targeted peptide vaccine, maintenance therapy in AML after second remission (CR2)",
+   "bet": "Survival-extending AML vaccine heading to an FDA filing",
    "mkt": "33K new AML cases/yr (US + EU5) × 10% reach CR2 without transplant × 50% share × $100K/yr = $165M peak",
    "eff": "Ph3 REGAL (n=126): median overall survival 24.0 vs 14.7 months on best available therapy; HR 0.59, p=0.035",
    "why_s": "Its leukemia vaccine won its final-stage trial; it later slipped after a weaker update on a second drug.",
-   "next_s": "FDA filing, 1H 2027"
+   "next_s": "FDA filing, 1H 2027",
+   "drug_s": "Galinpepimut-S (GPS): WT1-targeted peptide vaccine, maintenance therapy in AML after second remission (CR2)",
+   "next_d": "1H27",
+   "next_e": "FDA filing"
   },
   "AVTX": {
    "asof": "2026-12-23",
@@ -35,11 +54,14 @@
    "why": "Down about 55% in three months even though its mid-stage trial worked (about 42% of patients improved a lot versus 26% on placebo). Investors wanted a bigger result: an approved rival already reaches about 50%, and AbbVie's similar drug showed only a small benefit in its own final-stage trial in October. The company is now worth less than the cash it holds ($438M versus $463M).",
    "next": "FDA feedback on the final-stage trial plan is due around year-end 2026.",
    "view": "The cash limits the downside, but whether the drug is good enough to compete is unclear until a bigger trial. We are watching, not buying.",
-   "bet": "Abdakibart (AVTX-009): anti-IL-1β monoclonal antibody for hidradenitis suppurativa",
+   "bet": "Working IL-1β skin drug, priced below the company's cash",
    "mkt": "650K HS patients (US + EU5) × 40% moderate to severe × 6% share × $40K/yr net = $630M peak",
    "eff": "Ph2 LOTUS (n=253): HiSCR75 at week 16 42.2% and 42.9% (two doses) vs 25.6% placebo (p=0.018, 0.015); bimekizumab ~49–50%",
    "why_s": "Its skin-disease trial worked, but by less than investors hoped next to an approved rival.",
-   "next_s": "FDA feedback on the final-trial plan, ~year-end"
+   "next_s": "FDA feedback on the final-trial plan, ~year-end",
+   "drug_s": "Abdakibart (AVTX-009): anti-IL-1β monoclonal antibody for hidradenitis suppurativa",
+   "next_d": "YE26",
+   "next_e": "FDA feedback on the Phase 3 plan"
   },
   "TRVI": {
    "asof": "2026-12-23",
@@ -47,11 +69,14 @@
    "why": "Up about 17% over the year after good mid-stage results; little changed over three months as the big trials run. There was no single piece of news behind recent moves.",
    "next": "Results of the first final-stage trial are due in the second half of 2027, with a second in the first half of 2028.",
    "view": "We expect it to lag: at about $2.4B the price already assumes success, and Haduvio is an opioid-type drug competing with non-opioid rivals.",
-   "bet": "Haduvio (oral nalbuphine ER): κ-opioid agonist / μ-opioid antagonist for chronic cough in IPF",
+   "bet": "First IPF-cough drug, with chronic cough as upside",
    "mkt": "290K IPF patients (US + EU5) × ~11% treated (~32K) × ~$25K/yr = ~$800M peak",
    "eff": "Ph2b CORAL (n=165): 24-hour cough frequency −48% to −60% vs −17% placebo at week 6; >60% of patients cut cough ≥50%",
    "why_s": "Good mid-stage cough data lifted it; there has been no big news since, while the final-stage trials run.",
-   "next_s": "Final-trial results, 2H 2027"
+   "next_s": "Final-trial results, 2H 2027",
+   "drug_s": "Haduvio (oral nalbuphine ER): κ-opioid agonist / μ-opioid antagonist for chronic cough in IPF",
+   "next_d": "1Q27",
+   "next_e": "Chronic-cough trial re-sizing; IPF Phase 3 data 2H27"
   },
   "CABA": {
    "asof": "2026-12-23",
@@ -59,11 +84,14 @@
    "why": "Down about 85% because on Dec 14 it paused all its trials after a patient died from a brain side effect of the treatment, and it withdrew its timelines. The stock is now worth about $80M while the company holds about $299M of cash.",
    "next": "The company expects to share what caused the death, and what the FDA thinks, in early 2027.",
    "view": "Our dashboard still rates it a buy, mainly because the cash is worth about four times the stock; our odds for the drug itself fell to about 10%. Treat it as a cash-backed long shot.",
-   "bet": "Rese-cel (CABA-201): autologous CD19 CAR-T for refractory myositis and lupus",
+   "bet": "Cash worth ~4x the stock; any CAR-T revival is free",
    "mkt": "90K myositis patients (US + EU5) × 25% refractory × 7% treated/yr × $400K one-time = $630M (we use ~$700M)",
    "eff": "Ph1/2 RESET-Myositis: 5 of 6 (83%) moderate-to-major TIS response off all immunomodulators at week 16; 8 of 10 met the registrational endpoint",
    "why_s": "All its trials were paused after a patient died from a brain side effect of the treatment.",
-   "next_s": "Cause and FDA view, early 2027"
+   "next_s": "Cause and FDA view, early 2027",
+   "drug_s": "Rese-cel (CABA-201): autologous CD19 CAR-T for refractory myositis and lupus",
+   "next_d": "1Q27",
+   "next_e": "Cause of the death and the FDA view"
   },
   "LRMR": {
    "asof": "2026-12-23",
@@ -71,11 +99,14 @@
    "why": "Down about 30% over the year. It finished its FDA application on Nov 9, but cash (about $129M) only lasts into mid-2027, so investors expect a share sale that would dilute them, and allergic reactions in some patients worry them.",
    "next": "The FDA should say whether it accepts the application in early 2027; approval is targeted for mid-2027.",
    "view": "We like it: our odds of approval are about double what the price implies. Expect a share sale first.",
-   "bet": "Nomlabofusp (CTI-1601): subcutaneous frataxin fusion protein that replaces missing frataxin in Friedreich's ataxia",
+   "bet": "First root-cause Friedreich's drug, filed with the FDA",
    "mkt": "15K FA patients (US + EU) × 12% treated (1.8K) × $250K/yr = ~$440M peak",
    "eff": "Open-label: all participants reached carrier-range frataxin at 6–18 months; mFARS trend only (Skyclarys: mFARS −2.4 vs placebo at 48 weeks)",
    "why_s": "Investors expect a share sale, because its cash runs out around the mid-2027 FDA decision.",
-   "next_s": "FDA decision, targeted mid-2027"
+   "next_s": "FDA decision, targeted mid-2027",
+   "drug_s": "Nomlabofusp (CTI-1601): subcutaneous frataxin fusion protein that replaces missing frataxin in Friedreich's ataxia",
+   "next_d": "mid-2027",
+   "next_e": "FDA approval decision"
   },
   "RNAC": {
    "asof": "2026-12-23",
@@ -83,11 +114,59 @@
    "why": "Down about 33% in three months with no single piece of company news: a steady slide while investors wait for the big trial, with only about five quarters of cash left.",
    "next": "Final-stage trial results are due in the first quarter of 2027, on a design the FDA already agreed to.",
    "view": "We like it: our odds of success are far above what the price implies. It is a yes-or-no bet on that readout: a big gain if it works, most of the value gone if it fails.",
-   "bet": "Descartes-08: autologous mRNA BCMA CAR-T, no chemotherapy conditioning, for generalized myasthenia gravis",
+   "bet": "One Phase 3 readout, priced for little success",
    "mkt": "124K US MG patients × 13% refractory × 12% treated/yr (~1.9K courses) × $500K = ~$1.0B peak",
    "eff": "Retreatment cohort (n=5): MG-ADL −6.6 points (SD 4.2) at month 12, 4 of 5 sustained; Ph3 AURORA bar is ≥3 points vs placebo",
    "why_s": "No company news: investors are waiting for the final-stage results, and cash is limited.",
-   "next_s": "Final-trial results, Q1 2027"
+   "next_s": "Final-trial results, Q1 2027",
+   "drug_s": "Descartes-08: autologous mRNA BCMA CAR-T, no chemotherapy conditioning, for generalized myasthenia gravis",
+   "next_d": "1Q27",
+   "next_e": "Phase 3 AURORA results"
+  },
+  "NKTR": {
+   "asof": "2026-12-24",
+   "bet": "Treg drug for lasting eczema control; Phase 3 running",
+   "why_s": "Mixed alopecia results (Dec 2025) and a weak reaction to later data outweighed its eczema win."
+  },
+  "PRLD": {
+   "asof": "2026-12-24",
+   "bet": "Incyte may buy its JAK2 drug; decision Feb 2027",
+   "why_s": "An option deal with Incyte for its mutant-JAK2 drug lifted it."
+  },
+  "IPSC": {
+   "asof": "2026-12-24",
+   "bet": "Off-the-shelf islet cure for type 1 diabetes, if it works",
+   "why_s": "It rallied into and on its filing to start the first human trial (Dec 17)."
+  },
+  "CCCC": {
+   "asof": "2026-12-24",
+   "bet": "Best-in-class oral myeloma drug at near-cash value",
+   "why_s": "Strong response data for cemsidomide in heavily treated myeloma."
+  },
+  "OLMA": {
+   "asof": "2026-12-24",
+   "bet": "Q1 2027 Phase 3 readout after rivals' failures",
+   "why_s": "Rival oral ER drugs failed (Roche, Mar 2026) and its own key readout slipped to Q1 2027."
+  },
+  "CBIO": {
+   "asof": "2026-12-24",
+   "bet": "Cheaper way to own the PD-1×VEGF class; data Q1 2027",
+   "why_s": "A rival's lung-cancer data in late November lifted the whole drug class, then it raised $250M."
+  },
+  "DMAC": {
+   "asof": "2026-12-24",
+   "bet": "First new stroke drug in decades, if Phase 2/3 works",
+   "why_s": "Little net change while investors wait for the stroke trial's interim look."
+  },
+  "ORIC": {
+   "asof": "2026-12-24",
+   "bet": "Extends prostate-cancer control; Phase 3 fully funded",
+   "why_s": "Fell on a lower Phase 3 dose (Apr) and rival J&J data (Oct), recovering in between."
+  },
+  "BHVN": {
+   "asof": "2026-12-24",
+   "bet": "Graves' and IgA nephropathy bets from one funded platform",
+   "why_s": "Partner cash from SK and Ono funded it; the troriluzole FDA decision is still pending."
   }
  },
  "external": {
@@ -107,7 +186,7 @@
     "https://www.euronews.com/2026/02/04/novo-nordisk-stock-sinks-by-17-after-bleak-2026-forecast",
     "https://www.heygotrade.com/en/news/novo-nordisk-nvo-stock-news-december-21-2026/"
    ],
-   "bet": "Semaglutide (GLP-1 receptor agonist): Ozempic, Wegovy injection and the Wegovy pill",
+   "bet": "Ozempic/Wegovy maker: a rebound bet on obesity",
    "mkt": "Expects 2026 sales to fall 5–13% on lower US prices and competition",
    "eff": "Wegovy pill passed 5 million US prescriptions by August",
    "why_s": "Lower US prices and Eli Lilly's stronger drugs led it to forecast falling sales.",
@@ -115,7 +194,28 @@
    "shares": 4408355419,
    "shares_src": "https://en.arincen.com/instruments/NVO/market-cap",
    "area": "Cardiometabolic & renal",
-   "ta": "Obesity & diabetes (large pharma)"
+   "ta": "Obesity & diabetes (large pharma)",
+   "drug_s": "Semaglutide (GLP-1 receptor agonist): Ozempic, Wegovy injection and the Wegovy pill",
+   "next_d": "Feb 2027",
+   "next_e": "2027 sales forecast"
+  },
+  "SDZNY": {
+   "name": "Sandoz",
+   "asof": "2026-12-24",
+   "area": "Other",
+   "ta": "Generics & biosimilars (large cap)",
+   "bet": "Biosimilar leader riding big-drug patent expiries",
+   "drug_s": "Generics and biosimilars (copies of off-patent pills and biologics)",
+   "mkt": "FY2025 sales $11.1B (biosimilars 30%, +13%); 2026 guidance: mid-to-high single-digit growth",
+   "eff": "Biosimilars 34% of Q2 2026 sales, up from 30% a year earlier; FY2026 guidance held",
+   "why_s": "Steady biosimilar growth with guidance held; the shares swung with results through the year.",
+   "next_d": "Feb 2027",
+   "next_e": "Full-year 2026 results",
+   "view": "Outside our coverage (we follow clinical-stage and small/mid-cap biotech), so no verdict or value from us.",
+   "src": [
+    "https://quartr.com/events/sandoz-sdz-q4-2025_FGSkMajl",
+    "https://www.investing.com/news/earnings/sandoz-2q-sales-beat-estimates-as-biosimilars-outpace-generics-backs-fy-outlook-4836438"
+   ]
   }
  },
  "benchmarks": [

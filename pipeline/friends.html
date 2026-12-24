@@ -21,7 +21,7 @@
 .fr-list{display:grid;gap:14px}
 .fr-gh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin:0 0 6px}.fr-gh i{width:10px;height:10px;border-radius:3px;display:inline-block}.fr-gh span{font-weight:400;color:var(--dim);font-size:12px}
 .fr-grp{display:grid;gap:6px}
-.fr-card{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 12px;font-size:12.5px;line-height:1.4;display:grid;grid-template-columns:236px minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:4px 14px;align-items:start}
+.fr-card{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:9px 12px;font-size:12.5px;line-height:1.4;display:grid;grid-template-columns:250px minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 160px;gap:4px 14px;align-items:start}
 .fr-card>.fr-xp,.fr-card>.fr-rm{grid-column:1/-1}.fr-xp{border-top:1px solid var(--line);padding-top:4px}.fr-xp p{margin:4px 0 0;font-size:12px}.fr-xp .lab{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);display:block}
 .fr-mb{font:inherit;font-size:11.5px;color:var(--dim);background:none;border:0;padding:4px 0 0;cursor:pointer}.fr-mb:hover{color:var(--text)}
 .fr-l1{display:flex;align-items:baseline;gap:6px}.fr-l1 .tk{font-weight:700;font-size:14.5px;cursor:pointer}.fr-l1 .tk:hover{color:var(--cyan)}
@@ -29,8 +29,11 @@
 .fr-r{font-size:17px;font-variant-numeric:tabular-nums}
 .fr-sub{color:var(--dim);font-size:11.5px;margin:0;font-variant-numeric:tabular-nums}.fr-sub b{color:var(--text);font-weight:600}
 .fr-vrow{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;font-size:12px;margin-top:3px}
-.fr-cols{display:grid;gap:5px}.fr-pv{font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}.fr-pos{font-size:12px;margin-top:2px;color:var(--dim);font-variant-numeric:tabular-nums}.fr-c i{display:block;font-style:normal;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--faint)}
-@media(max-width:1100px){.fr-card{grid-template-columns:1fr 1fr}.fr-card>.fr-id{grid-column:1/-1}}
+.fr-cols{display:grid;gap:5px}.fr-pv{font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}.fr-pos{font-size:11.5px;margin-top:5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;font-variant-numeric:tabular-nums}.fr-posb{background:#fff4cc;color:#7a5200;border:1px solid #f2d27a;font-weight:700;border-radius:6px;padding:1px 7px;font-size:12px}
+.fr-drug{color:var(--dim);font-size:11.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fr-c{min-width:0}
+#brfDoc:has(#fr-root){max-width:1600px!important}.fr-next .fr-date{display:inline-block;background:#e8f1fd;color:#1d4f91;border:1px solid #b9d3f5;font-weight:700;border-radius:6px;padding:1px 8px;font-size:12.5px;margin:1px 0 3px}
+#fr-root{max-width:none}.fr-c i{display:block;font-style:normal;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--faint)}
+@media(max-width:1200px){.fr-card{grid-template-columns:1fr 1fr 1fr}.fr-card>.fr-id{grid-column:1/-1}}
 @media(max-width:620px){.fr-card{grid-template-columns:1fr}}
 .fr-rank-h{font-size:12.5px;font-weight:600;margin-bottom:6px}.fr-rank-h span{font-weight:400;color:var(--dim);font-size:11.5px}
 .fr-more summary{font-size:11.5px;color:var(--dim);cursor:pointer;list-style:none}.fr-more summary::-webkit-details-marker{display:none}.fr-more summary::before{content:'▸ ';}.fr-more[open] summary::before{content:'▾ ';}
@@ -40,7 +43,7 @@
 .fr-l{background:#16a34a}.fr-w{background:#6b7280}.fr-s{background:#dc2626}.fr-x{background:#94a3b8}
 .fr-k{font-weight:600;color:var(--text)}
 .fr-log{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 14px;margin:0 0 14px}
-.fr-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin:0 0 6px}.fr-leg span{cursor:pointer;display:inline-flex;align-items:center;gap:5px}.fr-leg i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.fr-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin:0 0 6px}.fr-legb{color:var(--faint);margin-left:8px;cursor:default!important}.fr-leg span{cursor:pointer;display:inline-flex;align-items:center;gap:5px}.fr-leg i{width:16px;height:3px;border-radius:2px;display:inline-block}
 .fr-logbox{position:relative}.fr-logbox svg{width:100%;height:auto;display:block;overflow:visible}
 .fr-ltip{position:absolute;top:0;background:#1f2937;color:#fff;font-size:11px;line-height:1.45;padding:5px 8px;border-radius:6px;pointer-events:none;display:none;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
 .fr-log.hl polyline{opacity:.15}.fr-log.hl polyline.on{opacity:1;stroke-width:3}
@@ -91,26 +94,32 @@
   function mlab(d){var m=/^(\d{4})-(\d{2})/.exec(d||'');return m?MN[+m[2]-1]+" '"+m[1].slice(2):'';}
   // all holdings on one chart: each price indexed to its first weekly close, on a log scale so a halving and a doubling are the same distance;
   // ticks read as returns. Colours follow the holding's order in the portfolio (categorical slots 1-7), names sit at the line ends.
-  var PAL=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'];
+  var PAL=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647','#0891b2','#8d6e63'];
   var BMC={XBI:'#374151',VOO:'#9ca3af'};
   function logHtml(D){var L=D.filter(function(d){return d.ser;}).map(function(d){var c=d.ser.c;return {d:d,t:d.t,cap:capS(d.mc),col:PAL[D.indexOf(d)%PAL.length],v:c.map(function(x){return x/c[0];})};});
     ((SEED&&SEED.benchmarks)||[]).forEach(function(b){var x=PX&&PX.bm&&PX.bm[b.t];if(x&&x.c&&x.c.length>3)L.push({d:{t:b.t,nm:b.name},t:b.t,bm:1,nm:b.name,col:BMC[b.t]||'#6b7280',v:x.c.map(function(y){return y/x.c[0];})});});
-    if(L.filter(function(x){return !x.bm;}).length<1)return '';var n=Math.max.apply(null,L.map(function(x){return x.v.length;})),W=960,H=300,PL=44,PR=150,PT=6,PB=22,IW=W-PL-PR,IH=H-PT-PB;
+    var Hd=L.filter(function(x){return !x.bm;});if(Hd.length<1)return '';
+    // equal-weight average of the holdings (each indexed to its start), as if the same amount had been put in each a year ago
+    if(Hd.length>1){var nn=Math.max.apply(null,Hd.map(function(x){return x.v.length;})),av=[];for(var q=0;q<nn;q++){var sm=0,ct=0;Hd.forEach(function(x){var o=nn-x.v.length;if(q>=o){sm+=x.v[q-o];ct++;}});av.push(ct?sm/ct:1);}
+      L.push({d:{t:'AVG'},t:'AVG',avg:1,nm:'Average of '+Hd.length+' holdings',col:'#111827',v:av});}var n=Math.max.apply(null,L.map(function(x){return x.v.length;})),W=960,H=300,PL=44,PR=150,PT=6,PB=22,IW=W-PL-PR,IH=H-PT-PB;
     var all=[];L.forEach(function(x){all=all.concat(x.v);});var lo=Math.log(Math.min.apply(null,all))-.08,hi=Math.log(Math.max.apply(null,all))+.08;
     var TK=[-.9,-.8,-.5,0,1,2,4,9].filter(function(r){var l=Math.log(1+r);return l>=lo&&l<=hi;});
     var X=function(i){return PL+i/(n-1)*IW;},Y=function(v){return PT+IH-(Math.log(v)-lo)/(hi-lo)*IH;};
     var g=TK.map(function(r){var y=Y(1+r).toFixed(1);return '<line x1="'+PL+'" x2="'+(PL+IW)+'" y1="'+y+'" y2="'+y+'" stroke="'+(r===0?'var(--faint)':'var(--line)')+'" stroke-width="1"'+(r===0?' stroke-dasharray="3 3"':'')+'/><text x="'+(PL-6)+'" y="'+(+y+3.5)+'" text-anchor="end" font-size="11" fill="var(--faint)">'+(r===0?'0%':pct(r))+'</text>';}).join('');
-    var lines=L.map(function(x){var pts=x.v.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1);}).join(' ');return '<polyline data-k="'+E(x.t)+'" points="'+pts+'" fill="none" stroke="'+x.col+'" stroke-width="'+(x.bm?1.75:2)+'"'+(x.bm?' stroke-dasharray="5 3"':'')+' stroke-linejoin="round"/>';}).join('');
+    var lines=L.map(function(x){var pts=x.v.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1);}).join(' ');return '<polyline data-k="'+E(x.t)+'" points="'+pts+'" fill="none" stroke="'+x.col+'" stroke-width="'+(x.avg?3.25:x.bm?1.5:1.75)+'"'+(x.bm?' stroke-dasharray="2 3" stroke-opacity=".9"':'')+(x.avg?'':' stroke-opacity="'+(x.bm?.9:.85)+'"')+' stroke-linejoin="round"/>';}).join('');
     var ends=L.map(function(x){return {x:x,y:Y(x.v[x.v.length-1])};}).sort(function(a,b){return a.y-b.y;});
     for(var k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<14)ends[k].y=ends[k-1].y+14;
     var over=ends.length?ends[ends.length-1].y-(PT+IH):0;if(over>0)ends.forEach(function(e){e.y-=over;});
-    var lab=ends.map(function(e){var x=e.x,r=x.v[x.v.length-1]-1;return '<circle cx="'+X(x.v.length-1).toFixed(1)+'" cy="'+Y(x.v[x.v.length-1]).toFixed(1)+'" r="3" fill="'+x.col+'" stroke="var(--panel)" stroke-width="1.5"/><text x="'+(PL+IW+7)+'" y="'+(e.y+4).toFixed(1)+'" font-size="11.5" fill="var(--text)"><tspan font-weight="700">'+E(x.t)+'</tspan>'+(x.cap?' <tspan fill="var(--dim)">'+x.cap+'</tspan>':x.bm?' <tspan fill="var(--dim)">index</tspan>':'')+' <tspan>'+pct(r)+'</tspan></text>';}).join('');
+    var lab=ends.map(function(e){var x=e.x,r=x.v[x.v.length-1]-1,rc=r>=0?'#15803d':'#b91c1c';return '<circle cx="'+X(x.v.length-1).toFixed(1)+'" cy="'+Y(x.v[x.v.length-1]).toFixed(1)+'" r="'+(x.avg?4:3)+'" fill="'+x.col+'" stroke="var(--panel)" stroke-width="1.5"/><text x="'+(PL+IW+7)+'" y="'+(e.y+4).toFixed(1)+'" font-size="11.5" fill="var(--text)">'+
+      (x.bm?'<tspan fill="var(--dim)" font-style="italic">'+E(x.t)+' index</tspan>':x.avg?'<tspan font-weight="800">Average</tspan>':'<tspan font-weight="700">'+E(x.t)+'</tspan>'+(x.cap?' <tspan fill="var(--dim)">'+x.cap+'</tspan>':''))+' <tspan fill="'+rc+'" font-weight="600">'+pct(r)+'</tspan></text>';}).join('');
     var S0=L[0].d.ser||{d0:PX.asof,d1:PX.asof},src=(L.filter(function(x){return !x.bm;})[0].d.ser),d0=new Date(src.d0+'T00:00:00Z'),d1=new Date(src.d1+'T00:00:00Z'),ml=function(t){return MN[t.getUTCMonth()]+" '"+String(t.getUTCFullYear()).slice(2);},mid=new Date((d0.getTime()+d1.getTime())/2);
     var xl='<text x="'+PL+'" y="'+(H-5)+'" font-size="11" fill="var(--faint)">'+ml(d0)+'</text><text x="'+(PL+IW/2)+'" y="'+(H-5)+'" text-anchor="middle" font-size="11" fill="var(--faint)">'+ml(mid)+'</text><text x="'+(PL+IW)+'" y="'+(H-5)+'" text-anchor="end" font-size="11" fill="var(--faint)">'+ml(d1)+'</text>';
-    var leg=L.map(function(x){return '<span data-k="'+E(x.t)+'"><i style="background:'+(x.bm?'repeating-linear-gradient(90deg,'+x.col+' 0 5px,transparent 5px 8px)':x.col)+'"></i>'+E(x.bm?x.nm:x.t+(x.cap?' · '+x.cap:''))+'</span>';}).join('');
+    var sw=function(x){return '<i style="background:'+(x.bm?'repeating-linear-gradient(90deg,'+x.col+' 0 2px,transparent 2px 5px)':x.col)+';'+(x.avg?'height:4px;':'')+'"></i>';};
+    var leg=L.filter(function(x){return !x.bm;}).map(function(x){return '<span data-k="'+E(x.t)+'"'+(x.avg?' style="font-weight:700"':'')+'>'+sw(x)+E(x.avg?x.nm:x.t+(x.cap?' · '+x.cap:''))+'</span>';}).join('')+
+      (L.some(function(x){return x.bm;})?'<span class="fr-legb">Benchmarks:</span>'+L.filter(function(x){return x.bm;}).map(function(x){return '<span data-k="'+E(x.t)+'" style="color:var(--dim);font-style:italic">'+sw(x)+E(x.nm)+'</span>';}).join(''):'');
     var miss=((SEED&&SEED.benchmarks)||[]).filter(function(b){return !(PX&&PX.bm&&PX.bm[b.t]);}).map(function(b){return b.t;}).concat(D.filter(function(d){return !d.ser&&!d.missing;}).map(function(d){return d.t;}));
     window.__frLog={L:L,n:n,W:W,PL:PL,IW:IW,PT:PT,IH:IH,d0:d0,d1:d1};
-    return '<div class="fr-log"><div class="fr-rank-h">Every holding over the past year, with the biotech index and the S&amp;P 500 <span>log scale, each line starts at 0%; labels show market cap and return; hover for any week</span></div><div class="fr-leg">'+leg+'</div>'+
+    return '<div class="fr-log"><div class="fr-rank-h">Every holding over the past year, with the biotech index and the S&amp;P 500 <span>log scale, each line starts at 0%; labels show market cap and return; the thick black line is the average of the holdings; dotted grey lines are benchmarks; hover for any week</span></div><div class="fr-leg">'+leg+'</div>'+
       '<div class="fr-logbox"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Past-year price of each holding and benchmarks on a log scale, indexed to its start">'+g+xl+lines+lab+'<line class="fr-lx" x1="0" x2="0" y1="'+PT+'" y2="'+(PT+IH)+'" stroke="var(--faint)" stroke-width="1" style="display:none"/></svg><div class="fr-ltip"></div></div>'+
       (miss.length?'<div style="font-size:11.5px;color:var(--dim);margin-top:4px">Price history not loaded yet for '+E(miss.join(', '))+'; it is added by the nightly price update.</div>':'')+'</div>';}
   var CLUSTERS=[['Oncology',/^Cancer /],['Immunology & inflammation',/^Immuno /],['Cardiometabolic & renal',/^(Cardio|Metabolic|Kidney|Liver)/],['Neuroscience & neuromuscular',/^(Neuro|Psych|Pain|Muscle)/],['Respiratory',/^Lung$/],['Infectious disease',/^Infectious/],['Eye, skin, blood & GI',/^(Eye|Derm|Blood|GI)$/],['Platforms',/^Platform/]];
@@ -118,19 +127,22 @@
   function areaOf(d){if(d.r){for(var i=0;i<CLUSTERS.length;i++)if(CLUSTERS[i][1].test(d.r.ta||''))return CLUSTERS[i][0];return 'Other';}return (d.st&&d.st.area)||'Other';}
   function subOf(d){return d.r?(d.r.ta||''):(d.st&&d.st.ta)||'';}
   // one wide, short row per holding: who it is and how it did | the bet and the data | the market math | why it moved and what is next
-  function card(d){var st=d.st||{},ret=d.ext?d.ytd:d.m12,retL=d.ext?'this year':'12 mo';if(!d.ext&&d.ser){var cc=d.ser.c;ret=cc[cc.length-1]/cc[0]-1;retL='1 yr';}
-    var cell=function(l,v){return v?'<div class="fr-c"><i>'+l+'</i>'+E(v)+'</div>':'';};
+  function nextOf(d){var st=d.st||{},nc=d.r&&d.r.next_cat;
+    if(nc&&nc.lab){var txt=(st.next_d&&st.next_d===nc.lab&&st.next_e)?st.next_e:clean(nc.e).replace(/\s*\((?:Q[1-4]|[1-4]Q|[12]H|H[12])[^)]*\)\s*$/,'');return {d:nc.lab,e:txt};}
+    if(st.next_d)return {d:st.next_d,e:st.next_e||''};return st.next_s||st.next?{d:'',e:st.next_s||st.next}:null;}
+  // one wide, short row per holding: who it is, how it did and our call | the bet | data | market math | why it moved | next catalyst
+  function card(d){var st=d.st||{},ret=d.ext?d.ytd:d.m12;if(!d.ext&&d.ser){var cc=d.ser.c;ret=cc[cc.length-1]/cc[0]-1;}
+    var cell=function(l,v,sub){return '<div class="fr-c"><i>'+l+'</i>'+(v?E(v):'<span style="color:var(--faint)">—</span>')+(sub?'<div class="fr-drug" title="'+E(sub)+'">'+E(sub)+'</div>':'')+'</div>';};
     var h='<div class="fr-card" id="fr-c-'+E(d.t)+'"><div class="fr-id"><div class="fr-l1"><span class="tk" data-tk="'+E(d.t)+'">'+E(d.t)+'</span><span class="fr-nm2">'+E(d.nm)+'</span>'+
-      (ret!=null&&isFinite(ret)?'<b class="fr-r '+(ret>=0?'fr-up':'fr-dn')+'">'+pct(ret)+'</b>':'')+'</div>'+
-      
-      '<div class="fr-vrow"><span class="fr-tag fr-'+d.c.k+'">'+E(d.c.t)+'</span>'+(d.mc?'<span class="fr-sub"><b>'+capS(d.mc)+'</b> market cap</span>':'');
-    h+='</div><div class="fr-pv">'+(d.px!=null?'Price <span class="fr-k">'+usd(d.px)+'</span>':'')+(d.v&&d.v.t!=null?' → value <span class="fr-k">'+usd(d.v.t)+'</span>'+(d.px?' <b class="'+(d.v.t>=d.px?'fr-up':'fr-dn')+'">'+pct(d.v.t/d.px-1)+'</b>':''):'')+'</div>'+(d.v&&d.v.p!=null?'<div class="fr-pos" title="Probability of success of the lead program: our estimate vs the odds today’s price implies">POS <span class="fr-k">'+Math.round(d.v.p*100)+'%</span> ours · '+(d.v.pi>=0.99?'<b class="fr-dn">downside even if it works</b>':d.v.pi<=0.01?'<b class="fr-up">upside even if it fails</b>':'<span class="fr-k">'+Math.round(d.v.pi*100)+'%</span> priced in')+'</div>':'')+(d.v||st.view||st.why_s?'<button type="button" class="fr-mb" data-more="'+E(d.t)+'">Our view ▸</button>':'')+'</div>';
-    h+='<div class="fr-cols">'+cell('The bet',st.bet||st.what)+'</div><div class="fr-cols">'+cell('Data',st.eff)+'</div><div class="fr-cols">'+cell('Market',st.mkt)+'</div><div class="fr-cols">'+cell('Moved',st.why_s||st.why)+cell('Next',st.next_s||st.next)+'</div>';
-    var more='';if(d.v&&d.v.f!=null)more+='<p>If the main drug fails: <span class="fr-k">'+usd(d.v.f)+'</span> a share.'+(d.v.p!=null?' Odds of success: <span class="fr-k">'+Math.round(d.v.p*100)+'%</span> ours'+(d.v.pi==null?'':d.v.pi<=0.01?'; the price gives it no credit':d.v.pi>=0.95?'; the price assumes success':', '+Math.round(d.v.pi*100)+'% priced in')+'.':'')+'</p>';
-    if(st.why&&st.why_s)more+='<p><span class="lab">Why the stock moved</span>'+E(st.why)+'</p>';
-    if(st.view)more+='<p><span class="lab">Our view</span>'+E(st.view)+'</p>';
-    var src=(st.src||[]).concat(st.shares_src?[st.shares_src]:[]);if(src.length)more+='<p style="color:var(--dim)">Sources: '+src.map(function(u,i){return '<a href="'+E(u)+'" target="_blank" rel="noopener">'+(i+1)+'</a>';}).join(' · ')+'</p>';
-    if(more)h+='<div class="fr-xp" hidden>'+more+'</div>';
+      (ret!=null&&isFinite(ret)?'<b class="fr-r '+(ret>=0?'fr-up':'fr-dn')+'" title="'+(d.ext?'this year':'past year')+'">'+pct(ret)+'</b>':'')+'</div>'+
+      '<div class="fr-vrow"><span class="fr-tag fr-'+d.c.k+'">'+E(d.c.t)+'</span>'+(d.mc?'<span class="fr-sub"><b>'+capS(d.mc)+'</b> market cap</span>':'')+'</div>'+
+      '<div class="fr-pv">'+(d.px!=null?'Price <span class="fr-k">'+usd(d.px)+'</span>':'')+(d.v&&d.v.t!=null?' → value <span class="fr-k">'+usd(d.v.t)+'</span>'+(d.px?' <b class="'+(d.v.t>=d.px?'fr-up':'fr-dn')+'">'+pct(d.v.t/d.px-1)+'</b>':''):'')+'</div>'+
+      (d.v&&d.v.p!=null?'<div class="fr-pos" title="Probability of success of the lead program: our estimate vs the odds today’s price implies"><span class="fr-posb">POS '+Math.round(d.v.p*100)+'%</span> '+(d.v.pi>=0.99?'<b class="fr-dn">downside even if it works</b>':d.v.pi<=0.01?'<b class="fr-up">upside even if it fails</b>':'<span>'+Math.round(d.v.pi*100)+'% priced in</span>')+'</div>':'')+'</div>';
+    var drug=st.drug_s||(d.r?clean(d.r.drug):'');
+    var eff=st.eff||(d.r?clean(d.r.eff_short):''),mkt=st.mkt||(d.r&&d.r.peak_basis?clean(d.r.peak_basis)+(d.r.peak_sales?' → our peak $'+(d.r.peak_sales>=1e9?(d.r.peak_sales/1e9).toFixed(1)+'B':Math.round(d.r.peak_sales/1e6)+'M')+'/yr':''):'');
+    var why=st.why_s||(st.auto?st.why:'')||(d.r?autoStory(d.t,d.r).why:''),nx=nextOf(d);
+    h+=cell('The bet',st.bet||(d.r?clean(d.r.ol_sum||d.r.call_reason):st.what),drug)+cell('Data',eff)+cell('Market',mkt)+cell('Moved',why);
+    h+='<div class="fr-c fr-next"><i>Next</i>'+(nx?(nx.d?'<span class="fr-date">'+E(nx.d)+'</span>':'')+'<div>'+E(nx.e)+'</div>':'<span style="color:var(--faint)">—</span>')+'</div>';
     if(S.edit&&canEdit())h+='<button type="button" class="fr-rm" data-rm="'+E(d.t)+'">Remove from portfolio</button>';
     return h+'</div>';}
   function listHtml(D){var G={},order=[];D.forEach(function(d){var a=areaOf(d);if(!G[a]){G[a]=[];order.push(a);}G[a].push(d);});
@@ -179,12 +191,11 @@
       lg.querySelectorAll('.fr-leg span').forEach(function(sp){sp.onmouseenter=function(){hl(sp.getAttribute('data-k'));};sp.onmouseleave=function(){hl(null);};});
       var mvf=function(ev){var b=sv.getBoundingClientRect(),sx=((ev.touches?ev.touches[0].clientX:ev.clientX)-b.left)/b.width*G.W,f=(sx-G.PL)/G.IW;if(f<0||f>1){off();return;}var i=Math.round(f*(G.n-1)),x=G.PL+i/(G.n-1)*G.IW,dt0=new Date(G.d0.getTime()+(G.d1-G.d0)*i/(G.n-1));
         lx.setAttribute('x1',x);lx.setAttribute('x2',x);lx.style.display='';
-        var R=G.L.map(function(l){var v=l.v[Math.min(i,l.v.length-1)];return {t:l.t,c:l.col,r:v-1};}).sort(function(a,b){return b.r-a.r;});
-        tip.innerHTML='<b>'+MN[dt0.getUTCMonth()]+' '+dt0.getUTCDate()+'</b><br>'+R.map(function(q){return '<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+q.c+';margin-right:5px"></span>'+E(q.t)+' '+pct(q.r);}).join('<br>');
+        var R=G.L.map(function(l){var v=l.v[Math.min(i,l.v.length-1)];return {t:l.avg?'Average':l.t,c:l.col,r:v-1};}).sort(function(a,b){return b.r-a.r;});
+        tip.innerHTML='<b>'+MN[dt0.getUTCMonth()]+' '+dt0.getUTCDate()+'</b><br>'+R.map(function(q){return '<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+q.c+';margin-right:5px"></span>'+E(q.t)+' <b style="color:'+(q.r>=0?'#86efac':'#fca5a5')+'">'+pct(q.r)+'</b>';}).join('<br>');
         tip.style.display='block';var px=x/G.W*b.width;tip.style.left=(px>b.width*.6?px-tip.offsetWidth-10:px+10)+'px';};
       var off=function(){lx.style.display='none';tip.style.display='none';};
       sv.addEventListener('mousemove',mvf);sv.addEventListener('mouseleave',off);sv.addEventListener('touchstart',mvf,{passive:true});sv.addEventListener('touchmove',mvf,{passive:true});})();
-    ROOT.querySelectorAll('[data-more]').forEach(function(b){b.onclick=function(){var c=b.closest('.fr-card'),x=c&&c.querySelector('.fr-xp');if(!x)return;x.hidden=!x.hidden;b.textContent=x.hidden?'Our view ▸':'Our view ▾';};});
     var ed=ROOT.querySelector('#fr-ed');if(ed)ed.onclick=function(){S.edit=!S.edit;rerender();};
     var cp=ROOT.querySelector('#fr-copy');if(cp)cp.onclick=function(){var f=cur();if(!f)return;var t=message(f,(f.holdings||[]).map(cardData)),lab=cp.textContent;
       try{navigator.clipboard.writeText(t).then(function(){cp.textContent='Copied ✓';setTimeout(function(){cp.textContent=lab;},1800);},function(){cp.textContent='Copy blocked';});}catch(e){cp.textContent='Copy blocked';}};
