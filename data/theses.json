@@ -520,7 +520,7 @@
    "th_cat": "RECEPTIVE-CD1 Ph2b data (1H 2028). We would cover if a partner pays for SL-325 before data, which would validate the DR3 approach."
   },
   "BBTX": {
-   "th_view": "Strong short: a fresh IPO valued at {cap} on small IV data (week-6 EASI-75 64%) in a field Dupixent dominates.",
+   "th_view": "A fresh IPO valued at {cap} on small IV data (week-6 EASI-75 64%) in a field Dupixent dominates.",
    "th_cat": "12-week SC proof-of-concept in AD (1H 2027). We would cover if SC dosing every quarter keeps EASI-75 above 50% without conjunctivitis."
   },
   "ATTO": {
@@ -680,8 +680,8 @@
    "th_cat": "CONVERGE real-world data (Dec 2026) and quarterly sales. We would exit if quarterly growth falls below 15%."
   },
   "BIOA": {
-   "th_view": "Oral NLRP3 inhibitor with an 86% hsCRP cut in Ph1; trades below its $352M cash, so the QUELL-CV dose-ranging readout is the swing factor.",
-   "th_cat": "QUELL-CV Ph2 12-week hsCRP topline (Q4 2026). We would cut if the hsCRP reduction falls below ~60% in patients."
+   "th_view": "QUELL-CV hit at every dose (hsCRP -71-78% vs -10% placebo, Dec 22) yet the stock trades below {cash} of cash. No CV outcomes plan yet; the 2027 indication pick and QUELL-DME test the value.",
+   "th_cat": "Next indication named in 2027 and QUELL-DME Ph2 topline (2H 2027). We would cut if BioAge picks a crowded IL-6 indication with no outcomes path."
   },
   "LCTX": {
    "th_view": "Avoid: OpRegen belongs to Roche (Lineage gets royalties and milestones), its vision gains come from small uncontrolled cohorts, Genentech's Ph2a has no data date, and cash is {cash}.",
@@ -826,8 +826,8 @@
    "th_cat": "PDUFA Mar 31 2027: approval brings the $31M milestone and royalties; a third CRL would likely end the company."
   },
   "MNOV": {
-   "th_view": "Ibudilast in ALS is a non-specific mechanism with a binary Ph2b topline.",
-   "th_cat": "COMBAT-ALS topline (YE2026). We would cover on a 25%+ slowing of ALSFRS-R decline."
+   "th_view": "COMBAT-ALS failed Dec 23 (CAFS missed, mean favoured placebo); the stock is near {cash} of cash and the only signal left is an exploratory bulbar-onset trend.",
+   "th_cat": "1H27 OLE and subgroup analyses, and what the company does with its cash. We would act only on a funded bulbar-onset trial or a cash return."
   },
   "FBIO": {
    "th_view": "Long: the company trades below its net cash after the $205M PRV sale, with ZYCUBO approved in Menkes disease.",

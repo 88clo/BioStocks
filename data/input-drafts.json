@@ -1,36 +1,7 @@
 {
- "built": "2026-12-23",
- "n": 1,
+ "built": "2026-12-24",
+ "n": 0,
  "applied": false,
  "how": "Never applied automatically. The daily run verifies each draft against its source, applies verified ones as a dated patch and sets inputs_reviewed.",
- "drafts": [
-  {
-   "t": "BIOA",
-   "call": "LONG",
-   "event": "BioAge Reports Positive Topline Phase 2 QUELL-CV Results for BGE-102, Demonstrating Deep and Sustained Reductions in Inflammation and Supporting Best-in-Class Potential All three",
-   "date": "2026-12-22",
-   "src": "https://www.sec.gov/Archives/edgar/data/1709941/000119312526506168/",
-   "kind": "data",
-   "about_lead": false,
-   "fields_to_check": [
-    "pos",
-    "cat_sched",
-    "call_reason",
-    "efficacy"
-   ],
-   "draft": {
-    "pos": null,
-    "cat_sched": {
-     "match": "QUELL-CV Ph2 topline (12-week hsCRP) in Q4 2026",
-     "st": "done",
-     "dd": "2026-12-22",
-     "out": "BioAge Reports Positive Topline Phase 2 QUELL-CV Results for BGE-102, Demonstrating Deep and Sustained Reductions in Inflammation and Supporting Best-",
-     "src": "https://www.sec.gov/Archives/edgar/data/1709941/000119312526506168/",
-     "outcome": "good"
-    },
-    "inputs_reviewed": null
-   },
-   "reason": "positive readout: raise the odds by the evidence (controlled? effect vs standard of care?); the news may be about a program other than the lead: check r.programs"
-  }
- ]
+ "drafts": []
 }

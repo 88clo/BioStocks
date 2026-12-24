@@ -1,5 +1,5 @@
 {
-"built": "2026-12-23",
+"built": "2026-12-24",
 "summary": {
 "issues": 125,
 "waived": 63,
@@ -8,7 +8,8 @@
 "by_check": {
 "alias_dup": 1,
 "balance": 58,
-"odds": 6,
+"next_cat_past": 1,
+"odds": 5,
 "peak_math": 20,
 "tag_modality": 2,
 "text_cash": 29,
@@ -24,6 +25,16 @@
 "detail": "ol_sum says '$11M of cash'; live cash $104M",
 "fields": [
 "ol_sum"
+]
+},
+{
+"t": "LEGN",
+"check": "next_cat_past",
+"severity": "med",
+"detail": "next catalyst 'Competitor anito-cel (4L+ MM) FDA decision Dec 23 2026; CART' window ended 2026-12-23",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -396,15 +407,6 @@
 ]
 },
 {
-"t": "CTOR",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $23M vs SEC $17M at 2026-06-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "SLS",
 "check": "balance",
 "severity": "low",
@@ -702,15 +704,6 @@
 ]
 },
 {
-"t": "IONS",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $1884M vs SEC $2445M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "RARE",
 "check": "balance",
 "severity": "low",
@@ -801,6 +794,15 @@
 ]
 },
 {
+"t": "CTOR",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $23M vs SEC $6M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
 "t": "PDSB",
 "check": "balance",
 "severity": "low",
@@ -837,6 +839,15 @@
 ]
 },
 {
+"t": "IONS",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $1884M vs SEC $2445M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
 "t": "SRRK",
 "check": "balance",
 "severity": "low",
@@ -858,7 +869,7 @@
 "t": "XLO",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $160M vs price x SEC shares $57M",
+"detail": "market cap $154M vs price x SEC shares $55M",
 "fields": [
 "mc"
 ]
@@ -867,7 +878,7 @@
 "t": "SABS",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $954M vs price x SEC shares $295M",
+"detail": "market cap $899M vs price x SEC shares $278M",
 "fields": [
 "mc"
 ]
@@ -876,7 +887,7 @@
 "t": "ELOX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $155M vs price x SEC shares $55M",
+"detail": "market cap $150M vs price x SEC shares $54M",
 "fields": [
 "mc"
 ]
@@ -885,7 +896,7 @@
 "t": "IMUX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $38M vs price x SEC shares $14M",
+"detail": "market cap $39M vs price x SEC shares $14M",
 "fields": [
 "mc"
 ]
@@ -949,15 +960,6 @@
 "check": "odds",
 "severity": "low",
 "detail": "no odds evidence recorded (framework base 7% vs our 9%)",
-"fields": [
-"odds_ev"
-]
-},
-{
-"t": "MNOV",
-"check": "odds",
-"severity": "low",
-"detail": "no odds evidence recorded (framework base 12% vs our 16%)",
 "fields": [
 "odds_ev"
 ]

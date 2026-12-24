@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23",
+ "asof": "2026-12-24",
  "n": 165,
  "rows": [
   {
@@ -354,7 +354,7 @@
   },
   {
    "t": "BBTX",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "atopic_derm",
    "stored": 3000000,
    "table": 14600000,
@@ -804,7 +804,7 @@
   },
   {
    "t": "VOR",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "gmg",
    "stored": 60000,
    "table": 160000,
