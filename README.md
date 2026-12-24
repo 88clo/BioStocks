@@ -133,3 +133,8 @@ Requirements: Python 3.10+, `playwright` with a Chromium/Chrome binary (for `sna
 ## Method in one paragraph
 
 Each company is valued on its lead program: probability-adjusted peak sales × a takeout P/S multiple, discounted by years to approval, plus cash (fNPV). Market cap ÷ fNPV gives a valuation band; the mean of efficacy-signal and differentiation scores (1–5) gives a science band; the grid of the two gives the call (Strong Buy … Strong Short; weak science is Avoid however cheap). Top picks add gates on upside, peak sales, PoS, runway, size and both scores. The Methodology button in the page has the full grid. The Track record tab shows how those calls have done so far, including where they have not worked.
+
+
+## Locked display preferences
+
+- Friends page price-line chart (Ideas and book › Friends): fixed 300px tall with 11–11.5px text at every screen width; drawn at the box's real pixel width and redrawn on resize, never scaled. Set by the owner on Dec 24 2026; keep it (`FR_CHART_H` in `pipeline/friends.html`).

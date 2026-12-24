@@ -44,7 +44,7 @@
 .fr-k{font-weight:600;color:var(--text)}
 .fr-log{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 14px;margin:0 0 14px}
 .fr-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin:0 0 6px}.fr-legb{color:var(--faint);margin-left:8px;cursor:default!important}.fr-leg span{cursor:pointer;display:inline-flex;align-items:center;gap:5px}.fr-leg i{width:16px;height:3px;border-radius:2px;display:inline-block}
-.fr-logbox{position:relative}.fr-logbox svg{width:100%;height:auto;display:block;overflow:visible}
+.fr-logbox{position:relative}.fr-logbox svg{width:100%;height:300px;display:block;overflow:visible}
 .fr-ltip{position:absolute;top:0;background:#1f2937;color:#fff;font-size:11px;line-height:1.45;padding:5px 8px;border-radius:6px;pointer-events:none;display:none;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
 .fr-log.hl polyline{opacity:.15}.fr-log.hl polyline.on{opacity:1;stroke-width:3}
 .fr-gate{max-width:380px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px;display:grid;gap:10px}
@@ -96,12 +96,15 @@
   // ticks read as returns. Colours follow the holding's order in the portfolio (categorical slots 1-7), names sit at the line ends.
   var PAL=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647','#0891b2','#8d6e63'];
   var BMC={XBI:'#374151',VOO:'#9ca3af'};
+  // LOCKED (owner's preference, Dec 24 2026): the price-line chart is 300px tall with 11-11.5px text at every screen width.
+  // It is drawn at the box's real pixel width (1 SVG unit = 1 px) and redrawn on resize, so it never scales up. Do not change.
+  var FR_CHART_H=300;
   function logHtml(D){var L=D.filter(function(d){return d.ser;}).map(function(d){var c=d.ser.c;return {d:d,t:d.t,cap:capS(d.mc),col:PAL[D.indexOf(d)%PAL.length],v:c.map(function(x){return x/c[0];})};});
     ((SEED&&SEED.benchmarks)||[]).forEach(function(b){var x=PX&&PX.bm&&PX.bm[b.t];if(x&&x.c&&x.c.length>3)L.push({d:{t:b.t,nm:b.name},t:b.t,bm:1,nm:b.name,col:BMC[b.t]||'#6b7280',v:x.c.map(function(y){return y/x.c[0];})});});
     var Hd=L.filter(function(x){return !x.bm;});if(Hd.length<1)return '';
     // equal-weight average of the holdings (each indexed to its start), as if the same amount had been put in each a year ago
     if(Hd.length>1){var nn=Math.max.apply(null,Hd.map(function(x){return x.v.length;})),av=[];for(var q=0;q<nn;q++){var sm=0,ct=0;Hd.forEach(function(x){var o=nn-x.v.length;if(q>=o){sm+=x.v[q-o];ct++;}});av.push(ct?sm/ct:1);}
-      L.push({d:{t:'AVG'},t:'AVG',avg:1,nm:'Average of '+Hd.length+' holdings',col:'#111827',v:av});}var n=Math.max.apply(null,L.map(function(x){return x.v.length;})),W=960,H=300,PL=44,PR=150,PT=6,PB=22,IW=W-PL-PR,IH=H-PT-PB;
+      L.push({d:{t:'AVG'},t:'AVG',avg:1,nm:'Average of '+Hd.length+' holdings',col:'#111827',v:av});}var n=Math.max.apply(null,L.map(function(x){return x.v.length;})),W=Math.max(480,Math.round(window.__frW||960)),H=FR_CHART_H,PL=44,PR=150,PT=6,PB=22,IW=W-PL-PR,IH=H-PT-PB;
     var all=[];L.forEach(function(x){all=all.concat(x.v);});var lo=Math.log(Math.min.apply(null,all))-.08,hi=Math.log(Math.max.apply(null,all))+.08;
     var TK=[-.9,-.8,-.5,0,1,2,4,9].filter(function(r){var l=Math.log(1+r);return l>=lo&&l<=hi;});
     var X=function(i){return PL+i/(n-1)*IW;},Y=function(v){return PT+IH-(Math.log(v)-lo)/(hi-lo)*IH;};
@@ -186,6 +189,8 @@
     var gf=ROOT.querySelector('#fr-gate');if(gf){gf.onsubmit=function(ev){ev.preventDefault();var v=(ROOT.querySelector('#fr-pw').value||'').trim().toLowerCase();if(fh(v)==='8bdbdcda'){UNL=true;BAD=false;try{sessionStorage.setItem('fr-unl','1');}catch(e){}}else BAD=true;rerender();};var pi=ROOT.querySelector('#fr-pw');if(pi)try{pi.focus();}catch(e){}return;}
     ROOT.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){S.f=b.getAttribute('data-f');rerender();};});
     ROOT.querySelectorAll('.tk[data-tk]').forEach(function(k){k.onclick=function(ev){ev.stopPropagation();var ix=(window.BRF&&window.BRF.IDX||{})[k.getAttribute('data-tk')];if(ix!=null&&typeof openDrawer==='function')try{openDrawer(ix);}catch(e){}};});
+    (function(){var bx=ROOT.querySelector('.fr-logbox');if(!bx)return;var w=bx.clientWidth;if(w>0&&Math.abs(w-(window.__frW||0))>4){window.__frW=w;rerender();}
+      if(!window.__frRs){window.__frRs=1;var tm=null;window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){var b=document.querySelector('#fr-root .fr-logbox');if(b&&Math.abs(b.clientWidth-(window.__frW||0))>4){window.__frW=b.clientWidth;rerender();}},150);});}})();
     (function(){var lg=ROOT.querySelector('.fr-log'),G=window.__frLog;if(!lg||!G)return;var sv=lg.querySelector('svg'),lx=lg.querySelector('.fr-lx'),tip=lg.querySelector('.fr-ltip');
       var hl=function(k){lg.classList.toggle('hl',!!k);lg.querySelectorAll('polyline').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-k')===k);});};
       lg.querySelectorAll('.fr-leg span').forEach(function(sp){sp.onmouseenter=function(){hl(sp.getAttribute('data-k'));};sp.onmouseleave=function(){hl(null);};});
