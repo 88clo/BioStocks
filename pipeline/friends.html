@@ -43,7 +43,7 @@
 .fr-l{background:#16a34a}.fr-w{background:#6b7280}.fr-s{background:#dc2626}.fr-x{background:#94a3b8}
 .fr-k{font-weight:600;color:var(--text)}
 .fr-log{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 14px;margin:0 0 14px}
-.fr-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin:0 0 6px}.fr-legb{color:var(--faint);margin-left:8px;cursor:default!important}.fr-leg span{cursor:pointer;display:inline-flex;align-items:center;gap:5px}.fr-leg i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.fr-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin:0 0 6px}.fr-legb{color:var(--faint);margin-left:8px;cursor:default!important}.fr-pill{color:#fff;font-weight:700;border-radius:10px;padding:1px 9px}.fr-leg span{cursor:pointer;display:inline-flex;align-items:center;gap:5px}.fr-leg i{width:16px;height:3px;border-radius:2px;display:inline-block}
 .fr-logbox{position:relative}.fr-logbox svg{width:100%;height:300px;display:block;overflow:visible}
 .fr-ltip{position:absolute;top:0;background:#1f2937;color:#fff;font-size:11px;line-height:1.45;padding:5px 8px;border-radius:6px;pointer-events:none;display:none;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
 .fr-log.hl polyline{opacity:.15}.fr-log.hl polyline.on{opacity:1;stroke-width:3}
@@ -95,7 +95,7 @@
   // all holdings on one chart: each price indexed to its first weekly close, on a log scale so a halving and a doubling are the same distance;
   // ticks read as returns. Colours follow the holding's order in the portfolio (categorical slots 1-7), names sit at the line ends.
   var PAL=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647','#0891b2','#8d6e63'];
-  var BMC={XBI:'#374151',VOO:'#9ca3af'};
+  var BMC={XBI:'#0f4c81',VOO:'#64748b'};
   // LOCKED (owner's preference, Dec 24 2026): the price-line chart is 300px tall with 11-11.5px text at every screen width.
   // It is drawn at the box's real pixel width (1 SVG unit = 1 px) and redrawn on resize, so it never scales up. Do not change.
   var FR_CHART_H=300;
@@ -104,25 +104,28 @@
     var Hd=L.filter(function(x){return !x.bm;});if(Hd.length<1)return '';
     // equal-weight average of the holdings (each indexed to its start), as if the same amount had been put in each a year ago
     if(Hd.length>1){var nn=Math.max.apply(null,Hd.map(function(x){return x.v.length;})),av=[];for(var q=0;q<nn;q++){var sm=0,ct=0;Hd.forEach(function(x){var o=nn-x.v.length;if(q>=o){sm+=x.v[q-o];ct++;}});av.push(ct?sm/ct:1);}
-      L.push({d:{t:'AVG'},t:'AVG',avg:1,nm:'Average of '+Hd.length+' holdings',col:'#111827',v:av});}var n=Math.max.apply(null,L.map(function(x){return x.v.length;})),W=Math.max(480,Math.round(window.__frW||960)),H=FR_CHART_H,PL=44,PR=150,PT=6,PB=22,IW=W-PL-PR,IH=H-PT-PB;
+      L.push({d:{t:'AVG'},t:'AVG',avg:1,nm:'Average of '+Hd.length+' holdings',col:'#111827',v:av});}var n=Math.max.apply(null,L.map(function(x){return x.v.length;})),W=Math.max(480,Math.round(window.__frW||960)),H=FR_CHART_H,PL=44,PR=165,PT=6,PB=22,IW=W-PL-PR,IH=H-PT-PB;
     var all=[];L.forEach(function(x){all=all.concat(x.v);});var lo=Math.log(Math.min.apply(null,all))-.08,hi=Math.log(Math.max.apply(null,all))+.08;
     var TK=[-.9,-.8,-.5,0,1,2,4,9].filter(function(r){var l=Math.log(1+r);return l>=lo&&l<=hi;});
     var X=function(i){return PL+i/(n-1)*IW;},Y=function(v){return PT+IH-(Math.log(v)-lo)/(hi-lo)*IH;};
     var g=TK.map(function(r){var y=Y(1+r).toFixed(1);return '<line x1="'+PL+'" x2="'+(PL+IW)+'" y1="'+y+'" y2="'+y+'" stroke="'+(r===0?'var(--faint)':'var(--line)')+'" stroke-width="1"'+(r===0?' stroke-dasharray="3 3"':'')+'/><text x="'+(PL-6)+'" y="'+(+y+3.5)+'" text-anchor="end" font-size="11" fill="var(--faint)">'+(r===0?'0%':pct(r))+'</text>';}).join('');
-    var lines=L.map(function(x){var pts=x.v.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1);}).join(' ');return '<polyline data-k="'+E(x.t)+'" points="'+pts+'" fill="none" stroke="'+x.col+'" stroke-width="'+(x.avg?3.25:x.bm?1.5:1.75)+'"'+(x.bm?' stroke-dasharray="2 3" stroke-opacity=".9"':'')+(x.avg?'':' stroke-opacity="'+(x.bm?.9:.85)+'"')+' stroke-linejoin="round"/>';}).join('');
+    var lines=L.slice().sort(function(a,b){return (a.avg||a.bm?1:0)-(b.avg||b.bm?1:0);}).map(function(x){var pts=x.v.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1);}).join(' ');return '<polyline data-k="'+E(x.t)+'" points="'+pts+'" fill="none" stroke="'+x.col+'" stroke-width="'+(x.avg?4:x.bm?3:1.5)+'"'+(x.bm?' stroke-dasharray="7 4"':'')+(x.avg||x.bm?'':' stroke-opacity=".55"')+' stroke-linejoin="round"/>';}).join('');
     var ends=L.map(function(x){return {x:x,y:Y(x.v[x.v.length-1])};}).sort(function(a,b){return a.y-b.y;});
-    for(var k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<14)ends[k].y=ends[k-1].y+14;
+    for(var k=1;k<ends.length;k++){var gap=(ends[k].x.avg||ends[k].x.bm||ends[k-1].x.avg||ends[k-1].x.bm)?17:14;if(ends[k].y-ends[k-1].y<gap)ends[k].y=ends[k-1].y+gap;}
     var over=ends.length?ends[ends.length-1].y-(PT+IH):0;if(over>0)ends.forEach(function(e){e.y-=over;});
-    var lab=ends.map(function(e){var x=e.x,r=x.v[x.v.length-1]-1,rc=r>=0?'#15803d':'#b91c1c';return '<circle cx="'+X(x.v.length-1).toFixed(1)+'" cy="'+Y(x.v[x.v.length-1]).toFixed(1)+'" r="'+(x.avg?4:3)+'" fill="'+x.col+'" stroke="var(--panel)" stroke-width="1.5"/><text x="'+(PL+IW+7)+'" y="'+(e.y+4).toFixed(1)+'" font-size="11.5" fill="var(--text)">'+
-      (x.bm?'<tspan fill="var(--dim)" font-style="italic">'+E(x.t)+' index</tspan>':x.avg?'<tspan font-weight="800">Average</tspan>':'<tspan font-weight="700">'+E(x.t)+'</tspan>'+(x.cap?' <tspan fill="var(--dim)">'+x.cap+'</tspan>':''))+' <tspan fill="'+rc+'" font-weight="600">'+pct(r)+'</tspan></text>';}).join('');
+    var lab=ends.map(function(e){var x=e.x,r=x.v[x.v.length-1]-1,rc=r>=0?'#15803d':'#b91c1c',cx=X(x.v.length-1).toFixed(1),cy=Y(x.v[x.v.length-1]).toFixed(1),tx=PL+IW+7,ty=(e.y+4).toFixed(1);
+      if(x.avg||x.bm){var nm=x.avg?'Average':x.t+' index',txt=nm+' '+pct(r),w=Math.round(txt.length*6.9+12);
+        return '<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="'+x.col+'" stroke="var(--panel)" stroke-width="2"/><rect x="'+(tx-3)+'" y="'+(e.y-7.5).toFixed(1)+'" width="'+w+'" height="15" rx="7.5" fill="'+x.col+'"/><text x="'+(tx+3)+'" y="'+ty+'" font-size="11.5" font-weight="700" fill="#fff">'+E(nm)+' '+pct(r)+'</text>';}
+      return '<circle cx="'+cx+'" cy="'+cy+'" r="2.5" fill="'+x.col+'" fill-opacity=".8"/><text x="'+tx+'" y="'+ty+'" font-size="11" fill="var(--dim)"><tspan font-weight="600" fill="var(--text)">'+E(x.t)+'</tspan>'+(x.cap?' '+x.cap:'')+' <tspan fill="'+rc+'">'+pct(r)+'</tspan></text>';}).join('');
     var S0=L[0].d.ser||{d0:PX.asof,d1:PX.asof},src=(L.filter(function(x){return !x.bm;})[0].d.ser),d0=new Date(src.d0+'T00:00:00Z'),d1=new Date(src.d1+'T00:00:00Z'),ml=function(t){return MN[t.getUTCMonth()]+" '"+String(t.getUTCFullYear()).slice(2);},mid=new Date((d0.getTime()+d1.getTime())/2);
     var xl='<text x="'+PL+'" y="'+(H-5)+'" font-size="11" fill="var(--faint)">'+ml(d0)+'</text><text x="'+(PL+IW/2)+'" y="'+(H-5)+'" text-anchor="middle" font-size="11" fill="var(--faint)">'+ml(mid)+'</text><text x="'+(PL+IW)+'" y="'+(H-5)+'" text-anchor="end" font-size="11" fill="var(--faint)">'+ml(d1)+'</text>';
     var sw=function(x){return '<i style="background:'+(x.bm?'repeating-linear-gradient(90deg,'+x.col+' 0 2px,transparent 2px 5px)':x.col)+';'+(x.avg?'height:4px;':'')+'"></i>';};
-    var leg=L.filter(function(x){return !x.bm;}).map(function(x){return '<span data-k="'+E(x.t)+'"'+(x.avg?' style="font-weight:700"':'')+'>'+sw(x)+E(x.avg?x.nm:x.t+(x.cap?' · '+x.cap:''))+'</span>';}).join('')+
-      (L.some(function(x){return x.bm;})?'<span class="fr-legb">Benchmarks:</span>'+L.filter(function(x){return x.bm;}).map(function(x){return '<span data-k="'+E(x.t)+'" style="color:var(--dim);font-style:italic">'+sw(x)+E(x.nm)+'</span>';}).join(''):'');
+    var pill=function(x){return '<span data-k="'+E(x.t)+'" class="fr-pill" style="background:'+x.col+'">'+E(x.avg?x.nm:x.nm)+'</span>';};
+    var leg=L.filter(function(x){return x.avg||x.bm;}).map(pill).join('')+'<span class="fr-legb">Holdings:</span>'+L.filter(function(x){return !x.bm&&!x.avg;}).map(function(x){return '<span data-k="'+E(x.t)+'">'+sw(x)+E(x.t+(x.cap?' · '+x.cap:''))+'</span>';}).join('')+
+      '';
     var miss=((SEED&&SEED.benchmarks)||[]).filter(function(b){return !(PX&&PX.bm&&PX.bm[b.t]);}).map(function(b){return b.t;}).concat(D.filter(function(d){return !d.ser&&!d.missing;}).map(function(d){return d.t;}));
     window.__frLog={L:L,n:n,W:W,PL:PL,IW:IW,PT:PT,IH:IH,d0:d0,d1:d1};
-    return '<div class="fr-log"><div class="fr-rank-h">Every holding over the past year, with the biotech index and the S&amp;P 500 <span>log scale, each line starts at 0%; labels show market cap and return; the thick black line is the average of the holdings; dotted grey lines are benchmarks; hover for any week</span></div><div class="fr-leg">'+leg+'</div>'+
+    return '<div class="fr-log"><div class="fr-rank-h">Every holding over the past year, with the biotech index and the S&amp;P 500 <span>log scale, each line starts at 0%; labels show market cap and return; the bold lines are the average of the holdings (black) and the XBI and VOO benchmarks (dashed); hover for any week</span></div><div class="fr-leg">'+leg+'</div>'+
       '<div class="fr-logbox"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Past-year price of each holding and benchmarks on a log scale, indexed to its start">'+g+xl+lines+lab+'<line class="fr-lx" x1="0" x2="0" y1="'+PT+'" y2="'+(PT+IH)+'" stroke="var(--faint)" stroke-width="1" style="display:none"/></svg><div class="fr-ltip"></div></div>'+
       (miss.length?'<div style="font-size:11.5px;color:var(--dim);margin-top:4px">Price history not loaded yet for '+E(miss.join(', '))+'; it is added by the nightly price update.</div>':'')+'</div>';}
   var CLUSTERS=[['Oncology',/^Cancer /],['Immunology & inflammation',/^Immuno /],['Cardiometabolic & renal',/^(Cardio|Metabolic|Kidney|Liver)/],['Neuroscience & neuromuscular',/^(Neuro|Psych|Pain|Muscle)/],['Respiratory',/^Lung$/],['Infectious disease',/^Infectious/],['Eye, skin, blood & GI',/^(Eye|Derm|Blood|GI)$/],['Platforms',/^Platform/]];
@@ -158,8 +161,8 @@
       '<div><b>'+cl.l+'</b><span>long / buy</span></div><div><b>'+cl.w+'</b><span>watch</span></div><div><b>'+cl.s+'</b><span>short / avoid</span></div>'+(cl.x?'<div><b>'+cl.x+'</b><span>not covered</span></div>':'')+'</div>';}
   function message(f,D){var L=[f.name+': your biotech stocks in plain English (prices as of '+(dt(PXD)||'the latest refresh')+')',''];
     D.forEach(function(d){var st=d.st||{},line=d.t+(d.nm?' ('+d.nm+')':'')+(d.px!=null?' at '+usd(d.px):'')+(d.ext?', '+pct(d.ytd)+' this year':d.ser?', '+pct(d.ser.c[d.ser.c.length-1]/d.ser.c[0]-1)+' over the past year':d.m12!=null?', '+pct(d.m12)+' over 12 months':'');
-      L.push(line);if(st.bet||st.what)L.push('The bet: '+(st.bet||st.what));if(st.why_s||st.why)L.push('Why it moved: '+(st.why_s||st.why));if(st.next_s||st.next)L.push('Next: '+(st.next_s||st.next));
-      var vw='Our call: '+d.c.t+'.';if(d.v&&d.v.t!=null)vw+=' We value it at about '+usd(d.v.t)+' a share.';L.push(vw);L.push('');});
+      L.push(line);if(st.bet||st.what)L.push('The bet: '+(st.bet||st.what));if(st.why_s||st.why)L.push('Why it moved: '+(st.why_s||st.why));var nx=nextOf(d);if(nx&&(nx.d||nx.e))L.push('Next: '+(nx.d?nx.d+' – ':'')+nx.e);
+      var vw='Our call: '+d.c.t+'.';if(d.v&&d.v.t!=null)vw+=' We value it at about '+usd(d.v.t)+' a share'+(d.px?' ('+pct(d.v.t/d.px-1)+')':'')+'.';if(d.v&&d.v.p!=null)vw+=' Odds of success: '+Math.round(d.v.p*100)+'% ours'+(d.v.pi>=0.99?' (downside even if it works)':d.v.pi<=0.01?' (upside even if it fails)':', '+Math.round(d.v.pi*100)+'% priced in')+'.';L.push(vw);L.push('');});
     L.push('Not investment advice; this is how we see each company today.');return L.join('\n');}
   function roHtml(){if(MSG)return '<div class="fr-ro fr-err">'+E(MSG)+'</div>';if(LIVE&&CANW===false)return '<div class="fr-ro">Only editors of this dashboard can change portfolios.</div>';if(LIVE)return '';
     return '<div class="fr-ro">Showing the saved portfolios. Open the published dashboard to add friends or change holdings.</div>';}
