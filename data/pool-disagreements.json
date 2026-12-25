@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-24",
+ "asof": "2026-12-25",
  "n": 165,
  "rows": [
   {
@@ -234,7 +234,7 @@
   },
   {
    "t": "IVVD",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "covid_prep",
    "stored": 250000,
    "table": 2000000,
@@ -354,7 +354,7 @@
   },
   {
    "t": "BBTX",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "atopic_derm",
    "stored": 3000000,
    "table": 14600000,
@@ -804,7 +804,7 @@
   },
   {
    "t": "VOR",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "gmg",
    "stored": 60000,
    "table": 160000,

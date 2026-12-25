@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-24",
+ "asof": "2026-12-25",
  "n_checked": 398,
  "n_flags": 26,
  "n_accepted": 3,
@@ -163,7 +163,7 @@
    "detail": "21K one-time treatments a year from a 120K pool (~6 yrs to use it up)"
   },
   "KYTX": {
-   "call": "LONG",
+   "call": "WATCH",
    "peak": 300000000.0,
    "net_price": 450000,
    "pool_key": "sps",

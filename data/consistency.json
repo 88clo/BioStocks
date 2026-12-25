@@ -1,16 +1,16 @@
 {
-"built": "2026-12-24",
+"built": "2026-12-25",
 "summary": {
-"issues": 125,
+"issues": 126,
 "waived": 63,
 "high": 0,
-"names": 98,
+"names": 99,
 "by_check": {
 "alias_dup": 1,
 "balance": 58,
 "next_cat_past": 1,
 "odds": 5,
-"peak_math": 20,
+"peak_math": 21,
 "tag_modality": 2,
 "text_cash": 29,
 "text_peak": 7,
@@ -794,6 +794,24 @@
 ]
 },
 {
+"t": "ZLAB",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $901M vs SEC $560M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "PRAX",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $1286M vs SEC $2224M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
 "t": "CTOR",
 "check": "balance",
 "severity": "low",
@@ -816,15 +834,6 @@
 "check": "balance",
 "severity": "low",
 "detail": "cash: our cash $30M vs SEC $15M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "ZLAB",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $901M vs SEC $560M at 2026-09-30; our inputs may include a pro forma raise",
 "fields": [
 "cash"
 ]
@@ -857,19 +866,10 @@
 ]
 },
 {
-"t": "PRAX",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $1286M vs SEC $2224M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "XLO",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $154M vs price x SEC shares $55M",
+"detail": "market cap $148M vs price x SEC shares $53M",
 "fields": [
 "mc"
 ]
@@ -887,7 +887,7 @@
 "t": "ELOX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $150M vs price x SEC shares $54M",
+"detail": "market cap $151M vs price x SEC shares $54M",
 "fields": [
 "mc"
 ]
@@ -896,7 +896,7 @@
 "t": "IMUX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $39M vs price x SEC shares $14M",
+"detail": "market cap $38M vs price x SEC shares $14M",
 "fields": [
 "mc"
 ]
@@ -1115,6 +1115,16 @@
 "detail": "peak arithmetic not sourced: 20K living SYNGAP1-related disorder patients, US+EU5 × 35% genetically diagnosed and treat",
 "fields": [
 "peak_build"
+]
+},
+{
+"t": "MNOV",
+"check": "peak_math",
+"severity": "low",
+"detail": "arithmetic gives $346M vs our $75M peak",
+"fields": [
+"peak_build",
+"peak_sales"
 ]
 },
 {

@@ -247,7 +247,12 @@ def inp_ref(r):
 
 def main():
     D = json.load(open(ROOT / "data/data.json"))
-    tick = {v["ticker"].upper(): v["cik_str"] for v in json.load(open(ROOT / "cache/company_tickers.json")).values()}
+    tkf = ROOT / "cache/company_tickers.json"  # Dec 25 2026: fetch when missing (fresh checkouts have no cache)
+    if not tkf.exists():
+        import urllib.request
+        tkf.parent.mkdir(parents=True, exist_ok=True)
+        tkf.write_bytes(urllib.request.urlopen(urllib.request.Request("https://www.sec.gov/files/company_tickers.json", headers=UA), timeout=60).read())
+    tick = {v["ticker"].upper(): v["cik_str"] for v in json.load(open(tkf)).values()}
     res, changes, flags, skipped = {}, [], [], []
     ONLY = set(sys.argv[sys.argv.index("--only") + 1].split(",")) if "--only" in sys.argv else None
     if "--recent" in sys.argv:   # daily: only companies with an 8-K in the last few days (data/8k.json from scan_8k.py)
