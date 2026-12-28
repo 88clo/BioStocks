@@ -1,6 +1,29 @@
 <!-- CFO outreach (Dec 7 2026): one finance contact per company, a ready LinkedIn note, and shared Sent / Connected ticks.
      Folded in from the separate "CFO outreach — Enavate" dashboard. Data: data/outreach.json, built by scripts/build_outreach.py.
      Ticks live in this artifact's database at data/team/outreach/<ticker>; outside the published page the Dec 7 snapshot is shown read-only. -->
+<script>
+/* Dec 28 2026: one password for every page with personal information (Friends' portfolios, CFO outreach). Unlocking one
+   unlocks all for this browser tab's session. It keeps the pages out of casual view only: their data still ships in the page. */
+(function(){var OK=false;try{OK=sessionStorage.getItem('fr-unl')==='1';}catch(e){}
+  function fh(x){var h=0x811c9dc5;for(var i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16);}
+  var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var BAD={};
+  window.PWGATE={ok:function(){return OK;},
+    html:function(id,title){return '<div class="v3 v3-wide" id="'+id+'"><h2>'+E(title)+'</h2><div class="v3-sub">This page holds personal information and is password-protected.</div>'+
+      '<form class="pw-gate" data-pwgate="'+id+'" onsubmit="return false"><label for="'+id+'-pw">Password</label><input type="password" id="'+id+'-pw" autocomplete="current-password" enterkeyhint="go">'+
+      (BAD[id]?'<div class="pw-err" role="alert">That password is not right.</div>':'')+'<button type="button" class="pw-btn">Open</button></form></div>';},
+    bind:function(root,done){var f=root&&root.querySelector('form[data-pwgate]');if(!f)return false;var id=f.getAttribute('data-pwgate'),i=f.querySelector('input'),b=f.querySelector('button');
+      var go=function(ev){if(ev)ev.preventDefault();var v=(i.value||'').trim().toLowerCase();if(fh(v)==='8bdbdcda'){OK=true;BAD[id]=false;try{sessionStorage.setItem('fr-unl','1');}catch(e){}}else BAD[id]=true;done();};
+      f.addEventListener('submit',go);b.addEventListener('click',go);i.addEventListener('keydown',function(e){if(e.key==='Enter')go(e);});try{i.focus({preventScroll:true});}catch(e){}return true;}};})();
+</script>
+<style>
+.pw-gate{max-width:380px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px;display:grid;gap:10px;margin-top:8px}
+.pw-gate label{font-size:12.5px;color:var(--dim)}
+.pw-gate input{font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--text);min-height:44px}
+.pw-gate input:focus-visible{outline:2px solid var(--cyan,#1f6f78);outline-offset:1px}
+.pw-btn{font:inherit;font-size:14px;min-height:44px;border-radius:7px;border:1px solid #1f6f78;background:#1f6f78;color:#fff;cursor:pointer}
+.pw-err{font-size:12.5px;color:var(--short,#b42318)}
+</style>
 <script type="application/json" id="outreach-data">{{DATA:outreach}}</script>
 <style>
 .or-bars{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:6px 12px;align-items:center;margin:4px 0 6px}
@@ -173,7 +196,7 @@ table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(-
       if(r.ta!==ls){ls=r.ta;var k=r.ar+'|'+r.ta;h+='<tr class="or-g"><td colspan="5">'+E(r.tl)+'<span>'+cs[k]+' · '+(sentS[k]||0)+' sent</span></td></tr>';}
       h+=rowHtml(r);});
     return h+'</tbody></table>';}
-  function html(){if(!DAT)return '<div class="v3"><h2>CFO outreach</h2><p class="v3-sub">No outreach data in this build.</p></div>';
+  function html(){if(window.PWGATE&&!PWGATE.ok())return PWGATE.html('or-gate','CFO outreach');if(!DAT)return '<div class="v3"><h2>CFO outreach</h2><p class="v3-sub">No outreach data in this build.</p></div>';
     var opt=function(v,l,cur){return '<option value="'+E(v)+'"'+(v===cur?' selected':'')+'>'+E(l)+'</option>';};
     var seg=function(v,l){return '<button type="button" data-call="'+v+'" class="'+(S.call===v?'on':'')+'">'+l+'</button>';};
     var sec=function(n,t,sub,body){return '<div class="v3-sec"><div class="v3-hd"><b><span class="v3-q">'+n+'</span>'+t+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div>'+body+'</div>';};
@@ -215,7 +238,7 @@ table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(-
       var a=tr.querySelector('[data-open]');if(a&&noteOf(r))a.addEventListener('click',function(){copy(noteOf(r),function(ok){a.textContent=ok?'Copied ✓ ↗':'Open ↗';setTimeout(function(){a.textContent='Copy + open ↗';},2500);});});
       tr.querySelectorAll('[data-copy]').forEach(function(b){var k=b.getAttribute('data-copy'),lab=b.textContent;b.onclick=function(){copy(r[k],function(ok){b.textContent=ok?'Copied ✓':'Select to copy';setTimeout(function(){b.textContent=lab;},1600);});};});
       var k=tr.querySelector('.tk[data-tk]');if(k)k.onclick=function(ev){ev.stopPropagation();var ix=(window.BRF&&window.BRF.IDX||{})[t];if(ix!=null&&typeof openDrawer==='function')try{openDrawer(ix);}catch(e){}};});}
-  function bind(doc){ROOT=doc.querySelector('#or-tab')?doc:document;var re=function(){refresh();};
+  function bind(doc){if(window.PWGATE&&PWGATE.bind(doc.querySelector('#or-gate')?doc:document,function(){try{window.BRF.rerender();}catch(e){}}))return;ROOT=doc.querySelector('#or-tab')?doc:document;var re=function(){refresh();};
     var on=function(id,ev,fn){var el=ROOT.querySelector('#'+id);if(el)el.addEventListener(ev,function(){fn(el);re();});};
     var qt=null,q=ROOT.querySelector('#or-q');if(q)q.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){S.q=q.value;re();},150);});
     on('or-area','change',function(el){S.area=el.value;});on('or-cp','change',function(el){S.cp=el.value;});on('or-st','change',function(el){S.st=el.value;});

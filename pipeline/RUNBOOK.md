@@ -417,3 +417,8 @@ left out nothing breaks, but phones keep the old page.
   read dates and assigns companies and note variants; ECM › CFO outreach shows the timeline and accept rates per campaign and
   variant from the same Sent / Connected ticks (new ticks also store camp and var). Campaign 1 = the Dec 5-6 no-note batch;
   campaign 2 = 80 CFOs not yet contacted, alternating note A (specific congratulations) and B (plain), send Jan 5-9 2027.
+- **Password pages (Dec 28 2026, later):** Friends' portfolios and ECM › CFO outreach share one gate (window.PWGATE, top of
+  pipeline/outreach.html; password "friends", unlock once per browser session). It keeps them out of casual view only.
+  The phone view has a Friends button that opens the full dashboard on that page.
+- **Search:** the title-bar search is a styled suggestion list (ticker, then company, then drug or indication; call, cap and
+  area on each row; arrows, Enter, Esc; recent picks and top ideas when empty), replacing the browser's datalist.

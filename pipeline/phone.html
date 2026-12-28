@@ -354,10 +354,12 @@ body.ph-on{overflow:hidden}body.ph-on .drawer:not(.open){visibility:hidden;box-s
     if(n){var b2=document.createElement('button');b2.className='more';b2.textContent='More';b2.onclick=function(){bd.classList.toggle('all');b2.textContent=bd.classList.contains('all')?'Less':'More';};bd.appendChild(b2);}}
   function close(){var S=document.getElementById('phS');if(S)S.classList.remove('open');}
   function build(){if(document.getElementById('ph'))return;var el=document.createElement('div');el.id='ph';
-    el.innerHTML='<div class="ph-top"><div class="ph-h"><b>BIOTECH</b><button class="ph-full">Full dashboard</button></div><div class="ph-strip">'+strip()+'</div><input class="ph-q" type="search" placeholder="Search ticker, company or drug" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="ph-ch"></div></div><div class="ph-list"></div>';
+    el.innerHTML='<div class="ph-top"><div class="ph-h"><b>BIOTECH</b><span><button class="ph-full ph-fr" title="Friends\u2019 portfolios (password)">Friends</button> <button class="ph-full">Full dashboard</button></span></div><div class="ph-strip">'+strip()+'</div><input class="ph-q" type="search" placeholder="Search ticker, company or drug" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="ph-ch"></div></div><div class="ph-list"></div>';
     document.body.appendChild(el);var S=document.createElement('div');S.id='phS';S.innerHTML='<div class="bg"></div><div class="sh"></div>';document.body.appendChild(S);
     document.body.classList.add('ph-on');draw();document.documentElement.classList.remove('ph-boot');
-    el.querySelector('.ph-full').onclick=function(){setPref('0');off();};
+    el.querySelector('.ph-full:not(.ph-fr)').onclick=function(){setPref('0');off();};
+    // Dec 28 2026: friends' portfolios open from the phone view too (they live in the full dashboard, behind the password)
+    el.querySelector('.ph-fr').onclick=function(){off();setTimeout(function(){try{window.navGo('invest','friends');}catch(e){}},0);};
     var q=el.querySelector('.ph-q'),tm;q.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){ST.q=q.value;el.querySelector('.ph-list').innerHTML=list();},120);};
     el.addEventListener('click',function(e){var x=e.target.closest('[data-f],[data-s],[data-g],[data-t],[data-go],[data-my]');if(!x)return;
       if(x.dataset.t&&!x.classList.contains('ph-s')){sheet(x.dataset.t);return;}

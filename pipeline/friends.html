@@ -211,7 +211,7 @@
   function fh(x){var h=0x811c9dc5;for(var i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16);}
   function gateHtml(bad){return '<div class="v3 v3-wide" id="fr-root"><h2>Friends’ portfolios</h2><div class="v3-sub">This page is password-protected.</div><form class="fr-gate" id="fr-gate"><label for="fr-pw" style="font-size:12.5px;color:var(--dim)">Password</label><input type="password" id="fr-pw" autocomplete="off" autofocus>'+(bad?'<div class="fr-err" style="font-size:12.5px">That password is not right.</div>':'')+'<button type="submit" class="fr-btn">Open</button></form></div>';}
   var BAD=false;
-  function html(){if(!UNL)return gateHtml(BAD);var L=friends(),f=cur();if(f)S.f=f.id;
+  function html(){if(window.PWGATE?!PWGATE.ok():!UNL)return window.PWGATE?PWGATE.html('fr-root',"Friends\u2019 portfolios"):gateHtml(BAD);var L=friends(),f=cur();if(f)S.f=f.id;
     var D=f?(f.holdings||[]).map(cardData):[];
     var chips=L.map(function(x){return '<button type="button" class="fr-chip'+(f&&x.id===f.id?' on':'')+'" data-f="'+E(x.id)+'">'+E(x.name)+' ('+(x.holdings||[]).length+')</button>';}).join('');
     return '<div class="v3 v3-wide" id="fr-root"><h2>Friends’ portfolios</h2><div class="v3-sub">Each holding at a glance: the past year’s price, why it moved, why someone bought it, and our verdict. Prices as of '+E(dt(PXD)||'the latest refresh')+'; our numbers update with the dashboard.</div>'+
@@ -225,6 +225,7 @@
     var L=(LIST&&LIST.length?LIST:friends()).filter(function(x){return x.id!==f.id;});L.push(f);LIST=L;S.f=f.id;rerender();
     DB.doc('data/team/friends/'+f.id).set(f).then(function(){MSG='';rerender();},function(e){MSG='That change was not saved'+(e&&e.code==='invalid_argument'?': only editors of this dashboard can change portfolios.':'. Try again.');LIST=prev;if(e&&e.code==='invalid_argument')CANW=false;rerender();});}
   function after(doc){ROOT=doc.querySelector('#fr-root')||document.getElementById('fr-root');if(!ROOT)return;
+    if(window.PWGATE&&PWGATE.bind(ROOT,rerender))return;
     var gf=ROOT.querySelector('#fr-gate');if(gf){gf.onsubmit=function(ev){ev.preventDefault();var v=(ROOT.querySelector('#fr-pw').value||'').trim().toLowerCase();if(fh(v)==='8bdbdcda'){UNL=true;BAD=false;try{sessionStorage.setItem('fr-unl','1');}catch(e){}}else BAD=true;rerender();};var pi=ROOT.querySelector('#fr-pw');if(pi)try{pi.focus();}catch(e){}return;}
     ROOT.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){S.f=b.getAttribute('data-f');rerender();};});
     ROOT.querySelectorAll('.tk[data-tk]').forEach(function(k){k.onclick=function(ev){ev.stopPropagation();var ix=(window.BRF&&window.BRF.IDX||{})[k.getAttribute('data-tk')];if(ix!=null&&typeof openDrawer==='function')try{openDrawer(ix);}catch(e){}};});
