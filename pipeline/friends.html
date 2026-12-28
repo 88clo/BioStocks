@@ -189,19 +189,21 @@
   var CALLW={'STRONG BUY':'Strong buy','LONG':'Long','WATCH':'Watch','HOLD':'Hold','AVOID':'Avoid','SHORT':'Short','STRONG SHORT':'Strong short','NOT COVERED':'Not covered','NO DATA':'No data'};
   function emailHtml(f,D){var td='padding:6px 8px;border:1px solid #d9dde3;vertical-align:top;font:13px/1.35 Arial,Helvetica,sans-serif;color:#1f2933',th=td+';background:#f2f4f7;font-weight:bold;text-align:left;white-space:nowrap';
     var col=function(v){return v==null||!isFinite(v)?'#1f2933':v>=0?'#0a7a33':'#b42318';};
+    var ph=function(x){return String(x||'').replace(/\bPhase (\d(?:\/\d)?[ab]?)\b/g,'Ph$1');};
+    var vcol=function(ct){return /BUY|LONG/.test(ct)?'#0a7a33':/SHORT|AVOID/.test(ct)?'#b42318':'#1f2933';};
     var rows=D.map(function(d){var st=d.st||{},r=retOf(d),nx=nextOf(d),ct=d.c&&d.c.t||'',vw=CALLW[ct]||ct;
       var line=st.line||[clean(st.bet||st.what||''),clean(st.why_s||'')].filter(Boolean).join('. ');
       var r0=d.r||{},pk=typeof r0.peak_sales==='number'?r0.peak_sales:null,od=d.v&&d.v.p!=null?d.v.p:(typeof r0.pos==='number'?r0.pos:null),nc=d.r?(r0.cash||0)-(r0.debt||0):null;
       var ms=d.r?['Peak '+(pk?capS(pk):'—'),'POS '+(od!=null?Math.round(od*100)+'%':'—'),(nc<0?'Net debt ':'Net cash ')+(nc?capS(Math.abs(nc)):'$0')].join('<br>'):'—';
       return '<tr><td style="'+td+';white-space:nowrap"><b>'+E(d.t)+'</b>'+(d.nm?'<br><span style="color:#5f6b7a;font-size:12px">'+E(d.nm)+'</span>':'')+'</td>'+
-        '<td style="'+td+';text-align:right;white-space:nowrap">'+(capS(d.mc)||'—')+'</td>'+
         '<td style="'+td+';text-align:right;white-space:nowrap;color:'+col(r.v)+'"><b>'+pct(r.v)+'</b></td>'+
-        '<td style="'+td+';min-width:240px">'+E(line)+'</td>'+
+        '<td style="'+td+';text-align:right;white-space:nowrap">'+(capS(d.mc)||'—')+'</td>'+
         '<td style="'+td+';white-space:nowrap">'+ms+'</td>'+
-        '<td style="'+td+'">'+(nx?(nx.d?'<b>'+E(nx.d)+'</b>: ':'')+E(clean(nx.e)):'—')+'</td>'+
+        '<td style="'+td+';min-width:240px">'+E(line)+'</td>'+
+        '<td style="'+td+'">'+(nx?(nx.d?'<b>'+E(nx.d)+'</b>: ':'')+E(ph(clean(nx.e))):'—')+'</td>'+
         '<td style="'+td+';text-align:right;white-space:nowrap">'+(d.px!=null?usd(d.px):'—')+'</td>'+
-        '<td style="'+td+';white-space:nowrap"><b>'+E(vw)+'</b></td></tr>';}).join('');
-    return '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d9dde3"><tr><th style="'+th+'">Ticker</th><th style="'+th+';text-align:right">MC</th><th style="'+th+';text-align:right">1Y</th><th style="'+th+'">The bet</th><th style="'+th+'">Market size</th><th style="'+th+'">What\u2019s next</th><th style="'+th+';text-align:right">Price</th><th style="'+th+'">Our view</th></tr>'+rows+'</table>';}
+        '<td style="'+td+';white-space:nowrap;color:'+vcol(ct)+'"><b>'+E(vw)+'</b></td></tr>';}).join('');
+    return '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d9dde3"><tr><th style="'+th+'">Ticker</th><th style="'+th+';text-align:right">1Y</th><th style="'+th+';text-align:right">MC</th><th style="'+th+'">Market size</th><th style="'+th+'">The bet</th><th style="'+th+'">What\u2019s next</th><th style="'+th+';text-align:right">Price</th><th style="'+th+'">Our view</th></tr>'+rows+'</table>';}
   function copyMail(f,D,btn){var lab=btn.textContent,ok=function(){btn.textContent='Copied: paste into the email \u2713';setTimeout(function(){btn.textContent=lab;},2200);},plain=message(f,D);
     try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([emailHtml(f,D)],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]).then(ok,function(){navigator.clipboard.writeText(plain).then(ok,function(){btn.textContent='Copy blocked';});});return;}
       navigator.clipboard.writeText(plain).then(ok,function(){btn.textContent='Copy blocked';});}catch(e){btn.textContent='Copy blocked';}}

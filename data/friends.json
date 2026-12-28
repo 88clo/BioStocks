@@ -128,7 +128,7 @@
    "drug_s": "Descartes-08: autologous mRNA BCMA CAR-T, no chemotherapy conditioning, for generalized myasthenia gravis",
    "next_d": "1Q27",
    "next_e": "Phase 3 AURORA results",
-   "line": "mRNA CAR-T for MG (weekly outpatient infusions, no chemo): Ph2b MG-ADL −5.5 at M4, −4.8 at M12 (n=12; approved drugs ~2-3 pts vs pbo); Ph3 AURORA Q1 2027"
+   "line": "mRNA CAR-T for MG (weekly outpatient infusions, no chemo): Ph2b MG-ADL −5.5 at M4, −4.8 at M12 (n=12; approved drugs ~2-3 pts vs pbo)"
   },
   "NKTR": {
    "asof": "2026-12-24",
@@ -158,7 +158,7 @@
    "asof": "2026-12-24",
    "bet": "Q1 2027 Phase 3 readout after rivals' failures",
    "why_s": "Rival oral ER drugs failed (Roche, Mar 2026) and its own key readout slipped to Q1 2027.",
-   "line": "Oral SERD for ESR1m breast cancer: Ph3 OPERA-01 enrolled, topline Q1 2027; rival oral SERDs failed"
+   "line": "Oral SERD for ESR1m breast cancer: Ph3 OPERA-01 fully enrolled; rival oral SERDs failed"
   },
   "CBIO": {
    "asof": "2026-12-24",
@@ -170,7 +170,7 @@
    "asof": "2026-12-24",
    "bet": "First new stroke drug in decades, if Phase 2/3 works",
    "why_s": "Little net change while investors wait for the stroke trial's interim look.",
-   "line": "Recombinant KLK1 for acute stroke: no Ph2/3 efficacy data yet; interim Q1 2027"
+   "line": "Recombinant KLK1 for acute stroke: no Ph2/3 efficacy data yet"
   },
   "ORIC": {
    "asof": "2026-12-24",
@@ -188,7 +188,7 @@
    "asof": "2026-12-24",
    "bet": "A DR3 blocker in the hot TL1A pathway for Crohn's disease",
    "why_s": "Rallied with the biotech sector and on a June agreement, then faded with no trial data due until 2028.",
-   "line": "DR3 (TL1A pathway) blocker for Crohn's: no efficacy data yet; Ph2b data 2028"
+   "line": "DR3 (TL1A pathway) blocker for Crohn's: no efficacy data yet"
   }
  },
  "external": {

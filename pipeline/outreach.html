@@ -71,13 +71,14 @@ table.or-t{table-layout:fixed}.or-t th:nth-child(1){width:168px}.or-t th:nth-chi
 .or-t tr.or-d .or-note{margin:0 0 6px}
 .or-t tr.or-r.done .or-pv{opacity:.7}
 @media(max-width:900px){.or-dg{grid-template-columns:1fr}table.or-t{table-layout:auto}.or-t tr.or-r td{white-space:normal}.or-pv{white-space:normal}.or-t td.c4{text-align:left}}
-.or-st{font:inherit;border:1px solid transparent;background:none;border-radius:12px;padding:3px 8px;cursor:pointer}.or-st:hover:not(:disabled){border-color:var(--line);background:var(--panel)}.or-st:disabled{cursor:default}
+.or-st{display:inline-flex;align-items:center;gap:6px}.or-st select{font:inherit;font-size:12px;color:inherit;border:1px solid transparent;background:transparent;border-radius:6px;padding:2px 2px;cursor:pointer;max-width:130px}.or-st select:hover:not(:disabled),.or-st select:focus{border-color:var(--line);background:var(--panel)}.or-st select:disabled{cursor:default;-webkit-appearance:none;appearance:none}
 a.or-pl{color:var(--text);text-decoration:none}a.or-pl span{font-size:10px;font-weight:700;color:#0a66c2;margin-left:3px}a.or-pl:hover{text-decoration:underline}
 .or-nts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
 .or-nbx{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel)}.or-nbx.nsho{border-left:4px solid #1f6f78}.or-nbx.ndet{border-left:4px solid #7c5cff}
 .or-nbh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.or-nbt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}.or-nbx.nsho .or-nbt{color:#1f6f78}.or-nbx.ndet .or-nbt{color:#6a4ce2}
 .or-nbc{font-size:11px;color:var(--dim);flex:1}.or-nbh .or-btn{min-height:26px;padding:2px 10px;font-size:11.5px}
 .or-dg{grid-template-columns:170px minmax(0,1.6fr) minmax(0,1fr)!important}
+.or-stats{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin:0 0 10px;font-size:13px;color:var(--dim)}.or-sn b{font-size:18px;color:var(--text);font-weight:600}.or-of{font-size:12px;color:var(--dim);font-weight:400}
 .or-chk label{display:flex;align-items:center;gap:7px;font-size:12.5px;min-height:28px;cursor:pointer;white-space:nowrap}
 .or-chk input{width:16px;height:16px;margin:0;accent-color:#16a34a;cursor:pointer}.or-chk input:disabled{cursor:default}
 .or-m{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.35}
@@ -147,11 +148,8 @@ a.or-pl{color:var(--text);text-decoration:none}a.or-pl span{font-size:10px;font-
   function topHtml(){var R=rows(),n=R.length,s=0,c=0,nt=0;R.forEach(function(r){var st=state(r);if(st!=='n')s++;if(st==='c')c++;var p=PROG[r.t];if(p&&/\(note/.test(p.to||''))nt++;});
     var pc=function(a,b){return b?Math.round(100*a/b):0;};
     var tile=function(k,v,sub){return '<div class="v3-tile"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+sub+'</div></div>';};
-    return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px">'+
-      tile('Requests sent',s+' <span style="font-size:13px;font-weight:400;color:var(--dim)">of '+n+'</span>',pc(s,n)+'% of the companies shown')+
-      tile('Connected',c,pc(c,n)+'% of shown · '+pc(c,s)+'% of requests')+
-      tile('Still to send',n-s,'companies with no request yet')+
-      tile('Sent with a note',nt,'the rest went without a note')+'</div>'+
+    var st=function(v,l){return '<span class="or-sn"><b>'+v+'</b> '+l+'</span>';};
+    return '<div class="or-stats">'+st(s+' <span class="or-of">of '+n+'</span>','sent ('+pc(s,n)+'%)')+st(c,'connected ('+pc(c,s)+'% of sent)')+st(n-s,'still to send')+st(nt,'sent with a note')+'</div>'+
       '<div class="or-bars"><div class="l">Requests sent</div><div class="or-bar" role="img" aria-label="Requests sent by company, in list order">'+bar(R,'s')+'</div><div class="n"><b>'+s+'</b> of '+n+' ('+pc(s,n)+'%)</div>'+
       '<div class="l">Connections made</div><div class="or-bar" role="img" aria-label="Connections made by company, in list order">'+bar(R,'c')+'</div><div class="n"><b>'+c+'</b> of '+n+' ('+pc(c,n)+'%)</div></div>'+
       '<div class="or-key"><span><i class="or-s"></i>Request sent</span><span><i class="or-c"></i>Connected</span><span><i style="background:var(--line)"></i>Not yet</span><span>Both bars follow the list below, in the same order and with the same filters; white gaps separate areas. Hover a block for its sub-group.</span></div>';}
@@ -184,7 +182,7 @@ a.or-pl{color:var(--text);text-decoration:none}a.or-pl span{font-size:10px;font-
   function rowHtml(r){var p=PROG[r.t]||{},st=state(r),c=callOf(r),b=window.BRF||{},open=!!OPEN[r.t];
     var dis=(LIVE&&CANW)?'':' disabled';
     var when=st==='c'?p.connected_at:st==='s'?p.sent_at:null,wd=when?new Date(when):null,wds=wd&&!isNaN(wd)?wd.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
-    var stl='<button type="button" class="or-st '+st+'" data-cyc'+dis+' title="'+((LIVE&&CANW)?'Click to change: not sent, sent, connected':'Open the published dashboard to change status')+'"><i></i>'+(st==='c'?'Connected':st==='s'?'Sent':'Not sent')+(wds?' '+wds:'')+'</button>';
+    var stl='<label class="or-st '+st+'" title="'+((LIVE&&CANW)?'Change status':'Open the published dashboard to change status')+'"><i></i><select data-stsel'+dis+' aria-label="Status for '+E(r.t)+'"><option value="n"'+(st==='n'?' selected':'')+'>Not sent</option><option value="s"'+(st==='s'?' selected':'')+'>Sent'+(st==='s'&&wds?' '+wds:'')+'</option><option value="c"'+(st==='c'?' selected':'')+'>Connected'+(st==='c'&&wds?' '+wds:'')+'</option></select></label>';
     var pick=noteOf(r),u=safe(r.u);
     var cp=r.cp?'<span class="or-cpn">'+E((CPN[r.cp]||r.cp).replace('Campaign ','C'))+(r.cv&&r.cv!=='none'?'·'+E(r.cv):'')+'</span>':'';
     var h='<tr class="or-r'+(open?' open':'')+(st==='c'?' done':'')+'" data-t="'+E(r.t)+'" tabindex="0" aria-expanded="'+open+'">';
@@ -252,8 +250,8 @@ a.or-pl{color:var(--text);text-decoration:none}a.or-pl span{font-size:10px;font-
     PROG[t]=row;refresh();
     DB.doc('data/team/outreach/'+t).set(row).then(function(){MSG='';},function(e){MSG='That tick was not saved'+(e&&e.code==='invalid_argument'?': only editors of this dashboard can save progress.':'. Try again.');PROG[t]=prev;if(e&&e.code==='invalid_argument')CANW=false;refresh();});}
   function wire(){if(!ROOT)return;var box=ROOT.querySelector('#or-tab');if(!box)return;
-    box.querySelectorAll('tr.or-r button[data-cyc]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var t=b.closest('tr').getAttribute('data-t'),r=null;DAT.rows.some(function(x){if(x.t===t){r=x;return true;}});var st=state(r);
-      save(t,st==='n'?{sent:true,connected:false}:st==='s'?{sent:true,connected:true}:{sent:false,connected:false});});});
+    box.querySelectorAll('tr.or-r select[data-stsel]').forEach(function(sl){sl.addEventListener('click',function(e){e.stopPropagation();});sl.addEventListener('change',function(e){e.stopPropagation();var t=sl.closest('tr').getAttribute('data-t'),v=sl.value;
+      save(t,v==='n'?{sent:false,connected:false}:v==='s'?{sent:true,connected:false}:{sent:true,connected:true});});});
     box.querySelectorAll('tr.or-r').forEach(function(tr){var t=tr.getAttribute('data-t');var tg=function(){OPEN[t]=!OPEN[t];refresh();};
       tr.addEventListener('click',function(e){if(e.target.closest('a,button,input,label,.tk'))return;tg();});
       tr.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===tr){e.preventDefault();tg();}});});

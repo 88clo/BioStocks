@@ -53,6 +53,10 @@ for p in PK['rows']:
 out = {'asof': '2026-12-07', 'n_cov': len(C), 'n_pk': len(PK['rows']), 'rows': rows, 'snap': SNAP}
 for x in rows:
     x['n2'] = short_note(x); x['c2'] = len(x['n2'])
+# Dec 28 2026: owner-reviewed notes override the generated short note
+HN = json.load(open(D / 'outreach-notes-hand.json')) if (D / 'outreach-notes-hand.json').exists() else {}
+for x in rows:
+    if (HN.get(x['t']) or {}).get('n2'): x['n2'] = HN[x['t']]['n2']; x['c2'] = len(x['n2'])
 # Dec 28 2026: campaigns (data/outreach-campaigns.json, from scripts/plan_outreach_campaigns.py): which campaign and note variant
 # each company is in; variant B carries its own plain note (n3)
 CP = json.load(open(D / 'outreach-campaigns.json')) if (D / 'outreach-campaigns.json').exists() else {}
