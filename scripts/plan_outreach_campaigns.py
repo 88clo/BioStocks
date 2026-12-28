@@ -15,7 +15,9 @@ P = D / "outreach-campaigns.json"; old = json.load(open(P)) if P.exists() else {
 assign = dict(old.get("assign") or {})
 for t in snap: assign.setdefault(t, {"c": "c1", "v": "none"})
 CR = {"STRONG BUY": 0, "STRONG SHORT": 0, "LONG": 1, "SHORT": 1, "WATCH": 2, "AVOID": 3, "HOLD": 3}
-def plain(r): return f"Hi {r['fi']}, I invest in biotech at Enavate in NYC and follow {r['co']} closely. Glad to connect."
+def plain(r):  # Dec 28 2026: same voice as note A, without the congratulations, so the test isolates the specific hook
+    co = r['co'] + ("'" if r['co'].endswith('s') else "'s")
+    return f"Hi {r['fi']}, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following {co} progress. Would love to stay in touch."
 if not any(v["c"] == "c2" for v in assign.values()):
     cand = [r for r in O["rows"] if not r.get("pk") and r["t"] not in assign and r.get("fi") and r.get("uk") == "profile" and not r.get("no")
             and re.search(r"\bCFO\b|Finance|Financial", r.get("ti") or "") and CG.get(r["t"]) and r.get("n2")]
@@ -34,7 +36,7 @@ out = {
         {"id": "c2", "name": "Campaign 2: short note to new CFOs", "send": ["2027-01-05", "2027-01-09"], "read": ["2027-01-23", "2027-02-06"], "status": "planned",
          "n": len(c2), "what": f"{len(c2)} CFOs not contacted in campaign 1, highest priority first, with a short note. Every other name down the list gets note A or note B.",
          "learn": "Does a short note beat no note (vs campaign 1), and does a specific congratulations (A) beat a plain line (B)? With about 40 a side, only a gap of 20 points or more is a clear answer.",
-         "variants": {"A": "Specific: congratulations on a recent milestone (under 200 characters)", "B": "Plain: who we are, that we follow the company (under 110 characters)"}},
+         "variants": {"A": "Specific: congratulations on a recent milestone (under 200 characters)", "B": "Plain: the same note without the congratulations (who we are, that we follow the company)"}},
         {"id": "c3", "name": "Campaign 3: better note, next CFOs", "send": ["2027-02-09", "2027-02-13"], "read": ["2027-02-27", "2027-03-13"], "status": "planned",
          "n": None, "what": "The remaining CFOs with the note that won campaign 2, with hooks refreshed from January news.",
          "learn": "Whether the winner holds on a new set of companies.", "variants": {}},

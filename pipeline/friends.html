@@ -145,7 +145,7 @@
   // which can lag a moved date: upcoming entries ordered by end date, key catalysts first on ties, bare drug names skipped
   function upcoming(r){var t=(new Date()).toISOString().slice(0,10),L=(r&&r.cat_sched||[]).filter(function(c){return c&&c.st!=='done'&&c.d&&c.d>=t&&c.e;});
     L.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:(b.k||0)-(a.k||0)||(b.p||0)-(a.p||0);});var good=L.filter(function(c){return clean(c.e).length>=16;});return good.length?good.concat(L.filter(function(c){return good.indexOf(c)<0;})):L;}
-  function nextOf(d){var st=d.st||{},U=d.r?upcoming(d.r):[];
+  function nextOf(d){var st=d.st||{},U=d.r?upcoming(d.r):[];if(st.nx&&st.nx.e)return {d:st.nx.d==='—'?'':st.nx.d,e:st.nx.e,more:[]};
     if(U.length){var c=U[0],lab=(c.lab&&!/^n\.?g\.?$/i.test(c.lab)?c.lab:(c.t&&!/^n\.?g\.?$/i.test(c.t)?c.t:'Date TBD')),txt=(st.next_d&&st.next_d===lab&&st.next_e)?st.next_e:clean(c.e).replace(/\s*\((?:Q[1-4]|[1-4]Q|[12]H|H[12])[^)]*\)\s*$/,'');
       return {d:lab,e:txt,more:U.slice(1,6).map(function(x){return (x.lab||x.t||'')+': '+clean(x.e);})};}
     var nc=d.r&&d.r.next_cat;if(nc&&nc.lab)return {d:nc.lab,e:clean(nc.e),more:[]};
@@ -189,21 +189,25 @@
   var CALLW={'STRONG BUY':'Strong buy','LONG':'Long','WATCH':'Watch','HOLD':'Hold','AVOID':'Avoid','SHORT':'Short','STRONG SHORT':'Strong short','NOT COVERED':'Not covered','NO DATA':'No data'};
   function emailHtml(f,D){var td='padding:6px 8px;border:1px solid #d9dde3;vertical-align:top;font:13px/1.35 Arial,Helvetica,sans-serif;color:#1f2933',th=td+';background:#f2f4f7;font-weight:bold;text-align:left;white-space:nowrap';
     var col=function(v){return v==null||!isFinite(v)?'#1f2933':v>=0?'#0a7a33':'#b42318';};
-    var ph=function(x){return String(x||'').replace(/\bPhase (\d(?:\/\d)?[ab]?)\b/g,'Ph$1');};
+    var ph=function(x){return String(x||'').replace(/\bPhase (\d(?:\/\d)?[ab]?)\b/g,'Ph$1').replace(/\s*\((?:Q[1-4]|[1-4]Q|[12]H|H[12]|December|January|February|March|mid-|early |late )[^)]*\)\s*$/i,'').replace(/\s+(?:expected |by |in )?(?:Q[1-4]|[1-4]Q|[12]H|H[12])\s?20\d\d\s*$/i,'').replace(/^the\s+/i,'').replace(/\s+the\s+/gi,' ').replace(/^./,function(c){return c.toUpperCase();});};
     var vcol=function(ct){return /BUY|LONG/.test(ct)?'#0a7a33':/SHORT|AVOID/.test(ct)?'#b42318':'#1f2933';};
     var rows=D.map(function(d){var st=d.st||{},r=retOf(d),nx=nextOf(d),ct=d.c&&d.c.t||'',vw=CALLW[ct]||ct;
       var line=st.line||[clean(st.bet||st.what||''),clean(st.why_s||'')].filter(Boolean).join('. ');
       var r0=d.r||{},pk=typeof r0.peak_sales==='number'?r0.peak_sales:null,od=d.v&&d.v.p!=null?d.v.p:(typeof r0.pos==='number'?r0.pos:null),nc=d.r?(r0.cash||0)-(r0.debt||0):null;
-      var ms=d.r?['Peak '+(pk?capS(pk):'—'),'POS '+(od!=null?Math.round(od*100)+'%':'—'),(nc<0?'Net debt ':'Net cash ')+(nc?capS(Math.abs(nc)):'$0')].join('<br>'):'—';
+      // Market size = peak $ = eligible patients x share x net price (r.peak_build); odds and net cash go in their own column
+      var B=r0.peak_build||{},kn=function(v){return v>=1e6?(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1e3?Math.round(v/1e3)+'K':String(Math.round(v));},pr=function(v){return v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+Math.round(v/1e3)+'K':'$'+Math.round(v);};
+      var ms=!d.r?'—':(B.pool&&B.price&&pk)?'<b>'+capS(pk)+'</b> = '+kn(B.pool*(B.elig||1))+' pts × '+Math.round((B.share||1)*(B.compliance||1)*1000)/10+'% × '+pr(B.price)+(B.per==='course'?'/course':'/yr'):(pk?'<b>'+capS(pk)+'</b>':'—');
+      var pn=!d.r?'—':'POS '+(od!=null?Math.round(od*100)+'%':'—')+'<br>'+(nc<0?'Net debt ':'Net cash ')+(nc?capS(Math.abs(nc)):'$0');
       return '<tr><td style="'+td+';white-space:nowrap"><b>'+E(d.t)+'</b>'+(d.nm?'<br><span style="color:#5f6b7a;font-size:12px">'+E(d.nm)+'</span>':'')+'</td>'+
         '<td style="'+td+';text-align:right;white-space:nowrap;color:'+col(r.v)+'"><b>'+pct(r.v)+'</b></td>'+
         '<td style="'+td+';text-align:right;white-space:nowrap">'+(capS(d.mc)||'—')+'</td>'+
         '<td style="'+td+';white-space:nowrap">'+ms+'</td>'+
+        '<td style="'+td+';white-space:nowrap">'+pn+'</td>'+
         '<td style="'+td+';min-width:240px">'+E(line)+'</td>'+
         '<td style="'+td+'">'+(nx?(nx.d?'<b>'+E(nx.d)+'</b>: ':'')+E(ph(clean(nx.e))):'—')+'</td>'+
         '<td style="'+td+';text-align:right;white-space:nowrap">'+(d.px!=null?usd(d.px):'—')+'</td>'+
         '<td style="'+td+';white-space:nowrap;color:'+vcol(ct)+'"><b>'+E(vw)+'</b></td></tr>';}).join('');
-    return '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d9dde3"><tr><th style="'+th+'">Ticker</th><th style="'+th+';text-align:right">1Y</th><th style="'+th+';text-align:right">MC</th><th style="'+th+'">Market size</th><th style="'+th+'">The bet</th><th style="'+th+'">What\u2019s next</th><th style="'+th+';text-align:right">Price</th><th style="'+th+'">Our view</th></tr>'+rows+'</table>';}
+    return '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d9dde3"><tr><th style="'+th+'">Ticker</th><th style="'+th+';text-align:right">1Y</th><th style="'+th+';text-align:right">MC</th><th style="'+th+'">Market size</th><th style="'+th+'">POS, net cash</th><th style="'+th+'">The bet</th><th style="'+th+'">What\u2019s next</th><th style="'+th+';text-align:right">Price</th><th style="'+th+'">Our view</th></tr>'+rows+'</table>';}
   function copyMail(f,D,btn){var lab=btn.textContent,ok=function(){btn.textContent='Copied: paste into the email \u2713';setTimeout(function(){btn.textContent=lab;},2200);},plain=message(f,D);
     try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([emailHtml(f,D)],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]).then(ok,function(){navigator.clipboard.writeText(plain).then(ok,function(){btn.textContent='Copy blocked';});});return;}
       navigator.clipboard.writeText(plain).then(ok,function(){btn.textContent='Copy blocked';});}catch(e){btn.textContent='Copy blocked';}}

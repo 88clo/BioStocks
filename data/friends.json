@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-23",
- "note": "Seed portfolios for Ideas and book › Friends. Once an editor saves a portfolio on the published page it lives in the artifact database (data/team/friends/<id>) and these seeds are only the fallback. Stories are plain-English, written from the dashboard's own data on the date shown; tickers without a story get an automatic one. \"line\" (Dec 28 2026): one substantiated sentence per holding for the email table: what the drug is, for what, and the data behind it.",
+ "note": "Seed portfolios for Ideas and book › Friends. Once an editor saves a portfolio on the published page it lives in the artifact database (data/team/friends/<id>) and these seeds are only the fallback. Stories are plain-English, written from the dashboard's own data on the date shown; tickers without a story get an automatic one. \"line\" (Dec 28 2026): one substantiated sentence per holding for the email table: what the drug is, for what, and the data behind it. \"nx\" (Dec 28 2026): hand-written next event for the email table {d, e}: short date label and the fewest words, no repeated date; refreshed by the weekly run.",
  "friends": [
   {
    "id": "f1",
@@ -48,7 +48,11 @@
    "drug_s": "Galinpepimut-S (GPS): WT1-targeted peptide vaccine, maintenance therapy in AML after second remission (CR2)",
    "next_d": "1H27",
    "next_e": "FDA filing",
-   "line": "WT1 vaccine for AML in second remission: Ph3 REGAL extended OS (median 24.0 vs 14.7 mo on BAT, HR 0.59)"
+   "line": "WT1 vaccine for AML in second remission: Ph3 REGAL extended OS (median 24.0 vs 14.7 mo on BAT, HR 0.59)",
+   "nx": {
+    "d": "1H27",
+    "e": "BLA filing"
+   }
   },
   "AVTX": {
    "asof": "2026-12-23",
@@ -64,7 +68,11 @@
    "drug_s": "Abdakibart (AVTX-009): anti-IL-1β monoclonal antibody for hidradenitis suppurativa",
    "next_d": "YE26",
    "next_e": "FDA feedback on the Phase 3 plan",
-   "line": "IL-1β antibody for HS: Ph2 LOTUS positive (HiSCR75 42% vs 26% pbo), but investors fearful after competitor AbbVie's IL-1α/β drug shrank from 28% pbo-adj delta in Ph2 to 8% in Ph3"
+   "line": "IL-1β antibody for HS: Ph2 LOTUS positive (HiSCR75 42% vs 26% pbo), but investors fearful after competitor AbbVie's IL-1α/β drug shrank from 28% pbo-adj delta in Ph2 to 8% in Ph3",
+   "nx": {
+    "d": "YE26",
+    "e": "FDA feedback on Ph3 plan"
+   }
   },
   "TRVI": {
    "asof": "2026-12-23",
@@ -80,7 +88,11 @@
    "drug_s": "Haduvio (oral nalbuphine ER): κ-opioid agonist / μ-opioid antagonist for chronic cough in IPF",
    "next_d": "1Q27",
    "next_e": "Chronic-cough trial re-sizing; IPF Phase 3 data 2H27",
-   "line": "Oral nalbuphine for IPF cough: Ph2b CORAL cut cough 48-60% vs 17% pbo at W6, from 25-32 coughs/hr; Ph3s running"
+   "line": "Oral nalbuphine for IPF cough: Ph2b CORAL cut cough 48-60% vs 17% pbo at W6, from 25-32 coughs/hr",
+   "nx": {
+    "d": "1Q27",
+    "e": "RCC trial re-sizing; IPF Ph3 data 2H27"
+   }
   },
   "CABA": {
    "asof": "2026-12-23",
@@ -96,7 +108,11 @@
    "drug_s": "Rese-cel (CABA-201): autologous CD19 CAR-T for refractory myositis and lupus",
    "next_d": "1Q27",
    "next_e": "Cause of the death and the FDA view",
-   "line": "CD19 CAR-T 'immune reset', all off immune drugs: myositis 6/6 mod/major TIS response at 1 yr; LN 5/5 DORIS remission; scleroderma 5/7 rCRISS-50, FVC +9%. All trials paused after patient died (Dec 14)"
+   "line": "CD19 CAR-T 'immune reset', all off immune drugs: myositis 6/6 mod/major TIS response at 1 yr; LN 5/5 DORIS remission; scleroderma 5/7 rCRISS-50, FVC +9%. All trials paused after patient died (Dec 14)",
+   "nx": {
+    "d": "1Q27",
+    "e": "Cause of death; FDA view on restart"
+   }
   },
   "LRMR": {
    "asof": "2026-12-23",
@@ -112,7 +128,11 @@
    "drug_s": "Nomlabofusp (CTI-1601): subcutaneous frataxin fusion protein that replaces missing frataxin in Friedreich's ataxia",
    "next_d": "mid-2027",
    "next_e": "FDA approval decision",
-   "line": "Frataxin replacement for Friedreich's ataxia: skin frataxin ~17% → ~82% of healthy at 6 mo (carriers ~50%; open-label n=10); BLA filed"
+   "line": "Frataxin replacement for Friedreich's ataxia: skin frataxin ~17% → ~82% of healthy at 6 mo (carriers ~50%; open-label n=10)",
+   "nx": {
+    "d": "1Q27",
+    "e": "BLA acceptance; open-label safety update"
+   }
   },
   "RNAC": {
    "asof": "2026-12-23",
@@ -128,67 +148,111 @@
    "drug_s": "Descartes-08: autologous mRNA BCMA CAR-T, no chemotherapy conditioning, for generalized myasthenia gravis",
    "next_d": "1Q27",
    "next_e": "Phase 3 AURORA results",
-   "line": "mRNA CAR-T for MG (weekly outpatient infusions, no chemo): Ph2b MG-ADL −5.5 at M4, −4.8 at M12 (n=12; approved drugs ~2-3 pts vs pbo)"
+   "line": "mRNA CAR-T for MG (weekly outpatient infusions, no chemo): Ph2b MG-ADL −5.5 at M4, −4.8 at M12 (n=12; approved drugs ~2-3 pts vs pbo)",
+   "nx": {
+    "d": "1Q27",
+    "e": "Ph3 AURORA topline"
+   }
   },
   "NKTR": {
    "asof": "2026-12-24",
    "bet": "Treg drug for lasting eczema control; Phase 3 running",
    "why_s": "Mixed alopecia results (Dec 2025) and a weak reaction to later data outweighed its eczema win.",
-   "line": "Treg IL-2 for AD and AA: AD Ph2b positive (n=393, Lancet); AA Ph2b mixed (SALT −28% vs −11% pbo, high dose only)"
+   "line": "Treg IL-2 for AD and AA: AD Ph2b positive (n=393, Lancet); AA Ph2b mixed (SALT −28% vs −11% pbo, high dose only); AA Ph3 started Dec 22",
+   "nx": {
+    "d": "mid-28",
+    "e": "AD Ph3 topline"
+   }
   },
   "PRLD": {
    "asof": "2026-12-24",
    "bet": "Incyte may buy its JAK2 drug; decision Feb 2027",
    "why_s": "An option deal with Incyte for its mutant-JAK2 drug lifted it.",
-   "line": "Mutant-JAK2 inhibitor for PV/MF: no patient data yet; Incyte option to buy (decision Feb 2027)"
+   "line": "Mutant-JAK2 inhibitor for PV/MF: no patient data yet; Incyte holds option to buy",
+   "nx": {
+    "d": "Feb '27",
+    "e": "Incyte buyout decision"
+   }
   },
   "IPSC": {
    "asof": "2026-12-24",
    "bet": "Off-the-shelf islet cure for type 1 diabetes, if it works",
    "why_s": "It rallied into and on its filing to start the first human trial (Dec 17).",
-   "line": "iPSC islets for T1D: mice only (glucose control >8 mo, no immunosuppression); first-in-human filed Dec 17"
+   "line": "iPSC islets for T1D: mice only (glucose control >8 mo, no immunosuppression); first-in-human filed Dec 17",
+   "nx": {
+    "d": "2H27",
+    "e": "First-in-human data"
+   }
   },
   "CCCC": {
    "asof": "2026-12-24",
    "bet": "Best-in-class oral myeloma drug at near-cash value",
    "why_s": "Strong response data for cemsidomide in heavily treated myeloma.",
-   "line": "Oral IKZF1/3 degrader for MM: 53% ORR after median 7 prior lines (Ph1); single-arm registrational study next"
+   "line": "Oral IKZF1/3 degrader for MM: 53% ORR after median 7 prior lines (Ph1); single-arm registrational study next",
+   "nx": {
+    "d": "1H27",
+    "e": "Ph1b combo start"
+   }
   },
   "OLMA": {
    "asof": "2026-12-24",
    "bet": "Q1 2027 Phase 3 readout after rivals' failures",
    "why_s": "Rival oral ER drugs failed (Roche, Mar 2026) and its own key readout slipped to Q1 2027.",
-   "line": "Oral SERD for ESR1m breast cancer: Ph3 OPERA-01 fully enrolled; rival oral SERDs failed"
+   "line": "Oral SERD for ESR1m breast cancer; rival oral SERDs failed in 2026",
+   "nx": {
+    "d": "1Q27",
+    "e": "Ph3 OPERA-01 topline"
+   }
   },
   "CBIO": {
    "asof": "2026-12-24",
    "bet": "Cheaper way to own the PD-1×VEGF class; data Q1 2027",
    "why_s": "A rival's lung-cancer data in late November lifted the whole drug class, then it raised $250M.",
-   "line": "PD-1×VEGF bispecific (ivonescimab class): no patient data yet; class beat Keytruda in NSCLC (Nov 30)"
+   "line": "PD-1×VEGF bispecific (ivonescimab class): no patient data yet; class beat Keytruda in NSCLC (Nov 30)",
+   "nx": {
+    "d": "1Q27",
+    "e": "Ph1/2 ASCEND PoC data"
+   }
   },
   "DMAC": {
    "asof": "2026-12-24",
    "bet": "First new stroke drug in decades, if Phase 2/3 works",
    "why_s": "Little net change while investors wait for the stroke trial's interim look.",
-   "line": "Recombinant KLK1 for acute stroke: no Ph2/3 efficacy data yet"
+   "line": "Recombinant KLK1 for acute stroke: no Ph2/3 efficacy data yet",
+   "nx": {
+    "d": "1Q27",
+    "e": "ReMEDy2 interim (first 200 pts)"
+   }
   },
   "ORIC": {
    "asof": "2026-12-24",
    "bet": "Extends prostate-cancer control; Phase 3 fully funded",
    "why_s": "Fell on a lower Phase 3 dose (Apr) and rival J&J data (Oct), recovering in between.",
-   "line": "EZH2i + darolutamide in post-abiraterone mCRPC: 59% rPFS at 8-10 mo (Ph1b); Ph3 funded"
+   "line": "EZH2i + darolutamide in post-abiraterone mCRPC: 59% rPFS at 8-10 mo (Ph1b)",
+   "nx": {
+    "d": "—",
+    "e": "Ph3 Himalayas-1 enrolling (~600 pts)"
+   }
   },
   "BHVN": {
    "asof": "2026-12-24",
    "bet": "Graves' and IgA nephropathy bets from one funded platform",
    "why_s": "Partner cash from SK and Ono funded it; the troriluzole FDA decision is still pending.",
-   "line": "IgG degrader for Graves'/IgAN: Gd-IgA1 −60% within hours (early IgAN); Graves' Ph3 running"
+   "line": "IgG degrader for Graves'/IgAN: Gd-IgA1 −60% within hours (early IgAN); Graves' Ph3 running",
+   "nx": {
+    "d": "4Q26",
+    "e": "IgAN Ph3 start"
+   }
   },
   "STTK": {
    "asof": "2026-12-24",
    "bet": "A DR3 blocker in the hot TL1A pathway for Crohn's disease",
    "why_s": "Rallied with the biotech sector and on a June agreement, then faded with no trial data due until 2028.",
-   "line": "DR3 (TL1A pathway) blocker for Crohn's: no efficacy data yet"
+   "line": "DR3 (TL1A pathway) blocker for Crohn's: no efficacy data yet",
+   "nx": {
+    "d": "1H28",
+    "e": "Ph2b RECEPTIVE-CD1 data"
+   }
   }
  },
  "external": {
@@ -220,7 +284,11 @@
    "drug_s": "Semaglutide (GLP-1 receptor agonist): Ozempic, Wegovy injection and the Wegovy pill",
    "next_d": "Feb 2027",
    "next_e": "2027 sales forecast",
-   "line": "Ozempic/Wegovy maker: 2026 sales guided −5-13% on US price cuts and Lilly; ~12x fwd P/E"
+   "line": "Ozempic/Wegovy maker: 2026 sales guided −5-13% on US price cuts and Lilly; ~12x fwd P/E",
+   "nx": {
+    "d": "Feb '27",
+    "e": "2027 sales guidance"
+   }
   },
   "SDZNY": {
    "name": "Sandoz",
@@ -239,7 +307,11 @@
     "https://quartr.com/events/sandoz-sdz-q4-2025_FGSkMajl",
     "https://www.investing.com/news/earnings/sandoz-2q-sales-beat-estimates-as-biosimilars-outpace-generics-backs-fy-outlook-4836438"
    ],
-   "line": "Generics/biosimilars leader: FY25 sales $11.1B, biosimilars +13%; patent-cliff tailwind"
+   "line": "Generics/biosimilars leader: FY25 sales $11.1B, biosimilars +13%; patent-cliff tailwind",
+   "nx": {
+    "d": "Feb '27",
+    "e": "FY26 results"
+   }
   }
  },
  "benchmarks": [
