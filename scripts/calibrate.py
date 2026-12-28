@@ -59,8 +59,23 @@ by_source = {'ours': bs(rows, 'pe'), 'market': bs(rows, 'pm'), 'framework': bs(r
              'head_to_head_all_three': {'n': len(allx), 'ours': bs(allx, 'pe')['brier'], 'market': bs(allx, 'pm')['brier'], 'framework': bs(allx, 'fw')['brier']},
              'by_event_source': {k: sum(1 for r in rows if r['src'] == k) for k in ('weekly', 'precat', 'backfill')},
              'by_outcome_source': {k: sum(1 for r in rows if r['osrc'] == k) for k in ('manual', 'text', 'price')}}
+# Dec 28 2026 (PM review): our odds are no longer averaged with the price's. Instead they are corrected by OUR OWN record:
+# for each stage, the log-odds gap between how often our events came good and what we said, shrunk toward zero by
+# n / (n + 20) and capped at +/-0.3 (rates clamped to 10-90%). The page applies it to the lead's odds (calibration-data.shift).
+import math
+def _lg(x): x = min(.9, max(.1, x)); return math.log(x / (1 - x))
+_MAP = {'Ph1 readout': ['Phase 1'], 'Ph2 readout': ['Phase 1/2', 'Phase 2'], 'Ph3 readout': ['Phase 2/3', 'Phase 3'],
+        'PDUFA': ['Filed'], 'FDA decision': ['Filed'], 'Filing / acceptance': ['Filed']}
+_acc = {}
+for ty, L in by.items():
+    for st in _MAP.get(ty, []):
+        a_ = _acc.setdefault(st, [0, 0.0, 0.0]); a_[0] += len(L); a_[1] += sum(r['pe'] for r in L); a_[2] += sum(r['y'] for r in L)
+shift = {}
+for st, (n_, sp, sy) in _acc.items():
+    g = (_lg(sy / n_) - _lg(sp / n_)) * n_ / (n_ + PRIOR)
+    shift[st] = {'s': round(max(-.3, min(.3, g)), 3), 'n': n_, 'ours': round(sp / n_, 3), 'came_good': round(sy / n_, 3)}
 out = {'w': round(w, 3), 'n': n, 'brier_ours': bo and round(bo, 4), 'brier_market': bm and round(bm, 4), 'w_raw': w_hat and round(w_hat, 3),
-       'prior_events': PRIOR, 'by_source': by_source, 'by_type': types, 'lessons': lessons, 'built': dt.date.today().isoformat(),
+       'prior_events': PRIOR, 'shift': shift, 'blend': 'off (Dec 28 2026): w is reported only; values use our own odds', 'by_source': by_source, 'by_type': types, 'lessons': lessons, 'built': dt.date.today().isoformat(),
        'basis': ('%d resolved events: our Brier %.3f vs the market\'s %.3f.' % (n, bo, bm)) if n and bo is not None and bm is not None else
                 'No resolved events with a clear outcome yet: our PoS and the market\'s implied PoS are weighted equally until the record builds.'}
 json.dump(out, open(root / 'data/calibration.json', 'w'), indent=1)

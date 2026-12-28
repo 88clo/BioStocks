@@ -139,7 +139,7 @@
    "detail": "62 one-time treatments a year from a 370 pool (~6 yrs to use it up); 62 one-time treatments a year > 11 new patients a year"
   },
   "VRDN": {
-   "call": "SHORT",
+   "call": "STRONG SHORT",
    "peak": 1500000000.0,
    "net_price": 360000,
    "pool_key": "ted",
@@ -163,7 +163,7 @@
    "detail": "21K one-time treatments a year from a 120K pool (~6 yrs to use it up)"
   },
   "KYTX": {
-   "call": "WATCH",
+   "call": "LONG",
    "peak": 300000000.0,
    "net_price": 450000,
    "pool_key": "sps",
@@ -323,7 +323,7 @@
  },
  "accepted": {
   "IMCR": {
-   "call": "STRONG BUY",
+   "call": "LONG",
    "peak": 500000000.0,
    "net_price": 1000000,
    "pool_key": "uveal_met",

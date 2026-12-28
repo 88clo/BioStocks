@@ -3393,7 +3393,15 @@ function valParts(r){
 var KELLY_FRAC=0.25; // we bet a quarter of full Kelly: our PoS and peak estimates are uncertain, and over-betting on a wrong
                      // estimate costs far more than under-betting (half of full Kelly gives ~75% of the growth at half the risk;
                      // a quarter is the usual allowance when the odds themselves are estimates)
-function calW(){if(window._calW!=null)return window._calW;let w=.5;try{const c=JSON.parse(document.getElementById('calibration-data').textContent||'{}');if(typeof c.w==='number')w=Math.max(.1,Math.min(.9,c.w));}catch(e){}window._calW=w;return w;}
+// Dec 28 2026 (PM review): values and calls use OUR odds. The price's odds are shown beside them as the market's view, never
+// averaged in (that let other investors' reactions write half of every view). Our odds are corrected only by our own record:
+// recCal() shifts the lead's log-odds by calibration-data.shift[stage] (how often our events came good vs what we said, by
+// stage, shrunk by n/(n+20), capped at +/-0.3). calW() returns 1 (all weight on our view); the old blend weight stays in the
+// calibration file for reference.
+function recCal(p,r){if(p==null||!(p>0&&p<1))return p;let s=0;try{if(!window._calS){const c=JSON.parse(document.getElementById('calibration-data').textContent||'{}');window._calS=c.shift||{};}const x=window._calS[r.stage];if(x&&typeof x.s==='number')s=x.s;}catch(e){}
+  if(!s)return p;const lo=Math.log(p/(1-p))+s;return Math.max(.01,Math.min(.99,1/(1+Math.exp(-lo))));}
+function calW(){return 1;}
+function calWBlend(){if(window._calW!=null)return window._calW;let w=.5;try{const c=JSON.parse(document.getElementById('calibration-data').textContent||'{}');if(typeof c.w==='number')w=Math.max(.1,Math.min(.9,c.w));}catch(e){}window._calW=w;return w;}
 // Dec 17 2026 (consistency): for an approved product the odds are LAUNCH odds (reaching our peak), not approval odds. Every
 // view labels them so, says whether they were judged (r.pos_comm) or are the default (commMed), and shows value vs price rather
 // than a price-implied odds comparison. Returns '' for a pre-approval name.
@@ -3425,7 +3433,7 @@ function scen(r){
   //   partner: half of (p x Lc - remaining development): a partner pays the trials and launch for half the economics;
   //   stop:    0 (the program is dropped and its spend saved).
   // Overhead and its financing are paid in every case. value(p) is then piecewise linear and rises with p.
-  let A,B=0,p=null,mode='',VF=null;const W=calW();
+  let A,B=0,p=null,mode='',VF=null;const W=1;
   if(shell){A=Math.max(0,keep)+Math.max(0,v.book);}
   else if(v.y0===0){p=v.pc;A=v.Lf+v.book+cash-(v.corpPV||0);B=Math.max(0,v.Lu-v.Lf);}
   else if(v.useDCF&&v.Lc!=null&&v.devR){p=v.pos;const base=cash+v.book-v.devR.oh-v.devR.finOh,Lc=v.Lc,fs=v.fundS,dev=v.devR.dev,finAll=v.fin-v.devR.finOh;
@@ -3436,7 +3444,7 @@ function scen(r){
   const bet=!shell&&B>0&&p>0&&p<1;let pImpRaw=null;
   if(B>0){if(val(1)<=mc)pImpRaw=val(1)<mc?1+(mc-val(1))/Math.max(1,B):1;else if(val(0)>=mc)pImpRaw=val(0)>mc?-(val(0)-mc)/Math.max(1,B):0;else{let lo=0,hi=1;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(val(m)<mc)lo=m;else hi=m;}pImpRaw=(lo+hi)/2;}}
   const pImp=pImpRaw==null?null:Math.max(0,Math.min(1,pImpRaw));
-  const pu=bet&&pImp!=null?W*p+(1-W)*pImp:p,EV=Math.max(0,val(pu==null?0:pu)),ER=EV/mc-1,EVo=Math.max(0,val(p==null?0:p));
+  const pu=bet&&v.y0!==0?recCal(p,r):p,EV=Math.max(0,val(pu==null?0:pu)),ER=EV/mc-1,EVo=Math.max(0,val(p==null?0:p));
   if(VF){const q=pu,a=q*(v.Lc-v.fundS)-v.devR.dev-(v.fin-v.devR.finOh),b=.5*(q*Math.max(v.Lc,v.LcNF||0)-v.devR.dev);mode=a>=b&&a>0?'alone':b>0?'partner':'stop';}
   o.mode=mode;
   // risk, for sizing only: if the lead fails, holders keep about 80% of the cash left after the event plus half the other
@@ -3963,7 +3971,7 @@ function scenHtml(r){r._sc=undefined;const o=scen(r);if(!o)return '';const P=v=>
     const PM0=(r.ps_mult||state.psMult),kv=(k,x)=>`<div class="sc-k">${k}</div><div class="sc-v">${x}</div>`;
     h+=`<div class="sc-kv">`+kv(appr?'Reaches our peak':'If it works',`<b>${fmtB(o.Vs)}</b> (${X(o.Vs/o.mc)} today) · ${fmtB(v.pk)} peak${appr?'':', approval in ~'+v.y+' yrs'} ${v.dcf?' · DCF at '+Math.round(v.dcf.rate*100)+'% ('+v.dcf.cat.label+')':' at '+PM0+'x'}${v.cost>0?', less '+fmtB(v.cost)+(v.dcf?' post-success funding':' spend'):''}${v.book>0?', plus '+fmtB(v.book)+' other programs':''}, plus net cash`)+
       kv(appr?'If it stalls':'If it fails',`<b>${fmtB(o.Vf)}</b> (${o.Vf>=o.mc?'+':'−'}${Math.round(Math.abs(o.Vf/o.mc-1)*100)}%) · ${appr?'today\u2019s sales value':'the lead is worth nothing'}, plus cash left after the readout${v.book>0?' and the other programs':''}`)+
-      kv('Odds',`ours <b>${P(o.p)}</b> · the price\u2019s ${o.pImp==null?'more than our best case':P(Math.max(0,o.pImp))} · we bet on ${P(o.pu)} (${P(o.W)} weight on our view, set by our track record)`)+
+      kv('Odds',`ours <b>${P(o.p)}</b> · the price\u2019s ${o.pImp==null?'more than our best case':P(Math.max(0,o.pImp))} · after our record ${P(o.pu)} (no weight on the price: it is the market\u2019s view, shown for contrast)`)+
       kv('Expected',`<b>${o.ER>=0?'+':''}${Math.round(o.ER*100)}%</b>${o.ERo!=null&&Math.abs(o.ERo-o.ER)>.005?' (on our view alone '+(o.ERo>=0?'+':'')+Math.round(o.ERo*100)+'%)':''}`)+`</div>`;
     if(!appr&&o.p>0&&v.df>0){const PMx=(r.ps_mult||state.psMult),pki=((o.mc-(1-o.p)*o.Vf)/o.p-v.book+v.cost-o.cash)/(v.lpk||PMx*v.df);h+=row('What the price pays for',pki>0?`at our ${P(o.p)} PoS, today\u2019s price pays for about ${fmtB(pki)} of peak sales; we estimate ${fmtB(v.pk)}${pki<v.pk*.5?' (the market sees a much smaller drug, or doubts the odds: which is it?)':pki>v.pk*1.5?' (the market sees a bigger drug than we do)':''}.`:'at our PoS the price pays for nothing beyond the cash left if it fails.');}
   }

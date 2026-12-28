@@ -18,7 +18,8 @@
      company says a patient-level review can test. The FDA raised it for the first time after agreeing the SPA.
    - Paths: (a) the FDA accepts the file after patient-level and tipping-point analyses (mid-2027 BLA), ~35%, then approval
      ~75%: 26%; (b) more follow-up or a confirmatory study first, approval ~2029: ~0.65 x 0.25 = 16%, worth less for the delay.
-     Time-weighted: 35%. We keep a large discount to the framework's 57% because the regulator has said no in writing.
+     Time-weighted: 35%, raised to 42% in the owner review the same day (the objection is weaker than its weight: equal
+     missingness under an agreed SPA, randomized data, RMAT; Replimune's 2026 reversal shows the FDA can move). We keep a discount to the framework's 57% because the regulator has said no in writing.
    Source: 8-K Nov 30 2026, https://www.sec.gov/Archives/edgar/data/1841387/000119312526482061/d149558d8k.htm
 Idempotent."""
 import json, pathlib, sys
@@ -40,17 +41,17 @@ FILING = {
 for t, why in FILING.items():
     r = IX[t]; r["dev_left"] = "filing"; r["dev_left_why"] = why
 r = IX["CADL"]
-r["pos"] = 0.35
+r["pos"] = 0.42
 r["pos_override_why"] = ("FDA wrote that the BLA is insufficient to file (missing biopsies), which the catalog cannot express; but missingness "
-                         "was equal by arm (60.5% vs 60.6%) under an agreed SPA. Paths: file accepted after patient-level review ~35% x 75% "
-                         "approval, or more follow-up first (~2029): 35% time-weighted, below the framework's 57%.")
-r["val_note"] = ("Ph3 done (DFS HR 0.70, PCa-specific HR 0.62); the FDA's biopsy objection is about balanced missing data. We value it at 35% "
+                         "was equal by arm (60.5% vs 60.6%) under an agreed SPA. Paths: file accepted after patient-level review ~40% x 75% "
+                         "approval, or more follow-up first (~2029) ~0.6 x 0.35: 42% time-weighted, below the framework's 57%.")
+r["val_note"] = ("Ph3 done (DFS HR 0.70, PCa-specific HR 0.62); the FDA's biopsy objection is about balanced missing data. We value it at 42% "
                  "odds with filing costs only (no second Ph3), so about {cash} of net cash plus a real chance at a {peak}-peak drug, against a {cap} cap.")
 r["call_reason"] = ("Positive SPA Ph3 (DFS HR 0.70) trading near net cash after the FDA questioned missing biopsies that were equal in both "
-                    "arms; we put approval odds at 35% vs about 18% priced in.")
+                    "arms; we put approval odds at 42%, far above the single digits priced in.")
 r["inputs_reviewed"] = TODAY
 ev = (r.get("inputs") or {}).get("events", "")
 if "Dec 28:" not in ev:
-    r["inputs"] = dict(r.get("inputs") or {}, events=(ev + " | Dec 28 2026 PM review: odds re-judged 18% -> 35% from first principles; filing costs replace a phantom Ph3 cost.").strip())
+    r["inputs"] = dict(r.get("inputs") or {}, events=(ev + " | Dec 28 2026 PM review: odds re-judged 18% -> 42% from first principles (owner review: randomized SPA Ph3 that works; FDA objection rests on balanced missing data); filing costs replace a phantom Ph3 cost.").strip())
 json.dump(D, open(p, "w"), ensure_ascii=False, separators=(",", ":"))
-print("dev_left=filing:", ", ".join(FILING), "| CADL pos 0.35")
+print("dev_left=filing:", ", ".join(FILING), "| CADL pos 0.42")

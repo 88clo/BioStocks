@@ -14,7 +14,7 @@
   },
   {
    "t": "SCTX",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "ascvd",
    "stored": 500000,
    "table": 60000000,
@@ -234,7 +234,7 @@
   },
   {
    "t": "IVVD",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "covid_prep",
    "stored": 250000,
    "table": 2000000,
@@ -404,7 +404,7 @@
   },
   {
    "t": "HRMY",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "narcolepsy",
    "stored": 80000,
    "table": 320000,
@@ -514,7 +514,7 @@
   },
   {
    "t": "NMRA",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "alz_agit",
    "stored": 21000000,
    "table": 6000000,
@@ -804,7 +804,7 @@
   },
   {
    "t": "VOR",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "gmg",
    "stored": 60000,
    "table": 160000,
@@ -854,7 +854,7 @@
   },
   {
    "t": "ELVN",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "cml_2l",
    "stored": 60000,
    "table": 24000,
@@ -1044,7 +1044,7 @@
   },
   {
    "t": "BNTX",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "nsclc",
    "stored": 120000,
    "table": 270000,
@@ -1174,7 +1174,7 @@
   },
   {
    "t": "WHWK",
-   "call": "AVOID",
+   "call": "WATCH",
    "key": "solid_basket",
    "stored": 100000,
    "table": 220000,
@@ -1234,7 +1234,7 @@
   },
   {
    "t": "AVTX",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "hs",
    "stored": 1000000,
    "table": 2200000,
@@ -1304,7 +1304,7 @@
   },
   {
    "t": "JBIO",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "igan",
    "stored": 160000,
    "table": 350000,
@@ -1324,7 +1324,7 @@
   },
   {
    "t": "MDWD",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "vlu",
    "stored": 1700000,
    "table": 3700000,
@@ -1514,7 +1514,7 @@
   },
   {
    "t": "IRWD",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "sbs",
    "stored": 18000,
    "table": 38000,
@@ -1604,7 +1604,7 @@
   },
   {
    "t": "NERV",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "scz",
    "stored": 2800000,
    "table": 5800000,

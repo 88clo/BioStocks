@@ -15,6 +15,7 @@ Checks (severity high / med / low):
   next_cat_past      the next catalyst's window has already closed
   next_cat_due       the next catalyst's guided window closes within 7 days with no result (Dec 28 2026)
   next_cat_none      a long/short call with no dated upcoming event (Dec 28 2026)
+  market_gap         a long/short call 20+ points from the price's odds with no written reason (why_mkt) (Dec 28 2026)
   stale_inputs       the stale scan holds the name out (news after our inputs)
   alias_dup          a pipeline program that is the lead under another name, not folded on the card
   garbled_number     numbers split by a stray space ('n=2, 221')
@@ -27,6 +28,9 @@ ST = (json.load(open(root / "data/stale-flags.json")) if (root / "data/stale-fla
 AL = json.load(open(root / "data/drug-aliases.json")) if (root / "data/drug-aliases.json").exists() else {}
 PA = json.load(open(root / "data/pipeline_assets.json")).get("assets", []) if (root / "data/pipeline_assets.json").exists() else []
 TODAY = dt.date.today().isoformat()
+import glob as _g
+_ef = sorted(p for p in _g.glob(str(root / "data/expect/20*.json")))
+EXP = {x["t"]: x for x in json.load(open(_ef[-1]))["rows"]} if _ef else {}
 out = []
 def add(t, check, sev, detail, fields): out.append({"t": t, "check": check, "severity": sev, "detail": detail, "fields": fields})
 NUM = r"\$\s?(\d+(?:\.\d+)?)\s?([BbMm])\b"
@@ -103,6 +107,11 @@ for r in D:
         add(t, "next_cat_due", "low", f"guided window for '{str(nc.get('e'))[:60]}' closes {nc['d']} with no result recorded: check for a slip", ["cat_sched", "next_cat"])
     if call in LONGC + SHORTC and not nc.get("d") and not any(x.get("st") == "up" and x.get("d") and x["d"] >= TODAY for x in r.get("cat_sched") or []):
         add(t, "next_cat_none", "med", "no dated upcoming event in the schedule: the call has no test on file", ["cat_sched", "next_cat"])
+    # Dec 28 2026: we value at our own odds; where they differ from the price's by 20+ points on a long/short call, the card
+    # should say why the market is wrong (r.why_mkt), and post-mortems score that reason when the event resolves
+    _sc = (EXP.get(t) or {}).get("sc") or {}
+    if call in LONGC + SHORTC and _sc.get("pImp") is not None and _sc.get("p") is not None and abs(_sc["p"] - _sc["pImp"]) >= .2 and not str(r.get("why_mkt") or "").strip():
+        add(t, "market_gap", "low", f"our odds {_sc['p']:.0%} vs {_sc['pImp']:.0%} priced in: write why the market is wrong (why_mkt)", ["why_mkt"])
     if t in ST: add(t, "stale_inputs", "high", "; ".join(f"{x['date']} {x['what']}" for x in ST[t][:2]), ["inputs_reviewed"])
     drug = re.split(r"\s\+|\(\+|\bplus\b|;", str(r.get("drug") or ""))[0]   # the lead's own names, not the '+ other program' tail
     for a in assets_by_t.get(t, []):

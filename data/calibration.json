@@ -5,6 +5,45 @@
  "brier_market": 0.163,
  "w_raw": 0.547,
  "prior_events": 20,
+ "shift": {
+  "Phase 1": {
+   "s": -0.258,
+   "n": 2,
+   "ours": 0.655,
+   "came_good": 0.0
+  },
+  "Phase 1/2": {
+   "s": 0.182,
+   "n": 6,
+   "ours": 0.476,
+   "came_good": 0.667
+  },
+  "Phase 2": {
+   "s": 0.182,
+   "n": 6,
+   "ours": 0.476,
+   "came_good": 0.667
+  },
+  "Phase 2/3": {
+   "s": 0.026,
+   "n": 7,
+   "ours": 0.694,
+   "came_good": 0.714
+  },
+  "Phase 3": {
+   "s": 0.026,
+   "n": 7,
+   "ours": 0.694,
+   "came_good": 0.714
+  },
+  "Filed": {
+   "s": 0.29,
+   "n": 6,
+   "ours": 0.719,
+   "came_good": 1.0
+  }
+ },
+ "blend": "off (Dec 28 2026): w is reported only; values use our own odds",
  "by_source": {
   "ours": {
    "brier": 0.1664,
