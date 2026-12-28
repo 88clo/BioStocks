@@ -1,27 +1,27 @@
 {
- "w": 0.516,
- "n": 23,
- "brier_ours": 0.1526,
- "brier_market": 0.1717,
- "w_raw": 0.529,
+ "w": 0.497,
+ "n": 26,
+ "brier_ours": 0.1664,
+ "brier_market": 0.163,
+ "w_raw": 0.495,
  "prior_events": 20,
  "by_source": {
   "ours": {
-   "brier": 0.1526,
-   "n": 23
+   "brier": 0.1664,
+   "n": 26
   },
   "market": {
-   "brier": 0.1717,
-   "n": 19
+   "brier": 0.163,
+   "n": 21
   },
   "framework": {
    "brier": null,
    "n": 0
   },
   "head_to_head_ours_market": {
-   "n": 19,
-   "ours": 0.1329,
-   "market": 0.1717
+   "n": 21,
+   "ours": 0.1348,
+   "market": 0.163
   },
   "head_to_head_all_three": {
    "n": 0,
@@ -30,12 +30,12 @@
    "framework": null
   },
   "by_event_source": {
-   "weekly": 12,
-   "precat": 9,
+   "weekly": 14,
+   "precat": 10,
    "backfill": 2
   },
   "by_outcome_source": {
-   "manual": 0,
+   "manual": 3,
    "text": 15,
    "price": 8
   }
@@ -50,20 +50,20 @@
    "brier_market": 0.0969
   },
   {
+   "type": "Ph2 readout",
+   "n": 6,
+   "our_avg_p": 0.476,
+   "came_good": 0.667,
+   "brier_ours": 0.2776,
+   "brier_market": 0.2305
+  },
+  {
    "type": "readout",
    "n": 5,
    "our_avg_p": 0.394,
    "came_good": 0.6,
    "brier_ours": 0.0746,
    "brier_market": 0.0004
-  },
-  {
-   "type": "Ph2 readout",
-   "n": 4,
-   "our_avg_p": 0.507,
-   "came_good": 0.75,
-   "brier_ours": 0.2159,
-   "brier_market": 0.2845
   },
   {
    "type": "Ph1 readout",
@@ -82,25 +82,26 @@
    "brier_market": 0.3472
   },
   {
+   "type": "FDA decision",
+   "n": 2,
+   "our_avg_p": 0.915,
+   "came_good": 1.0,
+   "brier_ours": 0.0085,
+   "brier_market": 0.1052
+  },
+  {
    "type": "PDUFA",
    "n": 2,
    "our_avg_p": 0.693,
    "came_good": 1.0,
    "brier_ours": 0.0973,
    "brier_market": 0.3435
-  },
-  {
-   "type": "FDA decision",
-   "n": 1,
-   "our_avg_p": 0.95,
-   "came_good": 1.0,
-   "brier_ours": 0.0025,
-   "brier_market": 0.0625
   }
  ],
  "lessons": [
+  "Ph2 readout: we gave 48% on average and 67% came good (6 events): we were under-confident; shade new Ph2 readout odds up.",
   "readout: we gave 39% on average and 60% came good (5 events): we were under-confident; shade new readout odds up."
  ],
- "built": "2026-12-21",
- "basis": "23 resolved events: our Brier 0.153 vs the market's 0.172."
+ "built": "2026-12-28",
+ "basis": "26 resolved events: our Brier 0.166 vs the market's 0.163."
 }

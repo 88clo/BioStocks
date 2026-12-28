@@ -1,17 +1,15 @@
 {
- "run_at": "2026-12-26T07:50:24+00:00",
+ "run_at": "2026-12-28T12:51:11+00:00",
  "restored": 503,
- "blocked": null,
+ "blocked": "Yahoo refused (HTTP 429)",
  "target": "2026-12-24",
- "fetched": 1,
- "updated": [
-  "XBI"
- ],
+ "fetched": 0,
+ "updated": [],
  "rebased": [],
  "problems": {},
  "fresh": 488,
  "of": 498,
  "xbi_ok": true,
  "derived_ok": true,
- "new_data": true
+ "new_data": false
 }

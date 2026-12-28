@@ -1,7 +1,7 @@
 {
- "built": "2026-12-21",
+ "built": "2026-12-28",
  "since": "2026-09-11",
- "n": 39,
+ "n": 42,
  "sets": [
   "2026-09-11",
   "2026-11-17",
@@ -12,15 +12,16 @@
   "2026-12-04",
   "2026-12-11",
   "2026-12-14",
-  "2026-12-14"
+  "2026-12-14",
+  "2026-12-18"
  ],
  "joined": {
-  "n": 10,
+  "n": 9,
   "x30": {
-   "n": 6,
-   "mean": 0.13513333333333333,
+   "n": 8,
+   "mean": 0.11815,
    "median": 0.11835,
-   "hit": 0.8333333333333334
+   "hit": 0.75
   },
   "x90": {
    "n": 0,
@@ -28,15 +29,15 @@
    "median": null,
    "hit": null
   },
-  "disc_captured": 0.1084
+  "disc_captured": 0.093
  },
  "passed": {
-  "n": 29,
+  "n": 33,
   "x30": {
-   "n": 11,
-   "mean": 0.002072727272727275,
-   "median": -0.0278,
-   "hit": 0.45454545454545453
+   "n": 12,
+   "mean": -0.0034916666666666638,
+   "median": -0.0312,
+   "hit": 0.4166666666666667
   },
   "x90": {
    "n": 0,
@@ -47,13 +48,43 @@
  },
  "rows": [
   {
+   "t": "GLSI",
+   "date": "2026-12-21",
+   "type": "PIPE (8-K 3.02)",
+   "amt": 1000000.0,
+   "disc": -0.0129,
+   "call": "SHORT",
+   "act": "pass",
+   "x30": null,
+   "x90": null,
+   "r30": null,
+   "r90": null,
+   "om30": null,
+   "om90": null
+  },
+  {
+   "t": "SANA",
+   "date": "2026-12-21",
+   "type": "follow-on / RD",
+   "amt": null,
+   "disc": -0.2416,
+   "call": "SHORT",
+   "act": "pass",
+   "x30": null,
+   "x90": null,
+   "r30": null,
+   "r90": null,
+   "om30": null,
+   "om90": null
+  },
+  {
    "t": "ELDN",
    "date": "2026-12-18",
    "type": "follow-on / RD",
    "amt": 109995677.0,
    "disc": -0.247,
-   "call": "LONG",
-   "act": "allocate",
+   "call": "WATCH",
+   "act": "pass",
    "x30": null,
    "x90": null,
    "r30": null,
@@ -172,6 +203,21 @@
    "type": "follow-on / RD",
    "amt": 400000012.5,
    "disc": -0.0929,
+   "call": "WATCH",
+   "act": "pass",
+   "x30": null,
+   "x90": null,
+   "r30": null,
+   "r90": null,
+   "om30": null,
+   "om90": null
+  },
+  {
+   "t": "DNTH",
+   "date": "2026-12-10",
+   "type": "follow-on / RD",
+   "amt": 350000010.0,
+   "disc": -0.0471,
    "call": "WATCH",
    "act": "pass",
    "x30": null,
@@ -339,11 +385,11 @@
    "disc": -0.0491,
    "call": "STRONG SHORT",
    "act": "pass",
-   "x30": null,
+   "x30": -0.0647,
    "x90": null,
-   "r30": null,
+   "r30": -0.0594,
    "r90": null,
-   "om30": null,
+   "om30": -0.10558346000000007,
    "om90": null
   },
   {
@@ -354,11 +400,11 @@
    "disc": -0.0494,
    "call": "LONG",
    "act": "allocate",
-   "x30": null,
+   "x30": -0.0293,
    "x90": null,
-   "r30": null,
+   "r30": -0.024,
    "r90": null,
-   "om30": null,
+   "om30": -0.07221440000000001,
    "om90": null
   },
   {
@@ -369,11 +415,11 @@
    "disc": -0.1026,
    "call": "LONG",
    "act": "allocate",
-   "x30": null,
+   "x30": 0.1637,
    "x90": null,
-   "r30": null,
+   "r30": 0.1771,
    "r90": null,
-   "om30": null,
+   "om30": 0.0563295399999999,
    "om90": null
   },
   {

@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-25",
+ "asof": "2026-12-28",
  "n": 165,
  "rows": [
   {
@@ -234,7 +234,7 @@
   },
   {
    "t": "IVVD",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "covid_prep",
    "stored": 250000,
    "table": 2000000,

@@ -1,6 +1,7 @@
 {
  "code": 429,
  "by": "fetch_prices.py",
- "url": "https://query1.finance.yahoo.com/v8/finance/chart/ACET",
- "cleared_at": "2026-12-21T12:28:10+00:00"
+ "url": "https://query1.finance.yahoo.com/v8/finance/chart/XBI",
+ "cleared_at": "2026-12-21T12:28:10+00:00",
+ "blocked_at": "2026-12-28T12:51:11+00:00"
 }
