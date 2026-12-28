@@ -55,7 +55,7 @@ table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(-
 .or-t tr.or-r td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.3;white-space:nowrap}
 .or-t tr.or-r{cursor:pointer}.or-t tr.or-r:hover td{background:var(--raised)}.or-t tr.or-r.open td{background:var(--raised);border-bottom:0}
 .or-t tr.or-r:focus-visible{outline:2px solid #1f6f78;outline-offset:-2px}
-table.or-t{table-layout:fixed}.or-t th:nth-child(1){width:150px}.or-t th:nth-child(2){width:27%}.or-t th:nth-child(3){width:24%}.or-t th:nth-child(5){width:178px}
+table.or-t{table-layout:fixed}.or-t th:nth-child(1){width:168px}.or-t th:nth-child(2){width:27%}.or-t th:nth-child(3){width:24%}.or-t th:nth-child(5){width:178px}
 .or-t tr.or-r td{box-shadow:none!important;border-left:0!important;overflow:hidden;text-overflow:ellipsis}.or-t td.c4{text-align:right}
 .or-st{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim)}.or-st i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
 .or-st.s{color:#8a6a00}.or-st.s i{background:#e3b505}.or-st.c{color:#15803d}.or-st.c i{background:#16a34a}
@@ -71,6 +71,13 @@ table.or-t{table-layout:fixed}.or-t th:nth-child(1){width:150px}.or-t th:nth-chi
 .or-t tr.or-d .or-note{margin:0 0 6px}
 .or-t tr.or-r.done .or-pv{opacity:.7}
 @media(max-width:900px){.or-dg{grid-template-columns:1fr}table.or-t{table-layout:auto}.or-t tr.or-r td{white-space:normal}.or-pv{white-space:normal}.or-t td.c4{text-align:left}}
+.or-st{font:inherit;border:1px solid transparent;background:none;border-radius:12px;padding:3px 8px;cursor:pointer}.or-st:hover:not(:disabled){border-color:var(--line);background:var(--panel)}.or-st:disabled{cursor:default}
+a.or-pl{color:var(--text);text-decoration:none}a.or-pl span{font-size:10px;font-weight:700;color:#0a66c2;margin-left:3px}a.or-pl:hover{text-decoration:underline}
+.or-nts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.or-nbx{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel)}.or-nbx.nsho{border-left:4px solid #1f6f78}.or-nbx.ndet{border-left:4px solid #7c5cff}
+.or-nbh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.or-nbt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}.or-nbx.nsho .or-nbt{color:#1f6f78}.or-nbx.ndet .or-nbt{color:#6a4ce2}
+.or-nbc{font-size:11px;color:var(--dim);flex:1}.or-nbh .or-btn{min-height:26px;padding:2px 10px;font-size:11.5px}
+.or-dg{grid-template-columns:170px minmax(0,1.6fr) minmax(0,1fr)!important}
 .or-chk label{display:flex;align-items:center;gap:7px;font-size:12.5px;min-height:28px;cursor:pointer;white-space:nowrap}
 .or-chk input{width:16px;height:16px;margin:0;accent-color:#16a34a;cursor:pointer}.or-chk input:disabled{cursor:default}
 .or-m{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.35}
@@ -153,22 +160,22 @@ table.or-t{table-layout:fixed}.or-t th:nth-child(1){width:150px}.or-t th:nth-chi
   function campStats(id,v){var n=0,s=0,c=0,dd=[];DAT.rows.forEach(function(r){if(r.cp!==id||(v&&r.cv!==v))return;n++;var p=PROG[r.t]||{},st=state(r);if(st!=='n')s++;if(st==='c'){c++;var a=Date.parse(p.sent_at),b=Date.parse(p.connected_at);if(a&&b&&b>=a)dd.push((b-a)/864e5);}});
     dd.sort(function(a,b){return a-b;});return {n:n,s:s,c:c,med:dd.length?dd[Math.floor(dd.length/2)]:null};}
   function campHtml(){var C=DAT.camp||[];if(!C.length)return '<div class="or-ro">No campaigns set up.</div>';
-    var d0=Date.parse('2026-12-01'),d1=Date.parse('2027-03-31'),W=1000,L=250,rh=30,H=24+C.length*rh+20,X=function(d){return L+(Date.parse(d)-d0)/(d1-d0)*(W-L-10);};
-    var g='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:1100px;font:12px system-ui" role="img" aria-label="Campaign timeline, December 2026 to March 2027">';
-    ['2026-12-01','2027-01-01','2027-02-01','2027-03-01'].forEach(function(m){var x=X(m);g+='<line x1="'+x+'" x2="'+x+'" y1="16" y2="'+(H-16)+'" stroke="var(--line)"/><text x="'+(x+3)+'" y="12" fill="var(--dim)">'+new Date(m+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})+'</text>';});
-    C.forEach(function(c,i){var y=24+i*rh,x0=X(c.send[0]),x1=Math.max(X(c.send[1]),x0+4),col=c.status==='sent'?'#1f6f78':'#9aa5b1';
-      g+='<text x="0" y="'+(y+14)+'" fill="var(--text)" font-weight="600">'+E(c.name.split(':')[0])+'</text><text x="86" y="'+(y+14)+'" fill="var(--dim)">'+E((c.name.split(': ')[1]||'').slice(0,26))+'</text>';
-      g+='<rect x="'+x0+'" y="'+(y+3)+'" width="'+(x1-x0)+'" height="14" rx="3" fill="'+col+'"><title>'+E(c.name+': send '+c.send.join(' to '))+'</title></rect>';
-      (c.read||[]).forEach(function(r){var x=X(r);g+='<path d="M'+x+' '+(y+2)+'l6 8-6 8-6-8z" fill="#e3b505"><title>'+E('Read results '+r)+'</title></path>';});});
-    var tx=X(new Date().toISOString().slice(0,10));g+='<line x1="'+tx+'" x2="'+tx+'" y1="16" y2="'+(H-16)+'" stroke="#dc2626" stroke-dasharray="3 3"/><text x="'+(tx+3)+'" y="'+(H-4)+'" fill="#dc2626">today</text></svg>';
+    // Dec 28 2026 (owner): stats sit on each campaign's own timeline row, no separate table
+    var d0=Date.parse('2026-12-01'),d1=Date.parse('2027-03-31'),W=1100,L=210,R=300,rh=34,H=22+C.length*rh+18,X=function(d){return L+(Date.parse(d)-d0)/(d1-d0)*(W-L-R-10);};
     var pc=function(a,b){return b?Math.round(100*a/b)+'%':'—';};
-    var tr=function(lab,st,sub){return '<tr><td>'+lab+(sub?'<div class="or-m">'+E(sub)+'</div>':'')+'</td><td class="r">'+(st.n||'—')+'</td><td class="r">'+st.s+'</td><td class="r"><b>'+st.c+'</b></td><td class="r"><b>'+pc(st.c,st.s)+'</b></td><td class="r">'+(st.med==null?'—':Math.round(st.med)+' d')+'</td></tr>';};
-    var t='<table class="or-t" style="margin-top:8px"><thead><tr><th>Campaign</th><th class="r">Companies</th><th class="r">Sent</th><th class="r">Accepted</th><th class="r">Accept rate</th><th class="r">Median days to accept</th></tr></thead><tbody>';
-    C.forEach(function(c){var st=campStats(c.id);t+=tr('<b>'+E(c.name)+'</b> <span class="or-m" style="display:inline">'+E(c.send[0]===c.send[1]?c.send[0]:c.send[0]+' to '+c.send[1])+(c.status==='planned'?' · planned':'')+'</span>',st,c.what);
-      Object.keys(c.variants||{}).forEach(function(v){if(v==='none')return;t+=tr('&nbsp;&nbsp;&nbsp;Note '+E(v),campStats(c.id,v),c.variants[v]);});});
-    t+='</tbody></table>';
-    var c1=campStats('c1'),lrn=C.map(function(c){return '<li><b>'+E(c.name.split(':')[0])+':</b> '+E(c.learn)+'</li>';}).join('');
-    return g+t+'<ul class="or-bl" style="margin-top:8px">'+lrn+'</ul>'+(c1.s&&c1.c<c1.s?'<div class="or-ro" style="margin-top:8px">Campaign 1: '+c1.c+' of '+c1.s+' accepts are logged, all from Dec 6. Choose <b>Campaign 1</b> and <b>Sent, not connected</b> below and tick everyone who has accepted since (LinkedIn › My Network › Connections), so the baseline is real before campaign 2 is read.</div>':'');}
+    var g='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;font:12px system-ui" role="img" aria-label="Campaign timeline with results, December 2026 to March 2027">';
+    ['2026-12-01','2027-01-01','2027-02-01','2027-03-01'].forEach(function(m){var x=X(m);g+='<line x1="'+x+'" x2="'+x+'" y1="16" y2="'+(H-14)+'" stroke="var(--line)"/><text x="'+(x+3)+'" y="12" fill="var(--dim)">'+new Date(m+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})+'</text>';});
+    g+='<text x="'+(W-R+14)+'" y="12" fill="var(--dim)">Sent · accepted · rate</text>';
+    C.forEach(function(c,i){var y=22+i*rh,x0=X(c.send[0]),x1=Math.max(X(c.send[1]),x0+4),col=c.status==='sent'?'#1f6f78':'#9aa5b1',st=campStats(c.id);
+      g+='<text x="0" y="'+(y+14)+'" fill="var(--text)" font-weight="600">'+E(c.name.split(':')[0])+'</text><text x="78" y="'+(y+14)+'" fill="var(--dim)">'+E((c.name.split(': ')[1]||'').slice(0,22))+'</text>';
+      g+='<rect x="'+x0+'" y="'+(y+3)+'" width="'+(x1-x0)+'" height="14" rx="3" fill="'+col+'"><title>'+E(c.name+': send '+c.send.join(' to ')+'. '+c.what)+'</title></rect>';
+      (c.read||[]).forEach(function(r){var x=X(r);g+='<path d="M'+x+' '+(y+2)+'l6 8-6 8-6-8z" fill="#e3b505"><title>'+E('Read results '+r)+'</title></path>';});
+      var vs=Object.keys(c.variants||{}).filter(function(v){return v!=='none';}).map(function(v){var q=campStats(c.id,v);return v+' '+q.c+'/'+q.s;}).join(' · ');
+      var txt=c.status==='planned'&&!st.s?(st.n?st.n+' companies, planned':'planned'):st.s+' sent · '+st.c+' accepted · '+pc(st.c,st.s);
+      g+='<text x="'+(W-R+14)+'" y="'+(y+14)+'" fill="var(--text)"><tspan font-weight="600">'+E(txt)+'</tspan>'+(vs?'<tspan fill="var(--dim)"> ('+E(vs)+')</tspan>':'')+'</text>';});
+    var tx=X(new Date().toISOString().slice(0,10));g+='<line x1="'+tx+'" x2="'+tx+'" y1="16" y2="'+(H-14)+'" stroke="#dc2626" stroke-dasharray="3 3"/><text x="'+(tx+3)+'" y="'+(H-3)+'" fill="#dc2626">today</text></svg>';
+    var c1=campStats('c1');
+    return g+'<div class="or-m" style="margin-top:4px">Bars: send window; diamonds: when to read results. Hover a bar for what it tests.'+(c1.s&&c1.c<c1.s?' Campaign 1 shows only the '+c1.c+' accepts ticked on Dec 6: tick the rest below (Campaign 1, Sent, not connected).':'')+'</div>';}
   // --- one company row
   function lines(v){return typeof v==='string'?v.split('\n').map(function(x){return x.trim();}).filter(Boolean):[];}
   // Dec 28 2026 (PM review: "much lighter at first glance"): one quiet line per company (status, company and call, contact, the
@@ -177,13 +184,14 @@ table.or-t{table-layout:fixed}.or-t th:nth-child(1){width:150px}.or-t th:nth-chi
   function rowHtml(r){var p=PROG[r.t]||{},st=state(r),c=callOf(r),b=window.BRF||{},open=!!OPEN[r.t];
     var dis=(LIVE&&CANW)?'':' disabled';
     var when=st==='c'?p.connected_at:st==='s'?p.sent_at:null,wd=when?new Date(when):null,wds=wd&&!isNaN(wd)?wd.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
-    var stl=st==='c'?'<span class="or-st c"><i></i>Connected'+(wds?' '+wds:'')+'</span>':st==='s'?'<span class="or-st s"><i></i>Sent'+(wds?' '+wds:'')+'</span>':'<span class="or-st n"><i></i>Not sent</span>';
+    var stl='<button type="button" class="or-st '+st+'" data-cyc'+dis+' title="'+((LIVE&&CANW)?'Click to change: not sent, sent, connected':'Open the published dashboard to change status')+'"><i></i>'+(st==='c'?'Connected':st==='s'?'Sent':'Not sent')+(wds?' '+wds:'')+'</button>';
     var pick=noteOf(r),u=safe(r.u);
     var cp=r.cp?'<span class="or-cpn">'+E((CPN[r.cp]||r.cp).replace('Campaign ','C'))+(r.cv&&r.cv!=='none'?'·'+E(r.cv):'')+'</span>':'';
     var h='<tr class="or-r'+(open?' open':'')+(st==='c'?' done':'')+'" data-t="'+E(r.t)+'" tabindex="0" aria-expanded="'+open+'">';
     h+='<td class="c0">'+stl+'</td>';
     h+='<td class="c1"><span class="tk" data-tk="'+E(r.t)+'">'+E(r.t)+'</span> <span class="or-co">'+E(r.co)+'</span> '+(b.cb?b.cb(c):E(c))+cp+(r.pk?' <span class="or-cpn">parked</span>':'')+'</td>';
-    h+='<td class="c2"><span class="or-nm">'+E(r.nm||'—')+'</span><span class="or-ti">'+E(r.ti||'')+'</span>'+(r.mv?' <span class="or-tag">'+E(MOVE[r.mv]||'New role')+'</span>':'')+'</td>';
+    var pu=safe(r.u),isP=r.uk==='profile'||r.uk==='profile_check';
+    h+='<td class="c2">'+(pu&&isP?'<a class="or-nm or-pl" href="'+E(pu)+'" target="_blank" rel="noopener noreferrer" title="LinkedIn profile'+(r.uk==='profile_check'?' (likely match: check)':'')+'">'+E(r.nm||'—')+' <span aria-hidden="true">in↗</span></a>':'<span class="or-nm">'+E(r.nm||'—')+'</span>')+'<span class="or-ti">'+E(r.ti||'')+'</span>'+(r.mv?' <span class="or-tag">'+E(MOVE[r.mv]||'New role')+'</span>':'')+'</td>';
     h+='<td class="c3"><span class="or-pv">'+(pick?E(pick):'<span class="or-none">No note: no named contact</span>')+'</span></td>';
     h+='<td class="c4">'+(u?'<a class="or-btn pri" data-open href="'+E(u)+'" target="_blank" rel="noopener noreferrer" title="'+(pick?'Copies the note and opens ':'Opens ')+(r.uk==='profile'?'their LinkedIn profile':r.uk==='profile_check'?'the likely profile; check the name and company':'a LinkedIn search')+'">'+(pick?'Copy + open ↗':'Open ↗')+'</a>':'')+'<span class="or-chev" aria-hidden="true">'+(open?'▾':'▸')+'</span></td></tr>';
     if(!open)return h;
@@ -193,7 +201,7 @@ table.or-t{table-layout:fixed}.or-t th:nth-child(1){width:150px}.or-t th:nth-chi
     var ins=(r.ins||[]).slice();if(r.src)ins.push('Contact: '+r.src);
     h+='<tr class="or-d" data-t="'+E(r.t)+'"><td colspan="5"><div class="or-dg">';
     h+='<div><div class="or-dl">Progress</div><div class="or-chk"><label><input type="checkbox" data-k="sent"'+(st!=='n'?' checked':'')+dis+'> Sent</label><label><input type="checkbox" data-k="connected"'+(st==='c'?' checked':'')+dis+'> Connected</label></div>'+(typeof p.to==='string'&&p.to.trim()?'<div class="or-m">To '+E(p.to)+'</div>':'')+(r.cp?'<div class="or-m">'+E(CPN[r.cp]||r.cp)+(r.cv&&r.cv!=='none'?', note '+E(r.cv):'')+'</div>':'')+(r.no?'<div class="or-m" style="color:var(--short)">No outreach: '+E(r.no)+'</div>':'')+'</div>';
-    h+='<div>'+nts.map(function(x){return '<div class="or-dl">'+E(x[1])+' · '+x[3]+' chars <button type="button" class="or-lnk" data-copy="'+x[4]+'">Copy</button></div><p class="or-note">'+E(x[2])+'</p>';}).join('')+'</div>';
+    h+='<div class="or-nts">'+nts.map(function(x){return '<div class="or-nbx '+(x[0]==='note'?'ndet':'nsho')+'"><div class="or-nbh"><span class="or-nbt">'+E(x[0]==='note'?'Detailed':x[0]==='cp'?x[1]:'Short')+'</span><span class="or-nbc">'+x[3]+' chars</span><button type="button" class="or-btn" data-copy="'+x[4]+'">Copy</button></div><p class="or-note">'+E(x[2])+'</p></div>';}).join('')+'</div>';
     h+='<div>'+(bg.length?bg.map(function(g){return '<div class="or-dl">'+E(g[0])+'</div><ul class="or-bl">'+g[1].map(function(t){return '<li>'+E(t)+'</li>';}).join('')+'</ul>';}).join('')+(safe(r.bs)?'<a class="or-src" href="'+E(r.bs)+'" target="_blank" rel="noopener noreferrer">From '+E(r.bfm||'SEC filing')+' ↗</a>':''):'')+
       (ins.length?'<div class="or-dl" style="margin-top:6px">Context</div><ul class="or-bl">'+ins.map(function(t){var m=/^([^:]{3,12}): ([\s\S]*)$/.exec(t);return '<li>'+(m?'<b>'+E(m[1])+':</b> '+E(m[2]):E(t))+'</li>';}).join('')+'</ul>':'')+'</div>';
     return h+'</div></td></tr>';}
@@ -214,7 +222,7 @@ table.or-t{table-layout:fixed}.or-t th:nth-child(1){width:150px}.or-t th:nth-chi
     var sec=function(n,t,sub,body){return '<div class="v3-sec"><div class="v3-hd"><b><span class="v3-q">'+n+'</span>'+t+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div>'+body+'</div>';};
     return '<div class="v3 v3-wide"><h2>CFO outreach</h2><div class="v3-sub">One finance contact for each of the '+DAT.n_cov+' companies we cover, with a LinkedIn link and a first note. Sent and Connected ticks are shared with everyone who opens this dashboard; only its editors can tick them.</div>'+
       '<div id="or-ro">'+roHtml()+'</div>'+
-      sec(0,'Campaigns: what we sent, and what works','dates, accept rates and the note test; ticks below feed it','<div id="or-camp">'+campHtml()+'</div>')+
+      sec(0,'Campaigns','when each goes out, and how it is doing','<div id="or-camp">'+campHtml()+'</div>')+
       sec(1,'How far along are we?','counts and bars follow the filters below','<div id="or-top">'+topHtml()+'</div>')+
       sec(2,'Who is next?','grouped by area and sub-group as on Companies: longs first, then by our upside. Click a ticker for its card',
         '<div class="or-f"><input type="search" id="or-q" placeholder="Search ticker, name, school or past employer" aria-label="Search outreach" value="'+E(S.q)+'">'+
@@ -244,6 +252,8 @@ table.or-t{table-layout:fixed}.or-t th:nth-child(1){width:150px}.or-t th:nth-chi
     PROG[t]=row;refresh();
     DB.doc('data/team/outreach/'+t).set(row).then(function(){MSG='';},function(e){MSG='That tick was not saved'+(e&&e.code==='invalid_argument'?': only editors of this dashboard can save progress.':'. Try again.');PROG[t]=prev;if(e&&e.code==='invalid_argument')CANW=false;refresh();});}
   function wire(){if(!ROOT)return;var box=ROOT.querySelector('#or-tab');if(!box)return;
+    box.querySelectorAll('tr.or-r button[data-cyc]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var t=b.closest('tr').getAttribute('data-t'),r=null;DAT.rows.some(function(x){if(x.t===t){r=x;return true;}});var st=state(r);
+      save(t,st==='n'?{sent:true,connected:false}:st==='s'?{sent:true,connected:true}:{sent:false,connected:false});});});
     box.querySelectorAll('tr.or-r').forEach(function(tr){var t=tr.getAttribute('data-t');var tg=function(){OPEN[t]=!OPEN[t];refresh();};
       tr.addEventListener('click',function(e){if(e.target.closest('a,button,input,label,.tk'))return;tg();});
       tr.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===tr){e.preventDefault();tg();}});});
