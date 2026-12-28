@@ -1,0 +1,89 @@
+{
+ "week": "2026-W53",
+ "drawn": "2026-12-28",
+ "n": 20,
+ "seed": 202653,
+ "rows": [
+  {
+   "t": "ACAD",
+   "why": "in the book"
+  },
+  {
+   "t": "BCRX",
+   "why": "in the book"
+  },
+  {
+   "t": "FDMT",
+   "why": "in the book"
+  },
+  {
+   "t": "INBX",
+   "why": "in the book"
+  },
+  {
+   "t": "KROS",
+   "why": "in the book"
+  },
+  {
+   "t": "NTLA",
+   "why": "in the book"
+  },
+  {
+   "t": "PHAT",
+   "why": "in the book"
+  },
+  {
+   "t": "SNDX",
+   "why": "in the book"
+  },
+  {
+   "t": "WVE",
+   "why": "in the book"
+  },
+  {
+   "t": "ZLAB",
+   "why": "in the book"
+  },
+  {
+   "t": "IKT",
+   "why": "random draw"
+  },
+  {
+   "t": "RXRX",
+   "why": "random draw"
+  },
+  {
+   "t": "UNCY",
+   "why": "random draw"
+  },
+  {
+   "t": "ASMB",
+   "why": "random draw"
+  },
+  {
+   "t": "FATE",
+   "why": "random draw"
+  },
+  {
+   "t": "DNTH",
+   "why": "random draw"
+  },
+  {
+   "t": "MOLN",
+   "why": "random draw"
+  },
+  {
+   "t": "ANRO",
+   "why": "random draw"
+  },
+  {
+   "t": "NRIX",
+   "why": "random draw"
+  },
+  {
+   "t": "NTRB",
+   "why": "random draw"
+  }
+ ],
+ "disagree": null
+}

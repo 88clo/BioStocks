@@ -58,6 +58,7 @@ if "--digest" not in sys.argv:
     run("scripts/thesis_watch.py"); run("scripts/snapshot_expect.py"); run("scripts/postmortem.py"); run("scripts/calibrate.py")
     run("scripts/backtest_calls.py"); run("scripts/backtest_model.py"); run("scripts/explain_moves.py", t=3600); run("scripts/explain_recent.py", t=1800)  # Today › what moved: why, signal vs noise (Dec 15 2026)
     run("scripts/build.py")
+    run("scripts/audit_sample.py")  # Dec 28 2026: this week's blind-check sample (Today > Review queue, section 3)
     run("scripts/snapshot.py")  # Dec 17 2026: the at-a-glance snapshot (calls, caps, names) and what changed since the last one
 # ---- digest
 D = {r["ticker"]: r for r in json.load(open(root / "data/data.json"))}

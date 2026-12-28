@@ -432,3 +432,11 @@ left out nothing breaks, but phones keep the old page.
   positive pivotal (peak sizing).
 - **Friends email table:** Ticker · Market cap · Past year · The bet, and the data behind it (stories[t].line / external[t].line
   in data/friends.json, one substantiated sentence) · What is next · Price · Our view.
+- **Review queue (Today > Review queue, pipeline/review.html, Dec 28 2026):** every covered name scored for need of the owner's
+  eyes: never reviewed or 4+ weeks since review (rotation), changed since the owner agreed (call, our odds +/-5 pts, expected
+  return +/-15 pts), new 8-Ks since then, open medium/high data flags, overdue event, a market gap with no written reason, and a
+  place in the book or Top-20. Keys j/k, a (agree), f (flag + note, Enter), o (open card), s (skip). Reviews are saved in the
+  artifact database at data/team/review/<ticker> {t, status ok|flag|answered, note, at, call, p, er, reply, replied}; outside
+  the published page they stay in the browser. The weekly run answers open flags (see pipeline/weekly-task-prompt-proposed.md).
+  Section 3 shows the weekly independent check: scripts/audit_sample.py (in weekly.py) draws 20 names (half the book, alternating,
+  plus a random draw) into data/audit-sample.json; the run rebuilds each blind and records agrees / disagrees / error found.

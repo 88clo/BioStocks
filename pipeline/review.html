@@ -1,0 +1,135 @@
+<!-- REVIEW QUEUE (Dec 28 2026, PM request): check the whole dashboard in ~20 minutes a week instead of hours.
+     Every covered name gets a need-attention score: never reviewed or not reviewed for weeks (rotation, so every name comes up
+     at least every 4 weeks), changed since the owner last agreed (call, our odds, expected return), new 8-K since then, open
+     medium/high data flags, a 20+ point gap to the price's odds with no written reason, an overdue event, and a place in the
+     paper book or the Top-20. The queue shows the top names; each row has the one-liner and only what changed.
+     Keys: j / k (or arrows) move, a agree, f flag with a note (Enter saves), o opens the card, s skips.
+     Agree / flag ticks live in the artifact's database at data/team/review/<ticker> (outside the published page: this browser
+     only). The weekly run reads open flags, researches each one and updates the inputs; agreeing stores the call, odds and
+     expected return so the next review shows only what moved. Section 3 is the weekly independent check (data/audit-sample.json). -->
+<script type="application/json" id="auditsample-data">{{DATA:audit-sample}}</script>
+<style>
+.rv-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 12px}
+.rv-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.rv-seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.rv-seg button{font:inherit;font-size:12.5px;padding:6px 11px;border:0;background:var(--panel);color:var(--text);cursor:pointer;min-height:32px}
+.rv-seg button+button{border-left:1px solid var(--line)}.rv-seg button.on{background:#1f6f78;color:#fff}
+.rv-keys{font-size:12px;color:var(--dim)}.rv-keys kbd{font:11px system-ui;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin:0 2px;background:var(--panel)}
+table.rv-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rv-t th{text-align:left;font-weight:500;color:var(--dim);font-size:11.5px;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rv-t td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+.rv-t tr.rv-r{cursor:pointer}.rv-t tr.rv-r.sel td{background:color-mix(in srgb,#1f6f78 10%,var(--panel));box-shadow:inset 0 0 0 0 transparent}
+.rv-t tr.rv-r.sel td:first-child{box-shadow:inset 4px 0 0 #1f6f78}
+.rv-t tr.rv-r.ok td{opacity:.55}.rv-t tr.rv-r.fl td:first-child{box-shadow:inset 4px 0 0 #dc2626}
+.rv-t .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rv-tk{font-weight:700}.rv-nm{font-size:11.5px;color:var(--dim)}
+.rv-ol{max-width:56ch}
+.rv-why span{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:7px;margin:0 4px 3px 0;background:var(--raised);color:var(--text)}
+.rv-why span.h{background:color-mix(in srgb,#dc2626 13%,transparent);color:#b42318}.rv-why span.m{background:color-mix(in srgb,#e3b505 22%,transparent);color:#7a5a00}
+.rv-ch{font-size:11.5px;color:var(--text)}.rv-ch b{font-weight:600}
+.rv-act{display:flex;flex-direction:column;gap:5px;min-width:150px}
+.rv-act button{font:inherit;font-size:12px;min-height:30px;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+.rv-act button.a{border-color:#16a34a;color:#15803d}.rv-act button.f{border-color:#dc2626;color:#b42318}
+.rv-act input{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);min-height:30px}
+.rv-st{font-size:11px;color:var(--dim)}
+.rv-ro{font-size:12.5px;color:var(--dim);background:var(--raised);border-radius:8px;padding:7px 11px;margin:0 0 10px}
+.rv-au td{font-size:12px}
+@media(max-width:900px){.rv-t thead{display:none}.rv-t,.rv-t tbody,.rv-t tr,.rv-t td{display:block;width:auto}.rv-t td{border:0;padding:3px 10px}.rv-t tr.rv-r{padding:8px 0;border-bottom:1px solid var(--line)}}
+</style>
+<script>
+(function(){
+  var J=function(id){try{return JSON.parse(document.getElementById(id).textContent);}catch(e){return null;}};
+  var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var REV={},LIVE=false,CANW=false,DB=null,MSG='';try{REV=JSON.parse(localStorage.getItem('rv-local')||'{}');}catch(e){}
+  var S={mode:'queue',sel:0,n:40},ROWS=[],ROOT=null;
+  var pc=function(v){return v==null||!isFinite(v)?'—':Math.round(v*100)+'%';};
+  var sp=function(v){return v==null||!isFinite(v)?'—':(v>=0?'+':'−')+Math.abs(Math.round(v*100))+'%';};
+  var today=function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+  var dd=function(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5);};
+  function build(){var D=typeof DATA!=='undefined'?DATA:[],K=(J('k8-data')||{}).rows||[],C=(J('consistency-data')||{}).rows||[],MK=J('bookmarks-data')||{};
+    var book={};(MK.positions||[]).forEach(function(p){book[p.t]=p.side||1;});
+    var top={};try{var T=window.TOP20&&window.TOP20();if(T)T.P.forEach(function(p,i){top[p.x.t]=i+1;});}catch(e){}
+    var KF={};K.forEach(function(k){(KF[k.t]=KF[k.t]||[]).push(k);});var CF={};C.forEach(function(c){(CF[c.t]=CF[c.t]||[]).push(c);});
+    var now=today();
+    ROWS=D.filter(function(r){return r&&r.ticker&&!/Acquired/.test(r.ta||'');}).map(function(r){var t=r.ticker,o=null;try{o=window.scen?scen(r):null;}catch(e){}
+      var p=o&&o.p,pi=o&&o.pImp,er=o&&o.ER,rv=REV[t]||null,since=rv&&rv.at?rv.at.slice(0,10):'2000-01-01',why=[],sc=0,ch=[];
+      var age=rv&&rv.at?dd(since,now):null,rot=0;
+      if(!rv){rot=3;why.push(['never reviewed','']);}else if(age>=28){rot=3;why.push([age+' days since review','']);}else if(age>=14)rot=1;sc+=rot;
+      if(rv&&rv.status==='answered'){sc+=4;why.push(['your flag was answered','m']);}
+      if(rv&&rv.status==='flag'){sc+=6;why.push(['your flag is open','h']);}
+      if(rv){if(rv.call&&rv.call!==r.call){sc+=4;ch.push('call <b>'+E(rv.call)+' → '+E(r.call)+'</b>');}
+        if(rv.p!=null&&p!=null&&Math.abs(rv.p-p)>=.05){sc+=3;ch.push('our odds <b>'+pc(rv.p)+' → '+pc(p)+'</b>');}
+        if(rv.er!=null&&er!=null&&Math.abs(rv.er-er)>=.15){sc+=2;ch.push('expected <b>'+sp(rv.er)+' → '+sp(er)+'</b>');}
+        if(ch.length)why.push(['changed since you agreed','m']);}
+      var nf=(KF[t]||[]).filter(function(k){return k.date>since&&k.news!==false;});if(nf.length){sc+=Math.min(6,3*nf.length);why.push([nf.length+' new 8-K'+(nf.length>1?'s':''),'m']);nf.slice(0,2).forEach(function(k){ch.push(E(k.date)+': '+E((k.item_l||[]).join(', ')||k.title||'8-K'));});}
+      var fl=CF[t]||[],hi=fl.filter(function(c){return c.severity==='high';}),md=fl.filter(function(c){return c.severity==='med';});
+      if(hi.length){sc+=5;why.push([hi[0].check.replace(/_/g,' '),'h']);}if(md.length){sc+=2*Math.min(2,md.length);why.push([md.length+' data flag'+(md.length>1?'s':''),'m']);}
+      if(fl.some(function(c){return c.check==='next_cat_past';})){sc+=3;why.push(['event overdue','m']);}
+      if(fl.some(function(c){return c.check==='market_gap';})){sc+=2;why.push(['market gap, no reason','']);}
+      if(book[t]){sc+=3;why.push(['in the book','']);}else if(top[t]){sc+=2;why.push(['Top-20 #'+top[t],'']);}
+      if(/LONG|BUY|SHORT/.test(r.call||''))sc+=1;
+      var ol=String(r.ol_sum||r.call_reason||'').replace(/<[^>]+>/g,'');
+      return {t:t,r:r,p:p,pi:pi,er:er,rv:rv,sc:sc,urg:sc-rot,why:why,ch:ch,ol:ol,age:age};}).sort(function(a,b){return b.sc-a.sc||a.t.localeCompare(b.t);});}
+  function shown(){if(S.mode==='flag')return ROWS.filter(function(x){return x.rv&&(x.rv.status==='flag'||x.rv.status==='answered');});if(S.mode==='all')return ROWS;
+    return ROWS.filter(function(x){return !(x.rv&&x.rv.at&&x.rv.at.slice(0,10)===today()&&x.rv.status==='ok');}).slice(0,S.n);}
+  function tiles(){var n=ROWS.length,r28=ROWS.filter(function(x){return x.age!=null&&x.age<28;}).length,fl=ROWS.filter(function(x){return x.rv&&x.rv.status==='flag';}).length,due=ROWS.filter(function(x){return x.urg>=5;}).length,td=ROWS.filter(function(x){return x.rv&&x.rv.at&&x.rv.at.slice(0,10)===today();}).length;
+    var tl=function(k,v,s){return '<div class="v3-tile"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>';};
+    return '<div class="rv-tiles">'+tl('Reviewed in the last 4 weeks',r28+' <span style="font-size:13px;font-weight:400;color:var(--dim)">of '+n+'</span>','rotation: about 100 a week covers everyone')+tl('Need attention now',due,'changed, new filing, data flag, overdue event or a book name')+tl('Reviewed today',td,'agree or flag')+tl('Open flags',fl,'the next weekly run researches each one and writes an answer here')+'</div>';}
+  function rowH(x,i){var r=x.r,b=window.BRF||{},cls=(i===S.sel?' sel':'')+(x.rv&&x.rv.status==='ok'&&x.rv.at&&x.rv.at.slice(0,10)===today()?' ok':'')+(x.rv&&x.rv.status==='flag'?' fl':'');
+    return '<tr class="rv-r'+cls+'" data-i="'+i+'"><td class="r" style="color:var(--dim)">'+(i+1)+'</td><td><div class="rv-tk"><span class="tk" data-tk="'+E(x.t)+'">'+E(x.t)+'</span></div><div class="rv-nm">'+E(r.nick||r.name||'')+'</div><div style="margin-top:3px">'+(b.cb?b.cb(r.call):E(r.call))+'</div></td>'+
+      '<td class="r">'+pc(x.p)+'<div class="rv-nm">price '+pc(x.pi)+'</div></td><td class="r"><b>'+sp(x.er)+'</b></td>'+
+      '<td class="rv-ol">'+E(x.ol)+(x.ch.length?'<div class="rv-ch" style="margin-top:4px">'+x.ch.join(' · ')+'</div>':'')+(x.rv&&x.rv.note?'<div class="rv-st" style="margin-top:3px">Your note: '+E(x.rv.note)+'</div>':'')+(x.rv&&x.rv.reply?'<div class="rv-ch" style="margin-top:3px"><b>Answer ('+E(String(x.rv.replied||'').slice(0,10))+'):</b> '+E(x.rv.reply)+'</div>':'')+'</td>'+
+      '<td class="rv-why">'+x.why.map(function(w){return '<span class="'+w[1]+'">'+E(w[0])+'</span>';}).join('')+'</td>'+
+      '<td><div class="rv-act"><button type="button" class="a" data-a="ok">Agree <kbd>a</kbd></button><input type="text" data-n placeholder="What looks wrong? (Enter)" value="'+E(x.rv&&x.rv.status==='flag'?x.rv.note||'':'')+'" aria-label="Flag note for '+E(x.t)+'"><button type="button" class="f" data-a="flag">Flag <kbd>f</kbd></button>'+(x.rv&&x.rv.at?'<div class="rv-st">'+(x.rv.status==='flag'?'Flagged ':'Agreed ')+E(x.rv.at.slice(0,10))+'</div>':'')+'</div></td></tr>';}
+  function tableH(){var L=shown();if(!L.length)return '<div class="rv-ro">'+(S.mode==='flag'?'No open flags.':'Nothing left in the queue for today.')+'</div>';if(S.sel>=L.length)S.sel=L.length-1;
+    return '<table class="rv-t"><thead><tr><th>#</th><th>Name</th><th class="r">Odds: ours</th><th class="r">Expected</th><th>One-liner, and what changed since you agreed</th><th>Why it is here</th><th>Review</th></tr></thead><tbody>'+L.map(rowH).join('')+'</tbody></table>';}
+  function auditH(){var A=J('auditsample-data')||{};var R=A.rows||[];
+    var h='<div class="v3-sub" style="margin:0 0 8px">Each week a separate pass rebuilds '+(A.n||40)+' names from SEC filings and press releases <b>without reading our inputs</b> (the Top-20 plus a random draw from the rest), then lists where it disagrees with us. It catches the errors neither of us knew to look for.'+(A.week?' This week: '+E(A.week)+'.':'')+'</div>';
+    if(!R.length)return h+'<div class="rv-ro">No sample drawn yet: the weekly run draws it (scripts/audit_sample.py) and fills in the results.</div>';
+    var done=R.filter(function(x){return x.status;}).length;h+='<div class="rv-st" style="margin-bottom:6px">'+done+' of '+R.length+' checked'+(A.disagree!=null?' · '+A.disagree+' disagree with us':'')+'</div>';
+    return h+'<table class="rv-t rv-au"><thead><tr><th>Name</th><th>Why picked</th><th>Result</th><th>Where it disagrees</th></tr></thead><tbody>'+R.map(function(x){return '<tr><td><span class="tk" data-tk="'+E(x.t)+'">'+E(x.t)+'</span></td><td>'+E(x.why||'')+'</td><td>'+E(x.status||'not yet checked')+'</td><td>'+E(x.note||'')+'</td></tr>';}).join('')+'</tbody></table>';}
+  function html(){if(!ROWS.length)build();
+    var seg=function(m,l){return '<button type="button" data-m="'+m+'" class="'+(S.mode===m?'on':'')+'">'+l+'</button>';};
+    var sec=function(n,t,sub,b){return '<div class="v3-sec"><div class="v3-hd"><b><span class="v3-q">'+n+'</span>'+t+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div>'+b+'</div>';};
+    return '<div class="v3 v3-wide" id="rv-root"><h2>Review queue</h2><div class="v3-sub">The whole dashboard in about 20 minutes a week: names ranked by what needs your eyes, each with its one-liner and only what changed since you last agreed. Agree, or flag with a note; the next weekly run researches every flag.</div>'+
+      '<div id="rv-ro">'+roH()+'</div>'+sec(1,'Where we stand','','<div id="rv-tl">'+tiles()+'</div>')+
+      sec(2,'The queue','highest need first; every name comes back at least every 4 weeks','<div class="rv-bar"><span class="rv-seg">'+seg('queue','Queue (top '+S.n+')')+seg('flag','My open flags')+seg('all','All '+ROWS.length)+'</span><span class="rv-keys"><kbd>j</kbd><kbd>k</kbd> move · <kbd>a</kbd> agree · <kbd>f</kbd> flag · <kbd>o</kbd> open card · <kbd>s</kbd> skip</span></div><div id="rv-tab">'+tableH()+'</div>')+
+      sec(3,'Independent check this week','a blind rebuild, to catch what we did not think to check',auditH())+'</div>';}
+  function roH(){if(MSG)return '<div class="rv-ro">'+E(MSG)+'</div>';if(LIVE&&CANW)return '';if(LIVE)return '<div class="rv-ro">Reviews are live. Only editors of this dashboard can save them.</div>';return '<div class="rv-ro">Reviews are saved in this browser only here. Open the published dashboard to save them where the weekly run can read them.</div>';}
+  function redraw(){if(!ROOT)return;var tb=ROOT.querySelector('#rv-tab');if(tb){tb.innerHTML=tableH();wire();}var tl=ROOT.querySelector('#rv-tl');if(tl)tl.innerHTML=tiles();var ro=ROOT.querySelector('#rv-ro');if(ro)ro.innerHTML=roH();}
+  function save(x,status,note){var doc={t:x.t,status:status,note:note||'',at:new Date().toISOString(),call:x.r.call||null,p:x.p==null?null:Math.round(x.p*1000)/1000,er:x.er==null?null:Math.round(x.er*1000)/1000};
+    REV[x.t]=doc;try{localStorage.setItem('rv-local',JSON.stringify(REV));}catch(e){}
+    if(DB&&LIVE&&CANW)DB.doc('data/team/review/'+x.t).set(doc).then(function(){},function(){MSG='That review was not saved to the shared list; it is kept in this browser.';redraw();});
+    build();}
+  function act(i,kind){var L=shown(),x=L[i];if(!x)return;
+    if(kind==='ok'){save(x,'ok','');S.sel=Math.min(i,shown().length-1);redraw();}
+    else if(kind==='flag'){var inp=ROOT.querySelectorAll('#rv-tab tr.rv-r')[i];inp=inp&&inp.querySelector('input[data-n]');var v=inp?inp.value.trim():'';if(!v){if(inp){inp.focus();inp.placeholder='Type what looks wrong, then Enter';}return;}save(x,'flag',v);S.sel=Math.min(i+1,shown().length-1);redraw();}}
+  function wire(){if(!ROOT)return;ROOT.querySelectorAll('#rv-tab tr.rv-r').forEach(function(tr){var i=+tr.getAttribute('data-i');
+      tr.addEventListener('click',function(e){if(e.target.closest('button,input,.tk'))return;S.sel=i;mark();});
+      tr.querySelectorAll('button[data-a]').forEach(function(b){b.onclick=function(e){e.stopPropagation();act(i,b.getAttribute('data-a'));};});
+      var inp=tr.querySelector('input[data-n]');if(inp)inp.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();act(i,'flag');}else if(e.key==='Escape')inp.blur();});
+      var k=tr.querySelector('.tk[data-tk]');if(k)k.onclick=function(ev){ev.stopPropagation();var ix=(window.BRF&&window.BRF.IDX||{})[k.dataset.tk];if(ix!=null&&typeof openDrawer==='function')try{openDrawer(ix);}catch(e){}};});}
+  function mark(){ROOT.querySelectorAll('#rv-tab tr.rv-r').forEach(function(tr){var on=+tr.getAttribute('data-i')===S.sel;tr.classList.toggle('sel',on);if(on)tr.scrollIntoView({block:'nearest'});});}
+  function onKey(e){if(!ROOT||!document.body.contains(ROOT))return;if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var L=shown(),k=e.key;
+    if(k==='j'||k==='ArrowDown'){S.sel=Math.min(S.sel+1,L.length-1);mark();e.preventDefault();}
+    else if(k==='k'||k==='ArrowUp'){S.sel=Math.max(S.sel-1,0);mark();e.preventDefault();}
+    else if(k==='a'){act(S.sel,'ok');e.preventDefault();}
+    else if(k==='f'){var tr=ROOT.querySelectorAll('#rv-tab tr.rv-r')[S.sel];var inp=tr&&tr.querySelector('input[data-n]');if(inp){inp.focus();e.preventDefault();}}
+    else if(k==='s'){S.sel=Math.min(S.sel+1,L.length-1);mark();e.preventDefault();}
+    else if(k==='o'){var x=L[S.sel];if(x){var ix=(window.BRF&&window.BRF.IDX||{})[x.t];if(ix!=null&&typeof openDrawer==='function')try{openDrawer(ix);}catch(err){}}e.preventDefault();}}
+  if(!window.__rvKeys){window.__rvKeys=1;document.addEventListener('keydown',onKey,true);}
+  function after(doc){ROOT=doc.querySelector('#rv-root');if(!ROOT)return;
+    ROOT.querySelectorAll('.rv-seg button[data-m]').forEach(function(b){b.onclick=function(){S.mode=b.getAttribute('data-m');S.sel=0;ROOT.querySelectorAll('.rv-seg button').forEach(function(x){x.classList.toggle('on',x===b);});redraw();};});
+    wire();}
+  window.BRF_PAGES=window.BRF_PAGES||{};window.BRF_PAGES.review={html:function(){build();return html();},after:after};
+  window.REVIEW_EXPORT=function(){return JSON.stringify(REV);};
+  (function connect(){if(!window.claude||typeof window.claude.use!=='function')return;
+    Promise.all([window.claude.use('db'),window.claude.use('user').catch(function(){return null;})]).then(function(x){var db=x[0],us=x[1];if(!db)return;DB=db;
+      var pw=us&&typeof us.can==='function'?Promise.resolve(us.can('data.write')).catch(function(){return null;}):Promise.resolve(null);
+      pw.then(function(w){CANW=w!==false;redraw();});
+      db.collection('data/team/review').onSnapshot(function(snap){if(snap.metadata&&snap.metadata.fromCache&&!snap.size)return;var P={};snap.docs.forEach(function(d){if(d.exists)P[d.id]=d.data();});
+        Object.keys(REV).forEach(function(k){if(!P[k]||String(P[k].at||'')<String(REV[k].at||''))P[k]=REV[k];});REV=P;LIVE=true;build();redraw();},function(){MSG='The shared review list could not be loaded; reviews are kept in this browser.';redraw();});
+    }).catch(function(){});})();
+})();
+</script>
