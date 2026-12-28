@@ -3145,9 +3145,12 @@ function dcfFilingYrs(r){if(typeof r.yrs_appr==='number')return null;const c=Str
 // fifth of the company's burn (floor $8M, cap $60M a year), carried, risk-weighted the same way, until launch; after launch
 // the product's SG&A covers it. Returns PVs and the undiscounted weighted need (for the financing cost).
 function dcfDevRisk(r,L,rate,fullOh){const out={dev:0,oh:0,need:0,needOh:0,rows:[],gna:0};if(!(L>0)||typeof STAGE_COST==='undefined')return out;
-  const fy=dcfFilingYrs(r),i0=STAGE_SEQ.indexOf(r.stage),cur=STAGE_COST[r.stage]||{annual:60e6,pNext:.5,dur:2};
+  // Dec 28 2026 (PM review, CADL): a pivotal trial that has already read out costs filing preparation (BLA/NDA, CMC, inspections),
+  // not another year of a running Phase 3. r.dev_left = 'filing' (judged per company, with r.dev_left_why) charges
+  // r.dev_annual (default $30M a year) until filing. Before this, CADL was charged ~$180M for a Phase 3 it finished in 2025.
+  const fy=dcfFilingYrs(r),i0=STAGE_SEQ.indexOf(r.stage),cur=r.dev_left==='filing'?{annual:(typeof r.dev_annual==='number'?r.dev_annual:30e6),pNext:.9,dur:1}:(STAGE_COST[r.stage]||{annual:60e6,pNext:.5,dur:2});
   let segs;if(fy!=null)segs=[{s:cur,yrs:Math.max(.25,L-1)},{s:STAGE_COST.Filed,yrs:1}];
-  else{const rem=(i0>=0?STAGE_SEQ.slice(i0+1):['Phase 3','Filed']).map(k=>STAGE_COST[k]);const cm=(typeof r.cat_mos==='number'&&r.cat_mos>=0&&r.cat_mos<=36)?r.cat_mos/12:null;
+  else{const rem=(r.dev_left==='filing'?['Filed']:(i0>=0?STAGE_SEQ.slice(i0+1):['Phase 3','Filed'])).map(k=>STAGE_COST[k]);const cm=(typeof r.cat_mos==='number'&&r.cat_mos>=0&&r.cat_mos<=36)?r.cat_mos/12:null;
     let c0=Math.min(cur.dur,cm!=null?Math.max(.25,cm):cur.dur/2);if(c0>L)c0=L;const tot=rem.reduce((a,x)=>a+x.dur,0)||1,k=Math.max(0,L-c0)/tot;
     segs=[{s:cur,yrs:c0}].concat(rem.map(x=>({s:x,yrs:x.dur*k})));}
   const burn=(r.runway_q>0&&r.cash>0)?4*r.cash/r.runway_q:cur.annual*1.3,share=Math.max(.3,Math.min(1,cur.annual/Math.max(cur.annual,.8*burn))),gna=Math.max(8e6,Math.min(60e6,.2*burn))*(fullOh?1:share);out.gna=gna;out.share=fullOh?1:share; // overhead in proportion to the lead's share of R&D: programs we do not value carry their own share (they are counted at cost, i.e. zero NPV)

@@ -1,9 +1,9 @@
 {
- "w": 0.497,
- "n": 26,
- "brier_ours": 0.1664,
+ "w": 0.524,
+ "n": 21,
+ "brier_ours": 0.1348,
  "brier_market": 0.163,
- "w_raw": 0.495,
+ "w_raw": 0.547,
  "prior_events": 20,
  "by_source": {
   "ours": {
@@ -103,5 +103,5 @@
   "readout: we gave 39% on average and 60% came good (5 events): we were under-confident; shade new readout odds up."
  ],
  "built": "2026-12-28",
- "basis": "26 resolved events: our Brier 0.166 vs the market's 0.163."
+ "basis": "21 resolved events: our Brier 0.135 vs the market's 0.163."
 }

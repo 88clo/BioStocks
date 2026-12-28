@@ -28,6 +28,11 @@ def brier(L, k):
     v = [(r[k] - r['y']) ** 2 for r in L if r.get(k) is not None]
     return (sum(v) / len(v), len(v)) if v else (None, 0)
 bo, n = brier(rows, 'pe'); bm, nm = brier([r for r in rows if r['pm'] is not None], 'pm')
+# Dec 28 2026: the weight on our view compares us with the market on the SAME events (head to head). It used to set our Brier on
+# all our events against the market's on the subset it had, which mixed different questions (26 vs 21 events).
+_hh = [r for r in rows if r['pm'] is not None]
+if _hh:
+    bo, n = brier(_hh, 'pe'); bm, nm = brier(_hh, 'pm')
 if bo is not None and bm is not None and n:
     w_hat = (1 / max(bo, 1e-4)) / ((1 / max(bo, 1e-4)) + (1 / max(bm, 1e-4)))
     w = (n * w_hat + PRIOR * 0.5) / (n + PRIOR)

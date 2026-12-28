@@ -185,16 +185,17 @@
   function emailHtml(f,D){var td='padding:6px 8px;border:1px solid #d9dde3;vertical-align:top;font:13px/1.35 Arial,Helvetica,sans-serif;color:#1f2933',th=td+';background:#f2f4f7;font-weight:bold;text-align:left';
     var col=function(v){return v==null||!isFinite(v)?'#1f2933':v>=0?'#0a7a33':'#b42318';};
     var rows=D.map(function(d){var st=d.st||{},r=retOf(d),nx=nextOf(d),vw=VIEW[d.c&&d.c.t]||(d.c&&d.c.t)||'';
-      if(d.v&&d.v.t!=null&&d.px&&/BUY|LONG|SHORT/.test(d.c&&d.c.t||''))vw+='. We think it is worth about '+usd(d.v.t)+' a share ('+pct(d.v.t/d.px-1)+')';
-      return '<tr><td style="'+td+'"><b>'+E(d.t)+'</b>'+(d.nm?'<br><span style="color:#5f6b7a">'+E(d.nm)+'</span>':'')+'</td>'+
-        '<td style="'+td+';text-align:right;white-space:nowrap">'+(d.px!=null?usd(d.px):'—')+'</td>'+
+      if(d.v&&d.v.t!=null&&d.px&&/BUY|LONG|SHORT/.test(d.c&&d.c.t||''))vw+=': worth about '+usd(d.v.t)+' a share ('+pct(d.v.t/d.px-1)+')';
+      var line=st.line||[clean(st.bet||st.what||''),clean(st.why_s||'')].filter(Boolean).join('. ');
+      return '<tr><td style="'+td+';white-space:nowrap"><b>'+E(d.t)+'</b>'+(d.nm?'<br><span style="color:#5f6b7a;font-size:12px">'+E(d.nm)+'</span>':'')+'</td>'+
+        '<td style="'+td+';text-align:right;white-space:nowrap">'+(capS(d.mc)||'—')+'</td>'+
         '<td style="'+td+';text-align:right;white-space:nowrap;color:'+col(r.v)+'"><b>'+pct(r.v)+'</b></td>'+
-        '<td style="'+td+'">'+E(clean(st.bet||st.what||''))+'</td>'+
-        '<td style="'+td+'">'+E(clean(st.why_s||st.why||''))+'</td>'+
+        '<td style="'+td+';min-width:260px">'+E(line)+'</td>'+
         '<td style="'+td+'">'+(nx?(nx.d?'<b>'+E(nx.d)+'</b>: ':'')+E(clean(nx.e)):'—')+'</td>'+
+        '<td style="'+td+';text-align:right;white-space:nowrap">'+(d.px!=null?usd(d.px):'—')+'</td>'+
         '<td style="'+td+'">'+E(vw)+'</td></tr>';}).join('');
     return '<div style="font:14px/1.4 Arial,Helvetica,sans-serif;color:#1f2933"><p style="margin:0 0 8px">Hi '+E(f.name)+', here is where your biotech stocks stand (prices as of '+E(dt(PXD)||'the latest refresh')+').</p>'+
-      '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d9dde3"><tr><th style="'+th+'">Stock</th><th style="'+th+';text-align:right">Price</th><th style="'+th+';text-align:right">Past year</th><th style="'+th+'">The bet</th><th style="'+th+'">What happened</th><th style="'+th+'">What is next</th><th style="'+th+'">Our view</th></tr>'+rows+'</table>'+
+      '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d9dde3"><tr><th style="'+th+'">Ticker</th><th style="'+th+';text-align:right">Market cap</th><th style="'+th+';text-align:right">Past year</th><th style="'+th+'">The bet, and the data behind it</th><th style="'+th+'">What is next</th><th style="'+th+';text-align:right">Price</th><th style="'+th+'">Our view</th></tr>'+rows+'</table>'+
       '<p style="margin:8px 0 0;color:#5f6b7a;font-size:12px">Not investment advice; this is how we see each company today.</p></div>';}
   function copyMail(f,D,btn){var lab=btn.textContent,ok=function(){btn.textContent='Copied: paste into the email \u2713';setTimeout(function(){btn.textContent=lab;},2200);},plain=message(f,D);
     try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([emailHtml(f,D)],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]).then(ok,function(){navigator.clipboard.writeText(plain).then(ok,function(){btn.textContent='Copy blocked';});});return;}

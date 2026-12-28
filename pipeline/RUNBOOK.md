@@ -422,3 +422,13 @@ left out nothing breaks, but phones keep the old page.
   The phone view has a Friends button that opens the full dashboard on that page.
 - **Search:** the title-bar search is a styled suggestion list (ticker, then company, then drug or indication; call, cap and
   area on each row; arrows, Enter, Esc; recent picks and top ideas when empty), replacing the browser's datalist.
+- **First-principles review (Dec 28 2026, after "why zero edge on Candel?"):** (1) `r.dev_left = 'filing'` (with
+  `dev_left_why`) charges filing preparation ($30M/yr, `r.dev_annual` to change) instead of a running Phase 3 (~$180M/yr) for
+  leads whose pivotal program has read out; set for CADL, SLS, SPRB, RGNX, ABVX, ANNX, IRON, CLDX, GUTS
+  (pipeline/patches/2026-12-28_first_principles.py). Set it on any new name whose last pivotal trial reads out. (2) calibrate.py
+  weighs our view against the market's on the same resolved events (it compared 26 of ours with 21 of the market's): w 0.497 ->
+  0.524. (3) CADL odds re-judged 18% -> 35% with the reasoning in the patch. Audit to repeat each month: judged overrides that
+  sit within 5 pts of the price-implied odds after a 30%+ move, and names whose price is above our success value despite a
+  positive pivotal (peak sizing).
+- **Friends email table:** Ticker · Market cap · Past year · The bet, and the data behind it (stories[t].line / external[t].line
+  in data/friends.json, one substantiated sentence) · What is next · Price · Our view.
