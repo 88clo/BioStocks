@@ -48,6 +48,7 @@
 .fr-logbox{position:relative}.fr-logbox svg{width:100%;height:300px;display:block;overflow:visible}
 .fr-ltip{position:absolute;top:0;background:#1f2937;color:#fff;font-size:11px;line-height:1.45;padding:5px 8px;border-radius:6px;pointer-events:none;display:none;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
 .fr-log.hl polyline{opacity:.12}.fr-log.hl polyline.on{opacity:1!important;stroke-opacity:1;stroke-width:3.5}.fr-log.hl .fr-el{opacity:.3}.fr-log.hl .fr-el.on{opacity:1}.fr-el{cursor:pointer}
+.fr-prev{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;overflow:hidden}.fr-prevh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--raised);font-size:12.5px;color:var(--dim)}.fr-prevb{background:#fff;color:#1f2933;padding:16px;overflow-x:auto}
 .fr-gate{max-width:380px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px 18px;display:grid;gap:10px}
 .fr-gate input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--text)}
 .fr-meth{font-size:11.5px;color:var(--dim);margin:16px 0 0;line-height:1.5}
@@ -187,16 +188,21 @@
     var rows=D.map(function(d){var st=d.st||{},r=retOf(d),nx=nextOf(d),vw=VIEW[d.c&&d.c.t]||(d.c&&d.c.t)||'';
       if(d.v&&d.v.t!=null&&d.px&&/BUY|LONG|SHORT/.test(d.c&&d.c.t||''))vw+=': worth about '+usd(d.v.t)+' a share ('+pct(d.v.t/d.px-1)+')';
       var line=st.line||[clean(st.bet||st.what||''),clean(st.why_s||'')].filter(Boolean).join('. ');
+      // Dec 28 2026: a back-of-envelope value check a friend can do in their head: the drug's peak yearly sales if it works,
+      // times our odds that it works, plus cash, against what the market pays for the whole company.
+      var r0=d.r||{},pk=typeof r0.peak_sales==='number'?r0.peak_sales:null,od=d.v&&d.v.p!=null?d.v.p:(typeof r0.pos==='number'?r0.pos:null),nc=(r0.cash||0)-(r0.debt||0);
+      var prize=pk&&od!=null?capS(pk)+' a year at peak × '+Math.round(od*100)+'% odds'+(nc>0?'<br>+ '+capS(nc)+' net cash':nc<0?'<br>− '+capS(-nc)+' net debt':'')+'<br><span style="color:#5f6b7a">vs '+(capS(d.mc)||'—')+' market cap</span>':'—';
       return '<tr><td style="'+td+';white-space:nowrap"><b>'+E(d.t)+'</b>'+(d.nm?'<br><span style="color:#5f6b7a;font-size:12px">'+E(d.nm)+'</span>':'')+'</td>'+
         '<td style="'+td+';text-align:right;white-space:nowrap">'+(capS(d.mc)||'—')+'</td>'+
         '<td style="'+td+';text-align:right;white-space:nowrap;color:'+col(r.v)+'"><b>'+pct(r.v)+'</b></td>'+
         '<td style="'+td+';min-width:260px">'+E(line)+'</td>'+
+        '<td style="'+td+';white-space:nowrap">'+prize+'</td>'+
         '<td style="'+td+'">'+(nx?(nx.d?'<b>'+E(nx.d)+'</b>: ':'')+E(clean(nx.e)):'—')+'</td>'+
         '<td style="'+td+';text-align:right;white-space:nowrap">'+(d.px!=null?usd(d.px):'—')+'</td>'+
         '<td style="'+td+'">'+E(vw)+'</td></tr>';}).join('');
     return '<div style="font:14px/1.4 Arial,Helvetica,sans-serif;color:#1f2933"><p style="margin:0 0 8px">Hi '+E(f.name)+', here is where your biotech stocks stand (prices as of '+E(dt(PXD)||'the latest refresh')+').</p>'+
-      '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d9dde3"><tr><th style="'+th+'">Ticker</th><th style="'+th+';text-align:right">Market cap</th><th style="'+th+';text-align:right">Past year</th><th style="'+th+'">The bet, and the data behind it</th><th style="'+th+'">What is next</th><th style="'+th+';text-align:right">Price</th><th style="'+th+'">Our view</th></tr>'+rows+'</table>'+
-      '<p style="margin:8px 0 0;color:#5f6b7a;font-size:12px">Not investment advice; this is how we see each company today.</p></div>';}
+      '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d9dde3"><tr><th style="'+th+'">Ticker</th><th style="'+th+';text-align:right">Market cap</th><th style="'+th+';text-align:right">Past year</th><th style="'+th+'">The bet, and the data behind it</th><th style="'+th+'">Size of the prize</th><th style="'+th+'">What is next</th><th style="'+th+';text-align:right">Price</th><th style="'+th+'">Our view</th></tr>'+rows+'</table>'+
+      '<p style="margin:8px 0 0;color:#5f6b7a;font-size:12px">Size of the prize: what the main drug could sell in a year at its peak, times our odds it gets there, plus the company\u2019s cash. Buyers of approved drugs have often paid around 3-5 times peak sales, so a few times the odds-weighted peak plus cash, set against the market cap, is a rough first check. Not investment advice; this is how we see each company today.</p></div>';}
   function copyMail(f,D,btn){var lab=btn.textContent,ok=function(){btn.textContent='Copied: paste into the email \u2713';setTimeout(function(){btn.textContent=lab;},2200);},plain=message(f,D);
     try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([emailHtml(f,D)],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]).then(ok,function(){navigator.clipboard.writeText(plain).then(ok,function(){btn.textContent='Copy blocked';});});return;}
       navigator.clipboard.writeText(plain).then(ok,function(){btn.textContent='Copy blocked';});}catch(e){btn.textContent='Copy blocked';}}
@@ -217,7 +223,8 @@
     var chips=L.map(function(x){return '<button type="button" class="fr-chip'+(f&&x.id===f.id?' on':'')+'" data-f="'+E(x.id)+'">'+E(x.name)+' ('+(x.holdings||[]).length+')</button>';}).join('');
     return '<div class="v3 v3-wide" id="fr-root"><h2>Friends’ portfolios</h2><div class="v3-sub">Each holding at a glance: the past year’s price, why it moved, why someone bought it, and our verdict. Prices as of '+E(dt(PXD)||'the latest refresh')+'; our numbers update with the dashboard.</div>'+
       '<div id="fr-ro">'+roHtml()+'</div>'+
-      '<div class="fr-bar">'+chips+(canEdit()?'<button type="button" class="fr-btn" id="fr-ed">'+(S.edit?'Done editing':'Edit portfolios')+'</button>':'')+(f?'<button type="button" class="fr-btn" id="fr-copy" title="Copies a table that pastes into Gmail or Outlook as a table (plain text where tables are not supported)">Copy for email</button>':'')+'</div>'+
+      '<div class="fr-bar">'+chips+(canEdit()?'<button type="button" class="fr-btn" id="fr-ed">'+(S.edit?'Done editing':'Edit portfolios')+'</button>':'')+(f?'<button type="button" class="fr-btn" id="fr-prevb" aria-expanded="'+(!!S.prev)+'">'+(S.prev?'Hide email preview':'Preview email')+'</button><button type="button" class="fr-btn" id="fr-copy" title="Copies a table that pastes into Gmail or Outlook as a table (plain text where tables are not supported)">Copy for email</button>':'')+'</div>'+
+      (f&&S.prev?'<div class="fr-prev"><div class="fr-prevh">This is exactly what pastes into Gmail. <button type="button" class="fr-btn" id="fr-copy2">Copy this email</button></div><div class="fr-prevb">'+emailHtml(f,(f.holdings||[]).map(cardData))+'</div></div>':'')+
       editHtml(f)+(f?sumHtml(D)+logHtml(D)+'<div class="fr-list">'+listHtml(D)+'</div>':'<p class="v3-sub">No portfolios yet.</p>')+
       '<div class="fr-meth">Our value per share and the “if the main drug fails” price are the same numbers as on each company’s card: our risk-adjusted value at calibrated odds, and what is left (mostly cash) if the lead program fails. “Priced in” is the success odds today’s price implies. The chart shows weekly closes over the past year on a log scale (XBI: SPDR S&amp;P Biotech ETF; VOO: Vanguard S&amp;P 500 ETF); market cap is today’s price times shares outstanding. Market is our peak-sales math (patients × share × price), so it can be checked; Data is the headline trial result with its endpoint. Stories are written in plain English from the dashboard’s data and dated in data/friends.json; names without one get an automatic summary from the latest news notes. Names we don’t cover (over $30B, such as Novo Nordisk) show a short note and no verdict. The password keeps this tab out of casual view; it does not encrypt the page’s data.</div></div>';}
   function rerender(){try{if(window.BRF&&window.BRF.rerender)window.BRF.rerender();}catch(e){}}
@@ -244,6 +251,8 @@
       sv.addEventListener('mousemove',mvf);sv.addEventListener('mouseleave',off);sv.addEventListener('touchstart',mvf,{passive:true});sv.addEventListener('touchmove',mvf,{passive:true});})();
     var ed=ROOT.querySelector('#fr-ed');if(ed)ed.onclick=function(){S.edit=!S.edit;rerender();};
     var cp=ROOT.querySelector('#fr-copy');if(cp)cp.onclick=function(){var f=cur();if(!f)return;copyMail(f,(f.holdings||[]).map(cardData),cp);};
+    var cp2=ROOT.querySelector('#fr-copy2');if(cp2)cp2.onclick=function(){var f=cur();if(!f)return;copyMail(f,(f.holdings||[]).map(cardData),cp2);};
+    var pb=ROOT.querySelector('#fr-prevb');if(pb)pb.onclick=function(){S.prev=!S.prev;rerender();};
     var nm=ROOT.querySelector('#fr-nm'),tk=ROOT.querySelector('#fr-tk');
     var sv=ROOT.querySelector('#fr-save');if(sv)sv.onclick=function(){var f=cur(),n={id:f?f.id:'f'+Date.now().toString(36),name:(nm.value||'').trim()||(f?f.name:'Friend'),holdings:parseT(tk.value),order:f&&f.order||0};save(n);};
     var nw=ROOT.querySelector('#fr-new');if(nw)nw.onclick=function(){var n={id:'f'+Date.now().toString(36),name:(nm.value||'').trim()||'New friend',holdings:parseT(tk.value),order:friends().length};save(n);};

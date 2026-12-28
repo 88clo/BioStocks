@@ -48,15 +48,29 @@
 table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .or-t th{text-transform:none;letter-spacing:0;text-align:left;font-weight:500;color:var(--dim);font-size:11.5px;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel)}
 .or-t td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.42}
-.or-t tr.or-a td{padding:9px 12px;font-weight:600;font-size:13.5px;border-bottom:0;background:color-mix(in srgb,var(--ac) 16%,var(--panel));box-shadow:inset 4px 0 0 var(--ac)}
-.or-t tr.or-a td span,.or-t tr.or-g td span{font-weight:400;font-size:12px;margin-left:8px}
-.or-t tr.or-a td span{color:var(--dim)}
-.or-t tr.or-g td{padding:5px 12px 5px 20px;font-size:12.5px;font-weight:600;background:#111;color:#fff;border-bottom:0}
-.or-t tr.or-g td span{color:rgba(255,255,255,.72)}
-.or-t tr.or-r.l td{background:color-mix(in srgb,#16a34a 7%,var(--panel))}
-.or-t tr.or-r.w td{background:color-mix(in srgb,#e3b505 9%,var(--panel))}
-.or-t tr.or-r.s td{background:color-mix(in srgb,#dc2626 6%,var(--panel))}
-.or-t td.c0{width:150px}.or-t td.c1{width:15%}.or-t td.c2{width:20%}.or-t td.c4{width:140px}
+.or-t tr.or-a td{padding:16px 10px 6px;font-weight:600;font-size:14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.or-t tr.or-a td::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:8px;vertical-align:1px}
+.or-t tr.or-a td span,.or-t tr.or-g td span{font-weight:400;font-size:12px;margin-left:8px;color:var(--dim)}
+.or-t tr.or-g td{padding:8px 10px 4px 26px;font-size:12px;font-weight:600;color:var(--dim);border-bottom:0;background:var(--panel)}
+.or-t tr.or-r td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.3;white-space:nowrap}
+.or-t tr.or-r{cursor:pointer}.or-t tr.or-r:hover td{background:var(--raised)}.or-t tr.or-r.open td{background:var(--raised);border-bottom:0}
+.or-t tr.or-r:focus-visible{outline:2px solid #1f6f78;outline-offset:-2px}
+table.or-t{table-layout:fixed}.or-t th:nth-child(1){width:150px}.or-t th:nth-child(2){width:27%}.or-t th:nth-child(3){width:24%}.or-t th:nth-child(5){width:178px}
+.or-t tr.or-r td{box-shadow:none!important;border-left:0!important;overflow:hidden;text-overflow:ellipsis}.or-t td.c4{text-align:right}
+.or-st{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim)}.or-st i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.or-st.s{color:#8a6a00}.or-st.s i{background:#e3b505}.or-st.c{color:#15803d}.or-st.c i{background:#16a34a}
+.or-co{color:var(--dim);margin:0 4px 0 2px}.or-cpn{font-size:10.5px;color:var(--dim);margin-left:6px}
+.or-t .c2 .or-nm{font-weight:500}.or-ti{color:var(--dim);font-size:11.5px;margin-left:6px}
+.or-pv{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--dim);font-size:12.5px}
+.or-chev{display:inline-block;width:16px;margin-left:8px;color:var(--dim);font-size:10px}
+.or-t tr.or-r .or-btn.pri{min-height:28px;padding:3px 10px;font-size:12px}
+.or-t tr.or-d td{background:var(--raised);padding:4px 14px 14px;border-bottom:1px solid var(--line)}
+.or-dg{display:grid;grid-template-columns:170px minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.or-dl{font-size:10.5px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.03em;margin:6px 0 3px}
+.or-lnk{font:inherit;font-size:11px;text-transform:none;letter-spacing:0;border:0;background:none;color:#1f6f78;cursor:pointer;padding:0 0 0 6px;text-decoration:underline}
+.or-t tr.or-d .or-note{margin:0 0 6px}
+.or-t tr.or-r.done .or-pv{opacity:.7}
+@media(max-width:900px){.or-dg{grid-template-columns:1fr}table.or-t{table-layout:auto}.or-t tr.or-r td{white-space:normal}.or-pv{white-space:normal}.or-t td.c4{text-align:left}}
 .or-chk label{display:flex;align-items:center;gap:7px;font-size:12.5px;min-height:28px;cursor:pointer;white-space:nowrap}
 .or-chk input{width:16px;height:16px;margin:0;accent-color:#16a34a;cursor:pointer}.or-chk input:disabled{cursor:default}
 .or-m{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.35}
@@ -157,40 +171,38 @@ table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(-
     return g+t+'<ul class="or-bl" style="margin-top:8px">'+lrn+'</ul>'+(c1.s&&c1.c<c1.s?'<div class="or-ro" style="margin-top:8px">Campaign 1: '+c1.c+' of '+c1.s+' accepts are logged, all from Dec 6. Choose <b>Campaign 1</b> and <b>Sent, not connected</b> below and tick everyone who has accepted since (LinkedIn › My Network › Connections), so the baseline is real before campaign 2 is read.</div>':'');}
   // --- one company row
   function lines(v){return typeof v==='string'?v.split('\n').map(function(x){return x.trim();}).filter(Boolean):[];}
-  function rowHtml(r){var p=PROG[r.t]||{},st=state(r),c=callOf(r),b=window.BRF||{};
+  // Dec 28 2026 (PM review: "much lighter at first glance"): one quiet line per company (status, company and call, contact, the
+  // note that Copy + open will copy, one button); everything else (ticks, both notes, background, context) opens under it on click.
+  var OPEN={};
+  function rowHtml(r){var p=PROG[r.t]||{},st=state(r),c=callOf(r),b=window.BRF||{},open=!!OPEN[r.t];
     var dis=(LIVE&&CANW)?'':' disabled';
-    var when=st==='c'?p.connected_at:st==='s'?p.sent_at:null,wd=when?new Date(when):null;
-    var h='<tr class="or-r '+side(c)+(st==='c'?' done':'')+'" data-t="'+E(r.t)+'" style="--ac:'+(ACOL[r.ar]||ACOL.Other)+'">';
-    h+='<td class="c0"><div class="or-chk"><label><input type="checkbox" data-k="sent"'+(st!=='n'?' checked':'')+dis+' aria-label="Sent: '+E(r.t)+'">Sent</label><label><input type="checkbox" data-k="connected"'+(st==='c'?' checked':'')+dis+' aria-label="Connected: '+E(r.t)+'">Connected</label></div>'+
-      (wd&&!isNaN(wd)?'<div class="or-m">'+(st==='c'?'Connected ':'Sent ')+wd.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</div>':'')+
-      (typeof p.to==='string'&&p.to.trim()?'<div class="or-to">To '+E(p.to)+'</div>':'')+'</td>';
-    h+='<td class="c1"><div><span class="tk" data-tk="'+E(r.t)+'">'+E(r.t)+'</span></div><div class="or-m">'+E(r.co)+'</div><div style="margin-top:3px">'+(b.cb?b.cb(c):E(c))+'</div>'+
-      (r.cp?'<span class="or-tag cp">'+E(CPN[r.cp]||r.cp)+(r.cv&&r.cv!=='none'?' · note '+E(r.cv):'')+'</span>':'')+(r.pk?'<span class="or-tag pk" title="Not in the covered universe ($50M–$30B); shown here so you can still reach them">Parked · '+E(r.pk)+'</span>':'')+'</td>';
+    var when=st==='c'?p.connected_at:st==='s'?p.sent_at:null,wd=when?new Date(when):null,wds=wd&&!isNaN(wd)?wd.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+    var stl=st==='c'?'<span class="or-st c"><i></i>Connected'+(wds?' '+wds:'')+'</span>':st==='s'?'<span class="or-st s"><i></i>Sent'+(wds?' '+wds:'')+'</span>':'<span class="or-st n"><i></i>Not sent</span>';
+    var pick=noteOf(r),u=safe(r.u);
+    var cp=r.cp?'<span class="or-cpn">'+E((CPN[r.cp]||r.cp).replace('Campaign ','C'))+(r.cv&&r.cv!=='none'?'·'+E(r.cv):'')+'</span>':'';
+    var h='<tr class="or-r'+(open?' open':'')+(st==='c'?' done':'')+'" data-t="'+E(r.t)+'" tabindex="0" aria-expanded="'+open+'">';
+    h+='<td class="c0">'+stl+'</td>';
+    h+='<td class="c1"><span class="tk" data-tk="'+E(r.t)+'">'+E(r.t)+'</span> <span class="or-co">'+E(r.co)+'</span> '+(b.cb?b.cb(c):E(c))+cp+(r.pk?' <span class="or-cpn">parked</span>':'')+'</td>';
+    h+='<td class="c2"><span class="or-nm">'+E(r.nm||'—')+'</span><span class="or-ti">'+E(r.ti||'')+'</span>'+(r.mv?' <span class="or-tag">'+E(MOVE[r.mv]||'New role')+'</span>':'')+'</td>';
+    h+='<td class="c3"><span class="or-pv">'+(pick?E(pick):'<span class="or-none">No note: no named contact</span>')+'</span></td>';
+    h+='<td class="c4">'+(u?'<a class="or-btn pri" data-open href="'+E(u)+'" target="_blank" rel="noopener noreferrer" title="'+(pick?'Copies the note and opens ':'Opens ')+(r.uk==='profile'?'their LinkedIn profile':r.uk==='profile_check'?'the likely profile; check the name and company':'a LinkedIn search')+'">'+(pick?'Copy + open ↗':'Open ↗')+'</a>':'')+'<span class="or-chev" aria-hidden="true">'+(open?'▾':'▸')+'</span></td></tr>';
+    if(!open)return h;
+    // detail row
     var bg=[['Career',lines(r.br)],['Education',lines(r.be)],['Boards, credentials & more',lines(r.bf)]].filter(function(g){return g[1].length;});
-    h+='<td class="c2"><div class="or-nm">'+E(r.nm||'—')+'</div><div class="or-m">'+E(r.ti||'')+'</div>';
-    if(bg.length){h+='<details><summary>Background</summary>'+bg.map(function(g){return '<div class="or-bh">'+E(g[0])+'</div><ul class="or-bl">'+g[1].map(function(t){return '<li>'+E(t)+'</li>';}).join('')+'</ul>';}).join('')+
-      (safe(r.bs)?'<a class="or-src" href="'+E(r.bs)+'" target="_blank" rel="noopener noreferrer">From '+E(r.bfm||'SEC filing')+' ↗</a>':'')+'</details>';}
-    if(r.mv)h+='<span class="or-tag">'+E(MOVE[r.mv]||'New role')+(r.md?' · '+E(fmtM(r.md)):'')+'</span>';
-    if(r.no)h+='<span class="or-tag no">No outreach: '+E(r.no)+'</span>';
-    var nts=r.cp==='c2'?[['cp','Campaign 2 · note '+r.cv+(r.cv==='B'?' (plain)':' (specific)'),r.cv==='B'?r.n3:r.n2,r.cv==='B'?r.c3:r.c2]].filter(function(x){return x[2];}):[['n2','Short congrats',r.n2,r.c2],['note','Detailed',r.note,r.ch]].filter(function(x){return x[2];});
-    h+='</td><td class="c3">'+(nts.length?nts.map(function(x){return '<div class="or-nl">'+x[1]+' · '+x[3]+' chars</div><p class="or-note'+(x[0]===S.nt||x[0]==='cp'||nts.length===1?'':' or-nb')+'">'+E(x[2])+'</p>';}).join(''):'<div class="or-none">No note: no named contact. Send the request without a note.</div>');
+    var nts=r.cp==='c2'?[['cp','Campaign 2 · note '+r.cv+(r.cv==='B'?' (plain)':' (specific)'),r.cv==='B'?r.n3:r.n2,r.cv==='B'?r.c3:r.c2,r.cv==='B'?'n3':'n2']].filter(function(x){return x[2];}):[['n2','Short congrats',r.n2,r.c2,'n2'],['note','Detailed',r.note,r.ch,'note']].filter(function(x){return x[2];});
     var ins=(r.ins||[]).slice();if(r.src)ins.push('Contact: '+r.src);
-    if(ins.length)h+='<details><summary>Context</summary><ul class="or-bl">'+ins.map(function(t){var m=/^([^:]{3,12}): ([\s\S]*)$/.exec(t);return '<li>'+(m?'<b>'+E(m[1])+':</b> '+E(m[2]):E(t))+'</li>';}).join('')+'</ul></details>';
-    h+='</td><td class="c4"><div class="or-act">';
-    var u=safe(r.u);
-    var pick=noteOf(r);
-    if(u)h+='<a class="or-btn pri" data-open href="'+E(u)+'" target="_blank" rel="noopener noreferrer" title="'+(pick?'Copies the '+(pick===r.n2?'short congrats':'detailed')+' note and opens ':'Opens ')+(r.uk==='profile'?'their profile':r.uk==='profile_check'?'the likely profile; check the name and company':'a LinkedIn search')+'">'+(pick?'Copy + open ↗':'Open LinkedIn ↗')+'</a>';
-    if(r.cp==='c2')h+='<button type="button" class="or-btn" data-copy="'+(r.cv==='B'?'n3':'n2')+'">Copy note '+E(r.cv)+'</button>';
-    else{if(r.n2)h+='<button type="button" class="or-btn" data-copy="n2">Copy short</button>';
-    if(r.note)h+='<button type="button" class="or-btn" data-copy="note">Copy detailed</button>';}
-    h+='<div class="or-ch">'+(r.uk==='profile'?'profile':r.uk==='profile_check'?'profile, check':'search')+'</div></div></td></tr>';
-    return h;}
+    h+='<tr class="or-d" data-t="'+E(r.t)+'"><td colspan="5"><div class="or-dg">';
+    h+='<div><div class="or-dl">Progress</div><div class="or-chk"><label><input type="checkbox" data-k="sent"'+(st!=='n'?' checked':'')+dis+'> Sent</label><label><input type="checkbox" data-k="connected"'+(st==='c'?' checked':'')+dis+'> Connected</label></div>'+(typeof p.to==='string'&&p.to.trim()?'<div class="or-m">To '+E(p.to)+'</div>':'')+(r.cp?'<div class="or-m">'+E(CPN[r.cp]||r.cp)+(r.cv&&r.cv!=='none'?', note '+E(r.cv):'')+'</div>':'')+(r.no?'<div class="or-m" style="color:var(--short)">No outreach: '+E(r.no)+'</div>':'')+'</div>';
+    h+='<div>'+nts.map(function(x){return '<div class="or-dl">'+E(x[1])+' · '+x[3]+' chars <button type="button" class="or-lnk" data-copy="'+x[4]+'">Copy</button></div><p class="or-note">'+E(x[2])+'</p>';}).join('')+'</div>';
+    h+='<div>'+(bg.length?bg.map(function(g){return '<div class="or-dl">'+E(g[0])+'</div><ul class="or-bl">'+g[1].map(function(t){return '<li>'+E(t)+'</li>';}).join('')+'</ul>';}).join('')+(safe(r.bs)?'<a class="or-src" href="'+E(r.bs)+'" target="_blank" rel="noopener noreferrer">From '+E(r.bfm||'SEC filing')+' ↗</a>':''):'')+
+      (ins.length?'<div class="or-dl" style="margin-top:6px">Context</div><ul class="or-bl">'+ins.map(function(t){var m=/^([^:]{3,12}): ([\s\S]*)$/.exec(t);return '<li>'+(m?'<b>'+E(m[1])+':</b> '+E(m[2]):E(t))+'</li>';}).join('')+'</ul>':'')+'</div>';
+    return h+'</div></td></tr>';}
   function noteOf(r){if(r.cp==='c2')return r.cv==='B'?(r.n3||''):(r.n2||'');return (S.nt==='note'?(r.note||r.n2):(r.n2||r.note))||'';}
   function fmtM(d){var t=new Date(d+'T12:00:00');return isNaN(t)?d:t.toLocaleDateString('en-US',{month:'short',year:'numeric'});}
   function tableHtml(){var R=rows();if(!R.length)return '<div class="or-ro">No company matches these filters.</div>';
     var ca={},cs={};R.forEach(function(r){ca[r.ar]=(ca[r.ar]||0)+1;var k=r.ar+'|'+r.ta;cs[k]=(cs[k]||0)+1;});
     var sentA={},sentS={};R.forEach(function(r){if(state(r)!=='n'){sentA[r.ar]=(sentA[r.ar]||0)+1;sentS[r.ar+'|'+r.ta]=(sentS[r.ar+'|'+r.ta]||0)+1;}});
-    var h='<table class="or-t"><thead><tr><th>Progress</th><th>Company</th><th>Contact</th><th>Note</th><th>Send</th></tr></thead><tbody>',la=null,ls=null;
+    var h='<table class="or-t"><thead><tr><th>Status</th><th>Company</th><th>Contact</th><th>Note it will copy</th><th></th></tr></thead><tbody>',la=null,ls=null;
     R.forEach(function(r){var ac=ACOL[r.ar]||ACOL.Other;
       if(r.ar!==la){la=r.ar;ls=null;h+='<tr class="or-a" style="--ac:'+ac+'"><td colspan="5">'+E(r.ar)+'<span>'+ca[r.ar]+' companies · '+(sentA[r.ar]||0)+' sent</span></td></tr>';}
       if(r.ta!==ls){ls=r.ta;var k=r.ar+'|'+r.ta;h+='<tr class="or-g"><td colspan="5">'+E(r.tl)+'<span>'+cs[k]+' · '+(sentS[k]||0)+' sent</span></td></tr>';}
@@ -232,7 +244,10 @@ table.or-t{width:100%;border-collapse:collapse;font-size:12.5px;background:var(-
     PROG[t]=row;refresh();
     DB.doc('data/team/outreach/'+t).set(row).then(function(){MSG='';},function(e){MSG='That tick was not saved'+(e&&e.code==='invalid_argument'?': only editors of this dashboard can save progress.':'. Try again.');PROG[t]=prev;if(e&&e.code==='invalid_argument')CANW=false;refresh();});}
   function wire(){if(!ROOT)return;var box=ROOT.querySelector('#or-tab');if(!box)return;
-    box.querySelectorAll('tr.or-r').forEach(function(tr){var t=tr.getAttribute('data-t'),r=null;DAT.rows.some(function(x){if(x.t===t){r=x;return true;}});
+    box.querySelectorAll('tr.or-r').forEach(function(tr){var t=tr.getAttribute('data-t');var tg=function(){OPEN[t]=!OPEN[t];refresh();};
+      tr.addEventListener('click',function(e){if(e.target.closest('a,button,input,label,.tk'))return;tg();});
+      tr.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===tr){e.preventDefault();tg();}});});
+    box.querySelectorAll('tr.or-r, tr.or-d').forEach(function(tr){var t=tr.getAttribute('data-t'),r=null;DAT.rows.some(function(x){if(x.t===t){r=x;return true;}});
       tr.querySelectorAll('input[data-k]').forEach(function(i){i.onchange=function(){var st=state(r),next={sent:st!=='n',connected:st==='c'},k=i.getAttribute('data-k');next[k]=i.checked;
         if(k==='connected'&&i.checked)next.sent=true;if(k==='sent'&&!i.checked)next.connected=false;save(t,next);};});
       var a=tr.querySelector('[data-open]');if(a&&noteOf(r))a.addEventListener('click',function(){copy(noteOf(r),function(ok){a.textContent=ok?'Copied ✓ ↗':'Open ↗';setTimeout(function(){a.textContent='Copy + open ↗';},2500);});});
