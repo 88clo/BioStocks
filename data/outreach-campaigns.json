@@ -1,0 +1,897 @@
+{
+ "about": "CFO outreach campaigns: one row per campaign (dates, what was sent, what we want to learn) and which company is in which campaign and note variant. Ticks stay in the page's database (data/team/outreach/<ticker>); the page counts them per campaign. Set up by scripts/plan_outreach_campaigns.py.",
+ "asof": "2026-12-28",
+ "campaigns": [
+  {
+   "id": "c1",
+   "name": "Campaign 1: requests with no note",
+   "send": [
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "read": [
+    "2027-01-09"
+   ],
+   "status": "sent",
+   "n": 114,
+   "what": "Connection requests with no note, mostly to CFOs (81 of 114) and some CEOs.",
+   "learn": "The baseline accept rate with no note. Only 16 accepts were logged, all on Dec 6: tick the rest before Jan 9.",
+   "variants": {
+    "none": "No note"
+   }
+  },
+  {
+   "id": "c2",
+   "name": "Campaign 2: short note to new CFOs",
+   "send": [
+    "2027-01-05",
+    "2027-01-09"
+   ],
+   "read": [
+    "2027-01-23",
+    "2027-02-06"
+   ],
+   "status": "planned",
+   "n": 80,
+   "what": "80 CFOs not contacted in campaign 1, highest priority first, with a short note. Every other name down the list gets note A or note B.",
+   "learn": "Does a short note beat no note (vs campaign 1), and does a specific congratulations (A) beat a plain line (B)? With about 40 a side, only a gap of 20 points or more is a clear answer.",
+   "variants": {
+    "A": "Specific: congratulations on a recent milestone (under 200 characters)",
+    "B": "Plain: who we are, that we follow the company (under 110 characters)"
+   }
+  },
+  {
+   "id": "c3",
+   "name": "Campaign 3: better note, next CFOs",
+   "send": [
+    "2027-02-09",
+    "2027-02-13"
+   ],
+   "read": [
+    "2027-02-27",
+    "2027-03-13"
+   ],
+   "status": "planned",
+   "n": null,
+   "what": "The remaining CFOs with the note that won campaign 2, with hooks refreshed from January news.",
+   "learn": "Whether the winner holds on a new set of companies.",
+   "variants": {}
+  },
+  {
+   "id": "c4",
+   "name": "Campaign 4: campaign 1 again, with a note",
+   "send": [
+    "2027-03-02",
+    "2027-03-06"
+   ],
+   "read": [
+    "2027-03-20"
+   ],
+   "status": "planned",
+   "n": null,
+   "what": "Withdraw campaign-1 requests still pending after 4 weeks, then resend them (LinkedIn blocks a resend for 3 weeks after a withdrawal) with the winning note.",
+   "learn": "How many people who ignored a request with no note accept one with a note.",
+   "variants": {}
+  }
+ ],
+ "assign": {
+  "ACRS": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ARQT": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ATTO": {
+   "c": "c1",
+   "v": "none"
+  },
+  "BBTX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "CRVS": {
+   "c": "c1",
+   "v": "none"
+  },
+  "EVMN": {
+   "c": "c1",
+   "v": "none"
+  },
+  "INCY": {
+   "c": "c1",
+   "v": "none"
+  },
+  "KYMR": {
+   "c": "c1",
+   "v": "none"
+  },
+  "MLTX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ORKA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "PTGX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "QTTB": {
+   "c": "c1",
+   "v": "none"
+  },
+  "TRXB": {
+   "c": "c1",
+   "v": "none"
+  },
+  "TTRX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ZURA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ALMS": {
+   "c": "c1",
+   "v": "none"
+  },
+  "AVTX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "IFRX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "NKTR": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ACRV": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ALXO": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ANAB": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ANIX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "CELC": {
+   "c": "c1",
+   "v": "none"
+  },
+  "CGEN": {
+   "c": "c1",
+   "v": "none"
+  },
+  "CORT": {
+   "c": "c1",
+   "v": "none"
+  },
+  "FTH": {
+   "c": "c1",
+   "v": "none"
+  },
+  "GLSI": {
+   "c": "c1",
+   "v": "none"
+  },
+  "GNLX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "IAM": {
+   "c": "c1",
+   "v": "none"
+  },
+  "KZIA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "OKUR": {
+   "c": "c1",
+   "v": "none"
+  },
+  "OLMA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "PBYI": {
+   "c": "c1",
+   "v": "none"
+  },
+  "PMVP": {
+   "c": "c1",
+   "v": "none"
+  },
+  "RLAY": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ZNTL": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ACAD": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ACIU": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ACOG": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ALEC": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ARVN": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ASPE": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ATHE": {
+   "c": "c1",
+   "v": "none"
+  },
+  "AVXL": {
+   "c": "c1",
+   "v": "none"
+  },
+  "AXSM": {
+   "c": "c1",
+   "v": "none"
+  },
+  "CGTX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "COYA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "DSGN": {
+   "c": "c1",
+   "v": "none"
+  },
+  "KRSA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "LRMR": {
+   "c": "c1",
+   "v": "none"
+  },
+  "MNOV": {
+   "c": "c1",
+   "v": "none"
+  },
+  "NMRA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "PRTA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "PTCT": {
+   "c": "c1",
+   "v": "none"
+  },
+  "QURE": {
+   "c": "c1",
+   "v": "none"
+  },
+  "VYGR": {
+   "c": "c1",
+   "v": "none"
+  },
+  "BLTE": {
+   "c": "c1",
+   "v": "none"
+  },
+  "FDMT": {
+   "c": "c1",
+   "v": "none"
+  },
+  "HROW": {
+   "c": "c1",
+   "v": "none"
+  },
+  "IRD": {
+   "c": "c1",
+   "v": "none"
+  },
+  "KOD": {
+   "c": "c1",
+   "v": "none"
+  },
+  "LCTX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "LENZ": {
+   "c": "c1",
+   "v": "none"
+  },
+  "MGTX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "OCGN": {
+   "c": "c1",
+   "v": "none"
+  },
+  "OCS": {
+   "c": "c1",
+   "v": "none"
+  },
+  "OCUL": {
+   "c": "c1",
+   "v": "none"
+  },
+  "OKYO": {
+   "c": "c1",
+   "v": "none"
+  },
+  "OTLK": {
+   "c": "c1",
+   "v": "none"
+  },
+  "SGP": {
+   "c": "c1",
+   "v": "none"
+  },
+  "SRZN": {
+   "c": "c1",
+   "v": "none"
+  },
+  "TARS": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ASND": {
+   "c": "c1",
+   "v": "none"
+  },
+  "BEAM": {
+   "c": "c1",
+   "v": "none"
+  },
+  "BMRN": {
+   "c": "c1",
+   "v": "none"
+  },
+  "CUVL": {
+   "c": "c1",
+   "v": "none"
+  },
+  "DNLI": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ENTX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "FBIO": {
+   "c": "c1",
+   "v": "none"
+  },
+  "IRON": {
+   "c": "c1",
+   "v": "none"
+  },
+  "KMDA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "KRRO": {
+   "c": "c1",
+   "v": "none"
+  },
+  "MBX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "MNPR": {
+   "c": "c1",
+   "v": "none"
+  },
+  "PLYX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "PRME": {
+   "c": "c1",
+   "v": "none"
+  },
+  "RARE": {
+   "c": "c1",
+   "v": "none"
+  },
+  "SEPN": {
+   "c": "c1",
+   "v": "none"
+  },
+  "SPRB": {
+   "c": "c1",
+   "v": "none"
+  },
+  "XERS": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ZVRA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "APMD": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ARCT": {
+   "c": "c1",
+   "v": "none"
+  },
+  "AVLN": {
+   "c": "c1",
+   "v": "none"
+  },
+  "CTNM": {
+   "c": "c1",
+   "v": "none"
+  },
+  "SION": {
+   "c": "c1",
+   "v": "none"
+  },
+  "TRVI": {
+   "c": "c1",
+   "v": "none"
+  },
+  "UTHR": {
+   "c": "c1",
+   "v": "none"
+  },
+  "VCRE": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ABUS": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ASMB": {
+   "c": "c1",
+   "v": "none"
+  },
+  "AVIR": {
+   "c": "c1",
+   "v": "none"
+  },
+  "DTIL": {
+   "c": "c1",
+   "v": "none"
+  },
+  "EBS": {
+   "c": "c1",
+   "v": "none"
+  },
+  "ENTA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "INO": {
+   "c": "c1",
+   "v": "none"
+  },
+  "IVVD": {
+   "c": "c1",
+   "v": "none"
+  },
+  "NVAX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "PCVX": {
+   "c": "c1",
+   "v": "none"
+  },
+  "PGEN": {
+   "c": "c1",
+   "v": "none"
+  },
+  "SIGA": {
+   "c": "c1",
+   "v": "none"
+  },
+  "VIR": {
+   "c": "c1",
+   "v": "none"
+  },
+  "VXRT": {
+   "c": "c1",
+   "v": "none"
+  },
+  "NTLA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "AGIO": {
+   "c": "c2",
+   "v": "B"
+  },
+  "LEGN": {
+   "c": "c2",
+   "v": "A"
+  },
+  "IMCR": {
+   "c": "c2",
+   "v": "B"
+  },
+  "INBX": {
+   "c": "c2",
+   "v": "A"
+  },
+  "SRRK": {
+   "c": "c2",
+   "v": "B"
+  },
+  "IMRX": {
+   "c": "c2",
+   "v": "A"
+  },
+  "OVID": {
+   "c": "c2",
+   "v": "B"
+  },
+  "SANA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "TRAX": {
+   "c": "c2",
+   "v": "B"
+  },
+  "UPB": {
+   "c": "c2",
+   "v": "A"
+  },
+  "ACHV": {
+   "c": "c2",
+   "v": "B"
+  },
+  "CRBP": {
+   "c": "c2",
+   "v": "A"
+  },
+  "CTMX": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ABEO": {
+   "c": "c2",
+   "v": "A"
+  },
+  "ALLO": {
+   "c": "c2",
+   "v": "B"
+  },
+  "XENE": {
+   "c": "c2",
+   "v": "A"
+  },
+  "SCTX": {
+   "c": "c2",
+   "v": "B"
+  },
+  "NGNE": {
+   "c": "c2",
+   "v": "A"
+  },
+  "LXEO": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ABVX": {
+   "c": "c2",
+   "v": "A"
+  },
+  "WVE": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ZBIO": {
+   "c": "c2",
+   "v": "A"
+  },
+  "RCUS": {
+   "c": "c2",
+   "v": "B"
+  },
+  "DYN": {
+   "c": "c2",
+   "v": "A"
+  },
+  "BLSM": {
+   "c": "c2",
+   "v": "B"
+  },
+  "BIOA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "GUTS": {
+   "c": "c2",
+   "v": "B"
+  },
+  "VNDA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "CHRS": {
+   "c": "c2",
+   "v": "B"
+  },
+  "BHVN": {
+   "c": "c2",
+   "v": "A"
+  },
+  "AGEN": {
+   "c": "c2",
+   "v": "B"
+  },
+  "AUTL": {
+   "c": "c2",
+   "v": "A"
+  },
+  "ZLAB": {
+   "c": "c2",
+   "v": "B"
+  },
+  "GOSS": {
+   "c": "c2",
+   "v": "A"
+  },
+  "TRDA": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ODTX": {
+   "c": "c2",
+   "v": "A"
+  },
+  "GENB": {
+   "c": "c2",
+   "v": "B"
+  },
+  "IOVA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "YARW": {
+   "c": "c2",
+   "v": "B"
+  },
+  "RIGL": {
+   "c": "c2",
+   "v": "A"
+  },
+  "IPHA": {
+   "c": "c2",
+   "v": "B"
+  },
+  "VERA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "MESO": {
+   "c": "c2",
+   "v": "B"
+  },
+  "VRDN": {
+   "c": "c2",
+   "v": "A"
+  },
+  "IONS": {
+   "c": "c2",
+   "v": "B"
+  },
+  "CLYM": {
+   "c": "c2",
+   "v": "A"
+  },
+  "SYRE": {
+   "c": "c2",
+   "v": "B"
+  },
+  "VCEL": {
+   "c": "c2",
+   "v": "A"
+  },
+  "COAG": {
+   "c": "c2",
+   "v": "B"
+  },
+  "DMAC": {
+   "c": "c2",
+   "v": "A"
+  },
+  "STTK": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ABSI": {
+   "c": "c2",
+   "v": "A"
+  },
+  "KURA": {
+   "c": "c2",
+   "v": "B"
+  },
+  "TNYA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "HALO": {
+   "c": "c2",
+   "v": "B"
+  },
+  "OBX": {
+   "c": "c2",
+   "v": "A"
+  },
+  "TNGX": {
+   "c": "c2",
+   "v": "B"
+  },
+  "CRSP": {
+   "c": "c2",
+   "v": "A"
+  },
+  "ZYME": {
+   "c": "c2",
+   "v": "B"
+  },
+  "MPLT": {
+   "c": "c2",
+   "v": "A"
+  },
+  "ANNX": {
+   "c": "c2",
+   "v": "B"
+  },
+  "MLYS": {
+   "c": "c2",
+   "v": "A"
+  },
+  "IMNM": {
+   "c": "c2",
+   "v": "B"
+  },
+  "UNCY": {
+   "c": "c2",
+   "v": "A"
+  },
+  "RAPP": {
+   "c": "c2",
+   "v": "B"
+  },
+  "BNTC": {
+   "c": "c2",
+   "v": "A"
+  },
+  "FATE": {
+   "c": "c2",
+   "v": "B"
+  },
+  "IMTX": {
+   "c": "c2",
+   "v": "A"
+  },
+  "CING": {
+   "c": "c2",
+   "v": "B"
+  },
+  "RLMD": {
+   "c": "c2",
+   "v": "A"
+  },
+  "IMMX": {
+   "c": "c2",
+   "v": "B"
+  },
+  "GALT": {
+   "c": "c2",
+   "v": "A"
+  },
+  "HELP": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ELDN": {
+   "c": "c2",
+   "v": "A"
+  },
+  "DFTX": {
+   "c": "c2",
+   "v": "B"
+  },
+  "PALI": {
+   "c": "c2",
+   "v": "A"
+  },
+  "VOR": {
+   "c": "c2",
+   "v": "B"
+  },
+  "EIKN": {
+   "c": "c2",
+   "v": "A"
+  },
+  "MAIA": {
+   "c": "c2",
+   "v": "B"
+  }
+ },
+ "notes_b": {
+  "ACHV": "Hi Mark, I invest in biotech at Enavate in NYC and follow Achieve closely. Glad to connect.",
+  "AGEN": "Hi Garo, I invest in biotech at Enavate in NYC and follow Agenus closely. Glad to connect.",
+  "AGIO": "Hi Cecilia, I invest in biotech at Enavate in NYC and follow Agios closely. Glad to connect.",
+  "ALLO": "Hi Geoffrey, I invest in biotech at Enavate in NYC and follow Allogene closely. Glad to connect.",
+  "ANNX": "Hi Jennifer, I invest in biotech at Enavate in NYC and follow Annexon closely. Glad to connect.",
+  "BLSM": "Hi Jason, I invest in biotech at Enavate in NYC and follow BlossomHill closely. Glad to connect.",
+  "CHRS": "Hi Bryan, I invest in biotech at Enavate in NYC and follow Coherus closely. Glad to connect.",
+  "CING": "Hi Jennifer, I invest in biotech at Enavate in NYC and follow Cingulate closely. Glad to connect.",
+  "COAG": "Hi Mads, I invest in biotech at Enavate in NYC and follow Hemab closely. Glad to connect.",
+  "CTMX": "Hi Christopher, I invest in biotech at Enavate in NYC and follow CytomX closely. Glad to connect.",
+  "DFTX": "Hi Brandi, I invest in biotech at Enavate in NYC and follow Definium closely. Glad to connect.",
+  "FATE": "Hi Kamal, I invest in biotech at Enavate in NYC and follow Fate closely. Glad to connect.",
+  "GENB": "Hi Jason, I invest in biotech at Enavate in NYC and follow Generate closely. Glad to connect.",
+  "GUTS": "Hi Lara, I invest in biotech at Enavate in NYC and follow Fractyl closely. Glad to connect.",
+  "HALO": "Hi Darren, I invest in biotech at Enavate in NYC and follow Halozyme closely. Glad to connect.",
+  "HELP": "Hi Greg, I invest in biotech at Enavate in NYC and follow Helus closely. Glad to connect.",
+  "IMCR": "Hi Travis, I invest in biotech at Enavate in NYC and follow Immunocore closely. Glad to connect.",
+  "IMMX": "Hi Gabriel, I invest in biotech at Enavate in NYC and follow Immix closely. Glad to connect.",
+  "IMNM": "Hi Max, I invest in biotech at Enavate in NYC and follow Immunome closely. Glad to connect.",
+  "IONS": "Hi Elizabeth, I invest in biotech at Enavate in NYC and follow Ionis closely. Glad to connect.",
+  "IPHA": "Hi Frederic, I invest in biotech at Enavate in NYC and follow Innate closely. Glad to connect.",
+  "KURA": "Hi Jennifer, I invest in biotech at Enavate in NYC and follow Kura closely. Glad to connect.",
+  "LXEO": "Hi Louis, I invest in biotech at Enavate in NYC and follow Lexeo closely. Glad to connect.",
+  "MAIA": "Hi Jeffrey, I invest in biotech at Enavate in NYC and follow MAIA closely. Glad to connect.",
+  "MESO": "Hi James, I invest in biotech at Enavate in NYC and follow Mesoblast closely. Glad to connect.",
+  "OVID": "Hi Charles, I invest in biotech at Enavate in NYC and follow Ovid closely. Glad to connect.",
+  "RAPP": "Hi Troy, I invest in biotech at Enavate in NYC and follow Rapport closely. Glad to connect.",
+  "RCUS": "Hi Robert, I invest in biotech at Enavate in NYC and follow Arcus closely. Glad to connect.",
+  "SCTX": "Hi David, I invest in biotech at Enavate in NYC and follow Scribe closely. Glad to connect.",
+  "SRRK": "Hi Vikas, I invest in biotech at Enavate in NYC and follow Scholar Rock closely. Glad to connect.",
+  "STTK": "Hi Andrew, I invest in biotech at Enavate in NYC and follow Shattuck Labs closely. Glad to connect.",
+  "SYRE": "Hi Scott, I invest in biotech at Enavate in NYC and follow Spyre closely. Glad to connect.",
+  "TNGX": "Hi Matthew, I invest in biotech at Enavate in NYC and follow Tango closely. Glad to connect.",
+  "TRAX": "Hi Ajim, I invest in biotech at Enavate in NYC and follow First Tracks closely. Glad to connect.",
+  "TRDA": "Hi Kory, I invest in biotech at Enavate in NYC and follow Entrada closely. Glad to connect.",
+  "VOR": "Hi Sandesh, I invest in biotech at Enavate in NYC and follow Vor closely. Glad to connect.",
+  "WVE": "Hi Kyle, I invest in biotech at Enavate in NYC and follow Wave closely. Glad to connect.",
+  "YARW": "Hi Tyler, I invest in biotech at Enavate in NYC and follow Yarrow closely. Glad to connect.",
+  "ZLAB": "Hi Yajing, I invest in biotech at Enavate in NYC and follow Zai Lab closely. Glad to connect.",
+  "ZYME": "Hi Kristin, I invest in biotech at Enavate in NYC and follow Zymeworks closely. Glad to connect."
+ }
+}

@@ -170,8 +170,8 @@ def tenk(cik):
     return None
 
 
-def tax_note(t, cik):
-    k = tenk(cik)
+def tax_note(t, cik, k=None):
+    k = k or tenk(cik)
     if not k:
         return None
     cf = TAXC / f"{t}.json"
@@ -200,13 +200,29 @@ def fallback(rec):
     return rec
 
 
+PREV = json.load(open(ROOT / "data" / "nol.json")) if (ROOT / "data" / "nol.json").exists() else {}
+
+
 def one(item):
     t, cik = item
     rec = {}
+    # Dec 28 2026: a fresh container has no cache/tax, and re-reading every 10-K took over an hour. When data/nol.json already
+    # holds the reading of this same 10-K (same filing date), keep it and refresh only the XBRL fallbacks below.
     try:
-        tn = tax_note(t, cik)
-    except Exception as e:
+        k = tenk(cik)
+    except Exception:
+        k = None
+    pv = PREV.get(t) or {}
+    if k and pv.get("tenk") == k["date"] and not (TAXC / f"{t}.json").exists() and "--full" not in sys.argv:
+        rec = {x: pv[x] for x in ("nol", "end", "src", "url", "limited", "why382", "annual_limit", "reflected", "tenk") if x in pv and (x != "src" or pv[x] == "10-K text")}
+        if rec.get("src") != "10-K text":
+            for x in ("nol", "end", "src", "url"): rec.pop(x, None)
         tn = None
+    else:
+        try:
+            tn = tax_note(t, cik, k)
+        except Exception as e:
+            tn = None
     if tn:
         p = parse(tn["sents"])
         if tn["date"] >= "2024-01-01" and "nol" in p:

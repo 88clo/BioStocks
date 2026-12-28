@@ -924,6 +924,11 @@
         if(w>cap){w=cap;bind='position cap';}
         var adv=t&&t.adv20&&p.x.r.price?t.adv20*p.x.r.price:null;if(adv){var liq=adv*F.advPct*F.advDays/NAV;if(w>liq){w=liq;bind='liquidity ('+F.advDays+' days of '+Math.round(F.advPct*100)+'% ADV)';}}
         var mc=p.x.r.mc||0;if(mc&&w*NAV>F.own*mc){w=F.own*mc/NAV;bind=(F.own*100).toFixed(1)+'% of the company';}
+        // Dec 28 2026 (PM review after SMMT and CADL): into a binary event within 6 months, size so that being wrong costs at most
+        // 2.5% of NAV: a long loses a (the fall if the event fails), a short loses b(1+b/4) (the rise if it works, with the same
+        // doubt as scen()). SMMT at 5% lost 8.7% of NAV and CADL 4.3%; under this cap they would have lost at most 2.5% each.
+        var rmE=typeof p.x.r.res_mos==='number'?p.x.r.res_mos:(p.x.r.cat_mos!=null&&p.x.r.cat_mos>=0?p.x.r.cat_mos:null);
+        if(o&&o.binary&&rmE!=null&&rmE<=6){var lossX=p.side>0?Math.max(0,o.a||0):Math.max(0,o.b||0)*(1+Math.max(0,o.b||0)/4);if(lossX>0&&w*lossX>.025){w=.025/lossX;bind='event-risk cap (2.5% of NAV if wrong)';}}
         p.w=w;p.usd=w*NAV;p.days=adv?p.usd/(adv*.2):null;p.bind=bind;
         // Nov 28 2026: rank by the growth the book actually gets from the position we can hold. Kelly growth at weight w is
         // about mu*w - (mu/f*)*w^2/2 (f* = full Kelly); a name capped at 0.3% of NAV adds little growth however good the bet,
@@ -969,11 +974,15 @@
       //  5. the whole company is captured (see below).
       // Shorts also need borrow; we have no borrow quotes, so crowded names (>15% of float short) are flagged, not excluded.
       // Within eligible names the order is Kelly growth per year at the size we can hold (p.gy), not at any fund size.
-      var WHY={};window.TOP20_WHY=WHY;var FLAG={};window.TOP20_FLAG=FLAG;
+      var WHY={};window.TOP20_WHY=WHY;var FLAG={};window.TOP20_FLAG=FLAG;var RIVAL=/^\s*(competitor|rival)\b|\b(competitor|rival)['\u2019]?s\b|read-?through/i;
       var elig=function(p){var r=p.x.r,o=p.o,why=[];var mos=(typeof r.cat_mos==='number'&&r.cat_mos>=0)?r.cat_mos:null;
         if(mos==null&&o&&o.d){var dd=(new Date(o.d+'T00:00:00Z')-new Date())/2.63e9;if(isFinite(dd)&&dd>=0)mos=dd;}
         var eb=window.edgeBand?edgeBand(r):null;if(eb&&eb.n){var on=p.side>0?eb.up:eb.dn;if(on<eb.n)why.push('edge inside our error band: '+on+' of '+eb.n+' cases '+(p.side>0?'up':'down')+', worst '+(p.side>0?Math.round(eb.lo*100):'+'+Math.round(eb.hi*100))+'%');}
         if(mos==null||mos>18)why.push('no dated test within 18 months');
+        // 7. (Dec 28 2026, PM review after LEGN) a rival's event is a risk to a long, not its catalyst: when the next dated event
+        //    (What's next, else r.nc / r.catalyst) is a competitor's approval or readout, the long stays out of the book until
+        //    that event has passed and the inputs are reviewed. A short may still use a rival's event.
+        if(p.side>0){var rvT=String((o&&o.e)||r.nc||r.catalyst||'');if(RIVAL.test(rvT))why.push("next dated event is a competitor's ("+rvT.slice(0,60)+'): a rival win is a risk to this long, not a catalyst');}
         if(p.side>0&&window.evidenceGrade){var eg=evidenceGrade(r);if(eg.g==='C')why.push('evidence too thin ('+eg.why+')');}
         // 5. whole company captured (Dec 18 2026 review): an approved company whose trailing revenue (SEC, data/opex.json) is well above
         //    the lead's run-rate has a base business we have not valued (IONS: $813M TTM vs $192M lead). Out of the book until it is
@@ -1002,7 +1011,7 @@
       h+='<table class="brf-t" style="font-size:12px"><tr><th>#</th><th>Name</th><th>Side</th><th>Call</th><th class="r" title="Kelly growth rate of the bet, % per bet">Kelly growth</th><th>Next catalyst</th><th class="r" title="Expected return into the next lead-program event (probability-weighted up/down)">Exp. move</th><th class="r">Weight</th><th class="r">$ size</th><th class="r" title="Days to build at 20% of average daily volume">Days to build</th><th>Size set by</th><th>Why</th></tr>';
       R.P.forEach(function(p,i){var x=p.x,o=p.o;h+='<tr'+(i===15?' style="border-top:2px solid var(--line)"':'')+'><td class="r dim">'+(i+1)+'</td><td>'+b.tk(x.t)+'</td><td style="color:'+(p.side>0?'var(--long)':'var(--short)')+';font-weight:700">'+(p.side>0?'Long':'Short')+'</td><td>'+b.cb(x.r.call)+'</td><td class="r"><b>'+p.score.toFixed(1)+'</b>'+(p.tilt?'<span class="sm dim"> ('+p.base.toFixed(1)+'+'+p.tilt.toFixed(1)+')</span>':'')+'</td><td style="font-size:11px">'+(o?E(mo(o.d))+' · '+E(String(o.lab||o.e||'').slice(0,60)):'<span class="dim">none dated</span>')+'</td><td class="r '+(o?(o.ev*p.side>=0?'brf-pos':'brf-neg'):'')+'">'+(o?(o.ev>=0?'+':'')+Math.round(o.ev*100)+'%':'—')+'</td><td class="r"><b>'+(p.w*100).toFixed(1)+'%</b></td><td class="r">'+M(p.usd)+'</td><td class="r">'+(p.days==null?'—':p.days<1?'<1':Math.round(p.days))+'</td><td style="font-size:11px">'+E(p.bind)+'</td><td style="font-size:11px">'+E(p.why.slice(0,3).join('; '))+'</td></tr>';});
       if(R.skip.length)h+='</table><div class="syn-cap" style="margin-top:6px"><b>High scores too small to size to 1% of NAV</b> (liquidity or company size): '+R.skip.map(function(p){return b.tk(p.x.t)+' <span class="dim">'+p.score.toFixed(1)+', max '+(p.w*100).toFixed(1)+'%</span>';}).join(' · ')+'. Worth owning in a smaller sleeve or through a private placement.</div><table class="brf-t" style="display:none">';
-      h+='</table><details class="ww-math" style="margin-top:8px"><summary>How the book is built</summary><div class="ww-sub">The 15 longs and 5 shorts at the top of the one ranking: the Kelly growth rate of a bet on each company\u2019s scenarios (value if the lead works, value if it fails, our PoS blended with the PoS the price implies by our track record). Size = a quarter of full Kelly, capped at 8% / 5% of NAV, 10 days of 20% of average daily volume and 4.9% of the company (below the 5% ownership filing line). Liquidity only sets the size; a top-ranked name that can only be 0.3% of NAV is held at 0.3%. Thin financing is not a filter (see each drawer\u2019s financing check). The frozen book under Paper book tracks P&L; this list changes as prices, inputs and catalysts change.</div></details>';
+      h+='</table><details class="ww-math" style="margin-top:8px"><summary>How the book is built</summary><div class="ww-sub">The 15 longs and 5 shorts at the top of the one ranking: the Kelly growth rate of a bet on each company\u2019s scenarios (value if the lead works, value if it fails, our PoS blended with the PoS the price implies by our track record). Size = a quarter of full Kelly, capped at 8% / 5% of NAV, 10 days of 20% of average daily volume and 4.9% of the company (below the 5% ownership filing line). Into a yes/no event within 6 months, the size is also cut so that being wrong costs at most 2.5% of NAV. A long whose next dated event is a competitor\u2019s approval or readout stays out until that event has passed. Liquidity only sets the size; a top-ranked name that can only be 0.3% of NAV is held at 0.3%. Thin financing is not a filter (see each drawer\u2019s financing check). The frozen book under Paper book tracks P&L; this list changes as prices, inputs and catalysts change.</div></details>';
       return '<div class="brf-doc" style="max-width:1400px">'+h+'</div>';}
     window.BRF_PAGES=window.BRF_PAGES||{};window.BRF_PAGES.top20={html:html,after:function(doc){}};
   })();

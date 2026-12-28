@@ -391,3 +391,29 @@ ANRO, RZLT and NBTX out of it.
 `scripts/build.py` stamps index.html and writes `version.json` (repo root). On a phone or Home Screen app the page fetches version.json on
 opening and on coming back, and reloads when the site has a newer build. Always commit `version.json` together with `index.html`; if it is
 left out nothing breaks, but phones keep the old page.
+
+## Dec 28 2026 (PM review): event risk, overdue events, a lighter page, friends' email, outreach campaigns
+- **Book rules (synth2.html TOP20):** (7) a long whose next dated event is a competitor's approval or readout stays out of the
+  book until that event has passed and the inputs are reviewed (LEGN, Dec 22). Sizing: into a yes/no event within 6 months a
+  position is cut so that being wrong costs at most 2.5% of NAV (long: the fall if it fails; short: b(1+b/4), the rise if it
+  works). On Dec 28 this capped NTLA, ZLAB, VIR, INCY and eight other names; the next rebalance resizes held names by the usual
+  2%-of-NAV rule. The rebalance's exit rule (rank in the full list) is unchanged, so rule 7 blocks entries only.
+- **Overdue events:** `scripts/nc_sync.py` (weekly and daily, before the build) rewrites the 'Next:' line (r.nc) from the
+  schedule when it names a date that has passed or an event marked done (GPCR showed Nov 15 posters as next). The consistency
+  check adds `next_cat_due` (low: guided window closes within 7 days, no result) and `next_cat_none` (medium: a long/short with
+  nothing dated ahead); the digest lists book names with an overdue or closing event. Expect many `next_cat_past` flags in the
+  first January run: every 4Q26 / 2H26 row needs its outcome or new date.
+- **Weekly run:** a step that times out is skipped and named in the digest (it used to stop the run). `fetch_nols.py` reuses
+  data/nol.json for any company whose latest 10-K is the one already read (a fresh container no longer re-reads 350 10-Ks;
+  `--full` forces it). `deal_drivers_auto.py` only recomputes deals still inside their 120-day window without a
+  post-pricing release (`--full` rebuilds all).
+- **Page size:** build.py ships JSON blocks over 8 KB and inline scripts over 20 KB raw-deflated and base64-encoded; pipeline/
+  zboot.js (with fflate 0.8.2, pipeline/vendor, MIT) inflates a data block the first time code reads it and writes each script
+  back in place while the page loads. 16.1 MB -> 6.1 MB, same text on every view. `build.py --raw` builds the old way;
+  extract.py undoes the compression.
+- **Friends:** "Copy for email" puts an HTML table (stock, price, past year, the bet, what happened, what is next, our view in
+  plain words) on the clipboard for Gmail/Outlook, with the plain-text message as the fallback.
+- **CFO outreach campaigns:** data/outreach-campaigns.json (scripts/plan_outreach_campaigns.py) lists campaigns with send and
+  read dates and assigns companies and note variants; ECM › CFO outreach shows the timeline and accept rates per campaign and
+  variant from the same Sent / Connected ticks (new ticks also store camp and var). Campaign 1 = the Dec 5-6 no-note batch;
+  campaign 2 = 80 CFOs not yet contacted, alternating note A (specific congratulations) and B (plain), send Jan 5-9 2027.

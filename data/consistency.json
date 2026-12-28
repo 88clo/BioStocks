@@ -1,13 +1,15 @@
 {
 "built": "2026-12-28",
 "summary": {
-"issues": 124,
+"issues": 335,
 "waived": 64,
 "high": 0,
-"names": 97,
+"names": 258,
 "by_check": {
 "alias_dup": 1,
 "balance": 57,
+"next_cat_due": 208,
+"next_cat_none": 3,
 "odds": 5,
 "peak_math": 21,
 "tag_modality": 2,
@@ -18,12 +20,272 @@
 },
 "rows": [
 {
+"t": "CRSP",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'CTX611 (siRNA, VTE prophylaxis) Ph2 TKA data — flagged exter' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "AGIO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'AG-236 (TMPRSS6 siRNA) Ph2 initiation in polycythemia vera' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "COAG",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'SOLARA Ph3 run-in Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "XFOR",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for '4WARD (n=126) enrollment complete Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "KROS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Rinvatercept (KER-065) Ph2 DMD initiation' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "AUTL",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'AUTO8 ALARIC initial data at ASH (Dec 2026)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CLLS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'BALLI-01 (UCART22) pivotal Ph2 first interim' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "NRIX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'DAYBreak CLL-201 pivotal Ph2 data (accelerated-approval trac' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ALLO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ALLO-329 (CD19/CD70 autoimmune) proof-of-concept update' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ADCT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'LOTIS-5 full Ph3 and LOTIS-7 updated Ph1b oral presentations' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "LYEL",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'LYL273 (GCC-targeted CAR-T, metastatic colorectal cancer) Ph' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ATRA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Tab-cel (EBVALLO) BLA resubmission → PDUFA' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CRVS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Planned Ph2 initiation in asthma and hidradenitis suppurativ' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "IPHA",
 "check": "text_cash",
 "severity": "low",
 "detail": "ol_sum says '$11M of cash'; live cash $104M",
 "fields": [
 "ol_sum"
+]
+},
+{
+"t": "IPHA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'PACIFIC-9 (AstraZeneca-partnered Ph3, monalizumab) readout —' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CTOR",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FY2026 results and 10-K (Lymphir launch metrics) expected De' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "SNDX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Niktimvo (axatilimab) Ph2 topline in frontline cGVHD AND idi' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "SLS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'SLS009 (CDK9) Ph2 1L AML topline' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "OMER",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ARDS and pediatric studies start late 2026/early 2027' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "RIGL",
+"check": "next_cat_none",
+"severity": "med",
+"detail": "no dated upcoming event in the schedule: the call has no test on file",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "PRLD",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'PRT12396 (mutant-JAK2) Ph1 first PV data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ANTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Epetraborole Ph2 PV first data (polycythemia vera)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CCCC",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Cemsidomide' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "GERN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'RYTELO Germany availability by YE 2026; undated investigator' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ELVN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ENABLE-2 Ph3 initiation on track before year-end 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CTMX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'CX-2051 (EpCAM ADC) dose optimization' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "BCYC",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Duravelo-2 randomized Ph2 data (additional 1L mUC)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -36,12 +298,302 @@
 ]
 },
 {
+"t": "XLO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'XTX501 (PD-1/masked IL-2) Ph1/2 first-in-human dosing' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CMPX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Further FDA engagement on tovecimig BLA path (undated)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "JAZZ",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ABS-1230 KYRON (KCNT1 epilepsy, non-oncology) data 4Q26' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ZYME",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Roche ZW209 HSR clearance Q4 2026 and $40M on Ph1b start' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "NBP",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Registrational Ph3 start targeted as early as Q4 2026 (compa' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "AGEN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'BOT/BAL neoadjuvant MSS-colon data updates' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IMRX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Atebimetinib Ph2a 1L PDAC survival updates' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "RXRX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'REC-4881 FAP registrational pathway / pivotal design' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "TNGX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Vopimetostat Ph3 1L PDAC design' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IBRX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'BCG-naive NMIBC sBLA submission (QUILT-2.005) planned Q4 202' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CGON",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'BOND-003 Cohort P 12m data Dec 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "TYRA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'SURF302 bladder (FGFR3 NMIBC) 3-mo CR data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "URGN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'UGN-104 (next-gen mitomycin, LG-UTUC) Ph3 enrollment complet' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "RLMD",
 "check": "text_peak",
 "severity": "med",
 "detail": "val_note says 'Peak $650M'; live peak $324M",
 "fields": [
 "val_note"
+]
+},
+{
+"t": "RLMD",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'NDV-01 US IND submission by YE2026; Ph3 SPECTRUM start on cl' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "TARA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ADVANCED-2 BCG-unresponsive registrational enrollment comple' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ENGN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Pre-BLA FDA meeting and BLA initiation by YE2026 (completion' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "RCUS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'PEAK-20 (1L) Ph3 start Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ORIC",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for '2H 2026 company program update; Himalayas-1 Ph3 enrolling (n' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "JANX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'JANX013 clinical initiation' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "RLAY",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ReDiscover updated Ph1/2 PIK3CA-mutant data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ARVN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ARV-102 (LRRK2 degrader) Parkinson’s Ph1 progression + PSP' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "GLSI",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FLAMINGO-01 first interim at 28 events (event-driven, undate' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CORT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'EC decision on Lifyorli ovarian by YE2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "VSTM",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'TARGET-D 301 1L PDAC Ph3 start by YE2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "MGNX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'MGC028 (ADAM9 ADC) data; MGC030 IND cleared, dosing starting' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "GNLX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Ph3 OnPrime/GOG-3076 topline' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ANIX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Further lira-cel dose-cohort updates; vaccine Ph2 start afte' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "FTH",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Regulatory feedback on registrational Ph3 design for PIKTOR ' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CHRS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Casdozokitug (IL-27 antagonist, HCC) and tagmokitug (formerl' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -54,12 +606,52 @@
 ]
 },
 {
+"t": "PYXS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'MICVO (PYX-201) HNSCC dose-expansion / registrational path' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CRBP",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'CRB-701 (Nectin-4 ADC) dose-expansion data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "PDSB",
 "check": "text_cash",
 "severity": "low",
 "detail": "ol_sum says '$15M of cash'; live cash $30M",
 "fields": [
 "ol_sum"
+]
+},
+{
+"t": "PDSB",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'PDS0101 (Versamune HPV) VERSATILE-003 Ph3 readout in HPV16+ ' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CGEM",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Zipalertinib 1L combo NDA completion (EGFR ex20ins NSCLC)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -72,6 +664,126 @@
 ]
 },
 {
+"t": "NVCT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FDA update on NXP100 US PNH path and US IND by YE2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "BDTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Silevertinib dose-optimized data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "EIKN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'EIK1001 TeLuRide-005 full data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ZLAB",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Global 1L ES-SCLC Ph3 start by YE2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "PBYI",
+"check": "next_cat_none",
+"severity": "med",
+"detail": "no dated upcoming event in the schedule: the call has no test on file",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "MOLN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'MP0712 initial safety data at NACLC, Dec 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IMTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Anzu-cel (PRAME TCR-T) SUPRAME Ph3 PFS analysis (melanoma)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IMCR",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Brenetafusp TEBE-AM Ph3 (cutaneous melanoma) + PRISM-MEL-301' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IOVA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Amtagvi (TIL) revenue trajectory (2L+ melanoma)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "REPL",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'First Tudriqev product revenue (fiscal Q3, quarter ending De' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "HURA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'MCC orphan designation expected 2H 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "DRTS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ReSTART cSCC pivotal topline (late 2026-early 2027) + modula' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "KZIA",
 "check": "text_cash",
 "severity": "low",
@@ -81,12 +793,172 @@
 ]
 },
 {
+"t": "KZIA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'SABCS Dec 2026 paxalisib posters; Ph1b interim updates' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IDYA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FDA acceptance and PDUFA date for darovasertib+crizotinib ND' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ERAS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ERAS-4001 prelim mono data 2H26' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "FENC",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Q4 2026 PEDMARK sales ramp (AYA growth); no label-expansion ' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "PBLS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FOG-001 mature desmoid Ph1/2 data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "MIST",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'CARDAMYST (etripamil) launch metrics / scripts (PSVT)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "KARD",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Danicamtiv Ph2 DCM functional data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CYTK",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'nHCM sNDA submission (ACACIA-HCM) Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "LXEO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'SUNRISE-FA updated LVMI / frataxin data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "RCKT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'RP-A501 Danon disease pivotal update' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "RNA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ATR-1072 (PRKAG2) Ph1/2 first patient' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "TNYA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'MyPEAK-1 Cohort 2 1-yr and Cohort 1 2-yr data plus pivotal p' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "LGVN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FDA discussion on HLHS path / strategic review outcome' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "DMAC",
 "check": "text_cash",
 "severity": "low",
 "detail": "pitch says '$35M cash'; live cash $115M",
 "fields": [
 "pitch"
+]
+},
+{
+"t": "LQDA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'SPRINT (3x/4x daily dosing) initiation 4Q 2026; FDA action o' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "HUMA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Dialysis-access sBLA filing' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "MANE",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'VDPHL01 Study 304 confirmatory Ph3 topline (AGA)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -108,12 +980,52 @@
 ]
 },
 {
+"t": "KRYS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'KB803 (IOLITE) topline' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ABEO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'More QTC treatments and revenue ramp; no guided date (Q4 202' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "FBIO",
 "check": "text_cash",
 "severity": "low",
 "detail": "peak_basis says '$196M cash'; live cash $114M",
 "fields": [
 "peak_basis"
+]
+},
+{
+"t": "FBIO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Triplex CMV readout' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "INCY",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Povorcitinib EU HS decision and PN Ph3 (STOP-PN1/2) Q4 2026;' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -144,12 +1056,42 @@
 ]
 },
 {
+"t": "EOLS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Evolysse Sculpt FDA approval expected by year-end 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "LCTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'OpRegen (Roche) geographic-atrophy Ph2 data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "OTLK",
 "check": "text_cash",
 "severity": "low",
 "detail": "ol_sum says '$11M of cash'; live cash $41M",
 "fields": [
 "ol_sum"
+]
+},
+{
+"t": "OTLK",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ONS-5010 (LYTENAVA) US launch (wet AMD)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -162,12 +1104,62 @@
 ]
 },
 {
+"t": "KOD",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'KSI-101 PEAK Ph3 topline Dec 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "OCS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'privosegtor acute MS IND clearance Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "SRZN",
 "check": "text_cash",
 "severity": "low",
 "detail": "pitch says '$100M cash'; live cash $276M",
 "fields": [
 "pitch"
+]
+},
+{
+"t": "IRD",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'LCA5 Ph3 dosing starts Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "LENZ",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Reorganization completion Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "SPRY",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'neffy commercial reset (anaphylaxis)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -198,12 +1190,252 @@
 ]
 },
 {
+"t": "AGMB",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'STENOVA OLE data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "EPRX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'EP-104GI RESOLVE Ph2b placebo-controlled topline (EoE)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ABVX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Obefazimod UC NDA submission' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ODTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'OD-001 (RIPK2) randomized Ph2b' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "PALI",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'PALI-2108 ASCENTRA-UC Ph2 start (ulcerative colitis)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IPSC",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'iPSC-islet IND submission + first clinical data (T1D)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "VTVT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Ph2a hybrid closed-loop study start (type 1 diabetes)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "SABS",
 "check": "text_cash",
 "severity": "low",
 "detail": "pitch says '$205M cash'; live cash $472M",
 "fields": [
 "pitch"
+]
+},
+{
+"t": "MGTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'EMA MAA submission for bota-vec Dec 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "TVTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Civorebrutinib US IND by YE26; CEO transition Dec 1' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "VERA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Atacicept full-approval sBLA submission (IgAN)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "JBIO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'EVERGREEN Ph3 start Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CLYM",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Budoprutug PrisMN membranous cohorts' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ATYR",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Efzofitimod global Ph3 initiation (sarcoidosis)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "DNTH",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Claseprubart CAPTIVATE (CIDP) Part B update' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ANNX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'US BLA submission (tanruprubart, GBS) guided Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "TGTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'SubQ BRIUMVI Ph3 topline (around YE2026 or early 2027)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "TLSA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Foralumab INFORM-MS Ph2a topline (nSPMS)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "HCM",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Sovleplenib NMPA (wAIHA/ITP) decisions' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "KNSA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'KPL-1161 Ph1 start by end 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CRDL",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'enrollment completes end Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "MIRM",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Brelovitug HDV topline Q4 2026 (AZURE-4 per PR)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "PRQR",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Dec 2026 full AX-0810 Ph1 dataset' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ADMA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FY2026 revenue vs guidance; capacity expansion' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "PHAR",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Leniolisib pediatric APDS PDUFA + EU launch' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -225,12 +1457,152 @@
 ]
 },
 {
+"t": "ELDN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Ph3 kidney-transplant initiation' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "QTTB",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Q4 2026 regulatory discussions' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "KYMR",
 "check": "text_cash",
 "severity": "low",
 "detail": "pitch says '$1.6B cash'; live cash $3,321M",
 "fields": [
 "pitch"
+]
+},
+{
+"t": "NKTR",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Ph3 ZENITH alopecia areata trial start (December 2026)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "TTRX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'GX-03 (topical IL-36/IL-31) Stage-2 topline (atopic dermatit' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IFRX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'INF904 (oral C5aR1) HS Ph2b initiation' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "AVTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FDA feedback on abdakibart HS Ph3 plan by YE 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "XBIT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'V-SPINE Ph2 (axSpA) enrollment/first data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CUE",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'CUE-221 (long-acting anti-IgE) CSU Ph2 (China)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "FATE",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FT819 (iPSC CAR-T) RECLAIM-LN dosing' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IMVT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FDA discussions on D2T RA path by YE2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ANAB",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'GSK/Tesaro litigation judgment Q4 2026-Q1 2027; Jemperli roy' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "INVA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'GSK royalty streams; XACDURO ex-US licensing' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ARMP",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FDA Breakthrough Therapy Designation granted; Phase 3 protoc' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "SPRO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'UTEBZI (legacy asset) US launch (GSK) + milestones' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -261,12 +1633,352 @@
 ]
 },
 {
+"t": "CRMD",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'DefenCath revenue vs raised FY26 guide' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "VALN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Pfizer VLA15 (Lyme) regulatory filing decision' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "SIGA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'pediatric Ph1 results by YE2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "VIR",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Tobevibart' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ABUS",
+"check": "next_cat_none",
+"severity": "med",
+"detail": "no dated upcoming event in the schedule: the call has no test on file",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "DTIL",
 "check": "text_cash",
 "severity": "low",
 "detail": "pitch says '$82M cash'; live cash $225M",
 "fields": [
 "pitch"
+]
+},
+{
+"t": "DTIL",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'PBGENE-DMD initial safety data targeted year-end 2026; ELIMI' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ENTA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Zelicapavir (oral RSV antiviral) registrational trial' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "PGEN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'AdenoVerse pipeline update' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ASMB",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Gilead GS-1179 Ph2 start (recurrent genital herpes)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "INO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'VOCERYQ ordering/shipping start (~late Dec 2026), full launc' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "AKBA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Vafseo (oral HIF-PHI) US launch ramp (dialysis anemia)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "BEAM",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Risto-cel updated data + BLA submission as early as YE2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "KMDA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for '2026 Plasma-portfolio revenue growth + capacity expansion' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "VCRE",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Buloxibutid ASPIRE Ph2b futility / FVC analysis (IPF)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "KRRO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'KRRO-121 (RNA editing) IND / first-in-human (urea cycle)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ENTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'EB613 Ph3 first site activation late 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IONS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'EU approval decision for TRYNGOLZA in sHTG (CHMP positive), ' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ARWR",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Plozasiran sHTG sNDA submission (6-month priority review)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "EDIT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'First patient dosing by YE2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "PTCT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ST-920 Fabry rolling BLA completion; Sephience revenue ramp' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ASND",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'European Commission decision on YUVIWEL (navepegritide) expe' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IRON",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Bitopertin APOLLO Ph3 topline (EPP, post-CRL)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "DNLI",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Q4 2026 AVLAYAH revenue guide $30-32M' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "RARE",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'UX701 Wilson disease data + PRV close' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "PLYX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'SOTERIA first patient dosed (company-guided trial initiation' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "SPRB",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'BLA submission for TA-ERT in MPS IIIB, guided December 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "XERS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'XP-8121 Ph3 Cornerstone start by YE2026 (topline late 2028, ' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "MBX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'MBX 4291 12-week MAD data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ARCT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ARCT-032 12-week Ph2b data (Class I CF)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "NAMS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'PREVAIL interim analysis Q4 26 (results Q1 27)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "GLUE",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'MRT-8102 GEMINI-1 gout Ph2 start Q4 2026 (data 2H 2027)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "AMRN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Strategic review (Barclays) outcome, no date guided; Q4 posi' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "MDGL",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Rezdiffra F4c MASH-cirrhosis (OUTCOMES) + ex-US launch' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ALT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FDA End-of-Phase 2 meeting for AUD (Dec 2026)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -285,6 +1997,96 @@
 "detail": "call_reason says 'peak is ~$1.2B'; live peak $2,500M",
 "fields": [
 "call_reason"
+]
+},
+{
+"t": "GPCR",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Q4 2026 topline: 44-wk body-composition, 30-wk T2D and SWITC' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "WVE",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'WVE-006 600mg multidose data Q4'26' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "GUTS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'De Novo submission late Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "RANI",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'RT-114 Ph1a expansion data by year-end 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "EWTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'EDG-7500 Phase 3 HCM initiation' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "SRPT",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Q4 2026 SRP-1003 (DM1) and SRP-1001 (FSHD) MAD data; Q4 ELEV' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "SLDB",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'FDA meeting on accelerated approval pathway (late Q4 2026)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "RGNX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Sura-vec wet AMD pivotal topline Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "TRDA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ENTR-601-44 Cohort 2 (12mg/kg) MAD data (DMD exon 44)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -315,12 +2117,102 @@
 ]
 },
 {
+"t": "BHVN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'BHV-1400 IgAN Ph3 start 4Q26' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "OVID",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'OV329 (GABA-AT) Ph2 DBPC initiation (focal epilepsy)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CAMP",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ASCEND Ph1/2 first patient dosed, guided by year-end 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "PRTA",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Prasinezumab next-step / Roche decision (Parkinson's)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "DSGN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Q4'26 registrational-path update (DT-216P2)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "NGEN",
 "check": "text_cash",
 "severity": "low",
 "detail": "call_reason says '$80M cash'; live cash $56M",
 "fields": [
 "call_reason"
+]
+},
+{
+"t": "NGEN",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Type B FDA meeting request' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "AVXL",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'US AD Ph3 design / Rett RS-005 start; FY2026 10-K update' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "VYGR",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'VY7523 tau-PET/clinical data (Q4 2026 per company guidance)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ACOG",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'CONVERGE real-world evidence dataset update, December 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {
@@ -333,12 +2225,232 @@
 ]
 },
 {
+"t": "ATHE",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ATH434 MSA Ph3 initiation' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ACIU",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ACI-7104 antibody characterization data by YE2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "NGNE",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'NGN-401 (MECP2) pivotal design/more data (Rett)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "LXRX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Zynquista NDA resubmission' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "OKYO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'OK-101 (urcosimod) NEPTUNE pivotal initiation + BTD' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ANIK",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Cingal (HA' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "HALO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Partner SC launches; new ENHANZE deals' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "COLL",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Q4 2026 $50M ASR final settlement; FY26 guidance delivery; B' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "DFTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Lysergide pre-NDA meeting (GAD)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "GHRS",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'GH001 (inhaled 5-MeO-DMT) Ph3 start (treatment-resistant dep' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "HELP",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'HLP003 (deuterated psilocybin) APPROACH Ph3 topline (MDD)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "NRXP",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Rolling NRX-100 NDA submission by year-end 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ACHV",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Cytisinicline NDA resubmission (post-CRL)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "OBX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Updated OBX-115 (amsoki-cel) Ph1/2 melanoma data (SITC)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ATTO",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'ATTO-1310 (long-acting anti-IL-31) full Ph1 data' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "BLSM",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'BH-30643 end-of-Ph1 FDA meeting (EGFR-mut NSCLC)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
 "t": "VRXA",
 "check": "text_cash",
 "severity": "low",
 "detail": "ol_sum says '$2M of cash'; live cash $55M",
 "fields": [
 "ol_sum"
+]
+},
+{
+"t": "MSLE",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'TRAILHEAD adult 12-month data by end 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "HROW",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'NATACYN blepharitis initial data Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "IAM",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'IAM-C1 IND Q4 2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "CTY",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'CITY-TFR2 China IIT start' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "ASPE",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Phase 3 first patient dosing (biopsy collection starts by en' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "BBTX",
+"check": "next_cat_due",
+"severity": "low",
+"detail": "guided window for 'Ph2b AD start-up by end-2026' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
 ]
 },
 {

@@ -177,6 +177,29 @@
       L.push(line);if(st.bet||st.what)L.push('The bet: '+(st.bet||st.what));if(st.why_s||st.why)L.push('Why it moved: '+(st.why_s||st.why));var nx=nextOf(d);if(nx&&(nx.d||nx.e))L.push('Next: '+(nx.d?nx.d+' – ':'')+nx.e);
       var vw='Our call: '+d.c.t+'.';if(d.v&&d.v.t!=null)vw+=' We value it at about '+usd(d.v.t)+' a share'+(d.px?' ('+pct(d.v.t/d.px-1)+')':'')+'.';if(d.v&&d.v.p!=null)vw+=' Odds of success: '+Math.round(d.v.p*100)+'% ours'+(d.v.pi>=0.99?' (downside even if it works)':d.v.pi<=0.01?' (upside even if it fails)':', '+Math.round(d.v.pi*100)+'% priced in')+'.';L.push(vw);L.push('');});
     L.push('Not investment advice; this is how we see each company today.');return L.join('\n');}
+  // Dec 28 2026: "Copy for email". Friends read their portfolio in Gmail, not on the dashboard, so the button puts a real table on
+  // the clipboard (text/html, inline styles only, because Gmail drops <style> blocks) plus the plain-text message as a fallback.
+  // Our view is said in plain words, not call codes; the "not investment advice" line stays.
+  var VIEW={'STRONG BUY':'We like it a lot','LONG':'We like it','WATCH':'Wait and see','HOLD':'Wait and see','AVOID':'We would stay away','SHORT':'Looks overpriced to us','STRONG SHORT':'Looks very overpriced to us','NOT COVERED':'We don\u2019t cover it','NO DATA':'No data on this ticker'};
+  function retOf(d){if(d.ext)return {v:d.ytd,l:'this year'};if(d.ser&&d.ser.c&&d.ser.c.length>1)return {v:d.ser.c[d.ser.c.length-1]/d.ser.c[0]-1,l:'past year'};return {v:d.m12,l:'past year'};}
+  function emailHtml(f,D){var td='padding:6px 8px;border:1px solid #d9dde3;vertical-align:top;font:13px/1.35 Arial,Helvetica,sans-serif;color:#1f2933',th=td+';background:#f2f4f7;font-weight:bold;text-align:left';
+    var col=function(v){return v==null||!isFinite(v)?'#1f2933':v>=0?'#0a7a33':'#b42318';};
+    var rows=D.map(function(d){var st=d.st||{},r=retOf(d),nx=nextOf(d),vw=VIEW[d.c&&d.c.t]||(d.c&&d.c.t)||'';
+      if(d.v&&d.v.t!=null&&d.px&&/BUY|LONG|SHORT/.test(d.c&&d.c.t||''))vw+='. We think it is worth about '+usd(d.v.t)+' a share ('+pct(d.v.t/d.px-1)+')';
+      return '<tr><td style="'+td+'"><b>'+E(d.t)+'</b>'+(d.nm?'<br><span style="color:#5f6b7a">'+E(d.nm)+'</span>':'')+'</td>'+
+        '<td style="'+td+';text-align:right;white-space:nowrap">'+(d.px!=null?usd(d.px):'—')+'</td>'+
+        '<td style="'+td+';text-align:right;white-space:nowrap;color:'+col(r.v)+'"><b>'+pct(r.v)+'</b></td>'+
+        '<td style="'+td+'">'+E(clean(st.bet||st.what||''))+'</td>'+
+        '<td style="'+td+'">'+E(clean(st.why_s||st.why||''))+'</td>'+
+        '<td style="'+td+'">'+(nx?(nx.d?'<b>'+E(nx.d)+'</b>: ':'')+E(clean(nx.e)):'—')+'</td>'+
+        '<td style="'+td+'">'+E(vw)+'</td></tr>';}).join('');
+    return '<div style="font:14px/1.4 Arial,Helvetica,sans-serif;color:#1f2933"><p style="margin:0 0 8px">Hi '+E(f.name)+', here is where your biotech stocks stand (prices as of '+E(dt(PXD)||'the latest refresh')+').</p>'+
+      '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d9dde3"><tr><th style="'+th+'">Stock</th><th style="'+th+';text-align:right">Price</th><th style="'+th+';text-align:right">Past year</th><th style="'+th+'">The bet</th><th style="'+th+'">What happened</th><th style="'+th+'">What is next</th><th style="'+th+'">Our view</th></tr>'+rows+'</table>'+
+      '<p style="margin:8px 0 0;color:#5f6b7a;font-size:12px">Not investment advice; this is how we see each company today.</p></div>';}
+  function copyMail(f,D,btn){var lab=btn.textContent,ok=function(){btn.textContent='Copied: paste into the email \u2713';setTimeout(function(){btn.textContent=lab;},2200);},plain=message(f,D);
+    try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([emailHtml(f,D)],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]).then(ok,function(){navigator.clipboard.writeText(plain).then(ok,function(){btn.textContent='Copy blocked';});});return;}
+      navigator.clipboard.writeText(plain).then(ok,function(){btn.textContent='Copy blocked';});}catch(e){btn.textContent='Copy blocked';}}
+  window.FRIENDS_EMAIL=function(id){var L=(LIST&&LIST.length?LIST:friends()),f=L.filter(function(x){return x.id===id;})[0]||L[0];return f?emailHtml(f,(f.holdings||[]).map(cardData)):'';};
   function roHtml(){if(MSG)return '<div class="fr-ro fr-err">'+E(MSG)+'</div>';if(LIVE&&CANW===false)return '<div class="fr-ro">Only editors of this dashboard can change portfolios.</div>';if(LIVE)return '';
     return '<div class="fr-ro">Showing the saved portfolios. Open the published dashboard to add friends or change holdings.</div>';}
   function editHtml(f){if(!S.edit||!canEdit())return '';
@@ -193,7 +216,7 @@
     var chips=L.map(function(x){return '<button type="button" class="fr-chip'+(f&&x.id===f.id?' on':'')+'" data-f="'+E(x.id)+'">'+E(x.name)+' ('+(x.holdings||[]).length+')</button>';}).join('');
     return '<div class="v3 v3-wide" id="fr-root"><h2>Friends’ portfolios</h2><div class="v3-sub">Each holding at a glance: the past year’s price, why it moved, why someone bought it, and our verdict. Prices as of '+E(dt(PXD)||'the latest refresh')+'; our numbers update with the dashboard.</div>'+
       '<div id="fr-ro">'+roHtml()+'</div>'+
-      '<div class="fr-bar">'+chips+(canEdit()?'<button type="button" class="fr-btn" id="fr-ed">'+(S.edit?'Done editing':'Edit portfolios')+'</button>':'')+(f?'<button type="button" class="fr-btn" id="fr-copy">Copy as a message</button>':'')+'</div>'+
+      '<div class="fr-bar">'+chips+(canEdit()?'<button type="button" class="fr-btn" id="fr-ed">'+(S.edit?'Done editing':'Edit portfolios')+'</button>':'')+(f?'<button type="button" class="fr-btn" id="fr-copy" title="Copies a table that pastes into Gmail or Outlook as a table (plain text where tables are not supported)">Copy for email</button>':'')+'</div>'+
       editHtml(f)+(f?sumHtml(D)+logHtml(D)+'<div class="fr-list">'+listHtml(D)+'</div>':'<p class="v3-sub">No portfolios yet.</p>')+
       '<div class="fr-meth">Our value per share and the “if the main drug fails” price are the same numbers as on each company’s card: our risk-adjusted value at calibrated odds, and what is left (mostly cash) if the lead program fails. “Priced in” is the success odds today’s price implies. The chart shows weekly closes over the past year on a log scale (XBI: SPDR S&amp;P Biotech ETF; VOO: Vanguard S&amp;P 500 ETF); market cap is today’s price times shares outstanding. Market is our peak-sales math (patients × share × price), so it can be checked; Data is the headline trial result with its endpoint. Stories are written in plain English from the dashboard’s data and dated in data/friends.json; names without one get an automatic summary from the latest news notes. Names we don’t cover (over $30B, such as Novo Nordisk) show a short note and no verdict. The password keeps this tab out of casual view; it does not encrypt the page’s data.</div></div>';}
   function rerender(){try{if(window.BRF&&window.BRF.rerender)window.BRF.rerender();}catch(e){}}
@@ -218,8 +241,7 @@
       var off=function(){lx.style.display='none';tip.style.display='none';};
       sv.addEventListener('mousemove',mvf);sv.addEventListener('mouseleave',off);sv.addEventListener('touchstart',mvf,{passive:true});sv.addEventListener('touchmove',mvf,{passive:true});})();
     var ed=ROOT.querySelector('#fr-ed');if(ed)ed.onclick=function(){S.edit=!S.edit;rerender();};
-    var cp=ROOT.querySelector('#fr-copy');if(cp)cp.onclick=function(){var f=cur();if(!f)return;var t=message(f,(f.holdings||[]).map(cardData)),lab=cp.textContent;
-      try{navigator.clipboard.writeText(t).then(function(){cp.textContent='Copied ✓';setTimeout(function(){cp.textContent=lab;},1800);},function(){cp.textContent='Copy blocked';});}catch(e){cp.textContent='Copy blocked';}};
+    var cp=ROOT.querySelector('#fr-copy');if(cp)cp.onclick=function(){var f=cur();if(!f)return;copyMail(f,(f.holdings||[]).map(cardData),cp);};
     var nm=ROOT.querySelector('#fr-nm'),tk=ROOT.querySelector('#fr-tk');
     var sv=ROOT.querySelector('#fr-save');if(sv)sv.onclick=function(){var f=cur(),n={id:f?f.id:'f'+Date.now().toString(36),name:(nm.value||'').trim()||(f?f.name:'Friend'),holdings:parseT(tk.value),order:f&&f.order||0};save(n);};
     var nw=ROOT.querySelector('#fr-new');if(nw)nw.onclick=function(){var n={id:'f'+Date.now().toString(36),name:(nm.value||'').trim()||'New friend',holdings:parseT(tk.value),order:friends().length};save(n);};

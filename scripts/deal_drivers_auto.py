@@ -7,7 +7,7 @@ Hand-researched lines in data/deal-drivers.json take priority on the page; this 
 table never falls back to a bare filing link or to our call text. Run weekly after ecm_universe.py / deal_history.py."""
 import json, re, sys, time, html, pathlib, datetime as dt
 root = pathlib.Path(__file__).resolve().parents[1]
-sys.argv = [sys.argv[0]]
+FULL = "--full" in sys.argv; sys.argv = [sys.argv[0]]
 src = (root / "scripts/postmortem.py").read_text()
 ns = {"__file__": str(root / "scripts/postmortem.py")}; exec(compile(src[:src.find("snaps = sorted(")], "pm_helpers", "exec"), ns)
 EU = json.load(open(root / "data/ecm-universe.json"))["rows"]
@@ -98,8 +98,15 @@ for x in DH:
     cik = CIK.get(x["t"])
     if cik: deals.setdefault(f"{x['t']}|{x['date']}", (cik, x["date"], None))
 today = dt.date.today().isoformat(); out = {}
+# Dec 28 2026: incremental. A deal's line only changes until its first post-pricing release is found or its 120-day window
+# closes; earlier lines are kept from the last run (the full rebuild timed out after an hour in a fresh container). --full rebuilds.
+_pf = root / "data/deal-drivers-auto.json"
+PREV = (json.load(open(_pf)).get("rows", {}) if _pf.exists() and not FULL else {})
 for n, (k, (cik, d, url)) in enumerate(sorted(deals.items())):
     D = dt.date.fromisoformat(d)
+    pv = PREV.get(k)
+    if pv and ("Since:" in pv.get("d", "") or (D + dt.timedelta(days=125)).isoformat() < today):
+        out[k] = pv; continue
     pre = news(cik, (D - dt.timedelta(days=7)).isoformat(), d)
     post = [z for z in news(cik, (D + dt.timedelta(days=1)).isoformat(), min(today, (D + dt.timedelta(days=120)).isoformat())) if z["h"] != "quarterly results"]
     real = [z for z in pre if z["h"] != "quarterly results"]

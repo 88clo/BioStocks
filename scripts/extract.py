@@ -5,6 +5,12 @@ import re, json, sys, pathlib
 root = pathlib.Path(__file__).resolve().parents[1]
 src = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else root / "index.html")
 s = src.read_text(encoding="utf-8")
+# Dec 28 2026: undo build.py's compression first (data-z JSON blocks, x-zjs code, the zboot/fflate scripts at the top)
+import zlib, base64
+_unz = lambda b64: zlib.decompress(base64.b64decode(b64.strip()), -15).decode("utf-8")
+s = re.sub(r'(<script type="application/json" id="[^"]+") data-z="1">(.*?)</script>', lambda m: m.group(1) + ">" + _unz(m.group(2)).replace("</", "<\\/") + "</script>", s, flags=re.S)
+s = re.sub(r'<script type="text/x-zjs" id="zjs-\d+">(.*?)</script><script>ZRUN\(\'zjs-\d+\'\)</script>', lambda m: "<script>" + _unz(m.group(1)) + "</script>", s, flags=re.S)
+s = re.sub(r'<script>!function\(f\)\{typeof module.*?</script><script>/\* Dec 28 2026: data blocks ship compressed.*?</script>', "", s, count=1, flags=re.S)
 pat = re.compile(r'(<script type="application/json" id="([^"]+)"[^>]*>)(.*?)(</script>)', re.S)
 n = 0
 def rep(m):

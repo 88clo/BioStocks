@@ -514,7 +514,7 @@
   },
   {
    "t": "NMRA",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "alz_agit",
    "stored": 21000000,
    "table": 6000000,

@@ -53,5 +53,13 @@ for p in PK['rows']:
 out = {'asof': '2026-12-07', 'n_cov': len(C), 'n_pk': len(PK['rows']), 'rows': rows, 'snap': SNAP}
 for x in rows:
     x['n2'] = short_note(x); x['c2'] = len(x['n2'])
+# Dec 28 2026: campaigns (data/outreach-campaigns.json, from scripts/plan_outreach_campaigns.py): which campaign and note variant
+# each company is in; variant B carries its own plain note (n3)
+CP = json.load(open(D / 'outreach-campaigns.json')) if (D / 'outreach-campaigns.json').exists() else {}
+for x in rows:
+    a = (CP.get('assign') or {}).get(x['t'])
+    if a: x['cp'] = a['c']; x['cv'] = a['v']
+    if a and a['v'] == 'B' and (CP.get('notes_b') or {}).get(x['t']): x['n3'] = CP['notes_b'][x['t']]; x['c3'] = len(x['n3'])
+if CP: out['camp'] = CP.get('campaigns', [])
 (D / 'outreach.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print('outreach.json', len(rows), 'rows', (D / 'outreach.json').stat().st_size // 1024, 'KB')

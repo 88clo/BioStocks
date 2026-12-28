@@ -13,6 +13,8 @@ Checks (severity high / med / low):
   peak_build         patients x net price more than 25% off the peak sales we use
   peak               peak fails a plausibility check: patients vs the eligible pool, one-time therapy pool use, price range, no basis (scripts/peak_check.py)
   next_cat_past      the next catalyst's window has already closed
+  next_cat_due       the next catalyst's guided window closes within 7 days with no result (Dec 28 2026)
+  next_cat_none      a long/short call with no dated upcoming event (Dec 28 2026)
   stale_inputs       the stale scan holds the name out (news after our inputs)
   alias_dup          a pipeline program that is the lead under another name, not folded on the card
   garbled_number     numbers split by a stray space ('n=2, 221')
@@ -96,6 +98,11 @@ for r in D:
         add(t, "peak_build", "low", f"{tr:,.0f} x ${npz:,.0f} = ${tr*npz/1e6:,.0f}M vs peak ${pk/1e6:,.0f}M", ["treated", "net_price", "peak_sales"])
     nc = r.get("next_cat") or {}
     if nc.get("d") and nc["d"] < TODAY: add(t, "next_cat_past", "med", f"next catalyst '{str(nc.get('e'))[:60]}' window ended {nc['d']}", ["cat_sched", "next_cat"])
+    # Dec 28 2026: guided windows about to close with no result, and calls with nothing dated ahead (GPCR / RGNX 4Q26 toplines)
+    elif nc.get("d") and (dt.date.fromisoformat(nc["d"]) - dt.date.fromisoformat(TODAY)).days <= 7 and nc.get("s", nc["d"]) < nc["d"]:
+        add(t, "next_cat_due", "low", f"guided window for '{str(nc.get('e'))[:60]}' closes {nc['d']} with no result recorded: check for a slip", ["cat_sched", "next_cat"])
+    if call in LONGC + SHORTC and not nc.get("d") and not any(x.get("st") == "up" and x.get("d") and x["d"] >= TODAY for x in r.get("cat_sched") or []):
+        add(t, "next_cat_none", "med", "no dated upcoming event in the schedule: the call has no test on file", ["cat_sched", "next_cat"])
     if t in ST: add(t, "stale_inputs", "high", "; ".join(f"{x['date']} {x['what']}" for x in ST[t][:2]), ["inputs_reviewed"])
     drug = re.split(r"\s\+|\(\+|\bplus\b|;", str(r.get("drug") or ""))[0]   # the lead's own names, not the '+ other program' tail
     for a in assets_by_t.get(t, []):

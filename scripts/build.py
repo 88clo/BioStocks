@@ -21,6 +21,28 @@ out = re.sub(r"\{\{DATA:([A-Za-z0-9_-]+)\}\}", rep, t)
 # Dec 21 2026: build stamp in the page and in version.json; the phone app compares them and reloads when the site is newer
 import datetime as _dt; _v = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 out = out.replace("{{BUILD}}", _v); (root / "version.json").write_text(json.dumps({"v": _v}) + "\n")
+# Dec 28 2026: ship large data blocks compressed (raw deflate, base64), inflated on first read by pipeline/zboot.js.
+# 16.0 MB -> about a third. --raw keeps every block as plain JSON (for debugging or scripts/extract.py on old habits).
+if "--raw" not in sys.argv:
+    import zlib, base64
+    _raw_n = len(out.encode())
+    def _z(m):
+        body = m.group(2)
+        if len(body) < 8192: return m.group(0)
+        c = zlib.compressobj(9, zlib.DEFLATED, -15); zb = c.compress(body.replace("<\\/", "</").encode("utf-8")) + c.flush()
+        return m.group(1)[:-1] + ' data-z="1">' + base64.b64encode(zb).decode() + "</script>"
+    out = re.sub(r'(<script type="application/json" id="[^"]+">)(.*?)</script>', _z, out, flags=re.S)
+    _zn = [0]
+    def _zj(m):
+        attrs, body = m.group(1), m.group(2)
+        if len(body) < 20000 or "type=" in attrs or "src=" in attrs: return m.group(0)
+        _zn[0] += 1; c = zlib.compressobj(9, zlib.DEFLATED, -15); zb = c.compress(body.encode("utf-8")) + c.flush()
+        return f'<script type="text/x-zjs" id="zjs-{_zn[0]}">' + base64.b64encode(zb).decode() + f"</script><script>ZRUN('zjs-{_zn[0]}')</script>"
+    out = re.sub(r"<script([^>]*)>(.*?)</script>", _zj, out, flags=re.S)
+    _boot = "<script>" + (root / "pipeline/vendor/fflate-0.8.2.umd.js").read_text(encoding="utf-8") + "</script><script>" + (root / "pipeline/zboot.js").read_text(encoding="utf-8") + "</script>"
+    _hi = out.find('<meta charset="UTF-8">'); _hi = _hi + len('<meta charset="UTF-8">') if _hi >= 0 else out.find("<head>") + 6  # charset must stay in the first 1 KB
+    out = out[:_hi] + _boot + out[_hi:]
+    print(f"compressed data blocks: {_raw_n/1e6:.1f} MB -> {len(out.encode())/1e6:.1f} MB")
 (root / "index.html").write_text(out, encoding="utf-8")
 print(f"built index.html {len(out)//1024} KB")
 

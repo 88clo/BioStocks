@@ -42,6 +42,7 @@ if "--digest" not in sys.argv:
     run("scripts/peak_build.py"); run("scripts/stale_scan.py", t=1800); run("scripts/consistency_check.py"); run("scripts/benchmark_check.py")
     if PRICES: run("scripts/mark_book.py")
     run("scripts/odds_framework.py")
+    run("scripts/nc_sync.py")  # Dec 28 2026: 'Next:' line follows the schedule
     run("scripts/text_tokens.py")  # Dec 18 2026: stale caps/odds in prose -> live tokens  # Dec 18 2026: odds from base rates + recorded evidence
     run("scripts/peak_build.py")  # Dec 19 2026: peak arithmetic shown on every card
     run("scripts/build.py", t=1800)

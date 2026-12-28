@@ -6,9 +6,12 @@ Run: python3 scripts/weekly.py            (about 25-40 minutes, mostly SEC and p
      python3 scripts/weekly.py --digest   (only rewrite the digest from what is on disk)"""
 import json, subprocess, sys, pathlib, datetime as dt
 root = pathlib.Path(__file__).resolve().parents[1]
+SKIPPED = []
 def run(*a, t=2400):
     print("$", " ".join(a), flush=True)
-    r = subprocess.run([sys.executable, *a], cwd=root, capture_output=True, text=True, timeout=t)
+    try: r = subprocess.run([sys.executable, *a], cwd=root, capture_output=True, text=True, timeout=t)
+    except subprocess.TimeoutExpired:  # Dec 28 2026: a slow step is skipped (its last output kept), not the end of the run
+        print("   SKIPPED: timed out after", t, "s; its data from the last run is kept", flush=True); SKIPPED.append(a[0]); return False, ""
     tail = (r.stdout.strip().splitlines() or [""])[-1]
     print("  ", tail if r.returncode == 0 else "FAILED: " + (r.stderr.strip().splitlines() or [""])[-1], flush=True)
     return r.returncode == 0, r.stdout
@@ -46,6 +49,7 @@ if "--digest" not in sys.argv:
     run("scripts/fetch_opex.py", t=1800); run("scripts/build_pipeline_programs.py")  # DCF engine v4 (Dec 18 2026): company R&D/SG&A and the programs beyond the lead
     run("scripts/odds_framework.py")  # Dec 18 2026: odds from base rates + recorded evidence (data/odds-framework.json)
     run("scripts/text_tokens.py")  # Dec 18 2026: stale caps/odds in prose -> live tokens
+    run("scripts/nc_sync.py")  # Dec 28 2026: the 'Next:' line follows the schedule once its event has passed
     run("scripts/peak_build.py")  # Dec 19 2026: peak arithmetic shown on every card
     run("scripts/build.py", "--no-audit")
     run("scripts/stale_scan.py", t=3600); run("scripts/pool_map.py", "--apply"); run("scripts/consistency_check.py"); run("scripts/benchmark_check.py"); run("scripts/build.py", "--no-audit")  # benchmark_check: bars vs best competitor data (Dec 17 2026)  # consistency check (Dec 17 2026); pool_map keeps r.pool_key current with the shared pool table (Dec 18 2026)
@@ -101,6 +105,9 @@ if CS.get("summary"):
     sm = CS["summary"]; hi = [o for o in CS.get("rows", []) if o["severity"] == "high"]
     BF = json.load(open(root / "data/benchmark-flags.json")) if (root / "data/benchmark-flags.json").exists() else {}
     if BF.get("flags"): L[4:4] = ["**Benchmarks to update:** " + str(len(BF["flags"])) + " (" + "; ".join(f"{f['t']} vs {f['peer']} {f['endpoint']}" for f in BF["flags"][:8]) + ")", ""]
+    # Dec 28 2026: guided events that slipped or are about to close, for names in the book (GPCR / RGNX 4Q26 lesson)
+    od = [o for o in CS.get("rows", []) if o["check"] in ("next_cat_past", "next_cat_due", "next_cat_none") and o["t"] in book]
+    if od: L[4:4] = ["**Book names with a guided event overdue or closing this week:** " + "; ".join(f"{o['t']} ({'overdue' if o['check'] == 'next_cat_past' else 'nothing dated' if o['check'] == 'next_cat_none' else 'closes this week'}): {o['detail'].split(chr(39))[1][:60] if chr(39) in o['detail'] else ''}" for o in od[:12]), ""]
     L[4:4] = [f"**Consistency:** {sm['issues']} issues, {sm['high']} high" + (" (" + "; ".join(f"{o['t']} {o['check']}" for o in hi[:8]) + ")" if hi else "") + " · " + ", ".join(f"{k} {v}" for k, v in sm.get("by_check", {}).items()), ""]
 PCK = json.load(open(root / "data/price-check.json")).get("rows", []) if (root / "data/price-check.json").exists() else []
 pf = [o for o in PCK if o.get("flag")]
@@ -112,5 +119,6 @@ try:
     _SL = json.load(open(root / "data/snapshot-latest.json"))
     L[2:2] = ["**Snapshot (" + _SL["asof"] + "):**"] + _sm.bullets(_SL, _SL.get("diff")) + [""]
 except Exception as _e: print("snapshot bullets skipped:", _e)
+if SKIPPED: L += ["", "**Steps skipped (timed out; last run's data kept):** " + ", ".join(x.replace("scripts/", "") for x in SKIPPED)]
 (root / "data/weekly-digest.md").write_text("\n".join(L))
 print("\n".join(L))
