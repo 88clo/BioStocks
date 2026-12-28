@@ -17,7 +17,7 @@ for t in snap: assign.setdefault(t, {"c": "c1", "v": "none"})
 CR = {"STRONG BUY": 0, "STRONG SHORT": 0, "LONG": 1, "SHORT": 1, "WATCH": 2, "AVOID": 3, "HOLD": 3}
 def plain(r):  # Dec 28 2026: same voice as note A, without the congratulations, so the test isolates the specific hook
     co = r['co'] + ("'" if r['co'].endswith('s') else "'s")
-    return f"Hi {r['fi']}, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following {co} progress. Would love to stay in touch."
+    return f"Hi {r['fi']}, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed {co} progress. Happy to stay in touch."
 if not any(v["c"] == "c2" for v in assign.values()):
     cand = [r for r in O["rows"] if not r.get("pk") and r["t"] not in assign and r.get("fi") and r.get("uk") == "profile" and not r.get("no")
             and re.search(r"\bCFO\b|Finance|Financial", r.get("ti") or "") and CG.get(r["t"]) and r.get("n2")]

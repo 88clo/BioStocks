@@ -32,8 +32,8 @@
     "2027-02-06"
    ],
    "status": "planned",
-   "n": 80,
-   "what": "80 CFOs not contacted in campaign 1, highest priority first, with a short note. Every other name down the list gets note A or note B.",
+   "n": 100,
+   "what": "100 CFOs not contacted in campaign 1, highest priority first, with a short note. Every other name down the list gets note A or note B.",
    "learn": "Does a short note beat no note (vs campaign 1), and does a specific congratulations (A) beat a plain line (B)? With about 40 a side, only a gap of 20 points or more is a clear answer.",
    "variants": {
     "A": "Specific: congratulations on a recent milestone (under 200 characters)",
@@ -531,148 +531,19 @@
    "c": "c1",
    "v": "none"
   },
-  "NTLA": {
-   "c": "c2",
-   "v": "A"
-  },
-  "AGIO": {
-   "c": "c2",
-   "v": "B"
-  },
-  "LEGN": {
-   "c": "c2",
-   "v": "A"
-  },
-  "IMCR": {
-   "c": "c2",
-   "v": "B"
-  },
-  "INBX": {
-   "c": "c2",
-   "v": "A"
-  },
-  "SRRK": {
-   "c": "c2",
-   "v": "B"
-  },
-  "IMRX": {
-   "c": "c2",
-   "v": "A"
-  },
-  "OVID": {
-   "c": "c2",
-   "v": "B"
-  },
-  "SANA": {
-   "c": "c2",
-   "v": "A"
-  },
-  "TRAX": {
-   "c": "c2",
-   "v": "B"
-  },
-  "UPB": {
-   "c": "c2",
-   "v": "A"
-  },
-  "ACHV": {
-   "c": "c2",
-   "v": "B"
-  },
-  "CRBP": {
-   "c": "c2",
-   "v": "A"
-  },
-  "CTMX": {
-   "c": "c2",
-   "v": "B"
-  },
-  "ABEO": {
-   "c": "c2",
-   "v": "A"
-  },
-  "ALLO": {
-   "c": "c2",
-   "v": "B"
-  },
-  "XENE": {
-   "c": "c2",
-   "v": "A"
-  },
-  "SCTX": {
-   "c": "c2",
-   "v": "B"
-  },
-  "NGNE": {
-   "c": "c2",
-   "v": "A"
-  },
-  "LXEO": {
-   "c": "c2",
-   "v": "B"
-  },
   "ABVX": {
    "c": "c2",
    "v": "A"
   },
-  "WVE": {
+  "AGMB": {
    "c": "c2",
    "v": "B"
   },
-  "ZBIO": {
+  "EPRX": {
    "c": "c2",
    "v": "A"
   },
-  "RCUS": {
-   "c": "c2",
-   "v": "B"
-  },
-  "DYN": {
-   "c": "c2",
-   "v": "A"
-  },
-  "BLSM": {
-   "c": "c2",
-   "v": "B"
-  },
-  "BIOA": {
-   "c": "c2",
-   "v": "A"
-  },
-  "GUTS": {
-   "c": "c2",
-   "v": "B"
-  },
-  "VNDA": {
-   "c": "c2",
-   "v": "B",
-   "why": "moved to B Dec 28: the Dec 14 CRL makes a congratulations note wrong"
-  },
-  "CHRS": {
-   "c": "c2",
-   "v": "B"
-  },
-  "BHVN": {
-   "c": "c2",
-   "v": "A"
-  },
-  "AGEN": {
-   "c": "c2",
-   "v": "B"
-  },
-  "AUTL": {
-   "c": "c2",
-   "v": "A"
-  },
-  "ZLAB": {
-   "c": "c2",
-   "v": "B"
-  },
-  "GOSS": {
-   "c": "c2",
-   "v": "A"
-  },
-  "TRDA": {
+  "EQ": {
    "c": "c2",
    "v": "B"
   },
@@ -680,43 +551,11 @@
    "c": "c2",
    "v": "A"
   },
-  "GENB": {
+  "PALI": {
    "c": "c2",
    "v": "B"
   },
-  "IOVA": {
-   "c": "c2",
-   "v": "A"
-  },
-  "YARW": {
-   "c": "c2",
-   "v": "B"
-  },
-  "RIGL": {
-   "c": "c2",
-   "v": "A"
-  },
-  "IPHA": {
-   "c": "c2",
-   "v": "B"
-  },
-  "VERA": {
-   "c": "c2",
-   "v": "A"
-  },
-  "MESO": {
-   "c": "c2",
-   "v": "B"
-  },
-  "VRDN": {
-   "c": "c2",
-   "v": "A"
-  },
-  "IONS": {
-   "c": "c2",
-   "v": "B"
-  },
-  "CLYM": {
+  "STTK": {
    "c": "c2",
    "v": "A"
   },
@@ -724,123 +563,43 @@
    "c": "c2",
    "v": "B"
   },
-  "VCEL": {
+  "TRAX": {
    "c": "c2",
    "v": "A"
   },
-  "COAG": {
+  "AVBP": {
    "c": "c2",
    "v": "B"
   },
-  "DMAC": {
+  "BBOT": {
    "c": "c2",
    "v": "A"
   },
-  "STTK": {
+  "BCAX": {
    "c": "c2",
    "v": "B"
   },
-  "ABSI": {
+  "BDTX": {
    "c": "c2",
    "v": "A"
   },
-  "KURA": {
+  "BLSM": {
    "c": "c2",
    "v": "B"
   },
-  "TNYA": {
+  "BNTX": {
    "c": "c2",
    "v": "A"
   },
-  "HALO": {
+  "CBIO": {
    "c": "c2",
    "v": "B"
   },
-  "OBX": {
+  "CHRS": {
    "c": "c2",
    "v": "A"
   },
-  "TNGX": {
-   "c": "c2",
-   "v": "B"
-  },
-  "CRSP": {
-   "c": "c2",
-   "v": "A"
-  },
-  "ZYME": {
-   "c": "c2",
-   "v": "B"
-  },
-  "MPLT": {
-   "c": "c2",
-   "v": "A"
-  },
-  "ANNX": {
-   "c": "c2",
-   "v": "B"
-  },
-  "MLYS": {
-   "c": "c2",
-   "v": "A"
-  },
-  "IMNM": {
-   "c": "c2",
-   "v": "B"
-  },
-  "UNCY": {
-   "c": "c2",
-   "v": "A"
-  },
-  "RAPP": {
-   "c": "c2",
-   "v": "B"
-  },
-  "BNTC": {
-   "c": "c2",
-   "v": "A"
-  },
-  "FATE": {
-   "c": "c2",
-   "v": "B"
-  },
-  "IMTX": {
-   "c": "c2",
-   "v": "A"
-  },
-  "CING": {
-   "c": "c2",
-   "v": "B"
-  },
-  "RLMD": {
-   "c": "c2",
-   "v": "A"
-  },
-  "IMMX": {
-   "c": "c2",
-   "v": "B"
-  },
-  "GALT": {
-   "c": "c2",
-   "v": "A"
-  },
-  "HELP": {
-   "c": "c2",
-   "v": "B"
-  },
-  "ELDN": {
-   "c": "c2",
-   "v": "A"
-  },
-  "DFTX": {
-   "c": "c2",
-   "v": "B"
-  },
-  "PALI": {
-   "c": "c2",
-   "v": "A"
-  },
-  "VOR": {
+  "CRBP": {
    "c": "c2",
    "v": "B"
   },
@@ -851,49 +610,384 @@
   "MAIA": {
    "c": "c2",
    "v": "B"
+  },
+  "MGNX": {
+   "c": "c2",
+   "v": "B",
+   "why": "moved to B Dec 28: recent setback makes a congratulations note wrong"
+  },
+  "MOLN": {
+   "c": "c2",
+   "v": "B"
+  },
+  "NBTX": {
+   "c": "c2",
+   "v": "A"
+  },
+  "NUVB": {
+   "c": "c2",
+   "v": "B"
+  },
+  "PYXS": {
+   "c": "c2",
+   "v": "A"
+  },
+  "SMMT": {
+   "c": "c2",
+   "v": "B"
+  },
+  "WHWK": {
+   "c": "c2",
+   "v": "A"
+  },
+  "XLO": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ZLAB": {
+   "c": "c2",
+   "v": "A"
+  },
+  "ABCL": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ALKS": {
+   "c": "c2",
+   "v": "A"
+  },
+  "CAMP": {
+   "c": "c2",
+   "v": "B"
+  },
+  "DMAC": {
+   "c": "c2",
+   "v": "A"
+  },
+  "DRUG": {
+   "c": "c2",
+   "v": "B"
+  },
+  "HRMY": {
+   "c": "c2",
+   "v": "A"
+  },
+  "NGEN": {
+   "c": "c2",
+   "v": "B"
+  },
+  "NGNE": {
+   "c": "c2",
+   "v": "A"
+  },
+  "OVID": {
+   "c": "c2",
+   "v": "B"
+  },
+  "PRAX": {
+   "c": "c2",
+   "v": "B",
+   "why": "moved to B Dec 28: recent setback makes a congratulations note wrong"
+  },
+  "RAPP": {
+   "c": "c2",
+   "v": "B"
+  },
+  "STOK": {
+   "c": "c2",
+   "v": "A"
+  },
+  "TSHA": {
+   "c": "c2",
+   "v": "B"
+  },
+  "XENE": {
+   "c": "c2",
+   "v": "A"
+  },
+  "ABEO": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ABSI": {
+   "c": "c2",
+   "v": "A"
+  },
+  "CNXU": {
+   "c": "c2",
+   "v": "B"
+  },
+  "DERM": {
+   "c": "c2",
+   "v": "A"
+  },
+  "EOLS": {
+   "c": "c2",
+   "v": "B"
+  },
+  "KRYS": {
+   "c": "c2",
+   "v": "A"
+  },
+  "MANE": {
+   "c": "c2",
+   "v": "B"
+  },
+  "MDWD": {
+   "c": "c2",
+   "v": "A"
+  },
+  "SGMT": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ALNY": {
+   "c": "c2",
+   "v": "A"
+  },
+  "BBIO": {
+   "c": "c2",
+   "v": "B"
+  },
+  "BRVE": {
+   "c": "c2",
+   "v": "A"
+  },
+  "CYTK": {
+   "c": "c2",
+   "v": "B"
+  },
+  "EWTX": {
+   "c": "c2",
+   "v": "A"
+  },
+  "GLUE": {
+   "c": "c2",
+   "v": "B"
+  },
+  "GOSS": {
+   "c": "c2",
+   "v": "A"
+  },
+  "HUMA": {
+   "c": "c2",
+   "v": "B"
+  },
+  "IKT": {
+   "c": "c2",
+   "v": "A"
+  },
+  "KARD": {
+   "c": "c2",
+   "v": "B"
+  },
+  "LGVN": {
+   "c": "c2",
+   "v": "A"
+  },
+  "LQDA": {
+   "c": "c2",
+   "v": "B"
+  },
+  "LXEO": {
+   "c": "c2",
+   "v": "A"
+  },
+  "LXRX": {
+   "c": "c2",
+   "v": "B"
+  },
+  "MIST": {
+   "c": "c2",
+   "v": "A"
+  },
+  "MLYS": {
+   "c": "c2",
+   "v": "B"
+  },
+  "PVLA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "RCKT": {
+   "c": "c2",
+   "v": "B"
+  },
+  "RNA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "RTSN": {
+   "c": "c2",
+   "v": "B"
+  },
+  "TECX": {
+   "c": "c2",
+   "v": "A"
+  },
+  "TENX": {
+   "c": "c2",
+   "v": "B"
+  },
+  "TNYA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "ARMP": {
+   "c": "c2",
+   "v": "B"
+  },
+  "CRMD": {
+   "c": "c2",
+   "v": "A"
+  },
+  "INVA": {
+   "c": "c2",
+   "v": "B"
+  },
+  "PYPD": {
+   "c": "c2",
+   "v": "A"
+  },
+  "VALN": {
+   "c": "c2",
+   "v": "B"
+  },
+  "HALO": {
+   "c": "c2",
+   "v": "A"
+  },
+  "ROIV": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ARTV": {
+   "c": "c2",
+   "v": "A"
+  },
+  "AUTL": {
+   "c": "c2",
+   "v": "B"
+  },
+  "CGEM": {
+   "c": "c2",
+   "v": "A"
+  },
+  "FATE": {
+   "c": "c2",
+   "v": "B"
+  },
+  "SPRO": {
+   "c": "c2",
+   "v": "A"
+  },
+  "XBIT": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ZBIO": {
+   "c": "c2",
+   "v": "B",
+   "why": "moved to B Dec 28: recent setback makes a congratulations note wrong"
+  },
+  "AGIO": {
+   "c": "c2",
+   "v": "B"
+  },
+  "COAG": {
+   "c": "c2",
+   "v": "A"
+  },
+  "CTY": {
+   "c": "c2",
+   "v": "B"
+  },
+  "ETRA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "XFOR": {
+   "c": "c2",
+   "v": "B"
+  },
+  "AKBA": {
+   "c": "c2",
+   "v": "A"
+  },
+  "ELOX": {
+   "c": "c2",
+   "v": "B"
+  },
+  "MAZE": {
+   "c": "c2",
+   "v": "A"
+  },
+  "MENS": {
+   "c": "c2",
+   "v": "B"
+  },
+  "PROK": {
+   "c": "c2",
+   "v": "A"
+  },
+  "UNCY": {
+   "c": "c2",
+   "v": "B"
   }
  },
  "notes_b": {
-  "ACHV": "Hi Mark, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Achieve's progress. Would love to stay in touch.",
-  "AGEN": "Hi Garo, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Agenus' progress. Would love to stay in touch.",
-  "AGIO": "Hi Cecilia, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Agios' progress. Would love to stay in touch.",
-  "ALLO": "Hi Geoffrey, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Allogene's progress. Would love to stay in touch.",
-  "ANNX": "Hi Jennifer, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Annexon's progress. Would love to stay in touch.",
-  "BLSM": "Hi Jason, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following BlossomHill's progress. Would love to stay in touch.",
-  "CHRS": "Hi Bryan, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Coherus' progress. Would love to stay in touch.",
-  "CING": "Hi Jennifer, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Cingulate's progress. Would love to stay in touch.",
-  "COAG": "Hi Mads, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Hemab's progress. Would love to stay in touch.",
-  "CTMX": "Hi Christopher, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following CytomX's progress. Would love to stay in touch.",
-  "DFTX": "Hi Brandi, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Definium's progress. Would love to stay in touch.",
-  "FATE": "Hi Kamal, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Fate's progress. Would love to stay in touch.",
-  "GENB": "Hi Jason, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Generate's progress. Would love to stay in touch.",
-  "GUTS": "Hi Lara, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Fractyl's progress. Would love to stay in touch.",
-  "HALO": "Hi Darren, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Halozyme's progress. Would love to stay in touch.",
-  "HELP": "Hi Greg, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Helus' progress. Would love to stay in touch.",
-  "IMCR": "Hi Travis, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Immunocore's progress. Would love to stay in touch.",
-  "IMMX": "Hi Gabriel, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Immix's progress. Would love to stay in touch.",
-  "IMNM": "Hi Max, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Immunome's progress. Would love to stay in touch.",
-  "IONS": "Hi Elizabeth, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Ionis' progress. Would love to stay in touch.",
-  "IPHA": "Hi Frederic, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Innate's progress. Would love to stay in touch.",
-  "KURA": "Hi Jennifer, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Kura's progress. Would love to stay in touch.",
-  "LXEO": "Hi Louis, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Lexeo's progress. Would love to stay in touch.",
-  "MAIA": "Hi Jeffrey, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following MAIA's progress. Would love to stay in touch.",
-  "MESO": "Hi James, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Mesoblast's progress. Would love to stay in touch.",
-  "OVID": "Hi Charles, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Ovid's progress. Would love to stay in touch.",
-  "RAPP": "Hi Troy, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Rapport's progress. Would love to stay in touch.",
-  "RCUS": "Hi Robert, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Arcus' progress. Would love to stay in touch.",
-  "SCTX": "Hi David, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Scribe's progress. Would love to stay in touch.",
-  "SRRK": "Hi Vikas, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Scholar Rock's progress. Would love to stay in touch.",
-  "STTK": "Hi Andrew, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Shattuck Labs' progress. Would love to stay in touch.",
-  "SYRE": "Hi Scott, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Spyre's progress. Would love to stay in touch.",
-  "TNGX": "Hi Matthew, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Tango's progress. Would love to stay in touch.",
-  "TRAX": "Hi Ajim, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following First Tracks' progress. Would love to stay in touch.",
-  "TRDA": "Hi Kory, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Entrada's progress. Would love to stay in touch.",
-  "VNDA": "Hi Kevin, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Vanda's progress. Would love to stay in touch.",
-  "VOR": "Hi Sandesh, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Vor's progress. Would love to stay in touch.",
-  "WVE": "Hi Kyle, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Wave's progress. Would love to stay in touch.",
-  "YARW": "Hi Tyler, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Yarrow's progress. Would love to stay in touch.",
-  "ZLAB": "Hi Yajing, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Zai Lab's progress. Would love to stay in touch.",
-  "ZYME": "Hi Kristin, I'm a biotech investor at Enavate ($600M fund, NYC) and have been following Zymeworks' progress. Would love to stay in touch."
+  "ABCL": "Hi Andrew, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed AbCellera's progress. Happy to stay in touch.",
+  "ABEO": "Hi Joseph, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Abeona's progress. Happy to stay in touch.",
+  "AGIO": "Hi Cecilia, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Agios' progress. Happy to stay in touch.",
+  "AGMB": "Hi Pierre, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Agomab's progress. Happy to stay in touch.",
+  "ARMP": "Hi David, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Armata's progress. Happy to stay in touch.",
+  "AUTL": "Hi Robert, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Autolus' progress. Happy to stay in touch.",
+  "AVBP": "Hi Winston, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Arrivent's progress. Happy to stay in touch.",
+  "BBIO": "Hi Thomas, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed BridgeBio's progress. Happy to stay in touch.",
+  "BCAX": "Hi Jennifer, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Bicara's progress. Happy to stay in touch.",
+  "BLSM": "Hi Jason, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed BlossomHill's progress. Happy to stay in touch.",
+  "CAMP": "Hi Kelly, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed CAMP4's progress. Happy to stay in touch.",
+  "CBIO": "Hi Richard, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Crescent's progress. Happy to stay in touch.",
+  "CNXU": "Hi Stephen, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Conexeu's progress. Happy to stay in touch.",
+  "CRBP": "Hi Sean, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Corbus' progress. Happy to stay in touch.",
+  "CTY": "Hi Keith, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed City Tx's progress. Happy to stay in touch.",
+  "CYTK": "Hi Sung, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Cytokinetics' progress. Happy to stay in touch.",
+  "DRUG": "Hi Ryan, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Bright Minds' progress. Happy to stay in touch.",
+  "ELOX": "Hi Daniel, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Eloxx's progress. Happy to stay in touch.",
+  "EOLS": "Hi Tatjana, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Evolus' progress. Happy to stay in touch.",
+  "EQ": "Hi Bruce, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Equillium's progress. Happy to stay in touch.",
+  "FATE": "Hi Kamal, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Fate's progress. Happy to stay in touch.",
+  "GLUE": "Hi Markus, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Monte Rosa's progress. Happy to stay in touch.",
+  "HUMA": "Hi Dale, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Humacyte's progress. Happy to stay in touch.",
+  "INVA": "Hi Stephen, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Innoviva's progress. Happy to stay in touch.",
+  "KARD": "Hi Brianne, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Kardigan's progress. Happy to stay in touch.",
+  "LQDA": "Hi Michael, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Liquidia's progress. Happy to stay in touch.",
+  "LXRX": "Hi Scott, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Lexicon's progress. Happy to stay in touch.",
+  "MAIA": "Hi Jeffrey, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed MAIA's progress. Happy to stay in touch.",
+  "MANE": "Hi Dominic, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Veradermics' progress. Happy to stay in touch.",
+  "MENS": "Hi Wei, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Jyong's progress. Happy to stay in touch.",
+  "MGNX": "Hi James, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed MacroGenics' progress. Happy to stay in touch.",
+  "MLYS": "Hi Adam, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Mineralys' progress. Happy to stay in touch.",
+  "MOLN": "Hi Patrick, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Molecular Partners' progress. Happy to stay in touch.",
+  "NGEN": "Hi Keith, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed NervGen's progress. Happy to stay in touch.",
+  "NUVB": "Hi Philippe, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Nuvation's progress. Happy to stay in touch.",
+  "OVID": "Hi Charles, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Ovid's progress. Happy to stay in touch.",
+  "PALI": "Hi JD, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Palisade's progress. Happy to stay in touch.",
+  "PRAX": "Hi Timothy, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Praxis' progress. Happy to stay in touch.",
+  "RAPP": "Hi Troy, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Rapport's progress. Happy to stay in touch.",
+  "RCKT": "Hi Martin, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Rocket's progress. Happy to stay in touch.",
+  "ROIV": "Hi Richard, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Roivant's progress. Happy to stay in touch.",
+  "RTSN": "Hi Alex, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Retension's progress. Happy to stay in touch.",
+  "SGMT": "Hi Thierry, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Sagimet's progress. Happy to stay in touch.",
+  "SMMT": "Hi Manmeet, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Summit's progress. Happy to stay in touch.",
+  "SYRE": "Hi Scott, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Spyre's progress. Happy to stay in touch.",
+  "TENX": "Hi Thomas, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Tenax's progress. Happy to stay in touch.",
+  "TSHA": "Hi Kamran, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Taysha's progress. Happy to stay in touch.",
+  "UNCY": "Hi John, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Unicycive's progress. Happy to stay in touch.",
+  "VALN": "Hi Peter, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Valneva's progress. Happy to stay in touch.",
+  "XBIT": "Hi Jan-Paul, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed XBiotech's progress. Happy to stay in touch.",
+  "XFOR": "Hi David, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed X4's progress. Happy to stay in touch.",
+  "XLO": "Hi Christopher, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Xilio's progress. Happy to stay in touch.",
+  "ZBIO": "Hi Jennifer, I'm a biotech investor at Enavate ($600M fund, NYC) and have followed Zenas' progress. Happy to stay in touch."
  }
 }
