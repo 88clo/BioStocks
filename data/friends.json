@@ -59,12 +59,12 @@
    "bet": "Working IL-1β skin drug, priced below the company's cash",
    "mkt": "650K HS patients (US + EU5) × 40% moderate to severe × 6% share × $40K/yr net = $630M peak",
    "eff": "Ph2 LOTUS (n=253): HiSCR75 at week 16 42.2% and 42.9% (two doses) vs 25.6% placebo (p=0.018, 0.015); bimekizumab ~49–50%",
-   "why_s": "Its skin-disease trial worked, but by less than investors hoped next to an approved rival.",
+   "why_s": "Its skin-disease trial worked, but AbbVie's similar IL-1 drug lost most of its effect in Phase 3, which shook confidence in Avalo's numbers.",
    "next_s": "FDA feedback on the final-trial plan, ~year-end",
    "drug_s": "Abdakibart (AVTX-009): anti-IL-1β monoclonal antibody for hidradenitis suppurativa",
    "next_d": "YE26",
    "next_e": "FDA feedback on the Phase 3 plan",
-   "line": "IL-1β antibody for hidradenitis: Ph2 LOTUS hit (HiSCR75 42% vs 26% placebo), but investors wanted a bigger gap vs rivals"
+   "line": "IL-1β antibody for hidradenitis: Ph2 LOTUS hit (HiSCR75 42% vs 26% placebo), but AbbVie's IL-1α/β drug shrank from a 28-point gap in Ph2 to 8 points in its 1,400-patient Ph3 (Oct 22), so investors now doubt Avalo's Ph2 will hold up (stock −35% that day)"
   },
   "TRVI": {
    "asof": "2026-12-23",
@@ -80,7 +80,7 @@
    "drug_s": "Haduvio (oral nalbuphine ER): κ-opioid agonist / μ-opioid antagonist for chronic cough in IPF",
    "next_d": "1Q27",
    "next_e": "Chronic-cough trial re-sizing; IPF Phase 3 data 2H27",
-   "line": "Oral nalbuphine for IPF cough: Ph2b cut 24-hour cough at every dose (>60% of patients halved it); Ph3s running"
+   "line": "Oral nalbuphine for IPF cough: patients started at 25-32 coughs an hour (roughly 600-750 a day); Ph2b CORAL cut that 31-43% more than placebo at 6 weeks (43% at the top dose, JAMA); Ph3s running"
   },
   "CABA": {
    "asof": "2026-12-23",
@@ -96,7 +96,7 @@
    "drug_s": "Rese-cel (CABA-201): autologous CD19 CAR-T for refractory myositis and lupus",
    "next_d": "1Q27",
    "next_e": "Cause of the death and the FDA view",
-   "line": "CD19 CAR-T for myositis and lupus: 8 of 10 would have met the pivotal endpoint, then all trials paused after a patient died (Dec 14)"
+   "line": "CD19 CAR-T 'immune reset', all off immune drugs: myositis 6 of 6 moderate-to-major TIS response at 1 year; lupus nephritis 5 of 5 in DORIS remission; scleroderma 5 of 7 rCRISS-50, lung function (FVC) +9%. All trials paused after a patient died (Dec 14)"
   },
   "LRMR": {
    "asof": "2026-12-23",
@@ -112,7 +112,7 @@
    "drug_s": "Nomlabofusp (CTI-1601): subcutaneous frataxin fusion protein that replaces missing frataxin in Friedreich's ataxia",
    "next_d": "mid-2027",
    "next_e": "FDA approval decision",
-   "line": "Frataxin replacement for Friedreich's ataxia: every patient reached carrier-range frataxin (open-label); BLA filed Nov 9; allergic reactions in 10 of 43"
+   "line": "Frataxin replacement for Friedreich's ataxia: skin frataxin rose from ~17% of healthy levels at baseline to ~82% at 6 months (median, open-label, n=10); carriers, who have no symptoms, sit near 50%. BLA filed Nov 2026; anaphylaxis led to a slower starting dose"
   },
   "RNAC": {
    "asof": "2026-12-23",
@@ -128,7 +128,7 @@
    "drug_s": "Descartes-08: autologous mRNA BCMA CAR-T, no chemotherapy conditioning, for generalized myasthenia gravis",
    "next_d": "1Q27",
    "next_e": "Phase 3 AURORA results",
-   "line": "mRNA CAR-T for myasthenia gravis: MG-ADL down 6.6 points at 12 months after retreatment (small open study); Ph3 AURORA reads next"
+   "line": "mRNA CAR-T for myasthenia gravis, given as weekly outpatient infusions with no chemo: Ph2b (36 randomized vs placebo) cut MG-ADL by 5.5 points at month 4 and 4.8 at month 12 (n=12 evaluable); approved drugs beat placebo by ~2-3 points. 5 patients who relapsed got a second course: −6.6 at 12 months. Ph3 AURORA (~100 pts) reads Q1 2027"
   },
   "NKTR": {
    "asof": "2026-12-24",

@@ -46,7 +46,7 @@ r["pos_override_why"] = ("FDA wrote that the BLA is insufficient to file (missin
                          "was equal by arm (60.5% vs 60.6%) under an agreed SPA. Paths: file accepted after patient-level review ~40% x 75% "
                          "approval, or more follow-up first (~2029) ~0.6 x 0.35: 42% time-weighted, below the framework's 57%.")
 r["val_note"] = ("Ph3 done (DFS HR 0.70, PCa-specific HR 0.62); the FDA's biopsy objection is about balanced missing data. We value it at 42% "
-                 "odds with filing costs only (no second Ph3), so about {cash} of net cash plus a real chance at a {peak}-peak drug, against a {cap} cap.")
+                 "odds with filing costs only (no second Ph3), so {cash} of cash (about $154M after $47M of debt) plus a real chance at a {peak}-peak drug, against a {cap} cap.")
 r["call_reason"] = ("Positive SPA Ph3 (DFS HR 0.70) trading near net cash after the FDA questioned missing biopsies that were equal in both "
                     "arms; we put approval odds at 42%, far above the single digits priced in.")
 r["inputs_reviewed"] = TODAY
