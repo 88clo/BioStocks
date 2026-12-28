@@ -46,6 +46,10 @@ out = {
     ],
     "assign": assign, "notes_b": notes,
 }
+# Dec 28 2026: campaigns edited after set-up (names, descriptions, variants) are kept; only counts are refreshed
+if old.get("campaigns"):
+    keep = {c["id"]: c for c in old["campaigns"]}
+    out["campaigns"] = [dict(keep.get(c["id"], c), n=c["n"] if c["n"] is not None else keep.get(c["id"], c).get("n")) for c in out["campaigns"]]
 json.dump(out, open(P, "w"), ensure_ascii=False, indent=1)
 from collections import Counter
 print("campaigns:", Counter(v["c"] + ":" + v["v"] for v in assign.values()))
