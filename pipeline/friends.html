@@ -191,6 +191,7 @@
     var col=function(v){return v==null||!isFinite(v)?'#1f2933':v>=0?'#0a7a33':'#b42318';};
     var ph=function(x){return String(x||'').replace(/\bPhase (\d(?:\/\d)?[ab]?)\b/g,'Ph$1').replace(/\s*\((?:Q[1-4]|[1-4]Q|[12]H|H[12]|December|January|February|March|mid-|early |late )[^)]*\)\s*$/i,'').replace(/\s+(?:expected |by |in )?(?:Q[1-4]|[1-4]Q|[12]H|H[12])\s?20\d\d\s*$/i,'').replace(/^the\s+/i,'').replace(/\s+the\s+/gi,' ').replace(/^./,function(c){return c.toUpperCase();});};
     var vcol=function(ct){return /BUY|LONG/.test(ct)?'#0a7a33':/SHORT|AVOID/.test(ct)?'#b42318':'#1f2933';};
+    D=D.slice().sort(function(a,b){var x=retOf(a).v,y=retOf(b).v;x=x==null||!isFinite(x)?-1e9:x;y=y==null||!isFinite(y)?-1e9:y;return y-x;}); // Dec 28 2026: best past year first
     var rows=D.map(function(d){var st=d.st||{},r=retOf(d),nx=nextOf(d),ct=d.c&&d.c.t||'',vw=CALLW[ct]||ct;
       var line=st.line||[clean(st.bet||st.what||''),clean(st.why_s||'')].filter(Boolean).join('. ');
       var r0=d.r||{},pk=typeof r0.peak_sales==='number'?r0.peak_sales:null,od=d.v&&d.v.p!=null?d.v.p:(typeof r0.pos==='number'?r0.pos:null),nc=d.r?(r0.cash||0)-(r0.debt||0):null;
