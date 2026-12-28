@@ -203,11 +203,12 @@
         '<td style="'+td+';text-align:right;white-space:nowrap">'+(capS(d.mc)||'—')+'</td>'+
         '<td style="'+td+';white-space:nowrap">'+ms+'</td>'+
         '<td style="'+td+';white-space:nowrap">'+pn+'</td>'+
+        '<td style="'+td+';white-space:nowrap;color:'+vcol(ct)+'"><b>'+E(vw)+'</b></td>'+
         '<td style="'+td+';min-width:240px">'+E(line)+'</td>'+
         '<td style="'+td+'">'+(nx?(nx.d?'<b>'+E(nx.d)+'</b>: ':'')+E(ph(clean(nx.e))):'—')+'</td>'+
         '<td style="'+td+';text-align:right;white-space:nowrap">'+(d.px!=null?usd(d.px):'—')+'</td>'+
-        '<td style="'+td+';white-space:nowrap;color:'+vcol(ct)+'"><b>'+E(vw)+'</b></td></tr>';}).join('');
-    return '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d9dde3"><tr><th style="'+th+'">Ticker</th><th style="'+th+';text-align:right">1Y</th><th style="'+th+';text-align:right">MC</th><th style="'+th+'">Market size</th><th style="'+th+'">POS, net cash</th><th style="'+th+'">The bet</th><th style="'+th+'">What\u2019s next</th><th style="'+th+';text-align:right">Price</th><th style="'+th+'">Our view</th></tr>'+rows+'</table>';}
+        '</tr>';}).join('');
+    return '<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #d9dde3"><tr><th style="'+th+'">Ticker</th><th style="'+th+';text-align:right">1Y</th><th style="'+th+';text-align:right">MC</th><th style="'+th+'">Market size</th><th style="'+th+'">POS, net cash</th><th style="'+th+'">Our view</th><th style="'+th+'">The bet</th><th style="'+th+'">What\u2019s next</th><th style="'+th+';text-align:right">Price</th></tr>'+rows+'</table>';}
   function copyMail(f,D,btn){var lab=btn.textContent,ok=function(){btn.textContent='Copied: paste into the email \u2713';setTimeout(function(){btn.textContent=lab;},2200);},plain=message(f,D);
     try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([emailHtml(f,D)],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]).then(ok,function(){navigator.clipboard.writeText(plain).then(ok,function(){btn.textContent='Copy blocked';});});return;}
       navigator.clipboard.writeText(plain).then(ok,function(){btn.textContent='Copy blocked';});}catch(e){btn.textContent='Copy blocked';}}
