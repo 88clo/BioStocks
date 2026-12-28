@@ -1,14 +1,14 @@
 {
 "built": "2026-12-28",
 "summary": {
-"issues": 475,
+"issues": 452,
 "waived": 64,
 "high": 0,
-"names": 320,
+"names": 310,
 "by_check": {
 "alias_dup": 1,
 "balance": 57,
-"market_gap": 139,
+"market_gap": 116,
 "next_cat_due": 208,
 "next_cat_none": 4,
 "odds": 5,
@@ -38,15 +38,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "AGIO",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 88% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -244,15 +235,6 @@
 ]
 },
 {
-"t": "SNDX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 60% vs 3% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "SLS",
 "check": "next_cat_due",
 "severity": "low",
@@ -286,24 +268,6 @@
 "check": "market_gap",
 "severity": "low",
 "detail": "our odds 75% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "DMRA",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 10% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "LEGN",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 75% vs 0% priced in: write why the market is wrong (why_mkt)",
 "fields": [
 "why_mkt"
 ]
@@ -581,15 +545,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "TARA",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 43% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -975,15 +930,6 @@
 ]
 },
 {
-"t": "ZLAB",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 58% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "PBYI",
 "check": "next_cat_none",
 "severity": "med",
@@ -1305,15 +1251,6 @@
 ]
 },
 {
-"t": "ABSI",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 24% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "CNXU",
 "check": "text_cash",
 "severity": "low",
@@ -1473,24 +1410,6 @@
 ]
 },
 {
-"t": "OCUL",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 82% vs 24% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "FDMT",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 60% vs 13% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "OTLK",
 "check": "text_cash",
 "severity": "low",
@@ -1586,15 +1505,6 @@
 ]
 },
 {
-"t": "PHAT",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 55% vs 20% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "ARDX",
 "check": "market_gap",
 "severity": "low",
@@ -1636,24 +1546,6 @@
 "check": "market_gap",
 "severity": "low",
 "detail": "our odds 97% vs 69% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "BCRX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 50% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "NTLA",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 90% vs 5% priced in: write why the market is wrong (why_mkt)",
 "fields": [
 "why_mkt"
 ]
@@ -1796,15 +1688,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "VRDN",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 55% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -2172,15 +2055,6 @@
 ]
 },
 {
-"t": "NKTR",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 71% vs 9% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "TTRX",
 "check": "next_cat_due",
 "severity": "low",
@@ -2358,15 +2232,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "INVA",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 80% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -2832,15 +2697,6 @@
 ]
 },
 {
-"t": "XERS",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 76% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "MBX",
 "check": "next_cat_due",
 "severity": "low",
@@ -2911,15 +2767,6 @@
 ]
 },
 {
-"t": "ALT",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 71% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "VKTX",
 "check": "text_peak",
 "severity": "med",
@@ -2957,15 +2804,6 @@
 ]
 },
 {
-"t": "GPCR",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 85% vs 9% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "WVE",
 "check": "next_cat_due",
 "severity": "low",
@@ -2973,15 +2811,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "WVE",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 28% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -3063,15 +2892,6 @@
 ]
 },
 {
-"t": "RGNX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 71% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "TRDA",
 "check": "next_cat_due",
 "severity": "low",
@@ -3097,15 +2917,6 @@
 "detail": "val_note says 'Peak $360M'; live peak $260M",
 "fields": [
 "val_note"
-]
-},
-{
-"t": "SRRK",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 60% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -3346,15 +3157,6 @@
 ]
 },
 {
-"t": "ACAD",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 36% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "LXRX",
 "check": "next_cat_due",
 "severity": "low",
@@ -3580,15 +3382,6 @@
 "check": "market_gap",
 "severity": "low",
 "detail": "our odds 23% vs 55% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "ALNY",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 75% vs 12% priced in: write why the market is wrong (why_mkt)",
 "fields": [
 "why_mkt"
 ]
