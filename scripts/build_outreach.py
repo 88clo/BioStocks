@@ -46,7 +46,7 @@ for p in PK['rows']:
     nm = c.get('name'); co = p.get('nick') or p['name']
     q = (nm + ' ' + co) if nm else ('CFO ' + co)
     x = {'t': p['ticker'], 'co': co, 'nm': nm or '', 'ti': c.get('title') or ('Finance lead not found in filings' if not nm else ''), 'fi': first(nm) if nm else '',
-         'note': '', 'ch': 0, 'u': 'https://www.linkedin.com/search/results/people/?keywords=' + urllib.parse.quote(q), 'uk': 'search',
+         'note': '', 'ch': 0, 'u': c.get('li') or ('https://www.linkedin.com/search/results/people/?keywords=' + urllib.parse.quote(q)), 'uk': c.get('li_kind') or 'search',
          'ar': area, 'ai': ai, 'ta': p['ta'], 'tl': tl, 'tai': tai, 'rk': CR.get(p.get('call'), 3), 'er': None, 'call': p.get('call'),
          'pk': p.get('reason') or 'parked', 'mc': p.get('mc')}
     if c.get('url'): x['src'] = 'Signs the ' + (c.get('form') or 'latest filing') + ' filed ' + (c.get('d') or '') + ' (SEC).'; x['bs'] = c['url']; x['bfm'] = c.get('form')
