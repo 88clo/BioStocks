@@ -173,7 +173,7 @@ a.or-pl{color:var(--text);text-decoration:none}a.or-pl span{font-size:10px;font-
       g+='<text x="0" y="'+(y+14)+'" fill="var(--text)" font-weight="600">'+E(c.name.split(':')[0])+'</text><text x="78" y="'+(y+14)+'" fill="var(--dim)">'+E((c.name.split(': ')[1]||'').slice(0,22))+'</text>';
       g+='<rect x="'+x0+'" y="'+(y+3)+'" width="'+(x1-x0)+'" height="14" rx="3" fill="'+col+'"><title>'+E(c.name+': send '+c.send.join(' to ')+'. '+c.what)+'</title></rect>';
       (c.read||[]).forEach(function(r){var x=X(r);g+='<path d="M'+x+' '+(y+2)+'l6 8-6 8-6-8z" fill="#e3b505"><title>'+E('Read results '+r)+'</title></path>';});
-      var vs=Object.keys(c.variants||{}).filter(function(v){return v!=='none';}).map(function(v){var q=campStats(c.id,v);return v+' '+q.c+'/'+q.s;}).join(' · ');
+      var vs=Object.keys(c.variants||{}).map(function(v){var q=campStats(c.id,v);return (v==='none'?'no note':'note '+v)+' '+q.c+'/'+q.s;}).join(' · ');
       var txt=c.status==='planned'&&!st.s?(st.n?st.n+' companies, planned':'planned'):st.s+' sent · '+st.c+' accepted · '+pc(st.c,st.s);
       g+='<text x="'+(W-R+14)+'" y="'+(y+14)+'" fill="var(--text)"><tspan font-weight="600">'+E(txt)+'</tspan>'+(vs?'<tspan fill="var(--dim)"> ('+E(vs)+')</tspan>':'')+'</text>';});
     var tx=X(new Date().toISOString().slice(0,10));g+='<line x1="'+tx+'" x2="'+tx+'" y1="16" y2="'+(H-14)+'" stroke="#dc2626" stroke-dasharray="3 3"/><text x="'+(tx+3)+'" y="'+(H-3)+'" fill="#dc2626">today</text></svg>';
@@ -189,19 +189,19 @@ a.or-pl{color:var(--text);text-decoration:none}a.or-pl span{font-size:10px;font-
     var when=st==='c'?p.connected_at:st==='s'?p.sent_at:null,wd=when?new Date(when):null,wds=wd&&!isNaN(wd)?wd.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
     var stl='<label class="or-st '+st+'" title="'+((LIVE&&CANW)?'Change status':'Open the published dashboard to change status')+'"><i></i><select data-stsel'+dis+' aria-label="Status for '+E(r.t)+'"><option value="n"'+(st==='n'?' selected':'')+'>Not sent</option><option value="s"'+(st==='s'?' selected':'')+'>Sent'+(st==='s'&&wds?' '+wds:'')+'</option><option value="c"'+(st==='c'?' selected':'')+'>Connected'+(st==='c'&&wds?' '+wds:'')+'</option></select></label>';
     var pick=noteOf(r),u=safe(r.u);
-    var cp=r.cp==='c2'?'<span class="or-c2b'+(st==='n'?' due':'')+'" title="Campaign 2, note '+E(r.cv)+(st==='n'?': to send':'')+'">C2 · '+E(r.cv)+(st==='n'?' · to send':'')+'</span>':r.cp?'<span class="or-cpn">'+E((CPN[r.cp]||r.cp).replace('Campaign ','C'))+'</span>':'';
+    var cp=r.cp==='c2'?'<span class="or-c2b'+(st==='n'?' due':'')+'" title="Campaign 2, note '+E(r.cv)+(st==='n'?': to send':'')+'">C2 · '+E(r.cv==='none'?'no note':r.cv)+(st==='n'?' · to send':'')+'</span>':r.cp?'<span class="or-cpn">'+E((CPN[r.cp]||r.cp).replace('Campaign ','C'))+'</span>':'';
     var c2due=r.cp==='c2'&&st==='n';
     var h='<tr class="or-r'+(open?' open':'')+(st==='c'?' done':'')+(r.cp==='c2'?' c2':'')+(c2due?' due':'')+'" data-t="'+E(r.t)+'" tabindex="0" aria-expanded="'+open+'">';
     h+='<td class="c0">'+stl+'</td>';
     h+='<td class="c1"><span class="tk" data-tk="'+E(r.t)+'">'+E(r.t)+'</span> <span class="or-co">'+E(r.co)+'</span> '+(b.cb?b.cb(c):E(c))+cp+(r.pk?' <span class="or-cpn">parked</span>':'')+'</td>';
     var pu=safe(r.u),isP=r.uk==='profile'||r.uk==='profile_check';
     h+='<td class="c2">'+(pu&&isP?'<a class="or-nm or-pl" href="'+E(pu)+'" target="_blank" rel="noopener noreferrer" title="LinkedIn profile'+(r.uk==='profile_check'?' (likely match: check)':'')+'">'+E(r.nm||'—')+' <span aria-hidden="true">in↗</span></a>':pu?'<a class="or-nm or-pl or-srch" href="'+E(pu)+'" target="_blank" rel="noopener noreferrer" title="No profile found yet: opens a LinkedIn search for this name and company">'+E(r.nm||'Find CFO')+' <span aria-hidden="true">search↗</span></a>':'<span class="or-nm">'+E(r.nm||'—')+(r.uk==='none'?' <span class="or-cpn" title="Not on LinkedIn: reach out by email or at a conference">no LinkedIn</span>':'')+'</span>')+'<span class="or-ti">'+E(r.ti||'')+'</span>'+(r.mv?' <span class="or-tag">'+E(MOVE[r.mv]||'New role')+'</span>':'')+'</td>';
-    h+='<td class="c3"'+(pick?' data-cpnote title="Click to copy this note"':'')+'><span class="or-pv">'+(pick?E(pick):'<span class="or-none">No note: no named contact</span>')+'</span>'+(pick?'<span class="or-cpd" aria-live="polite"></span>':'')+'</td>';
+    h+='<td class="c3"'+(pick?' data-cpnote title="Click to copy this note"':'')+'><span class="or-pv">'+(pick?E(pick):'<span class="or-none">'+(r.cp==='c2'&&r.cv==='none'?'Send with no note':'No note: no named contact')+'</span>')+'</span>'+(pick?'<span class="or-cpd" aria-live="polite"></span>':'')+'</td>';
     h+='<td class="c4">'+(u?'<a class="or-btn pri" data-open href="'+E(u)+'" target="_blank" rel="noopener noreferrer" title="'+(pick?'Copies the note and opens ':'Opens ')+(r.uk==='profile'?'their LinkedIn profile':r.uk==='profile_check'?'the likely profile; check the name and company':'a LinkedIn search')+'">'+(pick?'Copy + open ↗':'Open ↗')+'</a>':'')+'<span class="or-chev" aria-hidden="true">'+(open?'▾':'▸')+'</span></td></tr>';
     if(!open)return h;
     // detail row
     var bg=[['Career',lines(r.br)],['Education',lines(r.be)],['Boards, credentials & more',lines(r.bf)]].filter(function(g){return g[1].length;});
-    var nts=r.cp==='c2'?[['cp','Campaign 2 · note '+r.cv+(r.cv==='B'?' (plain)':' (specific)'),r.cv==='B'?r.n3:r.n2,r.cv==='B'?r.c3:r.c2,r.cv==='B'?'n3':'n2']].filter(function(x){return x[2];}):[['n2','Short congrats',r.n2,r.c2,'n2'],['note','Detailed',r.note,r.ch,'note']].filter(function(x){return x[2];});
+    var nts=r.cp==='c2'&&r.cv==='none'?[]:r.cp==='c2'?[['cp','Campaign 2 · note '+r.cv+(r.cv==='B'?' (plain)':' (specific)'),r.cv==='B'?r.n3:r.n2,r.cv==='B'?r.c3:r.c2,r.cv==='B'?'n3':'n2']].filter(function(x){return x[2];}):[['n2','Short congrats',r.n2,r.c2,'n2'],['note','Detailed',r.note,r.ch,'note']].filter(function(x){return x[2];});
     var ins=(r.ins||[]).slice();if(r.src)ins.push('Contact: '+r.src);
     h+='<tr class="or-d" data-t="'+E(r.t)+'"><td colspan="5"><div class="or-dg">';
     h+='<div><div class="or-dl">Progress</div><div class="or-chk"><label><input type="checkbox" data-k="sent"'+(st!=='n'?' checked':'')+dis+'> Sent</label><label><input type="checkbox" data-k="connected"'+(st==='c'?' checked':'')+dis+'> Connected</label></div>'+(typeof p.to==='string'&&p.to.trim()?'<div class="or-m">To '+E(p.to)+'</div>':'')+(r.cp?'<div class="or-m">'+E(CPN[r.cp]||r.cp)+(r.cv&&r.cv!=='none'?', note '+E(r.cv):'')+'</div>':'')+(r.no?'<div class="or-m" style="color:var(--short)">No outreach: '+E(r.no)+'</div>':'')+'</div>';
@@ -209,7 +209,7 @@ a.or-pl{color:var(--text);text-decoration:none}a.or-pl span{font-size:10px;font-
     h+='<div>'+(bg.length?bg.map(function(g){return '<div class="or-dl">'+E(g[0])+'</div><ul class="or-bl">'+g[1].map(function(t){return '<li>'+E(t)+'</li>';}).join('')+'</ul>';}).join('')+(safe(r.bs)?'<a class="or-src" href="'+E(r.bs)+'" target="_blank" rel="noopener noreferrer">From '+E(r.bfm||'SEC filing')+' ↗</a>':''):'')+
       (ins.length?'<div class="or-dl" style="margin-top:6px">Context</div><ul class="or-bl">'+ins.map(function(t){var m=/^([^:]{3,12}): ([\s\S]*)$/.exec(t);return '<li>'+(m?'<b>'+E(m[1])+':</b> '+E(m[2]):E(t))+'</li>';}).join('')+'</ul>':'')+'</div>';
     return h+'</div></td></tr>';}
-  function noteOf(r){if(r.cp==='c2')return r.cv==='B'?(r.n3||''):(r.n2||'');return (S.nt==='note'?(r.note||r.n2):(r.n2||r.note))||'';}
+  function noteOf(r){if(r.cp==='c2'&&r.cv==='none')return '';if(r.cp==='c2')return r.cv==='B'?(r.n3||''):(r.n2||'');return (S.nt==='note'?(r.note||r.n2):(r.n2||r.note))||'';}
   function fmtM(d){var t=new Date(d+'T12:00:00');return isNaN(t)?d:t.toLocaleDateString('en-US',{month:'short',year:'numeric'});}
   function tableHtml(){var R=rows();if(!R.length)return '<div class="or-ro">No company matches these filters.</div>';
     var ca={},cs={};R.forEach(function(r){ca[r.ar]=(ca[r.ar]||0)+1;var k=r.ar+'|'+r.ta;cs[k]=(cs[k]||0)+1;});
@@ -251,7 +251,7 @@ a.or-pl{color:var(--text);text-decoration:none}a.or-pl span{font-size:10px;font-
   function copy(t,done){try{navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});}catch(e){done(false);}}
   function save(t,next){if(!DB)return;var prev=PROG[t]||{},now=new Date().toISOString();
     var rr=null;DAT.rows.some(function(x){if(x.t===t){rr=x;return true;}});
-    var to=typeof prev.to==='string'?prev.to:(next.sent&&rr?((rr.ti||'')+' '+(rr.nm||'')+(rr.cp==='c2'?' (note '+rr.cv+')':' (no note)')).trim():null);
+    var to=typeof prev.to==='string'?prev.to:(next.sent&&rr?((rr.ti||'')+' '+(rr.nm||'')+(rr.cp==='c2'&&rr.cv!=='none'?' (note '+rr.cv+')':' (no note)')).trim():null);
     var row={ticker:t,sent:next.sent,connected:next.connected,to:to,camp:prev.camp||(rr&&rr.cp)||null,var:prev.var||(rr&&rr.cv)||null,sent_at:next.sent?(prev.sent_at||now):null,connected_at:next.connected?(prev.connected_at||now):null};
     PROG[t]=row;refresh();
     DB.doc('data/team/outreach/'+t).set(row).then(function(){MSG='';},function(e){MSG='That tick was not saved'+(e&&e.code==='invalid_argument'?': only editors of this dashboard can save progress.':'. Try again.');PROG[t]=prev;if(e&&e.code==='invalid_argument')CANW=false;refresh();});}

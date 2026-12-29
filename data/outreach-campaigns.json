@@ -22,21 +22,22 @@
   },
   {
    "id": "c2",
-   "name": "Campaign 2: short note, next sub-group in each area",
+   "name": "Campaign 2: congrats note vs no note, next sub-group in each area",
    "send": [
-    "2027-01-05",
+    "2026-12-28",
     "2027-01-09"
    ],
    "read": [
     "2027-01-23",
     "2027-02-06"
    ],
-   "status": "planned",
+   "status": "sending",
    "n": 100,
-   "what": "100 CFOs: the next sub-group in each area after campaign 1 (Immunology GI and Systemic, Oncology Lung, Neuroscience Neuro, Derm and Blood, Cardio and Kidney, Infectious, Platform). All get note A: a specific congratulations where a recent milestone is verified.",
-   "learn": "Does a short note with a specific congratulations beat no note? Compare the accept rate with campaign 1 (14% logged so far, no note).",
+   "what": "100 CFOs: the next sub-group in each area after campaign 1. A note with a specific congratulations goes where there is a fresh, verified milestone and the stock isn't in a slump; otherwise (and for already-established names like Summit) the request goes with no note.",
+   "learn": "Does a short congratulations note beat no note? Compare note A with no-note requests in this campaign, and with campaign 1 (14% logged, no note). Caveat: the two groups aren't random (no-note names had no good news), so read the gap with care.",
    "variants": {
-    "A": "Specific: congratulations on a recent milestone, then who we are"
+    "A": "Congratulations on a recent milestone, after who we are",
+    "none": "No note (no fresh good news, stock slumping, or an established name)"
    }
   },
   {
@@ -540,7 +541,7 @@
   },
   "EPRX": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "EQ": {
    "c": "c2",
@@ -568,15 +569,15 @@
   },
   "AVBP": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "BBOT": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "BCAX": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "BDTX": {
    "c": "c2",
@@ -600,7 +601,7 @@
   },
   "CRBP": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "EIKN": {
    "c": "c2",
@@ -612,7 +613,7 @@
   },
   "MGNX": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "MOLN": {
    "c": "c2",
@@ -620,7 +621,7 @@
   },
   "NBTX": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "NUVB": {
    "c": "c2",
@@ -632,7 +633,7 @@
   },
   "SMMT": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "WHWK": {
    "c": "c2",
@@ -684,7 +685,7 @@
   },
   "PRAX": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "RAPP": {
    "c": "c2",
@@ -696,7 +697,7 @@
   },
   "TSHA": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "XENE": {
    "c": "c2",
@@ -704,7 +705,7 @@
   },
   "ABEO": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "ABSI": {
    "c": "c2",
@@ -712,7 +713,7 @@
   },
   "CNXU": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "DERM": {
    "c": "c2",
@@ -732,7 +733,7 @@
   },
   "MDWD": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "SGMT": {
    "c": "c2",
@@ -772,11 +773,11 @@
   },
   "IKT": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "KARD": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "LGVN": {
    "c": "c2",
@@ -796,11 +797,11 @@
   },
   "MIST": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "MLYS": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "PVLA": {
    "c": "c2",
@@ -816,7 +817,7 @@
   },
   "RTSN": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "TECX": {
    "c": "c2",
@@ -824,15 +825,15 @@
   },
   "TENX": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "TNYA": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "ARMP": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "CRMD": {
    "c": "c2",
@@ -840,11 +841,11 @@
   },
   "INVA": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "PYPD": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "VALN": {
    "c": "c2",
@@ -868,11 +869,11 @@
   },
   "CGEM": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "FATE": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "SPRO": {
    "c": "c2",
@@ -884,7 +885,7 @@
   },
   "ZBIO": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "AGIO": {
    "c": "c2",
@@ -904,11 +905,11 @@
   },
   "XFOR": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "AKBA": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "ELOX": {
    "c": "c2",
@@ -920,11 +921,11 @@
   },
   "MENS": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "PROK": {
    "c": "c2",
-   "v": "A"
+   "v": "none"
   },
   "UNCY": {
    "c": "c2",
