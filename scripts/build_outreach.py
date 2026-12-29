@@ -9,6 +9,11 @@ PN = json.load(open(D / 'outreach-parked-contacts.json'))
 PK = json.load(open(D / 'parked-data.json'))
 SNAP = json.load(open(D / 'outreach-progress-snapshot.json'))
 CG = json.load(open(D / 'outreach-congrats.json'))  # ticker -> recent milestone to congratulate on (None: nothing recent)
+# Dec 28 2026 (owner): no congratulations when the stock is in a slump (down 25%+ in a month, or 50%+ in three without a real rebound this month), since it can read wrong
+PXM = {x['ticker']: (x.get('r1m'), x.get('r3m')) for x in json.load(open(D / 'data.json'))}
+def mood_off(t):
+    m1, m3 = PXM.get(t, (None, None))
+    return (m1 is not None and m1 <= -0.25) or (m3 is not None and m3 <= -0.5 and (m1 or 0) < 0.1)
 def _poss(co): return co + ("'" if co.endswith("s") else "'s")
 ROLE_MV = {'new', 'join', 'promo', 'named', 'upcoming', 'upcoming_interim', 'expanded', 'spin'}
 def short_note(r):
@@ -16,6 +21,7 @@ def short_note(r):
     indication + phase (no trial names, abbreviations), plus the new CFO role for recent moves. Under 200 characters."""
     fi, co, m = r.get('fi'), r.get('co'), CG.get(r['t'])
     if not fi: return ''
+    if mood_off(r['t']): m = None; r = dict(r, mv=None, note='')
     if m: m = m[4:] if m.lower().startswith('the ') else m
     role = r.get('mv') in ROLE_MV or 'congrats on the new' in (r.get('note') or '')
     rl = 'new ' + ('CFO ' if 'CFO' in (r.get('ti') or '') else '') + 'role'
