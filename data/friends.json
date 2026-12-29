@@ -108,7 +108,7 @@
    "drug_s": "Rese-cel (CABA-201): autologous CD19 CAR-T for refractory myositis and lupus",
    "next_d": "1Q27",
    "next_e": "Cause of the death and the FDA view",
-   "line": "CD19 CAR-T 'immune reset', all off immune drugs: [+myositis 6/6 mod/major TIS response at 1 yr; LN 5/5 DORIS remission; scleroderma 5/7 rCRISS-50, FVC +9%]. [-All trials paused after patient died (Dec 14)]",
+   "line": "CD19 CAR-T 'immune reset' (all off immune drugs): [+myositis 6/6 mod/major TIS response at 1 yr; LN 5/5 DORIS remission; scleroderma 5/7 rCRISS-50, FVC +9%] but [-all trials paused after patient died (Dec 14)]",
    "nx": {
     "d": "1Q27",
     "e": "Cause of death; FDA view on restart"
@@ -128,7 +128,7 @@
    "drug_s": "Nomlabofusp (CTI-1601): subcutaneous frataxin fusion protein that replaces missing frataxin in Friedreich's ataxia",
    "next_d": "mid-2027",
    "next_e": "FDA approval decision",
-   "line": "Frataxin replacement for Friedreich's ataxia: [+skin frataxin ~17% → ~82% of healthy at 6 mo (carriers ~50%; n=10)]; mFARS −1.0 vs +1.6 natural history at 1 yr (open-label, n=13); [-anaphylaxis in 10 of 43 dosed, now a slower starting dose]",
+   "line": "Frataxin replacement for Friedreich's ataxia: [+skin frataxin ~17% → ~82% of healthy at 6 mo (carriers ~50%; n=10)]; mFARS −1.0 vs +1.6 natural history at 1 yr (open-label, n=13); [-anaphylaxis in 10/43 dosed, now slower starting dose]",
    "nx": {
     "d": "1Q27",
     "e": "BLA acceptance; open-label safety update"
@@ -148,7 +148,7 @@
    "drug_s": "Descartes-08: autologous mRNA BCMA CAR-T, no chemotherapy conditioning, for generalized myasthenia gravis",
    "next_d": "1Q27",
    "next_e": "Phase 3 AURORA results",
-   "line": "mRNA CAR-T for MG (weekly outpatient infusions, no chemo): [+Ph2b MG-ADL −4.1 vs −1.6 pbo at M3 (n=26)], −4.8 at M12 (no pbo). Approved: Zilbrysq −4.4 vs −2.3 pbo, Ultomiris −3.1 vs −1.4",
+   "line": "mRNA CAR-T for MG (6 weekly outpatient infusions): [+Ph2b MG-ADL −4.1 vs −1.6 pbo at M3 (n=26)], −4.8 at M12 (no pbo). Approved: Zilbrysq −4.4 vs −2.3 pbo, Ultomiris −3.1 vs −1.4",
    "nx": {
     "d": "1Q27",
     "e": "Ph3 AURORA topline"
