@@ -187,6 +187,8 @@
   // footnote (the owner writes those). "Market size" = the lead's peak sales, our odds (POS) and net cash; "Our view" uses the
   // dashboard's own call words.
   var CALLW={'STRONG BUY':'Strong buy','LONG':'Long','WATCH':'Watch','HOLD':'Hold','AVOID':'Avoid','SHORT':'Short','STRONG SHORT':'Strong short','NOT COVERED':'Not covered','NO DATA':'No data'};
+  // Dec 28 2026: in "The bet", [+good news] renders green and [-bad news] red (inline colors, so Gmail keeps them)
+  function tone(t){return E(t).replace(/\[([+-])([^\]]+)\]/g,function(m,k,x){return '<span style="color:'+(k==='+'?'#0a7d32':'#c62828')+'">'+x+'</span>';});}
   function emailHtml(f,D){var td='padding:6px 8px;border:1px solid #d9dde3;vertical-align:top;font:13px/1.35 Arial,Helvetica,sans-serif;color:#1f2933',th=td+';background:#f2f4f7;font-weight:bold;text-align:left;white-space:nowrap';
     var col=function(v){return v==null||!isFinite(v)?'#1f2933':v>=0?'#0a7a33':'#b42318';};
     var ph=function(x){return String(x||'').replace(/\bPhase (\d(?:\/\d)?[ab]?)\b/g,'Ph$1').replace(/\s*\((?:Q[1-4]|[1-4]Q|[12]H|H[12]|December|January|February|March|mid-|early |late )[^)]*\)\s*$/i,'').replace(/\s+(?:expected |by |in )?(?:Q[1-4]|[1-4]Q|[12]H|H[12])\s?20\d\d\s*$/i,'').replace(/^the\s+/i,'').replace(/\s+the\s+/gi,' ').replace(/^./,function(c){return c.toUpperCase();});};
@@ -205,7 +207,7 @@
         '<td style="'+td+';white-space:nowrap">'+ms+'</td>'+
         '<td style="'+td+';white-space:nowrap">'+pn+'</td>'+
         '<td style="'+td+';white-space:nowrap;color:'+vcol(ct)+'"><b>'+E(vw)+'</b></td>'+
-        '<td style="'+td+';min-width:240px">'+E(line)+'</td>'+
+        '<td style="'+td+';min-width:240px">'+tone(line)+'</td>'+
         '<td style="'+td+'">'+(nx?(nx.d?'<b>'+E(nx.d)+'</b>: ':'')+E(ph(clean(nx.e))):'—')+'</td>'+
         '<td style="'+td+';text-align:right;white-space:nowrap">'+(d.px!=null?usd(d.px):'—')+'</td>'+
         '</tr>';}).join('');
