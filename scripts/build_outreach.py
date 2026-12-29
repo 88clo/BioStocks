@@ -12,16 +12,16 @@ CG = json.load(open(D / 'outreach-congrats.json'))  # ticker -> recent milestone
 def _poss(co): return co + ("'" if co.endswith("s") else "'s")
 ROLE_MV = {'new', 'join', 'promo', 'named', 'upcoming', 'upcoming_interim', 'expanded', 'spin'}
 def short_note(r):
-    """Dec 28 2026 (owner's wording): senior and concise. "congrats on {milestone}!" (no article), plus the new CFO role for
-    recent moves; who we are with fund size; "have followed {company}'s progress"; "Happy to stay in touch." Under 200 characters."""
+    """Dec 28 2026 (owner's wording): who we are first, then one congratulation on a verified recent milestone written as
+    indication + phase (no trial names, abbreviations), plus the new CFO role for recent moves. Under 200 characters."""
     fi, co, m = r.get('fi'), r.get('co'), CG.get(r['t'])
     if not fi: return ''
     if m: m = m[4:] if m.lower().startswith('the ') else m
     role = r.get('mv') in ROLE_MV or 'congrats on the new' in (r.get('note') or '')
     rl = 'new ' + ('CFO ' if 'CFO' in (r.get('ti') or '') else '') + 'role'
-    lead = ('congrats on ' + rl + ' and ' + m + '! ') if (m and role) else ('congrats on ' + m + '! ') if m else ('congrats on ' + rl + '! ') if role else ''
+    cg = (' Congrats on ' + rl + ' and ' + m + '!') if (m and role) else (' Congrats on ' + m + '!') if m else (' Congrats on ' + rl + '!') if role else ''
     for who in ("I'm a biotech investor at Enavate ($600M fund, NYC)", "I'm a biotech investor at Enavate (NYC)", "I invest in biotech at Enavate"):
-        n = 'Hi ' + fi + ', ' + lead + who + ' and have followed ' + _poss(co) + ' progress. Happy to stay in touch.'
+        n = 'Hi ' + fi + ', ' + who + ' and been following ' + _poss(co) + ' progress.' + cg + ' Happy to stay in touch.'
         if len(n) <= 200: return n
     return n
 CR = {'STRONG BUY': 0, 'LONG': 1, 'WATCH': 2, 'HOLD': 3, 'AVOID': 4, 'SHORT': 5, 'STRONG SHORT': 6}
