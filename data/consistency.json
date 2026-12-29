@@ -1,15 +1,15 @@
 {
-"built": "2026-12-28",
+"built": "2026-12-29",
 "summary": {
-"issues": 452,
-"waived": 64,
+"issues": 450,
+"waived": 62,
 "high": 0,
-"names": 310,
+"names": 309,
 "by_check": {
 "alias_dup": 1,
 "balance": 57,
-"market_gap": 116,
-"next_cat_due": 208,
+"market_gap": 115,
+"next_cat_due": 207,
 "next_cat_none": 4,
 "odds": 5,
 "peak_math": 21,
@@ -747,15 +747,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "FTH",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 11% vs 34% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -2042,16 +2033,6 @@
 "detail": "pitch says '$1.6B cash'; live cash $3,321M",
 "fields": [
 "pitch"
-]
-},
-{
-"t": "NKTR",
-"check": "next_cat_due",
-"severity": "low",
-"detail": "guided window for 'Ph3 ZENITH alopecia areata trial start (December 2026)' closes 2026-12-31 with no result recorded: check for a slip",
-"fields": [
-"cat_sched",
-"next_cat"
 ]
 },
 {
@@ -3572,15 +3553,6 @@
 ]
 },
 {
-"t": "SLS",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $276M vs SEC $135M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "ANTX",
 "check": "balance",
 "severity": "low",
@@ -3648,15 +3620,6 @@
 "check": "balance",
 "severity": "low",
 "detail": "cash: our cash $849M vs SEC $124M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
-"t": "GNLX",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $16M vs SEC $10M at 2026-09-30; our inputs may include a pro forma raise",
 "fields": [
 "cash"
 ]
@@ -4013,10 +3976,28 @@
 ]
 },
 {
+"t": "SLS",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $276M vs SEC $135M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
+"t": "GNLX",
+"check": "balance",
+"severity": "low",
+"detail": "cash: our cash $16M vs SEC $10M at 2026-09-30; our inputs may include a pro forma raise",
+"fields": [
+"cash"
+]
+},
+{
 "t": "XLO",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $148M vs price x SEC shares $53M",
+"detail": "market cap $153M vs price x SEC shares $55M",
 "fields": [
 "mc"
 ]
@@ -4025,7 +4006,7 @@
 "t": "SABS",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $899M vs price x SEC shares $278M",
+"detail": "market cap $901M vs price x SEC shares $279M",
 "fields": [
 "mc"
 ]
@@ -4034,7 +4015,7 @@
 "t": "ELOX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $151M vs price x SEC shares $54M",
+"detail": "market cap $153M vs price x SEC shares $54M",
 "fields": [
 "mc"
 ]
@@ -4043,7 +4024,7 @@
 "t": "IMUX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $38M vs price x SEC shares $14M",
+"detail": "market cap $36M vs price x SEC shares $13M",
 "fields": [
 "mc"
 ]
@@ -4141,7 +4122,7 @@
 {
 "t": "CTMX",
 "check": "peak_math",
-"severity": "low",
+"severity": "med",
 "detail": "peak arithmetic not sourced: 55K 3L+ metastatic CRC patients treated a year, US+EU5 × 35% share × $190K/yr net × 60% co",
 "fields": [
 "peak_build"
