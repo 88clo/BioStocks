@@ -1,4 +1,13 @@
 {
-"built": "2026-12-29",
-"changes": []
+"built": "2026-12-30",
+"changes": [
+{
+"t": "AVXL",
+"field": "cash",
+"old": 118300000.0,
+"new": 108648000,
+"why": "SEC balance sheet 2026-09-30 (newer than our 2026-06-30)",
+"src": "companyfacts CIK 1314052"
+}
+]
 }

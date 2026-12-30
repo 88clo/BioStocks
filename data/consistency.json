@@ -1,16 +1,16 @@
 {
-"built": "2026-12-29",
+"built": "2026-12-30",
 "summary": {
-"issues": 450,
-"waived": 62,
+"issues": 449,
+"waived": 63,
 "high": 0,
 "names": 309,
 "by_check": {
 "alias_dup": 1,
-"balance": 57,
-"market_gap": 115,
+"balance": 56,
+"market_gap": 116,
 "next_cat_due": 207,
-"next_cat_none": 4,
+"next_cat_none": 3,
 "odds": 5,
 "peak_math": 21,
 "tag_modality": 2,
@@ -1902,6 +1902,15 @@
 ]
 },
 {
+"t": "HCM",
+"check": "market_gap",
+"severity": "low",
+"detail": "our odds 60% vs 0% priced in: write why the market is wrong (why_mkt)",
+"fields": [
+"why_mkt"
+]
+},
+{
 "t": "KNSA",
 "check": "next_cat_due",
 "severity": "low",
@@ -2309,16 +2318,6 @@
 "detail": "our odds 90% vs 36% priced in: write why the market is wrong (why_mkt)",
 "fields": [
 "why_mkt"
-]
-},
-{
-"t": "ABUS",
-"check": "next_cat_none",
-"severity": "med",
-"detail": "no dated upcoming event in the schedule: the call has no test on file",
-"fields": [
-"cat_sched",
-"next_cat"
 ]
 },
 {
@@ -3343,7 +3342,7 @@
 "t": "VRXA",
 "check": "text_cash",
 "severity": "low",
-"detail": "ol_sum says '$2M of cash'; live cash $55M",
+"detail": "ol_sum says '$2M of cash'; live cash $36M",
 "fields": [
 "ol_sum"
 ]
@@ -3976,15 +3975,6 @@
 ]
 },
 {
-"t": "SLS",
-"check": "balance",
-"severity": "low",
-"detail": "cash: our cash $276M vs SEC $135M at 2026-09-30; our inputs may include a pro forma raise",
-"fields": [
-"cash"
-]
-},
-{
 "t": "GNLX",
 "check": "balance",
 "severity": "low",
@@ -3997,7 +3987,7 @@
 "t": "XLO",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $153M vs price x SEC shares $55M",
+"detail": "market cap $161M vs price x SEC shares $58M",
 "fields": [
 "mc"
 ]
@@ -4006,7 +3996,7 @@
 "t": "SABS",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $901M vs price x SEC shares $279M",
+"detail": "market cap $890M vs price x SEC shares $276M",
 "fields": [
 "mc"
 ]
@@ -4015,7 +4005,7 @@
 "t": "ELOX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $153M vs price x SEC shares $54M",
+"detail": "market cap $138M vs price x SEC shares $49M",
 "fields": [
 "mc"
 ]
@@ -4024,7 +4014,7 @@
 "t": "IMUX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $36M vs price x SEC shares $13M",
+"detail": "market cap $38M vs price x SEC shares $14M",
 "fields": [
 "mc"
 ]
