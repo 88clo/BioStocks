@@ -440,3 +440,9 @@ left out nothing breaks, but phones keep the old page.
   the published page they stay in the browser. The weekly scheduled task (steps 5a-5c, updated Dec 28 2026) answers open flags, writes why_mkt lines and runs the blind check.
   Section 3 shows the weekly independent check: scripts/audit_sample.py (in weekly.py) draws 20 names (half the book, alternating,
   plus a random draw) into data/audit-sample.json; the run rebuilds each blind and records agrees / disagrees / error found.
+
+## Dec 30 2026: interactive-session model changes are now in the build
+Until 12/30/26 the Dec 29 and 12/30 model changes (unified valuation model, investability verdict, region/timing rules, date format, ticker links, odds and stage fixes, no free stop option, trial-size cost, lead-asset rows) were applied to the published artifact only, so the 7:13 am daily publish replaced them with the repo build.
+- Engine changes are now in pipeline/template.html, v3.html and synth2.html.
+- Data-level changes are a runtime overlay, pipeline/overlay_v18.html, appended last by scripts/build.py. It is idempotent per page load (odds multipliers skip a name whose odds chain already carries the factor). Move items into data/ patches as they settle.
+- Changelog for the PM: changelog/2026-12-29.md in the artifact (tenth to twelfth updates).

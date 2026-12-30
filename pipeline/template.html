@@ -2361,6 +2361,8 @@ table.rv-tbl tr.rv-row.m-open td:nth-child(4):before{content:"WHY  ";font-size:9
 <script type="application/json" id="holders-baked">{{DATA:holders-baked}}</script>
 <script>
 const DATA = JSON.parse(document.getElementById('data').textContent);
+// Dec 29 2026: one unified valuation model (window.UNI). #model=old restores the previous category-based model for comparison.
+window.UNI=!/[?&#]model=old/.test(String(location.search)+String(location.hash));window.UNIP={fin:true,floor:0,share:false,yrs:false};window.UNIL=1;
 // Hand-written theses (data/theses.json): th_view / th_miss / th_cat / ceo_notes, merged by ticker so the monthly data refresh never overwrites them.
 // Catalyst hygiene (Nov 25 2026): the catalyst list must hold events, not states. Entries that describe an ongoing condition
 // (a launch ramp, revenue trajectory, cash runway, share gains, an estimated lock-up), fragments cut off by earlier parsing, and
@@ -3085,6 +3087,7 @@ function devCost(y){if(DEV_COST[y]!=null)return DEV_COST[y];const k=Object.keys(
 // positive, the shortfall is raised after success at a cost (fees + modest discount). Partner economics: r.econ_share (share
 // of product economics the company keeps, default 1) and r.royalty_rate (company receives a royalty instead) when judged.
 const DCF_A=(function(){try{return {{DATA:dcf-assumptions}};}catch(e){return null;}})();window.DCF_A=DCF_A;window.MODEL_VERSION='rnpv-2026-12-18';
+window.DCF_V4=/[?&#]drivers=v4/.test(String(location.search)+String(location.hash));
 function dcfCat(r){if(!DCF_A)return null;const C=DCF_A.categories,m=String(r.modality||''),ta=String(r.ta||'')+' '+String(r.indgroup||''),pv=r.prevalence,np=r.net_price;
   // oncology is checked before vaccine (an oncolytic virus such as REPL's is filed under "Vaccine & microbiome" but sells like a
   // cancer drug); word-bounded so "Bronchiectasis" does not read as oncology
@@ -3097,6 +3100,16 @@ function dcfCat(r){if(!DCF_A)return null;const C=DCF_A.categories,m=String(r.mod
   // before R&D, not the category's: COGS + SG&A = 1 - margin, no launch floor (the sales force exists), erosion after loss of
   // exclusivity over r.franchise.erosion_yrs. The post-launch R&D tail (rd_tail) still applies as maintenance R&D.
   const F=r.franchise;if(F&&typeof F.margin==='number'){out.cogs=Math.max(0,1-F.margin);out.sgna=0;out.sgna_floor=0;if(F.erosion_yrs>0)out.erosion=F.erosion_yrs;out.label=c.label+', own margin '+Math.round(F.margin*100)+'%';out.franchise=true;}
+  // Dec 29 2026 (unified model): the same commercial economics for every drug: SG&A 25% of sales with a $30M launch floor, a 4-year
+  // ramp to peak, 10 years of exclusivity after launch, 3 years of erosion (cell and gene therapy: 20% / $60M / 5-year ramp).
+  // COGS stays by modality (it is physical). Competition is not here: it lives in the peak (share) and in the time to approval.
+  if(window.UNI&&!out.franchise){if(k==='cellgene'){out.sgna=0.20;out.sgna_floor=60e6;out.ramp=5;}else{out.sgna=0.25;out.sgna_floor=30e6;out.ramp=4;}out.life=10;out.erosion=3;out.label='Unified economics ('+(out.bio?'biologic':'small molecule')+' COGS)';}
+  // Dec 29 2026: optional continuous cost and timing drivers (DCF_V4). Off by default; on with #drivers=v4 or ?drivers=v4. One flat 10-year
+  // exclusivity; fixed sales-force cost and ramp scale with the log of prevalence (10K patients .. 10M); oncology 30% cheaper and a year faster.
+  if(window.DCF_V4&&!window.UNI&&!out.franchise){const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),pv=Math.max(1e4,r.prevalence||1e5),lg=Math.log10(pv/1e4);
+    if(k==='cellgene'){out.life=10;out.erosion=3;out.sgna=0.20;out.sgna_floor=60e6;out.ramp=5;}
+    else{const onc=k==='oncology';out.life=10;out.erosion=3;out.sgna_floor=(30e6+30e6*lg)*(onc?0.7:1);out.sgna=0.15+0.10*cl((lg-1)/2,0,1);out.ramp=Math.max(3,cl(3+0.9*lg,3,6.5)-(onc?1:0));}
+    out.label=out.label+' (continuous drivers)';}
   return out;}
 // One-time therapies (Dec 18 2026, engine gaps): gene therapy / editing and non-oncology cell therapy treat a patient once, so a
 // product can only sell through the prevalent pool (times the share ever treated) and then the yearly flow of new patients.
@@ -3116,7 +3129,7 @@ function dcfRun(r,o){ // COMMERCIAL cash flows of one product if approved (no od
   // (starting tax losses), rate}. Sales ramp on an S-curve to peak, hold to loss of exclusivity, then erode; COGS, SG&A (a %
   // of sales with a launch floor), a post-launch R&D tail, tax with loss carry-forwards. Partner share / royalty applied.
   const A=DCF_A,c=dcfCat(r);if(!A||!c)return null;const rate=o.rate||r._rate||A.discount_rate.value,peak=o.peak;if(!(peak>0))return null;
-  const L=Math.max(0,o.yrs||0),ramp=o.rampYrs||(c.ramp+(o.late?A.competition.later_entrant_ramp_years:0)+(o.rampAdd||0)),life=o.lifeLeft||c.life,ero=c.erosion;
+  const L=Math.max(0,o.yrs||0),ramp=o.rampYrs||(c.ramp+(o.late&&!window.UNI?A.competition.later_entrant_ramp_years:0)+(o.rampAdd||0)),life=o.lifeLeft||c.life,ero=c.erosion;
   const P=partnerOf(r),terr=P.terr,keep=terr*P.split,pkx=P.pkx,peakS=peak*pkx; // product sales; the company books terr x split of them
   const start=(o.start>0&&P.product_now)?P.product_now:(o.start||0)*pkx,end=L+life+ero+1;let npv=0,nolPre=o.nol||0,nolNew=0,cum=0,minCum=0;const nolCap=o.nolCap>0?o.nolCap:Infinity,rows=[];
   const OT=oneTimeOf(r);let treated=OT?(OT.done||0):0; // one-time therapy: patients already treated count against the backlog
@@ -3285,7 +3298,45 @@ function bookTests(r){if(!/LONG|SHORT|BUY/.test(r.call||''))return null;const W=
   const f=W.split('; ')[0],sh=/error band/.test(f)?'edge inside error band':/dated/.test(f)?'no dated test ≤18 mo':/evidence/.test(f)?'evidence too thin':/small/.test(f)?'too small to hold':f;
   return {ok:false,short:sh,long:W+(on&&!/error band/.test(W)?' · '+on:'')};}
 window.bookTests=bookTests;
+
+// Dec 29 2026: input adjustments of the unified model. Raw inputs stay in the data; the value uses these, and r._uniN lists every change
+// so it can be audited on the card. (1) odds are technical only: the financing-risk factor is removed (financing is costed in the value);
+// (2) a validated mechanism with no negative flag has a floor on technical odds by stage; (3) share in the peak build is capped at 30%
+// (15% behind an approved rival) for anything not yet approved; (4) approval is a year later behind an approved rival (enrolling is harder).
+function uniAdj(r){const N=[],pc=x=>Math.round(x*100)+'%';let pos=r.pos,pk=r.peak_sales,yrs=r.yrs_appr;const chain=String(r.pos_chain||''),st=String(r.stage||''),unappr=!/^(Approved|Commercial)/i.test(st);
+  if(!unappr)return null;
+  if(typeof pos==='number'&&pos>0&&pos<1&&chain){const m=chain.match(/financing risk ×([\d.]+)/);
+    if(window.UNIP.fin&&m&&+m[1]>0&&+m[1]<1){const p2=Math.min(0.99,pos/+m[1]);N.push('odds '+pc(pos)+' to '+pc(p2)+': financing risk taken out of the odds (it is costed in the value)');pos=p2;}
+    const key=/^Preclin/i.test(st)?.35:/^Phase 1\/2|^Ph1\/2/i.test(st)?.50:/^Phase 1/i.test(st)?.45:/^Phase 2\/3/i.test(st)?.70:/^Phase 2/i.test(st)?.60:null;
+    const valid=/mechanism validated|same molecule ph3 elsewhere|rct replicated|rct ph2 positive/.test(chain),neg=/class failure|prior failure same drug|safety signal/.test(chain);
+    if(key&&valid&&!neg&&pos<key*window.UNIP.floor){const key0=key*window.UNIP.floor;N.push('odds '+pc(pos)+' to '+pc(key0)+': validated mechanism, no negative flag (floor for this stage)');pos=key0;}}
+  const pb=r.peak_build,late=dcfLate(r);
+  if(window.UNIP.share&&typeof pk==='number'&&pb&&pb.share>0){const cap=late?0.15:0.30;if(pb.share>cap){pk=pk*cap/pb.share;N.push('share '+pc(pb.share)+' to '+pc(cap)+(late?' (approved rival already on the market)':' (cap for a program not yet approved)')+': peak $'+Math.round(r.peak_sales/1e6)+'M to $'+Math.round(pk/1e6)+'M');}}
+  if(window.UNIP.yrs&&typeof yrs!=='number'){const y0=yrsToApproval(r);if(y0!=null&&y0>=2&&late){yrs=y0+1;N.push('approval in '+yrs+' yrs, not '+y0+': enrolling is slower behind an approved rival');}}
+  if(!N.length){r._uniN=null;return null;}
+  r._uniN=N;const c=Object.assign({},r);c.pos=pos;c.peak_sales=pk;if(yrs!==r.yrs_appr)c.yrs_appr=yrs;c._uniN=N;return c;}
+window.uniAdj=uniAdj;
+// Dec 29 2026: investability verdict. Value is NOT adjusted. The verdict says whether a theoretical value can be captured: (1) can the
+// company reach its next catalyst (hard test), (2) is the payoff a lottery ticket, (3) do judged inputs carry the value, (4) is it too
+// small to hold. Rules use observable facts; reasons are listed so they can be audited and overridden.
+window.invVerdict=function(r){const s=scen(r);if(!s)return null;const hard=[],soft=[],mc=r.mc,st=String(r.stage||''),pre=!/^(Approved|Commercial)/i.test(st);
+  const txt=JSON.stringify(r.odds_ev||'')+' '+String(r.call_reason||'')+' '+String(r.th_view||'');
+  const gc=/going[- ]concern|substantial doubt|nasdaq (?:market|minimum|listing)|delist/i.test(txt),fr=(String(r.pos_chain||'').match(/financing risk ×([\d.]+)/)||[])[1];
+  const M=x=>'$'+Math.round(x/1e6)+'M';
+  if(s.dil&&(s.dil.rho<0.5||gc||(fr&&+fr<=0.8)))hard.push('cash runs out before the next catalyst: raise of '+M(s.dil.S)+' vs market cap '+M(mc)+(gc?', going-concern or listing notice':''));
+  else if(gc)soft.push('going-concern or listing notice');
+  const pe=s.p,b=s.b,a=(s.a!=null)?s.a:null;
+  if(pre&&pe!=null&&pe<0.35&&b!=null&&b>5&&a!=null&&a>=0.5)soft.push('lottery ticket: '+Math.round(pe*100)+'% chance of about +'+Math.round(b*100)+'%, otherwise -'+Math.round(a*100)+'%');
+  if(pre&&typeof r.pos==='number'&&r.pos>=0.85)soft.push('odds '+Math.round(r.pos*100)+'% before approval');
+  const sh=r.peak_build&&r.peak_build.share,lt=window.dcfLate&&dcfLate(r);
+  if(pre&&sh>=(lt?0.15:0.25))soft.push('assumes '+Math.round(sh*100)+'% share'+(lt?' with an approved rival':''));
+  if(pre&&s.pImp!=null&&s.pImp>0.02&&pe>0&&s.pImp<0.25*pe)soft.push('price implies odds of '+Math.round(s.pImp*100)+'% vs our '+Math.round(pe*100)+'%');
+  if(mc<50e6)soft.push('market cap under $50M: hard to hold size');
+  const v=hard.length?'Blocked':soft.length>=3?'Blocked':soft.length>=1?'Flagged':'Clean';
+  return {v:v,hard:hard,soft:soft,why:hard.concat(soft)};};
+
 function valParts(r){
+  if(window.UNI&&!r._uniN2){const u=uniAdj(r);if(u){u._uniN2=1;r=u;}}
   // r.ps_mult: a judged sales multiple for businesses the standard takeout multiple does not fit (mature, declining or
   // indebted commercial products are worth less per $ of sales than a growing launch)
   let PM=(typeof r.ps_mult==='number')?r.ps_mult:state.psMult;
@@ -3318,7 +3369,7 @@ function valParts(r){
       if(PP.dev_share<1){let dv=0;devR.rows.forEach(x=>{dv+=x.dev;x.dev*=PP.dev_share;});devR.need-=dv*(1-PP.dev_share);devR.dev*=PP.dev_share;N.push('partner pays '+Math.round((1-PP.dev_share)*100)+'% of remaining development');}
       if(PP.milestones>0){const ms=PP.milestones/Math.pow(1+rate,y);Lc+=ms;N.push('+ '+fmtB(ms)+' partner milestones on approval (PV of '+fmtB(PP.milestones)+')');}
       pipe.rows.forEach(x=>{if(x.via==='alone')devR.need+=x.dev;}); /* the valued programs' development needs funding too */
-      const nc=netCash(r);fin=Math.max(0,devR.need-Math.max(0,nc))*DCF_A.pre_success_financing_cost.value;devR.finOh=Math.max(0,devR.needOh-Math.max(0,nc))*DCF_A.pre_success_financing_cost.value;
+      const nc=netCash(r);fin=Math.max(0,devR.need-Math.max(0,nc))*(window.UNI?0.06:DCF_A.pre_success_financing_cost.value);devR.finOh=Math.max(0,devR.needOh-Math.max(0,nc))*(window.UNI?0.06:DCF_A.pre_success_financing_cost.value);
       fundS=Math.max(0,-D.minCum-Math.max(0,nc-devR.need))*DCF_A.post_success_funding_cost.value;
       Lu=Lc;lead=pos*Lc-devR.dev-devR.oh-fin;lpk=pk>0?Lc/pk:lpk;
       N.push('if approved: DCF at '+Math.round(D.rate*100)+'% ('+D.cat.label+(D.via==='partner'?', sold/partnered':D.via==='terms'?', partner terms':'')+') = '+fmtB(Lc)+'; remaining development '+fmtB(devR.dev)+' and overhead '+fmtB(devR.oh)+' (risk-weighted)'+(fin>0?'; financing '+fmtB(fin):''));}}
@@ -3440,17 +3491,17 @@ function scen(r){
     const LP=Math.max(Lc,v.LcNF||0);VF=function(q){const a=q*(Lc-fs)-dev-finAll,b=.5*(q*LP-dev);return base+Math.max(a,b,0);};A=VF(0);B=VF(1)-A;
     const q=p,a=q*(Lc-fs)-dev-finAll,b=.5*(q*LP-dev);mode=a>=b&&a>0?'alone':b>0?'partner':'stop';}
   else{p=v.pos;A=cash+v.book-v.cost;B=Math.max(0,v.Lu);}
-  const val=VF||function(q){return A+B*q;};
+  const val0=VF||function(q){return A+B*q;};let dil=null;if(window.UNI&&!shell&&mc>0){const S=Math.max(0,-keep);if(S>0){dil={S:S,rho:mc/(mc+S)};}}const val=dil?function(q){return dil.rho*(val0(q)+dil.S);}:val0;
   const bet=!shell&&B>0&&p>0&&p<1;let pImpRaw=null;
   if(B>0){if(val(1)<=mc)pImpRaw=val(1)<mc?1+(mc-val(1))/Math.max(1,B):1;else if(val(0)>=mc)pImpRaw=val(0)>mc?-(val(0)-mc)/Math.max(1,B):0;else{let lo=0,hi=1;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(val(m)<mc)lo=m;else hi=m;}pImpRaw=(lo+hi)/2;}}
   const pImp=pImpRaw==null?null:Math.max(0,Math.min(1,pImpRaw));
-  const pu=bet&&v.y0!==0?recCal(p,r):p,EV=Math.max(0,val(pu==null?0:pu)),ER=EV/mc-1,EVo=Math.max(0,val(p==null?0:p));
+  const pu=bet&&v.y0!==0?recCal(p,r):p,EVr=Math.max(0,val(pu==null?0:pu)),EV=(window.UNI&&EVr>0)?mc*Math.pow(EVr/mc,window.UNIL):EVr,ER=EV/mc-1,EVo=Math.max(0,val(p==null?0:p));
   if(VF){const q=pu,a=q*(v.Lc-v.fundS)-v.devR.dev-(v.fin-v.devR.finOh),b=.5*(q*Math.max(v.Lc,v.LcNF||0)-v.devR.dev);mode=a>=b&&a>0?'alone':b>0?'partner':'stop';}
   o.mode=mode;
   // risk, for sizing only: if the lead fails, holders keep about 80% of the cash left after the event plus half the other
   // programs (the cash floor); the success value is then whatever makes the two-outcome mean equal the rNPV value
   let Vf=Math.max(0,(v.y0===0?v.Lf:0)+.8*Math.max(0,keep)+.5*Math.max(0,v.book));Vf=Math.min(Vf,EV);
-  Object.assign(o,{A:A,B:B,p:p,pu:pu,pImp:bet?pImp:null,pImpRaw:pImpRaw,W:W,EV:EV,ER:ER,EVo:EVo,ERo:EVo/mc-1,Vf:Vf,Vw:val(1),floor:Vf/mc-1,fcost:0});
+  Object.assign(o,{dil:dil,EVr:EVr,A:A,B:B,p:p,pu:pu,pImp:bet?pImp:null,pImpRaw:pImpRaw,W:W,EV:EV,ER:ER,EVo:EVo,ERo:EVo/mc-1,Vf:Vf,Vw:val(1),floor:Vf/mc-1,fcost:0});
   if(bet&&pu>0&&pu<1){const Vk=(EV-(1-pu)*Vf)/pu,b=Vk/mc-1,a=1-Vf/mc,P=pu;Object.assign(o,{binary:true,Vs:val(1),Vk:Vk,b:b,a:a});
     let fL=0;if(b>0){fL=a>0?P/a-(1-P)/b:1;fL=Math.max(0,Math.min(fL,a>0?.99/a:1,1));}
     // Dec 20 2026 (PM review after SMMT): a short loses the success move if the drug works, and that move is least certain
