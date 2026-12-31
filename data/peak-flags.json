@@ -1,11 +1,11 @@
 {
- "asof": "2026-12-30",
+ "asof": "2026-12-31",
  "n_checked": 398,
  "n_flags": 26,
  "n_accepted": 3,
  "flags": {
   "JAZZ": {
-   "call": "WATCH",
+   "call": "SHORT",
    "peak": 5000000000.0,
    "net_price": 200000,
    "pool_key": "gea_her2",
@@ -65,7 +65,7 @@
    "detail": "peak $3.4B with no recorded basis"
   },
   "RNA": {
-   "call": "LONG",
+   "call": "WATCH",
    "peak": 405000000.0,
    "net_price": 300000,
    "pool_key": "prkag2",
@@ -102,7 +102,7 @@
    "detail": "1K one-time treatments a year from a 6K pool (~5 yrs to use it up); 1K one-time treatments a year > 200 new patients a year"
   },
   "EOLS": {
-   "call": "WATCH",
+   "call": "LONG",
    "peak": 475000000.0,
    "net_price": 305,
    "pool_key": "aesthetic",
@@ -139,7 +139,7 @@
    "detail": "62 one-time treatments a year from a 370 pool (~6 yrs to use it up); 62 one-time treatments a year > 11 new patients a year"
   },
   "VRDN": {
-   "call": "STRONG SHORT",
+   "call": "SHORT",
    "peak": 1500000000.0,
    "net_price": 360000,
    "pool_key": "ted",
@@ -163,7 +163,7 @@
    "detail": "21K one-time treatments a year from a 120K pool (~6 yrs to use it up)"
   },
   "KYTX": {
-   "call": "LONG",
+   "call": "WATCH",
    "peak": 300000000.0,
    "net_price": 450000,
    "pool_key": "sps",
@@ -175,7 +175,7 @@
    "detail": "667 one-time treatments a year > 600 new patients a year"
   },
   "INVA": {
-   "call": "STRONG BUY",
+   "call": "LONG",
    "peak": 350000000.0,
    "net_price": null,
    "pool_key": null,
@@ -224,7 +224,7 @@
    "detail": "25K treated = 114% of a 22K pool (achon) x $200,000"
   },
   "DNLI": {
-   "call": "STRONG SHORT",
+   "call": "WATCH",
    "peak": 700000000.0,
    "net_price": 540000,
    "pool_key": "mps2",
@@ -248,7 +248,7 @@
    "detail": "15K treated = 62% of a 24K pool (xlh) x $100,000"
   },
   "SRPT": {
-   "call": "LONG",
+   "call": "WATCH",
    "peak": 1000000000.0,
    "net_price": 400000,
    "pool_key": "dmd",
@@ -260,7 +260,7 @@
    "detail": "2K one-time treatments a year > 960 new patients a year"
   },
   "CAPR": {
-   "call": "LONG",
+   "call": "WATCH",
    "peak": 900000000.0,
    "net_price": 300000,
    "pool_key": "dmd",
@@ -272,7 +272,7 @@
    "detail": "3K one-time treatments a year > 960 new patients a year"
   },
   "AXSM": {
-   "call": "WATCH",
+   "call": "LONG",
    "peak": 4000000000.0,
    "net_price": 8000,
    "pool_key": "alz_agit",
@@ -309,7 +309,7 @@
    "detail": "lead indication not in the shared pool table (data/indication-pools.json); peak $2.6B with no net price"
   },
   "NBIX": {
-   "call": "WATCH",
+   "call": "LONG",
    "peak": 4500000000.0,
    "net_price": 15000,
    "pool_key": "mdd",
@@ -323,7 +323,7 @@
  },
  "accepted": {
   "IMCR": {
-   "call": "LONG",
+   "call": "STRONG BUY",
    "peak": 500000000.0,
    "net_price": 1000000,
    "pool_key": "uveal_met",
@@ -336,7 +336,7 @@
    "ok": "Approved and the only therapy for HLA-A*02:01+ metastatic uveal melanoma: run-rate ~$430M (9M26 $325M) already treats most eligible patients, so a high share is fact, not an input error"
   },
   "FBIO": {
-   "call": "LONG",
+   "call": "WATCH",
    "peak": 150000000.0,
    "net_price": null,
    "pool_key": "menkes",
@@ -349,7 +349,7 @@
    "ok": "Holding company: valued as a sum of parts (cash, Journey stake, royalties), so no per-patient price applies"
   },
   "EBS": {
-   "call": "SHORT",
+   "call": "WATCH",
    "peak": 622000000.0,
    "net_price": 40,
    "pool_key": "overdose",

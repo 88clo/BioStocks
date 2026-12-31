@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-30",
+ "asof": "2026-12-31",
  "n": 165,
  "rows": [
   {
    "t": "FBIO",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "menkes",
    "stored": 16000000,
    "table": 600,
@@ -54,7 +54,7 @@
   },
   {
    "t": "EDIT",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "ascvd",
    "stored": 1300000,
    "table": 60000000,
@@ -64,7 +64,7 @@
   },
   {
    "t": "IPHA",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "ctcl",
    "stored": 1100,
    "table": 50000,
@@ -84,7 +84,7 @@
   },
   {
    "t": "PLX",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "gout_refr",
    "stored": 9200000,
    "table": 350000,
@@ -114,7 +114,7 @@
   },
   {
    "t": "DYN",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "dmd",
    "stored": 2000,
    "table": 32000,
@@ -134,7 +134,7 @@
   },
   {
    "t": "RLMD",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "nmibc_bcg_unresp",
    "stored": 744000,
    "table": 55000,
@@ -174,7 +174,7 @@
   },
   {
    "t": "PTCT",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "fa",
    "stored": 120000,
    "table": 11000,
@@ -234,7 +234,7 @@
   },
   {
    "t": "IVVD",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "covid_prep",
    "stored": 250000,
    "table": 2000000,
@@ -284,7 +284,7 @@
   },
   {
    "t": "EVMN",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "atopic_derm",
    "stored": 2400000,
    "table": 14600000,
@@ -324,7 +324,7 @@
   },
   {
    "t": "VXRT",
-   "call": "LONG",
+   "call": "AVOID",
    "key": "norovirus",
    "stored": 21000000,
    "table": 120000000,
@@ -344,7 +344,7 @@
   },
   {
    "t": "IMMX",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "al_amyloid",
    "stored": 3000,
    "table": 16000,
@@ -354,7 +354,7 @@
   },
   {
    "t": "BBTX",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "atopic_derm",
    "stored": 3000000,
    "table": 14600000,
@@ -364,7 +364,7 @@
   },
   {
    "t": "IMVT",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "graves",
    "stored": 250000,
    "table": 1200000,
@@ -414,7 +414,7 @@
   },
   {
    "t": "CGTX",
-   "call": "AVOID",
+   "call": "WATCH",
    "key": "dem_psych",
    "stored": 1000000,
    "table": 4000000,
@@ -434,7 +434,7 @@
   },
   {
    "t": "YARW",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "graves",
    "stored": 300000,
    "table": 1200000,
@@ -444,7 +444,7 @@
   },
   {
    "t": "VCEL",
-   "call": "SHORT",
+   "call": "STRONG SHORT",
    "key": "cartilage",
    "stored": 1500000,
    "table": 400000,
@@ -464,7 +464,7 @@
   },
   {
    "t": "OCUL",
-   "call": "STRONG BUY",
+   "call": "LONG",
    "key": "wamd",
    "stored": 1000000,
    "table": 3700000,
@@ -494,7 +494,7 @@
   },
   {
    "t": "PHVS",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "hae",
    "stored": 50000,
    "table": 14000,
@@ -514,7 +514,7 @@
   },
   {
    "t": "NMRA",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "alz_agit",
    "stored": 21000000,
    "table": 6000000,
@@ -564,7 +564,7 @@
   },
   {
    "t": "XERS",
-   "call": "STRONG SHORT",
+   "call": "SHORT",
    "key": "hypothyroid_uncontrolled",
    "stored": 20000000,
    "table": 6000000,
@@ -634,7 +634,7 @@
   },
   {
    "t": "GLSI",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "her2_ebc",
    "stored": 30000,
    "table": 90000,
@@ -644,7 +644,7 @@
   },
   {
    "t": "ZNTL",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "ovarian",
    "stored": 9000,
    "table": 27000,
@@ -664,7 +664,7 @@
   },
   {
    "t": "TENX",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "ph_hfpef",
    "stored": 1000000,
    "table": 3000000,
@@ -684,7 +684,7 @@
   },
   {
    "t": "SPRB",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "mps3",
    "stored": 1000,
    "table": 3000,
@@ -694,7 +694,7 @@
   },
   {
    "t": "CING",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "adhd",
    "stored": 7700000,
    "table": 23000000,
@@ -764,7 +764,7 @@
   },
   {
    "t": "PRME",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "wilson",
    "stored": 9000,
    "table": 25000,
@@ -804,7 +804,7 @@
   },
   {
    "t": "VOR",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "gmg",
    "stored": 60000,
    "table": 160000,
@@ -814,7 +814,7 @@
   },
   {
    "t": "EBS",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "overdose",
    "stored": 3000000,
    "table": 8000000,
@@ -834,7 +834,7 @@
   },
   {
    "t": "MNKD",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "t1d",
    "stored": 1300000,
    "table": 3400000,
@@ -844,7 +844,7 @@
   },
   {
    "t": "ORIC",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "mcrpc",
    "stored": 35000,
    "table": 90000,
@@ -874,7 +874,7 @@
   },
   {
    "t": "AMRN",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "shtg",
    "stored": 15000000,
    "table": 6000000,
@@ -884,7 +884,7 @@
   },
   {
    "t": "AUTL",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "sle",
    "stored": 200000,
    "table": 500000,
@@ -904,7 +904,7 @@
   },
   {
    "t": "VERA",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "igan",
    "stored": 140000,
    "table": 350000,
@@ -914,7 +914,7 @@
   },
   {
    "t": "ALT",
-   "call": "STRONG BUY",
+   "call": "LONG",
    "key": "mash",
    "stored": 2400000,
    "table": 6000000,
@@ -924,7 +924,7 @@
   },
   {
    "t": "TRXB",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "atopic_derm",
    "stored": 6000000,
    "table": 14600000,
@@ -954,7 +954,7 @@
   },
   {
    "t": "SGP",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "glaucoma",
    "stored": 4500000,
    "table": 10500000,
@@ -974,7 +974,7 @@
   },
   {
    "t": "TVTX",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "igan",
    "stored": 150000,
    "table": 350000,
@@ -1004,7 +1004,7 @@
   },
   {
    "t": "JANX",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "mcrpc",
    "stored": 40000,
    "table": 90000,
@@ -1024,7 +1024,7 @@
   },
   {
    "t": "UPB",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "asthma_sev",
    "stored": 2000000,
    "table": 4500000,
@@ -1034,7 +1034,7 @@
   },
   {
    "t": "ANIK",
-   "call": "AVOID",
+   "call": "WATCH",
    "key": "knee_oa",
    "stored": 32000000,
    "table": 72000000,
@@ -1094,7 +1094,7 @@
   },
   {
    "t": "SYRE",
-   "call": "SHORT",
+   "call": "STRONG SHORT",
    "key": "uc",
    "stored": 900000,
    "table": 2000000,
@@ -1114,7 +1114,7 @@
   },
   {
    "t": "PALI",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "uc",
    "stored": 900000,
    "table": 2000000,
@@ -1124,7 +1124,7 @@
   },
   {
    "t": "NKTR",
-   "call": "STRONG BUY",
+   "call": "LONG",
    "key": "atopic_derm",
    "stored": 6600000,
    "table": 14600000,
@@ -1174,7 +1174,7 @@
   },
   {
    "t": "WHWK",
-   "call": "WATCH",
+   "call": "AVOID",
    "key": "solid_basket",
    "stored": 100000,
    "table": 220000,
@@ -1194,7 +1194,7 @@
   },
   {
    "t": "MANE",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "aga",
    "stored": 50000000,
    "table": 110000000,
@@ -1224,7 +1224,7 @@
   },
   {
    "t": "MLTX",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "hs",
    "stored": 1000000,
    "table": 2200000,
@@ -1234,7 +1234,7 @@
   },
   {
    "t": "AVTX",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "hs",
    "stored": 1000000,
    "table": 2200000,
@@ -1264,7 +1264,7 @@
   },
   {
    "t": "PRTA",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "pd",
    "stored": 1000000,
    "table": 2200000,
@@ -1284,7 +1284,7 @@
   },
   {
    "t": "OBX",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "melanoma_adv",
    "stored": 10000,
    "table": 22000,
@@ -1304,7 +1304,7 @@
   },
   {
    "t": "JBIO",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "igan",
    "stored": 160000,
    "table": 350000,
@@ -1324,7 +1324,7 @@
   },
   {
    "t": "MDWD",
-   "call": "SHORT",
+   "call": "LONG",
    "key": "vlu",
    "stored": 1700000,
    "table": 3700000,
@@ -1334,7 +1334,7 @@
   },
   {
    "t": "FDMT",
-   "call": "STRONG BUY",
+   "call": "WATCH",
    "key": "wamd",
    "stored": 1700000,
    "table": 3700000,
@@ -1374,7 +1374,7 @@
   },
   {
    "t": "CRVS",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "ptcl",
    "stored": 15000,
    "table": 7000,
@@ -1384,7 +1384,7 @@
   },
   {
    "t": "FTH",
-   "call": "WATCH",
+   "call": "SHORT",
    "key": "endometrial",
    "stored": 14000,
    "table": 30000,
@@ -1404,7 +1404,7 @@
   },
   {
    "t": "SRPT",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "dmd",
    "stored": 15000,
    "table": 32000,
@@ -1424,7 +1424,7 @@
   },
   {
    "t": "RGNX",
-   "call": "STRONG BUY",
+   "call": "LONG",
    "key": "dmd",
    "stored": 15000,
    "table": 32000,
@@ -1434,7 +1434,7 @@
   },
   {
    "t": "CAPR",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "dmd",
    "stored": 15000,
    "table": 32000,
@@ -1474,7 +1474,7 @@
   },
   {
    "t": "SANA",
-   "call": "SHORT",
+   "call": "WATCH",
    "key": "t1d",
    "stored": 1600000,
    "table": 3400000,
@@ -1484,7 +1484,7 @@
   },
   {
    "t": "IPSC",
-   "call": "AVOID",
+   "call": "WATCH",
    "key": "t1d",
    "stored": 1600000,
    "table": 3400000,
@@ -1554,7 +1554,7 @@
   },
   {
    "t": "ARDX",
-   "call": "LONG",
+   "call": "STRONG BUY",
    "key": "ibsc",
    "stored": 11000000,
    "table": 23000000,

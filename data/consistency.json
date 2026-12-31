@@ -1,21 +1,22 @@
 {
-"built": "2026-12-30",
+"built": "2026-12-31",
 "summary": {
-"issues": 449,
+"issues": 406,
 "waived": 63,
 "high": 0,
-"names": 309,
+"names": 285,
 "by_check": {
 "alias_dup": 1,
 "balance": 56,
-"market_gap": 116,
-"next_cat_due": 207,
-"next_cat_none": 3,
+"market_gap": 74,
+"next_cat_due": 206,
+"next_cat_past": 1,
 "odds": 5,
 "peak_math": 21,
 "tag_modality": 2,
-"text_cash": 29,
-"text_peak": 7,
+"text_cash": 28,
+"text_odds": 1,
+"text_peak": 9,
 "wholeco": 2
 }
 },
@@ -99,15 +100,6 @@
 ]
 },
 {
-"t": "AUTL",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 23% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "CLLS",
 "check": "next_cat_due",
 "severity": "low",
@@ -135,15 +127,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "ALLO",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 51% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -258,25 +241,6 @@
 "check": "next_cat_due",
 "severity": "low",
 "detail": "guided window for 'ARDS and pediatric studies start late 2026/early 2027' closes 2026-12-31 with no result recorded: check for a slip",
-"fields": [
-"cat_sched",
-"next_cat"
-]
-},
-{
-"t": "OMER",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 75% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "RIGL",
-"check": "next_cat_none",
-"severity": "med",
-"detail": "no dated upcoming event in the schedule: the call has no test on file",
 "fields": [
 "cat_sched",
 "next_cat"
@@ -538,6 +502,15 @@
 ]
 },
 {
+"t": "RLMD",
+"check": "market_gap",
+"severity": "low",
+"detail": "our odds 24% vs 100% priced in: write why the market is wrong (why_mkt)",
+"fields": [
+"why_mkt"
+]
+},
+{
 "t": "TARA",
 "check": "next_cat_due",
 "severity": "low",
@@ -615,15 +588,6 @@
 ]
 },
 {
-"t": "CELC",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 70% vs 47% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "RLAY",
 "check": "next_cat_due",
 "severity": "low",
@@ -663,15 +627,6 @@
 ]
 },
 {
-"t": "GLSI",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 17% vs 49% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "CORT",
 "check": "next_cat_due",
 "severity": "low",
@@ -699,15 +654,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "ZNTL",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 21% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -750,19 +696,19 @@
 ]
 },
 {
-"t": "NBTX",
+"t": "FTH",
 "check": "market_gap",
 "severity": "low",
-"detail": "our odds 48% vs 100% priced in: write why the market is wrong (why_mkt)",
+"detail": "our odds 11% vs 34% priced in: write why the market is wrong (why_mkt)",
 "fields": [
 "why_mkt"
 ]
 },
 {
-"t": "BCAX",
+"t": "NBTX",
 "check": "market_gap",
 "severity": "low",
-"detail": "our odds 42% vs 19% priced in: write why the market is wrong (why_mkt)",
+"detail": "our odds 48% vs 100% priced in: write why the market is wrong (why_mkt)",
 "fields": [
 "why_mkt"
 ]
@@ -775,15 +721,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "CHRS",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 60% vs 4% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -816,15 +753,6 @@
 ]
 },
 {
-"t": "CRBP",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 50% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "PDSB",
 "check": "text_cash",
 "severity": "low",
@@ -841,15 +769,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "AVBP",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 27% vs 50% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -892,15 +811,6 @@
 ]
 },
 {
-"t": "BDTX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 20% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "EIKN",
 "check": "next_cat_due",
 "severity": "low",
@@ -915,16 +825,6 @@
 "check": "next_cat_due",
 "severity": "low",
 "detail": "guided window for 'Global 1L ES-SCLC Ph3 start by YE2026' closes 2026-12-31 with no result recorded: check for a slip",
-"fields": [
-"cat_sched",
-"next_cat"
-]
-},
-{
-"t": "PBYI",
-"check": "next_cat_none",
-"severity": "med",
-"detail": "no dated upcoming event in the schedule: the call has no test on file",
 "fields": [
 "cat_sched",
 "next_cat"
@@ -1118,15 +1018,6 @@
 ]
 },
 {
-"t": "LXEO",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 45% vs 77% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "RCKT",
 "check": "next_cat_due",
 "severity": "low",
@@ -1204,21 +1095,12 @@
 ]
 },
 {
-"t": "TENX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 20% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "GOSS",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 53% vs 19% priced in: write why the market is wrong (why_mkt)",
+"check": "text_odds",
+"severity": "med",
+"detail": "call_reason says Our 29%; live odds 53%",
 "fields": [
-"why_mkt"
+"call_reason"
 ]
 },
 {
@@ -1229,6 +1111,15 @@
 "fields": [
 "cat_sched",
 "next_cat"
+]
+},
+{
+"t": "SGMT",
+"check": "market_gap",
+"severity": "low",
+"detail": "our odds 69% vs 100% priced in: write why the market is wrong (why_mkt)",
+"fields": [
+"why_mkt"
 ]
 },
 {
@@ -1317,15 +1208,6 @@
 ]
 },
 {
-"t": "FBIO",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 30% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "INCY",
 "check": "next_cat_due",
 "severity": "low",
@@ -1333,15 +1215,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "INCY",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 96% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -1388,6 +1261,15 @@
 "fields": [
 "cat_sched",
 "next_cat"
+]
+},
+{
+"t": "EOLS",
+"check": "market_gap",
+"severity": "low",
+"detail": "our odds 75% vs 100% priced in: write why the market is wrong (why_mkt)",
+"fields": [
+"why_mkt"
 ]
 },
 {
@@ -1486,6 +1368,15 @@
 ]
 },
 {
+"t": "SGP",
+"check": "market_gap",
+"severity": "low",
+"detail": "our odds 64% vs 100% priced in: write why the market is wrong (why_mkt)",
+"fields": [
+"why_mkt"
+]
+},
+{
 "t": "LENZ",
 "check": "next_cat_due",
 "severity": "low",
@@ -1524,39 +1415,21 @@
 ]
 },
 {
+"t": "SPRY",
+"check": "market_gap",
+"severity": "low",
+"detail": "our odds 60% vs 100% priced in: write why the market is wrong (why_mkt)",
+"fields": [
+"why_mkt"
+]
+},
+{
 "t": "AQST",
 "check": "text_peak",
 "severity": "med",
 "detail": "val_note says 'peak $140M'; live peak $102M",
 "fields": [
 "val_note"
-]
-},
-{
-"t": "PHVS",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 97% vs 69% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "SEPN",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 15% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "EVMN",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 29% vs 77% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -1682,24 +1555,6 @@
 ]
 },
 {
-"t": "MNKD",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 75% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "SANA",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 10% vs 41% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "IPSC",
 "check": "next_cat_due",
 "severity": "low",
@@ -1717,6 +1572,15 @@
 "fields": [
 "cat_sched",
 "next_cat"
+]
+},
+{
+"t": "VTVT",
+"check": "market_gap",
+"severity": "low",
+"detail": "our odds 60% vs 100% priced in: write why the market is wrong (why_mkt)",
+"fields": [
+"why_mkt"
 ]
 },
 {
@@ -1739,15 +1603,6 @@
 ]
 },
 {
-"t": "MGTX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 31% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "TVTX",
 "check": "next_cat_due",
 "severity": "low",
@@ -1765,15 +1620,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "VERA",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 75% vs 50% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -1815,15 +1661,6 @@
 ]
 },
 {
-"t": "UPB",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 53% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "ATYR",
 "check": "next_cat_due",
 "severity": "low",
@@ -1854,15 +1691,6 @@
 ]
 },
 {
-"t": "ANNX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 45% vs 94% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "RNAC",
 "check": "market_gap",
 "severity": "low",
@@ -1886,6 +1714,16 @@
 "check": "next_cat_due",
 "severity": "low",
 "detail": "guided window for 'Foralumab INFORM-MS Ph2a topline (nSPMS)' closes 2026-12-31 with no result recorded: check for a slip",
+"fields": [
+"cat_sched",
+"next_cat"
+]
+},
+{
+"t": "COGT",
+"check": "next_cat_past",
+"severity": "med",
+"detail": "next catalyst 'Sequential PDUFAs: GIST (Nov 30, 2026), NonAdvSM (Dec 30, 20' window ended 2026-12-30",
 "fields": [
 "cat_sched",
 "next_cat"
@@ -1989,15 +1827,6 @@
 ]
 },
 {
-"t": "PRME",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 25% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "MESO",
 "check": "market_gap",
 "severity": "low",
@@ -2055,21 +1884,12 @@
 ]
 },
 {
-"t": "MLTX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 90% vs 62% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "ZURA",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 22% vs 0% priced in: write why the market is wrong (why_mkt)",
+"check": "text_peak",
+"severity": "med",
+"detail": "call_reason says '$1B peak'; live peak $300M",
 "fields": [
-"why_mkt"
+"call_reason"
 ]
 },
 {
@@ -2099,15 +1919,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "AVTX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 34% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -2178,15 +1989,6 @@
 ]
 },
 {
-"t": "IMVT",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 65% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "ANAB",
 "check": "next_cat_due",
 "severity": "low",
@@ -2201,15 +2003,6 @@
 "check": "market_gap",
 "severity": "low",
 "detail": "our odds 55% vs 97% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "KYTX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 92% vs 58% priced in: write why the market is wrong (why_mkt)",
 "fields": [
 "why_mkt"
 ]
@@ -2321,15 +2114,6 @@
 ]
 },
 {
-"t": "ABUS",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 24% vs 52% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "DTIL",
 "check": "text_cash",
 "severity": "low",
@@ -2368,25 +2152,6 @@
 ]
 },
 {
-"t": "IVVD",
-"check": "next_cat_none",
-"severity": "med",
-"detail": "no dated upcoming event in the schedule: the call has no test on file",
-"fields": [
-"cat_sched",
-"next_cat"
-]
-},
-{
-"t": "IVVD",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 77% vs 48% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "PGEN",
 "check": "next_cat_due",
 "severity": "low",
@@ -2397,15 +2162,6 @@
 ]
 },
 {
-"t": "PGEN",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 60% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "ASMB",
 "check": "next_cat_due",
 "severity": "low",
@@ -2413,15 +2169,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "ASMB",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 34% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -2442,6 +2189,15 @@
 "fields": [
 "cat_sched",
 "next_cat"
+]
+},
+{
+"t": "GYRE",
+"check": "market_gap",
+"severity": "low",
+"detail": "our odds 50% vs 100% priced in: write why the market is wrong (why_mkt)",
+"fields": [
+"why_mkt"
 ]
 },
 {
@@ -2532,15 +2288,6 @@
 ]
 },
 {
-"t": "IONS",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 35% vs 78% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "ARWR",
 "check": "next_cat_due",
 "severity": "low",
@@ -2570,6 +2317,15 @@
 ]
 },
 {
+"t": "EDIT",
+"check": "market_gap",
+"severity": "low",
+"detail": "our odds 16% vs 81% priced in: write why the market is wrong (why_mkt)",
+"fields": [
+"why_mkt"
+]
+},
+{
 "t": "PTCT",
 "check": "next_cat_due",
 "severity": "low",
@@ -2577,15 +2333,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "PTCT",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 85% vs 14% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -2629,15 +2376,6 @@
 ]
 },
 {
-"t": "ZVRA",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 70% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "PLYX",
 "check": "next_cat_due",
 "severity": "low",
@@ -2655,15 +2393,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "SPRB",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 84% vs 29% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -2765,15 +2494,6 @@
 ]
 },
 {
-"t": "KLRA",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 86% vs 53% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "GPCR",
 "check": "next_cat_due",
 "severity": "low",
@@ -2801,15 +2521,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "GUTS",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 68% vs 30% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -2879,15 +2590,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "CAPR",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 22% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -2976,15 +2678,6 @@
 ]
 },
 {
-"t": "PRTA",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 25% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "DSGN",
 "check": "next_cat_due",
 "severity": "low",
@@ -3041,16 +2734,6 @@
 ]
 },
 {
-"t": "AVXL",
-"check": "next_cat_due",
-"severity": "low",
-"detail": "guided window for 'US AD Ph3 design / Rett RS-005 start; FY2026 10-K update' closes 2026-12-31 with no result recorded: check for a slip",
-"fields": [
-"cat_sched",
-"next_cat"
-]
-},
-{
 "t": "VYGR",
 "check": "next_cat_due",
 "severity": "low",
@@ -3086,15 +2769,6 @@
 "detail": "our odds 50% vs 29% priced in: write why the market is wrong (why_mkt)",
 "fields": [
 "why_mkt"
-]
-},
-{
-"t": "ATHE",
-"check": "text_cash",
-"severity": "low",
-"detail": "call_reason says '$41.3M of cash'; live cash $27M",
-"fields": [
-"call_reason"
 ]
 },
 {
@@ -3206,6 +2880,15 @@
 ]
 },
 {
+"t": "NBIX",
+"check": "market_gap",
+"severity": "low",
+"detail": "our odds 50% vs 100% priced in: write why the market is wrong (why_mkt)",
+"fields": [
+"why_mkt"
+]
+},
+{
 "t": "GHRS",
 "check": "next_cat_due",
 "severity": "low",
@@ -3213,24 +2896,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "SPTX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 9% vs 87% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "ANRO",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 32% vs 94% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -3251,33 +2916,6 @@
 "fields": [
 "cat_sched",
 "next_cat"
-]
-},
-{
-"t": "VNDA",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 30% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "MPLT",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 27% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "EBS",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 50% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
 ]
 },
 {
@@ -3330,15 +2968,6 @@
 ]
 },
 {
-"t": "CUVL",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 60% vs 0% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "VRXA",
 "check": "text_cash",
 "severity": "low",
@@ -3358,15 +2987,6 @@
 ]
 },
 {
-"t": "YARW",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 23% vs 55% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
 "t": "BNTX",
 "check": "market_gap",
 "severity": "low",
@@ -3377,11 +2997,11 @@
 },
 {
 "t": "ADRX",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 84% vs 20% priced in: write why the market is wrong (why_mkt)",
+"check": "text_peak",
+"severity": "med",
+"detail": "call_reason says '$1.5B peak'; live peak $600M",
 "fields": [
-"why_mkt"
+"call_reason"
 ]
 },
 {
@@ -3408,15 +3028,6 @@
 "check": "market_gap",
 "severity": "low",
 "detail": "our odds 65% vs 100% priced in: write why the market is wrong (why_mkt)",
-"fields": [
-"why_mkt"
-]
-},
-{
-"t": "TRXB",
-"check": "market_gap",
-"severity": "low",
-"detail": "our odds 13% vs 61% priced in: write why the market is wrong (why_mkt)",
 "fields": [
 "why_mkt"
 ]
@@ -3460,10 +3071,10 @@
 ]
 },
 {
-"t": "CTY",
+"t": "WWB",
 "check": "market_gap",
 "severity": "low",
-"detail": "our odds 34% vs 59% priced in: write why the market is wrong (why_mkt)",
+"detail": "our odds 66% vs 100% priced in: write why the market is wrong (why_mkt)",
 "fields": [
 "why_mkt"
 ]
@@ -3932,7 +3543,7 @@
 {
 "t": "AXSM",
 "check": "balance",
-"severity": "low",
+"severity": "med",
 "detail": "debt: our debt $188M vs SEC-tagged $120M at 2026-09-30; check the 10-Q",
 "fields": [
 "debt"
@@ -3957,15 +3568,6 @@
 ]
 },
 {
-"t": "APMD",
-"check": "balance",
-"severity": "low",
-"detail": "debt: our debt $49M vs SEC-tagged $39M at 2026-09-30; check the 10-Q",
-"fields": [
-"debt"
-]
-},
-{
 "t": "OBX",
 "check": "balance",
 "severity": "low",
@@ -3984,10 +3586,19 @@
 ]
 },
 {
+"t": "APMD",
+"check": "balance",
+"severity": "low",
+"detail": "debt: our debt $49M vs SEC-tagged $39M at 2026-09-30; check the 10-Q",
+"fields": [
+"debt"
+]
+},
+{
 "t": "XLO",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $161M vs price x SEC shares $58M",
+"detail": "market cap $159M vs price x SEC shares $57M",
 "fields": [
 "mc"
 ]
@@ -3996,7 +3607,7 @@
 "t": "SABS",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $890M vs price x SEC shares $276M",
+"detail": "market cap $864M vs price x SEC shares $268M",
 "fields": [
 "mc"
 ]
@@ -4005,7 +3616,7 @@
 "t": "ELOX",
 "check": "balance",
 "severity": "low",
-"detail": "market cap $138M vs price x SEC shares $49M",
+"detail": "market cap $149M vs price x SEC shares $53M",
 "fields": [
 "mc"
 ]
@@ -4112,7 +3723,7 @@
 {
 "t": "CTMX",
 "check": "peak_math",
-"severity": "med",
+"severity": "low",
 "detail": "peak arithmetic not sourced: 55K 3L+ metastatic CRC patients treated a year, US+EU5 × 35% share × $190K/yr net × 60% co",
 "fields": [
 "peak_build"
@@ -4121,7 +3732,7 @@
 {
 "t": "URGN",
 "check": "peak_math",
-"severity": "low",
+"severity": "med",
 "detail": "peak arithmetic not sourced: 59K recurrent LG-IR-NMIBC patients a year, US × 17% share × $80K/course net = $802M",
 "fields": [
 "peak_build"
@@ -4139,7 +3750,7 @@
 {
 "t": "RNA",
 "check": "peak_math",
-"severity": "med",
+"severity": "low",
 "detail": "peak arithmetic not sourced: 3.0K diagnosed PRKAG2 syndrome, US+EU5 × 45% share × $300K/yr net = $405M",
 "fields": [
 "peak_build"
@@ -4148,7 +3759,7 @@
 {
 "t": "KOD",
 "check": "peak_math",
-"severity": "med",
+"severity": "low",
 "detail": "peak arithmetic not sourced: 3.0M patients on intravitreal anti-VEGF, US+EU5 × 10% share × $10K/yr net = $3.0B",
 "fields": [
 "peak_build"
@@ -4202,7 +3813,7 @@
 {
 "t": "GYRE",
 "check": "peak_math",
-"severity": "low",
+"severity": "med",
 "detail": "peak arithmetic not sourced: 2.6M China chronic hepatitis B patients with diagnosed liver… × 6.5% share × $3K/yr net = ",
 "fields": [
 "peak_build"
@@ -4266,7 +3877,7 @@
 {
 "t": "CTY",
 "check": "peak_math",
-"severity": "med",
+"severity": "low",
 "detail": "peak arithmetic not sourced: 6.0M US adults on long-term oral anticoagulation, living × 10% share × $5K/yr net = $3.0B",
 "fields": [
 "peak_build"
