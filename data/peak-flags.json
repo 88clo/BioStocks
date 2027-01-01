@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-31",
+ "asof": "2027-01-01",
  "n_checked": 398,
  "n_flags": 26,
  "n_accepted": 3,
@@ -29,7 +29,7 @@
    "detail": "14K treated = 102% of a 14K yearly pool (gea_her2) x $140,000"
   },
   "NUVB": {
-   "call": "WATCH",
+   "call": "SHORT",
    "peak": 800000000.0,
    "net_price": 260000,
    "pool_key": "nsclc_ros1",

@@ -1,20 +1,15 @@
 {
- "run_at": "2027-01-01T08:55:34+00:00",
+ "run_at": "2027-01-01T12:14:23+00:00",
  "restored": 503,
  "blocked": null,
  "target": "2026-12-31",
- "fetched": 13,
- "updated": [
-  "NUVL",
-  "RVPH",
-  "SDZNY",
-  "VXRT"
- ],
+ "fetched": 0,
+ "updated": [],
  "rebased": [],
  "problems": {},
  "fresh": 488,
  "of": 498,
  "xbi_ok": true,
  "derived_ok": true,
- "new_data": true
+ "new_data": false
 }

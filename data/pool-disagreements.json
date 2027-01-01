@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-31",
+ "asof": "2027-01-01",
  "n": 165,
  "rows": [
   {
@@ -244,7 +244,7 @@
   },
   {
    "t": "IVA",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "mash",
    "stored": 775000,
    "table": 6000000,
@@ -694,7 +694,7 @@
   },
   {
    "t": "CING",
-   "call": "LONG",
+   "call": "WATCH",
    "key": "adhd",
    "stored": 7700000,
    "table": 23000000,
@@ -904,7 +904,7 @@
   },
   {
    "t": "VERA",
-   "call": "WATCH",
+   "call": "LONG",
    "key": "igan",
    "stored": 140000,
    "table": 350000,
